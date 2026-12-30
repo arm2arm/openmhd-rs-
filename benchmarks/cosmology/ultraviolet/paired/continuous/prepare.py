@@ -67,12 +67,29 @@ def verify(base, dest):
         report.update(run=read(job/"done"), receipt_sha256=digest(out))
         assert report["run"]["status"] == "finished"
         records[label] = report
-    for key in ("serial", "mpi"):
-        original = records[key+"-legacy"]["outputs"]
-        assert records[key+"-full"]["outputs"] == records[key+"-resume"]["outputs"] == original
     dest.mkdir(parents=True, exist_ok=True)
-    (dest/"controls.json").write_text(json.dumps(dict(builds=builds, controls=records),
-                                                 sort_keys=True, indent=2)+"\n")
+    # Archive strict failures too. The dependent comparison checks raw bytes
+    # and separately diagnoses differences in the box timer.
+    bundle = dict(builds=builds, controls=records)
+    (dest/"controls.json").write_text(json.dumps(bundle, sort_keys=True, indent=2)+"\n")
+    tables = []
+    for label, record in records.items():
+        if "outputs" not in record:
+            continue
+        history = base/label/"trace/box/history.tsv"
+        assert digest(history) == record["outputs"]["history.tsv"]
+        tables.append(label+".tsv")
+        shutil.copyfile(history, dest/tables[-1])
+    shutil.copyfile(HERE/"compare.py", dest/"compare.py")
+    action = f"timeout 300 python3 -Bu compare.py {digest(dest/'controls.json')} {digest(dest/'compare.py')}"
+    step = dict(name="compare-stops", environment=read(base/"mpi/build-input.json")["image"],
+                compute_backend="kubernetes", kubernetes_cpu_request="1",
+                kubernetes_cpu_limit="1", kubernetes_memory_limit="2Gi", commands=[action])
+    spec = dict(version="0.9.0", inputs=dict(files=["controls.json", "compare.py", *tables]),
+                workflow=dict(type="serial", specification=dict(steps=[step])),
+                outputs=dict(files=["comparison.json"]))
+    (dest/"reana.yaml").write_text(json.dumps(spec, indent=2)+"\n")
+    (dest/"intent").write_text(f"om26-stops-{digest(dest/'reana.yaml')[:10]}-compare\n")
 
 
 if __name__ == "__main__":

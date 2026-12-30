@@ -1,0 +1,1799 @@
+{
+  "builds": {
+    "mpi": {
+      "commands": [
+        {
+          "argv": [
+            "cargo",
+            "fmt",
+            "--all",
+            "--",
+            "--check"
+          ],
+          "name": "fmt",
+          "seconds": 2.7729454840009566,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": 0,
+          "warnings": 0
+        },
+        {
+          "argv": [
+            "cargo",
+            "clippy",
+            "--locked",
+            "--offline",
+            "--all-targets",
+            "--all-features"
+          ],
+          "name": "clippy",
+          "seconds": 32.51961193700117,
+          "sha256": "2ac3a7b81fc4a3dd2832632d8bd4b2cf4df79eeeea833c92c7880328311f4d23",
+          "status": 0,
+          "warnings": 0
+        },
+        {
+          "argv": [
+            "cargo",
+            "build",
+            "--release",
+            "--locked",
+            "--offline",
+            "--example",
+            "cosmic-box-mpi"
+          ],
+          "name": "solver",
+          "seconds": 173.99667639800464,
+          "sha256": "dfbd949d36d39f2dc07cd319aa2a55d08b66ec26c24f541a8c729b45211e51ff",
+          "status": 0,
+          "warnings": 0
+        },
+        {
+          "argv": [
+            "ldd",
+            "/tmp/uv-e20n8tbk/source/apps/openmhd-mpi/target/release/examples/cosmic-box-mpi"
+          ],
+          "name": "linked",
+          "seconds": 0.05794310900091659,
+          "sha256": "c26ea3848e1db0f9ee8c40ae25c6acf72bc13f4c2efb969c2978d7843fc88734",
+          "status": 0,
+          "warnings": 0
+        }
+      ],
+      "cpu": 4,
+      "crates": 111,
+      "format_diff": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "memory": "16Gi",
+      "mpi": true,
+      "plan": "9465f165fe823d2e1804af4007ca601aaff244ebbcd26cba7e9937200794c223",
+      "profile": {
+        "CARGO_PROFILE_RELEASE_CODEGEN_UNITS": "16",
+        "CARGO_PROFILE_RELEASE_LTO": "off"
+      },
+      "receipt_sha256": "1dc81cafc1e41123bc836e99424aa8a1ae2eb2199b20fd4192135a85a9ace0fa",
+      "revision": "fba4c68f56250ed983bc127eef0d7c205d103b35",
+      "run": {
+        "ended": "2026-12-30T17:54:43",
+        "name": "om26-uv-9465f165fe-mpi",
+        "run_number": "1",
+        "started": "2026-12-30T17:15:04",
+        "status": "finished"
+      },
+      "rust": {
+        "cargo": {
+          "sha256": "3e345d27736d3fd84da125f6d9023c493bceaa3a8a6d5007cb3988a28fbca20e",
+          "url": "https://static.rust-lang.org/dist/2026-12-24/cargo-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+        },
+        "clippy-preview": {
+          "sha256": "f5c4516c2e69d95a10ee2103d723470654b9b8ab17c499827736df52299ea40f",
+          "url": "https://static.rust-lang.org/dist/2026-12-24/clippy-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+        },
+        "rust-std": {
+          "sha256": "6114df92459b012144a6cdefd7779549344a115cb145d55541a51cba7719b3b4",
+          "url": "https://static.rust-lang.org/dist/2026-12-24/rust-std-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+        },
+        "rustc": {
+          "sha256": "e4b015cbd2cc8abd44ab79e97f813e9f6053069ef1cb3093829d2f25e1a6baed",
+          "url": "https://static.rust-lang.org/dist/2026-12-24/rustc-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+        },
+        "rustfmt-preview": {
+          "sha256": "e7e9e6336f64abfb6931ebf86fe53f0f5a335d9f839b7e0f8e0a50ad2ea98e05",
+          "url": "https://static.rust-lang.org/dist/2026-12-24/rustfmt-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+        }
+      },
+      "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)\nbinary: rustc\ncommit-hash: 4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25\ncommit-date: 2026-12-22\nhost: x86_64-unknown-linux-gnu\nrelease: 1.101.0\nLLVM version: 23.1.8\n",
+      "solver": {
+        "gz": "0d7de03edbb3d9f31ea1fb510c392e679252643ab70faefe256e3d323fb02d32",
+        "raw": "9e1d68f74e8559e74e9cdbc741127349aba02203f28e2ccd1beaca19f837becf"
+      },
+      "status": "finished",
+      "wheels": {
+        "libclang": [
+          "https://files.pythonhosted.org/packages/1d/fc/716c1e62e512ef1c160e7984a73a5fc7df45166f2ff3f254e71c58076f7c/libclang-18.1.1-py2.py3-none-manylinux2010_x86_64.whl",
+          "c533091d8a3bbf7460a00cb6c1a71da93bffe148f172c7d03b1c31fbf8aa2a0b"
+        ],
+        "mpich": [
+          "https://files.pythonhosted.org/packages/37/08/1db028ca5a84ce9413c7ff6d9cf7f55b9b2d9aa2fe7caaa40a8ef20edc15/mpich-5.0.3-py3-none-manylinux_2_28_x86_64.whl",
+          "6d92a4fc3783b23b661edb0237da274bf7818287c81cde6a24184113d6278b1c"
+        ]
+      }
+    },
+    "root": {
+      "commands": [
+        {
+          "argv": [
+            "cargo",
+            "fmt",
+            "--all",
+            "--",
+            "--check"
+          ],
+          "name": "fmt",
+          "seconds": 2.9907310029957443,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": 0,
+          "warnings": 0
+        },
+        {
+          "argv": [
+            "cargo",
+            "clippy",
+            "--locked",
+            "--offline",
+            "-p",
+            "galaxy-ism",
+            "-p",
+            "galaxy-sim",
+            "--all-targets",
+            "--all-features"
+          ],
+          "name": "clippy",
+          "seconds": 9.436145526000473,
+          "sha256": "b6708c7c00b9748126509411d04c02f05af7e8eaf0b57e7a959ae8d82775e4db",
+          "status": 0,
+          "warnings": 0
+        },
+        {
+          "argv": [
+            "cargo",
+            "build",
+            "--release",
+            "--locked",
+            "--offline",
+            "-p",
+            "galaxy-sim",
+            "--example",
+            "cosmic-box"
+          ],
+          "name": "solver",
+          "seconds": 57.55014048899466,
+          "sha256": "512f1c84d738c4e4b8c6e0c8aa164d180367e30a37bc21058f6fd23eb0cbfb11",
+          "status": 0,
+          "warnings": 0
+        },
+        {
+          "argv": [
+            "cargo",
+            "test",
+            "--release",
+            "--locked",
+            "--offline",
+            "-p",
+            "galaxy-sim",
+            "--test",
+            "cosmic_uv",
+            "--test",
+            "cosmic_cooling",
+            "--no-run",
+            "--message-format=json"
+          ],
+          "name": "compile",
+          "seconds": 1.3439779120017192,
+          "sha256": "8a373d84d9cfc9591f7701580b37fe9b15ba9d7040cd73c566c003d2e2315c69",
+          "status": 0,
+          "warnings": 0
+        }
+      ],
+      "cooling": {
+        "gz": "08d39f87fbaf329ca0039d1aa28db1e7a97e6ee89ef47f1b174cf30b600fe1fb",
+        "raw": "6f5853f78b1aab2ff5d8cbbf0b48810bfa46e489d0e908376cf3b86a4893ac74"
+      },
+      "cpu": 4,
+      "crates": 85,
+      "format_diff": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "memory": "16Gi",
+      "methods": {
+        "cooling": [
+          "divided_restart_requires_all_readers",
+          "failed_lookup_rolls_back_trial",
+          "local_metal_fraction_drives_hot_energy",
+          "peers_require_identical_table_and_uv",
+          "primordial_zero_uv_matches_direct",
+          "serial_restart_requires_original_table"
+        ],
+        "tests": [
+          "bounded_clock_visits_every_knot",
+          "knots_midpoints_and_pre_history",
+          "malformed_inputs_are_rejected",
+          "onset_stops_particle_clock_before_heat",
+          "thermal_response_and_serial_restart"
+        ]
+      },
+      "mpi": false,
+      "plan": "b5d31dc8845848fad707f7b45033b29a4536c017423f5c24c914ee96e2ccc466",
+      "profile": {
+        "CARGO_PROFILE_RELEASE_CODEGEN_UNITS": "16",
+        "CARGO_PROFILE_RELEASE_LTO": "off"
+      },
+      "receipt_sha256": "2ff386cf738af434a75aa9dbe690e9891283e775325e03149cc76d321635142a",
+      "revision": "fba4c68f56250ed983bc127eef0d7c205d103b35",
+      "run": {
+        "ended": "2026-12-30T17:52:23",
+        "name": "om26-uv-b5d31dc884-root",
+        "run_number": "1",
+        "started": "2026-12-30T17:15:09",
+        "status": "finished"
+      },
+      "rust": {
+        "cargo": {
+          "sha256": "3e345d27736d3fd84da125f6d9023c493bceaa3a8a6d5007cb3988a28fbca20e",
+          "url": "https://static.rust-lang.org/dist/2026-12-24/cargo-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+        },
+        "clippy-preview": {
+          "sha256": "f5c4516c2e69d95a10ee2103d723470654b9b8ab17c499827736df52299ea40f",
+          "url": "https://static.rust-lang.org/dist/2026-12-24/clippy-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+        },
+        "rust-std": {
+          "sha256": "6114df92459b012144a6cdefd7779549344a115cb145d55541a51cba7719b3b4",
+          "url": "https://static.rust-lang.org/dist/2026-12-24/rust-std-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+        },
+        "rustc": {
+          "sha256": "e4b015cbd2cc8abd44ab79e97f813e9f6053069ef1cb3093829d2f25e1a6baed",
+          "url": "https://static.rust-lang.org/dist/2026-12-24/rustc-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+        },
+        "rustfmt-preview": {
+          "sha256": "e7e9e6336f64abfb6931ebf86fe53f0f5a335d9f839b7e0f8e0a50ad2ea98e05",
+          "url": "https://static.rust-lang.org/dist/2026-12-24/rustfmt-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+        }
+      },
+      "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)\nbinary: rustc\ncommit-hash: 4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25\ncommit-date: 2026-12-22\nhost: x86_64-unknown-linux-gnu\nrelease: 1.101.0\nLLVM version: 23.1.8\n",
+      "solver": {
+        "gz": "113fa4455b46578812dac6f6a347777fff6e7ecf1269be2bd4e8c090a061b1c9",
+        "raw": "f5b94b1eeb422d2047b8e9fc204c3836f1dd6d09dbc4e1c6e9faa29ee777c2e9"
+      },
+      "status": "finished",
+      "tests": {
+        "gz": "f80b260a751e9bb306500c1d21d2d8d24f6981ec5a1eb6acf7a1e2c7118d80c6",
+        "raw": "7efdebdc82e85ced01f9ff59ca81e92e49472575cec29d5f32a1c1fdd14aa8fc"
+      }
+    }
+  },
+  "controls": {
+    "above": {
+      "commands": [
+        {
+          "argv": [
+            "./solver",
+            "stars-test-uv",
+            "--dense",
+            "4",
+            "0.0100003",
+            "0.2",
+            "box",
+            "0.678",
+            "0.1",
+            "17",
+            "--source-stops",
+            "0.0100003,1.1"
+          ],
+          "rejection": "source stops must increase",
+          "status": 1
+        }
+      ],
+      "passed": true,
+      "plan": {
+        "binary": {
+          "gz": "113fa4455b46578812dac6f6a347777fff6e7ecf1269be2bd4e8c090a061b1c9",
+          "raw": "f5b94b1eeb422d2047b8e9fc204c3836f1dd6d09dbc4e1c6e9faa29ee777c2e9"
+        },
+        "build": "b5d31dc8845848fad707f7b45033b29a4536c017423f5c24c914ee96e2ccc466",
+        "inputs": {
+          "control.py": "5ba28820438a70072a5450b7abe048dc1d8607b9d56297b280a7104fce432e33"
+        },
+        "label": "above",
+        "memory": "4Gi",
+        "parts": [
+          "solver.gz.part000",
+          "solver.gz.part001"
+        ],
+        "ranks": 1,
+        "revision": "fba4c68f56250ed983bc127eef0d7c205d103b35"
+      },
+      "plan_sha256": "4fdade0c497663854ff602f7b04c4749aeedb3c92bdca687293a9650f47b3b60",
+      "progress": "0fde672d0fcbcea1f2be5ace59404958715ee3bb0a20af19398f59c3b4c7b3af",
+      "receipt_sha256": "45d255ccaec53b7b9ff1f40280c2d8965aa05d7f451addde2b6712ae9212cdc2",
+      "run": {
+        "ended": "2026-12-30T17:53:49",
+        "name": "om26-stops-4fdade0c49-above",
+        "run_number": "1",
+        "started": "2026-12-30T17:53:42",
+        "status": "finished"
+      }
+    },
+    "changed": {
+      "commands": [
+        {
+          "argv": [
+            "mpiexec",
+            "-launcher",
+            "fork",
+            "-iface",
+            "lo",
+            "-n",
+            "2",
+            "./solver",
+            "stars-test-uv",
+            "--dense",
+            "4",
+            "0.0100001",
+            "0.2",
+            "box",
+            "0.678",
+            "0.1",
+            "17",
+            "--particle-blocks",
+            "0.001",
+            "8",
+            "--wind-fraction",
+            "0.25",
+            "--wind-loading",
+            "2",
+            "--source-stops",
+            "0.0100001,0.0100002,0.0100003"
+          ],
+          "rejection": null,
+          "status": 0
+        },
+        {
+          "argv": [
+            "mpiexec",
+            "-launcher",
+            "fork",
+            "-iface",
+            "lo",
+            "-n",
+            "2",
+            "./solver",
+            "stars-test-uv",
+            "--dense",
+            "4",
+            "0.0100003",
+            "0.2",
+            "box",
+            "0.678",
+            "0.1",
+            "17",
+            "--particle-blocks",
+            "0.001",
+            "8",
+            "--wind-fraction",
+            "0.25",
+            "--wind-loading",
+            "2",
+            "--source-stops",
+            "0.0100001,0.01000025,0.0100003"
+          ],
+          "rejection": "source-stops receipt mismatch",
+          "status": 1
+        }
+      ],
+      "passed": true,
+      "plan": {
+        "binary": {
+          "gz": "0d7de03edbb3d9f31ea1fb510c392e679252643ab70faefe256e3d323fb02d32",
+          "raw": "9e1d68f74e8559e74e9cdbc741127349aba02203f28e2ccd1beaca19f837becf"
+        },
+        "build": "9465f165fe823d2e1804af4007ca601aaff244ebbcd26cba7e9937200794c223",
+        "inputs": {
+          "control.py": "5ba28820438a70072a5450b7abe048dc1d8607b9d56297b280a7104fce432e33",
+          "mpi_runtime.py": "5f0df32083a16b12851275ae2e6c2d7715bbf8030edefca53e2f2daeea30c527"
+        },
+        "label": "changed",
+        "memory": "4Gi",
+        "parts": [
+          "solver.gz.part000",
+          "solver.gz.part001"
+        ],
+        "ranks": 2,
+        "revision": "fba4c68f56250ed983bc127eef0d7c205d103b35",
+        "wheels": {
+          "libclang": [
+            "https://files.pythonhosted.org/packages/1d/fc/716c1e62e512ef1c160e7984a73a5fc7df45166f2ff3f254e71c58076f7c/libclang-18.1.1-py2.py3-none-manylinux2010_x86_64.whl",
+            "c533091d8a3bbf7460a00cb6c1a71da93bffe148f172c7d03b1c31fbf8aa2a0b"
+          ],
+          "mpich": [
+            "https://files.pythonhosted.org/packages/37/08/1db028ca5a84ce9413c7ff6d9cf7f55b9b2d9aa2fe7caaa40a8ef20edc15/mpich-5.0.3-py3-none-manylinux_2_28_x86_64.whl",
+            "6d92a4fc3783b23b661edb0237da274bf7818287c81cde6a24184113d6278b1c"
+          ]
+        }
+      },
+      "plan_sha256": "34b526a2dec5007491a728f01e2823c43df2939344d36e2be999726687b52d9a",
+      "progress": "db3b671f029ffe1805e86f298d7c0fb1c4b38f270b5d51d5b6319f70000cc2eb",
+      "receipt_sha256": "3c099482cbd75ac825172cc79b66e2a5cb776b22600b9f7dcda2374da7cc4415",
+      "run": {
+        "ended": "2026-12-30T17:56:35",
+        "name": "om26-stops-34b526a2de-changed",
+        "run_number": "1",
+        "started": "2026-12-30T17:56:24",
+        "status": "finished"
+      }
+    },
+    "dark": {
+      "commands": [
+        {
+          "argv": [
+            "mpiexec",
+            "-launcher",
+            "fork",
+            "-iface",
+            "lo",
+            "-n",
+            "2",
+            "./solver",
+            "stars-test-uv",
+            "--dense",
+            "4",
+            "0.0100003",
+            "0.2",
+            "box",
+            "0.678",
+            "0.1",
+            "17",
+            "--dark-blocks",
+            "0.001",
+            "8",
+            "--source-stops",
+            "0.0100001,0.0100002,0.0100003"
+          ],
+          "rejection": null,
+          "status": 0
+        }
+      ],
+      "outputs": {
+        "births-rank-000000.tsv": "93965e02e3b1ced957766a6f00f027785035caa35334883d29ca7cac19b45e58",
+        "births-rank-000001.tsv": "93965e02e3b1ced957766a6f00f027785035caa35334883d29ca7cac19b45e58",
+        "history.tsv": "b52e3c5b879aedf0768e72470cc8551a83953df2f4cf416091c866b3162e0dea",
+        "radiation.txt": "02bc46f634df06e0dcba48e917523e2a0bcc14c83db7a899fd1151e8fc9f1bdf",
+        "restart.bin": "3ddc03d89f847d3d55410a70a8c3e3d708bf0630c8db3c0a0f5a7d7e8f2494c0",
+        "sources.tsv": "26c054e6000c03438c634ebfe310ee2bdc63c0f8eb9b53a5e79ae65366e7af2f"
+      },
+      "passed": true,
+      "plan": {
+        "binary": {
+          "gz": "0d7de03edbb3d9f31ea1fb510c392e679252643ab70faefe256e3d323fb02d32",
+          "raw": "9e1d68f74e8559e74e9cdbc741127349aba02203f28e2ccd1beaca19f837becf"
+        },
+        "build": "9465f165fe823d2e1804af4007ca601aaff244ebbcd26cba7e9937200794c223",
+        "inputs": {
+          "control.py": "5ba28820438a70072a5450b7abe048dc1d8607b9d56297b280a7104fce432e33",
+          "mpi_runtime.py": "5f0df32083a16b12851275ae2e6c2d7715bbf8030edefca53e2f2daeea30c527"
+        },
+        "label": "dark",
+        "memory": "4Gi",
+        "parts": [
+          "solver.gz.part000",
+          "solver.gz.part001"
+        ],
+        "ranks": 2,
+        "revision": "fba4c68f56250ed983bc127eef0d7c205d103b35",
+        "wheels": {
+          "libclang": [
+            "https://files.pythonhosted.org/packages/1d/fc/716c1e62e512ef1c160e7984a73a5fc7df45166f2ff3f254e71c58076f7c/libclang-18.1.1-py2.py3-none-manylinux2010_x86_64.whl",
+            "c533091d8a3bbf7460a00cb6c1a71da93bffe148f172c7d03b1c31fbf8aa2a0b"
+          ],
+          "mpich": [
+            "https://files.pythonhosted.org/packages/37/08/1db028ca5a84ce9413c7ff6d9cf7f55b9b2d9aa2fe7caaa40a8ef20edc15/mpich-5.0.3-py3-none-manylinux_2_28_x86_64.whl",
+            "6d92a4fc3783b23b661edb0237da274bf7818287c81cde6a24184113d6278b1c"
+          ]
+        }
+      },
+      "plan_sha256": "41bb3aab35d44b6f7a6ec66792848adb5a45d6a4be51df4bd55c0f316785de0f",
+      "progress": "bf0720d00752d8f5ed5ef2531f8fe9ce338a44f56d32821722e6ea1d12c9ead3",
+      "receipt_sha256": "fea7c8889888333ebba681d11e3aa49688439d1c13a85a18d25fc4f451f254dc",
+      "run": {
+        "ended": "2026-12-30T17:56:27",
+        "name": "om26-stops-41bb3aab35-dark",
+        "run_number": "1",
+        "started": "2026-12-30T17:56:12",
+        "status": "finished"
+      }
+    },
+    "descending": {
+      "commands": [
+        {
+          "argv": [
+            "./solver",
+            "stars-test-uv",
+            "--dense",
+            "4",
+            "0.0100003",
+            "0.2",
+            "box",
+            "0.678",
+            "0.1",
+            "17",
+            "--source-stops",
+            "0.0100002,0.0100001,0.0100003"
+          ],
+          "rejection": "source stops must increase",
+          "status": 1
+        }
+      ],
+      "passed": true,
+      "plan": {
+        "binary": {
+          "gz": "113fa4455b46578812dac6f6a347777fff6e7ecf1269be2bd4e8c090a061b1c9",
+          "raw": "f5b94b1eeb422d2047b8e9fc204c3836f1dd6d09dbc4e1c6e9faa29ee777c2e9"
+        },
+        "build": "b5d31dc8845848fad707f7b45033b29a4536c017423f5c24c914ee96e2ccc466",
+        "inputs": {
+          "control.py": "5ba28820438a70072a5450b7abe048dc1d8607b9d56297b280a7104fce432e33"
+        },
+        "label": "descending",
+        "memory": "4Gi",
+        "parts": [
+          "solver.gz.part000",
+          "solver.gz.part001"
+        ],
+        "ranks": 1,
+        "revision": "fba4c68f56250ed983bc127eef0d7c205d103b35"
+      },
+      "plan_sha256": "b418b5f681a07ba0ab6063c1d9287a1e065223d4e1017f5970df6646b0607c22",
+      "progress": "0fde672d0fcbcea1f2be5ace59404958715ee3bb0a20af19398f59c3b4c7b3af",
+      "receipt_sha256": "639d93826ec54a892f15c3b351dad890ffffcef7804251a25b1492fdf336758c",
+      "run": {
+        "ended": "2026-12-30T17:54:06",
+        "name": "om26-stops-b418b5f681-descending",
+        "run_number": "1",
+        "started": "2026-12-30T17:53:56",
+        "status": "finished"
+      }
+    },
+    "double": {
+      "commands": [
+        {
+          "argv": [
+            "./solver",
+            "stars-test-uv",
+            "--dense",
+            "4",
+            "0.0100003",
+            "0.2",
+            "box",
+            "0.678",
+            "0.1",
+            "17",
+            "--source-stops",
+            "0.0100001,0.0100002,0.0100003",
+            "--source-stops",
+            "0.0100001,0.0100002,0.0100003"
+          ],
+          "rejection": "duplicate source stops",
+          "status": 1
+        }
+      ],
+      "passed": true,
+      "plan": {
+        "binary": {
+          "gz": "113fa4455b46578812dac6f6a347777fff6e7ecf1269be2bd4e8c090a061b1c9",
+          "raw": "f5b94b1eeb422d2047b8e9fc204c3836f1dd6d09dbc4e1c6e9faa29ee777c2e9"
+        },
+        "build": "b5d31dc8845848fad707f7b45033b29a4536c017423f5c24c914ee96e2ccc466",
+        "inputs": {
+          "control.py": "5ba28820438a70072a5450b7abe048dc1d8607b9d56297b280a7104fce432e33"
+        },
+        "label": "double",
+        "memory": "4Gi",
+        "parts": [
+          "solver.gz.part000",
+          "solver.gz.part001"
+        ],
+        "ranks": 1,
+        "revision": "fba4c68f56250ed983bc127eef0d7c205d103b35"
+      },
+      "plan_sha256": "b700f7d34682274b1f19a2abf83358fd54b904a0460c0d29aa617482a6d51546",
+      "progress": "280895d3f5aa2176f95385d032fd1390dd9db03f2935ca23f1fe3907302a5fb8",
+      "receipt_sha256": "6857ad944bc36c71a74749175e1af4febeec07b69738e9dc761d1a923413b53a",
+      "run": {
+        "ended": "2026-12-30T17:54:13",
+        "name": "om26-stops-b700f7d346-double",
+        "run_number": "1",
+        "started": "2026-12-30T17:54:05",
+        "status": "finished"
+      }
+    },
+    "end": {
+      "commands": [
+        {
+          "argv": [
+            "./solver",
+            "stars-test-uv",
+            "--dense",
+            "4",
+            "0.0100003",
+            "0.2",
+            "box",
+            "0.678",
+            "0.1",
+            "17",
+            "--source-stops",
+            "0.0100001,0.0100004"
+          ],
+          "rejection": "source stops must follow",
+          "status": 1
+        }
+      ],
+      "passed": true,
+      "plan": {
+        "binary": {
+          "gz": "113fa4455b46578812dac6f6a347777fff6e7ecf1269be2bd4e8c090a061b1c9",
+          "raw": "f5b94b1eeb422d2047b8e9fc204c3836f1dd6d09dbc4e1c6e9faa29ee777c2e9"
+        },
+        "build": "b5d31dc8845848fad707f7b45033b29a4536c017423f5c24c914ee96e2ccc466",
+        "inputs": {
+          "control.py": "5ba28820438a70072a5450b7abe048dc1d8607b9d56297b280a7104fce432e33"
+        },
+        "label": "end",
+        "memory": "4Gi",
+        "parts": [
+          "solver.gz.part000",
+          "solver.gz.part001"
+        ],
+        "ranks": 1,
+        "revision": "fba4c68f56250ed983bc127eef0d7c205d103b35"
+      },
+      "plan_sha256": "bbba4507e26cf1bae827020a6989143cdb1e88c818e68bf161c6f6730a02af25",
+      "progress": "9c7838ba4bb91b3afded984d9413083c46a932a25df85b1cd2f2d7d6530ea4ba",
+      "receipt_sha256": "244e24754da02849244ef8c4a0ae05299dfb3defd061e1527cae34c72d9fd875",
+      "run": {
+        "ended": "2026-12-30T17:54:01",
+        "name": "om26-stops-bbba4507e2-end",
+        "run_number": "1",
+        "started": "2026-12-30T17:53:53",
+        "status": "finished"
+      }
+    },
+    "missing": {
+      "commands": [
+        {
+          "argv": [
+            "./solver",
+            "stars-test-uv",
+            "--dense",
+            "4",
+            "0.0100003",
+            "0.2",
+            "box",
+            "0.678",
+            "0.1",
+            "17",
+            "--source-stops"
+          ],
+          "rejection": "missing source stops",
+          "status": 1
+        }
+      ],
+      "passed": true,
+      "plan": {
+        "binary": {
+          "gz": "113fa4455b46578812dac6f6a347777fff6e7ecf1269be2bd4e8c090a061b1c9",
+          "raw": "f5b94b1eeb422d2047b8e9fc204c3836f1dd6d09dbc4e1c6e9faa29ee777c2e9"
+        },
+        "build": "b5d31dc8845848fad707f7b45033b29a4536c017423f5c24c914ee96e2ccc466",
+        "inputs": {
+          "control.py": "5ba28820438a70072a5450b7abe048dc1d8607b9d56297b280a7104fce432e33"
+        },
+        "label": "missing",
+        "memory": "4Gi",
+        "parts": [
+          "solver.gz.part000",
+          "solver.gz.part001"
+        ],
+        "ranks": 1,
+        "revision": "fba4c68f56250ed983bc127eef0d7c205d103b35"
+      },
+      "plan_sha256": "53628dc80f3d68204b0b2d98028265bb67116e0632efc08a19e337c156b07297",
+      "progress": "7c947bb76cfd1807f522222fa9e15fc4f87d2fd2378ba05c9782bc425a339efe",
+      "receipt_sha256": "a65942ce73bb1742a897ee0da8e2786ab34060686bfd04040bbde690afa5ee58",
+      "run": {
+        "ended": "2026-12-30T17:53:45",
+        "name": "om26-stops-53628dc80f-missing",
+        "run_number": "1",
+        "started": "2026-12-30T17:53:39",
+        "status": "finished"
+      }
+    },
+    "mpi-full": {
+      "commands": [
+        {
+          "argv": [
+            "mpiexec",
+            "-launcher",
+            "fork",
+            "-iface",
+            "lo",
+            "-n",
+            "2",
+            "./solver",
+            "stars-test-uv",
+            "--dense",
+            "4",
+            "0.0100003",
+            "0.2",
+            "box",
+            "0.678",
+            "0.1",
+            "17",
+            "--particle-blocks",
+            "0.001",
+            "8",
+            "--wind-fraction",
+            "0.25",
+            "--wind-loading",
+            "2",
+            "--source-stops",
+            "0.0100001,0.0100002,0.0100003"
+          ],
+          "rejection": null,
+          "status": 0
+        }
+      ],
+      "outputs": {
+        "births-rank-000000.tsv": "93965e02e3b1ced957766a6f00f027785035caa35334883d29ca7cac19b45e58",
+        "births-rank-000001.tsv": "93965e02e3b1ced957766a6f00f027785035caa35334883d29ca7cac19b45e58",
+        "history.tsv": "69807735b6fd11eb7320e3104ee086a4ace5ce91a1b69e99fc6aab91711738f6",
+        "radiation.txt": "02bc46f634df06e0dcba48e917523e2a0bcc14c83db7a899fd1151e8fc9f1bdf",
+        "restart.bin": "ecb4dd6af03c1012f49d27a391279d8983aa44642bec6ac1a809b37d89554bf8",
+        "sources.tsv": "2b0d90357ffd85e2d214973a3a7e95b5c7ed2d2413c58809d0e538aa23efccc3",
+        "winds.tsv": "c4ca9a5a21e82638d9b67cf6487d46bc3f120b386662eb62c8983ad6a62cd680"
+      },
+      "passed": true,
+      "plan": {
+        "binary": {
+          "gz": "0d7de03edbb3d9f31ea1fb510c392e679252643ab70faefe256e3d323fb02d32",
+          "raw": "9e1d68f74e8559e74e9cdbc741127349aba02203f28e2ccd1beaca19f837becf"
+        },
+        "build": "9465f165fe823d2e1804af4007ca601aaff244ebbcd26cba7e9937200794c223",
+        "inputs": {
+          "control.py": "5ba28820438a70072a5450b7abe048dc1d8607b9d56297b280a7104fce432e33",
+          "mpi_runtime.py": "5f0df32083a16b12851275ae2e6c2d7715bbf8030edefca53e2f2daeea30c527"
+        },
+        "label": "mpi-full",
+        "memory": "4Gi",
+        "parts": [
+          "solver.gz.part000",
+          "solver.gz.part001"
+        ],
+        "ranks": 2,
+        "revision": "fba4c68f56250ed983bc127eef0d7c205d103b35",
+        "wheels": {
+          "libclang": [
+            "https://files.pythonhosted.org/packages/1d/fc/716c1e62e512ef1c160e7984a73a5fc7df45166f2ff3f254e71c58076f7c/libclang-18.1.1-py2.py3-none-manylinux2010_x86_64.whl",
+            "c533091d8a3bbf7460a00cb6c1a71da93bffe148f172c7d03b1c31fbf8aa2a0b"
+          ],
+          "mpich": [
+            "https://files.pythonhosted.org/packages/37/08/1db028ca5a84ce9413c7ff6d9cf7f55b9b2d9aa2fe7caaa40a8ef20edc15/mpich-5.0.3-py3-none-manylinux_2_28_x86_64.whl",
+            "6d92a4fc3783b23b661edb0237da274bf7818287c81cde6a24184113d6278b1c"
+          ]
+        }
+      },
+      "plan_sha256": "d1fbdf108b656e8555e93802c7279b3fba6fd1e16ddd42ea27150c405a412295",
+      "progress": "5d55b3485df9cf8e2e989fe2e79f2ed806d28c641c0ad5eff05fc3b5b34cbd2c",
+      "receipt_sha256": "4c6813a40e60fb77f3e472485761deb9c7ad30495bdcca44171536f879b78482",
+      "run": {
+        "ended": "2026-12-30T17:56:31",
+        "name": "om26-stops-d1fbdf108b-mpi-full",
+        "run_number": "1",
+        "started": "2026-12-30T17:56:21",
+        "status": "finished"
+      }
+    },
+    "mpi-legacy": {
+      "commands": [
+        {
+          "argv": [
+            "mpiexec",
+            "-launcher",
+            "fork",
+            "-iface",
+            "lo",
+            "-n",
+            "2",
+            "./solver",
+            "stars-test-uv",
+            "--dense",
+            "4",
+            "0.0100001",
+            "0.2",
+            "box",
+            "0.678",
+            "0.1",
+            "17",
+            "--particle-blocks",
+            "0.001",
+            "8",
+            "--wind-fraction",
+            "0.25",
+            "--wind-loading",
+            "2"
+          ],
+          "rejection": null,
+          "status": 0
+        },
+        {
+          "argv": [
+            "mpiexec",
+            "-launcher",
+            "fork",
+            "-iface",
+            "lo",
+            "-n",
+            "2",
+            "./solver",
+            "stars-test-uv",
+            "--dense",
+            "4",
+            "0.0100002",
+            "0.2",
+            "box",
+            "0.678",
+            "0.1",
+            "17",
+            "--particle-blocks",
+            "0.001",
+            "8",
+            "--wind-fraction",
+            "0.25",
+            "--wind-loading",
+            "2"
+          ],
+          "rejection": null,
+          "status": 0
+        },
+        {
+          "argv": [
+            "mpiexec",
+            "-launcher",
+            "fork",
+            "-iface",
+            "lo",
+            "-n",
+            "2",
+            "./solver",
+            "stars-test-uv",
+            "--dense",
+            "4",
+            "0.0100003",
+            "0.2",
+            "box",
+            "0.678",
+            "0.1",
+            "17",
+            "--particle-blocks",
+            "0.001",
+            "8",
+            "--wind-fraction",
+            "0.25",
+            "--wind-loading",
+            "2"
+          ],
+          "rejection": null,
+          "status": 0
+        }
+      ],
+      "outputs": {
+        "births-rank-000000.tsv": "93965e02e3b1ced957766a6f00f027785035caa35334883d29ca7cac19b45e58",
+        "births-rank-000001.tsv": "93965e02e3b1ced957766a6f00f027785035caa35334883d29ca7cac19b45e58",
+        "history.tsv": "c31e9e610623bfaeb26e58d346b390cae675f86fb5d1f88aebd637c0c879e970",
+        "radiation.txt": "02bc46f634df06e0dcba48e917523e2a0bcc14c83db7a899fd1151e8fc9f1bdf",
+        "restart.bin": "ecb4dd6af03c1012f49d27a391279d8983aa44642bec6ac1a809b37d89554bf8",
+        "sources.tsv": "2b0d90357ffd85e2d214973a3a7e95b5c7ed2d2413c58809d0e538aa23efccc3",
+        "winds.tsv": "c4ca9a5a21e82638d9b67cf6487d46bc3f120b386662eb62c8983ad6a62cd680"
+      },
+      "passed": true,
+      "plan": {
+        "binary": {
+          "gz": "0d7de03edbb3d9f31ea1fb510c392e679252643ab70faefe256e3d323fb02d32",
+          "raw": "9e1d68f74e8559e74e9cdbc741127349aba02203f28e2ccd1beaca19f837becf"
+        },
+        "build": "9465f165fe823d2e1804af4007ca601aaff244ebbcd26cba7e9937200794c223",
+        "inputs": {
+          "control.py": "5ba28820438a70072a5450b7abe048dc1d8607b9d56297b280a7104fce432e33",
+          "mpi_runtime.py": "5f0df32083a16b12851275ae2e6c2d7715bbf8030edefca53e2f2daeea30c527"
+        },
+        "label": "mpi-legacy",
+        "memory": "4Gi",
+        "parts": [
+          "solver.gz.part000",
+          "solver.gz.part001"
+        ],
+        "ranks": 2,
+        "revision": "fba4c68f56250ed983bc127eef0d7c205d103b35",
+        "wheels": {
+          "libclang": [
+            "https://files.pythonhosted.org/packages/1d/fc/716c1e62e512ef1c160e7984a73a5fc7df45166f2ff3f254e71c58076f7c/libclang-18.1.1-py2.py3-none-manylinux2010_x86_64.whl",
+            "c533091d8a3bbf7460a00cb6c1a71da93bffe148f172c7d03b1c31fbf8aa2a0b"
+          ],
+          "mpich": [
+            "https://files.pythonhosted.org/packages/37/08/1db028ca5a84ce9413c7ff6d9cf7f55b9b2d9aa2fe7caaa40a8ef20edc15/mpich-5.0.3-py3-none-manylinux_2_28_x86_64.whl",
+            "6d92a4fc3783b23b661edb0237da274bf7818287c81cde6a24184113d6278b1c"
+          ]
+        }
+      },
+      "plan_sha256": "1f1a053d4cde7bb21825782740b7d191fc648959a04482872e4af76598533978",
+      "progress": "2fe68519b1e0c8a5813de1321dde6fdb5386b842af34bd5ab3951a5a25b1791e",
+      "receipt_sha256": "a42aeef30ae4ee529d2e2d1e3c3c543ec00343bc5e359ef8dbefaa0fb38409d7",
+      "run": {
+        "ended": "2026-12-30T17:56:19",
+        "name": "om26-stops-1f1a053d4c-mpi-legacy",
+        "run_number": "1",
+        "started": "2026-12-30T17:56:07",
+        "status": "finished"
+      }
+    },
+    "mpi-resume": {
+      "commands": [
+        {
+          "argv": [
+            "mpiexec",
+            "-launcher",
+            "fork",
+            "-iface",
+            "lo",
+            "-n",
+            "2",
+            "./solver",
+            "stars-test-uv",
+            "--dense",
+            "4",
+            "0.0100001",
+            "0.2",
+            "box",
+            "0.678",
+            "0.1",
+            "17",
+            "--particle-blocks",
+            "0.001",
+            "8",
+            "--wind-fraction",
+            "0.25",
+            "--wind-loading",
+            "2",
+            "--source-stops",
+            "0.0100001,0.0100002,0.0100003"
+          ],
+          "rejection": null,
+          "status": 0
+        },
+        {
+          "argv": [
+            "mpiexec",
+            "-launcher",
+            "fork",
+            "-iface",
+            "lo",
+            "-n",
+            "2",
+            "./solver",
+            "stars-test-uv",
+            "--dense",
+            "4",
+            "0.0100003",
+            "0.2",
+            "box",
+            "0.678",
+            "0.1",
+            "17",
+            "--particle-blocks",
+            "0.001",
+            "8",
+            "--wind-fraction",
+            "0.25",
+            "--wind-loading",
+            "2",
+            "--source-stops",
+            "0.0100001,0.0100002,0.0100003"
+          ],
+          "rejection": null,
+          "status": 0
+        }
+      ],
+      "outputs": {
+        "births-rank-000000.tsv": "93965e02e3b1ced957766a6f00f027785035caa35334883d29ca7cac19b45e58",
+        "births-rank-000001.tsv": "93965e02e3b1ced957766a6f00f027785035caa35334883d29ca7cac19b45e58",
+        "history.tsv": "a4d6ffec65590622ab989509a4efaef860afc9f1eb27f54d0742079e97ce0656",
+        "radiation.txt": "02bc46f634df06e0dcba48e917523e2a0bcc14c83db7a899fd1151e8fc9f1bdf",
+        "restart.bin": "ecb4dd6af03c1012f49d27a391279d8983aa44642bec6ac1a809b37d89554bf8",
+        "sources.tsv": "2b0d90357ffd85e2d214973a3a7e95b5c7ed2d2413c58809d0e538aa23efccc3",
+        "winds.tsv": "c4ca9a5a21e82638d9b67cf6487d46bc3f120b386662eb62c8983ad6a62cd680"
+      },
+      "passed": true,
+      "plan": {
+        "binary": {
+          "gz": "0d7de03edbb3d9f31ea1fb510c392e679252643ab70faefe256e3d323fb02d32",
+          "raw": "9e1d68f74e8559e74e9cdbc741127349aba02203f28e2ccd1beaca19f837becf"
+        },
+        "build": "9465f165fe823d2e1804af4007ca601aaff244ebbcd26cba7e9937200794c223",
+        "inputs": {
+          "control.py": "5ba28820438a70072a5450b7abe048dc1d8607b9d56297b280a7104fce432e33",
+          "mpi_runtime.py": "5f0df32083a16b12851275ae2e6c2d7715bbf8030edefca53e2f2daeea30c527"
+        },
+        "label": "mpi-resume",
+        "memory": "4Gi",
+        "parts": [
+          "solver.gz.part000",
+          "solver.gz.part001"
+        ],
+        "ranks": 2,
+        "revision": "fba4c68f56250ed983bc127eef0d7c205d103b35",
+        "wheels": {
+          "libclang": [
+            "https://files.pythonhosted.org/packages/1d/fc/716c1e62e512ef1c160e7984a73a5fc7df45166f2ff3f254e71c58076f7c/libclang-18.1.1-py2.py3-none-manylinux2010_x86_64.whl",
+            "c533091d8a3bbf7460a00cb6c1a71da93bffe148f172c7d03b1c31fbf8aa2a0b"
+          ],
+          "mpich": [
+            "https://files.pythonhosted.org/packages/37/08/1db028ca5a84ce9413c7ff6d9cf7f55b9b2d9aa2fe7caaa40a8ef20edc15/mpich-5.0.3-py3-none-manylinux_2_28_x86_64.whl",
+            "6d92a4fc3783b23b661edb0237da274bf7818287c81cde6a24184113d6278b1c"
+          ]
+        }
+      },
+      "plan_sha256": "b0f52db596d174cf3cd319e5adca6f03f23cb794eb85fbb811bb04bacdd01557",
+      "progress": "c15173ef65ce22a76ee478ca9a4618930e8723327054ef4adacba28859daf650",
+      "receipt_sha256": "7fe18f2624dd474e303be89b59c120ed984f6556f91546b35b832e1aacbcf7b3",
+      "run": {
+        "ended": "2026-12-30T17:56:29",
+        "name": "om26-stops-b0f52db596-mpi-resume",
+        "run_number": "1",
+        "started": "2026-12-30T17:56:13",
+        "status": "finished"
+      }
+    },
+    "nan": {
+      "commands": [
+        {
+          "argv": [
+            "./solver",
+            "stars-test-uv",
+            "--dense",
+            "4",
+            "0.0100003",
+            "0.2",
+            "box",
+            "0.678",
+            "0.1",
+            "17",
+            "--source-stops",
+            "NaN,0.0100003"
+          ],
+          "rejection": "source stops must increase",
+          "status": 1
+        }
+      ],
+      "passed": true,
+      "plan": {
+        "binary": {
+          "gz": "113fa4455b46578812dac6f6a347777fff6e7ecf1269be2bd4e8c090a061b1c9",
+          "raw": "f5b94b1eeb422d2047b8e9fc204c3836f1dd6d09dbc4e1c6e9faa29ee777c2e9"
+        },
+        "build": "b5d31dc8845848fad707f7b45033b29a4536c017423f5c24c914ee96e2ccc466",
+        "inputs": {
+          "control.py": "5ba28820438a70072a5450b7abe048dc1d8607b9d56297b280a7104fce432e33"
+        },
+        "label": "nan",
+        "memory": "4Gi",
+        "parts": [
+          "solver.gz.part000",
+          "solver.gz.part001"
+        ],
+        "ranks": 1,
+        "revision": "fba4c68f56250ed983bc127eef0d7c205d103b35"
+      },
+      "plan_sha256": "796ffde8b10453bdb406b2210c721b6f69a266165d87bc116a8739234732b98a",
+      "progress": "0fde672d0fcbcea1f2be5ace59404958715ee3bb0a20af19398f59c3b4c7b3af",
+      "receipt_sha256": "1b7e2b9d0395da6275858f1a6c37dc80a6a7639ac54723157bbf9c1a9d9c1c50",
+      "run": {
+        "ended": "2026-12-30T17:54:06",
+        "name": "om26-stops-796ffde8b1-nan",
+        "run_number": "1",
+        "started": "2026-12-30T17:53:59",
+        "status": "finished"
+      }
+    },
+    "omitted": {
+      "commands": [
+        {
+          "argv": [
+            "mpiexec",
+            "-launcher",
+            "fork",
+            "-iface",
+            "lo",
+            "-n",
+            "2",
+            "./solver",
+            "stars-test-uv",
+            "--dense",
+            "4",
+            "0.0100001",
+            "0.2",
+            "box",
+            "0.678",
+            "0.1",
+            "17",
+            "--particle-blocks",
+            "0.001",
+            "8",
+            "--wind-fraction",
+            "0.25",
+            "--wind-loading",
+            "2",
+            "--source-stops",
+            "0.0100001,0.0100002,0.0100003"
+          ],
+          "rejection": null,
+          "status": 0
+        },
+        {
+          "argv": [
+            "mpiexec",
+            "-launcher",
+            "fork",
+            "-iface",
+            "lo",
+            "-n",
+            "2",
+            "./solver",
+            "stars-test-uv",
+            "--dense",
+            "4",
+            "0.0100003",
+            "0.2",
+            "box",
+            "0.678",
+            "0.1",
+            "17",
+            "--particle-blocks",
+            "0.001",
+            "8",
+            "--wind-fraction",
+            "0.25",
+            "--wind-loading",
+            "2"
+          ],
+          "rejection": "source-stops receipt mismatch",
+          "status": 1
+        }
+      ],
+      "passed": true,
+      "plan": {
+        "binary": {
+          "gz": "0d7de03edbb3d9f31ea1fb510c392e679252643ab70faefe256e3d323fb02d32",
+          "raw": "9e1d68f74e8559e74e9cdbc741127349aba02203f28e2ccd1beaca19f837becf"
+        },
+        "build": "9465f165fe823d2e1804af4007ca601aaff244ebbcd26cba7e9937200794c223",
+        "inputs": {
+          "control.py": "5ba28820438a70072a5450b7abe048dc1d8607b9d56297b280a7104fce432e33",
+          "mpi_runtime.py": "5f0df32083a16b12851275ae2e6c2d7715bbf8030edefca53e2f2daeea30c527"
+        },
+        "label": "omitted",
+        "memory": "4Gi",
+        "parts": [
+          "solver.gz.part000",
+          "solver.gz.part001"
+        ],
+        "ranks": 2,
+        "revision": "fba4c68f56250ed983bc127eef0d7c205d103b35",
+        "wheels": {
+          "libclang": [
+            "https://files.pythonhosted.org/packages/1d/fc/716c1e62e512ef1c160e7984a73a5fc7df45166f2ff3f254e71c58076f7c/libclang-18.1.1-py2.py3-none-manylinux2010_x86_64.whl",
+            "c533091d8a3bbf7460a00cb6c1a71da93bffe148f172c7d03b1c31fbf8aa2a0b"
+          ],
+          "mpich": [
+            "https://files.pythonhosted.org/packages/37/08/1db028ca5a84ce9413c7ff6d9cf7f55b9b2d9aa2fe7caaa40a8ef20edc15/mpich-5.0.3-py3-none-manylinux_2_28_x86_64.whl",
+            "6d92a4fc3783b23b661edb0237da274bf7818287c81cde6a24184113d6278b1c"
+          ]
+        }
+      },
+      "plan_sha256": "496d911598f1ee7fad99285988fa823d357ee3e4cdd2719f6da3cbe7c9aadddc",
+      "progress": "723826ef48bbe22f16bf08b30bf5132a34ae8426d00f20f4eb489f6e9ae91b7a",
+      "receipt_sha256": "903eff09936569ba47d24c4e3273f87c25fd6acc4e1d0fb9d3cb1fd906a6b381",
+      "run": {
+        "ended": "2026-12-30T17:56:25",
+        "name": "om26-stops-496d911598-omitted",
+        "run_number": "1",
+        "started": "2026-12-30T17:56:16",
+        "status": "finished"
+      }
+    },
+    "rank": {
+      "commands": [
+        {
+          "argv": [
+            "mpiexec",
+            "-launcher",
+            "fork",
+            "-iface",
+            "lo",
+            "-n",
+            "1",
+            "./solver",
+            "stars-test-uv",
+            "--dense",
+            "4",
+            "0.0100003",
+            "0.2",
+            "box",
+            "0.678",
+            "0.1",
+            "17",
+            "--particle-blocks",
+            "0.001",
+            "8",
+            "--wind-fraction",
+            "0.25",
+            "--wind-loading",
+            "2",
+            "--source-stops",
+            "0.0100001,0.0100002,0.0100003",
+            ":",
+            "-n",
+            "1",
+            "./solver",
+            "stars-test-uv",
+            "--dense",
+            "4",
+            "0.0100003",
+            "0.2",
+            "box",
+            "0.678",
+            "0.1",
+            "17",
+            "--particle-blocks",
+            "0.001",
+            "8",
+            "--wind-fraction",
+            "0.25",
+            "--wind-loading",
+            "2",
+            "--source-stops",
+            "0.0100001,0.01000025,0.0100003"
+          ],
+          "rejection": "different cosmic-box arguments across ranks",
+          "status": 1
+        }
+      ],
+      "passed": true,
+      "plan": {
+        "binary": {
+          "gz": "0d7de03edbb3d9f31ea1fb510c392e679252643ab70faefe256e3d323fb02d32",
+          "raw": "9e1d68f74e8559e74e9cdbc741127349aba02203f28e2ccd1beaca19f837becf"
+        },
+        "build": "9465f165fe823d2e1804af4007ca601aaff244ebbcd26cba7e9937200794c223",
+        "inputs": {
+          "control.py": "5ba28820438a70072a5450b7abe048dc1d8607b9d56297b280a7104fce432e33",
+          "mpi_runtime.py": "5f0df32083a16b12851275ae2e6c2d7715bbf8030edefca53e2f2daeea30c527"
+        },
+        "label": "rank",
+        "memory": "4Gi",
+        "parts": [
+          "solver.gz.part000",
+          "solver.gz.part001"
+        ],
+        "ranks": 2,
+        "revision": "fba4c68f56250ed983bc127eef0d7c205d103b35",
+        "wheels": {
+          "libclang": [
+            "https://files.pythonhosted.org/packages/1d/fc/716c1e62e512ef1c160e7984a73a5fc7df45166f2ff3f254e71c58076f7c/libclang-18.1.1-py2.py3-none-manylinux2010_x86_64.whl",
+            "c533091d8a3bbf7460a00cb6c1a71da93bffe148f172c7d03b1c31fbf8aa2a0b"
+          ],
+          "mpich": [
+            "https://files.pythonhosted.org/packages/37/08/1db028ca5a84ce9413c7ff6d9cf7f55b9b2d9aa2fe7caaa40a8ef20edc15/mpich-5.0.3-py3-none-manylinux_2_28_x86_64.whl",
+            "6d92a4fc3783b23b661edb0237da274bf7818287c81cde6a24184113d6278b1c"
+          ]
+        }
+      },
+      "plan_sha256": "2e59a531ad088e63cada9b761b217d944cdc9d2019e6918f5394b7b062a913f2",
+      "progress": "e15187ee6d788d411b19f3902af390fc57ba261ed8366ccec6247a688c5aadf9",
+      "receipt_sha256": "7620d7b6f3e1e4465921c1df7a34f0378a9ae6588d1009c86c6dd49e6643119a",
+      "run": {
+        "ended": "2026-12-30T17:56:19",
+        "name": "om26-stops-2e59a531ad-rank",
+        "run_number": "1",
+        "started": "2026-12-30T17:56:10",
+        "status": "finished"
+      }
+    },
+    "repeated": {
+      "commands": [
+        {
+          "argv": [
+            "./solver",
+            "stars-test-uv",
+            "--dense",
+            "4",
+            "0.0100003",
+            "0.2",
+            "box",
+            "0.678",
+            "0.1",
+            "17",
+            "--source-stops",
+            "0.0100001,0.0100001,0.0100003"
+          ],
+          "rejection": "source stops must increase",
+          "status": 1
+        }
+      ],
+      "passed": true,
+      "plan": {
+        "binary": {
+          "gz": "113fa4455b46578812dac6f6a347777fff6e7ecf1269be2bd4e8c090a061b1c9",
+          "raw": "f5b94b1eeb422d2047b8e9fc204c3836f1dd6d09dbc4e1c6e9faa29ee777c2e9"
+        },
+        "build": "b5d31dc8845848fad707f7b45033b29a4536c017423f5c24c914ee96e2ccc466",
+        "inputs": {
+          "control.py": "5ba28820438a70072a5450b7abe048dc1d8607b9d56297b280a7104fce432e33"
+        },
+        "label": "repeated",
+        "memory": "4Gi",
+        "parts": [
+          "solver.gz.part000",
+          "solver.gz.part001"
+        ],
+        "ranks": 1,
+        "revision": "fba4c68f56250ed983bc127eef0d7c205d103b35"
+      },
+      "plan_sha256": "03b6b359ddbc2b3e2e4707c395ad919fb954f7520ca95470755fbf179a6c01b9",
+      "progress": "0fde672d0fcbcea1f2be5ace59404958715ee3bb0a20af19398f59c3b4c7b3af",
+      "receipt_sha256": "6287800b8116dbe79a576c5d7b8742fc22145725196dbf1e46d310c44291e775",
+      "run": {
+        "ended": "2026-12-30T17:53:54",
+        "name": "om26-stops-03b6b359dd-repeated",
+        "run_number": "1",
+        "started": "2026-12-30T17:53:45",
+        "status": "finished"
+      }
+    },
+    "serial-full": {
+      "commands": [
+        {
+          "argv": [
+            "./solver",
+            "stars-test-uv",
+            "--dense",
+            "4",
+            "0.0100003",
+            "0.2",
+            "box",
+            "0.678",
+            "0.1",
+            "17",
+            "--source-stops",
+            "0.0100001,0.0100002,0.0100003"
+          ],
+          "rejection": null,
+          "status": 0
+        }
+      ],
+      "outputs": {
+        "births.tsv": "93965e02e3b1ced957766a6f00f027785035caa35334883d29ca7cac19b45e58",
+        "history.tsv": "0243fd3aafef4139ffa7e873ef0cf6cf9f60aa1f85c81a05105ea9c11ff9487a",
+        "radiation.txt": "02bc46f634df06e0dcba48e917523e2a0bcc14c83db7a899fd1151e8fc9f1bdf",
+        "restart.bin": "d7726189fa0a7966ab1613bc34d209fe15e976f120509af694e1eeb2b0117d72",
+        "sources.tsv": "5d8e655288100a94c85f9017a2bcd57272c4398b7161a4ca5deed898bec3dfad"
+      },
+      "passed": true,
+      "plan": {
+        "binary": {
+          "gz": "113fa4455b46578812dac6f6a347777fff6e7ecf1269be2bd4e8c090a061b1c9",
+          "raw": "f5b94b1eeb422d2047b8e9fc204c3836f1dd6d09dbc4e1c6e9faa29ee777c2e9"
+        },
+        "build": "b5d31dc8845848fad707f7b45033b29a4536c017423f5c24c914ee96e2ccc466",
+        "inputs": {
+          "control.py": "5ba28820438a70072a5450b7abe048dc1d8607b9d56297b280a7104fce432e33"
+        },
+        "label": "serial-full",
+        "memory": "4Gi",
+        "parts": [
+          "solver.gz.part000",
+          "solver.gz.part001"
+        ],
+        "ranks": 1,
+        "revision": "fba4c68f56250ed983bc127eef0d7c205d103b35"
+      },
+      "plan_sha256": "3a2e93e4db5374c7fd74b43bcc6f9b2719429b9e5e72e47f24752363aeed3ac7",
+      "progress": "e8cb0e2860a5970a34d26406184f6faa2870516235e08bf0972be1bdaa980d99",
+      "receipt_sha256": "7f44c943cc9b6c909167b1e57965021a8aecc35bd605474d6405c9bfdc42dac6",
+      "run": {
+        "ended": "2026-12-30T17:54:00",
+        "name": "om26-stops-3a2e93e4db-serial-full",
+        "run_number": "1",
+        "started": "2026-12-30T17:53:49",
+        "status": "finished"
+      }
+    },
+    "serial-legacy": {
+      "commands": [
+        {
+          "argv": [
+            "./solver",
+            "stars-test-uv",
+            "--dense",
+            "4",
+            "0.0100001",
+            "0.2",
+            "box",
+            "0.678",
+            "0.1",
+            "17"
+          ],
+          "rejection": null,
+          "status": 0
+        },
+        {
+          "argv": [
+            "./solver",
+            "stars-test-uv",
+            "--dense",
+            "4",
+            "0.0100002",
+            "0.2",
+            "box",
+            "0.678",
+            "0.1",
+            "17"
+          ],
+          "rejection": null,
+          "status": 0
+        },
+        {
+          "argv": [
+            "./solver",
+            "stars-test-uv",
+            "--dense",
+            "4",
+            "0.0100003",
+            "0.2",
+            "box",
+            "0.678",
+            "0.1",
+            "17"
+          ],
+          "rejection": null,
+          "status": 0
+        }
+      ],
+      "outputs": {
+        "births.tsv": "93965e02e3b1ced957766a6f00f027785035caa35334883d29ca7cac19b45e58",
+        "history.tsv": "e942bf67602f442448ae6055da2079953a001e5616ec33666c73c025b94cb29f",
+        "radiation.txt": "02bc46f634df06e0dcba48e917523e2a0bcc14c83db7a899fd1151e8fc9f1bdf",
+        "restart.bin": "d7726189fa0a7966ab1613bc34d209fe15e976f120509af694e1eeb2b0117d72",
+        "sources.tsv": "5d8e655288100a94c85f9017a2bcd57272c4398b7161a4ca5deed898bec3dfad"
+      },
+      "passed": true,
+      "plan": {
+        "binary": {
+          "gz": "113fa4455b46578812dac6f6a347777fff6e7ecf1269be2bd4e8c090a061b1c9",
+          "raw": "f5b94b1eeb422d2047b8e9fc204c3836f1dd6d09dbc4e1c6e9faa29ee777c2e9"
+        },
+        "build": "b5d31dc8845848fad707f7b45033b29a4536c017423f5c24c914ee96e2ccc466",
+        "inputs": {
+          "control.py": "5ba28820438a70072a5450b7abe048dc1d8607b9d56297b280a7104fce432e33"
+        },
+        "label": "serial-legacy",
+        "memory": "4Gi",
+        "parts": [
+          "solver.gz.part000",
+          "solver.gz.part001"
+        ],
+        "ranks": 1,
+        "revision": "fba4c68f56250ed983bc127eef0d7c205d103b35"
+      },
+      "plan_sha256": "cb03b0c9627894501f701fb6badf270441606dbc3848c9590b6dfa9364a8f1d2",
+      "progress": "23847d1a3cfb3c5d2f740bf596fe7cb35b5d2a057b08a90523e131791e7bffae",
+      "receipt_sha256": "0a90cde5de206a21780a1c8d0d2f20de17028b893d11731c56c1d8c5e2247049",
+      "run": {
+        "ended": "2026-12-30T17:53:50",
+        "name": "om26-stops-cb03b0c962-serial-legacy",
+        "run_number": "1",
+        "started": "2026-12-30T17:53:41",
+        "status": "finished"
+      }
+    },
+    "serial-resume": {
+      "commands": [
+        {
+          "argv": [
+            "./solver",
+            "stars-test-uv",
+            "--dense",
+            "4",
+            "0.0100001",
+            "0.2",
+            "box",
+            "0.678",
+            "0.1",
+            "17",
+            "--source-stops",
+            "0.0100001,0.0100002,0.0100003"
+          ],
+          "rejection": null,
+          "status": 0
+        },
+        {
+          "argv": [
+            "./solver",
+            "stars-test-uv",
+            "--dense",
+            "4",
+            "0.0100003",
+            "0.2",
+            "box",
+            "0.678",
+            "0.1",
+            "17",
+            "--source-stops",
+            "0.0100001,0.0100002,0.0100003"
+          ],
+          "rejection": null,
+          "status": 0
+        }
+      ],
+      "outputs": {
+        "births.tsv": "93965e02e3b1ced957766a6f00f027785035caa35334883d29ca7cac19b45e58",
+        "history.tsv": "e942bf67602f442448ae6055da2079953a001e5616ec33666c73c025b94cb29f",
+        "radiation.txt": "02bc46f634df06e0dcba48e917523e2a0bcc14c83db7a899fd1151e8fc9f1bdf",
+        "restart.bin": "d7726189fa0a7966ab1613bc34d209fe15e976f120509af694e1eeb2b0117d72",
+        "sources.tsv": "5d8e655288100a94c85f9017a2bcd57272c4398b7161a4ca5deed898bec3dfad"
+      },
+      "passed": true,
+      "plan": {
+        "binary": {
+          "gz": "113fa4455b46578812dac6f6a347777fff6e7ecf1269be2bd4e8c090a061b1c9",
+          "raw": "f5b94b1eeb422d2047b8e9fc204c3836f1dd6d09dbc4e1c6e9faa29ee777c2e9"
+        },
+        "build": "b5d31dc8845848fad707f7b45033b29a4536c017423f5c24c914ee96e2ccc466",
+        "inputs": {
+          "control.py": "5ba28820438a70072a5450b7abe048dc1d8607b9d56297b280a7104fce432e33"
+        },
+        "label": "serial-resume",
+        "memory": "4Gi",
+        "parts": [
+          "solver.gz.part000",
+          "solver.gz.part001"
+        ],
+        "ranks": 1,
+        "revision": "fba4c68f56250ed983bc127eef0d7c205d103b35"
+      },
+      "plan_sha256": "5086bf49103ad689ae89b27b6bf959484f55258584278b555b3a57592a5694cb",
+      "progress": "07c1415be36de48c38c13b953c6a471663d89c27cb88dc336d2cf060fa1ad57f",
+      "receipt_sha256": "23fd8860b74d01db79c43117a44cee988f376cdb116c840755e70f5eb0c2c356",
+      "run": {
+        "ended": "2026-12-30T17:53:49",
+        "name": "om26-stops-5086bf4910-serial-resume",
+        "run_number": "1",
+        "started": "2026-12-30T17:53:43",
+        "status": "finished"
+      }
+    },
+    "start": {
+      "commands": [
+        {
+          "argv": [
+            "./solver",
+            "stars-test-uv",
+            "--dense",
+            "4",
+            "0.0100003",
+            "0.2",
+            "box",
+            "0.678",
+            "0.1",
+            "17",
+            "--source-stops",
+            "0.01,0.0100003"
+          ],
+          "rejection": "source stops must follow",
+          "status": 1
+        }
+      ],
+      "passed": true,
+      "plan": {
+        "binary": {
+          "gz": "113fa4455b46578812dac6f6a347777fff6e7ecf1269be2bd4e8c090a061b1c9",
+          "raw": "f5b94b1eeb422d2047b8e9fc204c3836f1dd6d09dbc4e1c6e9faa29ee777c2e9"
+        },
+        "build": "b5d31dc8845848fad707f7b45033b29a4536c017423f5c24c914ee96e2ccc466",
+        "inputs": {
+          "control.py": "5ba28820438a70072a5450b7abe048dc1d8607b9d56297b280a7104fce432e33"
+        },
+        "label": "start",
+        "memory": "4Gi",
+        "parts": [
+          "solver.gz.part000",
+          "solver.gz.part001"
+        ],
+        "ranks": 1,
+        "revision": "fba4c68f56250ed983bc127eef0d7c205d103b35"
+      },
+      "plan_sha256": "c4710977247de01c148681665be2a8b93058cf099c7ca55507b212872180c030",
+      "progress": "9c7838ba4bb91b3afded984d9413083c46a932a25df85b1cd2f2d7d6530ea4ba",
+      "receipt_sha256": "ae843e0dbbf7e55344e0bfe1c865a771cb5c7080b672805b0fa21626b937cfd0",
+      "run": {
+        "ended": "2026-12-30T17:54:04",
+        "name": "om26-stops-c471097724-start",
+        "run_number": "1",
+        "started": "2026-12-30T17:53:58",
+        "status": "finished"
+      }
+    },
+    "syntax": {
+      "commands": [
+        {
+          "argv": [
+            "./solver",
+            "stars-test-uv",
+            "--dense",
+            "4",
+            "0.0100003",
+            "0.2",
+            "box",
+            "0.678",
+            "0.1",
+            "17",
+            "--source-stops",
+            "x,0.0100003"
+          ],
+          "rejection": "invalid source stop",
+          "status": 1
+        }
+      ],
+      "passed": true,
+      "plan": {
+        "binary": {
+          "gz": "113fa4455b46578812dac6f6a347777fff6e7ecf1269be2bd4e8c090a061b1c9",
+          "raw": "f5b94b1eeb422d2047b8e9fc204c3836f1dd6d09dbc4e1c6e9faa29ee777c2e9"
+        },
+        "build": "b5d31dc8845848fad707f7b45033b29a4536c017423f5c24c914ee96e2ccc466",
+        "inputs": {
+          "control.py": "5ba28820438a70072a5450b7abe048dc1d8607b9d56297b280a7104fce432e33"
+        },
+        "label": "syntax",
+        "memory": "4Gi",
+        "parts": [
+          "solver.gz.part000",
+          "solver.gz.part001"
+        ],
+        "ranks": 1,
+        "revision": "fba4c68f56250ed983bc127eef0d7c205d103b35"
+      },
+      "plan_sha256": "e476b3839ed1d499e14ec62e34eea2681b47b38ad1131a43c31519b71eba87da",
+      "progress": "b9773ff0ba4b1b64b6f6604ccbfcc02e014beca2c67b261459aae05887dff1d7",
+      "receipt_sha256": "e8d46d93e796249e23d7527e55db48aace49a038516991eb9a1a260a1349b7fc",
+      "run": {
+        "ended": "2026-12-30T17:54:10",
+        "name": "om26-stops-e476b3839e-syntax",
+        "run_number": "1",
+        "started": "2026-12-30T17:54:00",
+        "status": "finished"
+      }
+    },
+    "tampered": {
+      "commands": [
+        {
+          "argv": [
+            "mpiexec",
+            "-launcher",
+            "fork",
+            "-iface",
+            "lo",
+            "-n",
+            "2",
+            "./solver",
+            "stars-test-uv",
+            "--dense",
+            "4",
+            "0.0100001",
+            "0.2",
+            "box",
+            "0.678",
+            "0.1",
+            "17",
+            "--particle-blocks",
+            "0.001",
+            "8",
+            "--wind-fraction",
+            "0.25",
+            "--wind-loading",
+            "2",
+            "--source-stops",
+            "0.0100001,0.0100002,0.0100003"
+          ],
+          "rejection": null,
+          "status": 0
+        },
+        {
+          "argv": [
+            "mpiexec",
+            "-launcher",
+            "fork",
+            "-iface",
+            "lo",
+            "-n",
+            "2",
+            "./solver",
+            "stars-test-uv",
+            "--dense",
+            "4",
+            "0.0100003",
+            "0.2",
+            "box",
+            "0.678",
+            "0.1",
+            "17",
+            "--particle-blocks",
+            "0.001",
+            "8",
+            "--wind-fraction",
+            "0.25",
+            "--wind-loading",
+            "2",
+            "--source-stops",
+            "0.0100001,0.0100002,0.0100003"
+          ],
+          "rejection": "source-stops receipt mismatch",
+          "status": 1
+        }
+      ],
+      "passed": true,
+      "plan": {
+        "binary": {
+          "gz": "0d7de03edbb3d9f31ea1fb510c392e679252643ab70faefe256e3d323fb02d32",
+          "raw": "9e1d68f74e8559e74e9cdbc741127349aba02203f28e2ccd1beaca19f837becf"
+        },
+        "build": "9465f165fe823d2e1804af4007ca601aaff244ebbcd26cba7e9937200794c223",
+        "inputs": {
+          "control.py": "5ba28820438a70072a5450b7abe048dc1d8607b9d56297b280a7104fce432e33",
+          "mpi_runtime.py": "5f0df32083a16b12851275ae2e6c2d7715bbf8030edefca53e2f2daeea30c527"
+        },
+        "label": "tampered",
+        "memory": "4Gi",
+        "parts": [
+          "solver.gz.part000",
+          "solver.gz.part001"
+        ],
+        "ranks": 2,
+        "revision": "fba4c68f56250ed983bc127eef0d7c205d103b35",
+        "wheels": {
+          "libclang": [
+            "https://files.pythonhosted.org/packages/1d/fc/716c1e62e512ef1c160e7984a73a5fc7df45166f2ff3f254e71c58076f7c/libclang-18.1.1-py2.py3-none-manylinux2010_x86_64.whl",
+            "c533091d8a3bbf7460a00cb6c1a71da93bffe148f172c7d03b1c31fbf8aa2a0b"
+          ],
+          "mpich": [
+            "https://files.pythonhosted.org/packages/37/08/1db028ca5a84ce9413c7ff6d9cf7f55b9b2d9aa2fe7caaa40a8ef20edc15/mpich-5.0.3-py3-none-manylinux_2_28_x86_64.whl",
+            "6d92a4fc3783b23b661edb0237da274bf7818287c81cde6a24184113d6278b1c"
+          ]
+        }
+      },
+      "plan_sha256": "c3e9117923b59c1f35c6d786321dbcef1422902a2d24069fbea69ccc90af9ebb",
+      "progress": "c3fe32cafe3483b16b98405de676f7d0c840ce3397ec5897843b4d88395cc030",
+      "receipt_sha256": "a05a0ad93f80f99b922ec7fb5e96384ce1d7da562848a1e0a345f9ea7cf9d9b2",
+      "run": {
+        "ended": "2026-12-30T17:56:27",
+        "name": "om26-stops-c3e9117923-tampered",
+        "run_number": "1",
+        "started": "2026-12-30T17:56:18",
+        "status": "finished"
+      }
+    }
+  }
+}

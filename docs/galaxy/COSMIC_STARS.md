@@ -48,6 +48,24 @@ an imposed discontinuous UV switch. The hot carbon experiment covers
 fully stripped C-12 at 2 × 10⁷ to 10⁸ K with zero UV. Metal-line cooling,
 shielding and a physical UV volume remain open [C3 tasks](https://github.com/arm2arm/openmhd-rs-/milestone/2).
 
+## Compare histories at common times
+
+The serial and MPI examples accept `--source-stops A1,A2,...` with
+the stellar modes. For example, a continuation from a = 0.2 with
+`--source-stops 0.201,0.202,0.205` and end 0.205 must visit all three
+times. Use increasing scale factors above the starting epoch and at
+most one. To restart at an earlier boundary, end the first invocation
+there and pass the same full list both times. Keep `source-stops.txt`
+beside the other run receipts. The driver checks this file before
+appending history.
+
+The stops cap the ordinary step and trigger box diagnostics. They do
+not add a checkpoint at every stop. Gravity, UV changes, sink seeding
+and gas stability can require extra steps. Compare the actual `a` and
+`dt_s` columns in `sources.tsv` before treating two runs as matched.
+The [driver checks](../../benchmarks/cosmology/ultraviolet/paired/continuous/README.md)
+record the full-file discrepancy in the elapsed wall-time column.
+
 ## Measure completed source runs
 
 The [formation history](../../benchmarks/cosmology/formation-history/README.md)
