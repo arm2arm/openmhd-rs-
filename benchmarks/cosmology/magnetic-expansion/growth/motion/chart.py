@@ -15,7 +15,8 @@ BOUND = "#aa4815"
 
 def chart(results):
     profiles = [name for name in PROFILES if name in results]
-    labels = {"linear": "Limited linear", "compact": "Compact HLLD", "product": "Product HLLD"}
+    labels = {"linear": "Limited linear", "compact": "Compact HLLD", "product": "Product HLLD",
+              "half": "Product, ε = 1/32"}
     height = 292+154*len(profiles)
     elements = [f'<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="{height}" '
                 f'viewBox="0 0 1040 {height}" role="img" aria-labelledby="heading desc">',

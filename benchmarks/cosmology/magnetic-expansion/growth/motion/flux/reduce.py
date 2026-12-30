@@ -88,7 +88,7 @@ def report(profile):
     root = HERE.parent if profile == "linear" else HERE.parent/profile
     archive = json.loads((root/"rows/provenance.json").read_bytes(), object_pairs_hook=m.j.unique)
     require(archive.get("profile", "linear") == profile and
-            archive["through"] == ("n16" if profile == "product" else "n8"), "study identity")
+            archive["through"] == ("n16" if profile in ("product", "half") else "n8"), "study identity")
     measured = m.summary(m.review(root/"rows"))
     report = json.dumps(measured, sort_keys=True, indent=2, allow_nan=False)+"\n"
     require(report.encode() == (root/"results.json").read_bytes(), "growth comparison")
@@ -104,5 +104,5 @@ def report(profile):
 
 if __name__ == "__main__":
     n = preflight()
-    data = {k: report(k) for k in m.PROFILES}
+    data = {k: report(k) for k in ("linear", "compact", "product")}
     print(json.dumps(dict(controls=n, profiles=data), sort_keys=True, indent=2, allow_nan=False))

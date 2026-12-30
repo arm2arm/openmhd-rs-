@@ -14,7 +14,8 @@ import growth as g
 from growth import j, require, vector, GAS, GUIDE, GAMMA, DM, BUDGET, START
 
 PROFILES = {"linear": ("fixed-linear", "planes"), "compact": ("fixed-compact", "planes-compact"),
-            "product": ("fixed-product", "planes-product")}
+            "product": ("fixed-product", "planes-product"),
+            "half": ("fixed-product-e32", "planes-product-e32")}
 GRIDS = {name: "EXPANDING_"+name.replace("-", "_").upper()+"_V1"
          for pair in PROFILES.values() for name in pair}
 
