@@ -1,5 +1,7 @@
 # Running the validation studies on REANA
 
+<a id="current-execution-policy-2026-11-11"></a>
+
 ## Current execution policy, 2026-12-30
 
 The laptop handles edits, source selection, small uploads, submission,
