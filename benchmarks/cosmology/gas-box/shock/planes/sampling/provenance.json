@@ -1,0 +1,216 @@
+{
+ "runs": {
+  "c2b29projecta-constant": {
+   "args": [
+    "python3",
+    "-B",
+    "test_restrict.py",
+    "Restriction.test_constant",
+    "-v"
+   ],
+   "command_sha256": "5a8f57aa3d1cfd5fa92e9e4e0da6093889874558530aada9b60c47f753f7c34c",
+   "cpu": 1,
+   "end": "Tue Dec 29 11:54:38 PM UTC 2026",
+   "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+   "inputs": {
+    "profile.py": "86898e56db6ab03b5846bac9129c75d4b3ae8995c91737cf1170319738cbcfb4",
+    "reference.py": "db0efd5ac08c4154020436b789c7803ded7fb23ad03491efd8af3f95d3a12359",
+    "restrict.py": "b9f4c8c8a5b8037bfdda568a7f9d09e9c0f0669f891490e9dcdf96dc10176557",
+    "test_restrict.py": "91b0ceb88eb3d07b538a9c7b51a34e8d78e1a8a9dd0ac40ea84715b7159223af"
+   },
+   "memory": "2Gi",
+   "name": "om26-c2b29projecta-constant.1",
+   "output_sha256": "16d899fd1ca5dafd2ba81af7c4777c5d9289ba4c94dc80de4afee3ecf68037ea",
+   "receipt_sha256": "14af3119b542aebde36be7ef73f0013be5430a56b0b9cfee2a6a0b34c5d95ee3",
+   "resources": [
+    "x86_64",
+    "1",
+    "max 100000",
+    "2147483648"
+   ],
+   "return_code": 0,
+   "revision": "665fb33d2241e5a2093112be3e7700839c9ed642",
+   "start": "Tue Dec 29 11:54:38 PM UTC 2026",
+   "threads": 1
+  },
+  "c2b29projecta-front": {
+   "args": [
+    "python3",
+    "-B",
+    "test_restrict.py",
+    "Restriction.test_front",
+    "-v"
+   ],
+   "command_sha256": "fc87f7733bd9074b83783430f1fa1f9f8041222bcbeb5e130d0151cc745407a5",
+   "cpu": 1,
+   "end": "Tue Dec 29 11:54:40 PM UTC 2026",
+   "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+   "inputs": {
+    "profile.py": "86898e56db6ab03b5846bac9129c75d4b3ae8995c91737cf1170319738cbcfb4",
+    "reference.py": "db0efd5ac08c4154020436b789c7803ded7fb23ad03491efd8af3f95d3a12359",
+    "restrict.py": "b9f4c8c8a5b8037bfdda568a7f9d09e9c0f0669f891490e9dcdf96dc10176557",
+    "test_restrict.py": "91b0ceb88eb3d07b538a9c7b51a34e8d78e1a8a9dd0ac40ea84715b7159223af"
+   },
+   "memory": "2Gi",
+   "name": "om26-c2b29projecta-front.1",
+   "output_sha256": "1cdbd7068e16003daa3896578b21ce022c5ac335bf371dc11320446d99d214ba",
+   "receipt_sha256": "d963632112a1e8f000526d35cf609fcfb1ac810a9cef4f44011b9284a7ff89c3",
+   "resources": [
+    "x86_64",
+    "1",
+    "max 100000",
+    "2147483648"
+   ],
+   "return_code": 0,
+   "revision": "665fb33d2241e5a2093112be3e7700839c9ed642",
+   "start": "Tue Dec 29 11:54:39 PM UTC 2026",
+   "threads": 1
+  },
+  "c2b29projecta-pulse": {
+   "args": [
+    "python3",
+    "-B",
+    "test_restrict.py",
+    "Restriction.test_pulse",
+    "-v"
+   ],
+   "command_sha256": "1246a48e8dc8e67d643720b764162e1d825930bbfa1102545f2ff76a49d0e5cd",
+   "cpu": 1,
+   "end": "Tue Dec 29 11:54:36 PM UTC 2026",
+   "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+   "inputs": {
+    "profile.py": "86898e56db6ab03b5846bac9129c75d4b3ae8995c91737cf1170319738cbcfb4",
+    "reference.py": "db0efd5ac08c4154020436b789c7803ded7fb23ad03491efd8af3f95d3a12359",
+    "restrict.py": "b9f4c8c8a5b8037bfdda568a7f9d09e9c0f0669f891490e9dcdf96dc10176557",
+    "test_restrict.py": "91b0ceb88eb3d07b538a9c7b51a34e8d78e1a8a9dd0ac40ea84715b7159223af"
+   },
+   "memory": "2Gi",
+   "name": "om26-c2b29projecta-pulse.1",
+   "output_sha256": "8c899b14ee20c4c0b33b1435af674921163bcacb33a72663928cefe77a439212",
+   "receipt_sha256": "8887471df3fd1412fc6b0cd632de078e09614d9a6b43499ba928ef4ece93907a",
+   "resources": [
+    "x86_64",
+    "1",
+    "max 100000",
+    "2147483648"
+   ],
+   "return_code": 0,
+   "revision": "665fb33d2241e5a2093112be3e7700839c9ed642",
+   "start": "Tue Dec 29 11:54:35 PM UTC 2026",
+   "threads": 1
+  },
+  "c2b29sample2048a-capture": {
+   "args": [
+    "timeout",
+    "1800",
+    "python3",
+    "-B",
+    "capture.py",
+    "2048"
+   ],
+   "command_sha256": "412351d13682d67adf38ba23ff913c4de65f681c72f2ec64379185495b2d3da7",
+   "cpu": 1,
+   "end": "Tue Dec 29 11:54:22 PM UTC 2026",
+   "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+   "inputs": {
+    "capture.py": "5276a9a94ed824b26586658f1d52f91bf99ca4e119c5479e3df9d4f37cffa21c",
+    "profile.py": "86898e56db6ab03b5846bac9129c75d4b3ae8995c91737cf1170319738cbcfb4",
+    "reference-2048.json": "7d4e742b192d2c72e5a636467346c348871ebb16609a5f20749e664cfccbd52d",
+    "reference.py": "db0efd5ac08c4154020436b789c7803ded7fb23ad03491efd8af3f95d3a12359"
+   },
+   "memory": "2Gi",
+   "name": "om26-c2b29sample2048a-capture.1",
+   "output_sha256": "068fe44afc48534c85a35c5a132c54a08e6821550a36ba030a6a13a5c4744d56",
+   "receipt_sha256": "9da553307aa06d59966f87926074efc26a9392d31f2b7e19c241e6e3ed962736",
+   "resources": [
+    "x86_64",
+    "1",
+    "max 100000",
+    "2147483648"
+   ],
+   "return_code": 0,
+   "revision": "311d902181c68985147a5d91d30d670c34c84229",
+   "start": "Tue Dec 29 11:53:50 PM UTC 2026",
+   "threads": 1
+  },
+  "c2b29sample32a-capture": {
+   "args": [
+    "timeout",
+    "1800",
+    "python3",
+    "-B",
+    "capture.py",
+    "32"
+   ],
+   "command_sha256": "b47411e2c14d919c3dc75dc005244f22e09c7aae3de9afef7f8d8b4cd3d784e3",
+   "cpu": 1,
+   "end": "Tue Dec 29 11:53:17 PM UTC 2026",
+   "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+   "inputs": {
+    "capture.py": "5276a9a94ed824b26586658f1d52f91bf99ca4e119c5479e3df9d4f37cffa21c",
+    "profile.py": "86898e56db6ab03b5846bac9129c75d4b3ae8995c91737cf1170319738cbcfb4",
+    "reference-32.json": "c7d1fc3ba9b9846b8bc608cb72c7901557a4387bf9ecd253c81753d139cec86f",
+    "reference.py": "db0efd5ac08c4154020436b789c7803ded7fb23ad03491efd8af3f95d3a12359"
+   },
+   "memory": "2Gi",
+   "name": "om26-c2b29sample32a-capture.1",
+   "output_sha256": "6c57559ddfd8445d6206a3bbdc6df09c2b56083ac35ffa68416512c44a4aa62e",
+   "receipt_sha256": "8e774ef2dbcbd4456673e200d496fb2b61476584963f6a057a4d350ee103f228",
+   "resources": [
+    "x86_64",
+    "1",
+    "max 100000",
+    "2147483648"
+   ],
+   "return_code": 0,
+   "revision": "311d902181c68985147a5d91d30d670c34c84229",
+   "start": "Tue Dec 29 11:53:17 PM UTC 2026",
+   "threads": 1
+  },
+  "c2b29sample4096a-capture": {
+   "args": [
+    "timeout",
+    "1800",
+    "python3",
+    "-B",
+    "capture.py",
+    "4096"
+   ],
+   "command_sha256": "8b0adc475f433b9d5dc5d18d20d12e1ce6197c9ff3f7cde88b1bebb62fcca380",
+   "cpu": 1,
+   "end": "Tue Dec 29 11:55:36 PM UTC 2026",
+   "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+   "inputs": {
+    "capture.py": "5276a9a94ed824b26586658f1d52f91bf99ca4e119c5479e3df9d4f37cffa21c",
+    "profile.py": "86898e56db6ab03b5846bac9129c75d4b3ae8995c91737cf1170319738cbcfb4",
+    "reference-4096.json": "e1fe3a137d9887a236c4663c91d426d934241f32a75572b21965ab12cb6eef02",
+    "reference.py": "db0efd5ac08c4154020436b789c7803ded7fb23ad03491efd8af3f95d3a12359"
+   },
+   "memory": "2Gi",
+   "name": "om26-c2b29sample4096a-capture.1",
+   "output_sha256": "c6ab9c523ffe507b942ddbfe57c1e3dcdd6502c1e285c24dfc727aa1c83e209e",
+   "receipt_sha256": "41487ce4d351022cacd347e325ea25dc942bcc2dfc3033b06219c1cc658e7ce9",
+   "resources": [
+    "x86_64",
+    "1",
+    "max 100000",
+    "2147483648"
+   ],
+   "return_code": 0,
+   "revision": "311d902181c68985147a5d91d30d670c34c84229",
+   "start": "Tue Dec 29 11:53:48 PM UTC 2026",
+   "threads": 1
+  }
+ },
+ "states": {
+  "gas-2048-1.20.npz": "880da530dfaf9d1164b29edcab9cc4c005af382bc1f77c57fe74b75c3003bc62",
+  "gas-2048-1.35.npz": "ee6daefd21b64a5f87a710108d1a60808f7d2b6c5ff97a0d509688b3f67998e0",
+  "gas-2048-1.50.npz": "423c63d3c1a9e1c8b985c6cd09b75d31265c088dca911048fae424700a8f6c99",
+  "gas-32-1.20.npz": "1e8b5aabe4e38df635556b224c35bd70021ff7e76f79f99c3b2edc288cf03c0c",
+  "gas-32-1.35.npz": "c804ebf36cf55c79d7b3df40295bd36e583a53f5f71baf388ad2c05b9bf1c2d4",
+  "gas-32-1.50.npz": "16d0a984ece65e072de7c17b1e0656bd429e9e14101d6b8db1628c75f962a859",
+  "gas-4096-1.20.npz": "18047d7576f68ec0a259c7fe857e9475f81a3d2b5343a5444f74bb4f9ba7e79a",
+  "gas-4096-1.35.npz": "c32fad468c7c48ddc09af2e4af1965b4bfe81624162e89d5f97d968d9dff27ec",
+  "gas-4096-1.50.npz": "256a3890a3578c8119d1eafcbd35f72f128d2668be30ab2028897bbc3d2a3d43"
+ }
+}
