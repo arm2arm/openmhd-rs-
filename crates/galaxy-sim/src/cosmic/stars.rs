@@ -487,8 +487,27 @@ impl Universe {
         }
         let mut changed = false;
         if let Some(model) = &mut sources.k08 {
-            changed =
-                model.advance(&mut self.gas, &sources.stars, config, a, seconds, seed_site)?;
+            changed = if self.divided.is_some() {
+                let first = model.hole.is_none();
+                let changed = model.advance_divided(
+                    &mut self.gas,
+                    &sources.stars,
+                    config,
+                    a,
+                    seconds,
+                    seed_site,
+                )?;
+                if first && model.hole.is_some() {
+                    if !changed {
+                        return Err(CosmicError::BlackHole("seed assembly received no gas"));
+                    }
+                    // Rank zero now has one more row even if no stars formed.
+                    self.loads.clear();
+                }
+                changed
+            } else {
+                model.advance(&mut self.gas, &sources.stars, config, a, seconds, seed_site)?
+            };
         }
         if budget.drawn > 0.0 || changed {
             // Births and sink transfers both change the discrete pair energy.

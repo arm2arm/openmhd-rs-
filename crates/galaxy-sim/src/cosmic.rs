@@ -10,7 +10,8 @@
 //!
 //! [`Universe::enable_stars`] adds the opt-in single-process G3 source.
 //! [`Universe::enable_divided_stars`] adds thermal-only G3 to a divided box.
-//! [`Universe::enable_k08`] adds one gas-funded central black hole to that box.
+//! [`Universe::enable_k08`] and [`Universe::enable_divided_k08`] add
+//! one gas-funded central black hole on their respective layouts.
 //! See `docs/galaxy/COSMIC_STARS.md` for units, splitting and restart.
 
 use crate::{
@@ -158,7 +159,8 @@ pub struct Universe {
     potential: f64,
     /// Scale factor for which `potential` was found.
     weighed: f64,
-    /// For each row of `pull`, the rank that found it and the work it took.
+    /// For each owned gravity row, the rank that found it and the work it took.
+    /// The replicated hole contributes one work entry on rank zero only.
     loads: Vec<(usize, f64)>,
     /// The number of all particles of dark matter, if the processes divide the box.
     /// Each then holds those of [`range`].
@@ -334,7 +336,11 @@ impl Universe {
         let (cells, own) = (gas.count(), gas.own());
         let mine = range(rank, size, dark);
         let stars = self.stars();
-        let all = cells + dark + self.sources().map_or(0, StellarSources::star_count);
+        // The hole is integrated identically on every rank. Rank zero
+        // alone supplies its mass to gravity, after the last live star.
+        let hole = self.black_hole();
+        let hole_name = cells + dark + self.sources().map_or(0, StellarSources::star_count);
+        let all = hole_name + usize::from(hole.is_some());
         let matter = |k: usize| -> Result<ComovingParticle, String> {
             let (name, mass, position) = match k.checked_sub(own.len()) {
                 None => {
@@ -345,6 +351,10 @@ impl Universe {
                     let p = &self.dark[k];
                     (cells + mine.start + k, p.mass, p.position)
                 }
+                Some(k) if k == self.dark.len() + stars.len() => {
+                    let p = hole.ok_or("missing sink for the final gravity row")?;
+                    (hole_name, p.mass, p.position)
+                }
                 Some(k) => {
                     let p = &stars[k - self.dark.len()];
                     (p.id.entity().counter() as usize, p.mass, p.position)
@@ -353,7 +363,8 @@ impl Universe {
             let id = ParticleId::new(EntityId::new(0, name as u64));
             ComovingParticle::from_canonical_momentum(id, mass, position, [0.0; 3]).map_err(failed)
         };
-        let count = own.len() + self.dark.len() + stars.len();
+        let count =
+            own.len() + self.dark.len() + stars.len() + usize::from(rank == 0 && hole.is_some());
         let matter: Result<Vec<_>, _> = (0..count).into_par_iter().map(matter).collect();
         if !peers::agree(matter.is_ok()) {
             return Err(matter.err().unwrap_or("another process failed".into()));
@@ -404,6 +415,7 @@ impl Universe {
                 None => part.bounds().partition_point(|&first| first <= name) - 1,
                 // The inverse of `range`.
                 Some(k) if k < dark => ((k + 1) * size - 1) / dark,
+                Some(_) if name == hole_name => 0,
                 // Round-robin by global birth order. Old stars never migrate.
                 Some(k) => (k - dark) % size,
             };
@@ -423,6 +435,9 @@ impl Universe {
                 let place = match name.checked_sub(cells) {
                     None => name.checked_sub(part.bounds()[rank]),
                     Some(k) if k < dark => mine.contains(&k).then(|| own.len() + k - mine.start),
+                    Some(_) if name == hole_name => {
+                        (rank == 0 && hole.is_some()).then(|| count - 1)
+                    }
                     Some(k) => ((k - dark) % size == rank)
                         .then(|| own.len() + self.dark.len() + (k - dark) / size),
                 };
@@ -436,6 +451,12 @@ impl Universe {
         }
         if !peers::agree(found == count) {
             return Err("the ranks lost particles".into());
+        }
+        if hole.is_some() {
+            if rank != 0 {
+                pull.push([0.0; 3]);
+            }
+            layout.broadcast_row(0, pull.last_mut().expect("the sink follows the stars"));
         }
         let mut seed_site = None;
         let potential = if weigh {
@@ -632,6 +653,11 @@ impl Universe {
         Ok(())
     }
 
+    fn owned_hole(&self) -> Option<&BlackHole> {
+        self.black_hole()
+            .filter(|_| self.divided.is_none() || current().is_some_and(|p| p.rank() == 0))
+    }
+
     /// Thermal, owed and kinetic energy now. The potential energy is that of the
     /// last [`Universe::weigh`].
     pub fn energy(&self) -> Energy {
@@ -655,7 +681,7 @@ impl Universe {
                 .iter()
                 .map(|p| (p.mass, p.velocity))
                 .chain(self.stars().iter().map(|p| (p.mass, p.velocity)))
-                .chain(self.black_hole().map(|p| (p.mass, p.velocity)));
+                .chain(self.owned_hole().map(|p| (p.mass, p.velocity)));
             let parts = parts.map(|(mass, v)| 0.5 * mass * dot(v, v));
             [parts.fold(sum, |sum, part| sum + part)]
         });
@@ -689,7 +715,7 @@ impl Universe {
         let [x, y, z, size] = self.sum(sums, |sums| {
             let dark = self.dark.iter().map(|p| scale(p.mass, p.velocity));
             let stars = self.stars().iter().map(|p| scale(p.mass, p.velocity));
-            let hole = self.black_hole().map(|p| scale(p.mass, p.velocity));
+            let hole = self.owned_hole().map(|p| scale(p.mass, p.velocity));
             dark.chain(stars).chain(hole).fold(sums, add)
         });
         ([x, y, z], size)
@@ -721,6 +747,7 @@ impl Universe {
     }
 
     /// Accelerations g of the own cells, then dark matter, stars and any hole.
+    /// The final hole acceleration is the same on every participating rank.
     pub fn pull(&self) -> &[Vec3] {
         &self.pull
     }
