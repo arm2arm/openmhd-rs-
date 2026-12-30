@@ -320,6 +320,10 @@ impl ParticleMesh {
         self.side
     }
 
+    pub(crate) fn uses_tsc(&self) -> bool {
+        matches!(self.assignment, Assignment::Tsc)
+    }
+
     pub(crate) fn short_kernel(&self) -> Option<crate::split::ShortRangeKernel> {
         self.split.as_ref().map(|split| split.kernel)
     }

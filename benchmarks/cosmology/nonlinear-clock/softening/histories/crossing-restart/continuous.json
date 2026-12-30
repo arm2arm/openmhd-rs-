@@ -1,0 +1,210 @@
+{
+  "s1-full": {
+    "args": [
+      "timeout",
+      "960",
+      "python3",
+      "-B",
+      "measure_restart.py"
+    ],
+    "command_sha256": "46e8c1e911ebce55116af61a1f564c273cf2caf6abe9236e88e5cd4cb343b555",
+    "cpu": 8,
+    "end": "Wed Dec 30 12:57:58 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "adaptive_run.py": "2122162ef485a5c54595c47ae26e63500ee7289d747dbffc4418f05794606ff9",
+      "measure_restart.py": "df406ce3d3193208fd415cb82262529b52aa899502f2689e79904dab805bc05a",
+      "packed.bin": "7a2e19b2cab96c7be4b61d79fbfbe5409b20b049dfd1a08e698ef1ec39efc5e2",
+      "packet.py": "db4b459598d185a41bb54d3c2e98e7b10ed97557b3921f8d2590966b390c0385",
+      "plan.json": "5cfabe8cf857a5815ce342e41a5e6f48ed6c44bb4bcb0214675e80945f2ff50b",
+      "solver": "04dc07f8945334ba518e0bae2848ba477ea43255826fda8e7b29fb4de3a024dc"
+    },
+    "memory": "20Gi",
+    "name": "om26-rstbbf73f25fs1full-trace.1",
+    "output_sha256": "13031a58960c298eed103d267e27d29b7f5706cfa7d9e368d7a50faf1dd9639e",
+    "plan": {
+      "command": [
+        "./solver",
+        "--threads",
+        "8",
+        "--gaussian-split-tsc",
+        "0.02",
+        "--block-step",
+        "0.00125",
+        "12",
+        "--delay-crossings",
+        "--save-clock",
+        "--trace-ids",
+        "872,1612,1613,1868,5580,9998,10125,13223,17803,21900,30033,234470,242471,242791,246563,246757,247015,250983,259723",
+        "initial.csv",
+        "100",
+        "512",
+        "0.308",
+        "100",
+        "43.0187083681447",
+        "0.3535533905932738",
+        "0.00125",
+        "epochs",
+        "native"
+      ],
+      "expected_logs": {
+        "block_impulses.csv": "230822100b62877c911fb8fc184347e9269361c688f4f87979b03fc970a62be2",
+        "block_timesteps.csv": "58e8d3394c9ea4dff76f0a54b5da183853870a721a501640d5ea78581cc88082",
+        "block_trace.csv": "f028ea5ecd589f79193b5a300330413c05ed7ea200d8c9d2952bb800854b2579",
+        "crossings.csv": "78fc2702f230d55ecf6189b15f3fc599a68f57f7b3db7c907db3ffe44bcb5f33"
+      },
+      "initial": "10f380d48e859242c86e6052ab5b476d9aa579945179d5771ec7fbfe7c04f67f",
+      "key": "s1-full",
+      "originals": {
+        "configuration.txt": "ccbca91c9e29c40efdda8409475d036e5cbdc4622b9d4ef83770fc5a88d7e977",
+        "particles-0000.csv": "10f380d48e859242c86e6052ab5b476d9aa579945179d5771ec7fbfe7c04f67f",
+        "particles-0001.csv": "8a50057e86e3b63b30054039b10527aa5226b365be74fd5f1cf948837642a5fa",
+        "particles-0002.csv": "7bccc0d1d7880eeceb5a7ae8dbfdc4f651664c14ed148f39fd4a97d96977a17a"
+      },
+      "packed": "7a2e19b2cab96c7be4b61d79fbfbe5409b20b049dfd1a08e698ef1ec39efc5e2",
+      "packet": "a1-coarse.bin",
+      "scales": [
+        0.3535533905932738,
+        0.3539956086602267,
+        0.35443837984539023,
+        0.3548817048405944,
+        0.3553255843385345
+      ],
+      "selected": [
+        872,
+        1612,
+        1613,
+        1868,
+        5580,
+        9998,
+        10125,
+        13223,
+        17803,
+        21900,
+        30033,
+        234470,
+        242471,
+        242791,
+        246563,
+        246757,
+        247015,
+        250983,
+        259723
+      ]
+    },
+    "progress": "{\"binary\": \"04dc07f8945334ba518e0bae2848ba477ea43255826fda8e7b29fb4de3a024dc\", \"drift\": [1.925282693712439e-18, 2.2138004853470407e-18, 3.0395402900430047e-18, 4.303515530604986e-18], \"files\": {\"block_impulses.csv\": \"c4f0782d8f6c1f34c107a4079a6669fcdd21dda5f1bf846ef6578f07f71536cd\", \"block_timesteps.csv\": \"6ee3f8b12c44b542d241990c1016c2fa1b6d315a6f8bf765f21262f436f12a82\", \"block_trace.csv\": \"2de9553cec48c9d41acf37ac440803a0e5d2f7cb3b24e05d0e09637688053cbe\", \"clock-0001.bin\": \"833ee1cefb58820125aaa66253c3eaf946008e7895be2a19b3817e171bf5fa2f\", \"clock-0002.bin\": \"1b08a1befeca9ffc07837b9334ad185a73cdaf6781e508020707363bc5a3c929\", \"clock-0003.bin\": \"2fa7c23b05dd1bb20e0aef5209fd14c7baf70d817ddb7bb51fbdfbb55c649c11\", \"clock-0004.bin\": \"05357dcc6885874b29b6a1b60d621564cb3dd6898ef9d0d15415a5ed79bcab13\", \"configuration.txt\": \"ccbca91c9e29c40efdda8409475d036e5cbdc4622b9d4ef83770fc5a88d7e977\", \"crossings.csv\": \"40fe15afe05de8c327e7226a787e094ad77cdc74497f90f9df7da4d4fc1b5652\", \"particles-0000.csv\": \"10f380d48e859242c86e6052ab5b476d9aa579945179d5771ec7fbfe7c04f67f\", \"particles-0001.csv\": \"8a50057e86e3b63b30054039b10527aa5226b365be74fd5f1cf948837642a5fa\", \"particles-0002.csv\": \"7bccc0d1d7880eeceb5a7ae8dbfdc4f651664c14ed148f39fd4a97d96977a17a\", \"particles-0003.csv\": \"2b4e812f311e8fc8ced6483751413d551a499d5ad7069766559d2c978095e682\", \"particles-0004.csv\": \"a0c5f39ff7fa80c294aa79cf47799a83cce605e3b128b132cc55fea73e9fabea\", \"snapshots.csv\": \"eae048000d5a036926f183c62994d1719b9b0913478e411775e96895092881ed\"}, \"key\": \"s1-full\", \"peak_kib\": 4486280, \"restart\": \"bd469550c6003e122eac513b5c68812b8db462c4945284b95a3fe9b62a378c03\", \"system_seconds\": 4.215965, \"trace\": \"bd08027ec42cd5cec83d195eb5a48746e778502ef6f336cbb4532a1fb5805d62\", \"user_seconds\": 266.121117, \"wall_seconds\": 53.66785292900022}\n",
+    "receipt": "Wed Dec 30 12:56:55 PM UTC 2026\nx86_64\n1\nmax 100000\n21474836480\n04dc07f8945334ba518e0bae2848ba477ea43255826fda8e7b29fb4de3a024dc  solver\n2122162ef485a5c54595c47ae26e63500ee7289d747dbffc4418f05794606ff9  adaptive_run.py\ndb4b459598d185a41bb54d3c2e98e7b10ed97557b3921f8d2590966b390c0385  packet.py\ndf406ce3d3193208fd415cb82262529b52aa899502f2689e79904dab805bc05a  measure_restart.py\n5cfabe8cf857a5815ce342e41a5e6f48ed6c44bb4bcb0214675e80945f2ff50b  plan.json\n7a2e19b2cab96c7be4b61d79fbfbe5409b20b049dfd1a08e698ef1ec39efc5e2  packed.bin\nWed Dec 30 12:57:58 PM UTC 2026\nstatus 0\n13031a58960c298eed103d267e27d29b7f5706cfa7d9e368d7a50faf1dd9639e  progress\n",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "21474836480"
+    ],
+    "start": "Wed Dec 30 12:56:55 PM UTC 2026",
+    "threads": 8
+  },
+  "s2-full": {
+    "args": [
+      "timeout",
+      "960",
+      "python3",
+      "-B",
+      "measure_restart.py"
+    ],
+    "command_sha256": "182a8b0a283f0fd16eb5e0bc1f9b6694e85b0159e031193169cc133be8d5b0fc",
+    "cpu": 8,
+    "end": "Wed Dec 30 12:58:04 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "adaptive_run.py": "2122162ef485a5c54595c47ae26e63500ee7289d747dbffc4418f05794606ff9",
+      "measure_restart.py": "df406ce3d3193208fd415cb82262529b52aa899502f2689e79904dab805bc05a",
+      "packed.bin": "246065cc13a0696d5342db0a6b5b4525810eeff87f182c8a5a1f35cf6f90298b",
+      "packet.py": "db4b459598d185a41bb54d3c2e98e7b10ed97557b3921f8d2590966b390c0385",
+      "plan.json": "63efb3333f905efcb6322760dd39ba4a7b4beeef7fe085be487909c0ea46a2b3",
+      "solver": "04dc07f8945334ba518e0bae2848ba477ea43255826fda8e7b29fb4de3a024dc"
+    },
+    "memory": "20Gi",
+    "name": "om26-rstbbf73f25fs2full-trace.1",
+    "output_sha256": "d20f8c450a97b31c93ea6c284d371572a1c77014127d53cfb0ab008326c579a8",
+    "plan": {
+      "command": [
+        "./solver",
+        "--threads",
+        "8",
+        "--gaussian-split-tsc",
+        "0.02",
+        "--block-step",
+        "0.00125",
+        "12",
+        "--delay-crossings",
+        "--save-clock",
+        "--trace-ids",
+        "872,1612,1613,1868,5580,9998,10125,13223,17803,21900,30033,234470,242471,242791,246563,246757,247015,250983,259723",
+        "initial.csv",
+        "100",
+        "512",
+        "0.308",
+        "100",
+        "43.0187083681447",
+        "0.5946035575013605",
+        "0.00125",
+        "epochs",
+        "native"
+      ],
+      "expected_logs": {
+        "block_impulses.csv": "3bcf540a88c032f4374f629a81f45d6af6009315dd1696b031797f3dbe767def",
+        "block_timesteps.csv": "56adc9a41c50ad10edb14e15de733ff41506e9567f7431554f1348fd02d00a55",
+        "block_trace.csv": "ad3c715e3ae340d35936a6dbe1e5512d6f544a27c1c9371b500e73508c583920",
+        "crossings.csv": "f0b636999a154dbb4d05a015434ee5636e808a9615605be5a765a8e366933e8c"
+      },
+      "initial": "febd1c7ade4ca25e00e1208285329327401f4e72bf0e86768e25e9c6792568d3",
+      "key": "s2-full",
+      "originals": {
+        "configuration.txt": "ccbca91c9e29c40efdda8409475d036e5cbdc4622b9d4ef83770fc5a88d7e977",
+        "particles-0000.csv": "febd1c7ade4ca25e00e1208285329327401f4e72bf0e86768e25e9c6792568d3",
+        "particles-0001.csv": "3d17f1e9c0192d143f17e34c6d0dedf36e4c9c09447149fdaf802c3821b78836",
+        "particles-0002.csv": "21e44829022db011ecee4c7230c89c9f3202c66d21a72f047235d9dd4a32529b"
+      },
+      "packed": "246065cc13a0696d5342db0a6b5b4525810eeff87f182c8a5a1f35cf6f90298b",
+      "packet": "a2-coarse.bin",
+      "scales": [
+        0.5946035575013605,
+        0.5953472766758828,
+        0.5960919260806461,
+        0.5968375068791651,
+        0.5975840202364101
+      ],
+      "selected": [
+        872,
+        1612,
+        1613,
+        1868,
+        5580,
+        9998,
+        10125,
+        13223,
+        17803,
+        21900,
+        30033,
+        234470,
+        242471,
+        242791,
+        246563,
+        246757,
+        247015,
+        250983,
+        259723
+      ]
+    },
+    "progress": "{\"binary\": \"04dc07f8945334ba518e0bae2848ba477ea43255826fda8e7b29fb4de3a024dc\", \"drift\": [3.0022397661092006e-18, 2.990807095309234e-18, 5.354898157461367e-18, 7.780902575724795e-18], \"files\": {\"block_impulses.csv\": \"284bc7d78e4f0da45a9b9bf94c5a8c34465a7dd8aed6c553cd1a1a246312cf04\", \"block_timesteps.csv\": \"95b9d4a79d9d457aa63257ae93fb994ec83e455252d7d87cc0a5fadcc61acdd9\", \"block_trace.csv\": \"5b7b8e511805eb14a02d4aceac5dd3b3617b8e62c3a5588629c8e58a4bc9aaca\", \"clock-0001.bin\": \"db4f5d85dbc84aca0d7eedbb8797d6fceaca82482d55f5a8c85a21d0497ee253\", \"clock-0002.bin\": \"3d48641ba5459f1cb2e77a040311dfd1bc428c354e0f3ee96c7f0db1737a2123\", \"clock-0003.bin\": \"17a3a327e5226720d596c980e8c1832f94a1878b08617eb59b14255d3495c3e3\", \"clock-0004.bin\": \"b645e41007e69ee0bedff8da4240d489ed633b34579fc7fae6c75dd2809f8e24\", \"configuration.txt\": \"ccbca91c9e29c40efdda8409475d036e5cbdc4622b9d4ef83770fc5a88d7e977\", \"crossings.csv\": \"ec21fb3211df2fd1b669223d4fffbd9493e5e049b1285bb85585b78c3cb9af66\", \"particles-0000.csv\": \"febd1c7ade4ca25e00e1208285329327401f4e72bf0e86768e25e9c6792568d3\", \"particles-0001.csv\": \"3d17f1e9c0192d143f17e34c6d0dedf36e4c9c09447149fdaf802c3821b78836\", \"particles-0002.csv\": \"21e44829022db011ecee4c7230c89c9f3202c66d21a72f047235d9dd4a32529b\", \"particles-0003.csv\": \"7c865c72c1024fdcba5add9e150d9c34ce55d995969f9813788b8b74130d54fe\", \"particles-0004.csv\": \"9b70b98f2a02ec4dea8865723e987d09fc207e42edc0fedf8901215a81dcea3c\", \"snapshots.csv\": \"11eb37898e20b22188e8b834a6a5b79afe35622bbd575ab6b7346e7d30298145\"}, \"key\": \"s2-full\", \"peak_kib\": 4506132, \"restart\": \"69f394859f8aa194f939b18b0eac171b269d018fee0e390b60a71fdf9fe4f3e2\", \"system_seconds\": 5.039568, \"trace\": \"620eaf4bf18b0b76a3958a8ab0e2d7475345893224982faf540385ddfe5c93e0\", \"user_seconds\": 287.202173, \"wall_seconds\": 63.80286487700141}\n",
+    "receipt": "Wed Dec 30 12:56:50 PM UTC 2026\nx86_64\n1\nmax 100000\n21474836480\n04dc07f8945334ba518e0bae2848ba477ea43255826fda8e7b29fb4de3a024dc  solver\n2122162ef485a5c54595c47ae26e63500ee7289d747dbffc4418f05794606ff9  adaptive_run.py\ndb4b459598d185a41bb54d3c2e98e7b10ed97557b3921f8d2590966b390c0385  packet.py\ndf406ce3d3193208fd415cb82262529b52aa899502f2689e79904dab805bc05a  measure_restart.py\n63efb3333f905efcb6322760dd39ba4a7b4beeef7fe085be487909c0ea46a2b3  plan.json\n246065cc13a0696d5342db0a6b5b4525810eeff87f182c8a5a1f35cf6f90298b  packed.bin\nWed Dec 30 12:58:04 PM UTC 2026\nstatus 0\nd20f8c450a97b31c93ea6c284d371572a1c77014127d53cfb0ab008326c579a8  progress\n",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "21474836480"
+    ],
+    "start": "Wed Dec 30 12:56:50 PM UTC 2026",
+    "threads": 8
+  }
+}

@@ -1,3 +1,4 @@
+mod block_checkpoint;
 mod block_trace;
 mod box_io;
 use box_io::{SNAPSHOT_COLUMNS, read_epochs};
@@ -163,6 +164,7 @@ fn run(args: &[String]) -> Result<()> {
         }
         _ => (false, args),
     };
+    let (checkpoint, args) = block_checkpoint::options(delay, args)?;
     let (trace_ids, args) = block_trace::options(matches!(timestep, Timestep::Block { .. }), args)?;
     if let Timestep::Acceleration(eta) | Timestep::Block { eta, .. } = timestep {
         if !(eta.is_finite() && eta > 0.0) {
@@ -187,7 +189,7 @@ fn run(args: &[String]) -> Result<()> {
     else {
         return Err(concat!(
             "usage: cosmology-box [--threads N] [--planar-pm | --gaussian-split SOFTENING | --gaussian-split-tsc SOFTENING | --treepm-quadrupole SOFTENING THETA [--tree-lanes N]] ",
-            "[--acceleration-step ETA | --block-step ETA MAXIMUM_BIN [--delay-crossings] [--trace-ids ID,ID,...]] ",
+            "[--acceleration-step ETA | --block-step ETA MAXIMUM_BIN [--delay-crossings [--save-clock] [--resume-clock FILE]] [--trace-ids ID,ID,...]] ",
             "INPUT BOX_LENGTH MESH_SIDE OMEGA_M H0 G ",
             "INITIAL_A MAX_LOG_STEP OUTPUT_EPOCHS OUTPUT_DIRECTORY"
         )
@@ -209,6 +211,12 @@ fn run(args: &[String]) -> Result<()> {
         a,
         read_particles(input, a)?,
     )?;
+    if let Some(path) = checkpoint.resume {
+        let Timestep::Block { eta, maximum_bin } = timestep else {
+            return Err("clock restart requires block steps".into());
+        };
+        system.restore_crossing_clock(&fs::read(path)?, eta, maximum_bin, max_step)?;
+    }
     let dir = Path::new(output);
     fs::create_dir(dir)?;
     let mut header = fs::File::create_new(dir.join("configuration.txt"))?;
@@ -347,6 +355,10 @@ fn run(args: &[String]) -> Result<()> {
             }
         }
         write_snapshot(dir, i + 1, &system)?;
+        if checkpoint.save {
+            let path = dir.join(format!("clock-{:04}.bin", i + 1));
+            mhd_io::write_atomic(&path, &system.crossing_clock_checkpoint(max_step)?)?;
+        }
         writeln!(
             index,
             "{},{end:.17e},{:.17e},{steps}",
