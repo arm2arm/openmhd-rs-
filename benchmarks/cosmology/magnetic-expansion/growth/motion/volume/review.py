@@ -8,6 +8,7 @@ import re
 import sys
 
 import volume as v
+from slices import read_slice
 from volume import m, require
 
 HERE = Path(__file__).resolve().parent
@@ -133,7 +134,7 @@ def evaluate(raw, grid, name, n, steps):
         centers, widths, _ = m.planes(points, n)
         boxes = [(c[0]-.5*w[0], c[0]+.5*w[0]) for c, w in zip(centers[:n], widths[:n])]
         self_energy, cross, short, symmetry = m.values(stream, "VOLUME", i, 4)
-        rows = [m.values(stream, "SLICE "+str(i), j, 10) for j in range(n)]
+        rows = [read_slice(stream, i, j) for j in range(n)]
         skip.update(range(start+1, start+n+2))
         masses, dark_x = ([r[k] for r in rows] for k in (0, 1))
         require(0 <= symmetry <= 1.e-10 and abs(fsum(masses)-clocks["gas_mass"]) < 1.e-12,

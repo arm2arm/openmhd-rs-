@@ -81,3 +81,14 @@ both softenings before the 16 perturbed N = 16 cases. The
 direction of a change is the scientific question. It does not
 replace a growth limit. Stop escalation on a failed prerequisite
 and keep the failure. No long runs or production defaults change.
+
+## Reader correction before the first perturbed run
+
+The eight homogeneous jobs completed. The reducer rejected the first
+`SLICE 0 0` because its common one-index reader treated the step as
+part of the tag. The native stream has two indices, step then plane.
+Keep that rejection on record. Read both indices explicitly and
+require two further REANA controls, one on the archived 264 rows
+of the moving homogeneous zero-field case and one on invalid rows.
+Reduce the same eight archives before proceeding. No changes to
+the executable, force, checkpoints or decision limits.
