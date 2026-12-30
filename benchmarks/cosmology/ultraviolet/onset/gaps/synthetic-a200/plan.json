@@ -1,0 +1,26 @@
+{
+  "case": {
+    "a": 0.2,
+    "mode": "synthetic"
+  },
+  "files": {
+    "PROTOCOL.md": "0f5cb965b7b8c0bcbe15c58931af793c0a60209ee02d118b89c0d550b442bd0a",
+    "audit.py": "ce9a928ae648de2a064c6dc5e7bf6d5bbcf3dccd532f3944122053859ec06381",
+    "compare.py": "e9cd7dabb35866c63aaa392299d2505014a1fa1dff3dc5b30c704534563d1cc4",
+    "reference.py": "00592d15735b2eba97955288fb134418d3a81d952784970495b3675e27ea965f"
+  },
+  "inventory": {
+    "count": 1,
+    "gaps": 143,
+    "roots": [
+      {
+        "direction": 1,
+        "hi": 6.026764108845461e-22,
+        "lo": 5.919318290475407e-22,
+        "residual": -2.0167232752320943e-16,
+        "value": 6.002722008558883e-22
+      }
+    ]
+  },
+  "original": "f20f0b05a4fc7aadf676836a7bebb89a40d5f3a0abcf4727dda4e37fe45f06bd"
+}

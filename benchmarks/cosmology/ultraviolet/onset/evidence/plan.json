@@ -1,0 +1,11 @@
+{
+  "build": "04017a5234e016cb8379405f87ea94bb4d4823db03e0b7a4981b99609aa7734d",
+  "case": {},
+  "cpu": 1,
+  "inputs": {
+    "records.json": "412d36072dec57c5051ba1fb3fe27c2c68351fa6b5eb514294f67bbca0240aa1",
+    "summary.py": "820c5ff22656bf190061b0766e2641dcb92a4426716722a565249e4b17800fe1"
+  },
+  "memory": "2Gi",
+  "revision": "d4a6f64ef4598c6696855bbdbb226c58314ddf2d"
+}
