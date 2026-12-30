@@ -62,8 +62,10 @@ escape from the domain.
   excess kinetic work on the 16³ magnetic face-work histories.
   [Changing only the closing impulses of opposite boundary cells](blob-surface/isolated/projected/BOUNDARY.md)
   could not supply the correction on 204 of 256 archived steps.
-  The next force experiment should address the opening impulse and
-  the associated mass transport together.
+  A [30 December opening-kick experiment](blob-surface/isolated/projected/opening/RESULTS.md)
+  halved the opposing normal impulse at each seam and recomputed
+  mass transport. All 256 resulting single steps had enough closing
+  capacity. A live evolution with these changes remains untested.
 * **Remaining physics.** The [5× slab trials](../m4/magnetic-collapse/README.md)
   still fail positivity. The [published rotation rate and softening](../../docs/MHD_METHOD_COMPARISON.md#a-separate-constraint-on-gravity)
   require clarification. This independent adiabatic cloud does not use
