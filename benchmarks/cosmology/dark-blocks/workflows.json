@@ -1,0 +1,566 @@
+{
+  "protocol": "57dc5ca0babd517094c1d44f5896544c04002d06",
+  "solver": "52c17936edbaf406853520f6690a923559d73d77",
+  "driver": "cb1868ac6c98b7e6620637155fe00d345488efd3",
+  "reduction": "f3e210391f90a2f310ed234cd51acad60886050c",
+  "build": {
+    "rustc": "1.101.0 (4fe83d837 2026-12-22)",
+    "target": "x86_64-unknown-linux-gnu",
+    "linker": "zig cc 0.14.1 -target x86_64-linux-gnu.2.28",
+    "profile": "release",
+    "lto": "off",
+    "codegen_units": 16,
+    "locked": true,
+    "offline": true
+  },
+  "artifacts": {
+    "mpich-5.0.3-py3-none-manylinux_2_28_x86_64.whl": "6d92a4fc3783b23b661edb0237da274bf7818287c81cde6a24184113d6278b1c",
+    "mpi.tar": "8a311d773305e02e310380531e8c11b4a420df5952b31dca7cfad22ee4933095",
+    "cosmic-box": "983b09a9754e4e2af208d34873b05615788ee4f6acce92e51b6daa78efcac46e",
+    "cosmic-box-mpi": "eb4804129b9439f8be430f577c1eb6d1b092ca9c22bfe9b647d543f79d555169",
+    "clock-test": "029bac72f8f9e8dd54678fbe75654c015da70b0ed77dc63fd8060f54d01ab1dd",
+    "run.py": "1ab197a14289d4acb93f05f65a5edee83326949fdf384942edfba3da7be88e75",
+    "compare.py": "eff73d4dbdc9bf3d75e4dff6e92099786b2c1cc05d756a0bf39ab8b4da6f259a",
+    "PROTOCOL.md": "c1652fffc1a6eeeaef6b026e2bb30a60ccff635df382e825ba079a4ec768e8dd",
+    "Cargo.lock": "b2a6b6733605fb8fa117a41949cd397f9d27bdb8976ec2dc502b88f927d663fe",
+    "apps/openmhd-mpi/Cargo.lock": "efbe6fc9a2af2478c53d46d8594967bb26447bb95805fc87798f807a3391fd93",
+    "crates/galaxy-sim/src/cosmic.rs": "5701c6baa5a7513c951d7aebe15657d2dfd3126f1c6fbbc953790d8b9724320e",
+    "crates/galaxy-sim/src/cosmic/block_clock.rs": "a579374b8e60a71d2f2906fd2889a1867ccbe8cb491bad09c454bfa3f592d5b2",
+    "crates/cosmology/src/domain/evolve.rs": "cce032c3320692960943f0874f793ba9b45ce760f476dd61af9bab06dc455f10",
+    "crates/galaxy-sim/examples/cosmic-box.rs": "8eebc92f05960b26a60d127db4d15fddb1f61d9126cd1645f0ed65f63acec4d5",
+    "crates/galaxy-sim/tests/cosmic_blocks.rs": "b2365ac8410cb61df036943f506afa7b62adf7e70578dbccd1b9251e999faafa"
+  },
+  "workflows": [
+    {
+      "name": "om26-cb30-52c179-cosmic-0.1",
+      "args": [
+        "timeout",
+        "600",
+        "./solver",
+        "--exact",
+        "a_divided_box_has_the_bits_of_a_whole_one",
+        "--nocapture"
+      ],
+      "threads": 1,
+      "cpu": 6,
+      "memory": "4Gi",
+      "inputs": {
+        "solver": "fa4b5c4716e2913f6841fb5e4ea34cff968187a2837f7f51a1c482c420f781b3"
+      },
+      "command_sha256": "bfe6adaeaa5ed2f61e6bf1ae784dc387d42bb602c0611aadc92bb634c5729b42",
+      "output_sha256": "7e19d574ae86ac8021251c914d9f609fbb22a010c9b8229fd54fe7e0108aa186",
+      "start": "Wed Dec 30 08:57:25 AM UTC 2026",
+      "end": "Wed Dec 30 08:57:47 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ],
+      "log": "\nrunning 1 test\ntest a_divided_box_has_the_bits_of_a_whole_one ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 21.97s\n\n"
+    },
+    {
+      "name": "om26-cb30-52c179-cosmic-1.1",
+      "args": [
+        "timeout",
+        "600",
+        "./solver",
+        "--exact",
+        "processes_that_share_the_box_change_nothing",
+        "--nocapture"
+      ],
+      "threads": 1,
+      "cpu": 6,
+      "memory": "4Gi",
+      "inputs": {
+        "solver": "fa4b5c4716e2913f6841fb5e4ea34cff968187a2837f7f51a1c482c420f781b3"
+      },
+      "command_sha256": "7f9e367daa6e19c44220a0245ed765da64031c9fd91f09c42e50dd8ccb0be17e",
+      "output_sha256": "e7d602fcd1c205a398d7fa1c18e7711c5e2786ff2c9c1e528c2bbff43aa33ab4",
+      "start": "Wed Dec 30 08:56:56 AM UTC 2026",
+      "end": "Wed Dec 30 08:56:57 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ],
+      "log": "\nrunning 1 test\ntest processes_that_share_the_box_change_nothing ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.70s\n\n"
+    },
+    {
+      "name": "om26-cb30-52c179-m-mpi.1",
+      "args": [
+        "timeout",
+        "900",
+        "bash",
+        "-ec",
+        "tar xf mpi.tar; export PATH=\"$PWD/bin:$PATH\" LD_LIBRARY_PATH=\"$PWD/lib:$PWD/lib/mpich\" UCX_TLS=self,sysv,tcp; python3 -B run.py mpi"
+      ],
+      "threads": 1,
+      "cpu": 6,
+      "memory": "4Gi",
+      "inputs": {
+        "solver": "eb4804129b9439f8be430f577c1eb6d1b092ca9c22bfe9b647d543f79d555169",
+        "run.py": "1ab197a14289d4acb93f05f65a5edee83326949fdf384942edfba3da7be88e75",
+        "mpi.tar": "8a311d773305e02e310380531e8c11b4a420df5952b31dca7cfad22ee4933095"
+      },
+      "command_sha256": "3e01ff2baaf176405aca30f5fe726fe89ecaff08986332481ec8c01e769ec869",
+      "output_sha256": "ae429501b61738b866c41a7540a91ac261a0529ed57b51bc8f6dfb77d11286b7",
+      "start": "Wed Dec 30 08:54:26 AM UTC 2026",
+      "end": "Wed Dec 30 08:54:29 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ]
+    },
+    {
+      "name": "om26-cb30-52c179-r-resume.1",
+      "args": [
+        "timeout",
+        "900",
+        "bash",
+        "-ec",
+        "tar xf mpi.tar; export PATH=\"$PWD/bin:$PATH\" LD_LIBRARY_PATH=\"$PWD/lib:$PWD/lib/mpich\" UCX_TLS=self,sysv,tcp; python3 -B run.py resume"
+      ],
+      "threads": 1,
+      "cpu": 4,
+      "memory": "4Gi",
+      "inputs": {
+        "solver": "eb4804129b9439f8be430f577c1eb6d1b092ca9c22bfe9b647d543f79d555169",
+        "run.py": "1ab197a14289d4acb93f05f65a5edee83326949fdf384942edfba3da7be88e75",
+        "mpi.tar": "8a311d773305e02e310380531e8c11b4a420df5952b31dca7cfad22ee4933095",
+        "mid.bin": "fd0bd9c46c1dc4e5d7740031a163422d619aed7ad8d80cd5abb3d75c424d28a8"
+      },
+      "command_sha256": "47b7301eac8da3e5db1a2e300c11d02b40d37c9789376f413b9f0d2f41e933f0",
+      "output_sha256": "1b6258e6f08b4d7989e63899528d35995cb512a6f9dcd8a081d08ad7d95640e4",
+      "start": "Wed Dec 30 08:55:03 AM UTC 2026",
+      "end": "Wed Dec 30 08:55:05 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ]
+    },
+    {
+      "name": "om26-cb30-52c179-rank-owned-treepm-0.1",
+      "args": [
+        "timeout",
+        "600",
+        "./solver",
+        "--exact",
+        "block_and_shared_steps_follow_the_serial_trajectory",
+        "--nocapture"
+      ],
+      "threads": 1,
+      "cpu": 8,
+      "memory": "4Gi",
+      "inputs": {
+        "solver": "357a7b3af2aa19719e86494173d275738c6f8a800246dac2a710f4882fa78509"
+      },
+      "command_sha256": "7aeb1590997d08f9587ce1c01325c118ed52d35dc8d355b58fa81e788479831d",
+      "output_sha256": "31c810e8df8a77f00a24b549f240c2de6afe3a78abcfe20de02af1dd0d5662e0",
+      "start": "Wed Dec 30 08:56:49 AM UTC 2026",
+      "end": "Wed Dec 30 08:56:50 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ],
+      "log": "\nrunning 1 test\ntest block_and_shared_steps_follow_the_serial_trajectory ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 9 filtered out; finished in 0.61s\n\n"
+    },
+    {
+      "name": "om26-cb30-52c179-rank-owned-treepm-1.1",
+      "args": [
+        "timeout",
+        "600",
+        "./solver",
+        "--exact",
+        "active_imports_mixed_clocks",
+        "--nocapture"
+      ],
+      "threads": 1,
+      "cpu": 8,
+      "memory": "4Gi",
+      "inputs": {
+        "solver": "357a7b3af2aa19719e86494173d275738c6f8a800246dac2a710f4882fa78509"
+      },
+      "command_sha256": "050b1a79fcf99b5665e628f684d52d924b2c51d9cc59bc551955702b08fd5d62",
+      "output_sha256": "959cfae225c4ce8626aedcc7d036f46448da76caee048be4537b1ad9fb5cf780",
+      "start": "Wed Dec 30 08:56:54 AM UTC 2026",
+      "end": "Wed Dec 30 08:56:57 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ]
+    },
+    {
+      "name": "om26-cb30-52c179-rank-owned-treepm-2.1",
+      "args": [
+        "timeout",
+        "600",
+        "./solver",
+        "--exact",
+        "active_imports_restore_across_layouts",
+        "--nocapture"
+      ],
+      "threads": 1,
+      "cpu": 8,
+      "memory": "4Gi",
+      "inputs": {
+        "solver": "357a7b3af2aa19719e86494173d275738c6f8a800246dac2a710f4882fa78509"
+      },
+      "command_sha256": "5432222667b10fbf01aa60f98c0a5ff8f637a32810a768f88d37ac954afb0404",
+      "output_sha256": "972ac988750151ee2f285a3fcd406675d7b20229218e5bafc3bf9593169a6896",
+      "start": "Wed Dec 30 08:57:00 AM UTC 2026",
+      "end": "Wed Dec 30 08:57:01 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ]
+    },
+    {
+      "name": "om26-cb30-52c179-rank-owned-treepm-3.1",
+      "args": [
+        "timeout",
+        "600",
+        "./solver",
+        "--exact",
+        "active_imports_collective_and_single_clock",
+        "--nocapture"
+      ],
+      "threads": 1,
+      "cpu": 8,
+      "memory": "4Gi",
+      "inputs": {
+        "solver": "357a7b3af2aa19719e86494173d275738c6f8a800246dac2a710f4882fa78509"
+      },
+      "command_sha256": "b740f44bc11aa39e4be171d29a92337cdd4680bb8ea61e03da998ca99932e67a",
+      "output_sha256": "25fdbc1f37518bdf45a143f5877a5b0017e7d76fbda19ff82cb98136028c33de",
+      "start": "Wed Dec 30 08:56:58 AM UTC 2026",
+      "end": "Wed Dec 30 08:56:58 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ],
+      "log": "\nrunning 1 test\ntest active_imports_collective_and_single_clock ... SINGLE 576 576 BlockStepReport { particles_per_bin: [0, 0, 64], pair_kicks_per_bin: [0, 0, 14080], finest_intervals: 4, mesh_evaluations: 1 }\nCOLLECTIVE 4 3 rejected intact retried\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 9 filtered out; finished in 0.05s\n\n"
+    },
+    {
+      "name": "om26-cb30-52c179-rank-owned-treepm-4.1",
+      "args": [
+        "timeout",
+        "600",
+        "./solver",
+        "--exact",
+        "bad_catalogues_are_rejected_on_every_rank",
+        "--nocapture"
+      ],
+      "threads": 1,
+      "cpu": 8,
+      "memory": "4Gi",
+      "inputs": {
+        "solver": "357a7b3af2aa19719e86494173d275738c6f8a800246dac2a710f4882fa78509"
+      },
+      "command_sha256": "b155a3ff84fd922355eef68b5052559ce981dc4fc2e906d668568d03aa068f3d",
+      "output_sha256": "04d04e06f0dedb37464d21fbf7c173a8a7235db96ed018e412144dec457cbaf1",
+      "start": "Wed Dec 30 08:56:41 AM UTC 2026",
+      "end": "Wed Dec 30 08:56:41 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ],
+      "log": "\nrunning 1 test\ntest bad_catalogues_are_rejected_on_every_rank ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 9 filtered out; finished in 0.01s\n\n"
+    },
+    {
+      "name": "om26-cb30-52c179-reduce-check.1",
+      "args": [
+        "timeout",
+        "180",
+        "bash",
+        "-ec",
+        "tar xf data.tar; python3 -B compare.py"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "1Gi",
+      "inputs": {
+        "data.tar": "d0b06bdb43524dbc1c098cdeaee83382ffe13e8ee0a9eeff77aedd713cd9f159",
+        "run.py": "1ab197a14289d4acb93f05f65a5edee83326949fdf384942edfba3da7be88e75",
+        "compare.py": "eff73d4dbdc9bf3d75e4dff6e92099786b2c1cc05d756a0bf39ab8b4da6f259a"
+      },
+      "command_sha256": "5cc65488ab2e4d08ee8ee02df6649457d4f274e10b5fe5cd26c0be2aa3860172",
+      "output_sha256": "3c518c43951f637af7259ac81bc09da70d3dd2571f0427ebde034714962ef4fd",
+      "start": "Wed Dec 30 08:57:18 AM UTC 2026",
+      "end": "Wed Dec 30 08:57:19 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ]
+    },
+    {
+      "name": "om26-cb30-52c179-s-active.1",
+      "args": [
+        "timeout",
+        "900",
+        "bash",
+        "-ec",
+        "python3 -B run.py active"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "983b09a9754e4e2af208d34873b05615788ee4f6acce92e51b6daa78efcac46e",
+        "run.py": "1ab197a14289d4acb93f05f65a5edee83326949fdf384942edfba3da7be88e75"
+      },
+      "command_sha256": "07ca659c7fae719c130047f7b83cb665089cd28a03d511c6bc6f94f978cd2dd6",
+      "output_sha256": "4157b02178beb9d40bfb129a2d18fbf00ec699db02d366f4b0e4f6173654fcd8",
+      "start": "Wed Dec 30 08:54:23 AM UTC 2026",
+      "end": "Wed Dec 30 08:54:27 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "log": "start 01b2cfe6da9531fe3ad9ff3ada8292469ab10f826522c85c5a30d76d1bc0e735\ndark-blocks step=1 a=0.25 bins=[2047, 2047, 0, 2] kicks=[0, 2249180, 0, 12528] drifts=8\ndark-blocks step=2 a=0.25505033500668894 bins=[2047, 2047, 0, 2] kicks=[0, 2249180, 0, 12528] drifts=8\nCOMPLETE a = 0.2551 in 2 steps, 1.06 s for each of the last 2\nrestart.bin 6bf11f9ed0a89ba5e9cecb8c1b547a7c35c2a66e594cd57e05aadc280a432f72\nclocks.txt 481e3710a5e68deeaee078563403367ba45f4a0a55341938b343d30a41874943\n"
+    },
+    {
+      "name": "om26-cb30-52c179-s-coarse.1",
+      "args": [
+        "timeout",
+        "900",
+        "bash",
+        "-ec",
+        "python3 -B run.py coarse"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "983b09a9754e4e2af208d34873b05615788ee4f6acce92e51b6daa78efcac46e",
+        "run.py": "1ab197a14289d4acb93f05f65a5edee83326949fdf384942edfba3da7be88e75"
+      },
+      "command_sha256": "c1e81830a175ce1d0cedf8e1751a9d5e1a57fd9b0811d2168e7914419bf0b59a",
+      "output_sha256": "a87df3341f6bb49c00f0281e3f3437f5185c84f76cd0924b38e2893863168a25",
+      "start": "Wed Dec 30 08:54:19 AM UTC 2026",
+      "end": "Wed Dec 30 08:54:22 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "log": "start 01b2cfe6da9531fe3ad9ff3ada8292469ab10f826522c85c5a30d76d1bc0e735\ndark-blocks step=1 a=0.25 bins=[4096] kicks=[0] drifts=1\ndark-blocks step=2 a=0.25505033500668894 bins=[4096] kicks=[0] drifts=1\nCOMPLETE a = 0.2551 in 2 steps, 0.87 s for each of the last 2\nrestart.bin 1169c3c54ae854ca66889e165bcab3ac2937a2c69ea105d67a272ce225a5cd61\nclocks.txt 4f732df24c30f55f69ac1ab756654f374574110ebda895aa240c4826f2da7eef\n"
+    },
+    {
+      "name": "om26-cb30-52c179-s-fine.1",
+      "args": [
+        "timeout",
+        "900",
+        "bash",
+        "-ec",
+        "python3 -B run.py fine"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "983b09a9754e4e2af208d34873b05615788ee4f6acce92e51b6daa78efcac46e",
+        "run.py": "1ab197a14289d4acb93f05f65a5edee83326949fdf384942edfba3da7be88e75"
+      },
+      "command_sha256": "dcfbab2769add76e8d77551f3dc827b62a98e217d5e2780d1144d456a1866845",
+      "output_sha256": "44580bd1eaf1dce7a5e6d0c35d1b9fc07f8b80a6db27cc6cb04131679ecdff6c",
+      "start": "Wed Dec 30 08:54:17 AM UTC 2026",
+      "end": "Wed Dec 30 08:55:11 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ]
+    },
+    {
+      "name": "om26-cb30-52c179-s-half.1",
+      "args": [
+        "timeout",
+        "900",
+        "bash",
+        "-ec",
+        "python3 -B run.py half"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "983b09a9754e4e2af208d34873b05615788ee4f6acce92e51b6daa78efcac46e",
+        "run.py": "1ab197a14289d4acb93f05f65a5edee83326949fdf384942edfba3da7be88e75"
+      },
+      "command_sha256": "2ca526ca2a2dbcc6e4bda80ff9f8c4cf103e0eae776b12fbb550d6d74b4d92a3",
+      "output_sha256": "6b33848ee460819ac75cde587549e6e11202ef91eb7c6211989902d79bd67292",
+      "start": "Wed Dec 30 08:54:15 AM UTC 2026",
+      "end": "Wed Dec 30 08:54:23 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ]
+    },
+    {
+      "name": "om26-cb30-52c179-s-shared.1",
+      "args": [
+        "timeout",
+        "900",
+        "bash",
+        "-ec",
+        "python3 -B run.py shared"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "983b09a9754e4e2af208d34873b05615788ee4f6acce92e51b6daa78efcac46e",
+        "run.py": "1ab197a14289d4acb93f05f65a5edee83326949fdf384942edfba3da7be88e75"
+      },
+      "command_sha256": "70cb7ee227591d6759122eabb96d506ef68088d8b369d8a570906a11a316f1e6",
+      "output_sha256": "291c322f67c95e67b3b44b48d47cb22e68d4a2edb56fd45faf82cb7ece85779f",
+      "start": "Wed Dec 30 08:54:21 AM UTC 2026",
+      "end": "Wed Dec 30 08:54:24 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "log": "start 01b2cfe6da9531fe3ad9ff3ada8292469ab10f826522c85c5a30d76d1bc0e735\nCOMPLETE a = 0.2551 in 2 steps, 0.80 s for each of the last 2\nrestart.bin 1169c3c54ae854ca66889e165bcab3ac2937a2c69ea105d67a272ce225a5cd61\nclocks.txt 01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b\n"
+    },
+    {
+      "name": "om26-cb30-52c179-u-bin.1",
+      "args": [
+        "timeout",
+        "600",
+        "./solver",
+        "--exact",
+        "bin_zero_is_a_shared_step",
+        "--nocapture"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "029bac72f8f9e8dd54678fbe75654c015da70b0ed77dc63fd8060f54d01ab1dd"
+      },
+      "command_sha256": "c7e0156fe16e804a3c081a2a177a0612b76f6411c669d6b49a36f44bf8aae0a5",
+      "output_sha256": "4f90906a5804c27ba9ad01f663834d1084057c4fc6437824f86ec54c400b953a",
+      "start": "Wed Dec 30 08:53:25 AM UTC 2026",
+      "end": "Wed Dec 30 08:53:25 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "log": "\nrunning 1 test\ntest bin_zero_is_a_shared_step ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.03s\n\n"
+    },
+    {
+      "name": "om26-cb30-52c179-u-fine.1",
+      "args": [
+        "timeout",
+        "600",
+        "./solver",
+        "--exact",
+        "fine_pairs_move_and_synchronize",
+        "--nocapture"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "029bac72f8f9e8dd54678fbe75654c015da70b0ed77dc63fd8060f54d01ab1dd"
+      },
+      "command_sha256": "d85a11f4f294323dbc6e7d8f06a99d58abed4099f1c0781f99987485fe6daf25",
+      "output_sha256": "1ba72adf6d0e24075b334edb1d61a71fc02d42b3d8fddc72bf2c05adb0aa4052",
+      "start": "Wed Dec 30 08:53:23 AM UTC 2026",
+      "end": "Wed Dec 30 08:53:23 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "log": "\nrunning 1 test\ntest fine_pairs_move_and_synchronize ... BlockStepReport { particles_per_bin: [62, 0, 0, 2], pair_kicks_per_bin: [0, 0, 0, 144], finest_intervals: 8, mesh_evaluations: 1 }, total momentum [2.4426643488690907e-21, -6.154223757394526e-22, 5.227781471335135e-22], absolute sum 3.882727642729242e-5\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.03s\n\n"
+    },
+    {
+      "name": "om26-cb30-52c179-u-rejection.1",
+      "args": [
+        "timeout",
+        "600",
+        "./solver",
+        "--exact",
+        "rejection_leaves_the_synchronized_state_untouched",
+        "--nocapture"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "029bac72f8f9e8dd54678fbe75654c015da70b0ed77dc63fd8060f54d01ab1dd"
+      },
+      "command_sha256": "dbf555b1fc93d2c88d6d8f4b32a7b3c684c297088cab98fca5fdc7ef651f5b59",
+      "output_sha256": "0da0278b8228dd4c36828fcca174a317502b217c51e5a47140f195400d7fbe6e",
+      "start": "Wed Dec 30 08:53:27 AM UTC 2026",
+      "end": "Wed Dec 30 08:53:27 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "log": "\nrunning 1 test\ntest rejection_leaves_the_synchronized_state_untouched ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.02s\n\n"
+    },
+    {
+      "name": "om26-cb30-52c179-x-mismatch.1",
+      "args": [
+        "timeout",
+        "900",
+        "bash",
+        "-ec",
+        "python3 -B run.py mismatch"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "983b09a9754e4e2af208d34873b05615788ee4f6acce92e51b6daa78efcac46e",
+        "run.py": "1ab197a14289d4acb93f05f65a5edee83326949fdf384942edfba3da7be88e75",
+        "mid.bin": "fd0bd9c46c1dc4e5d7740031a163422d619aed7ad8d80cd5abb3d75c424d28a8"
+      },
+      "command_sha256": "7d26a0cdb075587a41b252f9118d410b54a822d386f7149ad3560587776f2c91",
+      "output_sha256": "10fe7518201dcbd31e8d9c1481f710a9b8c51eda4d6614966b896c5a1e1105d7",
+      "start": "Wed Dec 30 08:54:55 AM UTC 2026",
+      "end": "Wed Dec 30 08:54:55 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "log": "start fd0bd9c46c1dc4e5d7740031a163422d619aed7ad8d80cd5abb3d75c424d28a8\nError: \"this run began with gas-flow dark-blocks-v1 0.0001 8, not with gas-flow\"\n"
+    }
+  ],
+  "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7"
+}
