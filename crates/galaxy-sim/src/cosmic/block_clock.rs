@@ -6,6 +6,7 @@ use super::{
     peers, range, shift,
 };
 use cosmology::BlockStepReport;
+use std::ops::Range;
 
 impl Universe {
     /// Advance one synchronized step, resolving dark self-gravity on
@@ -152,13 +153,12 @@ impl Universe {
             eta,
             maximum_bin,
         )?;
-        let name = |p: &ComovingParticle| p.id().entity().counter() as usize;
         // The Hilbert partitions can change at every drift. Send each
         // particle once to the owner of its original catalogue index.
-        if let Some(peers) = current().filter(|p| p.size() > 1) {
+        let messages = if let Some(peers) = current().filter(|p| p.size() > 1) {
             let mut out = vec![Vec::new(); peers.size()];
             rows.retain(|p| {
-                let i = name(p);
+                let i = index(p);
                 if mine.contains(&i) {
                     return true;
                 }
@@ -168,21 +168,11 @@ impl Universe {
                 row.extend(p.canonical_momentum());
                 false
             });
-            for words in exchange_sized(&*peers, out)? {
-                for &[i, mass, x, y, z, u, v, w] in words.as_chunks::<8>().0 {
-                    let id = ParticleId::new(EntityId::new(0, i as u64));
-                    rows.push(
-                        ComovingParticle::from_canonical_momentum(id, mass, [x, y, z], [u, v, w])
-                            .map_err(failed)?,
-                    );
-                }
-            }
-        }
-        rows.sort_unstable_by_key(name);
-        if !peers::agree(rows.iter().map(name).eq(mine)) {
-            return Err("dark drift lost particles or changed their IDs".into());
-        }
-        let dark = rows
+            exchange_sized(&*peers, out)?
+        } else {
+            Vec::new()
+        };
+        let dark = receive_drift(rows, messages, mine)?
             .into_iter()
             .map(|p| Dark {
                 mass: p.mass(),
@@ -191,5 +181,121 @@ impl Universe {
             })
             .collect();
         Ok((dark, report))
+    }
+}
+
+fn index(p: &ComovingParticle) -> usize {
+    p.id().entity().counter() as usize
+}
+
+// Keep the trial private. Even if one receiver cannot reconstruct a
+// particle, every rank must reach the same vote before the closing kick.
+fn receive_drift(
+    mut rows: Vec<ComovingParticle>,
+    messages: Vec<Vec<f64>>,
+    mine: Range<usize>,
+) -> Result<Vec<ComovingParticle>, String> {
+    let valid = messages.into_iter().all(|words| {
+        let (particles, tail) = words.as_chunks::<8>();
+        tail.is_empty()
+            && particles.iter().all(|&[name, mass, x, y, z, u, v, w]| {
+                let i = name as usize;
+                if name != i as f64 || !mine.contains(&i) {
+                    return false;
+                }
+                let id = ParticleId::new(EntityId::new(0, i as u64));
+                let Ok(p) =
+                    ComovingParticle::from_canonical_momentum(id, mass, [x, y, z], [u, v, w])
+                else {
+                    return false;
+                };
+                rows.push(p);
+                true
+            })
+    });
+    rows.sort_unstable_by_key(index);
+    if !peers::agree(valid && rows.iter().map(index).eq(mine)) {
+        return Err("invalid or incomplete dark drift returns".into());
+    }
+    Ok(rows)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use mhd_parallel::peers::local;
+
+    fn particle(i: usize) -> ComovingParticle {
+        let id = ParticleId::new(EntityId::new(0, i as u64));
+        ComovingParticle::from_canonical_momentum(
+            id,
+            1.0 + i as f64,
+            [0.1, 0.2, 0.3],
+            [4.0, -5.0, 6.0],
+        )
+        .unwrap()
+    }
+
+    #[test]
+    fn reject_bad_drift_rows_together_and_retry() {
+        local::run(2, |rank| {
+            let mine = range(rank, 2, 6);
+            let mut messages = vec![vec![], vec![]];
+            // The middle particle stayed on this owner. Receive the other
+            // two in reverse catalogue order.
+            for i in [mine.start + 2, mine.start] {
+                messages[1 - rank].extend([i as f64, 1. + i as f64, 0.1, 0.2, 0.3, 4., -5., 6.]);
+            }
+            let check =
+                |messages| receive_drift(vec![particle(mine.start + 1)], messages, mine.clone());
+            for (slot, bad) in [
+                (0, 0.), // duplicate incoming row
+                (0, 1.), // duplicate retained row
+                (0, 3.), // another owner
+                (0, 2.5),
+                (8, -0.5),
+                (8, f64::NAN),
+                (0, f64::INFINITY),
+                (1, 0.),
+                (1, -1.),
+                (1, f64::NAN),
+                (2, f64::INFINITY),
+                (7, f64::NEG_INFINITY),
+            ] {
+                let mut changed = messages.clone();
+                if rank == 0 {
+                    changed[1][slot] = bad;
+                }
+                assert!(check(changed).is_err());
+            }
+            for length in [8, 15, 17] {
+                let mut changed = messages.clone();
+                if rank == 0 {
+                    changed[1].resize(length, 0.);
+                }
+                assert!(check(changed).is_err());
+            }
+            assert_eq!(
+                check(messages).unwrap(),
+                mine.map(particle).collect::<Vec<_>>()
+            );
+        });
+    }
+
+    #[test]
+    fn empty_owner_rejects_an_unexpected_drift_return() {
+        local::run(2, |rank| {
+            let mine = range(rank, 2, 1);
+            let own: Vec<_> = mine.clone().map(particle).collect();
+            let mut messages = vec![vec![], vec![]];
+            if mine.is_empty() {
+                messages[1] = vec![0., 1., 0.1, 0.2, 0.3, 4., -5., 6.];
+            }
+            assert!(receive_drift(own.clone(), messages, mine.clone()).is_err());
+            assert_eq!(
+                receive_drift(own.clone(), vec![vec![], vec![]], mine).unwrap(),
+                own
+            );
+        });
     }
 }
