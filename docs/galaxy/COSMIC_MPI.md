@@ -79,7 +79,9 @@ refresh after mass exchange.
    Record the competing seed minima and baryon, metal and feedback
    budgets. On the [repeating lattice](../../benchmarks/cosmology/seed-gap/README.md)
    the winning potential differed from its runner-up by one or two
-   representable binary64 spacings.
+   representable binary64 spacings. In a [serial control with one
+   displaced particle](../../benchmarks/cosmology/seed-gap/asymmetric/README.md),
+   both clocks chose the same seed and delivered the same total heat.
 2. **Make the coupled run restartable and measure it on a cluster.**
    Persist distributed stellar records, draw keys, clocks, sink state
    and source budgets. Verify continuation across rank counts. Measure

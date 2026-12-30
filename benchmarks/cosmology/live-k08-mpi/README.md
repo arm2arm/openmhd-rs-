@@ -47,11 +47,11 @@ The registered limit was 10⁻¹¹. At the measured source the distributed
 stellar aperture rounded once and the serial sum rounded in catalogue
 order. These gave slightly different host inventories with identical
 particle records. The [later active comparison](../active-k08-clocks/README.md)
-uses a common single rounding after its boundary control. The initial
-density, cloud fraction and random sampling
-mass are synthetic. This test covers seed assembly and gravity on the
-shared clock. Active AGN feedback, long-term evolution, restart and large
-MPI jobs require separate controls. Each container reported one available
+uses one rounding on both layouts and exercises active feedback.
+The initial density, cloud fraction and target stellar particle mass
+are synthetic. This test covers seed assembly and gravity on the shared
+clock. Long-term evolution, restart and large MPI jobs require separate
+controls. Each container reported one available
 processor despite distinct MPI processes and one CPU requested per rank.
 
 ## How to run the control

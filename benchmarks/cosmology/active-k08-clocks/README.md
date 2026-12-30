@@ -62,8 +62,14 @@ recovered all 3,859 eligible potential samples on each trajectory before
 stellar or sink insertion. The winner led the runner-up by two binary64
 spacings with the shared step and one with adaptive steps. The positions
 above represent a choice between nearly equivalent minima at birth.
-A resolved asymmetric halo and a time-refinement series are needed
-before interpreting a chosen minimum as a physical nucleus.
+In a [second serial comparison](../seed-gap/asymmetric/README.md) we
+displaced one dark particle in the initial conditions. Both clocks
+selected gas ID 2 at exactly the same position. The next potential
+was higher by 18.02% of the absolute minimum. The final sink positions
+differed by 2.30 × 10⁻¹⁴ comoving Mpc/h, and the total accreted mass
+and heat were identical. This isolates the sensitivity to symmetry
+in these two inputs. A resolved halo and time refinement are still
+needed before interpreting a selected minimum as a physical nucleus.
 
 ## Measured checks
 
