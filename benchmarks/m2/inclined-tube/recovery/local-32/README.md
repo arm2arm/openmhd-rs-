@@ -88,10 +88,10 @@ conserved totals matched the initial totals.
 
 This short fixed-grid comparison uses a prescribed gas history
 and one orientation. No grid matched both strokes. Two resolutions
-at one time cannot establish convergence. A useful next comparison
-would separate the effect of translation phase within a cell from
-the reversal of the axial trend, using matched intermediate times
-and the same frozen-target checks. Production defaults and numerical
+at one time cannot establish convergence. The [matched intermediate
+histories](../phase/README.md) show that the reversed axial ordering
+persists at the last 23 shared times even under the full measured
+range of within-cell deviations. Production defaults and numerical
 limits are unchanged.
 
 The [report](report.json), [workflow records](runs.json) and

@@ -143,3 +143,11 @@ of 98.3988% entered the printed stroke. The axial ratio of 0.000695
 fell below the printed 0.001117. On refinement Local's axial ratio
 fell and the published estimate rose. Translation error was 3.78
 times Drift's. Neither grid matched both printed strokes.
+
+Across the [matched early histories](recovery/phase/README.md)
+the printed N = 32 axial ratio exceeds N = 16 at all 33 shared
+visible times. Drift reproduces this ordering. Local and Jump
+reverse it throughout. For Local the reversal persists at the
+last 23 times even when combining the most favorable measured
+deviations from each cell's trend. Most of the final Local
+difference enters when recovering the field as a discrete curl.
