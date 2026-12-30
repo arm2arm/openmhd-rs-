@@ -31,7 +31,7 @@ pub struct K08Config {
 }
 
 impl K08Config {
-    pub(super) fn validate(
+    pub(in crate::cosmic) fn validate(
         self,
         start: f64,
         width: f64,
@@ -52,7 +52,7 @@ impl K08Config {
         Ok(())
     }
 
-    fn radius(self, a: f64) -> f64 {
+    pub(in crate::cosmic) fn radius(self, a: f64) -> f64 {
         self.radius_kpc_h / (1000.0 * a)
     }
 }
@@ -145,7 +145,7 @@ impl K08 {
     pub const SEED_MASS: f64 = 0.002;
     pub const HOST_MASS: f64 = 1.2;
 
-    pub(super) fn new(config: K08Config) -> Self {
+    pub(in crate::cosmic) fn new(config: K08Config) -> Self {
         Self {
             config,
             hole: None,

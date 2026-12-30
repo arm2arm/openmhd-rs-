@@ -31,6 +31,7 @@ use std::num::NonZeroUsize;
 
 mod adapt;
 mod order;
+mod seed;
 pub(crate) use order::hilbert;
 mod stars;
 pub use stars::k08::{BlackHole, HoleBudget, K08, K08Config, K08Sample};
@@ -289,16 +290,23 @@ impl Universe {
 
     /// Finds g at the present positions, and with `weigh` the potential energy.
     fn gravity(&self, weigh: bool) -> Result<Found, CosmicError> {
+        let seed = self
+            .k08()
+            .filter(|model| weigh && model.hole.is_none() && self.a >= model.config.seed_a);
+        self.gravity_for(weigh, seed)
+    }
+
+    fn gravity_for(&self, weigh: bool, seed: Option<&K08>) -> Result<Found, CosmicError> {
         let found = if let Some(dark) = self.divided {
-            self.solve_own(dark, weigh)
+            self.solve_own(dark, weigh, seed)
         } else if let Some(peers) = current().filter(|peers| peers.size() > 1) {
-            self.solve(&PeerLayout::new(peers.clone()), weigh, |own| {
+            self.solve(&PeerLayout::new(peers.clone()), weigh, seed, |own| {
                 share(&*peers, own.into_flattened())
             })
         } else {
             let threads = NonZeroUsize::new(rayon::current_num_threads());
             let layout = LocalLayout(threads.unwrap_or(NonZeroUsize::MIN));
-            self.solve(&layout, weigh, |own| Ok(vec![own.into_flattened()]))
+            self.solve(&layout, weigh, seed, |own| Ok(vec![own.into_flattened()]))
         };
         found.map_err(CosmicError::Gravity)
     }
@@ -317,7 +325,7 @@ impl Universe {
 
     /// Gravity of a divided box with `dark` particles of dark matter in all. Every
     /// process gives its own matter and receives only its own rows.
-    fn solve_own(&self, dark: usize, weigh: bool) -> Result<Found, String> {
+    fn solve_own(&self, dark: usize, weigh: bool, seed: Option<&K08>) -> Result<Found, String> {
         let peers = current().ok_or("a divided box needs its peers")?;
         let (rank, size) = (peers.rank(), peers.size());
         let layout = PeerLayout::new(peers.clone());
@@ -422,17 +430,34 @@ impl Universe {
         if !peers::agree(found == count) {
             return Err("the ranks lost particles".into());
         }
+        let mut seed_site = None;
         let potential = if weigh {
             Some(noted("gravity energy", || {
                 let near = field.short_potential()?;
                 let [short] = ordered(&*peers, [0.0], |[sum]| {
-                    let rows = field.particles().zip(near);
+                    let rows = field.particles().zip(&near);
                     [rows.fold(sum, |sum, (p, near)| sum + p.mass() * near)]
                 })?;
                 let matter = by_name(&*peers, &matter, all)?;
                 let constant = self.background.gravitational_constant();
                 let mesh = self.mesh()?;
-                let long = mesh.distributed_mesh_energy(&layout, &matter, constant)?;
+                let long = if let Some(model) = seed {
+                    let (long, mut specific) =
+                        mesh.distributed_mesh_potentials(&layout, &matter, constant)?;
+                    seed::add_short(&*peers, all, &mut specific, field.particles().zip(near))?;
+                    seed_site = Some(
+                        seed::Aperture {
+                            domain: gas.domain,
+                            anchor: cells + model.config.anchor,
+                            radius: model.config.radius(self.a),
+                            count: all,
+                        }
+                        .minimum(&layout, &matter, &specific)?,
+                    );
+                    long
+                } else {
+                    mesh.distributed_mesh_energy(&layout, &matter, constant)?
+                };
                 Ok::<_, String>(long.binding() + 0.5 * short)
             })?)
         } else {
@@ -442,7 +467,7 @@ impl Universe {
             pull,
             loads,
             potential,
-            seed_site: None,
+            seed_site,
         })
     }
 
@@ -451,6 +476,7 @@ impl Universe {
         &self,
         layout: &L,
         weigh: bool,
+        seed: Option<&K08>,
         all: impl FnOnce(Vec<[f64; 6]>) -> Result<Vec<Vec<f64>>, String>,
     ) -> Result<Found, String> {
         let gas = &self.gas;
@@ -537,10 +563,7 @@ impl Universe {
             });
             let long = long?;
             let energy = long.pairs() + 0.5 * short;
-            if let Some(model) = self.k08()
-                && model.hole.is_none()
-                && a >= model.config.seed_a
-            {
+            if let Some(model) = seed {
                 // The short potentials are in owner order, the mesh in input
                 // order. Both omit the self term and already contain G.
                 let mut potentials = long.potential;
