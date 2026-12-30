@@ -1,0 +1,139 @@
+{
+  "revision": "8906713d3bd89c3a75b97d5dceba698b604d3ef0",
+  "runs": {
+    "compile2": {
+      "archived_sha256": "c83a26e23e666e2fe50d2adfb2b055f819a2cad80396a8c25d0c247b299392ce",
+      "args": [
+        "python3",
+        "-B",
+        "-c",
+        "import sys,py_compile; [py_compile.compile(p,doraise=True) for p in sys.argv[1:]]; print(sys.version)",
+        "sampling.py",
+        "report.py",
+        "test_report.py"
+      ],
+      "command_sha256": "161fa3d15a50f9a97198c25075e5043476cd0d0adaa095ba9afc49c243baca4b",
+      "cpu": 1,
+      "end": "Wed Dec 30 12:10:59 AM UTC 2026",
+      "group": "hpre2",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "report.py": "fd4e141b4a36ad46abe6b1a99ca72b2ce81c2a3d43ae9003d7ff762326fe20b7",
+        "sampling.py": "da9d6894523e22098d6ac8425f5be132513574dd88c5e1e3bd0eaf8a8fab0900",
+        "test_report.py": "e9e614a3a191986ac427fe6dccaddfccc30992b90705d0a0d9734cf95ae3def1"
+      },
+      "memory": "1Gi",
+      "name": "c3d30r-hpre2-compile2.1",
+      "output_sha256": "c83a26e23e666e2fe50d2adfb2b055f819a2cad80396a8c25d0c247b299392ce",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Wed Dec 30 12:10:59 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "partition": {
+      "archived_sha256": "75fcee68159f64b336d736ee86d0e8f25fac5b23398bfd99b2aefd82c09c4c03",
+      "args": [
+        "python3",
+        "-B",
+        "test_report.py",
+        "Census.test_partition",
+        "-v"
+      ],
+      "command_sha256": "1cbae24f29c616f165fdff2d6d03f7d0f57985769c0bd9af52d6fd5feff7660a",
+      "cpu": 1,
+      "end": "Wed Dec 30 12:11:37 AM UTC 2026",
+      "group": "hctrl2",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "report.py": "fd4e141b4a36ad46abe6b1a99ca72b2ce81c2a3d43ae9003d7ff762326fe20b7",
+        "sampling.py": "da9d6894523e22098d6ac8425f5be132513574dd88c5e1e3bd0eaf8a8fab0900",
+        "test_report.py": "e9e614a3a191986ac427fe6dccaddfccc30992b90705d0a0d9734cf95ae3def1"
+      },
+      "memory": "1Gi",
+      "name": "c3d30r-hctrl2-partition.1",
+      "output_sha256": "75fcee68159f64b336d736ee86d0e8f25fac5b23398bfd99b2aefd82c09c4c03",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Wed Dec 30 12:11:37 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "population": {
+      "archived_sha256": "526193d477a8d8827cb4b17a8308fd2f8e22bf094e57f56f38a09c7b1005f638",
+      "args": [
+        "python3",
+        "-B",
+        "test_report.py",
+        "Census.test_population",
+        "-v"
+      ],
+      "command_sha256": "7e6468639d4c68a218486e708e623fd1871b2c96767416033650923b68cb49cd",
+      "cpu": 1,
+      "end": "Wed Dec 30 12:11:25 AM UTC 2026",
+      "group": "hctrl2",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "report.py": "fd4e141b4a36ad46abe6b1a99ca72b2ce81c2a3d43ae9003d7ff762326fe20b7",
+        "sampling.py": "da9d6894523e22098d6ac8425f5be132513574dd88c5e1e3bd0eaf8a8fab0900",
+        "test_report.py": "e9e614a3a191986ac427fe6dccaddfccc30992b90705d0a0d9734cf95ae3def1"
+      },
+      "memory": "1Gi",
+      "name": "c3d30r-hctrl2-population.1",
+      "output_sha256": "526193d477a8d8827cb4b17a8308fd2f8e22bf094e57f56f38a09c7b1005f638",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Wed Dec 30 12:11:25 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "wrong_series": {
+      "archived_sha256": "1762df722f6146f637959e6b5e0fd03b2e2029dd24e2c734d4382b0a81712597",
+      "args": [
+        "python3",
+        "-B",
+        "test_report.py",
+        "Census.test_wrong_series",
+        "-v"
+      ],
+      "command_sha256": "56750744c37083dc407e4e37dd3d33f16a0d91ff1c6d1bafe8dcbd66b4711424",
+      "cpu": 1,
+      "end": "Wed Dec 30 12:11:23 AM UTC 2026",
+      "group": "hctrl2",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "report.py": "fd4e141b4a36ad46abe6b1a99ca72b2ce81c2a3d43ae9003d7ff762326fe20b7",
+        "sampling.py": "da9d6894523e22098d6ac8425f5be132513574dd88c5e1e3bd0eaf8a8fab0900",
+        "test_report.py": "e9e614a3a191986ac427fe6dccaddfccc30992b90705d0a0d9734cf95ae3def1"
+      },
+      "memory": "1Gi",
+      "name": "c3d30r-hctrl2-wrong-series.1",
+      "output_sha256": "1762df722f6146f637959e6b5e0fd03b2e2029dd24e2c734d4382b0a81712597",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Wed Dec 30 12:11:23 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    }
+  }
+}
