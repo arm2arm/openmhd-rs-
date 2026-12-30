@@ -14,9 +14,10 @@ impl Universe {
     /// accuracy `eta` (fraction of the softening), up to `maximum_bin` ≤ 16.
     /// If this depth is insufficient, the box is unchanged.
     ///
-    /// For gas and dark matter with optional thermal G3, either one process
-    /// or an explicitly [divided](Self::divided) box. Gas, stars and stellar
-    /// transfers use the outer clock. Call on every rank with
+    /// For gas and dark matter with optional thermal G3 and one K08 sink,
+    /// either one process or an explicitly [divided](Self::divided) box.
+    /// Gas, stars, the sink and all source transfers use the outer clock.
+    /// The seed epoch and Eddington bound still apply. Call on every rank with
     /// identical arguments. The global report covers only the additional
     /// dark solver, including one starting mesh evaluation for bin choice.
     /// All clocks synchronize at return. With G3 the complete step is
@@ -29,21 +30,25 @@ impl Universe {
         maximum_bin: u8,
     ) -> Result<BlockStepReport, CosmicError> {
         let peers = current();
-        let thermal_only = self.sources().is_none_or(|s| {
-            s.config.wind.is_none() && s.wind_credits_j().is_none() && self.k08().is_none()
-        });
+        let thermal_only = self
+            .sources()
+            .is_none_or(|s| s.config.wind.is_none() && s.wind_credits_j().is_none());
         let supported = thermal_only
             && self.lightest == 0.
             && self.heaviest == 0.
             && self.gas.domain.shear == Default::default()
             && self.steps < u64::MAX
-            && self.pull.len() == self.gas.own().len() + self.dark.len() + self.stars().len()
+            && self.pull.len()
+                == self.gas.own().len()
+                    + self.dark.len()
+                    + self.stars().len()
+                    + usize::from(self.black_hole().is_some())
             && self.particles() > 0
             && self.divided.is_some() == self.gas.part().is_some()
             && (self.divided.is_some() || peers.as_ref().is_none_or(|p| p.size() == 1));
         if !peers::agree(supported) {
             return Err(CosmicError::Setup(
-                "dark blocks require gas and dark matter without winds, sinks or cell adaptation, divided for multiple ranks",
+                "dark blocks require gas and dark matter without winds or cell adaptation, divided for multiple ranks",
             ));
         }
         if !peers::alike(&[
@@ -53,6 +58,8 @@ impl Universe {
             f64::from(maximum_bin),
             self.particles() as f64,
             f64::from(u8::from(self.sources.is_some())),
+            f64::from(self.k08().is_some()),
+            f64::from(self.black_hole().is_some()),
             self.accuracy.mesh as f64,
             self.accuracy.softening,
             self.accuracy.opening,
@@ -148,7 +155,9 @@ impl Universe {
             let gas = self.gas.cells[self.gas.own()]
                 .iter()
                 .fold(start, |m, q| m + q.mass);
-            [self.stars().iter().fold(gas, |m, p| m + p.mass)]
+            // Count the replicated sink once, just as in the main solve.
+            let stars = self.stars().iter().fold(gas, |m, p| m + p.mass);
+            [self.owned_hole().map_or(stars, |hole| stars + hole.mass)]
         });
         let (mut rows, report) = DistributedTreePm::drift_component(
             layout,
