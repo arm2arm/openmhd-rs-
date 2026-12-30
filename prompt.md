@@ -4748,3 +4748,9 @@ This approved merging PR #514 into the branch for #513, keeping both prompt hist
 **22:46 UTC · Codex in Orca (user)**
 
 > ok now delete the merged branches and commit prompt.md to main
+
+## 2026-12-30
+
+**00:28 UTC · Codex in Orca (user)**
+
+> Verify the dark ID sidecars with real MPI ranks on REANA and check compatibility with the steering branch.
