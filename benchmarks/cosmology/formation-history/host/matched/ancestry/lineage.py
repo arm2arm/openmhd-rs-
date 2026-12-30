@@ -1,5 +1,6 @@
 """Dark identity and mass partitions. All internal arrays use zero-based initial rows."""
 from collections import Counter
+from fractions import Fraction
 import gzip
 from hashlib import sha256
 from math import ceil, log
@@ -140,6 +141,7 @@ def unpack(record, path):
 
 
 def strict_floors(count, m0, m1):
+    m0, m1 = Fraction(m0), Fraction(m1)
     floor = max(count*m0, 8*count*m1)
     return ceil(floor/m0), ceil(floor/m1)
 
