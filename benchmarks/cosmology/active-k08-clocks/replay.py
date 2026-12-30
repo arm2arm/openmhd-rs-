@@ -96,7 +96,7 @@ def load(filename, expected):
     return cases
 
 
-def compare(cases, reference):
+def compare(cases, reference, *, retry="mixed"):
     worst = {}
 
     def check(field, x, y, scale=None):
@@ -107,7 +107,7 @@ def compare(cases, reference):
         worst[field] = max(worst.get(field, 0.), e / norm if norm else 0.)
 
     for case, (boxes, holes, bins) in cases.items():
-        key = "mixed1" if case == "retry4" else case[:-1] + "1"
+        key = retry + "1" if case == "retry4" else case[:-1] + "1"
         ref, expected, clocks = reference[key]
         require(bins == clocks, case + " clock layout")
         enrichment = 0.
@@ -147,7 +147,7 @@ def compare(cases, reference):
             enrichment += b[5]
             check("mass_drift", gas + stars + mass, boxes[0]["inventory"][0])
             check("metal_drift", gas_z + star_z + metals, boxes[0]["inventory"][1] + enrichment)
-    require(cases["retry4"] == cases["mixed4"], "retry")
+    require(cases["retry4"] == cases[retry + "4"], "retry")
     return worst
 
 

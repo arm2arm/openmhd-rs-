@@ -1,4 +1,4 @@
-"""Independent, read-only C3part01 decoder for both MPI box experiments."""
+"""Independent, read-only decoder for MPI thermal checkpoints."""
 
 from hashlib import sha256
 from math import fsum, isfinite
@@ -10,10 +10,14 @@ def require(ok, label):
         raise ValueError(label)
 
 
-def decode(data, ranks, cells, target, first, end, sink=False):
+def decode(data, ranks, cells, target, first, end, sink=False, *, particle_eta=None):
     key = sha256(data[:2016]).digest()
-    require(data[:8] == b"C3part01" and key == data[2016:2048], "header digest")
-    require(unpack_from("<2d", data, 8) == ((1., 8.) if sink else (0., 0.)), "clock")
+    magic = b"C3part01" if particle_eta is None else b"C3part02"
+    expected = (1., 8.) if sink else (0., 0.)
+    if particle_eta is not None:
+        expected = (particle_eta, 8.)
+    require(data[:8] == magic and key == data[2016:2048], "header digest")
+    require(unpack_from("<2d", data, 8) == expected, "clock")
     cursor = 24
     if sink:
         require(unpack_from("<8s2dQ", data, cursor) == (b"C3k08v01", 0.0101, 245., 4095),

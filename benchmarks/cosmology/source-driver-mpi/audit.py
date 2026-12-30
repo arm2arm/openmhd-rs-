@@ -112,8 +112,8 @@ def check_snapshot(state, initial_metals):
             check(metals, initial_metals + state["total"][5], "snapshot metals"))
 
 
-def audit(data, ranks, cells, target, first, end, sink=False, dense=False):
-    state = decode(data["restart.bin"], ranks, cells, target, first, end, sink)
+def audit(data, ranks, cells, target, first, end, sink=False, dense=False, *, particle_eta=None):
+    state = decode(data["restart.bin"], ranks, cells, target, first, end, sink, particle_eta=particle_eta)
     metals = BARYONS * 0.001 if dense else 0.
     mass_err, metal_err = check_snapshot(state, metals)
     sources = rows(data["sources.tsv"])
