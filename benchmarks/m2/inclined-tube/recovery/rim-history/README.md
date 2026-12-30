@@ -184,8 +184,10 @@ No face reconstruction fallback occurred.
 These conservation checks apply to the unaltered coupled Drift
 gas history and to the magnetic shadow's face exchanges and mean
 field. The shadow has no feedback on the gas energy or momentum.
-A fully coupled calculation using the selected faces would need
-a separate conservation check.
+The [coupled follow-up](../rim-coupled/README.md) applies each
+selected eight-component flux to both gas and induction. It
+preserves the positive axial separation through both intervals
+and reports the separate conservation and divergence checks.
 
 The radius cut uses the known geometry of this tube. There are
 only two matched intervals, and the published traces are clipped
