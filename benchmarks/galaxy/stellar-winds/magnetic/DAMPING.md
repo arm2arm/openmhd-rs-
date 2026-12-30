@@ -88,3 +88,47 @@ The shock, at the end in the inner 60% of the gas behind it:
 
 **The limits** are those of the [runs with heat](HEAT.md#runs), and one more: the growth of the magnetic energy at 5 Myr differs by at most 0.02 from
 that of the run with heat and without damping.
+
+## Results
+
+All runs are from `3dabe7df0` on 30 December 2026. **Every check passes, and the field grows as without damping.** The three trials without damping
+repeat their earlier results: without a force the bytes ([log](damping/off-100.txt)), and with the force alone and with heat the numbers. Logs with
+damping: thermal with [100](damping/thermal-100.txt) and [48 pc](damping/thermal-48.txt), kinetic with [48 pc](damping/kinetic-48.txt). The
+[reader](damping/report.py) computes each verdict again. The kinetic run needed four steps less than without damping, and so has one check less.
+
+<!-- replay: python3 damping/report.py --growth -->
+| Model | Size (pc) | Checks passed | Growth with heat | with damping | Difference (points) | Peak, with heat / with damping (μG) | Largest magnetic / gas pressure |
+| --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| thermal | 100 | 6 of 6 | +19.67% | +19.60% | -0.07 | 0.24 / 0.24 | 0.009 / 0.009 |
+| thermal | 48 | 12 of 12 | +22.99% | +23.12% | +0.13 | 0.60 / 0.69 | 0.029 / 0.031 |
+| kinetic | 48 | 11 of 11 | +19.25% | +19.26% | +0.02 | 0.39 / 0.35 | 0.036 / 0.026 |
+
+**The damping also slows ordinary motion of the gas.** It turns far more of it into heat than the field gains:
+
+<!-- replay: python3 damping/report.py --energy -->
+| Model | Size (pc) | Net heat with heat only (10⁴³ J) | with damping | Part of the heat of the gas | Gain of the field (10⁴³ J) | Largest error of the balance |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| thermal | 100 | 0.144 | 112.3 | 0.011% | 1.226 | 2e-08 |
+| thermal | 48 | 0.401 | 111.1 | 0.011% | 1.564 | 1e-08 |
+| kinetic | 48 | 0.015 | 18.9 | 0.001% | 1.303 | 1e-08 |
+
+This is little next to the heat of the gas, but these runs cannot tell how much magnetic energy turns into heat. The
+[runs with heat only](HEAT.md#results) are the ones to read for that.
+
+**The gas** within 9 kpc of the axis and 1 kpc of the plane at 5 Myr, against the run without a field:
+
+<!-- replay: python3 damping/report.py --gas -->
+| Model | Size (pc) | Mass | Mean height | Turning | Radial motion | Vertical motion | Heat | Kinetic energy |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| thermal | 100 | -0.0004% | +0.0027% | -0.0008% | -0.0050% | +0.0488% | +0.0075% | -0.0006% |
+| thermal | 48 | -0.0015% | -0.0013% | -0.0002% | -0.0054% | +0.0139% | +0.0042% | -0.0015% |
+| kinetic | 48 | -0.0001% | -0.0009% | +0.0001% | -0.0006% | +0.0457% | +0.0235% | +0.0003% |
+
+**When to use it.** These galaxies do not need the damping within 5 Myr: the stop rule reached 0.0014 in the 100 pc trial
+with the force alone ([log](damping/forced-100.txt)), and a run stops at 1. With smaller
+cells the [estimate](SHOCK.md#the-galaxies) is a growth of at most 3.9%. The damping is meant for stronger fields and longer runs,
+and stays off by default. Open points:
+
+- No run with damping has cells of 40 pc.
+- The damping slowly smooths the field, and the galaxies ran for 5 Myr only.
+- Fields with more magnetic than gas pressure stop the run.
