@@ -4748,3 +4748,9 @@ This approved merging PR #514 into the branch for #513, keeping both prompt hist
 **22:46 UTC · Codex in Orca (user)**
 
 > ok now delete the merged branches and commit prompt.md to main
+
+## 2026-12-30
+
+**01:23 UTC · Codex in Orca (user)**
+
+> Continue with the registered control comparing long binding energy changes against the spectral force on the same gas states.
