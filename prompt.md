@@ -4991,3 +4991,7 @@ This approved merging PR #514 into the branch for #513, keeping both prompt hist
 **20:24 UTC · Orca coordinator (#557 mapping)**
 
 > The #557 worker supplies owned Vec3 slices in increasing persistent CellId order (OwnedGeometry3::owned_cells), a Range<usize> of global ordinal rows from prefix sums of rank counts, generation u64, step u64, trial u64 and stage u32. Use existing team::own_cells whole-plane cuts for the lattice, including empty ranges. IDs are never array indices. The caller can supply the ordinal range, owned defect slice and earlier parts in this same compact order and consume owned [Vec<Vec3>;2] or Vec<Vec3>. Neighbor data require fresh subscriptions for every new generation or trial. Expose a correction API taking these compact slices in the projection module. Check count and plane-cut compatibility explicitly. Send exact Rust signatures and any integration constraints via a handoff to Codi for #557 as soon as available. Preserve existing reference checks and keep work in your own branch.
+
+**20:56 UTC · Orca coordinator (#555 integration)**
+
+> Profiling PR #564 merged into main as 4cd8ccc90bcbf4e55639bbef5261bc548f514d9d. Integrate origin/main into your branch and proceed with the counters, MPI post and wait boundaries and verified reducer using your frozen plan. No new cluster runs. Use a merge commit and preserve both prompt.md histories in UTC order. No rebase, force-push or merge to main.

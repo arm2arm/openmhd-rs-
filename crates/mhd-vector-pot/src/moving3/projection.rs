@@ -703,6 +703,7 @@ pub(super) trait Normal {
         weighted: &mut [Vec3],
         work: &mut [Vec3],
     ) -> Result<f64> {
+        let _residual = parallel::profile::stage("true_residual");
         self.apply_normal(x, weighted, work)?;
         for (value, &rhs) in work.iter_mut().zip(b) {
             *value = sub(rhs, *value);

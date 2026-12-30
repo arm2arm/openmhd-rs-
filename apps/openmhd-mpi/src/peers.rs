@@ -155,6 +155,8 @@ impl Peers for Link {
         #[cfg(feature = "wave-profile")]
         let _link = profile::stage("link");
         let ends = ends.lock().map_err(|_| "peer thread stopped")?;
+        #[cfg(feature = "wave-profile")]
+        let nonempty = counts.iter().any(|&n| n > 0) || out.iter().any(|row| !row.is_empty());
         let (posted, start) = channel();
         let request = Request::Each(out, counts.to_vec(), Some(posted));
         ends.0.send(request).map_err(|_| "MPI thread stopped")?;
@@ -164,7 +166,11 @@ impl Peers for Link {
             // profile stack through completion, so work and wait never overlap
             // in the exclusive clock.
             #[cfg(feature = "wave-profile")]
-            let _work = profile::stage("mpi_callback");
+            let _work = profile::stage(if nonempty {
+                "mpi_callback"
+            } else {
+                "mpi_empty_callback"
+            });
             ready();
         }
         #[cfg(feature = "wave-profile")]
@@ -172,7 +178,7 @@ impl Peers for Link {
         let answer = match ends.1.try_recv() {
             Ok(reply) => {
                 #[cfg(feature = "wave-profile")]
-                let _complete = profile::stage("mpi_reply_ready");
+                let _complete = nonempty.then(|| profile::stage("mpi_reply_ready"));
                 reply
             }
             Err(TryRecvError::Empty) => {

@@ -291,7 +291,7 @@ impl Share {
             slots.filter(|(_, s)| !s.is_empty()).collect()
         });
         let (exports, imports, foreign) = (
-            exports.collect(),
+            exports.collect::<Vec<_>>(),
             imports.collect::<Vec<_>>(),
             foreign.collect(),
         );
@@ -338,6 +338,25 @@ impl Share {
         if active() {
             let _inventory = stage("inventory");
             metric("projection_owned", own.len());
+            metric("local.imports", imports.iter().map(capacity).sum());
+            metric("local.exports", exports.iter().map(capacity).sum());
+            if schedule.split() {
+                metric(
+                    "projection_interior",
+                    plans.iter().map(|plan| plan.interior.len()).sum(),
+                );
+                metric(
+                    "projection_boundary",
+                    plans.iter().map(|plan| plan.boundary.len()).sum(),
+                );
+                metric(
+                    "local.row_plans",
+                    plans
+                        .iter()
+                        .map(|plan| capacity(&plan.interior) + capacity(&plan.boundary))
+                        .sum(),
+                );
+            }
             metric("projection_ghosts", imports.iter().map(Vec::len).sum());
             metric(
                 "nonzeros",
@@ -452,7 +471,7 @@ impl<'a> Team<'a> {
         let own = self.share.cells[self.share.rank].clone();
         peers::timed(self.peers.as_deref(), "solve", || {
             let (part, report) = self.correction(&defect[own], interval)?;
-            Ok((self.gather(&part)?, report))
+            Ok((self.gather(&part, true)?, report))
         })
     }
 
@@ -467,7 +486,10 @@ impl<'a> Team<'a> {
         peers::timed(self.peers.as_deref(), "solve", || {
             let (parts, report) =
                 self.parts(&defect[own.clone()], interval, Some((earlier, own)))?;
-            Ok(([self.gather(&parts[0])?, self.gather(&parts[1])?], report))
+            Ok((
+                [self.gather(&parts[0], true)?, self.gather(&parts[1], true)?],
+                report,
+            ))
         })
     }
 
@@ -514,6 +536,16 @@ impl<'a> Team<'a> {
             },
             capacity(x),
         );
+        if active() && share.schedule.split() {
+            metric(
+                if kernel == "halo" {
+                    "local.curls_double"
+                } else {
+                    "local.curls_single"
+                },
+                curls.iter().map(capacity).sum(),
+            );
+        }
         if share.size > 1 {
             let _packing = stage("halo_pack");
             let sent = parallel::map_indexed(share.size, NonZeroUsize::MIN, |r| {
@@ -561,16 +593,21 @@ impl<'a> Team<'a> {
         let x: &[T] = x;
         if share.schedule.split() {
             if share.schedule == Schedule::Split || share.size == 1 {
+                let _local = stage("interior_curl");
                 self.curls(x, curls, true);
             }
-            self.curls(x, curls, false);
+            {
+                let _remote = stage("boundary_curl");
+                self.curls(x, curls, false);
+            }
+            let _scatter = stage("block_transpose");
             self.transpose(curls, private);
         } else {
             parallel::update_indexed(private, NonZeroUsize::MIN, |k, part| run(k, x, part));
         }
         let private: &[Private<T>] = private;
         let returned = if share.size > 1 {
-            let _packing = stage("halo_pack");
+            let _packing = stage("partial_pack");
             let sent = parallel::map_indexed(share.size, NonZeroUsize::MIN, |r| {
                 let list = &share.foreign[r];
                 let mut sums = Vec::with_capacity(list.iter().map(|(_, s)| s.len()).sum());
@@ -580,10 +617,16 @@ impl<'a> Team<'a> {
                 T::write(sums.into_iter())
             });
             let counts: Vec<_> = share.returned.iter().map(|&n| T::words(n)).collect();
-            self.swap(kernel, sent, &counts)?
+            let label = match (active(), kernel) {
+                (false, _) => kernel,
+                (true, "halo") => "partial_columns",
+                _ => "light_partial_columns",
+            };
+            self.swap(label, sent, &counts)?
         } else {
             Vec::new()
         };
+        let _merge = stage("partial_merge");
         parallel::fill_indexed(out, CELL_GRAIN, |k| {
             let begin = k.checked_sub(1).map_or(0, |i| share.merge_ends[i]);
             let parts = &share.merge[begin..share.merge_ends[k]];
@@ -615,21 +658,34 @@ impl<'a> Team<'a> {
     }
 
     /// Values of all processes in the order of their ranks.
-    fn collect(&self, own: Vec<f64>, counts: &[usize]) -> Result<Vec<f64>> {
+    fn collect(&self, own: Vec<f64>, counts: &[usize], label: &'static str) -> Result<Vec<f64>> {
         let Some(peers) = &self.peers else {
             return Ok(own);
         };
         let mut expected = counts.to_vec();
         expected[self.share.rank] = 0;
         Ok(peers::timed(Some(&**peers), "sums", || {
+            let _context = (label != "sums").then(|| stage(label));
             peers.gather(own, &expected)
         })?)
     }
 
-    fn gather(&self, part: &[Vec3]) -> Result<Vec<Vec3>> {
+    fn gather(&self, part: &[Vec3], correction: bool) -> Result<Vec<Vec3>> {
         let counts: Vec<_> = self.share.cells.iter().map(|c| 3 * c.len()).collect();
-        let _gather = stage("vector_gather");
-        let all = self.collect(part.as_flattened().to_vec(), &counts)?;
+        let _gather = stage(if correction {
+            "correction_copy"
+        } else {
+            "factor_copy"
+        });
+        let all = self.collect(
+            part.as_flattened().to_vec(),
+            &counts,
+            if correction {
+                "correction_gather"
+            } else {
+                "vector_gather"
+            },
+        )?;
         metric("tmp.full.gather_vector", capacity(&all));
         Ok(all
             .as_chunks::<3>()
@@ -663,7 +719,7 @@ impl Normal for Team<'_> {
             pairs.map(|(a, b)| inner(&a[rows.clone()], &b[rows.clone()]))
         });
         let counts: Vec<_> = self.share.block_counts.iter().map(|n| N * n).collect();
-        let sums = self.collect(own.into_flattened(), &counts)?;
+        let sums = self.collect(own.into_flattened(), &counts, "sums")?;
         let totals = std::array::from_fn(|k| sums.iter().skip(k).step_by(N).sum());
         #[cfg(test)]
         parity::observe(&totals);
@@ -674,7 +730,7 @@ impl Normal for Team<'_> {
         if let Some(c) = &self.share.compact {
             return self.sparse_action(x, &c.forward, &self.share.exports, false);
         }
-        let (all, ids) = (self.gather(x)?, &self.share.owned);
+        let (all, ids) = (self.gather(x, false)?, &self.share.owned);
         Ok(parallel::map_indexed(ids.len(), CELL_GRAIN, |k| {
             self.screen.curl_row(&all, ids[k])
         }))
@@ -688,7 +744,7 @@ impl Normal for Team<'_> {
         if let Some(c) = &self.share.compact {
             return self.sparse_action(&weighted, &c.adjoint, &c.adjoint_exports, true);
         }
-        let all = self.gather(&weighted)?;
+        let all = self.gather(&weighted, false)?;
         Ok(parallel::map_indexed(ids.len(), CELL_GRAIN, |k| {
             self.screen.dual_column(&all, ids[k])
         }))
@@ -730,7 +786,11 @@ impl Normal for Team<'_> {
         Ok(true)
     }
     fn check(&self, valid: bool) -> Result<bool> {
-        let all = self.collect(vec![f64::from(u8::from(valid))], &vec![1; self.share.size])?;
+        let all = self.collect(
+            vec![f64::from(u8::from(valid))],
+            &vec![1; self.share.size],
+            "projection_check",
+        )?;
         Ok(all.into_iter().all(|v| v == 1.))
     }
     fn precondition_into(&self, x: &[Vec3], size: f64, output: &mut [Vec3]) -> Result<()> {
