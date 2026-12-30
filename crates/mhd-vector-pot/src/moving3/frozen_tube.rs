@@ -6,6 +6,8 @@ use moving_mesh::three_d::fit::FitOrder3;
 use sha2::{Digest, Sha256};
 use std::io::{BufWriter, Write};
 
+mod weights;
+
 const FLOW: Vec3 = [1., 1., 2.];
 const SCALE: f64 = 1e-3;
 
@@ -197,6 +199,21 @@ struct Pair {
 }
 
 fn replay(s: AcceptedStages<'_>, shadow: &[Gauge], corrected: bool) -> Result<Pair> {
+    replay_with(s, shadow, corrected, |d, dt| {
+        if corrected {
+            Ok(Some(s.old.epoch.screen.correction(d, dt)?.0))
+        } else {
+            Ok(None)
+        }
+    })
+}
+
+fn replay_with(
+    s: AcceptedStages<'_>,
+    shadow: &[Gauge],
+    identity: bool,
+    mut solve: impl FnMut(&[Vec3], f64) -> Result<Option<Vec<Vec3>>>,
+) -> Result<Pair> {
     let sim = s.old;
     if !std::ptr::eq(sim.geometry(), s.endpoint)
         || sim.earlier.is_some()
@@ -214,24 +231,19 @@ fn replay(s: AcceptedStages<'_>, shadow: &[Gauge], corrected: bool) -> Result<Pa
     if sim.time() == 0. && p != local_p {
         return Err("first predictors differ before projection".into());
     }
-    // Only the identity control restores both increments. It must reproduce
-    // the accepted solver trajectory through consecutive steps.
-    let opening = if corrected {
-        let (z, _) = sim.epoch.screen.correction(&old.defect, dt)?;
-        for (q, &v) in p.iter_mut().zip(&z) {
+    let opening = solve(&old.defect, dt)?;
+    if let Some(z) = &opening {
+        for (q, &v) in p.iter_mut().zip(z) {
             q.a = add(q.a, v);
         }
-        if p != potentials(s.predictor) {
+        if identity && p != potentials(s.predictor) {
             return Err("identity predictor".into());
         }
-        Some(z)
-    } else {
-        None
-    };
+    }
     let (predicted, second) = frozen(s, &p, true)?;
     let mut next = advance(shadow, &old, Some(&predicted), dt)?;
     if let Some(z) = opening {
-        let (end, _) = sim.epoch.screen.correction(&predicted.defect, 0.5 * dt)?;
+        let end = solve(&predicted.defect, 0.5 * dt)?.ok_or("missing closing correction")?;
         for ((q, v), w) in next.iter_mut().zip(end).zip(z) {
             q.a = add(q.a, axpy(v, 0.5, w));
         }
@@ -377,8 +389,11 @@ fn frame(
     Ok(())
 }
 
-fn run(n: u32, full: bool) -> Result<()> {
+fn run(n: u32, full: bool, weight: Option<&str>) -> Result<()> {
     let mut sim = tube(n)?;
+    let mut sweep = weight
+        .map(|name| weights::Sweep::new(&sim, name))
+        .transpose()?;
     let mut shadow = potentials(sim.cells());
     let mut stages = BufWriter::new(std::fs::File::create_new("stages.txt")?);
     let mut fields = BufWriter::new(std::fs::File::create_new("pairs.bin")?);
@@ -387,8 +402,18 @@ fn run(n: u32, full: bool) -> Result<()> {
     let dt = 1. / f64::from(64 * n);
     let steps = if full { 64 * n } else { 4 * n };
     for step in 1..=steps {
-        let (report, pair) =
-            sim.step_observing::<false, _>(dt, None, |_| {}, |s| replay(s, &shadow, false))?;
+        let (report, pair) = sim.step_observing::<false, _>(
+            dt,
+            None,
+            |_| {},
+            |s| match &mut sweep {
+                Some(w) => w.observe(s, &shadow, step),
+                None => replay(s, &shadow, false),
+            },
+        )?;
+        if let Some(w) = &mut sweep {
+            w.check(&sim, &pair)?;
+        }
         stage_row(
             &mut stages,
             step,
@@ -414,11 +439,15 @@ fn run(n: u32, full: bool) -> Result<()> {
 #[test]
 #[ignore = "one registered paired trajectory per REANA workflow"]
 fn trajectory() -> Result<()> {
+    registered(None)
+}
+
+fn registered(weight: Option<&str>) -> Result<()> {
     let n = std::env::var("PAIR_N")?.parse()?;
     let full = match (n, std::env::var("PAIR_STOP")?.as_str()) {
         (16 | 32, "short") => false,
         (16, "full") => true,
         _ => return Err("unregistered replay".into()),
     };
-    parallel::with_threads(4, || run(n, full))?
+    parallel::with_threads(4, || run(n, full, weight))?
 }
