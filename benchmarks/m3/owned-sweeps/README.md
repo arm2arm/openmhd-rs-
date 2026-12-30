@@ -26,6 +26,17 @@ for #552. It does not qualify the moving wave or remove the M3 limit.
   endpoint pair stays global, including the one-rank control. Use the
   owned API for an end-to-end local *geometry and sweep* comparison.
 
+For the [#557 state adapter](../owned-wave/README.md), build with the
+same sweep flag and set `OPENMHD_OWNED_WAVE=1` at launch. Both predictor
+and corrector call `SharedSweeps3::for_step`. The state ledger reads the
+canonical correction on the lower-ID producer, multiplies it by the
+stage average and routes the signed result. No second volume solve is
+needed. At 16³ the two-rank whole-plane and cell cuts coincide. The
+three-rank cuts differ, so #557 requests complete geometry and the
+sweep records `sweep.fallback.full_geometry`. Keep that layout as a
+parity control only. Leave the state switch unset for isolated #556
+timings. Integrated state, energy and checkpoint parity remain unmeasured.
+
 On a fixed periodic domain in f64 code units, the high-ID rank sends
 the negative incidence's lifted displacement and its own velocity. The
 low-ID rank uses the same face-rate kernel as prescribed motion and
