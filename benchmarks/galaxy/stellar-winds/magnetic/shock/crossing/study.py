@@ -6,7 +6,7 @@ from pathlib import Path
 from statistics import mean
 
 from campaign import MODES, SEEDS, SIZES, require
-from evidence import ENTROPY, GAMMA, PHASES, verify
+from evidence import GAMMA, PHASES, SPEED, verify
 from compare import decision, region
 
 NEW = SEEDS[1:]
@@ -32,6 +32,8 @@ def estimate(row, n, band, phase):
     values = {k: mean(q[k] for q in points) for k in points[0]}
     for k in ("F_error", "K_error", "K_up", "p_error", "rho_error", "Bz_error"):
         values[k+"_mae"] = mean(abs(q[k]) for q in points)
+        values[k+"_min"] = min(q[k] for q in points)
+        values[k+"_max"] = max(q[k] for q in points)
     values["abs_x"] = mean(abs(q["distance"]) for q in points)
     return values
 
@@ -45,9 +47,11 @@ def contrast(a, b, n, band, phase):
         values = [q["log_f"]-p["log_f"], q["log_b"]-p["log_b"],
                   (p["log_p"]-q["log_p"])/GAMMA,
                   *((q[k]-p[k])/GAMMA for k in ("transport", "heat", "other")), start/GAMMA]
-        require(abs(values[0]-fsum(values[1:])) <= 1e-10, "paired log F budget")
-        terms.append(values)
-    return {key: mean(x) for key,x in zip(TERMS, zip(*terms))}
+        residual = abs(values[0]-fsum(values[1:]))
+        require(residual <= 1e-10, "paired log F budget")
+        terms.append([*values, residual])
+    return dict({key: mean(x) for key,x in zip(TERMS, zip(*terms))},
+                max_residual=max(q[-1] for q in terms))
 
 
 def endpoint(row):
@@ -57,6 +61,26 @@ def endpoint(row):
                 rho=core["rho"].mae, core_Bz=core["Bz"].mae, core_p=core["p"].mae,
                 p=main["p"].mae, Bz=main["Bz"].mae,
                 shoulder_F=region(row,"shoulder")["Bz_per_mass"].mae)
+
+
+def partition(row, n):
+    """Contributions of the two tracked bands and the rest to the core F moments."""
+    snapshot = row.run.snapshots[-1]
+    volume, metrics = snapshot.zones["core"]
+    f = metrics["Bz_per_mass"]
+    total = dict(volume=1., bias=f.bias, mae=f.mae, square=f.rms**2)
+    parts = {}
+    for band in (.5, 1.5):
+        points = [row.cells[i]["END"] for i in labels(row, n, band)]
+        require(all(abs(p["x"]) < .3*SPEED*snapshot.time for p in points), "label outside final core")
+        samples = [(p["v"]/volume, p["F_error"]) for p in points]
+        parts[band] = dict(volume=fsum(w for w,x in samples), bias=fsum(w*x for w,x in samples),
+                           mae=fsum(w*abs(x) for w,x in samples), square=fsum(w*x*x for w,x in samples))
+    parts["rest"] = {k: v - fsum(part[k] for part in parts.values()) for k,v in total.items()}
+    for part in parts.values():
+        require(0 < part["volume"] < 1 and abs(part["bias"]) <= part["mae"]+1e-12
+                and part["mae"]**2 <= part["volume"]*part["square"]+1e-12, "invalid core split")
+    return parts
 
 
 def screen(rows, seed):
@@ -81,6 +105,10 @@ def report(rows):
     print("min density and pressure", min(s.rho_min for s in states), min(s.p_min for s in states))
     for k in sorted({k for r in rows.values() for k in r.worst}):
         print("max", k, max(r.worst.get(k, 0) for r in rows.values()))
+    paths = [track for r in rows.values() for track in r.cells.values()]
+    if paths:
+        print("max other", max(abs(p["other"]) for t in paths for p in t.values()))
+        print("latest crossing in spacings", max(t["POST"]["travel"] for t in paths))
     for (mode,n,seed), row in rows.items():
         if not row.cells:
             print(mode, n, seed, "GUARD STOP", row.run.stop)
@@ -106,7 +134,7 @@ def report(rows):
 
 def export(rows, directory):
     directory.mkdir(exist_ok=True, parents=True)
-    data = {"histories": [], "paired": [], "endpoints": [], "regions": []}
+    data = {"histories": [], "paired": [], "endpoints": [], "regions": [], "partition": []}
     for (mode,n,seed), row in rows.items():
         identity = dict(mode=mode, n=n, seed=seed, stop=row.run.stop)
         for state in row.run.snapshots:
@@ -117,6 +145,8 @@ def export(rows, directory):
         if row.cells:
             data["endpoints"].append(dict(identity, steps=row.steps, calls=row.calls,
                                            switch=float(row.switch[0]), exits=row.exits, **endpoint(row)))
+            for layer, part in partition(row,n).items():
+                data["partition"].append(dict(identity,layer=layer,**part))
             for band in (.5, 1.5):
                 for event in PHASES:
                     data["histories"].append(dict(identity, layer=band, phase=event,

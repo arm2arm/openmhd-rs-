@@ -151,6 +151,19 @@ def previous(mode, n, result):
         old = digest(next(line for line in raw.splitlines() if line.startswith(key+" ")),key)
         current = {"INPUT":result.initial, "SWITCH":result.switch, "FINAL":result.final}[key]
         require(current == old, "archived seed-11 " + key)
+    # The END observer runs before the last gravity kick. Match its cells
+    # against the independent post-kick core dump without assuming sort order.
+    by_volume = {}
+    for line in raw.splitlines():
+        if line.startswith("BIN "):
+            x, v, rho, p, b = numbers(line.split()[2:])
+            require(v not in by_volume, "ambiguous archived volume")
+            by_volume[v] = x, rho, p, b
+    for track in result.cells.values():
+        q = track["END"]
+        old = by_volume.pop(q["v"])
+        current = q["distance"], q["rho"], q["p"], q["bz"]
+        check(result.worst, "archive_cell", max(abs(x-y) for x,y in zip(old,current)))
 
 
 def controls(records):
