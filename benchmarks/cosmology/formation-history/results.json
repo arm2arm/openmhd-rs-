@@ -1,0 +1,358 @@
+{
+  "cases": {
+    "cold1": {
+      "archive_sha256": "606f209587f4d4bc45172cd3d9890a7a67b8f299cf8a63ba28b7e95fdae49580",
+      "duration_years": 1225373.7970270168,
+      "h": 0.678,
+      "history": [
+        {
+          "a": 0.01594064593791806,
+          "bh_msun": 0.0,
+          "birth_count": 0,
+          "dt_years": 1030458.1192516629,
+          "gas_msun": 2465763308403951.5,
+          "rates": {
+            "bh_accreted": 0.0,
+            "expected_locked": 0.0,
+            "formed": 0.0,
+            "returned": 0.0,
+            "sampled_stars": 0.0
+          },
+          "redshift": 61.73271509163234,
+          "seed_msun": 0.0,
+          "stars": 0,
+          "stellar_msun": 0.0,
+          "step": 1
+        },
+        {
+          "a": 0.016,
+          "bh_msun": 0.0,
+          "birth_count": 0,
+          "dt_years": 194915.67777535383,
+          "gas_msun": 2465763308403940.0,
+          "rates": {
+            "bh_accreted": 0.0,
+            "expected_locked": 0.0,
+            "formed": 0.0,
+            "returned": 0.0,
+            "sampled_stars": 0.0
+          },
+          "redshift": 61.5,
+          "seed_msun": 0.0,
+          "stars": 0,
+          "stellar_msun": 0.0,
+          "step": 2
+        }
+      ],
+      "initial_inventory": "supplied",
+      "job": "om26-cold30da34ef01cold1-box.1",
+      "max_relative_baryon_error": 5.918995218335632e-15,
+      "mean_rates": {
+        "bh_accreted": 0.0,
+        "expected_locked": 0.0,
+        "formed": 0.0,
+        "returned": 0.0,
+        "sampled_stars": 0.0
+      },
+      "rate_units": "Msun yr^-1 cMpc^-3",
+      "reference_baryons_msun": 2465763308403937.0,
+      "volume_cmpc3": 401070.6957625552
+    },
+    "cold3": {
+      "archive_sha256": "bf6afdf5d4d9671e9fce404493564ce45f30bea959a94a0d1efb95545ac34dae",
+      "duration_years": 1225373.7970270168,
+      "h": 0.678,
+      "history": [
+        {
+          "a": 0.01594064593791806,
+          "bh_msun": 0.0,
+          "birth_count": 0,
+          "dt_years": 1030458.1192516629,
+          "gas_msun": 2465763308403951.5,
+          "rates": {
+            "bh_accreted": 0.0,
+            "expected_locked": 0.0,
+            "formed": 0.0,
+            "returned": 0.0,
+            "sampled_stars": 0.0
+          },
+          "redshift": 61.73271509163234,
+          "seed_msun": 0.0,
+          "stars": 0,
+          "stellar_msun": 0.0,
+          "step": 1
+        },
+        {
+          "a": 0.016,
+          "bh_msun": 0.0,
+          "birth_count": 0,
+          "dt_years": 194915.67777535383,
+          "gas_msun": 2465763308403940.0,
+          "rates": {
+            "bh_accreted": 0.0,
+            "expected_locked": 0.0,
+            "formed": 0.0,
+            "returned": 0.0,
+            "sampled_stars": 0.0
+          },
+          "redshift": 61.5,
+          "seed_msun": 0.0,
+          "stars": 0,
+          "stellar_msun": 0.0,
+          "step": 2
+        }
+      ],
+      "initial_inventory": "supplied",
+      "job": "om26-cold30da34ef01cold3-box.1",
+      "max_relative_baryon_error": 5.918995218335632e-15,
+      "mean_rates": {
+        "bh_accreted": 0.0,
+        "expected_locked": 0.0,
+        "formed": 0.0,
+        "returned": 0.0,
+        "sampled_stars": 0.0
+      },
+      "rate_units": "Msun yr^-1 cMpc^-3",
+      "reference_baryons_msun": 2465763308403937.0,
+      "volume_cmpc3": 401070.6957625552
+    },
+    "direct8": {
+      "archive_sha256": "86bc5b9a05d73b339e178c16535d05f0314a561fa7cc3a6adb381a4b2c9ca551",
+      "duration_years": 263121.16391273023,
+      "h": 0.678,
+      "history": [
+        {
+          "a": 0.0101,
+          "bh_msun": 29498525.073746312,
+          "birth_count": 4096,
+          "dt_years": 260509.52903580814,
+          "gas_msun": 2465445395313296.0,
+          "rates": {
+            "bh_accreted": 0.0,
+            "expected_locked": 3.042450820765639,
+            "formed": 3.38050091196176,
+            "returned": 0.3380500911961828,
+            "sampled_stars": 3.042450820765639
+          },
+          "redshift": 98.00990099009901,
+          "seed_msun": 29498525.073746312,
+          "stars": 4096,
+          "stellar_msun": 317883592176.12415,
+          "step": 1
+        },
+        {
+          "a": 0.010101,
+          "bh_msun": 29500235.19620898,
+          "birth_count": 4096,
+          "dt_years": 2611.634876922092,
+          "gas_msun": 2465442221351268.0,
+          "rates": {
+            "bh_accreted": 1.6326527357982869e-06,
+            "expected_locked": 3.0301776814209065,
+            "formed": 3.3668640904676748,
+            "returned": 0.33668640904677255,
+            "sampled_stars": 3.0301776814209065
+          },
+          "redshift": 98.000099000099,
+          "seed_msun": 0.0,
+          "stars": 8192,
+          "stellar_msun": 321057552446.5767,
+          "step": 2
+        }
+      ],
+      "initial_inventory": "supplied",
+      "job": "om26-wo306d7d74aedirect8-box.1",
+      "max_relative_baryon_error": 2.437233325197025e-14,
+      "mean_rates": {
+        "bh_accreted": 1.6205054596548105e-08,
+        "expected_locked": 3.042329002519302,
+        "formed": 3.3803655583547187,
+        "returned": 0.3380365558354788,
+        "sampled_stars": 3.042329002519302
+      },
+      "rate_units": "Msun yr^-1 cMpc^-3",
+      "reference_baryons_msun": 2465763308403937.0,
+      "volume_cmpc3": 401070.6957625552
+    },
+    "large4": {
+      "archive_sha256": "17ffc0e908c0d8bae03ac6024e95fd1c9a1076c8adc8c678e55550cb8e55d40e",
+      "duration_years": 263121.16391273023,
+      "h": 0.678,
+      "history": [
+        {
+          "a": 0.0101,
+          "bh_msun": 29498525.073746312,
+          "birth_count": 32768,
+          "dt_years": 260509.52903580814,
+          "gas_msun": 2465445395314510.5,
+          "rates": {
+            "bh_accreted": 0.0,
+            "expected_locked": 3.042450820765908,
+            "formed": 3.380500911961386,
+            "returned": 0.3380500911961548,
+            "sampled_stars": 3.042450820765908
+          },
+          "redshift": 98.00990099009901,
+          "seed_msun": 29498525.073746312,
+          "stars": 32768,
+          "stellar_msun": 317883592176.1522,
+          "step": 1
+        },
+        {
+          "a": 0.010101,
+          "bh_msun": 29500235.19620898,
+          "birth_count": 32768,
+          "dt_years": 2611.634876922092,
+          "gas_msun": 2465442221351015.0,
+          "rates": {
+            "bh_accreted": 1.6326527357982869e-06,
+            "expected_locked": 3.0301776814215278,
+            "formed": 3.3668640904684755,
+            "returned": 0.33668640904678504,
+            "sampled_stars": 3.0301776814215278
+          },
+          "redshift": 98.000099000099,
+          "seed_msun": 0.0,
+          "stars": 65536,
+          "stellar_msun": 321057552446.60547,
+          "step": 2
+        }
+      ],
+      "initial_inventory": "supplied",
+      "job": "om26-wo306d7d74aelarge4-box.1",
+      "max_relative_baryon_error": 5.168675530364262e-13,
+      "mean_rates": {
+        "bh_accreted": 1.6205054596548105e-08,
+        "expected_locked": 3.0423290025195744,
+        "formed": 3.3803655583543564,
+        "returned": 0.33803655583545117,
+        "sampled_stars": 3.0423290025195744
+      },
+      "rate_units": "Msun yr^-1 cMpc^-3",
+      "reference_baryons_msun": 2465763308403937.0,
+      "volume_cmpc3": 401070.6957625552
+    },
+    "large8": {
+      "archive_sha256": "5fd2a405482434b0455f1e48c56a8afc43381ebb385259322127d2f41bc1fa2c",
+      "duration_years": 263121.16391273023,
+      "h": 0.678,
+      "history": [
+        {
+          "a": 0.0101,
+          "bh_msun": 29498525.073746312,
+          "birth_count": 32768,
+          "dt_years": 260509.52903580814,
+          "gas_msun": 2465445395314510.5,
+          "rates": {
+            "bh_accreted": 0.0,
+            "expected_locked": 3.0424508207654517,
+            "formed": 3.380500911961999,
+            "returned": 0.3380500911961655,
+            "sampled_stars": 3.0424508207654517
+          },
+          "redshift": 98.00990099009901,
+          "seed_msun": 29498525.073746312,
+          "stars": 32768,
+          "stellar_msun": 317883592176.10455,
+          "step": 1
+        },
+        {
+          "a": 0.010101,
+          "bh_msun": 29500235.19620898,
+          "birth_count": 32768,
+          "dt_years": 2611.634876922092,
+          "gas_msun": 2465442221351015.0,
+          "rates": {
+            "bh_accreted": 1.6326527357982869e-06,
+            "expected_locked": 3.030177681421495,
+            "formed": 3.3668640904680256,
+            "returned": 0.3366864090468101,
+            "sampled_stars": 3.030177681421495
+          },
+          "redshift": 98.000099000099,
+          "seed_msun": 0.0,
+          "stars": 65536,
+          "stellar_msun": 321057552446.55774,
+          "step": 2
+        }
+      ],
+      "initial_inventory": "supplied",
+      "job": "om26-wo306d7d74aelarge8-box.1",
+      "max_relative_baryon_error": 5.168675530364262e-13,
+      "mean_rates": {
+        "bh_accreted": 1.6205054596548105e-08,
+        "expected_locked": 3.0423290025191223,
+        "formed": 3.3803655583549594,
+        "returned": 0.33803655583546194,
+        "sampled_stars": 3.0423290025191223
+      },
+      "rate_units": "Msun yr^-1 cMpc^-3",
+      "reference_baryons_msun": 2465763308403937.0,
+      "volume_cmpc3": 401070.6957625552
+    },
+    "resume8": {
+      "archive_sha256": "183c0ae0b1df7ca897fd3145fefa7bc84c333875d3a3533b7515bdae296e7d39",
+      "duration_years": 263121.16391273023,
+      "h": 0.678,
+      "history": [
+        {
+          "a": 0.0101,
+          "bh_msun": 29498525.073746312,
+          "birth_count": 32768,
+          "dt_years": 260509.52903580814,
+          "gas_msun": 2465445395314510.5,
+          "rates": {
+            "bh_accreted": 0.0,
+            "expected_locked": 3.042450820765908,
+            "formed": 3.380500911961386,
+            "returned": 0.3380500911961548,
+            "sampled_stars": 3.042450820765908
+          },
+          "redshift": 98.00990099009901,
+          "seed_msun": 29498525.073746312,
+          "stars": 32768,
+          "stellar_msun": 317883592176.1522,
+          "step": 1
+        },
+        {
+          "a": 0.010101,
+          "bh_msun": 29500235.19620898,
+          "birth_count": 32768,
+          "dt_years": 2611.634876922092,
+          "gas_msun": 2465442221351015.0,
+          "rates": {
+            "bh_accreted": 1.6326527357982869e-06,
+            "expected_locked": 3.030177681421495,
+            "formed": 3.3668640904680256,
+            "returned": 0.3366864090468101,
+            "sampled_stars": 3.030177681421495
+          },
+          "redshift": 98.000099000099,
+          "seed_msun": 0.0,
+          "stars": 65536,
+          "stellar_msun": 321057552446.6054,
+          "step": 2
+        }
+      ],
+      "initial_inventory": "supplied",
+      "job": "om26-wrep306d7d74aeresume8-box.1",
+      "max_relative_baryon_error": 5.168675530364262e-13,
+      "mean_rates": {
+        "bh_accreted": 1.6205054596548105e-08,
+        "expected_locked": 3.042329002519574,
+        "formed": 3.3803655583543524,
+        "returned": 0.3380365558354514,
+        "sampled_stars": 3.042329002519574
+      },
+      "rate_units": "Msun yr^-1 cMpc^-3",
+      "reference_baryons_msun": 2465763308403937.0,
+      "volume_cmpc3": 401070.6957625552
+    }
+  },
+  "controls": 8,
+  "max_relative_step_rate_difference": {
+    "cold1-cold3": 0.0,
+    "large4-large8": 1.8128766285035559e-13,
+    "large8-resume8": 1.8128766285035559e-13
+  }
+}
