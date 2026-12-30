@@ -1,0 +1,148 @@
+{
+  "commands": [
+    {
+      "argv": [
+        "rustc",
+        "-Vv"
+      ],
+      "status": 0
+    },
+    {
+      "argv": [
+        "rustfmt",
+        "--edition",
+        "2024",
+        "coupled.rs"
+      ],
+      "status": 0
+    },
+    {
+      "argv": [
+        "rustfmt",
+        "--edition",
+        "2024",
+        "--check",
+        "coupled.rs"
+      ],
+      "status": 0
+    },
+    {
+      "argv": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "status": 0
+    },
+    {
+      "argv": [
+        "cargo",
+        "clippy",
+        "--locked",
+        "--offline",
+        "-p",
+        "cosmology",
+        "--example",
+        "sheet-force",
+        "--all-features",
+        "--profile",
+        "test",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "status": 0
+    },
+    {
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-p",
+        "cosmology",
+        "--example",
+        "sheet-force",
+        "--release",
+        "--no-run",
+        "--message-format=json"
+      ],
+      "status": 0
+    },
+    {
+      "argv": [
+        "/tmp/coupled-l6ma_fjy/source/target/release/build/cosmology/43cfbc341da6314e/out/sheet_force-43cfbc341da6314e",
+        "--list",
+        "--format",
+        "terse"
+      ],
+      "status": 0
+    }
+  ],
+  "cpu.max": "max 100000",
+  "crates": 85,
+  "formatted": "b77364d1f684c9807d334887fa8d110a885ab3e312c48984fc66f0987a5b08a4",
+  "instrumented_collision": "7e66ad497145ebdfbdd494c88c76e26b9b63d6c277f523e3b520ad9826588951",
+  "log": "4665f2add1f57ba78c456688347b0e7f261c19e2e49bd7bcafd55526045904c6",
+  "memory.max": "17179869184",
+  "nproc": 16,
+  "observer": "3c535423a44f5e27e72378c808810b584516baef8c79cd9cde945a40fa172163",
+  "original_collision": "47f300248639294035cad80fb87bee821bfa2b9f3a7a7745e027ce0b5a7a7fdc",
+  "plan": "048848fcf9b99f29e3ee040c8c67debfedf986cabcaa61fe8bee779e271ee23f",
+  "profile": {
+    "CARGO_BUILD_JOBS": "4",
+    "CARGO_INCREMENTAL": "0",
+    "CARGO_NET_OFFLINE": "true",
+    "CARGO_PROFILE_RELEASE_CODEGEN_UNITS": "16",
+    "CARGO_PROFILE_RELEASE_LTO": "off",
+    "MKL_NUM_THREADS": "1"
+  },
+  "programs": {
+    "unit": {
+      "gzip": "f938531ed3df03621b759e62b0cf75d0cdd3f0fc8adf85e36a6f20244fa12216",
+      "raw": "81d8d7f0999530cc4266a2225dbbd472c8ebf30f3deda46a5eea6cb819d00a15"
+    }
+  },
+  "revision": "ffa526ce967b6688524fa7451352b2d6d97b118c",
+  "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)\nbinary: rustc\ncommit-hash: 4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25\ncommit-date: 2026-12-22\nhost: x86_64-unknown-linux-gnu\nrelease: 1.101.0\nLLVM version: 23.1.8\n",
+  "status": "finished",
+  "tests": [
+    "material::collision::coupled::native",
+    "material::collision::coupled::one_step",
+    "material::collision::coupled::reject",
+    "material::collision::coupled::translated",
+    "material::collision::tests::closing_velocities_do_not_amplify_position_rounding",
+    "material::collision::tests::collision_first_step_energy_and_boost",
+    "material::collision::tests::collision_grid_and_frame_inventory",
+    "material::collision::tests::collision_impulses_cancel_pairwise",
+    "material::collision::tests::compression_has_the_predicted_entropy_increment",
+    "material::collision::tests::discrete_collision_kinetic_deficit",
+    "material::collision::tests::no_artificial_heat_for_expansion_or_rest",
+    "material::collision::tests::strain_first_step_energy_and_boost",
+    "material::collision::tests::strain_velocity_first_step_energy_and_boost"
+  ],
+  "toolchain": {
+    "cargo": {
+      "sha256": "3e345d27736d3fd84da125f6d9023c493bceaa3a8a6d5007cb3988a28fbca20e",
+      "url": "https://static.rust-lang.org/dist/2026-12-24/cargo-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+    },
+    "clippy-preview": {
+      "sha256": "f5c4516c2e69d95a10ee2103d723470654b9b8ab17c499827736df52299ea40f",
+      "url": "https://static.rust-lang.org/dist/2026-12-24/clippy-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+    },
+    "rust-std": {
+      "sha256": "6114df92459b012144a6cdefd7779549344a115cb145d55541a51cba7719b3b4",
+      "url": "https://static.rust-lang.org/dist/2026-12-24/rust-std-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+    },
+    "rustc": {
+      "sha256": "e4b015cbd2cc8abd44ab79e97f813e9f6053069ef1cb3093829d2f25e1a6baed",
+      "url": "https://static.rust-lang.org/dist/2026-12-24/rustc-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+    },
+    "rustfmt-preview": {
+      "sha256": "e7e9e6336f64abfb6931ebf86fe53f0f5a335d9f839b7e0f8e0a50ad2ea98e05",
+      "url": "https://static.rust-lang.org/dist/2026-12-24/rustfmt-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+    }
+  }
+}

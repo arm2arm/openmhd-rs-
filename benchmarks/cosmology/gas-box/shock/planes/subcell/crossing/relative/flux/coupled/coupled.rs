@@ -26,16 +26,29 @@ mod coupled {
         iterations: usize,
         residual: f64,
     ) -> Result<Endpoint> {
-        let internal: Vec<_> = path.loads.iter().enumerate()
+        let internal: Vec<_> = path
+            .loads
+            .iter()
+            .enumerate()
             .map(|(i, s)| {
                 let dh = width(&path.x, i) - width(&old.x, i);
                 old.internal[i] - s.pressure * dh
-            }).collect();
+            })
+            .collect();
         if internal.iter().any(|e| !e.is_finite() || *e <= 0.) {
             return Err("invalid thermal energy".into());
         }
-        let state = State { x: path.x, q, internal };
-        Ok(Endpoint { state, loads: path.loads, iterations, residual })
+        let state = State {
+            x: path.x,
+            q,
+            internal,
+        };
+        Ok(Endpoint {
+            state,
+            loads: path.loads,
+            iterations,
+            residual,
+        })
     }
 
     fn provisional(grid: &Grid, old: &State) -> Result<Endpoint> {
@@ -47,7 +60,13 @@ mod coupled {
     // Request a total thermal increment. Derive a pressure for the current
     // geometry and recompute the dissipative term with the native secant.
     fn apply(path: &mut Path, old: &State, changes: &[Request]) -> Result<Option<&'static str>> {
-        for &Request { index: i, work, low, high } in changes {
+        for &Request {
+            index: i,
+            work,
+            low,
+            high,
+        } in changes
+        {
             let a = width(&old.x, i);
             let b = width(&path.x, i);
             if b >= a {
@@ -69,7 +88,11 @@ mod coupled {
             if !(heat >= 0. && heat.is_finite()) {
                 return Err("invalid shock heating".into());
             }
-            path.loads[i] = Stress { pressure, ratio, heat };
+            path.loads[i] = Stress {
+                pressure,
+                ratio,
+                heat,
+            };
         }
         Ok(None)
     }
@@ -80,8 +103,14 @@ mod coupled {
         let n = old.q.len();
         let mut active = vec![false; n];
         for r in requests {
-            if !(r.index < n && !active[r.index] && r.work > 0. && r.work.is_finite()
-                && r.low > 0. && r.high >= r.low && r.high.is_finite()) {
+            if !(r.index < n
+                && !active[r.index]
+                && r.work > 0.
+                && r.work.is_finite()
+                && r.low > 0.
+                && r.high >= r.low
+                && r.high.is_finite())
+            {
                 return Err("invalid or duplicate request".into());
             }
             active[r.index] = true;
@@ -113,7 +142,10 @@ mod coupled {
                 if let Some(reason) = apply(&mut final_path, old, requests)? {
                     return Ok((base, reason));
                 }
-                return Ok((endpoint(old, q, final_path, iteration, residual)?, "coupled"));
+                return Ok((
+                    endpoint(old, q, final_path, iteration, residual)?,
+                    "coupled",
+                ));
             }
         }
         Err("coupled Picard iteration failed".into())
@@ -178,14 +210,42 @@ mod coupled {
         let old = State::new(64);
         let grid = Grid::new(&old, 1024, Law::StrainVelocity)?;
         let base = provisional(&grid, &old)?;
-        let good = Request {index: 31, work: base.state.internal[31] - old.internal[31],
-                            low: 0.01, high: 10.};
+        let good = Request {
+            index: 31,
+            work: base.state.internal[31] - old.internal[31],
+            low: 0.01,
+            high: 10.,
+        };
         assert!(solve(&grid, &old, &[good, good]).is_err());
-        assert!(solve(&grid, &old, &[Request {work: f64::NAN, ..good}]).is_err());
+        assert!(
+            solve(
+                &grid,
+                &old,
+                &[Request {
+                    work: f64::NAN,
+                    ..good
+                }]
+            )
+            .is_err()
+        );
         for (request, label) in [
             (Request { index: 0, ..good }, "expansion"),
-            (Request { index: 32, low: 5., ..good }, "bracket"),
-            (Request { index: 32, work: 0.1 * good.work, ..good }, "floor")
+            (
+                Request {
+                    index: 32,
+                    low: 5.,
+                    ..good
+                },
+                "bracket",
+            ),
+            (
+                Request {
+                    index: 32,
+                    work: 0.1 * good.work,
+                    ..good
+                },
+                "floor",
+            ),
         ] {
             let (out, status) = solve(&grid, &old, &[good, request])?;
             assert_eq!(status, label);
@@ -216,7 +276,7 @@ mod coupled {
                 state.q[i] = read()?.parse()?;
                 state.internal[i] = read()?.parse()?;
             }
-            if (state.energy(grid.mass)-grid.energy).abs() > 1e-11 {
+            if (state.energy(grid.mass) - grid.energy).abs() > 1e-11 {
                 return Err("old energy".into());
             }
             let mut changes = Vec::new();
@@ -229,11 +289,18 @@ mod coupled {
                 });
             }
             let (solution, status) = solve(&grid, &state, &changes)?;
-            writeln!(out,"STEP {step} {status} {} {:.17e}", solution.iterations, solution.residual)?;
+            writeln!(
+                out,
+                "STEP {step} {status} {} {:.17e}",
+                solution.iterations, solution.residual
+            )?;
             for (i, s) in solution.loads.iter().enumerate() {
                 let t = &solution.state;
-                writeln!(out, "CELL {i} {:.17e} {:.17e} {:.17e} {:.17e} {:.17e}",
-                         t.x[i], t.q[i], t.internal[i], s.pressure, s.heat)?;
+                writeln!(
+                    out,
+                    "CELL {i} {:.17e} {:.17e} {:.17e} {:.17e} {:.17e}",
+                    t.x[i], t.q[i], t.internal[i], s.pressure, s.heat
+                )?;
             }
         }
         if read().is_ok() {
