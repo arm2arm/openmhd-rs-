@@ -1,0 +1,31 @@
+{
+  "args": [
+    "python3",
+    "-B",
+    "parent.py",
+    "parent.bin"
+  ],
+  "command_sha256": "c85b1e82ebfc31ca3d9be228ebffaba8f35be72a32527a4a0df858972058128d",
+  "cpu": 1,
+  "end": "Wed Dec 30 01:52:10 PM UTC 2026",
+  "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+  "inputs": {
+    "cosmic_groups.py": "05cde7b2c2fb8a115c3b793c8724f22da7eaa490fb872b86e4b28fdef9e21a41",
+    "parent.bin": "2c06052f2a92e7350a767e565e02210d35fc66601ad74a5db898772a2d4b7e24",
+    "parent.py": "1122284b12b1cf337e098db6c9d4eb5a042b751d5fc5fe91f19983c9441cd2b9"
+  },
+  "memory": "6Gi",
+  "name": "om26-c3h30217f81c9host-test.1",
+  "output_sha256": "7cbd454495762f54a45a44affbafd4fa4a397d3bafc8b605e741a2f1cf81faf5",
+  "receipt": "Wed Dec 30 01:52:02 PM UTC 2026\nx86_64\n1\nmax 100000\n6442450944\n1122284b12b1cf337e098db6c9d4eb5a042b751d5fc5fe91f19983c9441cd2b9  parent.py\n05cde7b2c2fb8a115c3b793c8724f22da7eaa490fb872b86e4b28fdef9e21a41  cosmic_groups.py\n2c06052f2a92e7350a767e565e02210d35fc66601ad74a5db898772a2d4b7e24  parent.bin\nWed Dec 30 01:52:10 PM UTC 2026\nstatus 0\n7cbd454495762f54a45a44affbafd4fa4a397d3bafc8b605e741a2f1cf81faf5  progress\n",
+  "resources": [
+    "x86_64",
+    "1",
+    "max 100000",
+    "6442450944"
+  ],
+  "resumed": false,
+  "source": "217f81c98c55c0a1f0fc4dbcafe57783c3dde445",
+  "start": "Wed Dec 30 01:52:02 PM UTC 2026",
+  "threads": 1
+}
