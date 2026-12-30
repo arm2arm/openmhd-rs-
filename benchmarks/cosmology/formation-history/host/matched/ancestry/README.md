@@ -6,6 +6,11 @@ leaves 29 pairs. This measures the ID-bearing **AREPO reference runs**
 on the same initial conditions used by OpenMHD. The historical
 OpenMHD snapshots lack IDs after sorting.
 
+The [new native OpenMHD pair](native/README.md) preserves ID
+companions through z = 10 and a four-rank C3 import. Its comparison
+with the first two AREPO outputs is separate from the late-time
+reference results below.
+
 [![Mass in matched groups and membership discrepancies for 34 reference pairs](evidence/membership.png)](evidence/membership.png)
 
 [Registration](PROTOCOL.md) · [Measurements](evidence/summary.json) ·

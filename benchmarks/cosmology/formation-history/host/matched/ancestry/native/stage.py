@@ -21,8 +21,8 @@ PHASES = {
                    "cost-32", "cost-64"],
     "same": [f"same-{k}-{n}" for k in (0, 1) for n in (32, 64)],
     "source": ["source-32", "source-64"],
-    "views": [f"view-{k}-{n}" for k in (5, 6) for n in (32, 64)],
-    "targets": ["target-5", "target-6"],
+    "views": [f"view-{k}-{n}" for k in (5, 6, 7) for n in (32, 64)],
+    "targets": ["target-5", "target-6", "target-7"],
 }
 
 
@@ -33,6 +33,8 @@ def sources(key, archive):
     first = ("opening" if kind in ("origin", "native", "ref") else
              "transfer" if kind == "source" else
              "target" if kind in ("view", "target") else "pair")
+    if first == "target" and args[0] == "7":
+        first = "next_output"
     common = [HERE/f"{first}.py", HERE.parent/"lineage.py",
               HERE.parent/"measure.py", ROOT/"scripts/cosmic_groups.py"]
     files = {f.name: f for f in common}
@@ -63,12 +65,17 @@ def sources(key, archive):
         outputs.append("payload.gz")
     elif kind == "target":
         k, = args
-        for stem in ("initial", "011-32", "011-64"):
+        stems = ["initial"] if k == "7" else ["initial", "011-32", "011-64"]
+        for stem in stems:
             for ext in (".json", ".gz"):
                 files[stem+ext] = PREVIOUS/(stem+ext)
         for side in ("32", "64"):
             for ext in (".json", ".gz"):
                 files[f"{int(k):03d}-{side}{ext}"] = DATA/f"view-{k}-{side}{ext}"
+        if k == "7":
+            for n in ("32", "64"):
+                files[f"cost-{n}.json"] = DATA/f"cost-{n}.json"
+                files[f"historical-{n}.tsv"] = COSMOLOGY/f"gas-box/motion/rows/collapsing-{n}-history.tsv"
     elif kind == "source":
         side, = args
         files["mpi_runtime.py"] = ROOT/"reana/m3/mpi_runtime.py"

@@ -2,7 +2,8 @@
 
 The [native registration](PROTOCOL.md) is at `b549c487b`, the
 [source import registration](TRANSFER.md) at `f17a29af7` and the
-[next reference epochs](TARGET.md) at `3739109df`. All physics and
+[next reference epochs](TARGET.md) at `3739109df`. The
+[single later pair](NEXT.md) is registered at `9b0c931f9`. All physics and
 data analysis run on REANA. Use a configured client with the image in
 `reana/remote.py` from the repository root. The [staging helper](stage.py)
 only writes raw 1,600,000-byte chunks, checks file and command hashes
@@ -50,8 +51,10 @@ recorded ones. For the two new controls require `Ran 1 test` and
 After these prerequisites, stage both sets of independent reductions
 concurrently. The first uses the stored C2 and reference outputs at
 000 and 001 and computes both cost estimates. The second uses reference
-005, 006 and the prior 011 maps. Check each resulting `progress`
-against the corresponding JSON in [evidence](evidence/).
+005 and 006 with the prior 011 maps. The 007 comparison uses the
+archived timing estimates and both historical step records. Check
+each resulting `progress` against the corresponding JSON in
+[evidence](evidence/).
 
 ```sh
 stage_native_phase resolution &
@@ -85,7 +88,7 @@ measurement does not require the solver to be present in this branch.
 | `startN.bin` | `opus-box-24caf2695/collapsing-N/a-0.0156.bin` |
 | `old-0-32.bin`, `old-1-32.bin` | `opus-box-24caf2695/collapsing-32/a-0.0476.bin` and `a-0.0909.bin` |
 | `ref-K-N.hdf5` for K = 0, 1 | `arepo-check/arepo-N/output/snap_00K.hdf5` |
-| `view-K-N.hdf5` for K = 5, 6 | `arepo-check/arepo-N/output/snap_00K.hdf5` |
+| `view-K-N.hdf5` for K = 5, 6, 7 | `arepo-check/arepo-N/output/snap_00K.hdf5` |
 
 The fine historical full-file digests used by [pair.py](pair.py)
 are from `debeb45f0:benchmarks/cosmology/gas-box/arepo/history/provenance.json`.
@@ -137,3 +140,15 @@ described in the [native reader instructions](../REPLAY.md#native-use).
 The z = 10 import checks only the initial four-rank C3 checkpoint.
 A source history must independently preserve the permutation through
 each subsequent sort and restart before using those rows as identities.
+
+## Transport integrity
+
+During the MPI staging step the first download of
+`box/a-0.0909.bin` from `om26-c3n30d28c391bnative64-native-64.1`
+returned success with only 11,910,369 bytes. The SHA-256 comparison
+against [the native receipt and frame](evidence/native-64.json)
+rejected it. A download of that file alone from the same workflow
+returned 48,234,544 bytes with the correct digest. The separately
+checked 1,048,688-byte companion was unchanged. The
+[64³ MPI inputs](evidence/source-64-receipt.json) correspond to the
+verified files. No native trajectory was rerun.
