@@ -49,6 +49,34 @@ pub enum TreePmBalance {
     Counted,
 }
 
+thread_local! {
+    static BALANCE: std::cell::Cell<TreePmBalance> = const {
+        std::cell::Cell::new(TreePmBalance::Measured)
+    };
+}
+
+impl TreePmBalance {
+    fn current() -> Self {
+        BALANCE.get()
+    }
+
+    /// Construct fields in `run` using this execution policy on the calling thread.
+    /// Use the same policy on all ranks. Explicit `with_balance` arguments still win.
+    /// Existing fields and other threads (including worker threads) are unaffected.
+    /// This lets a driver profile repeatable partitions across multiple short-lived
+    /// fields without adding execution options to physical checkpoint data.
+    pub fn scope<T>(self, run: impl FnOnce() -> T) -> T {
+        struct Restore(TreePmBalance);
+        impl Drop for Restore {
+            fn drop(&mut self) {
+                BALANCE.set(self.0);
+            }
+        }
+        let _restore = Restore(BALANCE.replace(self));
+        run()
+    }
+}
+
 /// Periodic TreePM on particles owned along a Peano–Hilbert curve. All ranks
 /// enter construction and every step together. After an error the state is
 /// incomplete and later calls fail: continue from the last snapshot.
@@ -192,7 +220,7 @@ impl<'a, L: Reductions> DistributedTreePm<'a, L> {
         scale_factor: f64,
         particles: Vec<ComovingParticle>,
     ) -> Result<Self> {
-        let balance = TreePmBalance::default();
+        let balance = TreePmBalance::current();
         Self::with_balance(layout, background, mesh, scale_factor, particles, balance)
     }
 
@@ -207,7 +235,7 @@ impl<'a, L: Reductions> DistributedTreePm<'a, L> {
         particles: Vec<ComovingParticle>,
         work: &[f64],
     ) -> Result<Self> {
-        let balance = TreePmBalance::default();
+        let balance = TreePmBalance::current();
         let work = Some(work);
         Self::start(
             layout,
@@ -232,7 +260,7 @@ impl<'a, L: Reductions> DistributedTreePm<'a, L> {
         particles: Vec<ComovingParticle>,
         work: Option<&[f64]>,
     ) -> Result<Self> {
-        let balance = TreePmBalance::default();
+        let balance = TreePmBalance::current();
         Self::start(
             layout,
             background,
@@ -683,7 +711,7 @@ impl<'a, L: Reductions> DistributedTreePm<'a, L> {
             mesh,
             interval.start,
             particles,
-            TreePmBalance::default(),
+            TreePmBalance::current(),
             None,
             false,
             Some(other_mass),
@@ -898,7 +926,32 @@ impl Clock {
 
 #[cfg(test)]
 mod tests {
-    use super::{CLOCKS, Clock, LEVELS, choose, pace};
+    use super::{CLOCKS, Clock, LEVELS, TreePmBalance, choose, pace};
+
+    #[test]
+    fn balance_scope_is_rank_thread_local() {
+        use TreePmBalance::{Counted, Measured};
+        assert_eq!(TreePmBalance::current(), TreePmBalance::default());
+        let chosen = Counted.scope(|| {
+            assert_eq!(
+                std::thread::spawn(TreePmBalance::current).join().unwrap(),
+                Measured
+            );
+            assert_eq!(Measured.scope(TreePmBalance::current), Measured);
+            TreePmBalance::current()
+        });
+        assert_eq!(chosen, Counted);
+        assert_eq!(TreePmBalance::current(), Measured);
+    }
+
+    #[test]
+    fn balance_scope_restores_on_unwind() {
+        let failed = std::panic::catch_unwind(|| {
+            TreePmBalance::Counted.scope(|| panic!("interrupted walk"));
+        });
+        assert!(failed.is_err());
+        assert_eq!(TreePmBalance::current(), TreePmBalance::Measured);
+    }
 
     #[test]
     fn levels_follow_the_dyadic_clocks() {

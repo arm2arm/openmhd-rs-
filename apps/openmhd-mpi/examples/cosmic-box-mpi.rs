@@ -6,10 +6,13 @@
 //! stars-zero-uv runs use distributed restart and per-rank birth histories.
 //! See benchmarks/cosmology/source-driver-mpi for examples.
 //! Prefix the normal arguments with `--mpi-profile` to print one
-//! inclusive report per rank. See benchmarks/cosmology/source-profile.
+//! inclusive report per rank. Use `--mpi-profile-counted` instead to
+//! partition by counted gravity work throughout the profiled run.
+//! See benchmarks/cosmology/source-profile.
 #[path = "../../../crates/galaxy-sim/examples/cosmic-box.rs"]
 #[allow(dead_code)]
 mod cosmic_box;
+use cosmology::TreePmBalance;
 use mhd_parallel::peers::{current, profile};
 use mpi::{Threading, traits::*};
 
@@ -49,14 +52,19 @@ fn main() {
     }
     let args: Vec<_> = std::env::args().skip(1).collect();
     let (measure, args) = match args.split_first() {
-        Some((flag, rest)) if flag == "--mpi-profile" => (true, rest),
-        _ => (false, args.as_slice()),
+        Some((flag, rest)) if flag == "--mpi-profile" => (Some(TreePmBalance::Measured), rest),
+        Some((flag, rest)) if flag == "--mpi-profile-counted" => {
+            (Some(TreePmBalance::Counted), rest)
+        }
+        _ => (None, args.as_slice()),
     };
     let result = openmhd_mpi::peers::run_here(&world, || {
         let run = || cosmic_box::run(args).map_err(|e| e.to_string());
         std::panic::catch_unwind(|| {
-            if measure {
-                let (out, report) = profile::measure(current().expect("MPI peers"), run);
+            if let Some(balance) = measure {
+                let (out, report) =
+                    balance.scope(|| profile::measure(current().expect("MPI peers"), run));
+                println!("MPI_BALANCE {} {balance:?}", world.rank());
                 profile_report(world.rank(), report);
                 out
             } else {
