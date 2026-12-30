@@ -75,6 +75,11 @@ each slowest source rank's time in cell solves and the gravity refresh.
 The median full driver time fell from 27.96 s to 16.71 s. The median
 time for three checkpoint saves grew from 1.18 s to 1.82 s.
 
+The [single-pass TreePM comparison](single-pass/README.md) removed
+the provisional walk on a new catalogue. At the same 32³ resolution
+it reduced refresh traffic from 189.90 to 174.29 MB on four ranks
+and from 250.84 to 219.47 MB on eight with identical physical records.
+
 ## Empty owners and changed layouts
 
 In the [16³ jobs](evidence/small.json) four of the eight ranks had

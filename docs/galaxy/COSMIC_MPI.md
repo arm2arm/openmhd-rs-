@@ -262,6 +262,16 @@ The gravity refresh after mass exchange accounted for 91.53% and
 84.96% of the respective source payloads. All six jobs used a single
 node each. Timing includes time waiting for other ranks.
 
+The [single-pass comparison](../../benchmarks/cosmology/wind-mpi/owners/single-pass/README.md)
+tested `--mpi-profile-single-pass` on these same dense inputs. When
+new stars or the first black hole invalidate the work estimates, the
+first gravity walk can supply forces and cost estimates together.
+At 32³ this reduced refresh traffic by 8.22% on four ranks and
+12.51% on eight. The earlier four-rank seed also resumed on eight
+ranks with the same physical records. The first count-based partition
+may be imbalanced in a clustered box. This opt-in policy has no
+multi-node timing result.
+
 ## Next milestones
 
 1. **Test a resolved host.** Use a matched, asymmetric cosmological
