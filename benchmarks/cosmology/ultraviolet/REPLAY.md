@@ -158,3 +158,34 @@ and the matching files `uv-measurements.json`, `lower-measurements.json`
 and `grids-measurements.json`. On one worker CPU with 2 GiB, run
 `python3 -Bu report.py 581e6882b23fcadfb644e8884051dc685aa6a14f952c15efd15441e442ac566a`.
 The HTML embeds all curves and has no network dependencies.
+
+## Workspace preflight
+
+Two independent REANA jobs checked the Rust sources at
+`a9fe37d7d38a6523f8f043a156132e9bce4eeb68`. The [root](evidence/preflight/root.json)
+and [standalone MPI](evidence/preflight/mpi.json) manifests passed
+`cargo fmt --all -- --check` and
+`cargo clippy --locked --offline --all-targets --all-features`
+with zero warnings. The two jobs compiled 117 and 2 test programs,
+respectively, using `cargo test --workspace --locked --offline --no-run`.
+Only the targeted tests described above were executed.
+
+For the same preflight, stage the source revision with
+[prepare_linux_build.py](../../../scripts/prepare_linux_build.py)
+in two clean directories, passing `--mpi` for the second directory.
+Copy the [worker entry point](evidence/preflight/preflight.py) to each
+and add it to `inputs.files` in `reana.yaml`. Add its SHA-256 to
+`drivers` under `preflight.py` in each `build-input.json`. Set the
+plan's `profile` to the two environment variables recorded in the
+[receipts](evidence/preflight/receipts.json). Serialize the plan as
+sorted, two-space-indented JSON with one trailing newline. Check
+its SHA-256 against `input_sha256` for that manifest. Set the step
+command to `timeout 3600 python3 -Bu preflight.py <input_sha256>`
+and the outputs to `build.json`, `build-1.log` and `build-2.log`.
+Submit both workflows in parallel using 4 CPUs and 16 GiB each.
+
+The original download helper expected a field called `plan`.
+Both results use `input_sha256`. After retrieval, we checked that
+field against each staged input, each build digest against the
+worker log, and the Clippy and test compilation logs against their
+recorded digests. Both formatting logs had the digest of an empty file.

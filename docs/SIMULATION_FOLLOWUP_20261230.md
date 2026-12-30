@@ -73,11 +73,19 @@ Two failures led to different corrections.
 
 ### Radiation and cooling
 
-The [current driver](galaxy/COSMIC_STARS.md#radiation-and-cooling-in-cosmological-runs)
-computes primordial hydrogen and helium cooling from atomic rates
-and exchanges energy with the evolving microwave background. It sets
-external UV rates to zero. The FG20 rate reader is separate. Metals
-are transported without altering the cooling rate.
+The two halo runs above used direct hydrogen and helium rates,
+microwave exchange and zero external UV. The [current driver](galaxy/COSMIC_STARS.md#radiation-and-cooling-in-cosmological-runs)
+also accepts an evolving UV background and tabulated thermal rates.
+
+The [58 Myr comparison](../benchmarks/cosmology/ultraviolet/README.md)
+at z = 4 found 7.813% more final gas thermal energy with synthetic UV.
+Gross stellar formation varied more with the source timestep than with
+the radiation field. The [fine primordial table](../benchmarks/cosmology/cooling-tables/coupled/README.md)
+met the registered limits at both 32³ and 64³. Metals were passive
+in these volumes. The private FG20 history has yet to run.
+
+[Explore the paired curves](../benchmarks/cosmology/ultraviolet/evidence/radiation.html)
+or [check the integrated build records](../benchmarks/cosmology/ultraviolet/REPLAY.md#workspace-preflight).
 
 The [C3 milestone](https://github.com/arm2arm/openmhd-rs-/milestone/2)
 now includes [UV reionization and heating](https://github.com/arm2arm/openmhd-rs-/issues/546)

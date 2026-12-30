@@ -1,0 +1,54 @@
+{
+  "mpi": {
+    "archives": {
+      "registry.tar": "9b21bee423e6281df2542723b59db4c638d85c2611d228e31174b87363a95d3c",
+      "source.tar": "b064078ca94f8d7a3bc5cfdc4c42c9e474ad242b484515f389a0ee0f997d3612"
+    },
+    "build_sha256": "30158dd5ebef535abafabaa7f081e7c8ddb4bd11da76ea7139830158f3d85a61",
+    "cpu": 4,
+    "drivers": {
+      "compile_linux.py": "945bfd3b728690b652d271ba14d909a6b3bad2be890b4bd7b37e6eff92e628d4",
+      "locked_dependencies.py": "3bec140df64ead7ff0bbb7ed6afe88283b5b7806390f3ecbd183ff179ee347ed",
+      "mpi_runtime.py": "5f0df32083a16b12851275ae2e6c2d7715bbf8030edefca53e2f2daeea30c527",
+      "preflight.py": "c24a08856f8e52859949ed3d352f7d249397ecc7f58f0e047d3f48a416f3c14d",
+      "remote.py": "b006b5899fdc22624796442d37006a41f21c0c5bc4dea0238a854a876a6e3456"
+    },
+    "end_utc": "2026-12-30T16:45:41Z",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "input_sha256": "35bb7d73473e512da7336ad8a1c105671557a693ed901a09bf389f54abed64e1",
+    "memory": "16Gi",
+    "profile": {
+      "CARGO_PROFILE_DEV_DEBUG": "0",
+      "CARGO_PROFILE_TEST_DEBUG": "0"
+    },
+    "start_utc": "2026-12-30T16:44:01Z",
+    "status": "finished",
+    "workflow": "om26-preflight-35bb7d7347-mpi.1"
+  },
+  "root": {
+    "archives": {
+      "registry.tar": "acff18fbeae699952046aa635a71965b0fe3d2ef40bf905a81bb90b04e725814",
+      "source.tar": "b064078ca94f8d7a3bc5cfdc4c42c9e474ad242b484515f389a0ee0f997d3612"
+    },
+    "build_sha256": "c39515022c731e00730d00b1c0952a6ba42062dcdff5c650bff1ef71e4bb57c5",
+    "cpu": 4,
+    "drivers": {
+      "compile_linux.py": "945bfd3b728690b652d271ba14d909a6b3bad2be890b4bd7b37e6eff92e628d4",
+      "locked_dependencies.py": "3bec140df64ead7ff0bbb7ed6afe88283b5b7806390f3ecbd183ff179ee347ed",
+      "mpi_runtime.py": "5f0df32083a16b12851275ae2e6c2d7715bbf8030edefca53e2f2daeea30c527",
+      "preflight.py": "c24a08856f8e52859949ed3d352f7d249397ecc7f58f0e047d3f48a416f3c14d",
+      "remote.py": "b006b5899fdc22624796442d37006a41f21c0c5bc4dea0238a854a876a6e3456"
+    },
+    "end_utc": "2026-12-30T16:46:13Z",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "input_sha256": "a34737c410244d1d92f1db79627b0ab2632fae07a4c64f9085a5cfa4882d168c",
+    "memory": "16Gi",
+    "profile": {
+      "CARGO_PROFILE_DEV_DEBUG": "0",
+      "CARGO_PROFILE_TEST_DEBUG": "0"
+    },
+    "start_utc": "2026-12-30T16:44:03Z",
+    "status": "finished",
+    "workflow": "om26-preflight-a34737c410-root.1"
+  }
+}
