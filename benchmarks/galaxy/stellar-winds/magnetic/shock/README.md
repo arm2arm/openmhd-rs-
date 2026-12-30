@@ -160,14 +160,11 @@ plot use one measured executable. [Replay instructions](REPRODUCE.md)
 include a separate archive check that exits 1 and a receipt check that
 can pass independently.
 
-## Next test
+## Follow-up
 
-Keep the original box and limits as regressions. Use the longer box as
-a control and record the central distributions of Bz/ρ, total pressure,
-entropy and magnetic work before and after each force, transport and
-heat update. Compare force alone with heating on the same initial mesh
-and instrument the smooth sheet as a control. That would distinguish
-growth already present in transport or force from growth introduced
-when the fitted magnetic energy is redistributed as heat. A matched
-replay of the original executable would separately be needed to locate
-the first difference from the archived shock.
+The [substep measurements](stages/README.md) now separate the immediate
+changes in the central layer during kicks, transport and heat settlement.
+They retain the archive discrepancies above.
+
+Locating the first difference from the archived shock still requires
+a matched replay of the original executable.
