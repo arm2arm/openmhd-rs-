@@ -1,0 +1,68 @@
+{
+  "test_signed_kicks": {
+    "args": [
+      "python3",
+      "-B",
+      "test_points.py",
+      "Points.test_signed_kicks",
+      "-v"
+    ],
+    "command_sha256": "6172d988184f106f193b5e1096071fcb99e633c1d0b66ea444857d5ae923816c",
+    "cpu": 1,
+    "end": "Wed Dec 30 02:17:58 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "assignment.py": "eafb25fc71fb9047a7506ddd6ccf868d0936f390d62c2be90d3e71688b8ba677",
+      "points.py": "9b6d2023dcd2ce87045ff48330c1333d30b54ce6fa81e8cab67eabf573dd017e",
+      "review.py": "bf3921cbad53b92a9d49982e267bb555347e5c327f96f2b0727ed83aee59d794",
+      "shape.py": "08e0431159af80d5586cb3353777b4ea0f6faaeee04ca3e1eda5273e62595dc0",
+      "test_points.py": "60e9653b186b2bfbbcfce06197adf78395d300366a65c6c3c30dccd4f8f9c2a1"
+    },
+    "memory": "1Gi",
+    "name": "om26-c2mw6ac1e216point-test-signed-kicks.1",
+    "output_sha256": "12b6120faae222e986eec8f3c0a371b8b7b5057d143c0d8b194fe2de88743b13",
+    "progress": "test_signed_kicks (__main__.Points.test_signed_kicks) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+    "receipt": "Wed Dec 30 02:17:58 PM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\n9b6d2023dcd2ce87045ff48330c1333d30b54ce6fa81e8cab67eabf573dd017e  points.py\n60e9653b186b2bfbbcfce06197adf78395d300366a65c6c3c30dccd4f8f9c2a1  test_points.py\neafb25fc71fb9047a7506ddd6ccf868d0936f390d62c2be90d3e71688b8ba677  assignment.py\n08e0431159af80d5586cb3353777b4ea0f6faaeee04ca3e1eda5273e62595dc0  shape.py\nbf3921cbad53b92a9d49982e267bb555347e5c327f96f2b0727ed83aee59d794  review.py\nWed Dec 30 02:17:58 PM UTC 2026\nstatus 0\n12b6120faae222e986eec8f3c0a371b8b7b5057d143c0d8b194fe2de88743b13  progress\n",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "1073741824"
+    ],
+    "start": "Wed Dec 30 02:17:58 PM UTC 2026",
+    "threads": 1
+  },
+  "test_spectral_signs": {
+    "args": [
+      "python3",
+      "-B",
+      "test_points.py",
+      "Points.test_spectral_signs",
+      "-v"
+    ],
+    "command_sha256": "ffdd8e21f343e573486f481d09066a31f36779d471f0294506ff717f4f14129f",
+    "cpu": 1,
+    "end": "Wed Dec 30 02:17:56 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "assignment.py": "eafb25fc71fb9047a7506ddd6ccf868d0936f390d62c2be90d3e71688b8ba677",
+      "points.py": "9b6d2023dcd2ce87045ff48330c1333d30b54ce6fa81e8cab67eabf573dd017e",
+      "review.py": "bf3921cbad53b92a9d49982e267bb555347e5c327f96f2b0727ed83aee59d794",
+      "shape.py": "08e0431159af80d5586cb3353777b4ea0f6faaeee04ca3e1eda5273e62595dc0",
+      "test_points.py": "60e9653b186b2bfbbcfce06197adf78395d300366a65c6c3c30dccd4f8f9c2a1"
+    },
+    "memory": "1Gi",
+    "name": "om26-c2mw6ac1e216point-test-spectral-signs.1",
+    "output_sha256": "4261a5790e9691395e3993973583139b1bfe9f6e95daaf6a30ea15d5ff26cb85",
+    "progress": "test_spectral_signs (__main__.Points.test_spectral_signs) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.007s\n\nOK\n",
+    "receipt": "Wed Dec 30 02:17:56 PM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\n9b6d2023dcd2ce87045ff48330c1333d30b54ce6fa81e8cab67eabf573dd017e  points.py\n60e9653b186b2bfbbcfce06197adf78395d300366a65c6c3c30dccd4f8f9c2a1  test_points.py\neafb25fc71fb9047a7506ddd6ccf868d0936f390d62c2be90d3e71688b8ba677  assignment.py\n08e0431159af80d5586cb3353777b4ea0f6faaeee04ca3e1eda5273e62595dc0  shape.py\nbf3921cbad53b92a9d49982e267bb555347e5c327f96f2b0727ed83aee59d794  review.py\nWed Dec 30 02:17:56 PM UTC 2026\nstatus 0\n4261a5790e9691395e3993973583139b1bfe9f6e95daaf6a30ea15d5ff26cb85  progress\n",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "1073741824"
+    ],
+    "start": "Wed Dec 30 02:17:56 PM UTC 2026",
+    "threads": 1
+  }
+}
