@@ -174,6 +174,13 @@ fn kick(bodies: &mut [Body], force: &[Vec3], factor: f64) -> Result<()> {
     Ok(())
 }
 
+/// A component drift lies between two full kicks supplied by the mixed solver.
+#[derive(Clone, Copy, PartialEq)]
+enum Kicks {
+    Full,
+    ShortCorrection,
+}
+
 impl<'a, L: Reductions> DistributedTreePm<'a, L> {
     /// `particles` is any disjoint local part of the catalogue, in any order.
     /// The mesh needs a Gaussian split and an octree. Positions are comoving
@@ -211,6 +218,7 @@ impl<'a, L: Reductions> DistributedTreePm<'a, L> {
             balance,
             work,
             false,
+            None,
         )
     }
 
@@ -234,6 +242,7 @@ impl<'a, L: Reductions> DistributedTreePm<'a, L> {
             balance,
             work,
             true,
+            None,
         )
     }
 
@@ -255,6 +264,7 @@ impl<'a, L: Reductions> DistributedTreePm<'a, L> {
             balance,
             None,
             false,
+            None,
         )
     }
 
@@ -268,6 +278,7 @@ impl<'a, L: Reductions> DistributedTreePm<'a, L> {
         balance: TreePmBalance,
         work: Option<&[f64]>,
         weigh: bool,
+        other_mass: Option<f64>,
     ) -> Result<Self> {
         let opening = mesh.opening.ok_or("distributed TreePM needs an octree")?;
         let kernel = mesh.short_kernel().ok_or("missing Gaussian split")?;
@@ -281,6 +292,10 @@ impl<'a, L: Reductions> DistributedTreePm<'a, L> {
         key.float(scale_factor);
         key.boolean(balance == TreePmBalance::Measured);
         key.boolean(work.is_some());
+        if let Some(mass) = other_mass {
+            key.string("component-drift-v1");
+            key.float(mass);
+        }
         layout.agree(&key.finish())?;
         background.hubble(scale_factor).map_err(text)?;
         let expected = positive(
@@ -288,6 +303,11 @@ impl<'a, L: Reductions> DistributedTreePm<'a, L> {
             "comoving box mass",
         )
         .map_err(text)?;
+        let expected = match other_mass {
+            Some(mass) if mass > 0. && mass < expected => expected - mass,
+            Some(_) => return Err("invalid mass outside the TreePM component".into()),
+            None => expected,
+        };
         let count = census(layout, &particles, expected)?;
         let known = match work {
             Some(work) if work.len() != particles.len() => {
@@ -606,6 +626,45 @@ impl<'a, L: Reductions> DistributedTreePm<'a, L> {
         self.block_step(end, eta, maximum_bin, true)
     }
 
+    /// Replace the shared drift of one component in a mixed KDK step.
+    ///
+    /// The caller has already applied the joint opening kick and must apply
+    /// the joint closing kick at the returned positions. Only the difference
+    /// between the fine and coarse *short* impulses within this component is
+    /// applied here. Its own initial TreePM force sets the bins. The mixed
+    /// mesh and all cross-component interactions stay on the outer clock.
+    ///
+    /// Supply the total mass in the other components on every rank. The
+    /// returned disjoint slices keep particle IDs but can change owners.
+    #[expect(clippy::too_many_arguments)]
+    pub fn drift_component(
+        layout: &'a L,
+        background: FlatLambdaCdm,
+        mesh: ParticleMesh,
+        interval: std::ops::Range<f64>,
+        particles: Vec<ComovingParticle>,
+        other_mass: f64,
+        eta: f64,
+        maximum_bin: u8,
+    ) -> Result<(Vec<ComovingParticle>, BlockStepReport)> {
+        let mut field = Self::start(
+            layout,
+            background,
+            mesh,
+            interval.start,
+            particles,
+            TreePmBalance::default(),
+            None,
+            false,
+            Some(other_mass),
+        )?;
+        let end = interval.end;
+        field.epoch("component-drift-v1", end, &[eta, f64::from(maximum_bin)])?;
+        let bins = field.bins(end, eta, maximum_bin)?;
+        let report = field.block(end, bins, true, Kicks::ShortCorrection)?;
+        Ok((field.bodies.into_iter().map(|b| b.p).collect(), report))
+    }
+
     fn block_step(
         &mut self,
         end: f64,
@@ -619,6 +678,11 @@ impl<'a, L: Reductions> DistributedTreePm<'a, L> {
             "rank-owned-treepm-block"
         };
         self.epoch(label, end, &[eta, f64::from(maximum_bin)])?;
+        let bins = self.bins(end, eta, maximum_bin)?;
+        self.guarded(|s| s.block(end, bins, active_imports, Kicks::Full))
+    }
+
+    fn bins(&self, end: f64, eta: f64, maximum_bin: u8) -> Result<Vec<u8>> {
         let softening = self.mesh.comoving_softening().ok_or("missing softening")?;
         let rule = BinRule::new(
             self.background,
@@ -630,17 +694,22 @@ impl<'a, L: Reductions> DistributedTreePm<'a, L> {
         )
         .map_err(text)?;
         let force = self.forces()?;
-        let bins = joined(
+        joined(
             self.layout,
             force
                 .iter()
                 .map(|&g| rule.bin(g).map_err(text))
                 .collect::<Result<Vec<_>>>(),
-        )?;
-        self.guarded(|s| s.block(end, bins, active_imports))
+        )
     }
 
-    fn block(&mut self, end: f64, bins: Vec<u8>, active_imports: bool) -> Result<BlockStepReport> {
+    fn block(
+        &mut self,
+        end: f64,
+        bins: Vec<u8>,
+        active_imports: bool,
+        kicks: Kicks,
+    ) -> Result<BlockStepReport> {
         self.interior = [0; 2];
         let mut population = [0i64; CLOCKS];
         let mut changed = false;
@@ -661,8 +730,6 @@ impl<'a, L: Reductions> DistributedTreePm<'a, L> {
             .background
             .log_step_factors(start, stop)
             .map_err(text)?;
-        let kicked = kick(&mut self.bodies, &self.long, first);
-        joined(self.layout, kicked)?;
         let mut clock = Clock {
             finest,
             single,
@@ -671,13 +738,24 @@ impl<'a, L: Reductions> DistributedTreePm<'a, L> {
             pairs: [0; CLOCKS],
             drifts: 0,
         };
+        if kicks == Kicks::Full {
+            let kicked = kick(&mut self.bodies, &self.long, first);
+            joined(self.layout, kicked)?;
+        } else {
+            clock.subtract_outer(first);
+        }
         self.level = 0;
         self.advance(&mut clock, 0, start, stop)?;
+        if kicks == Kicks::ShortCorrection {
+            clock.subtract_outer(last);
+        }
         self.flush(&mut clock)?;
-        self.complete_short()?;
-        self.solve_mesh()?;
-        let kicked = kick(&mut self.bodies, &self.long, last);
-        joined(self.layout, kicked)?;
+        if kicks == Kicks::Full {
+            self.complete_short()?;
+            self.solve_mesh()?;
+            let kicked = kick(&mut self.bodies, &self.long, last);
+            joined(self.layout, kicked)?;
+        }
         self.close();
         self.scale = end;
         let pairs = self.layout.sum_words(clock.pairs.map(|n| n as i64));
@@ -719,7 +797,7 @@ impl<'a, L: Reductions> DistributedTreePm<'a, L> {
         if clock.single {
             // Every pair is on the only occupied clock.
             let (factor, count) = pending[clock.finest];
-            if count > 0 {
+            if count > 0 && factor != 0. {
                 self.complete_short()?;
                 let short = self.short.as_ref().ok_or("incomplete TreePM state")?;
                 clock.pairs[clock.finest] += short.counts.covered[0] * count;
@@ -752,6 +830,15 @@ struct Clock {
 }
 
 impl Clock {
+    /// Each pair already receives both outer half kicks from the mixed
+    /// solver. Subtract their coefficients before the walk, so bin zero
+    /// cancels exactly, including in the presence of faster neighbours.
+    fn subtract_outer(&mut self, factor: f64) {
+        for (sum, _) in &mut self.pending[..=self.finest] {
+            *sum -= factor;
+        }
+    }
+
     /// Count one more finest interval and find the slowest clock that ends
     /// with it. The end of the step is on all clocks.
     fn drifted(&mut self) -> usize {
