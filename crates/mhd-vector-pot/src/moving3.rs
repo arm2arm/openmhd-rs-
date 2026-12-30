@@ -3239,7 +3239,7 @@ mod tests {
     }
 
     /// 8³ sites whose first planes are displaced.
-    pub(super) fn irregular_planes(planes: usize) -> Vec<Generator3> {
+    fn irregular_planes(planes: usize) -> Vec<Generator3> {
         let site = |i: usize| {
             let cell = [i / 64, i / 8 % 8, i % 8];
             let shift = |k: usize| match cell[0] < planes {

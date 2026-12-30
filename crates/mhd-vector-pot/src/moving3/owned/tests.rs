@@ -100,7 +100,14 @@ fn sparse_ids_idle_peer_and_collective_faults() {
 }
 
 fn reference(reuse: bool) -> PeriodicMhd3 {
-    let sites = super::super::tests::irregular_planes(8);
+    // Displace the #554 input by less than 1/80 cell width so the
+    // compact metric solve is active and the 8³ radius remains local.
+    let mut sites = fixture();
+    for (i, s) in sites.iter_mut().enumerate() {
+        for (k, x) in s.position.iter_mut().enumerate() {
+            *x += ((37 * i + 11 * k) % 64) as f64 / (8. * 5120.);
+        }
+    }
     let wave = ObliqueWave3::Standing;
     let velocity = sites
         .iter()
@@ -360,6 +367,136 @@ fn sampled_stages_retry_and_restart_on_new_planes() {
             let (local, step, div, bytes) = part.unwrap();
             assert!(bytes == expected, "native output differs after migration");
             compare(&local, &step, &div, full.state(), &second);
+        }
+    }
+}
+
+fn fixture() -> Vec<Generator3> {
+    (0..2)
+        .flat_map(|r| owned_fixture::two_rank_sites(r).1)
+        .collect()
+}
+
+#[test]
+fn certified_faces_cross_seams_and_change_neighbors() {
+    let sites = fixture();
+    let speed = |g: &Generator3| {
+        [
+            if g.position[1] < 0.5 {
+                1. / 512.
+            } else {
+                -1. / 512.
+            },
+            0.,
+            1. / 8.,
+        ]
+    };
+    let velocity = sites.iter().map(|s| (s.id, speed(s))).collect();
+    let before = HalfSpaceOracle3::build_supported_indexed_periodic(domain(), &sites).unwrap();
+    let moved =
+        sampled_periodic_cloud3(&GeneratorPath3::new(before.geometry()), &velocity, 1.).unwrap();
+    let after = HalfSpaceOracle3::build_supported_indexed_periodic(domain(), &moved).unwrap();
+    let keys = |g: &SupportedGeometry3| {
+        g.geometry()
+            .faces()
+            .iter()
+            .map(|f| f.key)
+            .collect::<BTreeSet<_>>()
+    };
+    assert_ne!(keys(&before), keys(&after));
+    assert!(moved.iter().any(|g| g.winding != Image3::ZERO));
+    for bounds in [&[0, 256, 512][..], &[0, 256, 256, 512], &[0, 128, 320, 512]] {
+        let results = peers::local::run(bounds.len() - 1, |rank| -> Result<_> {
+            let peers = peers::current().unwrap();
+            let own = bounds[rank]..bounds[rank + 1];
+            let local = &sites[own.clone()];
+            let start = OwnedGeometry3::build(domain(), 1, local, peers.clone())?;
+            let rates: Vec<_> = local.iter().map(speed).collect();
+            let next = start.drift(3, &rates, 1., peers.clone())?;
+            let mut inventories = Vec::new();
+            for (patch, full) in [(&start, &before), (&next, &after)] {
+                let g = full.geometry();
+                let mut cut = Cut {
+                    peers: &peers,
+                    bounds,
+                    own: own.clone(),
+                    cells: g.cells(),
+                    stamp: Stamp {
+                        step: 0,
+                        stage: 1,
+                        trial: patch.generation(),
+                        generation: patch.generation(),
+                    },
+                };
+                let expected: Vec<_> = (0..g.faces().len())
+                    .filter(|&j| g.face_touches(j, &own))
+                    .map(|j| g.faces()[j].key)
+                    .collect();
+                let (rows, generation) =
+                    cut.check_patch(patch, domain(), expected.iter().copied())?;
+                let compact: Vec<_> = patch
+                    .owned_cells()
+                    .map(|(_, c)| c.generator.position)
+                    .collect();
+                let ghost_offset = patch.owned_cells().next().is_some_and(|(slot, _)| slot > 0);
+                let mut offsets = [i64::from(ghost_offset)];
+                peers.sum(&mut offsets)?;
+                cut.vote(
+                    (offsets[0] > 0 && rows == own && generation == patch.generation())
+                        .then_some(())
+                        .ok_or_else(|| "missing ghost offset or ordinal mismatch".into()),
+                )?;
+                let needed = patch
+                    .cells()
+                    .iter()
+                    .map(|c| cut.ordinal(c.generator.id))
+                    .collect::<Result<_>>()?;
+                let field = cut.field(17, 0, &compact, needed)?;
+                let valid = patch.cells().iter().all(|c| {
+                    let i = cut.ordinal(c.generator.id).unwrap();
+                    field[i].map(f64::to_bits) == c.generator.position.map(f64::to_bits)
+                });
+                cut.vote(
+                    valid
+                        .then_some(())
+                        .ok_or_else(|| "mismatched patch field".into()),
+                )?;
+                if rank == 0 {
+                    cut.stamp.generation += 1;
+                }
+                assert!(
+                    cut.check_patch(patch, domain(), expected.iter().copied())
+                        .is_err()
+                );
+                cut.stamp.generation = patch.generation();
+                let produced: BTreeMap<_, _> =
+                    patch.produced_faces().map(|f| (f.key, [f.area])).collect();
+                let incoming = cut.deliver(0x557102, &expected, true, &produced)?;
+                let correct = patch.faces().iter().all(|f| {
+                    produced.get(&f.key).or_else(|| incoming.get(&f.key)) == Some(&[f.area])
+                });
+                cut.vote(
+                    correct
+                        .then_some(())
+                        .ok_or_else(|| "wrong face payload".into()),
+                )?;
+                inventories.push(produced);
+            }
+            Ok(inventories)
+        });
+        let parts = results.into_iter().collect::<Result<Vec<_>>>().unwrap();
+        for (i, full) in [&before, &after].into_iter().enumerate() {
+            assert_eq!(
+                parts.iter().map(|p| p[i].len()).sum::<usize>(),
+                full.geometry().faces().len()
+            );
+            assert_eq!(
+                parts
+                    .iter()
+                    .flat_map(|p| p[i].keys().copied())
+                    .collect::<BTreeSet<_>>(),
+                keys(full)
+            );
         }
     }
 }

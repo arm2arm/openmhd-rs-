@@ -122,3 +122,24 @@ and the native image is 13. RSS includes initialization and full output.
 The archive replay with `python3 -B reduce.py archive` in the #553
 directory reproduced 129.64 and 1160.31 core-hours of historical MACRO
 time under that plan. No owner memory capture is available yet.
+
+### Geometry handoff
+
+For each distributed opening, endpoint and synchronized restart, build
+`OwnedGeometry3` from the current local generators and a fresh generation.
+Check the rank counts, owned IDs, ghost owners, winding, measures and
+ordered incident keys against the wider operator epoch before importing
+any fields. Prefix the filtered owned rows by the smaller ranks' counts,
+then enumerate in persistent order. The patch slot can have a nonzero ghost
+offset. It is only a local lookup. Bind the projection and stage cut to
+the resulting range and the checked patch generation. Release the patch
+after verification. This extra certificate has a cost and the current
+metric curl and sweep still require the epoch adapter.
+
+The sparse two-rank fixture also runs across a seam with changed neighbors,
+on uneven three-rank cuts and with an empty middle rank. Require a nonzero
+slot offset, a collective stale-generation rejection, bitwise field
+delivery and unique producer coverage before and after the crossing.
+The MHD parity control uses the same IDs with a displacement below 1/80
+cell width so that the regular Fourier shortcut does not mask the metric
+projection. Nine peers on eight planes exercise the idle projection path.

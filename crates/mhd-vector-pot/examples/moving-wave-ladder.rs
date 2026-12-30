@@ -495,7 +495,7 @@ fn use_owned_wave(case: &Case, sim: &PeriodicMhd3, first: usize, trace: bool) ->
     }
     if requested {
         if enabled {
-            eprintln!("WAVE state=owned geometry=epoch sweeps=shared output=full");
+            eprintln!("WAVE state=owned geometry=certified-cut+epoch sweeps=shared output=full");
         } else {
             eprintln!("WAVE state=reference fallback=unsupported-owned-wave-profile");
         }

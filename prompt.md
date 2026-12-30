@@ -4999,3 +4999,15 @@ This approved merging PR #514 into the branch for #513, keeping both prompt hist
 **20:56 UTC · Orca coordinator (#554 branch sync)**
 
 > Profiling PR #564 merged into main as 4cd8ccc90bcbf4e55639bbef5261bc548f514d9d. Merge origin/main into the #562 branch now. Resolve conflicts preserving geometry and profiling, push only the feature branch and monitor fresh CI and reviews. Report the exact head and final checks when ready for my merge. Use a merge commit and preserve both prompt.md histories in UTC order. No rebase, force-push or merge to main.
+
+**20:56 UTC · Orca coordinator (#557 profiling sync)**
+
+> Profiling PR #564 merged into main as 4cd8ccc90bcbf4e55639bbef5261bc548f514d9d. Merge origin/main into your own #565 branch and preserve the new instrumentation when integrating. Keep the draft and monitor checks. Geometry is still pending. Use a merge commit and preserve both prompt.md histories in UTC order. No rebase, force-push or merge to main.
+
+**21:40 UTC · Orca coordinator (#557 geometry sync)**
+
+> Geometry PR #562 merged at 5fba50d2e153bb6a07668419ac534b555f34ce98. Sync your #565 branch and proceed with the owned geometry integration and uneven-layout checks. Keep the draft and monitor fresh CI and reviews. No new cluster jobs or merge to main. If not already included, merge origin/main via a merge commit and preserve both prompt.md histories in UTC order. No rebase or force-push.
+
+**21:41 UTC · Orca coordinator (#557 ghost offsets)**
+
+> The #566 worker confirmed that OwnedGeometry3::owned_cells yields local slots with ghost offsets. Enumerate the filtered owned cells in persistent ID order and add the prefix sum of owned counts for global ordinal rows. Use local slots only for local lookup and pass mesh.generation() into OwnedStage. Check this in your planned sparse-ID seam and neighbor-change controls, including a nonzero ghost offset. Compare with the two-rank synthetic fixture at 65ae8d20a514fe6d3f8c186ea84edd69354067ef on #566 as a read-only reference. Report coverage and any remaining gaps with your PR.

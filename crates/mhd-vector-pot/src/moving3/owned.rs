@@ -13,6 +13,7 @@ use std::{collections::BTreeSet, ops::Range};
 use wire::{Cut, Stamp, vote};
 mod inventory;
 mod ledger;
+mod patch;
 mod restart;
 #[cfg(test)]
 mod tests;
@@ -406,13 +407,14 @@ impl OwnedWave3 {
         let own = bounds[p.rank()]..bounds[p.rank() + 1];
         let step = stamp.step as usize;
         let epoch = vote(&**p, path.epoch(own.clone(), p, step))?;
-        let cut = Cut {
+        let mut cut = Cut {
             peers: p,
             own,
             bounds,
             cells: epoch.support.geometry().cells(),
             stamp,
         };
+        cut.certify(epoch.support.geometry())?;
         let stage = epoch.stage_geometry(DepartureSide3::Future);
         let a: Vec<_> = state.iter().map(|s| s.potential).collect();
         let mut b = stage.wave_curl(&cut, &a, 11)?;
@@ -421,6 +423,7 @@ impl OwnedWave3 {
         }
         let closure = cut.close(path, &state, b, origin.position)?.closure;
         let rates = stage.wave_rates(&cut, &path.model, &path.velocity, &state, &closure)?;
+        let generation = cut.stamp.generation;
         let opened = Accepted {
             epoch,
             state,
@@ -430,7 +433,7 @@ impl OwnedWave3 {
             origin,
             gauge,
             step,
-            generation: stamp.generation,
+            generation,
         };
         inventory::accepted(&opened);
         Ok(opened)
@@ -622,6 +625,7 @@ impl OwnedWave3 {
             cells: new.cells(),
             stamp,
         };
+        cut.certify(new)?;
         let arrival = end.stage_geometry(DepartureSide3::Past);
         let outgoing = end.stage_geometry(DepartureSide3::Future);
         let a: Vec<_> = old.state.iter().map(|s| s.potential).collect();
@@ -728,6 +732,7 @@ impl OwnedWave3 {
             parallel::profile::capacity(&corrected.state),
         );
         cut.vote(accept(&result, &corrected.state))?;
+        let generation = cut.stamp.generation;
         self.accepted = Accepted {
             epoch: end,
             state: corrected.state,
@@ -737,7 +742,7 @@ impl OwnedWave3 {
             origin,
             gauge,
             step: old.step + 1,
-            generation: trial,
+            generation,
         };
         inventory::accepted(&self.accepted);
         Ok(Some(result))
