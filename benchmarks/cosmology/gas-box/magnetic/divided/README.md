@@ -93,6 +93,8 @@ The corresponding corrections were applied. At `5d3781dcc` the MPI
 workspace passed formatting and all-target, all-feature Clippy, compiled
 its test programs and dynamically linked the release example to MPICH.
 The root workspace at `2ec1cb66c` passed formatting and the same lint
-checks and compiled 121 test executables. The named checks in
-[controls.json](controls.json) ran separately. The complete workspace
+checks and compiled 121 test executables. The original 19 named checks passed at
+`4dacf1af2`. The final run repeated all 19 and added the per-face audit,
+with all 20 passing at `2ec1cb66c`. Both runs have separate workflow IDs,
+hashes and logs in [controls.json](controls.json). The complete workspace
 test suite was compiled only.
