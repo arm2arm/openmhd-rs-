@@ -82,12 +82,12 @@ error with Area and Margin. The signed face contributions to density
 are below 0.001 percentage point in magnitude. Changes between gas
 steps are below the printed precision.
 
-This identifies a specific next test. Vary the gas step on matched
-restarts and measure the integration remainder, including the change
-of geometry during a step. A moving shock can cross a nearly aligned
-face between evaluations. These runs cannot attribute the whole
-remainder to that effect. Pressure, density and entropy all need
-to be checked before considering a method for wider use.
+A moving shock can cross a nearly aligned face between evaluations.
+These runs cannot attribute the whole remainder to that effect. The
+[matched clock comparison](clock/README.md) varies the gas step on
+the quiet tiles and separates timing, geometry and their interaction.
+Pressure, density and entropy all need to be checked before
+considering a method for wider use.
 
 ## Mass flux during the wider window
 

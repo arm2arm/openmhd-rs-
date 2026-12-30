@@ -10,6 +10,8 @@ use crate::{
     },
 };
 
+pub(super) mod clock;
+
 type Q = [f64; 5];
 pub(super) type Terms = [f64; 7];
 

@@ -215,7 +215,61 @@ fn first_active(name: &str) {
     hashes(&candidate, "ACTIVE");
 }
 
+fn refine(s: &mut System, factor: u32) {
+    assert!(matches!(factor, 1 | 2 | 4));
+    assert_eq!((s.settings.courant, s.settings.gas_steps), (0.3, 4));
+    s.settings.courant /= f64::from(factor);
+    s.settings.gas_steps *= factor;
+}
+
+fn read_only(factor: u32) {
+    let mut plain = start(11, true, "original");
+    let mut measured = start(11, true, "original");
+    refine(&mut plain, factor);
+    refine(&mut measured, factor);
+    plain.step(0.6).unwrap();
+    let capture = Observer::begin("original", behind(1., 0.6, 0.));
+    capture.audit_integration();
+    measured.step(0.6).unwrap();
+    assert!(plain.to_bytes() == measured.to_bytes());
+    assert_eq!(measured.ledger.repeated, 0);
+    hashes(&plain, "PLAIN");
+    hashes(&measured, "TRACED");
+}
+
+#[test]
+fn base_clock() {
+    read_only(1);
+}
+
+#[test]
+fn half_clock() {
+    read_only(2);
+}
+
+#[test]
+fn quarter_clock() {
+    read_only(4);
+}
+
+#[test]
+#[ignore = "one matched gas-clock diagnostic on the quiet mesh"]
+fn refined() {
+    let name = std::env::var("TRACKER").unwrap();
+    let mode = match name.as_str() {
+        "native" => None,
+        "live-area" | "live-margin" => Some(name.as_str()),
+        _ => panic!("unexpected gas treatment"),
+    };
+    let factor = std::env::var("FACTOR").unwrap().parse().unwrap();
+    evolve(mode, Some(factor));
+}
+
 fn run(observer: Option<&str>) {
+    evolve(observer, None);
+}
+
+fn evolve(observer: Option<&str>, refinement: Option<u32>) {
     let exchange = observer.is_some_and(|mode| !mode.starts_with("live-"));
     let seed: u64 = std::env::var("TILE").unwrap().parse().unwrap();
     let mesh = std::env::var("STARTUP").unwrap();
@@ -236,6 +290,15 @@ fn run(observer: Option<&str>) {
     hashes(&s, "INPUT");
     let initial = s.gas.total();
     let capture = Observer::begin(observer.unwrap_or(&mode), jump);
+    if let Some(factor) = refinement {
+        assert_eq!((mode.as_str(), mesh.as_str()), ("original", "quiet"));
+        refine(&mut s, factor);
+        capture.audit_integration();
+        println!(
+            "LEVEL {factor} {:.16e} {}",
+            s.settings.courant, s.settings.gas_steps
+        );
+    }
     let mut previous = 0.;
     let mut minima = [f64::INFINITY; 2];
     let target = if exchange { H / speed } else { 2. * H / speed };
