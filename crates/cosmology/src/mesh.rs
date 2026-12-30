@@ -18,10 +18,10 @@ pub(crate) use slabs::joined;
 pub use slabs::{SlabBinding, SlabWork, slab_range};
 use std::{f64::consts::PI, sync::Arc};
 pub use volume::{
-    CicAnchor, CicBalance, CicOrigin, CicWindow, FaceMomentum, HeldVolumeKicks, RemapReport,
-    ShortCross, ShortGas, SlabKicks, TreePmKick, TreePmKicks, VolumeCic, VolumeEnergy,
-    VolumeForces, VolumeInteractions, VolumeKick, VolumeKickBins, VolumeShort, VolumeStreamWork,
-    VolumeTreePm,
+    BetweenVolumes, CicAnchor, CicBalance, CicOrigin, CicWindow, FaceMomentum, HeldVolumeKicks,
+    RemapReport, ShortCross, ShortGas, SlabKicks, TreePmKick, TreePmKicks, VolumeCic, VolumeEnergy,
+    VolumeForces, VolumeInteractions, VolumeKick, VolumeKickBins, VolumeShort, VolumeSnapshot,
+    VolumeStreamWork, VolumeTreePm,
 };
 
 // Transpose eight neighbouring lines at a time for contiguous grid access.
