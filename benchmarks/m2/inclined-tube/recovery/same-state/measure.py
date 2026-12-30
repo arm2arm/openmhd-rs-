@@ -67,13 +67,13 @@ def rule(tokens, old, dt, b2):
                 checks=dict(check, energy_identity=closure))
 
 
-def native(tokens, key, common):
+def native(tokens, key, common, anchor="local"):
     require(len(tokens) == 8 and tokens[0] == key
             and all(re.fullmatch("[0-9a-f]{64}", s) for s in tokens[1:3]), "native row")
     raw, final, prediction, residual, solve = numbers(tokens[3:], 5)
     require(max(prediction, residual) <= TOL and solve <= 1e-9, "native agreement")
-    if key == "local":
-        require(tokens[1] == common and raw == 0 and final <= TOL, "Local identity")
+    if key == anchor:
+        require(tokens[1] == common and raw == 0 and final <= TOL, anchor.title()+" identity")
     return dict(raw=tokens[1], final=tokens[2], raw_difference=raw, final_difference=final,
                 prediction_error=prediction, raw_residual=residual, solve=solve)
 
@@ -82,7 +82,9 @@ def rows(text, prefix):
     return [line.split(prefix, 1)[1].split() for line in text.splitlines() if prefix in line]
 
 
-def read_case(job, n, step, b2, expected, first, final_hash):
+def parse_case(job, n, step, b2, expected, anchor):
+    """Validate the common predictor and each rule before checking archive-specific hashes."""
+    require(anchor in ("drift", "local"), "predictor rule")
     text = job["progress"]
     require(sha256(text.encode()).hexdigest() == job["output_sha256"]
             and "1 passed; 0 failed" in text and "status 0" in job["receipt"]
@@ -106,14 +108,20 @@ def read_case(job, n, step, b2, expected, first, final_hash):
     native_rows = rows(text, "NATIVE ")
     require(len(native_rows) == len(RULES), "native inventory")
     for tokens, key in zip(native_rows, RULES):
-        parsed[key]["native"] = native(tokens, key, hashes[1]["raw"])
-    if step:
-        require(state[3] == final_hash, "archived final curl")
-    else:
-        require([hashes[1]["target"], hashes[1]["raw"], parsed["local"]["native"]["final"]]
-                == first, "first Local step")
+        parsed[key]["native"] = native(tokens, key, parsed[anchor]["hashes"]["raw"], anchor)
     return dict(t=t, dt=dt, initial_b2=b2, field_digest=state[3], prior=old, gas=gas,
                 archive_error=discrepancy, rules=parsed)
+
+
+def read_case(job, n, step, b2, expected, first, final_hash):
+    data = parse_case(job, n, step, b2, expected, "local")
+    if step:
+        require(data["field_digest"] == final_hash, "archived final curl")
+    else:
+        local = data["rules"]["local"]
+        require([local["hashes"]["target"], local["hashes"]["raw"], local["native"]["final"]]
+                == first, "first Local step")
+    return data
 
 
 def mesh(n, jobs):
