@@ -1,0 +1,6 @@
+test_truncated (__main__.Maps.test_truncated) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

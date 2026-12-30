@@ -1,0 +1,182 @@
+[
+  {
+    "args": [
+      "python3",
+      "-B",
+      "test_flux.py",
+      "Flux.test_heights",
+      "-v"
+    ],
+    "command_sha256": "15a5bce38f3c34743c7464e2a5256efe4fed04a01fb9a0dc4c00a612f6c111ee",
+    "cpu": 1,
+    "end": "Tue Dec 29 11:30:38 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "capture.py": "edf8403c395773d1ae7a1da0fa310a034746bcbdd500fffdda06a92661a97713",
+      "reduce_flux.py": "3cc9a53a88e33f77fb969cda83d390349bf228ff91f3bdba09e6b4f02553b5bd",
+      "test_capture.py": "dfe609991fa9b94a5859dd1dee9d5e812ed1798f77b90868d6236cf4e1066b2f",
+      "test_flux.py": "15e6e8ca8b81346fdbae3ae097feb4ca6d23c7c452307312f24d89c2433f8539"
+    },
+    "memory": "2Gi",
+    "name": "dct29r1-pre-heights.1",
+    "output_sha256": "fbf665109ce6ab999940b6cae6f93a1f31d217ce5d868f2820d9d43ce82d9206",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "2147483648"
+    ],
+    "start": "Tue Dec 29 11:30:38 PM UTC 2026",
+    "threads": 1
+  },
+  {
+    "args": [
+      "python3",
+      "-B",
+      "test_flux.py",
+      "Flux.test_input",
+      "-v"
+    ],
+    "command_sha256": "f17a5a628d5042454b7c8024fcf8f72946d553fd682728c1ed52a1227e3d71ef",
+    "cpu": 1,
+    "end": "Tue Dec 29 11:30:30 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "capture.py": "edf8403c395773d1ae7a1da0fa310a034746bcbdd500fffdda06a92661a97713",
+      "reduce_flux.py": "3cc9a53a88e33f77fb969cda83d390349bf228ff91f3bdba09e6b4f02553b5bd",
+      "test_capture.py": "dfe609991fa9b94a5859dd1dee9d5e812ed1798f77b90868d6236cf4e1066b2f",
+      "test_flux.py": "15e6e8ca8b81346fdbae3ae097feb4ca6d23c7c452307312f24d89c2433f8539"
+    },
+    "memory": "2Gi",
+    "name": "dct29r1-pre-input.1",
+    "output_sha256": "bf806420e59dba405fa60338e6c9cac4ffe46bea381577a2fbad7c4e74439c1c",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "2147483648"
+    ],
+    "start": "Tue Dec 29 11:30:30 PM UTC 2026",
+    "threads": 1
+  },
+  {
+    "args": [
+      "python3",
+      "-B",
+      "test_capture.py",
+      "Capture.test_inventory",
+      "-v"
+    ],
+    "command_sha256": "23afe60cb1ead92bcbd3235c51a38e68fafc5bfcf1db65282a90836f26b6b10c",
+    "cpu": 1,
+    "end": "Tue Dec 29 11:30:34 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "capture.py": "edf8403c395773d1ae7a1da0fa310a034746bcbdd500fffdda06a92661a97713",
+      "reduce_flux.py": "3cc9a53a88e33f77fb969cda83d390349bf228ff91f3bdba09e6b4f02553b5bd",
+      "test_capture.py": "dfe609991fa9b94a5859dd1dee9d5e812ed1798f77b90868d6236cf4e1066b2f",
+      "test_flux.py": "15e6e8ca8b81346fdbae3ae097feb4ca6d23c7c452307312f24d89c2433f8539"
+    },
+    "memory": "2Gi",
+    "name": "dct29r1-pre-inventory.1",
+    "output_sha256": "8102cc736bf92822e654d14d42bdeb57bfb9f51e394d3d43f71489be64eea427",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "2147483648"
+    ],
+    "start": "Tue Dec 29 11:30:34 PM UTC 2026",
+    "threads": 1
+  },
+  {
+    "args": [
+      "python3",
+      "-B",
+      "test_flux.py",
+      "Flux.test_signed_flux",
+      "-v"
+    ],
+    "command_sha256": "06197fdd7236a767fc33de2cec3d59adfe4d837f07d13b08847764efcb911856",
+    "cpu": 1,
+    "end": "Tue Dec 29 11:30:31 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "capture.py": "edf8403c395773d1ae7a1da0fa310a034746bcbdd500fffdda06a92661a97713",
+      "reduce_flux.py": "3cc9a53a88e33f77fb969cda83d390349bf228ff91f3bdba09e6b4f02553b5bd",
+      "test_capture.py": "dfe609991fa9b94a5859dd1dee9d5e812ed1798f77b90868d6236cf4e1066b2f",
+      "test_flux.py": "15e6e8ca8b81346fdbae3ae097feb4ca6d23c7c452307312f24d89c2433f8539"
+    },
+    "memory": "2Gi",
+    "name": "dct29r1-pre-signed-flux.1",
+    "output_sha256": "606f4c3af474b8bb226ccc4c760e740b4b1368b0ba8f93a36777bf0934088951",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "2147483648"
+    ],
+    "start": "Tue Dec 29 11:30:31 PM UTC 2026",
+    "threads": 1
+  },
+  {
+    "args": [
+      "python3",
+      "-B",
+      "test_flux.py",
+      "Flux.test_time_means",
+      "-v"
+    ],
+    "command_sha256": "f87348d2c125b5cbd02c48a8335c7e0b06692cc9d2f0b0f5077f2cf02f68b542",
+    "cpu": 1,
+    "end": "Tue Dec 29 11:30:40 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "capture.py": "edf8403c395773d1ae7a1da0fa310a034746bcbdd500fffdda06a92661a97713",
+      "reduce_flux.py": "3cc9a53a88e33f77fb969cda83d390349bf228ff91f3bdba09e6b4f02553b5bd",
+      "test_capture.py": "dfe609991fa9b94a5859dd1dee9d5e812ed1798f77b90868d6236cf4e1066b2f",
+      "test_flux.py": "15e6e8ca8b81346fdbae3ae097feb4ca6d23c7c452307312f24d89c2433f8539"
+    },
+    "memory": "2Gi",
+    "name": "dct29r1-pre-time-means.1",
+    "output_sha256": "ee23bbbbb89077471654847739713f6b83a6b71d5389173c99b8e4286a9e6294",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "2147483648"
+    ],
+    "start": "Tue Dec 29 11:30:40 PM UTC 2026",
+    "threads": 1
+  },
+  {
+    "args": [
+      "python3",
+      "-B",
+      "test_flux.py",
+      "Flux.test_undefined",
+      "-v"
+    ],
+    "command_sha256": "ce769d17d87d052b539b4cfd9d00c0d3eb949f8f0ca8f96aefb5ecd7ba64806e",
+    "cpu": 1,
+    "end": "Tue Dec 29 11:30:36 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "capture.py": "edf8403c395773d1ae7a1da0fa310a034746bcbdd500fffdda06a92661a97713",
+      "reduce_flux.py": "3cc9a53a88e33f77fb969cda83d390349bf228ff91f3bdba09e6b4f02553b5bd",
+      "test_capture.py": "dfe609991fa9b94a5859dd1dee9d5e812ed1798f77b90868d6236cf4e1066b2f",
+      "test_flux.py": "15e6e8ca8b81346fdbae3ae097feb4ca6d23c7c452307312f24d89c2433f8539"
+    },
+    "memory": "2Gi",
+    "name": "dct29r1-pre-undefined.1",
+    "output_sha256": "6606ec3ee5ad99a811949fbf744d499ccc08b26aa3d706c07d1850f7d6d04cc2",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "2147483648"
+    ],
+    "start": "Tue Dec 29 11:30:36 PM UTC 2026",
+    "threads": 1
+  }
+]

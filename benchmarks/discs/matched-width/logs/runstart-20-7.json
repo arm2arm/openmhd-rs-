@@ -1,0 +1,29 @@
+[
+  {
+    "args": [
+      "python3",
+      "-B",
+      "capture.py",
+      "start-20-7"
+    ],
+    "command_sha256": "24b2e50493bc8179eaf9d106b5581b7fc0bf373d441d61c8943d8989f9bd265d",
+    "cpu": 24,
+    "end": "Tue Dec 29 11:39:12 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "capture.py": "edf8403c395773d1ae7a1da0fa310a034746bcbdd500fffdda06a92661a97713",
+      "solver": "f380410ee8cb656920d91e6627acd7a73d32d2f7f0508d680872588ead66ca9c"
+    },
+    "memory": "32Gi",
+    "name": "dct29r1-runstart-20-7-start-20-7.1",
+    "output_sha256": "cf0f299942f17add95216341bbfbf8d9eadb7daf69a3cd50eebc415432c5bf20",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "34359738368"
+    ],
+    "start": "Tue Dec 29 11:37:51 PM UTC 2026",
+    "threads": 24
+  }
+]

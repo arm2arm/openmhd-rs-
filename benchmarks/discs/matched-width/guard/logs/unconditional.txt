@@ -1,0 +1,3 @@
+phi=0 dt=0.0625 Ok(())
+phi=0 dt=0.125 Err("step exceeds shearing cleaning bound")
+phi=0.001 dt=0.125 Err("step exceeds shearing cleaning bound")

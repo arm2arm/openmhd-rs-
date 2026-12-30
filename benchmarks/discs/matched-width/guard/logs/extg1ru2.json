@@ -1,0 +1,34 @@
+[
+  {
+    "args": [
+      "python3",
+      "-B",
+      "resume.py",
+      "resume"
+    ],
+    "command_sha256": "21488d5e3c450f06b0132b5dad349b17be5fe0a59849e02c6c4e4cd3998a44e4",
+    "cpu": 48,
+    "end": "Wed Dec 30 01:06:27 AM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "checkpoints.py": "ae806befb84bdec53198b8371285929b27eda0068f0d86a7e6ada31e71a884e4",
+      "parent": "2896ecd7d1c3e13a35c33118f3bb4ca6bbd0504ff3f28c8342a61dadc3aab44f",
+      "resume.py": "f70726005c34157edde06b77b81836fd6058d073fc6a3be60019f7980c6ede60",
+      "rows": "86ae771307b3329520efe7e48737f39789c0271aa647298d22915f7eb8607977",
+      "saved": "5b92f7b011af00c265b7fdb73422ee618609372e238cf826e1f92eccacd06528",
+      "sheet.py": "f0017dd9b019fd172ad9614d956d7f5eb992315fa98b034e5ede24b186a84032",
+      "solver": "9c4b3557854ab098dce2739bd3a9dbb3b8ed05b0f1f97ae308402f7399218eba"
+    },
+    "memory": "16Gi",
+    "name": "dct29r1-extg1ru2-cont1unconditional2.1",
+    "output_sha256": "84c4371bcbe6586b12982d1be589f388dbe3e07a01c200efa84c59c1c088b80f",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "17179869184"
+    ],
+    "start": "Wed Dec 30 12:41:42 AM UTC 2026",
+    "threads": 48
+  }
+]

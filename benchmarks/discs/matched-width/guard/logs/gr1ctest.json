@@ -1,0 +1,26 @@
+[
+  {
+    "args": [
+      "./solver",
+      "conditional"
+    ],
+    "command_sha256": "e7aea073b3b1212bfc1146bdb9c2f4e2e75cde379abaf9e0f2e46792ef9a7038",
+    "cpu": 1,
+    "end": "Tue Dec 29 11:44:06 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "solver": "fb5e1a05f719f6df3e0250706c29d74b6f5320f9a2dadbb6592548381f011c57"
+    },
+    "memory": "2Gi",
+    "name": "dct29r1-gr1ctest-conditional.1",
+    "output_sha256": "385c6690a4e1bd18db46b51bee5887ab158be9928e7ed58a9fd981d936814900",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "2147483648"
+    ],
+    "start": "Tue Dec 29 11:44:05 PM UTC 2026",
+    "threads": 1
+  }
+]
