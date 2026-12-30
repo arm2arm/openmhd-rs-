@@ -48,3 +48,32 @@ The mean is over the two sides. The rise is the width from 10% to
 90% of the local side's maximum inward speed. Mass is measured as
 fraction of one side. The signed and fixed errors are fractions of
 the original 4096 reference radius.
+
+## Independent compact pressure control
+
+The [registration](COMPACT.md) at 14f234a04 precedes solver 842e03ced.
+Use the [previous build recipe](../REPLAY.md) with EXAMPLE=plane-work,
+the Linux target directory shared with the earlier cross build and
+the full source revision and hashes in [compact-provenance.json](compact-provenance.json).
+The architecture, image, thread, CPU, memory, no-cache and environment
+controls above apply. The test binary runs each of five methods by its
+recorded exact name. In parallel use the release example to reproduce
+the previous 64/1 local, strain and curvature outputs in [layers](../layers)
+byte for byte after decompression. Once those eight checks pass submit
+the three independent compact runs concurrently. Use the exact arguments
+per record, solver as the executable name and a separate REANA workflow
+per case. Save the original combined stdout and stderr. Compression for the
+[three new histories](layers) and five Rust test logs uses gzip level 6
+and mtime zero.
+The recorded output SHA-256 refers to the decompressed bytes.
+
+From this directory use the same read-only environment as above.
+
+```sh
+python3 -B compact.py | cmp - compact.json
+```
+
+The branch passed Cargo format and all-target, all-feature offline
+locked Clippy. The linker again ignored one deprecated optimization
+setting. Only targeted methods ran on REANA. No workspace-wide test
+suite was run. See [the decision](RESULTS.md) for the numerical gates.

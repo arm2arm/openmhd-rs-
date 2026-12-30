@@ -1,0 +1,350 @@
+{
+ "build": {
+  "binaries": {
+   "plane-work": "6c35d44920fa265c4eaf956fd0b6d1920a321e632f5a29486d5e3ee7703ee2af",
+   "plane-work-tests": "fe0aaec0e3cf03234dc0a73053683b0e10e33de87ca9c60a44d5da60f772f139"
+  },
+  "revision": "842e03ced77a393109f43abd006016c0326fd75b",
+  "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+  "source_tgz_sha256": "9aecef1e09e06b65f8de4ddf283d7024133b7383dcb8ae131be72fe1a5bd57f0",
+  "zig": "0.14.1"
+ },
+ "runs": {
+  "compact-32-1": {
+   "archived_sha256": "d4333e4fc8597b8c4541bb7f81ff3f0a89fedbf36f07f071bc068f1faee10656",
+   "args": [
+    "timeout",
+    "1800",
+    "./solver",
+    "compact",
+    "32",
+    "1"
+   ],
+   "command_sha256": "5fe873d33f8b662bbdbea7d379fd600cf59a086c707836a2298f3061a6c97920",
+   "compression": "gzip",
+   "cpu": 1,
+   "end": "Tue Dec 29 11:59:49 PM UTC 2026",
+   "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+   "inputs": {
+    "solver": "6c35d44920fa265c4eaf956fd0b6d1920a321e632f5a29486d5e3ee7703ee2af"
+   },
+   "memory": "2Gi",
+   "name": "om26-c2b29compactrunsa-compact-32-1.1",
+   "output_sha256": "dea061554311a8b07654aeeb56a172e839366cce81d6f78eb70e94662f169e21",
+   "receipt_sha256": "4f4b70169ff246ed7c3829a6a883d98d8e431495eca35173ecf9d617d8e647cb",
+   "resources": [
+    "x86_64",
+    "1",
+    "max 100000",
+    "2147483648"
+   ],
+   "return_code": 0,
+   "start": "Tue Dec 29 11:59:49 PM UTC 2026",
+   "threads": 1
+  },
+  "compact-64-1": {
+   "archived_sha256": "c09e130beb162b300aa5bf498c27ae5504917a84fa84d6bc2f627c3d948d9029",
+   "args": [
+    "timeout",
+    "1800",
+    "./solver",
+    "compact",
+    "64",
+    "1"
+   ],
+   "command_sha256": "d49124c1de19697004ccaf94028386d29f7a2cbc83602fa5c38d7390a1af1d47",
+   "compression": "gzip",
+   "cpu": 1,
+   "end": "Tue Dec 29 11:59:48 PM UTC 2026",
+   "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+   "inputs": {
+    "solver": "6c35d44920fa265c4eaf956fd0b6d1920a321e632f5a29486d5e3ee7703ee2af"
+   },
+   "memory": "2Gi",
+   "name": "om26-c2b29compactrunsa-compact-64-1.1",
+   "output_sha256": "90d222424b82833baab6f0b97ad5bd127f8265f6dd05826959ba5a9247eef56a",
+   "receipt_sha256": "0af3fee778f22cd0cb73ba239f7d4a180dd049730328d5070c004cadd087ea54",
+   "resources": [
+    "x86_64",
+    "1",
+    "max 100000",
+    "2147483648"
+   ],
+   "return_code": 0,
+   "start": "Tue Dec 29 11:59:48 PM UTC 2026",
+   "threads": 1
+  },
+  "compact-64-2": {
+   "archived_sha256": "7703e1299bacc0bfa55229312880b0bbceeeadc8891825141d9d6a33ad85a278",
+   "args": [
+    "timeout",
+    "1800",
+    "./solver",
+    "compact",
+    "64",
+    "2"
+   ],
+   "command_sha256": "d088fbe92e16b1591cf3b109cf611aea65452f68ac63cfe3009e9881fb12be45",
+   "compression": "gzip",
+   "cpu": 1,
+   "end": "Tue Dec 29 11:59:46 PM UTC 2026",
+   "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+   "inputs": {
+    "solver": "6c35d44920fa265c4eaf956fd0b6d1920a321e632f5a29486d5e3ee7703ee2af"
+   },
+   "memory": "2Gi",
+   "name": "om26-c2b29compactrunsa-compact-64-2.1",
+   "output_sha256": "800c100bab7ff0971d32e1bba36d272db774e95d80bcf7e7144587281f4666c2",
+   "receipt_sha256": "a789249f6081c448d49887c078dc238f9eecf8b83e29a813c17bea19ec63f713",
+   "resources": [
+    "x86_64",
+    "1",
+    "max 100000",
+    "2147483648"
+   ],
+   "return_code": 0,
+   "start": "Tue Dec 29 11:59:45 PM UTC 2026",
+   "threads": 1
+  },
+  "new-compact_pressure_and_work": {
+   "archived_sha256": "281f04561d6cef5155315270a589d45ecf3831b05a2f195cace82ecade41bf10",
+   "args": [
+    "./solver",
+    "tests::compact_pressure_and_work",
+    "--exact",
+    "--nocapture"
+   ],
+   "command_sha256": "67f404c367e8fb0149ea14c268dcc294961a9cf4448bb42d280e573f9b132323",
+   "compression": "gzip",
+   "cpu": 1,
+   "end": "Tue Dec 29 11:58:59 PM UTC 2026",
+   "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+   "inputs": {
+    "solver": "fe0aaec0e3cf03234dc0a73053683b0e10e33de87ca9c60a44d5da60f772f139"
+   },
+   "memory": "2Gi",
+   "name": "om26-c2b29compacttestsa-new-compact-pressure-and-work.1",
+   "output_sha256": "c29c761424d21174968c572b6b16ee5762198cd52edc8ab6760809c9f35ab349",
+   "receipt_sha256": "6d503d38c68a4d87d509de592ef53aa6ce99d9c479a9fa9c377e07f99b7c7893",
+   "resources": [
+    "x86_64",
+    "1",
+    "max 100000",
+    "2147483648"
+   ],
+   "return_code": 0,
+   "start": "Tue Dec 29 11:58:59 PM UTC 2026",
+   "threads": 1
+  },
+  "new-compression_and_force": {
+   "archived_sha256": "8425461be62d3b15623341bf18f16e26c42e210384dde094e9a5f7f27f89a03a",
+   "args": [
+    "./solver",
+    "tests::compression_and_force",
+    "--exact",
+    "--nocapture"
+   ],
+   "command_sha256": "18c381f43d2d457b93a391bc5805b6c81a85105be77134d8fa9ef20fc1dbc04e",
+   "compression": "gzip",
+   "cpu": 1,
+   "end": "Tue Dec 29 11:58:48 PM UTC 2026",
+   "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+   "inputs": {
+    "solver": "fe0aaec0e3cf03234dc0a73053683b0e10e33de87ca9c60a44d5da60f772f139"
+   },
+   "memory": "2Gi",
+   "name": "om26-c2b29compacttestsa-new-compression-and-force.1",
+   "output_sha256": "773178f013c8ab04c7882a2b62b424da3af5b5d6843410ec8edbfbc1ea6cf4aa",
+   "receipt_sha256": "b1c2db3aef5ba4a3b477edd79ad0aa158a902c278d383691925ae076f53fa3ec",
+   "resources": [
+    "x86_64",
+    "1",
+    "max 100000",
+    "2147483648"
+   ],
+   "return_code": 0,
+   "start": "Tue Dec 29 11:58:48 PM UTC 2026",
+   "threads": 1
+  },
+  "new-crossing_and_ties": {
+   "archived_sha256": "825ba1961247edf1f5261e7aa4106eaa9eff45d098f5548d2be1b7e359396cde",
+   "args": [
+    "./solver",
+    "tests::crossing_and_ties",
+    "--exact",
+    "--nocapture"
+   ],
+   "command_sha256": "2c05323dec9339ab1325eff6e783cde8e68ca3918faa4b3ec9bf8ebfdca3290b",
+   "compression": "gzip",
+   "cpu": 1,
+   "end": "Tue Dec 29 11:58:55 PM UTC 2026",
+   "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+   "inputs": {
+    "solver": "fe0aaec0e3cf03234dc0a73053683b0e10e33de87ca9c60a44d5da60f772f139"
+   },
+   "memory": "2Gi",
+   "name": "om26-c2b29compacttestsa-new-crossing-and-ties.1",
+   "output_sha256": "061d82e55a280f1167d2141af99cbd8ff6dc5b182db3d54782976c72421a04ce",
+   "receipt_sha256": "34a0dd9663c6c14e26fce61f7dbe4a39ab282edf4b1c94d09cc750e517b029c6",
+   "resources": [
+    "x86_64",
+    "1",
+    "max 100000",
+    "2147483648"
+   ],
+   "return_code": 0,
+   "start": "Tue Dec 29 11:58:55 PM UTC 2026",
+   "threads": 1
+  },
+  "new-curvature_ignores_linear_compression": {
+   "archived_sha256": "d93ffc2ae811e8ef7dbd609e44dc7db582d981981ad61a4029d98179e428c937",
+   "args": [
+    "./solver",
+    "tests::curvature_ignores_linear_compression",
+    "--exact",
+    "--nocapture"
+   ],
+   "command_sha256": "4d9dbc078d46ad8c1774aface5147a37df591e7188cb059bc27de21a3a8b520d",
+   "compression": "gzip",
+   "cpu": 1,
+   "end": "Tue Dec 29 11:59:03 PM UTC 2026",
+   "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+   "inputs": {
+    "solver": "fe0aaec0e3cf03234dc0a73053683b0e10e33de87ca9c60a44d5da60f772f139"
+   },
+   "memory": "2Gi",
+   "name": "om26-c2b29compacttestsa-new-curvature-ignores-linear-compression.1",
+   "output_sha256": "78db9a06772ec60ba7af36b41da8c2181aa4d20e9a878639a8f5ed8fbbd72684",
+   "receipt_sha256": "33dce397a063406f7e6dd2dd41bd2ca95e9b69d46341f04be11104c99d4300a0",
+   "resources": [
+    "x86_64",
+    "1",
+    "max 100000",
+    "2147483648"
+   ],
+   "return_code": 0,
+   "start": "Tue Dec 29 11:59:03 PM UTC 2026",
+   "threads": 1
+  },
+  "new-uniform_lattice_and_boost": {
+   "archived_sha256": "3291f0bc79340fcf7205c41b6de221011065f9d02c7eaf07e526b08659ab74f8",
+   "args": [
+    "./solver",
+    "tests::uniform_lattice_and_boost",
+    "--exact",
+    "--nocapture"
+   ],
+   "command_sha256": "a7971a778d84c18780c9465ac35e98af7d948db7f72ef47ec8f280dc642a4965",
+   "compression": "gzip",
+   "cpu": 1,
+   "end": "Tue Dec 29 11:59:01 PM UTC 2026",
+   "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+   "inputs": {
+    "solver": "fe0aaec0e3cf03234dc0a73053683b0e10e33de87ca9c60a44d5da60f772f139"
+   },
+   "memory": "2Gi",
+   "name": "om26-c2b29compacttestsa-new-uniform-lattice-and-boost.1",
+   "output_sha256": "08097cc37ccdbca14d6d9b7b215b774ec77161a6a3e78d9f2186f580e9c96976",
+   "receipt_sha256": "fde0b71a04629996dd4da9d42c4114539c7b2cae55b3bf572e8b69c14ef2ddda",
+   "resources": [
+    "x86_64",
+    "1",
+    "max 100000",
+    "2147483648"
+   ],
+   "return_code": 0,
+   "start": "Tue Dec 29 11:59:01 PM UTC 2026",
+   "threads": 1
+  },
+  "repeat-curvature": {
+   "args": [
+    "timeout",
+    "1800",
+    "./solver",
+    "curvature",
+    "64",
+    "1"
+   ],
+   "command_sha256": "85f3089b6e52b5e1c2fb8e26c00bed98a8d1513e1c2a6bd3e626ee9851161117",
+   "cpu": 1,
+   "end": "Tue Dec 29 11:58:57 PM UTC 2026",
+   "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+   "inputs": {
+    "solver": "6c35d44920fa265c4eaf956fd0b6d1920a321e632f5a29486d5e3ee7703ee2af"
+   },
+   "memory": "2Gi",
+   "name": "om26-c2b29compactchecka-repeat-curvature.1",
+   "output_sha256": "99ec8c278bd6e436e34431f365d2a32348f072f5a89dabdb94f5d1a4f0095b5d",
+   "receipt_sha256": "b5e414274e8d4632c91969d5f36a37df6e1da4b6bed7a25e62448d671c7a0a16",
+   "resources": [
+    "x86_64",
+    "1",
+    "max 100000",
+    "2147483648"
+   ],
+   "return_code": 0,
+   "start": "Tue Dec 29 11:58:57 PM UTC 2026",
+   "threads": 1
+  },
+  "repeat-local": {
+   "args": [
+    "timeout",
+    "1800",
+    "./solver",
+    "local",
+    "64",
+    "1"
+   ],
+   "command_sha256": "86c1283b8dacfb0141f7390ddb601708a0772490e6811a082f5ba7e75aa55258",
+   "cpu": 1,
+   "end": "Tue Dec 29 11:58:51 PM UTC 2026",
+   "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+   "inputs": {
+    "solver": "6c35d44920fa265c4eaf956fd0b6d1920a321e632f5a29486d5e3ee7703ee2af"
+   },
+   "memory": "2Gi",
+   "name": "om26-c2b29compactchecka-repeat-local.1",
+   "output_sha256": "7af99782dfe48575024be1f2388b6f510a29ba923d9dae7836cc98d2542d55c0",
+   "receipt_sha256": "cd44d3db78997e2d8638e79742dae6a79530639d4f632ffaeb69057db4c9942c",
+   "resources": [
+    "x86_64",
+    "1",
+    "max 100000",
+    "2147483648"
+   ],
+   "return_code": 0,
+   "start": "Tue Dec 29 11:58:51 PM UTC 2026",
+   "threads": 1
+  },
+  "repeat-strain": {
+   "args": [
+    "timeout",
+    "1800",
+    "./solver",
+    "strain",
+    "64",
+    "1"
+   ],
+   "command_sha256": "6a5da4d3c7a8c1b7694790edbb52e25d7a69b8401dbdc140f63640742b667783",
+   "cpu": 1,
+   "end": "Tue Dec 29 11:58:53 PM UTC 2026",
+   "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+   "inputs": {
+    "solver": "6c35d44920fa265c4eaf956fd0b6d1920a321e632f5a29486d5e3ee7703ee2af"
+   },
+   "memory": "2Gi",
+   "name": "om26-c2b29compactchecka-repeat-strain.1",
+   "output_sha256": "0e7ce5c6850715acc270b26aa46dc716e63c484a674f4f05f8382abf3e7a1366",
+   "receipt_sha256": "7d2ddd97154378f8ea99921eb1e3b8f215e8a5fc892db3722d4cbcc83b48b1c1",
+   "resources": [
+    "x86_64",
+    "1",
+    "max 100000",
+    "2147483648"
+   ],
+   "return_code": 0,
+   "start": "Tue Dec 29 11:58:53 PM UTC 2026",
+   "threads": 1
+  }
+ }
+}
