@@ -1,0 +1,69 @@
+# Fourth registration: smooth gravity, and stacks of flat cells that move together
+
+Registered on 30 December 2026, after the failures of the [first](PROTOCOL.md), the [second](MERGING.md) and the [third](HALF.md) registration
+and before any run with more than 32³ cells and either of the two changes below.
+
+## Why
+
+The third registration failed after the fold: density, heat and the distance of the fold missed their limits, and a finer time step did not help.
+Pilots with 32³ cells looked for the cause. They count for nothing. All of them join cells below half the mean mass, unless noted.
+Errors are against the reference at a = 1.2, 1.35 and 1.5. "Inner density" is that of the innermost sixteenth of the gas over the mean. The reference has 868, 914 and 962 there.
+
+| 32³ pilot | Density, % | Heat, % | Fold, % | Inner density |
+|---|---|---|---|---|
+| one-dimensional solution with 32 layers | 15, 17, 19 | 47, 24, 21 | 3, 2, 1 | 62, 59, 61 |
+| as in the third registration | 16, 21, 23 | 49, 45, 47 | 54, 24, 14 | 47, 32, 22 |
+| softening 0.25 of the spacing | 12, 18, 22 | 42, 46, 49 | 5, 4, 2 | 61, 34, 24 |
+| softening 0.5 | 12, 16, 23 | 40, 35, 45 | 24, 13, 8 | 97, 45, 25 |
+| softening 1 | 14, 18, 19 | 62, 41, 42 | 61, 36, 25 | 154, 74, 37 |
+| softening 0.25, no cells joined | 12, 21, 24 | 39, 47, 47 | 5, 3, 2 | 59, 30, 25 |
+| softening 0.25, cells below 0.25 joined | 13, 21, 23 | 43, 45, 47 | 5, 4, 2 | 59, 32, 25 |
+| softening 0.25, all time steps halved | 12, 17, 20 | 54, 47, 50 | 5, 4, 2 | 71, 36, 24 |
+| softening 0.25, `Motion::Angled` | 30, 19, 22 | 84, 68, 60 | 5, 4, 2 | 38, 40, 35 |
+| softening 0.04, stacks | 17, 18, 19 | 49, 24, 18 | 55, 24, 14 | 89, 83, 77 |
+| **softening 0.25, stacks** | 14, 14, 14 | 33, 15, 11 | 5, 4, 2 | 114, 102, 104 |
+| softening 0.5, stacks | 19, 16, 16 | 49, 17, 15 | 24, 13, 8 | 116, 103, 93 |
+
+Numbers: [pilots-32.json](rows/pilots-32.json).
+
+They show two causes.
+
+**Gravity was too grainy.** The box softened it over 4% of the spacing, as cosmological runs do. The particles fall on the plane in columns, and with so short a softening
+each one feels the others in its column and not a smooth sheet. The dark matter then folds at the wrong distance, whatever the gas does. That a plane wave needs a softening not far below
+the spacing to stay free of collisions is known: [Melott et al. (1997)](https://arxiv.org/abs/astro-ph/9609152). A softening of half the spacing or more is itself felt by the fold.
+
+**The layers were mixed after the shock.** Cells in the plane are up to a hundred times wider than thick. If one of them slips sideways a little, its faces tilt and gas goes from layer to layer.
+In the one-dimensional solution the innermost gas keeps its density after the fold. In the box it lost more than half of it, with and without joined cells and at any time step.
+
+## What is changed
+
+1. Gravity is softened over **0.25** of the spacing, for gas and dark matter.
+2. The mesh moves with `Motion::Stacked`. It is `Motion::Collapsing`, but the sites of a stack of flat cells move sideways together, with the mean velocity of their gas.
+   The rule for the stacks is that of `Motion::Columns`, which was written for discs. It needs the whole mesh in one process.
+
+Nothing else is changed. Cells below half the mean mass are joined as in the third registration.
+
+## Runs
+
+`plane-collapse stacked SIDE FINER 1 FOLDER 0 0.5 0 0.25`
+
+| Run | Cells and particles | Time step |
+|---|---|---|
+| 32-stacked | 32³ each, seen as a pilot; repeated with the program of the other runs | as in the test |
+| 64-stacked | 64³ | as in the test |
+| 64-stacked-finer | 64³ | all limits halved |
+| 128-stacked | 128³ | as in the test |
+
+`128-stacked` starts only if `64-stacked` reaches a = 1.5. It may take 12 hours on one node. If it stops at that limit, the epochs that it reached count and the others fail.
+
+## Limits
+
+All measures and limits of [the first registration](PROTOCOL.md) hold without change, for the runs with the same number of cells, and so do its first two rules between the runs.
+The comparison between ranks is not repeated, because stacks and joined cells need an undivided box. The number of joined cells is reported.
+
+## What follows
+
+If every limit holds, the item can be closed for this program, with all four records. If one fails, the item stays open and no limit changes.
+
+A result here holds for a plane wave on a lattice, with this softening and this motion of the mesh. The cosmological box keeps `Motion::Angled` and its short softening:
+its haloes are round, their cells are not stacked, and [their gas is tested apart](../angle/heat/README.md).
