@@ -25,7 +25,7 @@ type Reply = Result<Answer, String>;
 /// What all ranks do next.
 enum Request {
     /// One message for each peer, and the number of words expected from each.
-    Each(Table, Vec<usize>),
+    Each(Table, Vec<usize>, Option<Sender<()>>),
     /// The same message for all peers.
     Same(Vec<f64>, Vec<usize>),
     /// As `Same`, with one answer for all.
@@ -105,6 +105,17 @@ impl Link {
         ends.0.send(request).map_err(|_| stopped(RecvError))?;
         receive(&ends.1, self.polls).map_err(stopped)?
     }
+    fn validate(&self, out: &Table, counts: &[usize]) -> Result<(), String> {
+        if out.len() != self.size
+            || counts.len() != self.size
+            || !out[self.rank].is_empty()
+            || counts[self.rank] != 0
+        {
+            return Err("invalid peer message table".into());
+        }
+        Ok(())
+    }
+
     fn table(&self, request: Request) -> Result<Table, String> {
         match self.ask(request)? {
             Answer::Table(table) => Ok(table),
@@ -124,14 +135,61 @@ impl Peers for Link {
         self.own_polygons
     }
     fn exchange(&self, out: Table, counts: &[usize]) -> Result<Table, String> {
-        let valid = out.len() == self.size
-            && counts.len() == self.size
-            && out[self.rank].is_empty()
-            && counts[self.rank] == 0;
-        if !valid {
-            return Err("invalid peer message table".into());
+        self.validate(&out, counts)?;
+        self.table(Request::Each(out, counts.to_vec(), None))
+    }
+    fn exchange_during(
+        &self,
+        out: Table,
+        counts: &[usize],
+        ready: &mut dyn FnMut(),
+    ) -> Result<Table, String> {
+        // With run_here the caller is the MPI thread. No asynchronous
+        // progress is assumed, so use the synchronous schedule there.
+        let Some(ends) = &self.ends else {
+            let found = self.exchange(out, counts)?;
+            ready();
+            return Ok(found);
+        };
+        self.validate(&out, counts)?;
+        #[cfg(feature = "wave-profile")]
+        let _link = profile::stage("link");
+        let ends = ends.lock().map_err(|_| "peer thread stopped")?;
+        #[cfg(feature = "wave-profile")]
+        let nonempty = counts.iter().any(|&n| n > 0) || out.iter().any(|row| !row.is_empty());
+        let (posted, start) = channel();
+        let request = Request::Each(out, counts.to_vec(), Some(posted));
+        ends.0.send(request).map_err(|_| "MPI thread stopped")?;
+        receive(&start, self.polls).map_err(|_| "MPI thread stopped before posting")?;
+        {
+            // Posting has ended on the MPI thread. The driver now owns the
+            // profile stack through completion, so work and wait never overlap
+            // in the exclusive clock.
+            #[cfg(feature = "wave-profile")]
+            let _work = profile::stage(if nonempty {
+                "mpi_callback"
+            } else {
+                "mpi_empty_callback"
+            });
+            ready();
         }
-        self.table(Request::Each(out, counts.to_vec()))
+        #[cfg(feature = "wave-profile")]
+        let _wait = profile::stage("mpi_wait");
+        let answer = match ends.1.try_recv() {
+            Ok(reply) => {
+                #[cfg(feature = "wave-profile")]
+                let _complete = nonempty.then(|| profile::stage("mpi_reply_ready"));
+                reply
+            }
+            Err(TryRecvError::Empty) => {
+                receive(&ends.1, self.polls).map_err(|_| "MPI thread stopped")?
+            }
+            Err(TryRecvError::Disconnected) => return Err("MPI thread stopped".into()),
+        };
+        match answer? {
+            Answer::Table(table) => Ok(table),
+            _ => Err("wrong answer of the MPI thread".into()),
+        }
     }
     fn broadcast(&self, message: Vec<f64>, counts: &[usize]) -> Result<Table, String> {
         if counts.len() != self.size || counts[self.rank] != 0 {
@@ -189,7 +247,9 @@ const WORDS: usize = 1 << 24;
 
 fn serve(world: &SimpleCommunicator, request: Request) -> Reply {
     match request {
-        Request::Each(out, counts) => exchange(world, &out, &counts).map(Answer::Table),
+        Request::Each(out, counts, posted) => {
+            exchange(world, &out, &counts, posted).map(Answer::Table)
+        }
         Request::Same(message, counts) => broadcast(world, message, &counts).map(Answer::Table),
         Request::Joined(message, counts) => {
             let (all, _) = gathered(world, &message, &counts)?;
@@ -234,6 +294,7 @@ fn exchange(
     world: &SimpleCommunicator,
     out: &[Vec<f64>],
     counts: &[usize],
+    posted: Option<Sender<()>>,
 ) -> Result<Table, String> {
     #[cfg(feature = "wave-profile")]
     profile::traffic("point", |r| (out[r].len(), counts[r]));
@@ -260,11 +321,15 @@ fn exchange(
         }
         #[cfg(feature = "wave-profile")]
         drop(post);
-        {
-            #[cfg(feature = "wave-profile")]
-            let _wait = profile::stage("mpi_wait");
-            requests.wait_all(&mut done);
+        #[cfg(feature = "wave-profile")]
+        let _wait = posted.is_none().then(|| profile::stage("mpi_wait"));
+        // Even a disconnected driver cannot leave live requests behind.
+        if let Some(posted) = posted {
+            let _ = posted.send(());
         }
+        requests.wait_all(&mut done);
+        #[cfg(feature = "wave-profile")]
+        drop(_wait);
         let mut full = true;
         for (i, status, row) in &done {
             if *i < received {
@@ -405,4 +470,50 @@ fn run_with<T: Send>(
     });
     print(&times, world.rank());
     value
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::time::Duration;
+
+    /// The local peer mock is synchronous. Exercise the actual driver's
+    /// posting and completion channels separately from transport progress.
+    #[test]
+    fn local_work_can_finish_before_the_server_replies() {
+        let (ask, requests) = channel();
+        let (reply, responses) = channel();
+        let (finished, work) = channel();
+        let link = Link {
+            rank: 0,
+            size: 2,
+            own_polygons: false,
+            polls: 0,
+            ends: Some(Mutex::new((ask, responses))),
+            times: Arc::default(),
+        };
+        let server = std::thread::spawn(move || {
+            let Request::Each(out, counts, Some(posted)) = requests.recv().unwrap() else {
+                panic!("expected an exchange with notification");
+            };
+            assert_eq!(out[1], [1.]);
+            assert_eq!(counts, [0, 1]);
+            assert!(matches!(work.try_recv(), Err(TryRecvError::Empty)));
+            posted.send(()).unwrap();
+            work.recv_timeout(Duration::from_secs(5)).unwrap();
+            reply
+                .send(Ok(Answer::Table(vec![vec![], vec![2.]])))
+                .unwrap();
+        });
+        let mut calls = 0;
+        let found = link
+            .exchange_during(vec![vec![], vec![1.]], &[0, 1], &mut || {
+                calls += 1;
+                finished.send(()).unwrap();
+            })
+            .unwrap();
+        server.join().unwrap();
+        assert_eq!(calls, 1);
+        assert_eq!(found[1], [2.]);
+    }
 }
