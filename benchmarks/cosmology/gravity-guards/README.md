@@ -43,3 +43,36 @@ Recovery from process loss or transport failure was outside the test.
 The MPI containers each reported one available processor despite the
 four-CPU request. These are small correctness controls with no scaling
 claim. The complete workspace test suite was not run.
+
+## Dark drift returns
+
+The [follow-up protocol](DRIFT.md) covers the separate eight-word messages
+that restore dark particles to their owners. Both receiver tests and all
+three live mixed-clock replays passed in five further REANA workflows on
+30 December 2026. A malformed message on one in-process peer caused both
+peers to reject before the closing kick. An empty owner rejected an
+unexpected particle. Both tests then reconstructed the valid catalogue.
+
+In `mixed1`, `mixed4` and `retry4` all 30 BOX, BINS and HOLE records matched
+the corresponding runs at `9503c795d` byte for byte. Each of the three
+outer steps used four fine intervals, with 3,072 dark particles in bin 1
+and 1,024 in bin 2. At a = 0.010102 each run had 1,672 stars and an active
+sink after two accretion and heating steps. REANA uploads stopped early
+for one unit control and `retry4`. Both original workflows started after
+the missing inputs were uploaded and verified.
+
+The [receipts](drift.json) describe a build of `9503c795d` with only
+`crates/galaxy-sim/src/cosmic/block_clock.rs` taken from `8b0ab6f38`.
+All 790 staged files, including the wrapper, matched `75bcbf332` byte
+for byte. The manifest digest covers the sorted relative
+paths listed under `source.paths`, each line containing the SHA-256,
+two spaces, the relative path and a newline. At that integrated revision,
+use the same release profile as above and the unmodified active clock
+driver and wrapper. Each receiver test ran in the library harness. Each
+MPI job requested 8 GiB and one CPU per rank, with one worker per rank.
+
+Recompute the comparison with
+`python3 -B benchmarks/cosmology/gravity-guards/compare_drift.py`.
+The script checks every completion marker before removing it from the
+output. It expects the earlier `active-k08-clocks/repeat.json` next to
+this benchmark or accepts its path as the first argument.
