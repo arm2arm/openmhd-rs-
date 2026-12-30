@@ -171,10 +171,15 @@ def energy(steps):
 def table(runs):
     print('case, N, interval, variable, start, kick1, transport, kick2, heat, between, finish (%)')
     for (case, mode, n), run in runs.items():
+        kind = 'sheet entropy' if case == 'sheet' else 'inner 60% biases (rho, p, Bz)'
+        print(f'{case}-{mode} {n} endpoint {kind}', *(f'{x:+.7e}' for x in run.endpoint))
+        print('mass momentum energy min_rho min_p gradient_div face_div', *(f'{x:+.7e}' for x in run.state[3:10]))
+        print('final global magnetic work', f'{run.steps[-1][-1].stages[-1].work:+.7e}')
         for period, steps in zip(BINS, run.steps):
             for i, field in enumerate(FIELDS):
                 values = ' '.join(f'{v*100:+.5f}' for v in change(steps, i))
                 print(f'{case}-{mode} {n} {period} {field} {values}')
+                print('  cumulative absolute cell changes (%)', *(f'{x*100:.5f}' for x in activity(steps, i)))
             print(f'{case}-{mode} {n} {period} work, heat, deferred (net/absolute)',
                   *(f'{x:+.5e}' for x in energy(steps)))
 
