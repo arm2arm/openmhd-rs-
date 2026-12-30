@@ -779,7 +779,7 @@ impl SharedSweeps3 {
     /// but without the condition of the graph. It needs a second solve that
     /// takes longer than the first, and is NaN here. The corrections come from a
     /// faster solve with the same residual and can differ by it.
-    /// With near faces, set OPENMHD_OWNED_SWEEPS=1 on every peer to
+    /// With near faces, build with OPENMHD_OWNED_SWEEPS=1 to
     /// distribute the graph. A full endpoint pair stays on the reference.
     pub fn for_step(
         start: &ValidatedGeometry3,
@@ -788,10 +788,12 @@ impl SharedSweeps3 {
         new: Option<&MotionRates3>,
         dt: f64,
     ) -> Result<Self, SweepError3> {
-        let mode = if std::env::var_os("OPENMHD_OWNED_SWEEPS").is_some_and(|s| s == "1") {
-            SolveMode::Owned
-        } else {
-            SolveMode::Reference
+        // As with projection schedules, one executable determines the
+        // collective protocol. Keep the reference free of mode votes.
+        let mode = match option_env!("OPENMHD_OWNED_SWEEPS") {
+            None | Some("0") => SolveMode::Reference,
+            Some("1") => SolveMode::Owned,
+            Some(_) => panic!("unknown OPENMHD_OWNED_SWEEPS build setting"),
         };
         Self::build::<LocalLayout>(start, old, end, new, dt, None, CLOSURE, mode)
     }
@@ -911,23 +913,18 @@ impl SharedSweeps3 {
             }
             Ok(())
         });
-        if !condition && let (Some(own), Some(peers)) = (&own, &peers) {
-            let enabled = mode == SolveMode::Owned;
-            let mut modes = [f64::from(enabled), f64::from(!enabled)];
-            peers.most(&mut modes).map_err(SweepError3::Distribution)?;
-            if modes == [1., 1.] {
-                return Err(SweepError3::Distribution("inconsistent sweep modes".into()));
-            }
-            if enabled && peers.size() > 1 {
-                return owned::near::balance(
-                    peers.clone(),
-                    own.clone(),
-                    start,
-                    end,
-                    new.is_none(),
-                    union,
-                );
-            }
+        if mode == SolveMode::Owned
+            && let (Some(own), Some(peers)) = (&own, &peers)
+            && peers.size() > 1
+        {
+            return owned::near::balance(
+                peers.clone(),
+                own.clone(),
+                start,
+                end,
+                new.is_none(),
+                union,
+            );
         }
         let reason = match &own {
             None if mode == SolveMode::Owned => "sweep.fallback.full_geometry",

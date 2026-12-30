@@ -16,9 +16,10 @@ for #552. It does not qualify the moving wave or remove the M3 limit.
   abandoned ledger and retry with a fresh endpoint generation. No graph,
   route or potential cache is reused. A changed cut needs redistribution
   before the step. The API does no implicit migration.
-* Set `OPENMHD_OWNED_SWEEPS=1` on all ranks to opt into this matrix in
+* Set `OPENMHD_OWNED_SWEEPS=1` **at build time** to opt into this matrix in
   the wave's `SharedSweeps3::for_step` **when at least one endpoint has
-  near faces**. The mode vote also runs for the near reference. Both
+  near faces**. Use one binary on all ranks, with the default projection
+  schedule for the isolated comparison. Both
   endpoints may still carry global cell metrics. The legacy output
   holds global IDs and incidence offsets, and its state exchange still
   gathers increments. These are separate from the owner graph. A full
@@ -122,7 +123,7 @@ and permeability 1. This checks volume transport only. Full energy and
 magnetic diagnostics require the integrated wave.
 
 After these controls, compare A at a0bf96698 and the isolated change
-with the opt-in variable above. Record that variable in the run manifest.
+with the opt-in build variable above. Record that variable in the build manifest.
 Follow the #553 16³ matrix and compare the sealed checkpoint bytes,
 STATE including all three divergence estimators, MEAN, BUDGET, iteration
 counts and restart. Budget 6 core-hours for three paired launches
