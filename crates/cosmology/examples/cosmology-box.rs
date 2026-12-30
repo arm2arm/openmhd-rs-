@@ -149,6 +149,20 @@ fn run(args: &[String]) -> Result<()> {
         ),
         _ => (Timestep::Logarithmic, args),
     };
+    let (delay, args) = match args {
+        [flag, rest @ ..] if flag == "--delay-crossings" => {
+            if !matches!(timestep, Timestep::Block { .. })
+                || !matches!(
+                    profile,
+                    ForceProfile::GaussianCic(_) | ForceProfile::GaussianTsc(_)
+                )
+            {
+                return Err("crossing delay requires direct split block steps".into());
+            }
+            (true, rest)
+        }
+        _ => (false, args),
+    };
     let (trace_ids, args) = block_trace::options(matches!(timestep, Timestep::Block { .. }), args)?;
     if let Timestep::Acceleration(eta) | Timestep::Block { eta, .. } = timestep {
         if !(eta.is_finite() && eta > 0.0) {
@@ -173,7 +187,7 @@ fn run(args: &[String]) -> Result<()> {
     else {
         return Err(concat!(
             "usage: cosmology-box [--threads N] [--planar-pm | --gaussian-split SOFTENING | --gaussian-split-tsc SOFTENING | --treepm-quadrupole SOFTENING THETA [--tree-lanes N]] ",
-            "[--acceleration-step ETA | --block-step ETA MAXIMUM_BIN [--trace-ids ID,ID,...]] ",
+            "[--acceleration-step ETA | --block-step ETA MAXIMUM_BIN [--delay-crossings] [--trace-ids ID,ID,...]] ",
             "INPUT BOX_LENGTH MESH_SIDE OMEGA_M H0 G ",
             "INITIAL_A MAX_LOG_STEP OUTPUT_EPOCHS OUTPUT_DIRECTORY"
         )
@@ -258,6 +272,14 @@ fn run(args: &[String]) -> Result<()> {
             Some(log)
         }
     };
+    let mut crossings = if delay {
+        writeln!(header, "crossing_delay=direct-bidirectional-v1")?;
+        let mut file = BufWriter::new(fs::File::create_new(dir.join("crossings.csv"))?);
+        writeln!(file, "step,compared,inward,outward,preparation_ns,retained")?;
+        Some(file)
+    } else {
+        None
+    };
     let mut trace = (!trace_ids.is_empty())
         .then(|| block_trace::Files::create(dir))
         .transpose()?;
@@ -283,8 +305,28 @@ fn run(args: &[String]) -> Result<()> {
                     )?;
                 }
                 Timestep::Block { eta, maximum_bin } => {
-                    let (report, samples) =
-                        system.block_step_to_traced(ceiling, eta, maximum_bin, &trace_ids)?;
+                    let (report, samples) = if let Some(log) = &mut crossings {
+                        let (work, rows, info) =
+                            system.block_step_to_crossing(ceiling, eta, maximum_bin, &trace_ids)?;
+                        write!(
+                            log,
+                            "{steps},{},{},{},{},",
+                            info.compared,
+                            info.inward,
+                            info.outward,
+                            info.preparation.as_nanos()
+                        )?;
+                        for (i, (id, new, held)) in info.retained.into_iter().enumerate() {
+                            if i > 0 {
+                                write!(log, "|")?;
+                            }
+                            write!(log, "{}:{new}:{held}", id.entity().counter())?;
+                        }
+                        writeln!(log)?;
+                        (work, rows)
+                    } else {
+                        system.block_step_to_traced(ceiling, eta, maximum_bin, &trace_ids)?
+                    };
                     if let Some(files) = &mut trace {
                         files.record(steps, start, ceiling, &samples)?;
                     }
@@ -313,6 +355,9 @@ fn run(args: &[String]) -> Result<()> {
         )?;
     }
     index.flush()?;
+    if let Some(mut log) = crossings {
+        log.flush()?;
+    }
     if let Some(files) = trace {
         files.finish()?;
     }
