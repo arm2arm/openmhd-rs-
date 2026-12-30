@@ -1,0 +1,18 @@
+om26-msu-c9fb9918c-flat.1
+93b0cc16ccec68951e60dd57e31ef3dfe735992641767bb9f1116ae3fa7934c0  execute.sh
+
+running 1 test
+test gas::planar::exchange::subcell::timing::aligned ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 138 filtered out; finished in 0.00s
+
+--- REANA receipt ---
+Wed Dec 30 12:30:10 PM UTC 2026
+x86_64
+1
+max 100000
+4294967296
+05d2af62a6b84298f3ee8c67860df88bbd183e54458111c9cd8d08b4434fa770  solver
+Wed Dec 30 12:30:10 PM UTC 2026
+status 0
+5e742b0b0cf9e6b3b21877e7bfaeeafd4a511ca566b291fd0306cc74296a191c  progress
