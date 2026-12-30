@@ -96,3 +96,16 @@ end states, including all worker records and stars, with and without the
 fault and across both ST1 owner counts. No edits to the production
 solution. The parent catalogue and accepted state are replicated. No
 claim of scaling or independent gravity ownership.
+
+## ST1 archived sensitivity calculation
+
+After seeing the ST1 histories, before computing these ratios, record
+three accounting errors to compare against the existing 1e-10 energy
+limit. Use only the archived histories and the original physical scale
+E₀ = U+K+magnetic+|W| at startup. Report (1) the absolute final drift
+after subtracting Q alone, (2) the spurious loss divided by E₀ for a
+proportional debit of each parent's fixed magnetic energy at every
+sampled birth, and (3) the cumulative excess divided by E₀ from
+injecting the smooth SN energy twice. These are algebraic sensitivities
+at the measured states. No faulty trajectory is evolved and the original
+limits and verdicts are unchanged.
