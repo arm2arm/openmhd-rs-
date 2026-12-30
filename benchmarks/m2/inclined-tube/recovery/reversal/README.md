@@ -87,13 +87,12 @@ the current face rule to Drift instead cuts the exterior term to
 −0.0579, the interior to −0.0323 and the rim to +0.3016.
 
 The curl projection couples cells across the box. A large response
-in the exterior need not originate on exterior faces. A useful next
-diagnostic would restore Drift's jump only on exterior faces and
-compare with restoring it only at the rim. Use one decision per
-shared face, hold HLLD and projection fixed and check both the
-immediate response and the evolved history through 1/16. The
-radial cuts use knowledge of this tube and serve only to locate
-the source.
+in the exterior need not originate on exterior faces. The [shared-face
+interventions](../face-zones/README.md) test the immediate response
+by restoring Drift's jump separately in the core, on the rim and
+in the exterior with HLLD and projection held fixed. The radial
+cuts use knowledge of this tube and serve only to locate the source.
+Checking the resulting history through 1/16 remains separate.
 
 An improvement must also preserve energy and translation accuracy.
 Over ticks 11–12 the fine minus coarse change in the energy ratio
