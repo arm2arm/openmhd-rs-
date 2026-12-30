@@ -1,5 +1,6 @@
 //! Dense G3 replay. See benchmarks/cosmology/stellar-mpi/PROTOCOL.md.
 //! The --live-k08 control is defined in benchmarks/cosmology/live-k08-mpi.
+//! The --restart-* controls are defined in benchmarks/cosmology/source-restart.
 //! Only summaries and fixed-size fingerprints cross ranks for diagnostics.
 
 use cosmology::FlatLambdaCdm;
@@ -22,6 +23,8 @@ const A: f64 = 0.01;
 const DA: f64 = 1e-7;
 #[path = "cosmic_stars/active.rs"]
 mod active;
+#[path = "cosmic_stars/restart.rs"]
+mod restart;
 
 fn layout() -> (usize, usize) {
     current().map_or((0, 1), |p| (p.rank(), p.size()))
@@ -31,6 +34,31 @@ fn dense(divided: bool) -> (Universe, StarConfig) {
     lattice_box(divided, false, 1.0)
 }
 
+// A reader reconstructs the requested settings without creating a fresh box.
+fn parameters(width: f64) -> (FlatLambdaCdm, Accuracy) {
+    let background = FlatLambdaCdm::new(100.0, 1.0, 43.018_708_368_144_7).unwrap();
+    let accuracy = Accuracy {
+        mesh: 32,
+        softening: 0.01 * width,
+        opening: 0.3,
+        longest: 0.02,
+        fall: 0.01,
+        courant: 0.3,
+        gas_steps: 4,
+        cool: 100.0,
+    };
+    (background, accuracy)
+}
+
+fn star_config(no_dark: bool, density: f64, volume: f64) -> StarConfig {
+    StarConfig {
+        h: 0.678,
+        target_mass: if no_dark { 5e-7 } else { 2e-7 } * density * volume,
+        seed: [17; 32],
+        wind: None,
+    }
+}
+
 fn lattice_box(divided: bool, no_dark: bool, width: f64) -> (Universe, StarConfig) {
     let domain = Domain::cube(width, true);
     let side = if no_dark { 4 } else { SIDE };
@@ -38,7 +66,7 @@ fn lattice_box(divided: bool, no_dark: bool, width: f64) -> (Universe, StarConfi
     let particles = if no_dark { 0 } else { count };
     let fraction = if no_dark { 1.0 } else { 0.16 };
     let (rank, size) = layout();
-    let background = FlatLambdaCdm::new(100.0, 1.0, 43.018_708_368_144_7).unwrap();
+    let (background, accuracy) = parameters(width);
     let density = background.mean_density_today();
     let lattice = |i: usize, offset: f64| {
         [i % side, i / side % side, i / (side * side)]
@@ -86,29 +114,13 @@ fn lattice_box(divided: bool, no_dark: bool, width: f64) -> (Universe, StarConfi
             }
         })
         .collect();
-    let accuracy = Accuracy {
-        mesh: 32,
-        softening: 0.01 * width,
-        opening: 0.3,
-        longest: 0.02,
-        fall: 0.01,
-        courant: 0.3,
-        gas_steps: 4,
-        cool: 100.0,
-    };
     let run = if divided {
         Universe::divided(background, accuracy, A, gas, dark, particles)
     } else {
         Universe::new(background, accuracy, A, gas, dark)
     }
     .unwrap();
-    let config = StarConfig {
-        h: 0.678,
-        target_mass: if no_dark { 5e-7 } else { 2e-7 } * initial.density * volume,
-        seed: [17; 32],
-        wind: None,
-    };
-    (run, config)
+    (run, star_config(no_dark, initial.density, volume))
 }
 
 // Four wrapping sums of SHA-256 words from independent ID-tagged records.
@@ -273,7 +285,18 @@ fn report(run: &Universe) {
     let b = sources.map_or(SourceBudget::default(), |s| s.last);
     let sfr = sources.map_or(0.0, |s| b.expected_sfr(s.config));
     let count = sources.map_or(0, |s| s.star_count());
-    let budget = [
+    let budget = budget_row(b, sfr);
+    let energy = [e.thermal, e.kinetic, e.owed, e.potential, run.released];
+    if rank == 0 {
+        println!(
+            "BOX {{\"step\":{},\"a\":{},\"stars\":{},\"hash\":{digests:?},\"inventory\":{masses:?},\"momentum\":{momentum:?},\"energy\":{energy:?},\"budget\":{budget:?}}}",
+            run.steps, run.a, count
+        );
+    }
+}
+
+fn budget_row(b: SourceBudget, sfr: f64) -> [f64; 19] {
+    [
         b.seconds,
         b.expected,
         b.formed,
@@ -293,14 +316,7 @@ fn report(run: &Universe) {
         b.stellar_momentum[0],
         b.stellar_momentum[1],
         b.stellar_momentum[2],
-    ];
-    let energy = [e.thermal, e.kinetic, e.owed, e.potential, run.released];
-    if rank == 0 {
-        println!(
-            "BOX {{\"step\":{},\"a\":{},\"stars\":{},\"hash\":{digests:?},\"inventory\":{masses:?},\"momentum\":{momentum:?},\"energy\":{energy:?},\"budget\":{budget:?}}}",
-            run.steps, run.a, count
-        );
-    }
+    ]
 }
 
 fn rejection(run: &mut Universe) {
@@ -402,6 +418,12 @@ fn probe(run: &Universe) {
 }
 
 fn replay(mode: &str) {
+    if let Some(action) = std::env::args()
+        .nth(2)
+        .and_then(|v| v.strip_prefix("--restart-").map(str::to_owned))
+    {
+        return restart::replay(mode, &action);
+    }
     if let Some(clock) = std::env::args()
         .nth(2)
         .and_then(|v| v.strip_prefix("--active-").map(str::to_owned))
