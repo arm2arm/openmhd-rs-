@@ -97,48 +97,51 @@ fn flux(left: Row, right: Row, normal: Vec3) -> (Cell, f64) {
     (through, out)
 }
 
+/// Change over a part of the way to a neighbour.
+fn along(slope: &[Row; 3], [x, y, z]: Vec3, part: f64) -> Row {
+    let [x, y, z] = [part * x, part * y, part * z];
+    let [a, b, c] = slope;
+    std::array::from_fn(|k| x * a[k] + y * b[k] + z * c[k])
+}
+
 impl Mesh {
     /// Slopes that keep thin cells sound. The density at a face is at least a tenth of the
     /// mean. What the grains carry differs from the mean by no more than that of the
     /// neighbours does to both sides, so that a loss does not leave a new extreme behind.
     fn slopes(&self, rows: &[Row], i: usize) -> [Row; 3] {
-        let mut slope = self.gradient(i, ODD, |j| rows[j]);
-        let mut most = [0f64; 10];
-        let (mut low, mut high) = (rows[i], rows[i]);
+        let mean = rows[i];
+        let (mut sides, mut low, mut high) = ([mean; 2 * BACK], mean, mean);
         for f in &self.faces {
             for way in [f.way, f.way + BACK] {
                 let next = self.sample(i, way, ODD, |j| rows[j]);
-                for k in 0..10 {
-                    (low[k], high[k]) = (low[k].min(next[k]), high[k].max(next[k]));
-                }
-            }
-            for k in 0..10 {
-                most[k] = most[k].max(0.5 * dot(slope.map(|d| d[k]), f.offset).abs());
+                low = std::array::from_fn(|k| low[k].min(next[k]));
+                high = std::array::from_fn(|k| high[k].max(next[k]));
+                sides[way] = next;
             }
         }
-        for k in 0..10 {
-            let mean = rows[i][k];
+        let slope = self.slope(|way| sides[way]);
+        let mut most = [0f64; 10];
+        for f in &self.faces {
+            let half = along(&slope, f.offset, 0.5);
+            most = std::array::from_fn(|k| most[k].max(half[k].abs()));
+        }
+        let part: Row = std::array::from_fn(|k| {
             let room = match k {
-                0 => 0.9 * mean,
-                1..4 => continue,
-                _ => (high[k] - mean).min(mean - low[k]),
+                0 => 0.9 * mean[k],
+                1..4 => return 1.,
+                _ => (high[k] - mean[k]).min(mean[k] - low[k]),
             };
-            if room < most[k] {
-                slope.iter_mut().for_each(|d| d[k] *= room / most[k]);
-            }
-        }
-        slope
+            if room < most[k] { room / most[k] } else { 1. }
+        });
+        slope.map(|d| std::array::from_fn(|k| d[k] * part[k]))
     }
 
     /// Rates of the mass and of what it carries in each cell, and the mass that leaves the
     /// cell per unit of time.
     fn carry(&self, rows: &[Row]) -> Kept<(Cell, f64)> {
         let slopes = self.store.map(rows.len(), |i| self.slopes(rows, i));
-        let trace = |i: usize, offset: Vec3, sign: f64| {
-            (0..3).fold(rows[i], |q, k| {
-                plus(q, 0.5 * sign * offset[k], slopes[i][k])
-            })
-        };
+        let trace =
+            |i: usize, offset: Vec3, sign: f64| plus(rows[i], sign, along(&slopes[i], offset, 0.5));
         let faces = self.store.map(self.contact_count(), |id| {
             let (i, f, neighbour) = self.contact(id);
             let mut left = trace(i, f.offset, 1.);
@@ -269,9 +272,10 @@ impl Grains {
         // The cells after one more step of the mass at the speed `u`. Each keeps at least
         // half of its own grains. With the slopes this bounds all that they carry, however
         // little is left in a cell.
-        let flow = |mesh: &Mesh, cells: &[Cell], speed: &(dyn Fn(usize) -> Vec3 + Sync)| {
+        let flow = |mesh: &Mesh, cells: &[Cell], speed: Option<&[Vec3]>| {
             let rows = store.map(n, |i| {
-                let (u, [a, b]) = (speed(i), carried(i, &cells[i]));
+                let [a, b] = carried(i, &cells[i]);
+                let u = speed.map_or(a, |all| all[i]);
                 let density = cells[i][0] / mesh.volume;
                 [
                     density, u[0], u[1], u[2], a[0], a[1], a[2], b[0], b[1], b[2],
@@ -285,14 +289,14 @@ impl Grains {
             let ([m, x, y, z], v) = (cells[i], first.flow(i).map(|v| cells[i][0] * v));
             [m, x, y, z, v[0], v[1], v[2]]
         });
-        let Some(once) = flow(&mesh, &start, &|i| carried(i, &start[i])[0]) else {
+        let Some(once) = flow(&mesh, &start, None) else {
             return Ok(None);
         };
         let ahead = store.map(n, |i| {
             let from = carried(i, &once[i]);
             pulled(i, from, from[0])
         });
-        let Some(twice) = flow(&end, &once, &|i| ahead[i]) else {
+        let Some(twice) = flow(&end, &once, Some(&ahead[..])) else {
             return Ok(None);
         };
         let cells = store.map(n, |i| {
