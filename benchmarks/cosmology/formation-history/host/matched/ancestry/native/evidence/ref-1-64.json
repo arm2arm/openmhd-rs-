@@ -1,0 +1,29 @@
+{
+  "a": 0.09106047215009022,
+  "groups": 262099,
+  "index": 1,
+  "largest": [
+    4,
+    4,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+  ],
+  "mapping": {
+    "count": 262144,
+    "sha256": "76f8eb2cbff2d843f5c3400c403925f59750fb0a2b2fc15bcbf8187b108d9ba2",
+    "stride": 1,
+    "values_sha256": "13cb84f569b04c3e0f4ec27a44fbecc8e85c56959cd136af80bba0f93fffeb69"
+  },
+  "particle_mass": 3.4374252770516995,
+  "phase_sha256": "a3ac549776cd5e8e016ef629041d47df7166f0ff01b4038c8d27934069f7aec7",
+  "rows_moved": 262144,
+  "side": 64,
+  "singletons": 262058,
+  "uncompressed": "cd9511dd57358fe0b45dd184bac9980624c8eaea4a096e24c4587cff8e268c56"
+}

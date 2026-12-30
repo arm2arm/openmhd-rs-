@@ -1,0 +1,60 @@
+{
+  "index": 1,
+  "side": 64,
+  "native_a": 0.09090909090909091,
+  "reference_a": 0.09106047215009022,
+  "log_time_gap": 0.0016638087532468964,
+  "native_sha256": "0c98c8c7a64505175f153c0fcfc7765f81a7ec865fc8216f2851876847465acd",
+  "original_sha256": "5e0786b6960c32efd134667db5bce4db883490ede6102213acf9146eabe798cb",
+  "identical_original": false,
+  "phase": {
+    "comoving_mpc_h": {
+      "rms": 0.002127027461311773,
+      "maximum": 0.026634857415225647
+    },
+    "shifted_mpc_h": {
+      "rms": 1.4506989297256168,
+      "maximum": 35.257605176970664
+    },
+    "canonical_km_s": {
+      "rms": 0.08251335209112966,
+      "maximum": 4.9977495568131864
+    }
+  },
+  "connected_pairs": {
+    "both": 47,
+    "native_only": 7,
+    "reference_only": 4,
+    "shared_over_union": 0.8103448275862069
+  },
+  "singletons": [
+    262050,
+    262058
+  ],
+  "largest": [
+    [
+      4,
+      3,
+      3,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    [
+      4,
+      4,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ]
+  ]
+}

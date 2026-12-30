@@ -1,0 +1,36 @@
+{
+  "args": [
+    "timeout",
+    "900",
+    "python3",
+    "-B",
+    "pair.py",
+    "cost",
+    "32"
+  ],
+  "command_sha256": "029da8c61788844067f862121377663129a18f77d8d17385d6e4d1634b054026",
+  "cpu": 1,
+  "end": "Wed Dec 30 08:37:53 PM UTC 2026",
+  "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+  "inputs": {
+    "cosmic_groups.py": "4e37746e80ac82c734930db1a19da6c2953e97c6e32b93bed76d8b4e70384704",
+    "historical.tsv": "f46fb3f52562a46ef61116dca99749bc39bed5863e574013f5394af91ddc2e7d",
+    "lineage.py": "306dd320b86eca5dc5d8c2b08e8e148bccea5ae3037fce0eba5c4d8cfea4ec37",
+    "measure.py": "1e8a01019bfecfc9fa071201ba26817d308d18c67ff5e315cfc9540c67040e7e",
+    "native-32.json": "ddd6af71339027716149123c247c14baf7eae264c135d0ee946d8a785c1dae2a",
+    "pair.py": "b4e79ab71dd1525ca3a765930708245d4fd935364c398177d32b701faae9cea1"
+  },
+  "memory": "4Gi",
+  "name": "om26-c3n3094883e9bcost32-cost-32.1",
+  "output_sha256": "6b0c051e067003ddd343e3420d712e2e082426a3415cbff5972515b1eadc21d4",
+  "receipt": "Wed Dec 30 08:37:53 PM UTC 2026\nx86_64\n1\nmax 100000\n4294967296\nb4e79ab71dd1525ca3a765930708245d4fd935364c398177d32b701faae9cea1  pair.py\n306dd320b86eca5dc5d8c2b08e8e148bccea5ae3037fce0eba5c4d8cfea4ec37  lineage.py\n1e8a01019bfecfc9fa071201ba26817d308d18c67ff5e315cfc9540c67040e7e  measure.py\n4e37746e80ac82c734930db1a19da6c2953e97c6e32b93bed76d8b4e70384704  cosmic_groups.py\nddd6af71339027716149123c247c14baf7eae264c135d0ee946d8a785c1dae2a  native-32.json\nf46fb3f52562a46ef61116dca99749bc39bed5863e574013f5394af91ddc2e7d  historical.tsv\nWed Dec 30 08:37:53 PM UTC 2026\nstatus 0\n6b0c051e067003ddd343e3420d712e2e082426a3415cbff5972515b1eadc21d4  progress\n",
+  "resources": [
+    "x86_64",
+    "1",
+    "max 100000",
+    "4294967296"
+  ],
+  "source": "94883e9b9a69bfa900358b67e391a39222fffadf",
+  "start": "Wed Dec 30 08:37:53 PM UTC 2026",
+  "threads": 1
+}

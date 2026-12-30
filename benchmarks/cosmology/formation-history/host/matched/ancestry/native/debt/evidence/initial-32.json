@@ -1,0 +1,34 @@
+{
+  "a": 0.015625,
+  "side": 32,
+  "origin": "1df7c08f1a2f6d460eab01c9ff721e1de99fe439d9458d3edec88cc89243a7c6",
+  "sums": {
+    "heat": 33.602114697026444,
+    "work": 0.0,
+    "kinetic": 422337.7521197652,
+    "kinetic_gas": 66093.1157538074,
+    "kinetic_dark": 356244.6363659578,
+    "released": 0.0,
+    "gas_mass": 167178.75230978712,
+    "volume_error": 0.0,
+    "momentum": 2.1291700634805154e-11,
+    "pressure_min": 0.0001340687076222632,
+    "ledger": 422371.35423446225,
+    "entropy": {
+      "max_scaled": 3.768297260749724e-17,
+      "max_relative": 4.576381033037368e-16,
+      "from_entropy": 33.602114697026444,
+      "from_energy": 33.602114697026444
+    }
+  },
+  "thermal": {
+    "mean_neutral": 81.12011156579234,
+    "mean_ionized": 39.09723409892287,
+    "neutral_min": 72.18091031917987,
+    "neutral_max": 92.22272293465618,
+    "mean_over_adiabatic": 1.0000000000000009,
+    "low_entropy_mass": 0.0,
+    "max_relative_adiabatic": 3.889444322169311e-12
+  },
+  "max_adiabatic_relative": 3.8899994336816235e-12
+}

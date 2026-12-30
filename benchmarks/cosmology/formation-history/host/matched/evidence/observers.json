@@ -36,6 +36,42 @@
       "start": "Wed Dec 30 07:10:59 PM UTC 2026",
       "threads": 1
     },
+    "end-64": {
+      "args": [
+        "timeout",
+        "900",
+        "python3",
+        "-B",
+        "observe.py",
+        "64",
+        "end"
+      ],
+      "command_sha256": "39b03446125d6fec36a2c307716625f383b9d73624e3658c1710bb7e36e4dd90",
+      "cpu": 1,
+      "end": "Wed Dec 30 07:31:42 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "box.bin": "bae35777c866364e99825961b7b53c5b59d3bcbf20915ef3536cdc61db9103d1",
+        "cases.json": "438a72b4f1a813e6b233ddf4b11420ad7b5e94bdfe794401e19ed77ac73f7293",
+        "cosmic_groups.py": "4e37746e80ac82c734930db1a19da6c2953e97c6e32b93bed76d8b4e70384704",
+        "nearest.json": "3fd228ac9eb385c2fd82d7bebb4c1012c214dd59c6a8cd15cf15920244c16b49",
+        "observe.py": "406bf87f4d83ab81238fe443be3d50cb8c39d9bff11d5b6cabd59bfcc2d70b1d",
+        "records.py": "afbc0a16aea1be75354bc083b55b784d7e9724c98f56bf6a74c32bca21d15c41",
+        "z4.json": "362e9b7434527e32c46a4df6504f898b6fb8b59733e7a4e7b9177ec988ba909b"
+      },
+      "memory": "4Gi",
+      "name": "om26-c3m3078b00f5de64-end-64.1",
+      "output_sha256": "6f203ce119560721a6c45f32c4cba813d5e205aafc03604b9e652f85aa0e8010",
+      "receipt": "Wed Dec 30 07:31:35 PM UTC 2026\nx86_64\n1\nmax 100000\n4294967296\nafbc0a16aea1be75354bc083b55b784d7e9724c98f56bf6a74c32bca21d15c41  records.py\n406bf87f4d83ab81238fe443be3d50cb8c39d9bff11d5b6cabd59bfcc2d70b1d  observe.py\n4e37746e80ac82c734930db1a19da6c2953e97c6e32b93bed76d8b4e70384704  cosmic_groups.py\n438a72b4f1a813e6b233ddf4b11420ad7b5e94bdfe794401e19ed77ac73f7293  cases.json\n3fd228ac9eb385c2fd82d7bebb4c1012c214dd59c6a8cd15cf15920244c16b49  nearest.json\n362e9b7434527e32c46a4df6504f898b6fb8b59733e7a4e7b9177ec988ba909b  z4.json\nbae35777c866364e99825961b7b53c5b59d3bcbf20915ef3536cdc61db9103d1  box.bin\nWed Dec 30 07:31:42 PM UTC 2026\nstatus 0\n6f203ce119560721a6c45f32c4cba813d5e205aafc03604b9e652f85aa0e8010  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ],
+      "start": "Wed Dec 30 07:31:35 PM UTC 2026",
+      "threads": 1
+    },
     "start-32": {
       "args": [
         "timeout",
@@ -70,6 +106,42 @@
         "4294967296"
       ],
       "start": "Wed Dec 30 07:10:55 PM UTC 2026",
+      "threads": 1
+    },
+    "start-64": {
+      "args": [
+        "timeout",
+        "900",
+        "python3",
+        "-B",
+        "observe.py",
+        "64",
+        "start"
+      ],
+      "command_sha256": "4a698c5b4f10b41b36fd4f601d5f6f013607a975fddcd4f09fbeefa176e5ae62",
+      "cpu": 1,
+      "end": "Wed Dec 30 07:32:23 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "box.bin": "ad00da80139ff88a8ec16dd4b2630e0c45b5b96e21e17953e176166f99f173f8",
+        "cases.json": "438a72b4f1a813e6b233ddf4b11420ad7b5e94bdfe794401e19ed77ac73f7293",
+        "cosmic_groups.py": "4e37746e80ac82c734930db1a19da6c2953e97c6e32b93bed76d8b4e70384704",
+        "nearest.json": "3fd228ac9eb385c2fd82d7bebb4c1012c214dd59c6a8cd15cf15920244c16b49",
+        "observe.py": "406bf87f4d83ab81238fe443be3d50cb8c39d9bff11d5b6cabd59bfcc2d70b1d",
+        "records.py": "afbc0a16aea1be75354bc083b55b784d7e9724c98f56bf6a74c32bca21d15c41",
+        "z4.json": "362e9b7434527e32c46a4df6504f898b6fb8b59733e7a4e7b9177ec988ba909b"
+      },
+      "memory": "4Gi",
+      "name": "om26-c3m3078b00f5ds64-start-64.1",
+      "output_sha256": "30ea30cd3068777e018a5339c985131d9848931b50df7cd3dbea721f6e6ee5df",
+      "receipt": "Wed Dec 30 07:32:16 PM UTC 2026\nx86_64\n1\nmax 100000\n4294967296\nafbc0a16aea1be75354bc083b55b784d7e9724c98f56bf6a74c32bca21d15c41  records.py\n406bf87f4d83ab81238fe443be3d50cb8c39d9bff11d5b6cabd59bfcc2d70b1d  observe.py\n4e37746e80ac82c734930db1a19da6c2953e97c6e32b93bed76d8b4e70384704  cosmic_groups.py\n438a72b4f1a813e6b233ddf4b11420ad7b5e94bdfe794401e19ed77ac73f7293  cases.json\n3fd228ac9eb385c2fd82d7bebb4c1012c214dd59c6a8cd15cf15920244c16b49  nearest.json\n362e9b7434527e32c46a4df6504f898b6fb8b59733e7a4e7b9177ec988ba909b  z4.json\nad00da80139ff88a8ec16dd4b2630e0c45b5b96e21e17953e176166f99f173f8  box.bin\nWed Dec 30 07:32:23 PM UTC 2026\nstatus 0\n30ea30cd3068777e018a5339c985131d9848931b50df7cd3dbea721f6e6ee5df  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ],
+      "start": "Wed Dec 30 07:32:16 PM UTC 2026",
       "threads": 1
     }
   },

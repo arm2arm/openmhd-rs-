@@ -1,0 +1,30 @@
+{
+  "errors": {
+    "canonical_km_s": 3.4416913763379853e-15,
+    "comoving_mpc_h": 6.661338147750939e-15,
+    "mass_relative": 1.1102230246251565e-15
+  },
+  "mapping": {
+    "count": 262144,
+    "sha256": "405522b37014ad989490de338c148a24b6a9b48b9c02c7cdde0e01d222b826b4",
+    "stride": 8,
+    "values_sha256": "d131d50503706bc300575d80dc35fdf4507829a0857997c1f5db3d96fe9c69f7"
+  },
+  "openings": {
+    "32": {
+      "ids_out_of_order": 0,
+      "max_offset_error": 3.552713678800501e-15,
+      "origin": "1df7c08f1a2f6d460eab01c9ff721e1de99fe439d9458d3edec88cc89243a7c6",
+      "particle_mass": 27.49940221641363,
+      "particles": 32768
+    },
+    "64": {
+      "ids_out_of_order": 0,
+      "max_offset_error": 7.105427357601002e-15,
+      "origin": "5eb049544a03564b3bd4d959cde284a9c5eed86f123addd8efbe14461cb25976",
+      "particle_mass": 3.4374252770516995,
+      "particles": 262144
+    }
+  },
+  "shifted_rejected": true
+}

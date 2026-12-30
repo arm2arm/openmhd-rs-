@@ -1,0 +1,49 @@
+{
+  "args": [
+    "timeout",
+    "900",
+    "python3",
+    "-B",
+    "summary.py"
+  ],
+  "command_sha256": "f81f42436f05ad1fc3e7c89abf1a1da2dddd76f1c51a0562602a845dc16d58c1",
+  "cpu": 1,
+  "end": "Wed Dec 30 09:03:09 PM UTC 2026",
+  "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+  "inputs": {
+    "box-0-32-receipt.json": "d9600b7b82705103e1bb3290eac92e6256c12e39acaae9d29766b4bccc9b6631",
+    "box-0-32.json": "7f2e2a5b7670f7479b8fe6f6a7524d31b1a2dca07f136bc4f3092f482ace5ca1",
+    "box-0-64-receipt.json": "fd80593f052bc4097e5febc07ce1c81cb0af12209f78f671c4cc893e91590c1b",
+    "box-0-64.json": "9f9860761d9ac9b7d55e2f0f2ea4118ef9eca275201ce00a59bbacb42e76425f",
+    "box-1-32-receipt.json": "b657e4a80876b4bc5e97f49139cd6fc6857b9568be1a00c46762f0331daf1b83",
+    "box-1-32.json": "1f0a78fa712d6e32567a0d88ebc4abe2959f2d994ed96ccba0a993277f27cb8d",
+    "box-1-64-receipt.json": "756159641333c113aa00e0cb8ff3dafa122b1453b16fe734962317a753dd6d7e",
+    "box-1-64.json": "c7181a599f8edadb2516fa0bbc0f11f13f09244ecfad5683278785911388de32",
+    "initial-32-receipt.json": "e4d6fda33932a79f031731dce0ff70faf351ebf456f7dc29684fea2aa861feff",
+    "initial-32.json": "f05875a3aaffdc67b8ee690e8f01502b2572ba4efd495daa8a31550cc3c554d3",
+    "initial-64-receipt.json": "ee273d1a885d6dd884ff87cf53459e148d490a6a0d8120d7c75201bec4f03283",
+    "initial-64.json": "7abc2d0bb69a04157a6fb5126a83cbcd07b5b779506332e6a71890093d28eb25",
+    "reference-0-32-receipt.json": "954a6d978bd2d0543b35d2b5fbc6df3d3cb6077c74a43e8396c0ac7cad1842d3",
+    "reference-0-32.json": "3021cf0c0a812d1a62c56dccd3d5044e2c62ceb7cdec568e599b0453ff3f9123",
+    "reference-0-64-receipt.json": "8520444cae554cda16d861b6235d2a5b3ea36c23635528daf07f60fbcb1f6ba3",
+    "reference-0-64.json": "8b855dc5c8198e50e920b5948585b2cd4c6d9abf9ebf795a21a6e44355c1d8e8",
+    "reference-1-32-receipt.json": "5d63be5e2bddb8c3a71435c2712e61a82a22b8774148d726a559d0662093675f",
+    "reference-1-32.json": "946de7474851e0d25e666c336052fe149de9d08db29ff67a3571c0cae4b55e3a",
+    "reference-1-64-receipt.json": "5089742208f2eaa5d48bac56bc7be15912d9b1093ef6bbb24050e754debaff74",
+    "reference-1-64.json": "e181cae341d15f70ffbbf7dc997f37002fed4703e59b22e4ea728e17681116df",
+    "summary.py": "be53a0be2d6df860c0913881db04b17f779c2045dad86f9860c3b418abb771db"
+  },
+  "memory": "4Gi",
+  "name": "om26-c3n30aceeac9edebt-balance.1",
+  "output_sha256": "c630b823bc73449894afa5dc395b7a5c6e7ac4122e77cb74fc754d4869d95eb7",
+  "receipt": "Wed Dec 30 09:03:09 PM UTC 2026\nx86_64\n1\nmax 100000\n4294967296\nbe53a0be2d6df860c0913881db04b17f779c2045dad86f9860c3b418abb771db  summary.py\nf05875a3aaffdc67b8ee690e8f01502b2572ba4efd495daa8a31550cc3c554d3  initial-32.json\ne4d6fda33932a79f031731dce0ff70faf351ebf456f7dc29684fea2aa861feff  initial-32-receipt.json\n7abc2d0bb69a04157a6fb5126a83cbcd07b5b779506332e6a71890093d28eb25  initial-64.json\nee273d1a885d6dd884ff87cf53459e148d490a6a0d8120d7c75201bec4f03283  initial-64-receipt.json\n7f2e2a5b7670f7479b8fe6f6a7524d31b1a2dca07f136bc4f3092f482ace5ca1  box-0-32.json\nd9600b7b82705103e1bb3290eac92e6256c12e39acaae9d29766b4bccc9b6631  box-0-32-receipt.json\n3021cf0c0a812d1a62c56dccd3d5044e2c62ceb7cdec568e599b0453ff3f9123  reference-0-32.json\n954a6d978bd2d0543b35d2b5fbc6df3d3cb6077c74a43e8396c0ac7cad1842d3  reference-0-32-receipt.json\n9f9860761d9ac9b7d55e2f0f2ea4118ef9eca275201ce00a59bbacb42e76425f  box-0-64.json\nfd80593f052bc4097e5febc07ce1c81cb0af12209f78f671c4cc893e91590c1b  box-0-64-receipt.json\n8b855dc5c8198e50e920b5948585b2cd4c6d9abf9ebf795a21a6e44355c1d8e8  reference-0-64.json\n8520444cae554cda16d861b6235d2a5b3ea36c23635528daf07f60fbcb1f6ba3  reference-0-64-receipt.json\n1f0a78fa712d6e32567a0d88ebc4abe2959f2d994ed96ccba0a993277f27cb8d  box-1-32.json\nb657e4a80876b4bc5e97f49139cd6fc6857b9568be1a00c46762f0331daf1b83  box-1-32-receipt.json\n946de7474851e0d25e666c336052fe149de9d08db29ff67a3571c0cae4b55e3a  reference-1-32.json\n5d63be5e2bddb8c3a71435c2712e61a82a22b8774148d726a559d0662093675f  reference-1-32-receipt.json\nc7181a599f8edadb2516fa0bbc0f11f13f09244ecfad5683278785911388de32  box-1-64.json\n756159641333c113aa00e0cb8ff3dafa122b1453b16fe734962317a753dd6d7e  box-1-64-receipt.json\ne181cae341d15f70ffbbf7dc997f37002fed4703e59b22e4ea728e17681116df  reference-1-64.json\n5089742208f2eaa5d48bac56bc7be15912d9b1093ef6bbb24050e754debaff74  reference-1-64-receipt.json\nWed Dec 30 09:03:09 PM UTC 2026\nstatus 0\nc630b823bc73449894afa5dc395b7a5c6e7ac4122e77cb74fc754d4869d95eb7  progress\n",
+  "resources": [
+    "x86_64",
+    "1",
+    "max 100000",
+    "4294967296"
+  ],
+  "source": "aceeac9e637f8f80541bac079693370eacbd6179",
+  "start": "Wed Dec 30 09:03:09 PM UTC 2026",
+  "threads": 1
+}

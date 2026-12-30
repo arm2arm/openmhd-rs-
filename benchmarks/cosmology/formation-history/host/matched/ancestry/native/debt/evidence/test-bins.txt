@@ -1,0 +1,6 @@
+test_bins (test_fields.Checks.test_bins) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.014s
+
+OK

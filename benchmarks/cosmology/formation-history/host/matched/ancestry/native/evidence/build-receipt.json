@@ -1,0 +1,188 @@
+{
+  "build": {
+    "ended": "2026-12-30T19:36:58",
+    "name": "om26-uv-9cfae10acd-root",
+    "run_number": "1.2",
+    "started": "2026-12-30T19:34:07",
+    "status": "finished"
+  },
+  "cases": {
+    "ids-mpi": {
+      "binary": {
+        "gz": "a02d6ec10f9eb73531d2a20de0576a1f90007b88a614cd48abacc182c7c46b73",
+        "raw": "27dbbcfd125d8de4395088c2a01acf041fda956a242eba99c64e2e22988afe76"
+      },
+      "build": "74774cecc0bcce58a5a114075a01e3a6fc1ed3d9472944d6ff9409f39c8bca49",
+      "checked": {
+        "a-0.0156.bin": "775d480260b4ac18e07ec7739eb834a7e49cc332cd04d85cc7c838f88a04f15d",
+        "a-0.0156.bin.ids": "7c3ee353048cc588eb6e846e6f26691a5ca0e8853eb2ad96de9ece53935f41bb",
+        "restart.bin": "ec193b3b93b55b9d4809b863a4229d8eeeec7736d0460916125476dd355e03bb",
+        "restart.bin.ids": "0ab70d07c88607b331575c3d86ffc82b63aa48050b4875efaa2eec889beffdec",
+        "twice.bin": "779bc9742c152705067d93c2d72a05f11a8a3248a82c6cc225ec4c67a90465b6",
+        "twice.bin.ids": "872bff0bacf3af7d902bccb82fa65957675ea22bf38d062484bb7ffdec7b2ed1"
+      },
+      "digest": "346796fbb95e79f7d59e83544ef0ec14ed1e590891a8993201239627500c44f8",
+      "method": null,
+      "passed": true,
+      "run": {
+        "ended": "2026-12-30T19:39:28",
+        "name": "om26-join-a778f1cfbc-ids-mpi",
+        "run_number": "1",
+        "started": "2026-12-30T19:39:19",
+        "status": "finished"
+      }
+    },
+    "ids-test-0": {
+      "binary": {
+        "gz": "0cc207b8e7b79034add70abae28ff71ba18804b44e7abca66724fd5eba1a58f2",
+        "raw": "871457d500c3b9737f03be713dfbc4071088530f95166f16c2758a34348a65e1"
+      },
+      "build": "f1e4281f2d9c1906c969552ca39317e7b2d63f59aa93a0a30c20db12407c5792",
+      "checked": {},
+      "digest": "2c1d508a265146f308ffa8ff8a50bd2794c03e5fcc685a99ee48c63685ff3d7b",
+      "method": "clock_flags_do_not_request_labels",
+      "passed": true,
+      "run": {
+        "ended": "2026-12-30T19:38:03",
+        "name": "om26-join-0de5d03640-ids-test-0",
+        "run_number": "1",
+        "started": "2026-12-30T19:37:57",
+        "status": "finished"
+      }
+    },
+    "ids-test-1": {
+      "binary": {
+        "gz": "0cc207b8e7b79034add70abae28ff71ba18804b44e7abca66724fd5eba1a58f2",
+        "raw": "871457d500c3b9737f03be713dfbc4071088530f95166f16c2758a34348a65e1"
+      },
+      "build": "f1e4281f2d9c1906c969552ca39317e7b2d63f59aa93a0a30c20db12407c5792",
+      "checked": {},
+      "digest": "d1eb6ed56ade80a79d22780ed221dfbb2ab6af12ee04da53f255998d788cf1f6",
+      "method": "driver::options::tests::wind_flags_are_required_together_and_preserve_positional_arguments",
+      "passed": true,
+      "run": {
+        "ended": "2026-12-30T19:38:08",
+        "name": "om26-join-1e97902869-ids-test-1",
+        "run_number": "1",
+        "started": "2026-12-30T19:37:58",
+        "status": "finished"
+      }
+    },
+    "ids-test-2": {
+      "binary": {
+        "gz": "0cc207b8e7b79034add70abae28ff71ba18804b44e7abca66724fd5eba1a58f2",
+        "raw": "871457d500c3b9737f03be713dfbc4071088530f95166f16c2758a34348a65e1"
+      },
+      "build": "f1e4281f2d9c1906c969552ca39317e7b2d63f59aa93a0a30c20db12407c5792",
+      "checked": {},
+      "digest": "43bbcf07c000b77afa103722c0d991b1d864c04e8c90992eb8f39f74fadee986",
+      "method": "invalid_label_count_preserves_carried_field",
+      "passed": true,
+      "run": {
+        "ended": "2026-12-30T19:38:10",
+        "name": "om26-join-91c4a04f5c-ids-test-2",
+        "run_number": "1",
+        "started": "2026-12-30T19:38:01",
+        "status": "finished"
+      }
+    },
+    "ids-test-3": {
+      "binary": {
+        "gz": "0cc207b8e7b79034add70abae28ff71ba18804b44e7abca66724fd5eba1a58f2",
+        "raw": "871457d500c3b9737f03be713dfbc4071088530f95166f16c2758a34348a65e1"
+      },
+      "build": "f1e4281f2d9c1906c969552ca39317e7b2d63f59aa93a0a30c20db12407c5792",
+      "checked": {},
+      "digest": "d28563a95e9abba32adecb131b4866eb543fd2a6fbdb7a744575c06ae19c5b09",
+      "method": "prepare_before_scheduled_sort",
+      "passed": true,
+      "run": {
+        "ended": "2026-12-30T19:38:12",
+        "name": "om26-join-2aada49bd0-ids-test-3",
+        "run_number": "1",
+        "started": "2026-12-30T19:38:03",
+        "status": "finished"
+      }
+    },
+    "ids-test-4": {
+      "binary": {
+        "gz": "0cc207b8e7b79034add70abae28ff71ba18804b44e7abca66724fd5eba1a58f2",
+        "raw": "871457d500c3b9737f03be713dfbc4071088530f95166f16c2758a34348a65e1"
+      },
+      "build": "f1e4281f2d9c1906c969552ca39317e7b2d63f59aa93a0a30c20db12407c5792",
+      "checked": {},
+      "digest": "83967db3b65e30ef2d7319646b350c6e304c4f7d48ed949d87dbb90fe5eb4b52",
+      "method": "reject_bad_mapping",
+      "passed": true,
+      "run": {
+        "ended": "2026-12-30T19:38:16",
+        "name": "om26-join-2bdc6825e5-ids-test-4",
+        "run_number": "1",
+        "started": "2026-12-30T19:38:07",
+        "status": "finished"
+      }
+    },
+    "ids-test-5": {
+      "binary": {
+        "gz": "0cc207b8e7b79034add70abae28ff71ba18804b44e7abca66724fd5eba1a58f2",
+        "raw": "871457d500c3b9737f03be713dfbc4071088530f95166f16c2758a34348a65e1"
+      },
+      "build": "f1e4281f2d9c1906c969552ca39317e7b2d63f59aa93a0a30c20db12407c5792",
+      "checked": {},
+      "digest": "44bee92da7ad092b9b95183e7c5fddb0229e70e9a059a1f47f65c35677b69482",
+      "method": "reject_incompatible_modes",
+      "passed": true,
+      "run": {
+        "ended": "2026-12-30T19:38:15",
+        "name": "om26-join-30671cfc3c-ids-test-5",
+        "run_number": "1",
+        "started": "2026-12-30T19:38:09",
+        "status": "finished"
+      }
+    },
+    "ids-test-6": {
+      "binary": {
+        "gz": "0cc207b8e7b79034add70abae28ff71ba18804b44e7abca66724fd5eba1a58f2",
+        "raw": "871457d500c3b9737f03be713dfbc4071088530f95166f16c2758a34348a65e1"
+      },
+      "build": "f1e4281f2d9c1906c969552ca39317e7b2d63f59aa93a0a30c20db12407c5792",
+      "checked": {
+        "a-0.0156.bin": "775d480260b4ac18e07ec7739eb834a7e49cc332cd04d85cc7c838f88a04f15d",
+        "a-0.0156.bin.ids": "7c3ee353048cc588eb6e846e6f26691a5ca0e8853eb2ad96de9ece53935f41bb",
+        "restart.bin": "ec193b3b93b55b9d4809b863a4229d8eeeec7736d0460916125476dd355e03bb",
+        "restart.bin.ids": "0ab70d07c88607b331575c3d86ffc82b63aa48050b4875efaa2eec889beffdec",
+        "twice.bin": "779bc9742c152705067d93c2d72a05f11a8a3248a82c6cc225ec4c67a90465b6",
+        "twice.bin.ids": "872bff0bacf3af7d902bccb82fa65957675ea22bf38d062484bb7ffdec7b2ed1"
+      },
+      "digest": "c8f1945a939db89d24caa1032bb41b0108de6fd3cb4b227367265003e537902c",
+      "method": "three_ranks_match_serial",
+      "passed": true,
+      "run": {
+        "ended": "2026-12-30T19:38:26",
+        "name": "om26-join-9e40e8c854-ids-test-6",
+        "run_number": "1",
+        "started": "2026-12-30T19:38:13",
+        "status": "finished"
+      }
+    },
+    "ids-test-7": {
+      "binary": {
+        "gz": "0cc207b8e7b79034add70abae28ff71ba18804b44e7abca66724fd5eba1a58f2",
+        "raw": "871457d500c3b9737f03be713dfbc4071088530f95166f16c2758a34348a65e1"
+      },
+      "build": "f1e4281f2d9c1906c969552ca39317e7b2d63f59aa93a0a30c20db12407c5792",
+      "checked": {},
+      "digest": "afb744a0ac19227efe41d91d42fbebd1fe52f13b420b0c361d2d15a6cbcf006c",
+      "method": "two_serial_permutations",
+      "passed": true,
+      "run": {
+        "ended": "2026-12-30T19:38:21",
+        "name": "om26-join-e1eb4f1ebe-ids-test-7",
+        "run_number": "1",
+        "started": "2026-12-30T19:38:11",
+        "status": "finished"
+      }
+    }
+  },
+  "sha256": "9e5621b117b50126f1d0d7a432c141b08b2c96b31b89fe6c235ea2e9edb4536f"
+}

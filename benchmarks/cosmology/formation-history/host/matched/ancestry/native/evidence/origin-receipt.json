@@ -1,0 +1,35 @@
+{
+  "args": [
+    "timeout",
+    "900",
+    "python3",
+    "-B",
+    "opening.py"
+  ],
+  "command_sha256": "e2a2d045c8d04f4fc813bc04953f408819faea401430453f59707cf2546dd44a",
+  "cpu": 1,
+  "end": "Wed Dec 30 08:34:22 PM UTC 2026",
+  "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+  "inputs": {
+    "a-0.0156.bin.gz": "55839733e330ade1f8510134a858598b4959113082e922653a75b4511b6fa264",
+    "a-0.0156.bin.ids.gz": "8b19f46be4afde847dcb1ba2bd2929e04edd54df93d8e6765c72ca8e12faeab2",
+    "cosmic_groups.py": "4e37746e80ac82c734930db1a19da6c2953e97c6e32b93bed76d8b4e70384704",
+    "lineage.py": "306dd320b86eca5dc5d8c2b08e8e148bccea5ae3037fce0eba5c4d8cfea4ec37",
+    "measure.py": "1e8a01019bfecfc9fa071201ba26817d308d18c67ff5e315cfc9540c67040e7e",
+    "opening.py": "762378d68e653ea9f73620723a8d87f07f799765da9b995cc2a54b8cafc8d2d9"
+  },
+  "memory": "4Gi",
+  "name": "om26-c3n3032264d98c-origin.1",
+  "output_sha256": "d982cd2f38acd4b65539d975f5c6e1f20975c23e853542501cff5584ffb8a893",
+  "progress": "Matched archived native companion for 4096 IDs. Four refusals passed. 7c3ee353048cc588eb6e846e6f26691a5ca0e8853eb2ad96de9ece53935f41bb\n",
+  "receipt": "Wed Dec 30 08:34:22 PM UTC 2026\nx86_64\n1\nmax 100000\n4294967296\n762378d68e653ea9f73620723a8d87f07f799765da9b995cc2a54b8cafc8d2d9  opening.py\n306dd320b86eca5dc5d8c2b08e8e148bccea5ae3037fce0eba5c4d8cfea4ec37  lineage.py\n1e8a01019bfecfc9fa071201ba26817d308d18c67ff5e315cfc9540c67040e7e  measure.py\n4e37746e80ac82c734930db1a19da6c2953e97c6e32b93bed76d8b4e70384704  cosmic_groups.py\n55839733e330ade1f8510134a858598b4959113082e922653a75b4511b6fa264  a-0.0156.bin.gz\n8b19f46be4afde847dcb1ba2bd2929e04edd54df93d8e6765c72ca8e12faeab2  a-0.0156.bin.ids.gz\nWed Dec 30 08:34:22 PM UTC 2026\nstatus 0\nd982cd2f38acd4b65539d975f5c6e1f20975c23e853542501cff5584ffb8a893  progress\n",
+  "resources": [
+    "x86_64",
+    "1",
+    "max 100000",
+    "4294967296"
+  ],
+  "source": "32264d98c1304689f28e44e79f5a42997e96e59d",
+  "start": "Wed Dec 30 08:34:22 PM UTC 2026",
+  "threads": 1
+}

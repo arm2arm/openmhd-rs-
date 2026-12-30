@@ -1,0 +1,331 @@
+{
+  "a": 0.047619047619047616,
+  "side": 64,
+  "index": 0,
+  "cohort": {
+    "leader": 265623,
+    "members": 939
+  },
+  "sums": {
+    "heat": 9343.379322891484,
+    "work": -15658.009338868509,
+    "kinetic": 12337203.95232642,
+    "kinetic_gas": 1905654.1865741033,
+    "kinetic_dark": 10431549.765752317,
+    "released": -11886250.587653663,
+    "gas_mass": 167178.75230978694,
+    "volume_error": 0.0,
+    "momentum": 3.941076657118791e-12,
+    "pressure_min": 6.089001516372035e-05,
+    "ledger": 444638.73465678067,
+    "entropy": {
+      "max_scaled": 3.5103550206497275e-16,
+      "max_relative": 1.3750712857686927e-10,
+      "from_entropy": 9343.379322891482,
+      "from_energy": 9343.379322891484
+    }
+  },
+  "regions": {
+    "thermal": {
+      "mean_neutral": 2428.536032793419,
+      "mean_ionized": 1170.4747436742052,
+      "neutral_min": 5.667464415100498,
+      "neutral_max": 78796.73883213154,
+      "mean_over_adiabatic": 272.13329917238616,
+      "low_entropy_mass": 0.0,
+      "max_relative_adiabatic": 6747.716813231881
+    },
+    "sums": {
+      "cells": 262144.0,
+      "mass": 167178.75230978694,
+      "volume": 125000.0,
+      "heat": 9343.379322891484,
+      "negative": 16547.405873642863,
+      "positive": 889.396534774353
+    },
+    "signed_work": -15658.009338868509,
+    "signed_over_heat": -1.6758400571949428,
+    "absolute_over_heat": 1.8662201122132194,
+    "tail_mass_one_percent": 0.09257380388313052,
+    "octant": [
+      {
+        "cells": 0.12810897827148438,
+        "mass": 0.12812857518515483,
+        "volume": 0.12545422930714098,
+        "heat": 0.13636617773997672,
+        "negative": 0.13263412610113448,
+        "positive": 0.13149846070527826,
+        "negative_per_mass_over_mean": 1.0351642942214008
+      },
+      {
+        "cells": 0.1205291748046875,
+        "mass": 0.12051223459716844,
+        "volume": 0.12457043628041253,
+        "heat": 0.11177010026369064,
+        "negative": 0.11642535810434428,
+        "positive": 0.11253086379245378,
+        "negative_per_mass_over_mean": 0.9660874557136443
+      },
+      {
+        "cells": 0.13006591796875,
+        "mass": 0.13006532652620764,
+        "volume": 0.1259640846407951,
+        "heat": 0.1381013976955842,
+        "negative": 0.13267655126194736,
+        "positive": 0.1343394552763681,
+        "negative_per_mass_over_mean": 1.0200762555669558
+      },
+      {
+        "cells": 0.12462997436523438,
+        "mass": 0.12464211340801039,
+        "volume": 0.12474432196657718,
+        "heat": 0.11289704805734899,
+        "negative": 0.11664005881966731,
+        "positive": 0.11649494716517453,
+        "negative_per_mass_over_mean": 0.9357997520296474
+      },
+      {
+        "cells": 0.1222076416015625,
+        "mass": 0.12219627256609421,
+        "volume": 0.12417736952435582,
+        "heat": 0.11601030382753887,
+        "negative": 0.12075323601419846,
+        "positive": 0.11719137887303908,
+        "negative_per_mass_over_mean": 0.9881908300344003
+      },
+      {
+        "cells": 0.123779296875,
+        "mass": 0.12376898821068794,
+        "volume": 0.12437031134532903,
+        "heat": 0.13153174624662636,
+        "negative": 0.12744472517171207,
+        "positive": 0.12803684022257333,
+        "negative_per_mass_over_mean": 1.0296983680174152
+      },
+      {
+        "cells": 0.12289047241210938,
+        "mass": 0.12289166190201806,
+        "volume": 0.1245597255388201,
+        "heat": 0.12290960501974664,
+        "negative": 0.12434317132331185,
+        "positive": 0.12253727320796759,
+        "negative_per_mass_over_mean": 1.0118112929618537
+      },
+      {
+        "cells": 0.12778854370117188,
+        "mass": 0.1277948276046615,
+        "volume": 0.12615952139656716,
+        "heat": 0.13041362114948254,
+        "negative": 0.12908277320368539,
+        "positive": 0.13737078075714376,
+        "negative_per_mass_over_mean": 1.0100782294805248
+      }
+    ],
+    "peak_octant": 2,
+    "phase": [
+      {
+        "cells": 0.2946624755859375,
+        "mass": 0.29107259460196805,
+        "volume": 0.34137639279136633,
+        "heat": 0.0022692363781968653,
+        "negative": 0.4596765145124177,
+        "positive": 0.18704067433069982,
+        "negative_per_mass_over_mean": 1.5792504105067322
+      },
+      {
+        "cells": 0.17934799194335938,
+        "mass": 0.17643211619960547,
+        "volume": 0.20090448343873807,
+        "heat": 0.2665060353253317,
+        "negative": 0.023210794611823064,
+        "positive": 0.14788348653264333,
+        "negative_per_mass_over_mean": 0.13155651653332584
+      },
+      {
+        "cells": 0.02285003662109375,
+        "mass": 0.02205859723989944,
+        "volume": 0.025307620564610472,
+        "heat": 0.12663606940798244,
+        "negative": 3.372640178504354e-08,
+        "positive": 0.05488378920747055,
+        "negative_per_mass_over_mean": 1.5289458988824302e-06
+      },
+      {
+        "cells": 0.23253250122070312,
+        "mass": 0.23641766115512913,
+        "volume": 0.20322104930444337,
+        "heat": 0.0033673501171913255,
+        "negative": 0.41264538394323275,
+        "positive": 0.22294330367809873,
+        "negative_per_mass_over_mean": 1.7454084518350304
+      },
+      {
+        "cells": 0.22666549682617188,
+        "mass": 0.23002332835241773,
+        "volume": 0.1940382911750173,
+        "heat": 0.3269577526203709,
+        "negative": 0.104458129660574,
+        "positive": 0.2754647574128122,
+        "negative_per_mass_over_mean": 0.4541197208508093
+      },
+      {
+        "cells": 0.043941497802734375,
+        "mass": 0.04399570245097766,
+        "volume": 0.03515216272582623,
+        "heat": 0.2742635561509277,
+        "negative": 9.143545550824138e-06,
+        "positive": 0.11178398883827592,
+        "negative_per_mass_over_mean": 0.00020782815232947717
+      },
+      {
+        "cells": 0.0,
+        "mass": 0.0,
+        "volume": 0.0,
+        "heat": 0.0,
+        "negative": 0.0,
+        "positive": 0.0,
+        "negative_per_mass_over_mean": null
+      },
+      {
+        "cells": 0.0,
+        "mass": 0.0,
+        "volume": 0.0,
+        "heat": 0.0,
+        "negative": 0.0,
+        "positive": 0.0,
+        "negative_per_mass_over_mean": null
+      },
+      {
+        "cells": 0.0,
+        "mass": 0.0,
+        "volume": 0.0,
+        "heat": 0.0,
+        "negative": 0.0,
+        "positive": 0.0,
+        "negative_per_mass_over_mean": null
+      },
+      {
+        "cells": 0.0,
+        "mass": 0.0,
+        "volume": 0.0,
+        "heat": 0.0,
+        "negative": 0.0,
+        "positive": 0.0,
+        "negative_per_mass_over_mean": null
+      },
+      {
+        "cells": 0.0,
+        "mass": 0.0,
+        "volume": 0.0,
+        "heat": 0.0,
+        "negative": 0.0,
+        "positive": 0.0,
+        "negative_per_mass_over_mean": null
+      },
+      {
+        "cells": 0.0,
+        "mass": 0.0,
+        "volume": 0.0,
+        "heat": 0.0,
+        "negative": 0.0,
+        "positive": 0.0,
+        "negative_per_mass_over_mean": null
+      }
+    ],
+    "selections": {
+      "cool_diffuse": {
+        "cells": 0.9332084655761719,
+        "mass": 0.9339457003091217,
+        "volume": 0.9395402167095666,
+        "heat": 0.5991003744410841,
+        "negative": 0.999990822728037,
+        "positive": 0.8333322219542592,
+        "negative_per_mass_over_mean": 1.0707162337136467
+      },
+      "underdense": {
+        "cells": 0.4968605041503906,
+        "mass": 0.489563308041469,
+        "volume": 0.5675884967947126,
+        "heat": 0.3954113411115145,
+        "negative": 0.4828873428506444,
+        "positive": 0.38980795007081515,
+        "negative_per_mass_over_mean": 0.98636342822028
+      },
+      "hot": {
+        "cells": 0.06679153442382812,
+        "mass": 0.06605429969087731,
+        "volume": 0.06045978329043692,
+        "heat": 0.40089962555891256,
+        "negative": 9.177271952609182e-06,
+        "positive": 0.16666777804574612,
+        "negative_per_mass_over_mean": 0.0001389352698546079
+      },
+      "dense": {
+        "cells": 0.0,
+        "mass": 0.0,
+        "volume": 0.0,
+        "heat": 0.0,
+        "negative": 0.0,
+        "positive": 0.0,
+        "negative_per_mass_over_mean": null
+      },
+      "nonpositive_shown": {
+        "cells": 0.5281639099121094,
+        "mass": 0.5296338719732718,
+        "volume": 0.5364335529779064,
+        "heat": 0.018902046896599647,
+        "negative": 0.9968438595182081,
+        "positive": 0.0,
+        "negative_per_mass_over_mean": 1.8821376657883282
+      },
+      "negative_cells": {
+        "cells": 0.5598945617675781,
+        "mass": 0.5614673997934182,
+        "volume": 0.5665329964352549,
+        "heat": 0.045788392943630976,
+        "negative": 0.9999999999999895,
+        "positive": 0.0,
+        "negative_per_mass_over_mean": 1.781047306340353
+      },
+      "reference_near": {
+        "cells": 0.005748748779296875,
+        "mass": 0.005757921231860861,
+        "volume": 0.0048949577365693725,
+        "heat": 0.008767295579180576,
+        "negative": 0.00726567489429693,
+        "positive": 0.010748423478762493,
+        "negative_per_mass_over_mean": 1.2618572921930695
+      }
+    },
+    "partition_residual": 1.1680930468632218e-14
+  },
+  "energy": {
+    "first_logged_a": 0.016591,
+    "first_logged_step": 3,
+    "initial_ledger": 441779.0423407513,
+    "first_log_ledger": 441827.699269955,
+    "energy_differences": {
+      "heat": 9.114931032172535e-13,
+      "work": 8.397726958264684e-12,
+      "kinetic": 2.6458280011354418e-11,
+      "released": 2.913758123668231e-11,
+      "gas_mass": 7.815970093361102e-14
+    },
+    "judge_open_over_k": 0.0002278502264274686,
+    "signed_open_over_k": 0.0002317941996484661,
+    "signed_open_over_u": 0.30606616912395784,
+    "dropping_work_over_k": 0.0015009642157537673,
+    "signed_work_over_k": -0.0012691700161053011,
+    "mass_change": 0.0,
+    "checks": {
+      "opening_residual": true,
+      "first_log_residual": true,
+      "gas_mass": true,
+      "volume": true,
+      "momentum": true,
+      "no_retries": true,
+      "restart": true
+    },
+    "passes": true
+  }
+}

@@ -1,45 +1,102 @@
-# Sampling at the matched source location
+# How well do the two grids sample the redshift-four source region?
 
-**Partial measurement on 30 December 2026.** The nearest 32³ dark
-particle used in the redshift-four experiments belongs to a component
-of 23 dark particles. Its component at a = 0.205 contains 25. Both
-fall below the 64-member floor. The nearest-location comparison
-cannot support a measurement of star formation in a resolved halo
-at both resolutions.
+**The anchors select overlapping concentrations of dark matter. The
+common mass cut leaves zero eligible haloes in either box at both
+epochs.** The lower-resolution group has only 23 dark members at the
+start and 25 at the end, below the 64-member catalogue cut. The
+higher-resolution group has 203 and 228 members, enough for that
+grid's native catalogue but below the equivalent 512-member cut.
+The absence of coarse star formation
+cannot establish how the same resolved galaxy responds to UV.
 
-[Registration](PROTOCOL.md) · [Controls](evidence/controls.json) ·
-[Opening record](evidence/start-32.json) · [Endpoint](evidence/end-32.json) ·
-[Receipts](evidence/observers.json)
+[![Projected dark components at the two epochs and peak gas density relative to the star formation threshold](evidence/hosts.png)](evidence/hosts.png)
 
-| 32³ measurement | a = 0.2 | a = 0.205 |
-| --- | ---: | ---: |
-| Dark rows in anchor component | 23 | 25 |
-| Assigned gas sites | 9 | 9 |
-| Effective gas count | 6.980 | 7.096 |
-| Gas mass (10¹⁰ solar masses/h) | 95.833 | 98.118 |
-| Peak gas density / eligibility threshold | 0.05399 | 0.06160 |
-| Gas sites above threshold | 0 | 0 |
-| Dark rows inside common physical aperture | 38 | 39 |
-| Gas sites inside that aperture | 24 | 24 |
+[Registration](PROTOCOL.md) · [Measurements](evidence/comparison.json) ·
+[Observer records](evidence/observers.json) · [Replay and file digests](REPLAY.md)
 
-The endpoint includes a single seed and no stars. The common
-physical aperture is 245 kpc/h around the opening 64³ anchor.
-The point assignment and the aperture measure different samples.
-The effective count is (Σm)²/Σm². No native group limit is relaxed.
+A [separate ID comparison](ancestry/README.md) traces the same grouped
+initial conditions through the AREPO reference runs. It finds 34
+matched pairs at the common mass cut by redshift zero. The native
+OpenMHD measurements below remain spatial.
 
-The seven observer controls and both 32³ workers passed on REANA.
-A [transfer interruption](evidence/upload-interruption.json)
-left the 64³ inputs incomplete. Both original workflow IDs were
-retained for recovery. No joint verdict follows from this partial set.
+## Which locations agree?
 
-The [published 64³ opening measurement](../dense/evidence/z4.json)
-has 203 dark rows and 116 gas sites with four over threshold.
-The shared nominal selection requires 64 coarse or 512 fine members.
-The published fine target fails that second count as well. This
-comparison of existing counts leaves the spatial association and
-source-era retention to the registered observer replay.
+At each epoch, take every member of one component and find the nearest
+dark particle in the other box within 0.15625 comoving Mpc/h, the finer
+friends-of-friends link. The nearest particle may belong to a different
+component or be ungrouped. Each direction counts the source mass once.
+Since each grid has uniform dark mass, member fractions and mass
+fractions coincide.
 
-[How to replay the verified records](REPLAY.md)
+| Epoch | Direction | In target | Elsewhere | No neighbour | Target mass share | Share at twice the link |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 0.200 | 32³ → 64³ | 20 / 23 | 2 | 1 | 86.96% | 91.30% |
+| 0.200 | 64³ → 32³ | 147 / 203 | 1 | 55 | 72.41% | 91.63% |
+| 0.205 | 32³ → 64³ | 20 / 25 | 3 | 2 | 80.00% | 80.00% |
+| 0.205 | 64³ → 32³ | 149 / 228 | 2 | 77 | 65.35% | 90.35% |
+
+Both directions exceed the registered 50% spatial criterion at each
+epoch. This is a **location match**. At the start, 147 fine members
+map to just 19 distinct coarse members, with 38 assigned to one
+recipient. Increasing the search radius changes the fine-to-coarse
+fraction substantially. All queries had full spatial coverage and the
+27-image distance check agreed to within 5.56 × 10⁻¹⁷ comoving Mpc/h.
+
+Along the individual source histories, the coarse component retains all
+23 opening rows and gains two. The fine component retains 202 of 203
+and gains 26. Its smallest member index changes from 8349 to 8345.
+Matching by that label alone would lose the continuing group. The
+two registered anchors move from a separation of 0.10273 to 0.12103
+comoving Mpc/h.
+
+## Why the same mass cut matters
+
+Across the **entire** box at either epoch the native 64-particle cut
+selects zero groups at 32³ and 19 at 64³. Each coarse particle has
+eight times the nominal dark mass of a fine particle. A common minimum
+of 1.75996 × 10¹³ solar masses/h gives 64 and 512 particles and leaves
+**zero groups in either box**. Taking the higher exact binary64 mass
+floor and rounding particle counts upward gives 64 and 513 and the
+same empty selection. A mass-complete comparison of resolved pairs
+cannot be made from this sample.
+
+| Selected component | Dark mass | Gas sites | Effective sites | Gas mass | Peak density / threshold | Dense sites | Dense mass |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| [32³ start](evidence/start-32.json) | 632.486 | 9 | 6.98 | 95.833 | 0.0540 | 0 | 0 |
+| [64³ start](evidence/start-64.json) | 697.797 | 116 | 72.75 | 115.566 | 1.4613 | 4 | 12.341 |
+| [32³ end](evidence/end-32.json) | 687.485 | 9 | 7.10 | 98.118 | 0.0616 | 0 | 0 |
+| [64³ end](evidence/end-64.json) | 783.733 | 132 | 80.57 | 123.462 | 1.5386 | 4 | 11.715 |
+
+All masses are in 10¹⁰ solar masses/h with h = 0.678. The effective
+gas count (Σm)²/Σm² measures the concentration of mass among sites.
+Dense gas has physical density above 1.080066913079277 × 10⁻²² kg/m³.
+The whole 64³ box contains 11 such sites at the start and 14 at the
+end. The 32³ box contains none at either time.
+
+Each selected component ends with a gas-funded black hole of mass
+0.002 in these units and no stellar particles. The sole live star
+in the fine box has mass 0.1 and belongs to a **different group**
+with 81 dark particles, led by row 23631. The 32³ box has no stars.
+A whole-box birth count would misidentify what formed near the seed.
+
+## A common aperture
+
+As a check on the change in linking length, count all point carriers
+inside 245 physical kpc/h around the opening 64³ anchor. Keep the centre
+fixed in comoving coordinates. This is distinct from the moving sink's
+neighbour search. The aperture and component inventories overlap.
+
+| Aperture | Dark rows | Gas sites | Effective sites | Gas mass | Dense sites |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 32³ start | 38 | 24 | 15.91 | 162.193 | 0 |
+| 64³ start | 317 | 279 | 157.14 | 195.627 | 4 |
+| 32³ end | 39 | 24 | 15.96 | 164.271 | 0 |
+| 64³ end | 326 | 285 | 161.72 | 199.877 | 4 |
+
+The discrepancy in dense gas persists inside this common aperture.
+The peak density and dense mass agree with the corresponding component
+values in each snapshot. Both apertures include their respective
+seeds at the end and neither contains a stellar particle.
 
 ## What can be matched
 
@@ -99,3 +156,22 @@ statistics, physical reionization, a converged rate or zoom contamination.
 A material match requires persistent initial IDs or a verified map
 through each sort. Resolving this particular target also requires
 finer sampling on both sides of a comparison at common physical mass.
+
+## Verification
+
+Thirteen REANA workflows completed on 30 December 2026. Seven
+[controls](evidence/controls.json) preceded four
+snapshot readers, the [joint reduction](evidence/comparison-receipt.json)
+and one [figure](evidence/figure-receipt.json). Every dark label and
+every baryon assignment agreed across the two searches. The opening
+64³ membership and dense selection match the original records.
+Compensated volume and baryon sums reproduced their target values
+exactly in the four decoded snapshots. This check compares endpoint
+inventories only.
+
+The two 64³ uploads [timed out](evidence/upload-interruption.json).
+Missing and partial pieces were recovered on the original workflow IDs.
+Both commands ran only after all server file sizes matched. The workers
+verified every concatenated digest before reading any state. The original
+C2 simulation workflow ID for the 32³ parent remains unknown. No solver
+was built or evolved here.

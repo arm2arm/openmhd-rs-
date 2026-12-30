@@ -1,0 +1,1091 @@
+{
+  "004": {
+    "a": [
+      0.20022409446033662,
+      0.20022409446033662
+    ],
+    "mass_cuts": {
+      "64": {
+        "nominal": {
+          "cuts": [
+            64,
+            512
+          ],
+          "eligible": [
+            0,
+            0
+          ],
+          "matched_children": 0,
+          "pairs": [],
+          "selection_matrix": [
+            [
+              262144,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "unmatched_coarse": [],
+          "unmatched_fine": []
+        },
+        "same": true,
+        "strict_cuts": [
+          64,
+          513
+        ],
+        "strict_if_changed": null
+      },
+      "100": {
+        "nominal": {
+          "cuts": [
+            100,
+            800
+          ],
+          "eligible": [
+            0,
+            0
+          ],
+          "matched_children": 0,
+          "pairs": [],
+          "selection_matrix": [
+            [
+              262144,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "unmatched_coarse": [],
+          "unmatched_fine": []
+        },
+        "same": true,
+        "strict_cuts": [
+          100,
+          801
+        ],
+        "strict_if_changed": null
+      }
+    },
+    "source_location": {
+      "coarse_count": 23,
+      "coarse_id": 34299,
+      "deficit": 0.21195652173913043,
+      "fine_count": 180,
+      "fine_id": 274392,
+      "interloper_fraction": 0.19444444444444445,
+      "interlopers": 35,
+      "missing_children": 39,
+      "reciprocal_majority": true,
+      "shared_children": 145
+    }
+  },
+  "011": {
+    "a": [
+      0.9999999999999997,
+      0.9999999999999997
+    ],
+    "mass_cuts": {
+      "64": {
+        "nominal": {
+          "cuts": [
+            64,
+            512
+          ],
+          "eligible": [
+            35,
+            38
+          ],
+          "matched_children": 42800,
+          "pairs": [
+            {
+              "coarse_count": 184,
+              "coarse_id": 32769,
+              "deficit": 0.2296195652173913,
+              "fine_count": 1355,
+              "fine_id": 262145,
+              "interloper_fraction": 0.16309963099630997,
+              "interlopers": 221,
+              "interlopers_from_below_cut": 219,
+              "interlopers_from_selected": 2,
+              "missing_children": 338,
+              "reciprocal_majority": true,
+              "shared_children": 1134
+            },
+            {
+              "coarse_count": 201,
+              "coarse_id": 32778,
+              "deficit": 0.1890547263681592,
+              "fine_count": 1671,
+              "fine_id": 262220,
+              "interloper_fraction": 0.21962896469180132,
+              "interlopers": 367,
+              "interlopers_from_below_cut": 366,
+              "interlopers_from_selected": 1,
+              "missing_children": 304,
+              "reciprocal_majority": true,
+              "shared_children": 1304
+            },
+            {
+              "coarse_count": 255,
+              "coarse_id": 33203,
+              "deficit": 0.18823529411764706,
+              "fine_count": 1951,
+              "fine_id": 265399,
+              "interloper_fraction": 0.15120451050743208,
+              "interlopers": 295,
+              "interlopers_from_below_cut": 295,
+              "interlopers_from_selected": 0,
+              "missing_children": 384,
+              "reciprocal_majority": true,
+              "shared_children": 1656
+            },
+            {
+              "coarse_count": 150,
+              "coarse_id": 33410,
+              "deficit": 0.14833333333333334,
+              "fine_count": 1201,
+              "fine_id": 267273,
+              "interloper_fraction": 0.14904246461282264,
+              "interlopers": 179,
+              "interlopers_from_below_cut": 179,
+              "interlopers_from_selected": 0,
+              "missing_children": 178,
+              "reciprocal_majority": true,
+              "shared_children": 1022
+            },
+            {
+              "coarse_count": 178,
+              "coarse_id": 33815,
+              "deficit": 0.1699438202247191,
+              "fine_count": 1481,
+              "fine_id": 270472,
+              "interloper_fraction": 0.20189061444969614,
+              "interlopers": 299,
+              "interlopers_from_below_cut": 299,
+              "interlopers_from_selected": 0,
+              "missing_children": 242,
+              "reciprocal_majority": true,
+              "shared_children": 1182
+            },
+            {
+              "coarse_count": 110,
+              "coarse_id": 33851,
+              "deficit": 0.2034090909090909,
+              "fine_count": 896,
+              "fine_id": 270567,
+              "interloper_fraction": 0.21763392857142858,
+              "interlopers": 195,
+              "interlopers_from_below_cut": 194,
+              "interlopers_from_selected": 1,
+              "missing_children": 179,
+              "reciprocal_majority": true,
+              "shared_children": 701
+            },
+            {
+              "coarse_count": 104,
+              "coarse_id": 34016,
+              "deficit": 0.2920673076923077,
+              "fine_count": 857,
+              "fine_id": 272119,
+              "interloper_fraction": 0.31271878646441076,
+              "interlopers": 268,
+              "interlopers_from_below_cut": 237,
+              "interlopers_from_selected": 31,
+              "missing_children": 243,
+              "reciprocal_majority": true,
+              "shared_children": 589
+            },
+            {
+              "coarse_count": 327,
+              "coarse_id": 34164,
+              "deficit": 0.2706422018348624,
+              "fine_count": 2367,
+              "fine_id": 272892,
+              "interloper_fraction": 0.19391634980988592,
+              "interlopers": 459,
+              "interlopers_from_below_cut": 389,
+              "interlopers_from_selected": 70,
+              "missing_children": 708,
+              "reciprocal_majority": true,
+              "shared_children": 1908
+            },
+            {
+              "coarse_count": 277,
+              "coarse_id": 34599,
+              "deficit": 0.23916967509025272,
+              "fine_count": 2082,
+              "fine_id": 276790,
+              "interloper_fraction": 0.19020172910662825,
+              "interlopers": 396,
+              "interlopers_from_below_cut": 324,
+              "interlopers_from_selected": 72,
+              "missing_children": 530,
+              "reciprocal_majority": true,
+              "shared_children": 1686
+            },
+            {
+              "coarse_count": 126,
+              "coarse_id": 35288,
+              "deficit": 0.11904761904761904,
+              "fine_count": 1325,
+              "fine_id": 278332,
+              "interloper_fraction": 0.329811320754717,
+              "interlopers": 437,
+              "interlopers_from_below_cut": 400,
+              "interlopers_from_selected": 37,
+              "missing_children": 120,
+              "reciprocal_majority": true,
+              "shared_children": 888
+            },
+            {
+              "coarse_count": 177,
+              "coarse_id": 35514,
+              "deficit": 0.4943502824858757,
+              "fine_count": 944,
+              "fine_id": 284032,
+              "interloper_fraction": 0.24152542372881355,
+              "interlopers": 228,
+              "interlopers_from_below_cut": 181,
+              "interlopers_from_selected": 47,
+              "missing_children": 700,
+              "reciprocal_majority": true,
+              "shared_children": 716
+            },
+            {
+              "coarse_count": 299,
+              "coarse_id": 35700,
+              "deficit": 0.22031772575250835,
+              "fine_count": 2204,
+              "fine_id": 285400,
+              "interloper_fraction": 0.15381125226860254,
+              "interlopers": 339,
+              "interlopers_from_below_cut": 325,
+              "interlopers_from_selected": 14,
+              "missing_children": 527,
+              "reciprocal_majority": true,
+              "shared_children": 1865
+            },
+            {
+              "coarse_count": 66,
+              "coarse_id": 36470,
+              "deficit": 0.2840909090909091,
+              "fine_count": 599,
+              "fine_id": 284403,
+              "interloper_fraction": 0.36894824707846413,
+              "interlopers": 221,
+              "interlopers_from_below_cut": 114,
+              "interlopers_from_selected": 107,
+              "missing_children": 150,
+              "reciprocal_majority": true,
+              "shared_children": 378
+            },
+            {
+              "coarse_count": 192,
+              "coarse_id": 37003,
+              "deficit": 0.1328125,
+              "fine_count": 1627,
+              "fine_id": 296046,
+              "interloper_fraction": 0.18131530424093423,
+              "interlopers": 295,
+              "interlopers_from_below_cut": 295,
+              "interlopers_from_selected": 0,
+              "missing_children": 204,
+              "reciprocal_majority": true,
+              "shared_children": 1332
+            },
+            {
+              "coarse_count": 120,
+              "coarse_id": 38092,
+              "deficit": 0.128125,
+              "fine_count": 1295,
+              "fine_id": 303894,
+              "interloper_fraction": 0.35366795366795367,
+              "interlopers": 458,
+              "interlopers_from_below_cut": 458,
+              "interlopers_from_selected": 0,
+              "missing_children": 123,
+              "reciprocal_majority": true,
+              "shared_children": 837
+            },
+            {
+              "coarse_count": 85,
+              "coarse_id": 39967,
+              "deficit": 0.18382352941176472,
+              "fine_count": 846,
+              "fine_id": 319746,
+              "interloper_fraction": 0.34397163120567376,
+              "interlopers": 291,
+              "interlopers_from_below_cut": 291,
+              "interlopers_from_selected": 0,
+              "missing_children": 125,
+              "reciprocal_majority": true,
+              "shared_children": 555
+            },
+            {
+              "coarse_count": 275,
+              "coarse_id": 40240,
+              "deficit": 0.2827272727272727,
+              "fine_count": 2087,
+              "fine_id": 321919,
+              "interloper_fraction": 0.24389075227599424,
+              "interlopers": 509,
+              "interlopers_from_below_cut": 426,
+              "interlopers_from_selected": 83,
+              "missing_children": 622,
+              "reciprocal_majority": true,
+              "shared_children": 1578
+            },
+            {
+              "coarse_count": 187,
+              "coarse_id": 40987,
+              "deficit": 0.14572192513368984,
+              "fine_count": 1737,
+              "fine_id": 327917,
+              "interloper_fraction": 0.26424870466321243,
+              "interlopers": 459,
+              "interlopers_from_below_cut": 421,
+              "interlopers_from_selected": 38,
+              "missing_children": 218,
+              "reciprocal_majority": true,
+              "shared_children": 1278
+            },
+            {
+              "coarse_count": 367,
+              "coarse_id": 41180,
+              "deficit": 0.19346049046321526,
+              "fine_count": 2908,
+              "fine_id": 328474,
+              "interloper_fraction": 0.1856946354883081,
+              "interlopers": 540,
+              "interlopers_from_below_cut": 516,
+              "interlopers_from_selected": 24,
+              "missing_children": 568,
+              "reciprocal_majority": true,
+              "shared_children": 2368
+            },
+            {
+              "coarse_count": 517,
+              "coarse_id": 41710,
+              "deficit": 0.13104448742746616,
+              "fine_count": 4317,
+              "fine_id": 332809,
+              "interloper_fraction": 0.1674774148714385,
+              "interlopers": 723,
+              "interlopers_from_below_cut": 710,
+              "interlopers_from_selected": 13,
+              "missing_children": 542,
+              "reciprocal_majority": true,
+              "shared_children": 3594
+            },
+            {
+              "coarse_count": 112,
+              "coarse_id": 42076,
+              "deficit": 0.2265625,
+              "fine_count": 1046,
+              "fine_id": 332982,
+              "interloper_fraction": 0.33747609942638623,
+              "interlopers": 353,
+              "interlopers_from_below_cut": 348,
+              "interlopers_from_selected": 5,
+              "missing_children": 203,
+              "reciprocal_majority": true,
+              "shared_children": 693
+            },
+            {
+              "coarse_count": 115,
+              "coarse_id": 43514,
+              "deficit": 0.1858695652173913,
+              "fine_count": 975,
+              "fine_id": 347858,
+              "interloper_fraction": 0.2317948717948718,
+              "interlopers": 226,
+              "interlopers_from_below_cut": 226,
+              "interlopers_from_selected": 0,
+              "missing_children": 171,
+              "reciprocal_majority": true,
+              "shared_children": 749
+            },
+            {
+              "coarse_count": 515,
+              "coarse_id": 44014,
+              "deficit": 0.1220873786407767,
+              "fine_count": 4062,
+              "fine_id": 352243,
+              "interloper_fraction": 0.10955194485475135,
+              "interlopers": 445,
+              "interlopers_from_below_cut": 423,
+              "interlopers_from_selected": 22,
+              "missing_children": 503,
+              "reciprocal_majority": true,
+              "shared_children": 3617
+            },
+            {
+              "coarse_count": 175,
+              "coarse_id": 44453,
+              "deficit": 0.17,
+              "fine_count": 1483,
+              "fine_id": 354873,
+              "interloper_fraction": 0.21645313553607554,
+              "interlopers": 321,
+              "interlopers_from_below_cut": 321,
+              "interlopers_from_selected": 0,
+              "missing_children": 238,
+              "reciprocal_majority": true,
+              "shared_children": 1162
+            },
+            {
+              "coarse_count": 202,
+              "coarse_id": 46013,
+              "deficit": 0.28217821782178215,
+              "fine_count": 1415,
+              "fine_id": 368125,
+              "interloper_fraction": 0.18021201413427562,
+              "interlopers": 255,
+              "interlopers_from_below_cut": 255,
+              "interlopers_from_selected": 0,
+              "missing_children": 456,
+              "reciprocal_majority": true,
+              "shared_children": 1160
+            },
+            {
+              "coarse_count": 295,
+              "coarse_id": 47348,
+              "deficit": 0.24152542372881355,
+              "fine_count": 2202,
+              "fine_id": 378498,
+              "interloper_fraction": 0.18710263396911897,
+              "interlopers": 412,
+              "interlopers_from_below_cut": 412,
+              "interlopers_from_selected": 0,
+              "missing_children": 570,
+              "reciprocal_majority": true,
+              "shared_children": 1790
+            },
+            {
+              "coarse_count": 226,
+              "coarse_id": 47400,
+              "deficit": 0.2704646017699115,
+              "fine_count": 1626,
+              "fine_id": 379379,
+              "interloper_fraction": 0.18880688806888068,
+              "interlopers": 307,
+              "interlopers_from_below_cut": 298,
+              "interlopers_from_selected": 9,
+              "missing_children": 489,
+              "reciprocal_majority": true,
+              "shared_children": 1319
+            },
+            {
+              "coarse_count": 115,
+              "coarse_id": 49844,
+              "deficit": 0.27717391304347827,
+              "fine_count": 856,
+              "fine_id": 398790,
+              "interloper_fraction": 0.22313084112149534,
+              "interlopers": 191,
+              "interlopers_from_below_cut": 159,
+              "interlopers_from_selected": 32,
+              "missing_children": 255,
+              "reciprocal_majority": true,
+              "shared_children": 665
+            },
+            {
+              "coarse_count": 187,
+              "coarse_id": 51962,
+              "deficit": 0.26938502673796794,
+              "fine_count": 1402,
+              "fine_id": 415799,
+              "interloper_fraction": 0.22039942938659057,
+              "interlopers": 309,
+              "interlopers_from_below_cut": 309,
+              "interlopers_from_selected": 0,
+              "missing_children": 403,
+              "reciprocal_majority": true,
+              "shared_children": 1093
+            },
+            {
+              "coarse_count": 76,
+              "coarse_id": 52335,
+              "deficit": 0.1875,
+              "fine_count": 674,
+              "fine_id": 418411,
+              "interloper_fraction": 0.26706231454005935,
+              "interlopers": 180,
+              "interlopers_from_below_cut": 180,
+              "interlopers_from_selected": 0,
+              "missing_children": 114,
+              "reciprocal_majority": true,
+              "shared_children": 494
+            },
+            {
+              "coarse_count": 163,
+              "coarse_id": 54516,
+              "deficit": 0.2684049079754601,
+              "fine_count": 1267,
+              "fine_id": 436074,
+              "interloper_fraction": 0.24704025256511444,
+              "interlopers": 313,
+              "interlopers_from_below_cut": 308,
+              "interlopers_from_selected": 5,
+              "missing_children": 350,
+              "reciprocal_majority": true,
+              "shared_children": 954
+            },
+            {
+              "coarse_count": 95,
+              "coarse_id": 57850,
+              "deficit": 0.3394736842105263,
+              "fine_count": 600,
+              "fine_id": 462605,
+              "interloper_fraction": 0.16333333333333333,
+              "interlopers": 98,
+              "interlopers_from_below_cut": 98,
+              "interlopers_from_selected": 0,
+              "missing_children": 258,
+              "reciprocal_majority": true,
+              "shared_children": 502
+            },
+            {
+              "coarse_count": 228,
+              "coarse_id": 58023,
+              "deficit": 0.2225877192982456,
+              "fine_count": 1691,
+              "fine_id": 460814,
+              "interloper_fraction": 0.1614429331756357,
+              "interlopers": 273,
+              "interlopers_from_below_cut": 250,
+              "interlopers_from_selected": 23,
+              "missing_children": 406,
+              "reciprocal_majority": true,
+              "shared_children": 1418
+            },
+            {
+              "coarse_count": 97,
+              "coarse_id": 61824,
+              "deficit": 0.21005154639175258,
+              "fine_count": 785,
+              "fine_id": 441729,
+              "interloper_fraction": 0.21910828025477708,
+              "interlopers": 172,
+              "interlopers_from_below_cut": 172,
+              "interlopers_from_selected": 0,
+              "missing_children": 163,
+              "reciprocal_majority": true,
+              "shared_children": 613
+            }
+          ],
+          "selection_matrix": [
+            [
+              194632,
+              12480
+            ],
+            [
+              11529,
+              43503
+            ]
+          ],
+          "unmatched_coarse": [
+            [
+              51198,
+              81
+            ]
+          ],
+          "unmatched_fine": [
+            [
+              294907,
+              529
+            ],
+            [
+              332974,
+              552
+            ],
+            [
+              368555,
+              539
+            ],
+            [
+              462067,
+              529
+            ]
+          ]
+        },
+        "same": true,
+        "strict_cuts": [
+          64,
+          513
+        ],
+        "strict_if_changed": null
+      },
+      "100": {
+        "nominal": {
+          "cuts": [
+            100,
+            800
+          ],
+          "eligible": [
+            29,
+            30
+          ],
+          "matched_children": 40258,
+          "pairs": [
+            {
+              "coarse_count": 184,
+              "coarse_id": 32769,
+              "deficit": 0.2296195652173913,
+              "fine_count": 1355,
+              "fine_id": 262145,
+              "interloper_fraction": 0.16309963099630997,
+              "interlopers": 221,
+              "interlopers_from_below_cut": 219,
+              "interlopers_from_selected": 2,
+              "missing_children": 338,
+              "reciprocal_majority": true,
+              "shared_children": 1134
+            },
+            {
+              "coarse_count": 201,
+              "coarse_id": 32778,
+              "deficit": 0.1890547263681592,
+              "fine_count": 1671,
+              "fine_id": 262220,
+              "interloper_fraction": 0.21962896469180132,
+              "interlopers": 367,
+              "interlopers_from_below_cut": 366,
+              "interlopers_from_selected": 1,
+              "missing_children": 304,
+              "reciprocal_majority": true,
+              "shared_children": 1304
+            },
+            {
+              "coarse_count": 255,
+              "coarse_id": 33203,
+              "deficit": 0.18823529411764706,
+              "fine_count": 1951,
+              "fine_id": 265399,
+              "interloper_fraction": 0.15120451050743208,
+              "interlopers": 295,
+              "interlopers_from_below_cut": 295,
+              "interlopers_from_selected": 0,
+              "missing_children": 384,
+              "reciprocal_majority": true,
+              "shared_children": 1656
+            },
+            {
+              "coarse_count": 150,
+              "coarse_id": 33410,
+              "deficit": 0.14833333333333334,
+              "fine_count": 1201,
+              "fine_id": 267273,
+              "interloper_fraction": 0.14904246461282264,
+              "interlopers": 179,
+              "interlopers_from_below_cut": 179,
+              "interlopers_from_selected": 0,
+              "missing_children": 178,
+              "reciprocal_majority": true,
+              "shared_children": 1022
+            },
+            {
+              "coarse_count": 178,
+              "coarse_id": 33815,
+              "deficit": 0.1699438202247191,
+              "fine_count": 1481,
+              "fine_id": 270472,
+              "interloper_fraction": 0.20189061444969614,
+              "interlopers": 299,
+              "interlopers_from_below_cut": 299,
+              "interlopers_from_selected": 0,
+              "missing_children": 242,
+              "reciprocal_majority": true,
+              "shared_children": 1182
+            },
+            {
+              "coarse_count": 110,
+              "coarse_id": 33851,
+              "deficit": 0.2034090909090909,
+              "fine_count": 896,
+              "fine_id": 270567,
+              "interloper_fraction": 0.21763392857142858,
+              "interlopers": 195,
+              "interlopers_from_below_cut": 194,
+              "interlopers_from_selected": 1,
+              "missing_children": 179,
+              "reciprocal_majority": true,
+              "shared_children": 701
+            },
+            {
+              "coarse_count": 104,
+              "coarse_id": 34016,
+              "deficit": 0.2920673076923077,
+              "fine_count": 857,
+              "fine_id": 272119,
+              "interloper_fraction": 0.31271878646441076,
+              "interlopers": 268,
+              "interlopers_from_below_cut": 237,
+              "interlopers_from_selected": 31,
+              "missing_children": 243,
+              "reciprocal_majority": true,
+              "shared_children": 589
+            },
+            {
+              "coarse_count": 327,
+              "coarse_id": 34164,
+              "deficit": 0.2706422018348624,
+              "fine_count": 2367,
+              "fine_id": 272892,
+              "interloper_fraction": 0.19391634980988592,
+              "interlopers": 459,
+              "interlopers_from_below_cut": 389,
+              "interlopers_from_selected": 70,
+              "missing_children": 708,
+              "reciprocal_majority": true,
+              "shared_children": 1908
+            },
+            {
+              "coarse_count": 277,
+              "coarse_id": 34599,
+              "deficit": 0.23916967509025272,
+              "fine_count": 2082,
+              "fine_id": 276790,
+              "interloper_fraction": 0.19020172910662825,
+              "interlopers": 396,
+              "interlopers_from_below_cut": 324,
+              "interlopers_from_selected": 72,
+              "missing_children": 530,
+              "reciprocal_majority": true,
+              "shared_children": 1686
+            },
+            {
+              "coarse_count": 126,
+              "coarse_id": 35288,
+              "deficit": 0.11904761904761904,
+              "fine_count": 1325,
+              "fine_id": 278332,
+              "interloper_fraction": 0.329811320754717,
+              "interlopers": 437,
+              "interlopers_from_below_cut": 400,
+              "interlopers_from_selected": 37,
+              "missing_children": 120,
+              "reciprocal_majority": true,
+              "shared_children": 888
+            },
+            {
+              "coarse_count": 177,
+              "coarse_id": 35514,
+              "deficit": 0.4943502824858757,
+              "fine_count": 944,
+              "fine_id": 284032,
+              "interloper_fraction": 0.24152542372881355,
+              "interlopers": 228,
+              "interlopers_from_below_cut": 190,
+              "interlopers_from_selected": 38,
+              "missing_children": 700,
+              "reciprocal_majority": true,
+              "shared_children": 716
+            },
+            {
+              "coarse_count": 299,
+              "coarse_id": 35700,
+              "deficit": 0.22031772575250835,
+              "fine_count": 2204,
+              "fine_id": 285400,
+              "interloper_fraction": 0.15381125226860254,
+              "interlopers": 339,
+              "interlopers_from_below_cut": 325,
+              "interlopers_from_selected": 14,
+              "missing_children": 527,
+              "reciprocal_majority": true,
+              "shared_children": 1865
+            },
+            {
+              "coarse_count": 192,
+              "coarse_id": 37003,
+              "deficit": 0.1328125,
+              "fine_count": 1627,
+              "fine_id": 296046,
+              "interloper_fraction": 0.18131530424093423,
+              "interlopers": 295,
+              "interlopers_from_below_cut": 295,
+              "interlopers_from_selected": 0,
+              "missing_children": 204,
+              "reciprocal_majority": true,
+              "shared_children": 1332
+            },
+            {
+              "coarse_count": 120,
+              "coarse_id": 38092,
+              "deficit": 0.128125,
+              "fine_count": 1295,
+              "fine_id": 303894,
+              "interloper_fraction": 0.35366795366795367,
+              "interlopers": 458,
+              "interlopers_from_below_cut": 458,
+              "interlopers_from_selected": 0,
+              "missing_children": 123,
+              "reciprocal_majority": true,
+              "shared_children": 837
+            },
+            {
+              "coarse_count": 275,
+              "coarse_id": 40240,
+              "deficit": 0.2827272727272727,
+              "fine_count": 2087,
+              "fine_id": 321919,
+              "interloper_fraction": 0.24389075227599424,
+              "interlopers": 509,
+              "interlopers_from_below_cut": 426,
+              "interlopers_from_selected": 83,
+              "missing_children": 622,
+              "reciprocal_majority": true,
+              "shared_children": 1578
+            },
+            {
+              "coarse_count": 187,
+              "coarse_id": 40987,
+              "deficit": 0.14572192513368984,
+              "fine_count": 1737,
+              "fine_id": 327917,
+              "interloper_fraction": 0.26424870466321243,
+              "interlopers": 459,
+              "interlopers_from_below_cut": 421,
+              "interlopers_from_selected": 38,
+              "missing_children": 218,
+              "reciprocal_majority": true,
+              "shared_children": 1278
+            },
+            {
+              "coarse_count": 367,
+              "coarse_id": 41180,
+              "deficit": 0.19346049046321526,
+              "fine_count": 2908,
+              "fine_id": 328474,
+              "interloper_fraction": 0.1856946354883081,
+              "interlopers": 540,
+              "interlopers_from_below_cut": 516,
+              "interlopers_from_selected": 24,
+              "missing_children": 568,
+              "reciprocal_majority": true,
+              "shared_children": 2368
+            },
+            {
+              "coarse_count": 517,
+              "coarse_id": 41710,
+              "deficit": 0.13104448742746616,
+              "fine_count": 4317,
+              "fine_id": 332809,
+              "interloper_fraction": 0.1674774148714385,
+              "interlopers": 723,
+              "interlopers_from_below_cut": 710,
+              "interlopers_from_selected": 13,
+              "missing_children": 542,
+              "reciprocal_majority": true,
+              "shared_children": 3594
+            },
+            {
+              "coarse_count": 112,
+              "coarse_id": 42076,
+              "deficit": 0.2265625,
+              "fine_count": 1046,
+              "fine_id": 332982,
+              "interloper_fraction": 0.33747609942638623,
+              "interlopers": 353,
+              "interlopers_from_below_cut": 348,
+              "interlopers_from_selected": 5,
+              "missing_children": 203,
+              "reciprocal_majority": true,
+              "shared_children": 693
+            },
+            {
+              "coarse_count": 115,
+              "coarse_id": 43514,
+              "deficit": 0.1858695652173913,
+              "fine_count": 975,
+              "fine_id": 347858,
+              "interloper_fraction": 0.2317948717948718,
+              "interlopers": 226,
+              "interlopers_from_below_cut": 226,
+              "interlopers_from_selected": 0,
+              "missing_children": 171,
+              "reciprocal_majority": true,
+              "shared_children": 749
+            },
+            {
+              "coarse_count": 515,
+              "coarse_id": 44014,
+              "deficit": 0.1220873786407767,
+              "fine_count": 4062,
+              "fine_id": 352243,
+              "interloper_fraction": 0.10955194485475135,
+              "interlopers": 445,
+              "interlopers_from_below_cut": 423,
+              "interlopers_from_selected": 22,
+              "missing_children": 503,
+              "reciprocal_majority": true,
+              "shared_children": 3617
+            },
+            {
+              "coarse_count": 175,
+              "coarse_id": 44453,
+              "deficit": 0.17,
+              "fine_count": 1483,
+              "fine_id": 354873,
+              "interloper_fraction": 0.21645313553607554,
+              "interlopers": 321,
+              "interlopers_from_below_cut": 321,
+              "interlopers_from_selected": 0,
+              "missing_children": 238,
+              "reciprocal_majority": true,
+              "shared_children": 1162
+            },
+            {
+              "coarse_count": 202,
+              "coarse_id": 46013,
+              "deficit": 0.28217821782178215,
+              "fine_count": 1415,
+              "fine_id": 368125,
+              "interloper_fraction": 0.18021201413427562,
+              "interlopers": 255,
+              "interlopers_from_below_cut": 255,
+              "interlopers_from_selected": 0,
+              "missing_children": 456,
+              "reciprocal_majority": true,
+              "shared_children": 1160
+            },
+            {
+              "coarse_count": 295,
+              "coarse_id": 47348,
+              "deficit": 0.24152542372881355,
+              "fine_count": 2202,
+              "fine_id": 378498,
+              "interloper_fraction": 0.18710263396911897,
+              "interlopers": 412,
+              "interlopers_from_below_cut": 412,
+              "interlopers_from_selected": 0,
+              "missing_children": 570,
+              "reciprocal_majority": true,
+              "shared_children": 1790
+            },
+            {
+              "coarse_count": 226,
+              "coarse_id": 47400,
+              "deficit": 0.2704646017699115,
+              "fine_count": 1626,
+              "fine_id": 379379,
+              "interloper_fraction": 0.18880688806888068,
+              "interlopers": 307,
+              "interlopers_from_below_cut": 306,
+              "interlopers_from_selected": 1,
+              "missing_children": 489,
+              "reciprocal_majority": true,
+              "shared_children": 1319
+            },
+            {
+              "coarse_count": 115,
+              "coarse_id": 49844,
+              "deficit": 0.27717391304347827,
+              "fine_count": 856,
+              "fine_id": 398790,
+              "interloper_fraction": 0.22313084112149534,
+              "interlopers": 191,
+              "interlopers_from_below_cut": 159,
+              "interlopers_from_selected": 32,
+              "missing_children": 255,
+              "reciprocal_majority": true,
+              "shared_children": 665
+            },
+            {
+              "coarse_count": 187,
+              "coarse_id": 51962,
+              "deficit": 0.26938502673796794,
+              "fine_count": 1402,
+              "fine_id": 415799,
+              "interloper_fraction": 0.22039942938659057,
+              "interlopers": 309,
+              "interlopers_from_below_cut": 309,
+              "interlopers_from_selected": 0,
+              "missing_children": 403,
+              "reciprocal_majority": true,
+              "shared_children": 1093
+            },
+            {
+              "coarse_count": 163,
+              "coarse_id": 54516,
+              "deficit": 0.2684049079754601,
+              "fine_count": 1267,
+              "fine_id": 436074,
+              "interloper_fraction": 0.24704025256511444,
+              "interlopers": 313,
+              "interlopers_from_below_cut": 308,
+              "interlopers_from_selected": 5,
+              "missing_children": 350,
+              "reciprocal_majority": true,
+              "shared_children": 954
+            },
+            {
+              "coarse_count": 228,
+              "coarse_id": 58023,
+              "deficit": 0.2225877192982456,
+              "fine_count": 1691,
+              "fine_id": 460814,
+              "interloper_fraction": 0.1614429331756357,
+              "interlopers": 273,
+              "interlopers_from_below_cut": 250,
+              "interlopers_from_selected": 23,
+              "missing_children": 406,
+              "reciprocal_majority": true,
+              "shared_children": 1418
+            }
+          ],
+          "selection_matrix": [
+            [
+              200706,
+              10406
+            ],
+            [
+              10262,
+              40770
+            ]
+          ],
+          "unmatched_coarse": [],
+          "unmatched_fine": [
+            [
+              319746,
+              846
+            ]
+          ]
+        },
+        "same": true,
+        "strict_cuts": [
+          100,
+          801
+        ],
+        "strict_if_changed": null
+      }
+    }
+  },
+  "descendants": {
+    "32": {
+      "contribution": 0.07033639143730887,
+      "final_count": 327,
+      "initial_count": 23,
+      "leader": 34164,
+      "retained": 23,
+      "retained_fraction": 1.0,
+      "second": 0,
+      "unique": true
+    },
+    "64": {
+      "contribution": 0.07604562737642585,
+      "final_count": 2367,
+      "initial_count": 180,
+      "leader": 272892,
+      "retained": 180,
+      "retained_fraction": 1.0,
+      "second": 0,
+      "unique": true
+    }
+  }
+}

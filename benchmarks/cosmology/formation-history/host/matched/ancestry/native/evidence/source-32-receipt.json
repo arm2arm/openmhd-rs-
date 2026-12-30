@@ -1,0 +1,39 @@
+{
+  "args": [
+    "timeout",
+    "900",
+    "python3",
+    "-B",
+    "transfer.py",
+    "32"
+  ],
+  "command_sha256": "0b565d5353babc2970310b7e579b4b72b7b0c72168e99e2e26faac86f90d7f8a",
+  "cpu": 4,
+  "end": "Wed Dec 30 08:40:36 PM UTC 2026",
+  "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+  "inputs": {
+    "cosmic_groups.py": "4e37746e80ac82c734930db1a19da6c2953e97c6e32b93bed76d8b4e70384704",
+    "lineage.py": "306dd320b86eca5dc5d8c2b08e8e148bccea5ae3037fce0eba5c4d8cfea4ec37",
+    "measure.py": "1e8a01019bfecfc9fa071201ba26817d308d18c67ff5e315cfc9540c67040e7e",
+    "mpi-build.json": "42b8b7052833e2d5fc519e58da0cdaf83cfc2acb670111868ea7b98fdcb7eb84",
+    "mpi_runtime.py": "5f0df32083a16b12851275ae2e6c2d7715bbf8030edefca53e2f2daeea30c527",
+    "native.json": "ddd6af71339027716149123c247c14baf7eae264c135d0ee946d8a785c1dae2a",
+    "parent.bin": "f4c2a7a304705fa38b8de3058679e81ad2dcaaf28f72298f2f1398c7ae6906aa",
+    "parent.ids": "bbbd3101d5390e02369e1d0524ac80e5016dde7a5ff39e54f8152e8b02d057ca",
+    "solver.gz": "0787948e18318e106c656981c1f4e95234435ae51202b7a24e4553e76d494029",
+    "transfer.py": "eba018536dfd650a3b54c29963f61dac0218341c3e989078f43591f1d6ec9512"
+  },
+  "memory": "16Gi",
+  "name": "om26-c3n30e5e467d1mpi32-source-32.1",
+  "output_sha256": "529f2d23e7cf39e0dab50edfbb2a775b611baf857c9ad1341b8f645b753a30be",
+  "receipt": "Wed Dec 30 08:40:32 PM UTC 2026\nx86_64\n1\nmax 100000\n17179869184\neba018536dfd650a3b54c29963f61dac0218341c3e989078f43591f1d6ec9512  transfer.py\n306dd320b86eca5dc5d8c2b08e8e148bccea5ae3037fce0eba5c4d8cfea4ec37  lineage.py\n1e8a01019bfecfc9fa071201ba26817d308d18c67ff5e315cfc9540c67040e7e  measure.py\n4e37746e80ac82c734930db1a19da6c2953e97c6e32b93bed76d8b4e70384704  cosmic_groups.py\n5f0df32083a16b12851275ae2e6c2d7715bbf8030edefca53e2f2daeea30c527  mpi_runtime.py\n0787948e18318e106c656981c1f4e95234435ae51202b7a24e4553e76d494029  solver.gz\n42b8b7052833e2d5fc519e58da0cdaf83cfc2acb670111868ea7b98fdcb7eb84  mpi-build.json\nddd6af71339027716149123c247c14baf7eae264c135d0ee946d8a785c1dae2a  native.json\nf4c2a7a304705fa38b8de3058679e81ad2dcaaf28f72298f2f1398c7ae6906aa  parent.bin\nbbbd3101d5390e02369e1d0524ac80e5016dde7a5ff39e54f8152e8b02d057ca  parent.ids\nWed Dec 30 08:40:36 PM UTC 2026\nstatus 0\n529f2d23e7cf39e0dab50edfbb2a775b611baf857c9ad1341b8f645b753a30be  progress\n",
+  "resources": [
+    "x86_64",
+    "1",
+    "max 100000",
+    "17179869184"
+  ],
+  "source": "e5e467d18410097edaa5879cff3e35896033babb",
+  "start": "Wed Dec 30 08:40:32 PM UTC 2026",
+  "threads": 1
+}
