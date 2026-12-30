@@ -329,7 +329,7 @@ impl State {
         }
         let mut work = Kick::default();
         let old = self.gas.cells().to_vec();
-        if self.grid == Grid::Planes {
+        if self.grid.moving() {
             self.gas.kick_synchronized_mhd(&acceleration[..cells], dt)?;
         } else {
             self.gas.kick_fixed_mhd(&acceleration[..cells], dt)?;
@@ -367,7 +367,7 @@ impl State {
             .zip(&old)
             .map(|(c, u)| 0.5 * c.volume * dot(u.magnetic, u.magnetic) / a)
             .sum();
-        let work = if self.grid == Grid::Planes {
+        let work = if self.grid.moving() {
             self.gas.expand_synchronized_mhd(a, b)?
         } else {
             self.gas.expand_fixed_mhd(a, b)?

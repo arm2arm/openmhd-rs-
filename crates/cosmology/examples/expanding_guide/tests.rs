@@ -240,27 +240,72 @@ fn matched_initial_catalogue_and_policy() -> Result<()> {
 
 #[test]
 fn moving_gas_kicks_and_restart() -> Result<()> {
+    moving_restart(Grid::Planes)
+}
+
+#[test]
+fn compact_motion_and_restart() -> Result<()> {
+    moving_restart(Grid::PlanesCompact)
+}
+
+fn moving_restart(grid: Grid) -> Result<()> {
     let case = parse("warm-guide 8 32")?;
     let mesh = ParticleMesh::gaussian_split_tsc(case.pm(), 1., EPS)?
         .with_octree(0., Multipole::Quadrupole)?;
-    let mut state = State::initial(case, Grid::Planes)?;
+    let mut state = State::initial(case, grid)?;
     let initial = state.field(&mesh)?;
     let (new, data) = state.advance(&mesh, &initial)?;
     assert!(data[4] > 0. && data[4] <= 1.);
     assert!(data[17] < 1e-12 && data[18] < 1e-9);
     assert!(data[19] > 1e-10 && data[20] > 1e-10);
     let bytes = state.checkpoint()?;
-    let mut restored = State::restore(case, Grid::Planes, &bytes)?;
+    let mut restored = State::restore(case, grid, &bytes)?;
     assert_eq!(
         restored.gas.generator_velocities(),
         state.gas.generator_velocities()
     );
-    assert!(State::restore(case, Grid::FixedLinear, &bytes).is_err());
+    for other in [
+        Grid::FixedLinear,
+        Grid::FixedCompact,
+        Grid::Planes,
+        Grid::PlanesCompact,
+    ] {
+        if grid != other {
+            assert!(State::restore(case, other, &bytes).is_err());
+        }
+    }
     let rebuilt = restored.field(&mesh)?;
     let (_, a) = state.advance(&mesh, &new)?;
     let (_, b) = restored.advance(&mesh, &rebuilt)?;
     assert_eq!(a.map(f64::to_bits), b.map(f64::to_bits));
     assert!(state.checkpoint()? == restored.checkpoint()?);
+    Ok(())
+}
+
+#[test]
+fn compact_catalogue_and_geometry() -> Result<()> {
+    let case = parse("warm-zero 8 32")?;
+    let linear = State::initial(case, Grid::FixedLinear)?;
+    for (flag, moving) in [("--fixed-compact", false), ("--planes-compact", true)] {
+        let args = [flag, "warm-zero", "8", "32"].map(str::to_string);
+        let (grid, parsed) = Grid::parse(&args)?;
+        assert_eq!(parsed, case);
+        assert_eq!(grid.moving(), moving);
+        assert_eq!(grid.face(), FaceReconstruction3::CompactCellAveragesHlld);
+        let mut state = State::initial(case, grid)?;
+        assert_eq!(linear.catalogue()?, state.catalogue()?);
+        assert_eq!(linear.gas.field(), state.gas.field());
+        let bytes = state.checkpoint()?;
+        assert!(State::restore(case, Grid::FixedLinear, &bytes).is_err());
+        assert!(State::restore(case, grid, &bytes)?.checkpoint()? == bytes);
+        let (_, dt, _) = case.clock(0)?;
+        let (report, _) = grid.drift(&mut state.gas, dt)?;
+        let [gcl, _, volume, speed] = grid::motion(&state.gas, &report)?;
+        assert!(gcl < 1e-12);
+        assert_eq!(volume > 1e-10, moving);
+        assert_eq!(speed > 1e-10, moving);
+        assert!(state.gas.field().iter().all(|b| *b == [0.; 3]));
+    }
     Ok(())
 }
 

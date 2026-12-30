@@ -8,6 +8,8 @@ pub(super) enum Grid {
     Original,
     FixedLinear,
     Planes,
+    FixedCompact,
+    PlanesCompact,
 }
 
 impl Grid {
@@ -15,6 +17,8 @@ impl Grid {
         let (grid, rest) = match args.split_first() {
             Some((flag, rest)) if flag == "--fixed-linear" => (Self::FixedLinear, rest),
             Some((flag, rest)) if flag == "--planes" => (Self::Planes, rest),
+            Some((flag, rest)) if flag == "--fixed-compact" => (Self::FixedCompact, rest),
+            Some((flag, rest)) if flag == "--planes-compact" => (Self::PlanesCompact, rest),
             _ => (Self::Original, args),
         };
         Ok((grid, Case::parse(rest)?))
@@ -24,7 +28,14 @@ impl Grid {
         match self {
             Self::Original => FaceReconstruction3::CartesianDriftHlld,
             Self::FixedLinear | Self::Planes => FaceReconstruction3::LimitedLinear,
+            Self::FixedCompact | Self::PlanesCompact => {
+                FaceReconstruction3::CompactCellAveragesHlld
+            }
         }
+    }
+
+    pub fn moving(self) -> bool {
+        matches!(self, Self::Planes | Self::PlanesCompact)
     }
 
     pub fn header(self, case: Case) -> &'static str {
@@ -33,6 +44,8 @@ impl Grid {
             Self::Original => "EXPANDING_GUIDE_V1",
             Self::FixedLinear => "EXPANDING_FIXED_LINEAR_V1",
             Self::Planes => "EXPANDING_PLANES_V1",
+            Self::FixedCompact => "EXPANDING_FIXED_COMPACT_V1",
+            Self::PlanesCompact => "EXPANDING_PLANES_COMPACT_V1",
         }
     }
 
@@ -41,6 +54,8 @@ impl Grid {
             Self::Original => restart::tag(case),
             Self::FixedLinear => "c2-expanding-fixed-linear-v1",
             Self::Planes => "c2-expanding-planes-v1",
+            Self::FixedCompact => "c2-expanding-fixed-compact-v1",
+            Self::PlanesCompact => "c2-expanding-planes-compact-v1",
         }
     }
 
@@ -52,7 +67,7 @@ impl Grid {
             }
             Ok(ratio)
         };
-        if self != Self::Planes {
+        if !self.moving() {
             let ratio = cfl(gas)?;
             return Ok((gas.step(dt)?, ratio));
         }
