@@ -19,16 +19,16 @@ from joint import require
 import softening
 
 
-def controls():
-    runs = json.loads((HERE/"controls.json").read_bytes(), object_pairs_hook=j.unique)["runs"]
-    files = ("opening.py", "test_opening.py")
+def controls(record="controls.json", files=("opening.py", "test_opening.py"),
+             suite="Opening", count=5):
+    runs = json.loads((HERE/record).read_bytes(), object_pairs_hook=j.unique)["runs"]
     hashes = {p: sha256((HERE/p).read_bytes()).hexdigest() for p in files}
-    tests = re.findall(r"def test_(\w+)\(", (HERE/files[1]).read_text())
-    require(len(tests) == 5 and set(runs) == set(tests), "control coverage")
+    tests = re.findall(r"def test_(\w+)\(", (HERE/files[-1]).read_text())
+    require(len(tests) == count and set(runs) == set(tests), "control coverage")
     for test, data in runs.items():
         out = data["progress"]
         sha = sha256(out.encode()).hexdigest()
-        require(data["args"] == ["python3", "-B", files[1], "Opening.test_"+test, "-v"]
+        require(data["args"] == ["python3", "-B", files[-1], suite+".test_"+test, "-v"]
                 and data["inputs"] == hashes and data["output_sha256"] == sha
                 and data["cpu"] == data["threads"] == 1 and data["memory"] == "1Gi"
                 and data["receipt"].splitlines()[-2:] == ["status 0", sha+"  progress"]

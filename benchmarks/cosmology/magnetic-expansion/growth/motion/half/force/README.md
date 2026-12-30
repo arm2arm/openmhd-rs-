@@ -25,7 +25,33 @@ larger support radius. At 16³ it sees 88. This change in sampling
 coincides with a much smaller adverse projection. Equal and opposite
 pair forces do not require equal modal responses. The targets
 occupy different locations and the observable is a sine projection
-of acceleration, not a sum of forces.
+of acceleration. The total force of an isolated pair sums to zero.
+
+## What if gas fills its original volume?
+
+**Averaging just the interaction between gas and dark matter
+over the initial slabs restored the gas sign at both resolutions.**
+The [calculation](SLAB_PLAN.md) keeps both like-species terms
+at their point values. Each gas slab and dark plane receives
+equal and opposite impulse per unit time. These values come from
+a static calculation on archived positions. The simulation still
+uses the original centroid force.
+
+| Target | Point cross term | Integrated cross term | New total | Continuum total |
+| --- | ---: | ---: | ---: | ---: |
+| Gas at 8³ | −0.319680 | +0.003363 | +0.004680 | +0.049722 |
+| Gas at 16³ | −0.041580 | +0.038500 | +0.045936 | +0.049722 |
+| Dark at 8³ | +0.071586 | +0.010929 | +0.050362 | +0.049722 |
+| Dark at 16³ | +0.022538 | +0.007920 | +0.058639 | +0.049722 |
+
+At 8³ the integrated gas response recovers only 9.4% of the
+continuum value. At 16³ it recovers 92.4%. The dark component
+overshoots by 17.9% at 16³. The [four extra controls](slab-controls.json)
+include direct radial integration of the previous point kernel.
+The [integrated results](slab.json) give an absolute net force
+below 1.60 × 10⁻²¹ on both grids. A live calculation must also
+update the potential, gravitational work and the interaction
+between gas cells consistently.
 
 ## Checks and limitations
 
@@ -44,6 +70,7 @@ Replay from here with Python 3.12.
 
 ```sh
 python3 -B measure.py | cmp - response.json
+python3 -B slab_report.py | cmp - slab.json
 ```
 
 This accounts for the initial change in force. The later coupled

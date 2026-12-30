@@ -35,8 +35,11 @@ The spline response at the fundamental rises from 0.955575 to
 predicts increases of 0.001271 in gas growth and 0.001293 in dark
 growth. The moving 16³ calculation gives **−0.000737** for gas
 and **+0.001878** for dark matter at 64 steps. At 8³ the
-corresponding changes are −0.007440 and +0.002792. The discrepancy
-depends strongly on how the two species sample the density.
+corresponding changes are −0.007440 and +0.002792. The
+[opening force calculation](force/README.md) traces the
+gas sign to dark matter acting on gas centroids. Averaging this
+interaction over the gas volume restores the positive sign in
+the initial state. The measured histories still use centroids.
 The softened prediction has no role in the pass decision.
 
 ## Numerical checks and scope
