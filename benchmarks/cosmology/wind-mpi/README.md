@@ -89,7 +89,16 @@ of layout without gathering the graph.
 | Three ranks, second step only | 694 → 85 | 17,178,624 → 2,211,840 |
 | Four ranks, storage control | 0 → 0 | 327,680 → 327,680 |
 
-These are outgoing binary64 payload bytes in the inclusive `wind pairs`
+![Wind pairing falls from 51.5% to 10.6% of outgoing source-step bytes on four ranks.](batches/payload.svg)
+
+The [breakdown](batches/payload.py) uses the inclusive `source step`
+counter. Wind pairing is nested inside that step. On four ranks the
+total fell from 59.06 MB to 32.03 MB, a 45.8% reduction. The remainder
+outside the wind phase matched at 28,618,512 bytes. In single runs
+the slowest rank spent 19.59 ms and 7.97 ms respectively in pairing,
+a small fraction of 2.32 s and 2.21 s for the full source steps.
+
+The table reports outgoing binary64 payload bytes in the inclusive `wind pairs`
 phase across all ranks. They include refreshes, and exclude reduction
 and MPI protocol overhead. The storage control still refreshes the
 halo. [The repeat](batches/PROTOCOL.md) required identical checkpoint
@@ -135,6 +144,7 @@ without running a solver.
 d=benchmarks/cosmology/wind-mpi
 python3.12 -B "$d/verify.py" | cmp - "$d/results.json"
 python3.12 -B "$d/batches/replay.py" | cmp - "$d/batches/results.json"
+python3.12 -B "$d/batches/payload.py" | cmp - "$d/batches/payload.svg"
 ```
 
 The repeat stores the changed [elapsed columns](batches/evidence/wall.json)

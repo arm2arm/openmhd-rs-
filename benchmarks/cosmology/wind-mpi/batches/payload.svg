@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="968" height="450" viewBox="0 0 968 450" role="img" aria-labelledby="heading details">
+<title id="heading">Bytes sent during the two source steps</title>
+<desc id="details">Resolving local wind pairs before exchange reduces the wind portion of outgoing payload. All other source step bytes agree at each rank count.</desc>
+<rect width="968" height="450" fill="white"/>
+<g font-family="DejaVu Sans,Arial,sans-serif">
+<text x="32" y="39" text-anchor="start" font-size="25" font-weight="700" fill="#182f48">How much of the MPI traffic comes from wind pairing?</text>
+<text x="32" y="67" text-anchor="start" font-size="16" font-weight="400" fill="#41596f">Two source steps   ·   4,096 gas cells   ·   4,092 pairs   ·   One worker per rank</text>
+<rect x="32.000" y="91" width="20.000" height="15" fill="#567691"/>
+<text x="62" y="104" text-anchor="start" font-size="15" font-weight="400" fill="#182f48">Other source step work</text>
+<rect x="295.000" y="91" width="20.000" height="15" fill="#007f72"/>
+<text x="325" y="104" text-anchor="start" font-size="15" font-weight="400" fill="#182f48">Wind pairing</text>
+<text x="925" y="104" text-anchor="end" font-size="15" font-weight="700" fill="#41596f">Wind share</text>
+<rect x="172.000" y="136" width="1.000" height="237" fill="#dce6ef"/>
+<text x="172" y="131" text-anchor="middle" font-size="13" font-weight="400" fill="#41596f">0</text>
+<rect x="262.000" y="136" width="1.000" height="237" fill="#dce6ef"/>
+<text x="262" y="131" text-anchor="middle" font-size="13" font-weight="400" fill="#41596f">10</text>
+<rect x="352.000" y="136" width="1.000" height="237" fill="#dce6ef"/>
+<text x="352" y="131" text-anchor="middle" font-size="13" font-weight="400" fill="#41596f">20</text>
+<rect x="442.000" y="136" width="1.000" height="237" fill="#dce6ef"/>
+<text x="442" y="131" text-anchor="middle" font-size="13" font-weight="400" fill="#41596f">30</text>
+<rect x="532.000" y="136" width="1.000" height="237" fill="#dce6ef"/>
+<text x="532" y="131" text-anchor="middle" font-size="13" font-weight="400" fill="#41596f">40</text>
+<rect x="622.000" y="136" width="1.000" height="237" fill="#dce6ef"/>
+<text x="622" y="131" text-anchor="middle" font-size="13" font-weight="400" fill="#41596f">50</text>
+<rect x="712.000" y="136" width="1.000" height="237" fill="#dce6ef"/>
+<text x="712" y="131" text-anchor="middle" font-size="13" font-weight="400" fill="#41596f">60</text>
+<text x="32" y="172" text-anchor="start" font-size="16" font-weight="700" fill="#182f48">2 ranks</text>
+<text x="157" y="172" text-anchor="end" font-size="15" font-weight="400" fill="#41596f">Before</text>
+<rect x="172.000" y="152" width="145.104" height="29" fill="#567691"/>
+<rect x="317.104" y="152" width="136.987" height="29" fill="#007f72"/>
+<text x="464" y="172" text-anchor="start" font-size="14" font-weight="400" fill="#182f48">31.34 MB</text>
+<text x="925" y="172" text-anchor="end" font-size="18" font-weight="700" fill="#182f48">48.6%</text>
+<text x="157" y="220" text-anchor="end" font-size="15" font-weight="400" fill="#41596f">After</text>
+<rect x="172.000" y="200" width="145.104" height="29" fill="#567691"/>
+<rect x="317.104" y="200" width="8.847" height="29" fill="#007f72"/>
+<text x="336" y="220" text-anchor="start" font-size="14" font-weight="400" fill="#182f48">17.11 MB</text>
+<text x="925" y="220" text-anchor="end" font-size="18" font-weight="700" fill="#182f48">5.7%</text>
+<text x="32" y="292" text-anchor="start" font-size="16" font-weight="700" fill="#182f48">4 ranks</text>
+<text x="157" y="292" text-anchor="end" font-size="15" font-weight="400" fill="#41596f">Before</text>
+<rect x="172.000" y="272" width="257.567" height="29" fill="#567691"/>
+<rect x="429.567" y="272" width="273.973" height="29" fill="#007f72"/>
+<text x="714" y="292" text-anchor="start" font-size="14" font-weight="400" fill="#182f48">59.06 MB</text>
+<text x="925" y="292" text-anchor="end" font-size="18" font-weight="700" fill="#182f48">51.5%</text>
+<text x="157" y="340" text-anchor="end" font-size="15" font-weight="400" fill="#41596f">After</text>
+<rect x="172.000" y="320" width="257.567" height="29" fill="#567691"/>
+<rect x="429.567" y="320" width="30.671" height="29" fill="#007f72"/>
+<text x="470" y="340" text-anchor="start" font-size="14" font-weight="400" fill="#182f48">32.03 MB</text>
+<text x="925" y="340" text-anchor="end" font-size="18" font-weight="700" fill="#182f48">10.6%</text>
+<text x="32" y="399" text-anchor="start" font-size="15" font-weight="400" fill="#182f48">After the change, each rank settles independent local pairs before exchanging offers across its boundary.</text>
+<text x="32" y="426" text-anchor="start" font-size="14" font-weight="400" fill="#41596f">Outgoing payload across ranks, in decimal MB. Excludes reductions, protocol overhead and checkpoint I/O.</text>
+</g></svg>

@@ -61,7 +61,7 @@ def read(key, record, seed):
     return files
 
 
-def measure(key, record, files, cells):
+def measure(key, record, files, cells, seed=None):
     resumed = key == "resume8"
     n = int(key[-1])
     state, sources, holes, births = v.audit(files, n, cells, 1.e-12, 0.01, 0.010101,
@@ -69,6 +69,7 @@ def measure(key, record, files, cells):
                                             wind=(0.25, 1.e8))
     require(state["steps"] == 2 and state["stars"] == 2*cells and sources[0]["stars"] == cells,
             "step and star counts")
+    v.check_history(files, births, cells, 2, seed)
     winds = v.ledger(files, state, sources, 1.e8, cells)
     steps = [2] if resumed else [1, 2]
     bins = v.clock(record, steps, cells)
@@ -107,8 +108,9 @@ def report(small):
         data = read(key, record, original["seed2"])
         if data is None:
             continue
+        seed = original["seed2"] if key == "resume8" else None
         cells = 32768 if key in box.LARGE else 4096
-        states[key], histories[key] = measure(key, record, data, cells)
+        states[key], histories[key] = measure(key, record, data, cells, seed)
     first_births = [b for b in histories["resume8"][2] if b["step"] == 1]
     require(first_births == [b for b in tables[2] if b["step"] == 1], "seed births")
     states["resume8"]["bins"] = v.clock(prior["seed2"], [1]) + states["resume8"]["bins"]

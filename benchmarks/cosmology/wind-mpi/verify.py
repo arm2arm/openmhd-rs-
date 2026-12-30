@@ -178,6 +178,18 @@ def report():
     return analyze(controls(), *receipts(), local_first=False)
 
 
+def check_history(files, births, cells, steps, seed=None):
+    for step in range(1, steps + 1):
+        parents = sorted(b["parent"] for b in births if b["step"] == step)
+        require(parents == list(range(cells)), f"one birth per cell at step {step}")
+    samples = [int(line.split(b"\t")[1]) for line in files["history.tsv"].splitlines()]
+    require(samples == ([0, 1, 2] if seed else [0, steps]), "box history samples")
+    if seed is not None:
+        for name, old in seed.items():
+            if name.endswith(".tsv"):
+                require(files[name].startswith(old), "rewritten prefix " + name)
+
+
 def analyze(tests, files, runs, local_first):
     result = {}
     histories = {}
@@ -189,6 +201,7 @@ def analyze(tests, files, runs, local_first):
         state, source, holes, births = audit(data, ranks, 4096, 1.e-12, 0.01, end, sink=True, dense=True,
                                             particle_eta=float(case.ETA), wind=(0.25, loading))
         steps = [1] if key == "seed2" else ([2] if key == "resume3" else [1, 2])
+        check_history(data, births, 4096, steps[-1], files["seed2"] if key == "resume3" else None)
         clocks[key] = clock(runs[key], steps)
         require(state["steps"] == steps[-1] and state["stars"] == 4096 * state["steps"], "fixture size")
         expected = loading == 1e8 and (not local_first or ranks > 1)

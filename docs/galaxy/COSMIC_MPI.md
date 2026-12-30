@@ -124,8 +124,15 @@ Only rank zero appends global `sources.tsv`, `history.tsv` and optional
 `holes.tsv`. Gas totals exclude ghost copies. Each writer appends local
 births to `births-rank-NNNNNN.tsv`. Read **all** birth files, including
 those of earlier layouts, and sort by step and ID. Histories append
-independently of checkpoint publication. If rolling a job back to an
-earlier boundary, restore the matching histories too.
+independently of checkpoint publication. Before appending, the
+[restart check](../../benchmarks/cosmology/resume-audit/README.md)
+compares the global tables with the saved endpoint and routes each
+old birth record to its current owner to check the immutable fields.
+It includes shards from ranks outside the new team. A partial write,
+newer history or duplicate birth stops the job before append. Restore
+the matching histories and checkpoint together. This check assumes one
+writer group on shared storage. It cannot reconstruct old positions,
+velocities or all intermediate values.
 
 ## Paired stellar winds
 
