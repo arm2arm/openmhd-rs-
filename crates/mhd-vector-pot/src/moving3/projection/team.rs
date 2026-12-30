@@ -1,10 +1,9 @@
 //! One projection solve with the lattice preconditioner, shared by peers.
 //!
-//! Every process holds the same right-hand side, and the complete matrix or
-//! at least the rows and columns of its own cells ([`divided`]). The solve
-//! splits the cells into whole lattice planes, one contiguous range per
-//! process, and returns the complete increment everywhere. Without peers the
-//! same code owns all planes.
+//! Each process holds at least the rows and columns of its own cells
+//! ([`divided`]). The solve splits the cells into whole lattice planes.
+//! The default path accepts and returns complete fields. [`owned`] accepts
+//! and returns only the local plane cut. Without peers one rank owns all planes.
 //!
 //! Results do not depend on the number of processes or threads. Rows are
 //! grouped in blocks that never cross a plane, block sums are added in block
@@ -19,6 +18,36 @@ use parallel::peers::{self, Peers};
 use parallel::profile::{active, capacity, metric, stage};
 use std::ops::Range;
 use std::sync::{Mutex, OnceLock};
+
+mod owned;
+mod split;
+use owned::Compact;
+pub(in crate::moving3) use owned::OwnedStage;
+
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Schedule {
+    Reference,
+    Split,
+    Overlap,
+    Owned,
+}
+
+impl Schedule {
+    fn selected() -> Self {
+        // One executable per comparison. Never switch collective protocols
+        // from a process-local runtime environment variable.
+        match option_env!("OPENMHD_PROJECTION_ROWS") {
+            None | Some("reference") => Self::Reference,
+            Some("split") => Self::Split,
+            Some("overlap") => Self::Overlap,
+            Some(_) => panic!("unknown OPENMHD_PROJECTION_ROWS build setting"),
+        }
+    }
+
+    fn split(self) -> bool {
+        matches!(self, Self::Split | Self::Overlap)
+    }
+}
 
 /// Built by the first solve and shared by all solves with these rows. `None`
 /// inside means that the cells are no cube.
@@ -73,17 +102,58 @@ fn within(list: &[u32], range: &Range<usize>) -> Range<usize> {
     at(range.start)..at(range.end)
 }
 
+/// Validate the complete, increasing subscription list of every remote
+/// block before it can determine a receive length or a merge slot.
+fn subscriptions(mut message: &[f64], blocks: &mut [Vec<u32>], own: &Range<usize>) -> Option<()> {
+    for block in blocks {
+        let (&length, tail) = message.split_first()?;
+        let n = length as usize;
+        if length != n as f64 || n > own.len() {
+            return None;
+        }
+        let (part, tail) = tail.split_at_checked(n)?;
+        if !part.is_sorted_by(|a, b| a < b)
+            || !part
+                .iter()
+                .all(|&x| x == f64::from(x as u32) && own.contains(&(x as usize)))
+        {
+            return None;
+        }
+        *block = part.iter().map(|&x| x as u32).collect();
+        message = tail;
+    }
+    message.is_empty().then_some(())
+}
+
 struct Workspace<T> {
-    /// All cells. Only owned and imported entries are current.
+    /// Global ordinal layout in the reference, owned plus ghosts in the owner solve.
     x: Vec<T>,
     private: Vec<Private<T>>,
+    curls: Vec<Vec<T>>,
 }
 
 impl<T: Triple> Workspace<T> {
-    fn new(cells: usize, blocks: &[Block]) -> Mutex<Self> {
+    fn new(cells: usize, blocks: &[Block], schedule: Schedule) -> Mutex<Self> {
         Mutex::new(Self {
             x: vec![T::default(); cells],
-            private: blocks.iter().map(Block::private).collect(),
+            private: blocks
+                .iter()
+                .map(|b| {
+                    if schedule.split() {
+                        b.sums_only()
+                    } else {
+                        b.private()
+                    }
+                })
+                .collect(),
+            curls: if schedule.split() {
+                blocks
+                    .iter()
+                    .map(|b| vec![T::default(); b.rows().len()])
+                    .collect()
+            } else {
+                Vec::new()
+            },
         })
     }
 }
@@ -97,19 +167,27 @@ struct LightBlocks {
 
 impl LightBlocks {
     /// `None` if the diagonal is out of range, for every process alike.
-    fn new(screen: &ScreenedCurl, blocks: &[Block]) -> Option<Self> {
+    fn new(
+        screen: &ScreenedCurl,
+        blocks: &[Block],
+        length: usize,
+        schedule: Schedule,
+    ) -> Option<Self> {
         let unit = Light::unit(screen)?;
         Some(Self {
             unit,
             blocks: parallel::map_indexed(blocks.len(), NonZeroUsize::MIN, |k| {
                 Light::new(&blocks[k], &screen.volumes, unit)
             }),
-            workspace: Workspace::new(screen.rows.len(), blocks),
+            workspace: Workspace::new(length, blocks, schedule),
         })
     }
 }
 
 pub(super) struct Share {
+    schedule: Schedule,
+    plans: Vec<divided::Rows>,
+    compact: Option<Compact>,
     rank: usize,
     size: usize,
     cells: Vec<Range<usize>>,
@@ -134,7 +212,7 @@ pub(super) struct Share {
 }
 
 impl Share {
-    fn new(screen: &ScreenedCurl, peers: Option<&dyn Peers>) -> Option<Self> {
+    fn new(screen: &ScreenedCurl, peers: Option<&dyn Peers>, schedule: Schedule) -> Option<Self> {
         let _setup = stage("projection_setup");
         let (rank, size) = peers.map_or((0, 1), |p| (p.rank(), p.size()));
         let count = screen.rows.len();
@@ -169,15 +247,22 @@ impl Share {
                     .collect()
             };
             let sent = parallel::map_indexed(size, NonZeroUsize::MIN, send);
-            let found = peers::exchange_sized(peers?, sent).ok()?;
-            for (r, message) in found.iter().enumerate().filter(|&(r, _)| r != rank) {
-                let mut rest = message.as_slice();
-                for b in owner_blocks(r) {
-                    let (length, tail) = rest.split_first()?;
-                    let (part, tail) = tail.split_at_checked(*length as usize)?;
-                    lists[b] = part.iter().map(|&j| j as u32).collect();
-                    rest = tail;
-                }
+            let valid = peers::exchange_sized(peers?, sent).is_ok_and(|found| {
+                found.len() == size
+                    && found.iter().enumerate().all(|(r, message)| {
+                        if r == rank {
+                            return message.is_empty();
+                        }
+                        subscriptions(message, &mut lists[owner_blocks(r)], &own).is_some()
+                    })
+            });
+            // No rank starts the lattice exchange after a rejected plan.
+            let accepted = match schedule {
+                Schedule::Reference => valid,
+                _ => peers::agree(valid),
+            };
+            if !accepted {
+                return None;
             }
         }
         let union = |blocks: Range<usize>, wanted: &Range<usize>| -> Vec<u32> {
@@ -206,7 +291,7 @@ impl Share {
             slots.filter(|(_, s)| !s.is_empty()).collect()
         });
         let (exports, imports, foreign) = (
-            exports.collect(),
+            exports.collect::<Vec<_>>(),
             imports.collect::<Vec<_>>(),
             foreign.collect(),
         );
@@ -232,13 +317,46 @@ impl Share {
             merge.extend(list);
             merge_ends.push(merge.len());
         }
+        let compact = (schedule == Schedule::Owned)
+            .then(|| Compact::new(screen, own.clone(), &cells, &imports));
+        let length = compact.as_ref().map_or(count, |c| c.forward.len());
         let blocks = parallel::map_indexed(mine.len(), NonZeroUsize::MIN, |k| {
             let b = mine.start + k;
-            Block::new(&screen.rows, bounds[b].clone(), lists[b].clone())
+            let mut block = Block::new(&screen.rows, bounds[b].clone(), lists[b].clone());
+            if let Some(c) = &compact {
+                block.remap(|i| c.forward.slot(i));
+            }
+            block
         });
+        let plans = if schedule.split() {
+            parallel::map_indexed(blocks.len(), NonZeroUsize::MIN, |b| {
+                screen.row_plan(blocks[b].rows(), &own)
+            })
+        } else {
+            Vec::new()
+        };
         if active() {
             let _inventory = stage("inventory");
             metric("projection_owned", own.len());
+            metric("local.imports", imports.iter().map(capacity).sum());
+            metric("local.exports", exports.iter().map(capacity).sum());
+            if schedule.split() {
+                metric(
+                    "projection_interior",
+                    plans.iter().map(|plan| plan.interior.len()).sum(),
+                );
+                metric(
+                    "projection_boundary",
+                    plans.iter().map(|plan| plan.boundary.len()).sum(),
+                );
+                metric(
+                    "local.row_plans",
+                    plans
+                        .iter()
+                        .map(|plan| capacity(&plan.interior) + capacity(&plan.boundary))
+                        .sum(),
+                );
+            }
             metric("projection_ghosts", imports.iter().map(Vec::len).sum());
             metric(
                 "nonzeros",
@@ -268,11 +386,14 @@ impl Share {
             );
         }
         Some(Self {
+            schedule,
+            plans,
             rank,
             size,
             owned: own.collect(),
-            workspace: Workspace::new(count, &blocks),
-            light: LightBlocks::new(screen, &blocks),
+            compact,
+            workspace: Workspace::new(length, &blocks, schedule),
+            light: LightBlocks::new(screen, &blocks, length, schedule),
             blocks,
             block_counts: (0..size).map(|r| owner_blocks(r).len()).collect(),
             exports,
@@ -303,6 +424,10 @@ impl<'a> Team<'a> {
     /// `None` if this operator has no cubic lattice of cells, holds only a
     /// part of the matrix or has the direct Fourier solve.
     pub(super) fn new(screen: &'a ScreenedCurl) -> Option<Self> {
+        Self::with_schedule(screen, Schedule::selected())
+    }
+
+    fn with_schedule(screen: &'a ScreenedCurl, schedule: Schedule) -> Option<Self> {
         if screen.restricted.is_some() || screen.pending.is_some() || screen.periodic.is_some() {
             return None;
         }
@@ -312,12 +437,18 @@ impl<'a> Team<'a> {
         if screen.divided.is_some() && screen.divided != own() {
             return None; // Another team divided this matrix.
         }
-        let build = || Share::new(screen, peers.as_deref()).map(Arc::new);
-        let kept = Arc::clone(screen.team.get_or_init(build).as_ref()?);
-        let share = if (kept.rank, kept.size) == (rank, size) {
-            kept
-        } else {
+        let build = || Share::new(screen, peers.as_deref(), schedule).map(Arc::new);
+        // A new trial can reuse the same screen. Do not retain experimental
+        // subscriptions across calls, even if the plane cut still matches.
+        let share = if schedule != Schedule::Reference {
             build()?
+        } else {
+            let kept = Arc::clone(screen.team.get_or_init(build).as_ref()?);
+            if (kept.rank, kept.size) == (rank, size) {
+                kept
+            } else {
+                build()?
+            }
         };
         Some(Self {
             screen,
@@ -340,7 +471,7 @@ impl<'a> Team<'a> {
         let own = self.share.cells[self.share.rank].clone();
         peers::timed(self.peers.as_deref(), "solve", || {
             let (part, report) = self.correction(&defect[own], interval)?;
-            Ok((self.gather(&part)?, report))
+            Ok((self.gather(&part, true)?, report))
         })
     }
 
@@ -355,7 +486,10 @@ impl<'a> Team<'a> {
         peers::timed(self.peers.as_deref(), "solve", || {
             let (parts, report) =
                 self.parts(&defect[own.clone()], interval, Some((earlier, own)))?;
-            Ok(([self.gather(&parts[0])?, self.gather(&parts[1])?], report))
+            Ok((
+                [self.gather(&parts[0], true)?, self.gather(&parts[1], true)?],
+                report,
+            ))
         })
     }
 
@@ -367,7 +501,7 @@ impl<'a> Team<'a> {
 
     /// Cᵀ V C for the own cells. `start` gives the input of an own cell, `run`
     /// the part of one block, and `finish` the output from the column sums.
-    fn normal<T: Triple>(
+    fn normal<T: split::Product>(
         &self,
         workspace: &Mutex<Workspace<T>>,
         kernel: &'static str,
@@ -381,44 +515,99 @@ impl<'a> Team<'a> {
         let own = share.cells[share.rank].clone();
         // Every product overwrites the current values, also after a panic.
         let mut guard = workspace.lock().unwrap_or_else(|e| e.into_inner());
-        let Workspace { x, private } = &mut *guard;
+        let Workspace { x, private, curls } = &mut *guard;
+        let base = if share.compact.is_some() {
+            0
+        } else {
+            own.start
+        };
+        parallel::fill_indexed(&mut x[base..base + own.len()], VECTOR_GRAIN, start);
         metric(
-            if kernel == "halo" {
+            if share.compact.is_some() {
+                if kernel == "halo" {
+                    "local.product_double"
+                } else {
+                    "local.product_single"
+                }
+            } else if kernel == "halo" {
                 "full.product_double"
             } else {
                 "full.product_single"
             },
             capacity(x),
         );
-        parallel::fill_indexed(&mut x[own.clone()], VECTOR_GRAIN, start);
+        if active() && share.schedule.split() {
+            metric(
+                if kernel == "halo" {
+                    "local.curls_double"
+                } else {
+                    "local.curls_single"
+                },
+                curls.iter().map(capacity).sum(),
+            );
+        }
         if share.size > 1 {
             let _packing = stage("halo_pack");
             let sent = parallel::map_indexed(share.size, NonZeroUsize::MIN, |r| {
-                T::write(share.exports[r].iter().map(|&j| x[j as usize]))
+                T::write(
+                    share.exports[r]
+                        .iter()
+                        .map(|&j| x[base + (j as usize - own.start)]),
+                )
             });
             let counts: Vec<_> = share.imports.iter().map(|l| T::words(l.len())).collect();
-            let found = self.swap(kernel, sent, &counts)?;
+            // Both split builds pay the same posting handoff. Only the
+            // location of the independent pass changes.
+            let found = if share.schedule.split() {
+                let peers = self.peers.as_deref().expect("multi-rank team");
+                peers::timed(Some(peers), kernel, || {
+                    peers.exchange_during(sent, &counts, &mut || {
+                        if share.schedule == Schedule::Overlap {
+                            self.curls(x, curls, true);
+                        }
+                    })
+                })?
+            } else {
+                self.swap(kernel, sent, &counts)?
+            };
             let _unpack = stage("halo_unpack");
-            // The cells of the processes follow each other.
-            let (mut rest, mut parts) = (&mut x[..], Vec::with_capacity(share.size));
-            for (r, cells) in share.cells.iter().enumerate() {
-                let (part, more) = rest.split_at_mut(cells.len());
-                rest = more;
-                if !share.imports[r].is_empty() {
-                    parts.push((r, part));
+            if let Some(c) = &share.compact {
+                c.forward.unpack(&mut x[own.len()..], &found);
+            } else {
+                // The cells of the processes follow each other.
+                let (mut rest, mut parts) = (&mut x[..], Vec::with_capacity(share.size));
+                for (r, cells) in share.cells.iter().enumerate() {
+                    let (part, more) = rest.split_at_mut(cells.len());
+                    rest = more;
+                    if !share.imports[r].is_empty() {
+                        parts.push((r, part));
+                    }
                 }
+                parallel::update_indexed(&mut parts, NonZeroUsize::MIN, |_, (r, part)| {
+                    for (at, &j) in share.imports[*r].iter().enumerate() {
+                        part[j as usize - share.cells[*r].start] = T::read(&found[*r], at);
+                    }
+                });
             }
-            parallel::update_indexed(&mut parts, NonZeroUsize::MIN, |_, (r, part)| {
-                for (at, &j) in share.imports[*r].iter().enumerate() {
-                    part[j as usize - share.cells[*r].start] = T::read(&found[*r], at);
-                }
-            });
         }
         let x: &[T] = x;
-        parallel::update_indexed(private, NonZeroUsize::MIN, |k, part| run(k, x, part));
+        if share.schedule.split() {
+            if share.schedule == Schedule::Split || share.size == 1 {
+                let _local = stage("interior_curl");
+                self.curls(x, curls, true);
+            }
+            {
+                let _remote = stage("boundary_curl");
+                self.curls(x, curls, false);
+            }
+            let _scatter = stage("block_transpose");
+            self.transpose(curls, private);
+        } else {
+            parallel::update_indexed(private, NonZeroUsize::MIN, |k, part| run(k, x, part));
+        }
         let private: &[Private<T>] = private;
         let returned = if share.size > 1 {
-            let _packing = stage("halo_pack");
+            let _packing = stage("partial_pack");
             let sent = parallel::map_indexed(share.size, NonZeroUsize::MIN, |r| {
                 let list = &share.foreign[r];
                 let mut sums = Vec::with_capacity(list.iter().map(|(_, s)| s.len()).sum());
@@ -428,10 +617,16 @@ impl<'a> Team<'a> {
                 T::write(sums.into_iter())
             });
             let counts: Vec<_> = share.returned.iter().map(|&n| T::words(n)).collect();
-            self.swap(kernel, sent, &counts)?
+            let label = match (active(), kernel) {
+                (false, _) => kernel,
+                (true, "halo") => "partial_columns",
+                _ => "light_partial_columns",
+            };
+            self.swap(label, sent, &counts)?
         } else {
             Vec::new()
         };
+        let _merge = stage("partial_merge");
         parallel::fill_indexed(out, CELL_GRAIN, |k| {
             let begin = k.checked_sub(1).map_or(0, |i| share.merge_ends[i]);
             let parts = &share.merge[begin..share.merge_ends[k]];
@@ -463,21 +658,34 @@ impl<'a> Team<'a> {
     }
 
     /// Values of all processes in the order of their ranks.
-    fn collect(&self, own: Vec<f64>, counts: &[usize]) -> Result<Vec<f64>> {
+    fn collect(&self, own: Vec<f64>, counts: &[usize], label: &'static str) -> Result<Vec<f64>> {
         let Some(peers) = &self.peers else {
             return Ok(own);
         };
         let mut expected = counts.to_vec();
         expected[self.share.rank] = 0;
         Ok(peers::timed(Some(&**peers), "sums", || {
+            let _context = (label != "sums").then(|| stage(label));
             peers.gather(own, &expected)
         })?)
     }
 
-    fn gather(&self, part: &[Vec3]) -> Result<Vec<Vec3>> {
+    fn gather(&self, part: &[Vec3], correction: bool) -> Result<Vec<Vec3>> {
         let counts: Vec<_> = self.share.cells.iter().map(|c| 3 * c.len()).collect();
-        let _gather = stage("vector_gather");
-        let all = self.collect(part.as_flattened().to_vec(), &counts)?;
+        let _gather = stage(if correction {
+            "correction_copy"
+        } else {
+            "factor_copy"
+        });
+        let all = self.collect(
+            part.as_flattened().to_vec(),
+            &counts,
+            if correction {
+                "correction_gather"
+            } else {
+                "vector_gather"
+            },
+        )?;
         metric("tmp.full.gather_vector", capacity(&all));
         Ok(all
             .as_chunks::<3>()
@@ -491,6 +699,9 @@ impl<'a> Team<'a> {
 impl Normal for Team<'_> {
     fn screen(&self) -> &ScreenedCurl {
         self.screen
+    }
+    fn strict_residual(&self) -> bool {
+        self.share.schedule != Schedule::Reference || self.screen.require_true_residual
     }
     fn owners(&self) -> Option<&[usize]> {
         Some(&self.share.owned)
@@ -508,14 +719,18 @@ impl Normal for Team<'_> {
             pairs.map(|(a, b)| inner(&a[rows.clone()], &b[rows.clone()]))
         });
         let counts: Vec<_> = self.share.block_counts.iter().map(|n| N * n).collect();
-        let sums = self.collect(own.into_flattened(), &counts)?;
-        Ok(std::array::from_fn(|k| {
-            sums.iter().skip(k).step_by(N).sum()
-        }))
+        let sums = self.collect(own.into_flattened(), &counts, "sums")?;
+        let totals = std::array::from_fn(|k| sums.iter().skip(k).step_by(N).sum());
+        #[cfg(test)]
+        parity::observe(&totals);
+        Ok(totals)
     }
     fn direct(&self, x: &[Vec3]) -> Result<Vec<Vec3>> {
         let _direct = stage("operator_direct");
-        let (all, ids) = (self.gather(x)?, &self.share.owned);
+        if let Some(c) = &self.share.compact {
+            return self.sparse_action(x, &c.forward, &self.share.exports, false);
+        }
+        let (all, ids) = (self.gather(x, false)?, &self.share.owned);
         Ok(parallel::map_indexed(ids.len(), CELL_GRAIN, |k| {
             self.screen.curl_row(&all, ids[k])
         }))
@@ -526,7 +741,10 @@ impl Normal for Team<'_> {
         let weighted = parallel::map_indexed(ids.len(), CELL_GRAIN, |k| {
             x[k].map(|b| self.screen.volumes[ids[k]] * b)
         });
-        let all = self.gather(&weighted)?;
+        if let Some(c) = &self.share.compact {
+            return self.sparse_action(&weighted, &c.adjoint, &c.adjoint_exports, true);
+        }
+        let all = self.gather(&weighted, false)?;
         Ok(parallel::map_indexed(ids.len(), CELL_GRAIN, |k| {
             self.screen.dual_column(&all, ids[k])
         }))
@@ -568,7 +786,11 @@ impl Normal for Team<'_> {
         Ok(true)
     }
     fn check(&self, valid: bool) -> Result<bool> {
-        let all = self.collect(vec![f64::from(u8::from(valid))], &vec![1; self.share.size])?;
+        let all = self.collect(
+            vec![f64::from(u8::from(valid))],
+            &vec![1; self.share.size],
+            "projection_check",
+        )?;
         Ok(all.into_iter().all(|v| v == 1.))
     }
     fn precondition_into(&self, x: &[Vec3], size: f64, output: &mut [Vec3]) -> Result<()> {
@@ -588,6 +810,8 @@ impl Normal for Team<'_> {
 /// Blocks of one scalar product per task.
 const PRODUCT_GRAIN: NonZeroUsize = NonZeroUsize::new(8).unwrap();
 
+#[cfg(test)]
+mod parity;
 #[cfg(test)]
 mod tests {
     use super::*;

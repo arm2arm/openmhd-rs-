@@ -122,6 +122,14 @@ impl Light {
         }
     }
 
+    pub(super) fn entry(&self, i: usize) -> (usize, Single) {
+        let slot = match &self.slots {
+            Slots::Short(s) => usize::from(s[i]),
+            Slots::Long(s) => s[i] as usize,
+        };
+        (slot, padded(self.weights[i]))
+    }
+
     /// The part of the scaled Cᵀ V C x from these rows.
     pub(super) fn apply(&self, block: &Block, x: &[Single], private: &mut Private<Single>) {
         let (input, sums) = private.start(block, x);
@@ -174,12 +182,12 @@ fn padded([x, y, z]: [f32; 3]) -> Single {
     [x, y, z, 0.]
 }
 #[inline(always)]
-fn plus(a: Single, b: Single) -> Single {
+pub(super) fn plus(a: Single, b: Single) -> Single {
     std::array::from_fn(|k| a[k] + b[k])
 }
 /// The cross product. The compiler keeps the four lanes in one register.
 #[inline(always)]
-fn turn(a: Single, b: Single) -> Single {
+pub(super) fn turn(a: Single, b: Single) -> Single {
     let next = |v: Single| [v[1], v[2], v[0], v[3]];
     let last = |v: Single| [v[2], v[0], v[1], v[3]];
     let (a1, a2, b1, b2) = (next(a), last(a), next(b), last(b));
