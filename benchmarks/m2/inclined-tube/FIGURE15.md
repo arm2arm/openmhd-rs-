@@ -160,3 +160,11 @@ switching the incoming state from Local to Drift changed that rate
 by +0.006939 per crossing, averaged over both predictors. Switching
 the predictor changed it by −0.000014. The measurements cover
 one forward interval and leave Figure 15 agreement open.
+
+The [paired intermediate states](recovery/reversal/README.md)
+locate Local's first reversal at t = 12/1024. The fine minus coarse
+axial separation was still +0.497 millionths after the face
+contribution and fell to −1.637 millionths after curl projection.
+Changing only the incoming magnetic history affected the rim most.
+Changing only the current face rule affected the exterior most.
+The printed curves are clipped at this time.

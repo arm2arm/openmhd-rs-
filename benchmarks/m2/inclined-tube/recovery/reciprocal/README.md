@@ -97,16 +97,14 @@ of the shifted seed.
 | Local | −0.471682 | −0.343245 | +0.07739 | +0.09736 |
 | Jump | −0.487333 | −0.354422 | +0.07071 | +0.08837 |
 
-## Next comparison
+## When the earlier reversal develops
 
-The [earlier Local history](../phase/README.md#when-the-difference-appears)
-first reversed its axial ordering at t = 12/1024. Save matched
-Drift and Local states immediately before and after that time.
-Test whether switching the incoming state there changes the
-signed face target or its projection first. Keep both screened
-passes and record the per-cell axial changes on the same cells.
-This would distinguish a change already present in the incoming
-magnetic structure from one triggered by the current face rule.
+The [intermediate states](../reversal/README.md) now bracket the
+first Local reversal in the [earlier history](../phase/README.md#when-the-difference-appears)
+at t = 12/1024. The face target leaves the fine grid ahead. The
+orthogonal curl projection reverses the order. The incoming state
+accounts for most of the response at the rim, while changing the
+current face rule has its largest effect in the exterior.
 
 ## What changed in each comparison
 
