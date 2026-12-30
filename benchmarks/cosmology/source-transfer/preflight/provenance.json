@@ -1,0 +1,104 @@
+{
+  "revision": "0105de14ba620601fec5f891bbbe0913d8df81a1",
+  "runs": {
+    "batch_is_atomic": {
+      "archived_sha256": "828b4e4c7dfc0635c1aef5c03e338b9b3c83a89b9e2fb9ebbeb976125d8b409c",
+      "args": [
+        "python3",
+        "-B",
+        "test_transfer.py",
+        "Transfers.test_batch_is_atomic",
+        "-v"
+      ],
+      "command_sha256": "303806a7426532632b15cdb41a79912ce90c8294e6cac41f5b14d27241268eae",
+      "cpu": 1,
+      "end": "Tue Dec 29 11:58:45 PM UTC 2026",
+      "group": "isopy1",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check.py": "38b47fbb17cca1654b7b462b122d417b3e9b4779e000ed38c3902439cc9a0f31",
+        "test_transfer.py": "6796328dee76d1a2be10e18c9f044b36eb082e2906519507537c9df89977b439",
+        "transfer.py": "551e76bb8b3eee92cad46384662d4f3a8a1172811446cefc587ff27fac71fbe2"
+      },
+      "memory": "2Gi",
+      "name": "c3d29-isopy1-batch-is-atomic.1",
+      "output_sha256": "828b4e4c7dfc0635c1aef5c03e338b9b3c83a89b9e2fb9ebbeb976125d8b409c",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Tue Dec 29 11:58:45 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "jump_includes_new_pairs": {
+      "archived_sha256": "6392897635f00253906b7b88c3c82e235c13401400e89a687bf6865763187e85",
+      "args": [
+        "python3",
+        "-B",
+        "test_transfer.py",
+        "Transfers.test_jump_includes_new_pairs",
+        "-v"
+      ],
+      "command_sha256": "3473714fc2c54833db233c2e4d72afbb150b4b02bb27e440a450d028a8fe6239",
+      "cpu": 1,
+      "end": "Tue Dec 29 11:58:43 PM UTC 2026",
+      "group": "isopy1",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check.py": "38b47fbb17cca1654b7b462b122d417b3e9b4779e000ed38c3902439cc9a0f31",
+        "test_transfer.py": "6796328dee76d1a2be10e18c9f044b36eb082e2906519507537c9df89977b439",
+        "transfer.py": "551e76bb8b3eee92cad46384662d4f3a8a1172811446cefc587ff27fac71fbe2"
+      },
+      "memory": "2Gi",
+      "name": "c3d29-isopy1-jump-includes-new-pairs.1",
+      "output_sha256": "6392897635f00253906b7b88c3c82e235c13401400e89a687bf6865763187e85",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Tue Dec 29 11:58:42 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "restart_rejects_damage": {
+      "archived_sha256": "f22a0d0dcb4dfe27bd704a9c31a96167c570e4de3a6870548c2bd2363613f574",
+      "args": [
+        "python3",
+        "-B",
+        "test_transfer.py",
+        "Transfers.test_restart_rejects_damage",
+        "-v"
+      ],
+      "command_sha256": "77f71613f0c4d4e520717a6fb3b9c15d69a9c6425ea1cdca3595e1090e160ae8",
+      "cpu": 1,
+      "end": "Tue Dec 29 11:58:46 PM UTC 2026",
+      "group": "isopy1",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check.py": "38b47fbb17cca1654b7b462b122d417b3e9b4779e000ed38c3902439cc9a0f31",
+        "test_transfer.py": "6796328dee76d1a2be10e18c9f044b36eb082e2906519507537c9df89977b439",
+        "transfer.py": "551e76bb8b3eee92cad46384662d4f3a8a1172811446cefc587ff27fac71fbe2"
+      },
+      "memory": "2Gi",
+      "name": "c3d29-isopy1-restart-rejects-damage.1",
+      "output_sha256": "f22a0d0dcb4dfe27bd704a9c31a96167c570e4de3a6870548c2bd2363613f574",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Tue Dec 29 11:58:46 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    }
+  }
+}

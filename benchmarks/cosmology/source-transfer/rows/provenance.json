@@ -1,0 +1,331 @@
+{
+  "binaries": {
+    "source-transfer": "f709236c009310c6a282a8550bc0ba3c3bf99a54a90e6fbd3fc3cf5ecf6f484a",
+    "source-transfer-tests": "6bc83a030194887b485081bf30d743df21c18aa6851c57c3ce5f81e472829328"
+  },
+  "build_job": "local-cross-musl",
+  "codegen_units": 16,
+  "lto": "off",
+  "profile": "release",
+  "revision": "f438d9db25ea3f3292b919f2f76e909f66b98015",
+  "runs": {
+    "bare1": {
+      "archived_sha256": "7a0ca9c0ab11cfcd11a8d647afc35e9251575d1b4b3ad187a1091395456913cd",
+      "args": [
+        "python3",
+        "-B",
+        "transfer.py",
+        "bare",
+        "1"
+      ],
+      "command_sha256": "b5350a44648f3e7c117580a29057323dca3f137008b5977ad4bcb7dfc7201bb7",
+      "cpu": 1,
+      "end": "Tue Dec 29 11:59:32 PM UTC 2026",
+      "group": "isoar1",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "f709236c009310c6a282a8550bc0ba3c3bf99a54a90e6fbd3fc3cf5ecf6f484a",
+        "transfer.py": "551e76bb8b3eee92cad46384662d4f3a8a1172811446cefc587ff27fac71fbe2"
+      },
+      "memory": "2Gi",
+      "name": "c3d29-isoar1-bare1.1",
+      "output_sha256": "e344eec63f0b87369206b7207e3607a201a0977dcf9c18e2448fa9af46f60721",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Tue Dec 29 11:59:32 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 3
+    },
+    "bare4": {
+      "archived_sha256": "20ae654f8da02753b88137231c27b246f7b14e82fa90ded56284aca1e2e5e619",
+      "args": [
+        "python3",
+        "-B",
+        "transfer.py",
+        "bare",
+        "4"
+      ],
+      "command_sha256": "3c5f7908b9a7fa2bbc053bf45b437520289407d481ea7827ac4aed66168c2ff1",
+      "cpu": 4,
+      "end": "Tue Dec 29 11:59:30 PM UTC 2026",
+      "group": "isoar4",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "f709236c009310c6a282a8550bc0ba3c3bf99a54a90e6fbd3fc3cf5ecf6f484a",
+        "transfer.py": "551e76bb8b3eee92cad46384662d4f3a8a1172811446cefc587ff27fac71fbe2"
+      },
+      "memory": "2Gi",
+      "name": "c3d29-isoar4-bare4.1",
+      "output_sha256": "37a5895c5c371993f687c68358ea3741f581875c963f1e09a50edad5f22b7513",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Tue Dec 29 11:59:30 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 3
+    },
+    "birth_keeps_magnetic_energy": {
+      "archived_sha256": "00a0b4963915e039a5c20ece65d49aa05d01ed79a0eecf3154e229bea4844a9b",
+      "args": [
+        "./solver",
+        "tests::birth_keeps_magnetic_energy",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "0b1223751e4fbd8528753eba501f4487dd20e7488223f7dbf108e14915475067",
+      "cpu": 1,
+      "end": "Tue Dec 29 11:56:26 PM UTC 2026",
+      "group": "isop1",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "6bc83a030194887b485081bf30d743df21c18aa6851c57c3ce5f81e472829328"
+      },
+      "memory": "2Gi",
+      "name": "c3d29-isop1-birth-keeps-magnetic-energy.1",
+      "output_sha256": "fad2fdc047e67a18fd653123d2de654cb25c3384a456ab9d16980b699c5861c0",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Tue Dec 29 11:56:26 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "dense1": {
+      "archived_sha256": "f7ac4353d6d6a04613878e8684e848ed844f52ad36c0a67af7d7edc8f8f7feae",
+      "args": [
+        "python3",
+        "-B",
+        "transfer.py",
+        "dense",
+        "1"
+      ],
+      "command_sha256": "96611ade7c16ef52e9c8d7bcd078ca099cba16acf0301c4bda9cad787103da39",
+      "cpu": 1,
+      "end": "Tue Dec 29 11:59:40 PM UTC 2026",
+      "group": "isoar1",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "f709236c009310c6a282a8550bc0ba3c3bf99a54a90e6fbd3fc3cf5ecf6f484a",
+        "transfer.py": "551e76bb8b3eee92cad46384662d4f3a8a1172811446cefc587ff27fac71fbe2"
+      },
+      "memory": "2Gi",
+      "name": "c3d29-isoar1-dense1.1",
+      "output_sha256": "2207ac402d650072f28aebe8dcfa0bb2295a1ffd9029976858144c902d83c1d0",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Tue Dec 29 11:59:40 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 3
+    },
+    "dense4": {
+      "archived_sha256": "d7e41ab60f33ca83c76fa2a7874de2894f4f59c64aeb08e5c53ae78d7635a139",
+      "args": [
+        "python3",
+        "-B",
+        "transfer.py",
+        "dense",
+        "4"
+      ],
+      "command_sha256": "6d8ef55f13a7b6765e6056c8420ae832a7cfcbc0987815856ce83e015c71f155",
+      "cpu": 4,
+      "end": "Tue Dec 29 11:59:29 PM UTC 2026",
+      "group": "isoar4",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "f709236c009310c6a282a8550bc0ba3c3bf99a54a90e6fbd3fc3cf5ecf6f484a",
+        "transfer.py": "551e76bb8b3eee92cad46384662d4f3a8a1172811446cefc587ff27fac71fbe2"
+      },
+      "memory": "2Gi",
+      "name": "c3d29-isoar4-dense4.1",
+      "output_sha256": "d65429bcbd86508fd51957a7ff4c944c6cea762217f632a299b5545ce0a777f1",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Tue Dec 29 11:59:28 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 3
+    },
+    "drift1": {
+      "archived_sha256": "1a08e1b6f9e9a495f3149aadefadb0b3dd999b8a81236db02fc76d4a3703e9a0",
+      "args": [
+        "python3",
+        "-B",
+        "transfer.py",
+        "drift",
+        "1"
+      ],
+      "command_sha256": "f829b1d1deda91ce0d81c377c28e05543699674ed384772bfd3e4f95c56a06cb",
+      "cpu": 1,
+      "end": "Tue Dec 29 11:59:38 PM UTC 2026",
+      "group": "isoar1",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "f709236c009310c6a282a8550bc0ba3c3bf99a54a90e6fbd3fc3cf5ecf6f484a",
+        "transfer.py": "551e76bb8b3eee92cad46384662d4f3a8a1172811446cefc587ff27fac71fbe2"
+      },
+      "memory": "2Gi",
+      "name": "c3d29-isoar1-drift1.1",
+      "output_sha256": "3308259dd799bd154a680b2a4fbdd8bf5f1ad7117455705de7a4f3ba34b4cc2c",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Tue Dec 29 11:59:38 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 3
+    },
+    "drift4": {
+      "archived_sha256": "5316fff3f814c5e010df3376eec107bd2b9daa8822cd5237093d303bb30bb000",
+      "args": [
+        "python3",
+        "-B",
+        "transfer.py",
+        "drift",
+        "4"
+      ],
+      "command_sha256": "90a3fe8bce375f5c05e04cd3c587338dc91c3b402e7740d5c3f55af1b12ee40a",
+      "cpu": 4,
+      "end": "Tue Dec 29 11:59:34 PM UTC 2026",
+      "group": "isoar4",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "f709236c009310c6a282a8550bc0ba3c3bf99a54a90e6fbd3fc3cf5ecf6f484a",
+        "transfer.py": "551e76bb8b3eee92cad46384662d4f3a8a1172811446cefc587ff27fac71fbe2"
+      },
+      "memory": "2Gi",
+      "name": "c3d29-isoar4-drift4.1",
+      "output_sha256": "daadaeaaf547da4c0de3f6ed3e7a00d3a01034688bd51dd17e75ef3af845d08e",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Tue Dec 29 11:59:34 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 3
+    },
+    "early1": {
+      "archived_sha256": "3df0fb455398a77461ade28aae84bb2c0304b6adf13c7a0bdec3ab4195163aae",
+      "args": [
+        "python3",
+        "-B",
+        "transfer.py",
+        "early",
+        "1"
+      ],
+      "command_sha256": "7a4d70aa001f0a7372ca99481b11a7b3a4eba8fd60f7627865036cd95bc3acdb",
+      "cpu": 1,
+      "end": "Tue Dec 29 11:59:43 PM UTC 2026",
+      "group": "isoar1",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "f709236c009310c6a282a8550bc0ba3c3bf99a54a90e6fbd3fc3cf5ecf6f484a",
+        "transfer.py": "551e76bb8b3eee92cad46384662d4f3a8a1172811446cefc587ff27fac71fbe2"
+      },
+      "memory": "2Gi",
+      "name": "c3d29-isoar1-early1.1",
+      "output_sha256": "84657e97bb2c1d97b39f727e6e16e164c565181119fcb9cb5740573d88cb8c09",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Tue Dec 29 11:59:42 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 3
+    },
+    "early4": {
+      "archived_sha256": "3d26c859f15f644ed7be69ebed332fd136fb7d0902dd55d733433f35e1c8cd16",
+      "args": [
+        "python3",
+        "-B",
+        "transfer.py",
+        "early",
+        "4"
+      ],
+      "command_sha256": "6e98addede22a2363d5f63081025953f94bcac47083c578f2d0b39ace634a218",
+      "cpu": 4,
+      "end": "Tue Dec 29 11:59:36 PM UTC 2026",
+      "group": "isoar4",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "f709236c009310c6a282a8550bc0ba3c3bf99a54a90e6fbd3fc3cf5ecf6f484a",
+        "transfer.py": "551e76bb8b3eee92cad46384662d4f3a8a1172811446cefc587ff27fac71fbe2"
+      },
+      "memory": "2Gi",
+      "name": "c3d29-isoar4-early4.1",
+      "output_sha256": "9843aa6d8825163b4364ed791fba28b430781f0542dc6c1daca39a2098d4fb1d",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Tue Dec 29 11:59:36 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 3
+    },
+    "rejects_invalid_owner_input": {
+      "archived_sha256": "4d33abe86160d05df2ced86f9ed7eb70eca771a250405c0bece901c221a328bd",
+      "args": [
+        "./solver",
+        "tests::rejects_invalid_owner_input",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "9798488727e3f336186937adbd7370a029d5e3cc170826fac34c496e23b5396f",
+      "cpu": 1,
+      "end": "Tue Dec 29 11:56:29 PM UTC 2026",
+      "group": "isop1",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "6bc83a030194887b485081bf30d743df21c18aa6851c57c3ce5f81e472829328"
+      },
+      "memory": "2Gi",
+      "name": "c3d29-isop1-rejects-invalid-owner-input.1",
+      "output_sha256": "1aca9a4d71bde70190d5f154eb88a8d06e7213098de036f7f2c9e6e18b27ba35",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Tue Dec 29 11:56:29 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    }
+  },
+  "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+  "source_tgz_sha256": "7a510a39156c028273baf9b9beb6371bce0f60526a1527c57a757f85a50cd809"
+}
