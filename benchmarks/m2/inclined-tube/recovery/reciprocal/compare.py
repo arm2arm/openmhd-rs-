@@ -98,7 +98,7 @@ def read(job, pair, n, j, b2, ref, digest, archive):
 def add_emf(data, text):
     b2 = data["initial_b2"]
     emf = rows(text, "EMF ")
-    require(tuple(s[0] for s in emf) == RULES, "EMF inventory")
+    require(tuple(s[0] for s in emf) == tuple(data["rules"]), "EMF inventory")
     for name, *tokens in emf:
         rule = data["rules"][name]
         values = numbers(tokens, 8)

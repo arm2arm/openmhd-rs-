@@ -2,6 +2,7 @@
 //! See benchmarks/m2/inclined-tube/recovery/{same-state,reciprocal}/PROTOCOL.md.
 use super::*;
 mod reversal;
+mod zones;
 
 struct Sample {
     sim: PeriodicMhd3,
@@ -114,13 +115,18 @@ impl Pairing {
     }
 }
 
+struct Regions<'a> {
+    cells: &'a [usize],
+    restore: Option<&'a [bool]>,
+}
+
 fn probe(
     s: AcceptedStages<'_>,
     gauge: &[Gauge],
     field: &[Vec3],
     op: &Symbol,
     pairing: Pairing,
-    regions: Option<&[usize]>,
+    regions: Option<Regions<'_>>,
 ) -> Result<(Vec<Vec3>, History)> {
     let sim = s.old;
     let dt = s.dt;
@@ -147,14 +153,25 @@ fn probe(
     }
     let endpoint = shifted_seed(sim, s.end_time)?;
     let mut drift_open = Vec::new();
-    for (name, part) in [
-        ("drift", Part::Line),
-        ("local", Part::Local),
-        ("jump", Part::Jump),
+    let restore = regions.as_ref().and_then(|r| r.restore);
+    let mut audit = restore.map(zones::FaceCheck::new);
+    let third = if restore.is_some() {
+        assert!(pairing == Pairing::Local);
+        ("partial", Part::Local, restore)
+    } else {
+        ("jump", Part::Jump, None)
+    };
+    for (name, part, mask) in [
+        ("drift", Part::Line, None),
+        ("local", Part::Local, None),
+        third,
     ] {
         let mode = Mode::Trace(part);
-        let a = evaluate(s, &sim.epoch, mode, gauge, field, false)?;
-        let b = evaluate(s, &sim.epoch, mode, &predictor, &predicted, true)?;
+        let a = evaluate_selected(s, &sim.epoch, mode, gauge, field, false, mask)?;
+        let b = evaluate_selected(s, &sim.epoch, mode, &predictor, &predicted, true, mask)?;
+        if let Some(check) = &mut audit {
+            check.observe(name, [&a.rates.face_rows, &b.rates.face_rows])?;
+        }
         let (first, err0) = target(s, field, &a, None)?;
         if part == Part::Line {
             if s.old.time() == 0. {
@@ -184,7 +201,7 @@ fn probe(
         let y: Vec<_> = raw.iter().zip(shift).map(|(&x, z)| add(x, z)).collect();
         let wave = op.predict(&t, raw)?;
         assert_eq!(wave.range, predicted_native.range);
-        if part == pairing.predictor() {
+        if part == pairing.predictor() && mask.is_none() {
             assert_eq!(q, original.pair.next);
             assert_eq!(native, original.pair.shadow[1]);
             assert_eq!(native_raw, *raw);
@@ -200,8 +217,8 @@ fn probe(
             predicted_native.raw_error,
             solve.true_residual
         );
-        if let Some(bins) = regions {
-            reversal::grouped(name, bins, [field, &t, &wave.range, &y, &native])?;
+        if let Some(r) = &regions {
+            reversal::grouped(name, r.cells, [field, &t, &wave.range, &y, &native])?;
         }
         if pairing != Pairing::Local || regions.is_some() {
             let mut effect = format!("EMF {name}");

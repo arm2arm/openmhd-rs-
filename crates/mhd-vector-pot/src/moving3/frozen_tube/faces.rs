@@ -57,6 +57,18 @@ fn evaluate(
     b: &[Vec3],
     predicted: bool,
 ) -> Result<Flux> {
+    evaluate_selected(s, epoch, mode, state, b, predicted, None)
+}
+
+fn evaluate_selected(
+    s: AcceptedStages<'_>,
+    epoch: &Epoch,
+    mode: Mode,
+    state: &[Gauge],
+    b: &[Vec3],
+    predicted: bool,
+    restore: Option<&[bool]>,
+) -> Result<Flux> {
     let sim = s.old;
     let (gas, closed, side, reference) = if predicted {
         (
@@ -98,7 +110,13 @@ fn evaluate(
     let mut physical = Vec::with_capacity(b.len());
     let mut stage = epoch.stage_geometry(side);
     if let Mode::Trace(part) = mode {
-        stage.tube = Some(Replay::new(part, epoch, &sim.model, reference, closed, b)?);
+        let mut replay = Replay::new(part, epoch, &sim.model, reference, closed, b)?;
+        if let Some(selected) = restore {
+            replay.restore_on(selected)?;
+        }
+        stage.tube = Some(replay);
+    } else if restore.is_some() {
+        return Err("magnetic traces required for a face selection".into());
     }
     let rates = stage.rates_observing::<true>(
         &cells,
