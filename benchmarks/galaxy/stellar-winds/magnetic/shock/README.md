@@ -25,6 +25,10 @@ a pressure-only change would overcorrect.
 The [pressure comparison](pressure/README.md) separates the first
 accepted update, time prediction and slope refresh. It tests why
 even the exact cell pressure leaves the outer face too hot.
+The [joint reconstruction](subcell/README.md) infers two shock
+fronts from the incoming gas. Its [live trials](subcell/live/README.md)
+pass the two-spacing entropy limits on six tiles while increasing
+pressure error on the quieter mesh.
 
 The [heating option](../HEAT.md) conserves energy in this collision.
 **Without damping, downstream pressure and magnetic field fail to converge.**

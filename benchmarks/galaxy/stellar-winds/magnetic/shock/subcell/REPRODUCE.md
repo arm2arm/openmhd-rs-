@@ -82,3 +82,7 @@ profiles, followed by the case tag and `.1`. Each declared four CPUs,
 Rust tests. The initial detector upload stopped in the created state
 with a partial binary. Both inputs were downloaded and verified
 after repair before starting that same workflow.
+
+Regenerating the inputs with the measured executable reproduced
+all 48 submitted files byte for byte. All receipts reported nproc 1,
+CPU limit `max 100000` and 4294967296 bytes.

@@ -119,9 +119,10 @@ required a positivity fallback.
 
 ## Decision and scope
 
-Keep the native solver. Test a joint subcell reconstruction of normal
-velocity, pressure and density next, with separate cut-face and
-downstream checks. The [earlier complete inner-state substitution](../front/README.md)
+Keep the native solver. The [joint reconstruction](../subcell/README.md)
+tests normal velocity, pressure and density together and retains
+the separate cut-face and downstream checks. The [earlier complete inner-state
+substitution](../front/README.md)
 passed the wider screen with exact inputs. The pressure ratio alone
 cannot do that. Neither observation establishes how an evolved change
 would affect entropy or shock convergence.
