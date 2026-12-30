@@ -15,6 +15,10 @@ uses distributed mesh and tree potentials. The [gas source](../../benchmarks/cos
 selects the nearest 40 cells with the 41st distance defining the kernel
 radius. Rank zero contributes the sink once to gravity and the global
 sums. All ranks hold the same orbit and closing acceleration.
+With the [joint particle clock](../../benchmarks/cosmology/particle-blocks/README.md)
+the one sink can take substeps with dark matter and existing stars.
+Pair scheduling starts on the interval after seeding. The rate limit,
+gas transfer and thermal energy deposition stay at outer boundaries.
 
 [The small seed control](../../benchmarks/cosmology/live-k08-mpi/README.md)
 exercises assembly and drift. [A larger aperture](../../benchmarks/cosmology/active-k08-clocks/README.md)
@@ -165,8 +169,8 @@ transfers, already present in `released`. Take these terms from
 `holes.tsv`, `sources.tsv` and, when enabled, `winds.tsv`. Include the
 BH inventory in total mass, metal and momentum comparisons.
 
-For divided sources use [the collective C3part01 API](COSMIC_MPI.md#distributed-checkpoint).
-The reader checks the K08 configuration and next dark clock with the
+For divided sources use [the collective checkpoint API](COSMIC_MPI.md#distributed-checkpoint).
+The reader checks the K08 configuration and next gravity clock with the
 source key. It restores the seed state, orbit, latch and both budgets.
 The [normal MPI driver](../../benchmarks/cosmology/source-driver-mpi/README.md)
 resumed an active seed on three ranks after a two-rank write.

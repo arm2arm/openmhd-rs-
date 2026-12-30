@@ -27,7 +27,7 @@ the increase. Three disc items and seven cosmology items remain open.
 | --- | ---: | ---: | --- |
 | M6a · magnetic sheet | 8/10 | 2 | Resolve [six failed mean Q checks](../benchmarks/discs/sheet-turbulence/README.md) with longer histories and finer grids, then compare the magnetised series. |
 | M6b · stratified disc | 9/10 | 1 | Compare stratified turbulence and dust scale heights with the published results. |
-| C1 · dark matter | 9/10 | 1 | Decide on the full-history softening comparison, which missed one of 24 halo counts. |
+| C1 · dark matter | 9/10 | 1 | Resolve the [coarse halo count](../benchmarks/cosmology/nonlinear-clock/softening/histories/matched-objects/RESULTS.md) at the largest softening while keeping the independent clock checks. |
 | C2 · expanding gas and MHD | 14/18 | 4 | Reconcile gravitational work, resolve the shock, test comoving induction and flux freezing, then compare a matched box. |
 | C3 · galaxy formation | 0/2 | 2 | Measure [MPI source scaling](galaxy/COSMIC_MPI.md) and, after C2, validate star formation and feedback in resolved haloes across mass resolutions. |
 
@@ -1238,6 +1238,13 @@ The existing collisionless merger starts from two assembled galaxies in isolated
   passed all 144 power comparisons between clocks and 23 of 24 halo counts.
   One count at the largest softening and coarsest clock missed its limit.
   Doubling ε changed the power by at most 0.34%.
+  The [matched object study](../benchmarks/cosmology/nonlinear-clock/softening/histories/matched-objects/RESULTS.md)
+  found 35 groups with 256–511 particles at ε = 0.02 comoving Mpc/h
+  on the coarse clock and 42 with tighter local steps. GADGET-force
+  gave 43 at ε = 0.01. Two joins added 72 and 98 members, while
+  counts in fixed-radius spheres changed by zero and one particle.
+  All 144 external power bands passed. The change of softening makes
+  the external comparison diagnostic. The original halo failure remains.
 
 - [x] [Planar 50 Mpc/h demonstration](../benchmarks/cosmology/planar/README.md).
   Six REANA workflows at 64² and 128² passed the registered controls
@@ -1606,6 +1613,14 @@ zero-field subset of steps 1 and 2. Register each extension before running.
   - On 26 December the [expanding source experiment](galaxy/COSMIC_STARS.md) added G3 cooling, stellar gravity, restarts and optional [paired winds](galaxy/KINETIC_WINDS.md) with a single process and zero ultraviolet radiation. The [wind restart control](../benchmarks/galaxy/wind-restart/README.md) tests the isolated solver. The [rotating galaxy experiment](../benchmarks/galaxy/stellar-winds/PROTOCOL.md) measures vertical flow separately from launches. C1 and C2 validation, resolved star formation, and convergence in an expanding volume remain open.
   - The nonmagnetic [expanding box](galaxy/COSMIC_STARS.md) has a single-process zero-UV source with optional paired stellar winds and [one central black hole](galaxy/COSMIC_BLACK_HOLE.md). The [short controls](../benchmarks/cosmology/k08/README.md) use manufactured gas and stars formed in the box. Validation in a resolved halo remains open.
   - On 30 December the [distributed source controls](galaxy/COSMIC_MPI.md) combined rank-owned gas, dark matter, live stellar births, one gas-funded central sink and adaptive short-range dark gravity. In the [active test](../benchmarks/cosmology/active-k08-clocks/README.md), four MPI ranks matched the serial particle and force records through seeding and two heating steps. The two clocks chose seed sites 30.62 comoving Mpc/h apart in an almost exact tie on a repeating lattice. [Displacing one dark particle](../benchmarks/cosmology/seed-gap/asymmetric/README.md) broke the symmetry and both clocks chose the same site. These checks cover source integration only. C2, scientific C3 validation and multi-node scaling of the combined solver remain open.
+  - The [joint particle clock](../benchmarks/cosmology/particle-blocks/README.md)
+    includes short forces between dark matter, stars and one black hole.
+    An active MPI restart on three ranks after a two-rank write
+    reproduced the same physical records and clock decisions. A close
+    six-body test reduced both position and velocity errors fourfold
+    per halving over 8, 16 and 32 substeps. Only short particle pairs
+    use these clocks. Gas dynamics keep their Courant limit, and source
+    events, the long force and interactions with gas stay synchronized.
   - [Distributed stellar checkpoints](../benchmarks/cosmology/source-restart/README.md)
     resumed a live black hole on 4 → 3 → 2 ranks and thermal stars on
     1 → 4 → 1 ranks. The [file-based MPI driver](../benchmarks/cosmology/source-driver-mpi/README.md)

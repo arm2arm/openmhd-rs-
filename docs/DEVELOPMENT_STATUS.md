@@ -8,7 +8,10 @@ and one black hole. A [dense box](../benchmarks/cosmology/source-driver-mpi/READ
 repeated all 8,192 stellar records. A [cold catalogue](../benchmarks/cosmology/source-catalogue/README.md)
 gave identical gas and dark records on one and three ranks through
 a = 0.016 with no stars. These results extend the single-process
-controls described below. C3 still needs resolved hosts and convergence.
+controls described below. The [joint short gravity clock](../benchmarks/cosmology/particle-blocks/README.md)
+adds adaptive pair steps for dark matter, existing stars and one sink.
+The gas retains its Courant clock and sources synchronize at the outer
+boundaries. C3 still needs resolved hosts and convergence.
 
 OpenMHD-RS evolves a cell-centred vector potential on a moving Voronoi mesh.
 Its strongest results are for periodic ideal MHD. The [2.5D reference](M1_FINAL_OUTPUT_ARCHIVE_REVIEW.md)

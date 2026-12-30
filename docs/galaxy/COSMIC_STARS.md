@@ -2,7 +2,7 @@
 
 Star formation is opt-in and nonmagnetic. The file-based driver supports
 a single process or [rank-owned thermal sources](COSMIC_MPI.md), with
-an ordinary gravity clock or short dark steps and an optional central sink.
+a choice of gravity clocks and an optional central sink.
 Use the existing `gas` and `dark` modes for the source-free controls.
 The [G3 one-cell results](../../benchmarks/g3/one-zone/README.md) and
 [nonradiative boxes](../../benchmarks/cosmology/gas-box/README.md) have separate
@@ -21,9 +21,11 @@ box. The nth star, counted from zero, belongs to rank n modulo the rank count.
 The original thermal control uses a common gravity clock. Subsequent
 controls add [one central black hole](../../benchmarks/cosmology/live-k08-mpi/README.md)
 with `enable_divided_k08` and [dark gravitational substeps](../../benchmarks/cosmology/stars-clocks/README.md)
-with `step_dark_blocks`. Stars and sources always advance on synchronized
-outer boundaries. The [active sink test](../../benchmarks/cosmology/active-k08-clocks/README.md)
-combines both options. The [distributed restart](COSMIC_MPI.md#distributed-checkpoint)
+with `step_dark_blocks`. The [active sink test](../../benchmarks/cosmology/active-k08-clocks/README.md)
+combines those options. The [joint particle clock](../../benchmarks/cosmology/particle-blocks/README.md)
+uses `step_particle_blocks` to include all existing stars and the sink
+in short-range gravity. Births, gas transfers and feedback always occur
+at synchronized outer boundaries. The [distributed restart](COSMIC_MPI.md#distributed-checkpoint)
 resumes at a common endpoint with a different number of ranks. Distributed
 winds, sorting during evolution, splitting, merging and magnetic fields
 remain unsupported in this path.
@@ -53,7 +55,9 @@ recommended stellar mass resolution.
 For MPI use [the two-command example](COSMIC_MPI.md#run-and-resume-on-a-different-rank-count).
 The divided driver can [read the cold input by byte range](../../benchmarks/cosmology/source-catalogue/README.md).
 Append `--dark-blocks ETA MAX_BIN` to thermal runs for adaptive
-dark–dark gravity. Leave this option out for a shared gravity clock.
+dark–dark gravity or `--particle-blocks ETA MAX_BIN` to include pairs
+with existing stars and the optional black hole. Select at most one
+flag. Omitting both gives the shared gravity clock.
 
 For [kinetic feedback](KINETIC_WINDS.md) use one process, the ordinary
 gravity clock and both options
@@ -129,8 +133,9 @@ and after births make this a small-box implementation.
   changes above. It accumulates a² times each debit divided by MV² at the
   epoch of the kick, even if some energy was reserved at an earlier epoch.
   An event mass is independent of whether the gas ever leaves a galaxy.
-- New thermal MPI runs use `C3part01` for `restart.bin` and all epoch files,
-  including a one-rank run. Repeat with the same arguments and directory
+- Thermal MPI runs use `C3part02` with `--particle-blocks` and `C3part01`
+  otherwise for `restart.bin` and all epoch files, including one-rank
+  runs. Repeat with the same arguments and directory
   to continue. Only the end time, wall budget and rank count need vary.
   One-rank MPI can also resume older undivided files.
 - Serial runs use the SHA-256 checked `C3star01` format for stars alone,

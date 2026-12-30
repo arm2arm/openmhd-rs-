@@ -18,10 +18,13 @@ flowchart TD
     B --> C["Choose outer endpoint from gravity, gas, seed epoch and growth bounds"]
     C --> D["Opening gravity kick"]
     D --> E["Gas flow on the Courant schedule"]
-    D --> F["Dark drift and optional short-range pair substeps"]
-    D --> G["Existing stars and sink drift to the outer endpoint"]
+    D --> F{"Which short gravity clock?"}
+    F -->|Shared| Q["Drift dark matter, stars and sink once"]
+    F -->|Dark matter| P["Subcycle dark pairs, drift stars and sink once"]
+    F -->|All particles| G["Subcycle dark matter, existing stars and the one sink together"]
     E --> H["Joint TreePM solve and closing kick"]
-    F --> H
+    P --> H
+    Q --> H
     G --> H
     H --> I["On seeding, retain the potential minimum before new births"]
     I --> J["Local thermal G3, stellar births and owner transfer"]
@@ -45,17 +48,32 @@ failed transfers out of the accepted state.
 |---|---|---|
 | Gas | Each rank advances its own Voronoi cells, exchanging boundary data. G3 cooling, stellar draws, supernova heating and enrichment run on owners. | [Thermal control](../../benchmarks/cosmology/stellar-mpi/README.md) |
 | Dark matter | The integrator uses slices of the global catalogue. TreePM redistributes work by position and uses distributed FFT slabs. Adaptive short-range pairs use the faster particle clock. | [Dark clocks and restart](../../benchmarks/cosmology/dark-blocks/README.md) |
-| Stars | Birth order gives a consecutive global ID. Star n is sent once to rank n modulo P. Existing stars drift and kick on the outer clock. | [Stellar clock test](../../benchmarks/cosmology/stars-clocks/README.md) |
+| Stars | Birth order gives a consecutive global ID. Star n is sent once to rank n modulo P. Existing stars can take short steps on the joint clock. | [Stellar clock test](../../benchmarks/cosmology/stars-clocks/README.md) and [joint clock](../../benchmarks/cosmology/particle-blocks/README.md) |
 | Black hole | A [distributed potential query](../../benchmarks/cosmology/seed-mpi/README.md) locates one seed. Every rank holds the same orbit. Rank zero supplies the single gravity row and counts the sink once in global sums. | [Coupled seed and drift](../../benchmarks/cosmology/live-k08-mpi/README.md) |
 | Accretion and feedback | Owners select the nearest 40 gas donors with the 41st distance defining the kernel. Once the host qualifies, the next interval uses the smaller of the Bondi and Eddington rates. | [Source controls](../../benchmarks/cosmology/k08/mpi/README.md) and [active feedback](../../benchmarks/cosmology/active-k08-clocks/README.md) |
 
 Use `Universe::divided`, then `enable_divided_stars` and optionally
 `enable_divided_k08` before advancing. Call the same method on every
 rank. The default `step` uses the ordinary gravity clock.
-`step_dark_blocks` adds short dark–dark substeps. It returns the actual
-bin populations and pair kicks at synchronization. Gas gravity, the
-mesh force, stars, the central orbit and transfers still synchronize
-on the outer clock. The [MPI example](../../apps/openmhd-mpi/examples/cosmic-stars-mpi.rs)
+`step_dark_blocks` adds short dark–dark substeps. The new
+[`step_particle_blocks(end, eta, maximum_bin)`](../../crates/galaxy-sim/src/cosmic/particle_clock.rs)
+also subcycles short pairs involving stars and the sink. It requires
+thermal G3, dark matter, fixed cell count and no winds. Bin b advances
+on 2ᵇ equal intervals in ln(a). Each short pair follows the faster
+partner. The component acceleration at the start sets the bins.
+The long force, interactions with gas and source transfers keep the
+outer schedule. The closing kick uses the full joint field.
+
+The report counts **opening** dark matter and stars by bin, gives the
+sink bin if present and records the total scheduled short half-kicks.
+A birth or seed enters at the next step. On the [16³ active mesh](../../benchmarks/cosmology/particle-blocks/README.md)
+one and four ranks reproduced the same clocks, material records and
+forces. In the last interval, 1,233 existing stars and the hole used
+two substeps and 1,024 dark particles used four. A separate direct
+six-body test resolved a change in the orbits and measured a fourfold
+drop in position and velocity error on each of two clock halvings.
+
+The [MPI example](../../apps/openmhd-mpi/examples/cosmic-stars-mpi.rs)
 is a benchmark driver. The [file-based driver](../../apps/openmhd-mpi/examples/cosmic-box-mpi.rs)
 accepts the same thermal and K08 controls.
 
@@ -79,6 +97,15 @@ example, all 8,192 stellar records, gas, dark matter and the sink histories
 matched uninterrupted evolution. The largest relative source difference
 was 2.50 × 10⁻¹⁴. The dark clock stayed in bin zero. Actual half and
 quarter steps appear in the [four-to-three-to-two experiment](../../benchmarks/cosmology/source-restart/README.md).
+
+For the [joint-clock repeat](../../benchmarks/cosmology/particle-blocks/README.md#restart-through-the-public-mpi-driver),
+use a new directory and replace `--dark-blocks 1 8` on **both** lines
+with `--particle-blocks 6e-14 8`. This small η is specific to the
+nearly symmetric fixture. Eight dark particles and six stars used
+half steps on resumption. All physical records matched the uninterrupted
+three-rank run. Requesting the dark-only variant with the same numerical
+parameters was rejected with the checkpoint and histories unchanged.
+Omit both flags for shared stepping.
 
 For a [cold start](../../benchmarks/cosmology/source-catalogue/README.md)
 use `stars-zero-uv particles.csv 8 0.016 1 cold 0.678 0.1 17` in a new
@@ -107,8 +134,15 @@ cosmology, force control, K08 model or clock fails the collective
 check. The rank count may change. The restored universe stays divided
 even with a single reader.
 
-The [C3part01 format](../../crates/galaxy-sim/src/cosmic/stars/checkpoint/divided.rs)
-has a 2,048-byte header with a SHA-256 digest. It stores common controls,
+For an explicit `GravityClock` use `write_divided_checkpoint_with_clock`
+and `from_divided_checkpoint_with_clock` with the same arguments,
+passing `GravityClock::Shared`, `GravityClock::Dark(eta, maximum_bin)`
+or `GravityClock::Particles(eta, maximum_bin)` last. Shared and
+dark-only runs retain `C3part01`. Joint particle clocks use `C3part02`,
+so the two choices remain distinct even at identical η and depth.
+
+Both [layouts](../../crates/galaxy-sim/src/cosmic/stars/checkpoint/divided.rs)
+have a 2,048-byte header with a SHA-256 digest. It stores common controls,
 clocks, budgets and the optional K08 state. Every page of at most 256
 records has a digest covering the header digest, page offset and data.
 Gas and dark readers fetch their new ranges. Stars are read in writer
@@ -136,7 +170,7 @@ The new source tests launched real MPICH processes inside individual
 REANA jobs. Distinct layouts agreed on the measured state. Their
 containers reported one processor. No multi-node timing or efficiency
 claim follows for the active configuration. Potential costs include
-the additional dark mesh solve for bin selection, the extra potential
+the additional particle mesh solve for bin selection, the extra potential
 transform at seeding, the private trial, rank summaries, and gravity
 refresh after mass exchange.
 
