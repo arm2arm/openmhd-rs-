@@ -1,0 +1,135 @@
+BOX {"step":0,"a":0.01,"stars":0,"hash":["3868eab46127bfb7936b2bc7033ccdb93eb73d2138cf236cb245d46fc4740b4c", "fc89c67be56182a95ab536d9e279ebfdb530bc3d45f1a0c095831fdc0d8ba7b4", "0000000000000000000000000000000000000000000000000000000000000000", "0000000000000000000000000000000000000000000000000000000000000000", "7dc003f3e21e61691f68e995c4d2c1f9690aec61f4e7fd9cbc8cb1b9ba54ff30"],"inventory":[4.439601721089584, 0.004439601721089843, 0.0, 0.0],"momentum":[1.9423257529765283, -0.8324253227043268, 0.5549502151362572],"energy":[0.07482430777185411, 0.086017283346107, 0.0, -330.07313333503214, 0.0],"budget":[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]}
+BOX {"step":1,"a":0.0100001,"stars":1662,"hash":["6210c690adda72de18c9808e76289ab87dfa487c2599abfbaeb2efb623fb3187", "3f3132abd3cac8346ff2fee2ddaa8ce05f8eba59e9ba37c71f3617a977dc3174", "69f7fb5839ade25ade866cc3fad26aceda4884dd7972799a528964f8748719e3", "2dda418a52cb3c472b8aff85dd3083bc1bb5dad63794e64c754a7ef41b01a956", "cfbfa746e67ce3e7be6f871c46f0307f359771349c981ad5e9f75c2174db0e04"],"inventory":[4.439601360805621, 0.004439608587599734, 3.602840849829594e-7, 3.602846714543121e-10],"momentum":[1.942325752976914, -0.8324253227043239, 0.5549502151362459],"energy":[0.07306886165778453, 0.08601728336617832, -4.951779022072758e-13, -330.07313395916384, -6.241429844450862e-9],"budget":[4551158253.177195, 3.6133974011760437e-7, 4.0148860013066837e-7, 4.014886001306661e-8, 3.6028408498296997e-7, 7.226794802352043e-9, 3.602846714543072e-10, 17.63855896957779, 0.0, 0.08450820866860284, 5.929591267464937e-5, 1.1168556855263686e-5, -0.001755446114077841, -1.6325760272445676e-8, 0.0, 36.95456240723983, 2.5219596027375712e-6, -1.0808414465344472e-6, 7.205609643562914e-7]}
+COMPLETE mode=guard rank=0 size=4 pid=31
+COMPLETE mode=guard rank=1 size=4 pid=32
+COMPLETE mode=guard rank=2 size=4 pid=33
+COMPLETE mode=guard rank=3 size=4 pid=34
+TIME 3 0.001 34 copies
+TIME 1 0.001 34 copies
+TIME 1 0.011 2 first waits
+TIME 3 0.009 2 first waits
+TIME 3 0.428 2 first walks
+MEMORY 3 0.026 first walks
+TIME 3 0.023 2 gas
+MEMORY 3 0.026 gas
+TIME 3 0.016 2 gas mesh
+TIME 3 0.000 2 gas slips
+TIME 3 0.672 4 gravity
+MEMORY 3 0.026 gravity
+TIME 3 0.092 4 gravity energy
+MEMORY 3 0.026 gravity energy
+TIME 3 0.016 4 gravity mesh
+TIME 3 0.000 4 gravity messages
+TIME 3 0.037 5 mesh cells
+TIME 3 0.002 2 mesh copies
+TIME 3 0.006 4 mesh deposit
+TIME 1 0.425 2 first walks
+MEMORY 1 0.027 first walks
+TIME 1 0.023 2 gas
+MEMORY 1 0.026 gas
+TIME 1 0.016 2 gas mesh
+TIME 1 0.000 2 gas slips
+TIME 1 0.672 4 gravity
+MEMORY 1 0.027 gravity
+TIME 1 0.092 4 gravity energy
+MEMORY 1 0.027 gravity energy
+TIME 2 0.001 34 copies
+TIME 2 0.011 2 first waits
+TIME 2 0.426 2 first walks
+MEMORY 2 0.026 first walks
+TIME 2 0.023 2 gas
+MEMORY 2 0.026 gas
+TIME 2 0.016 2 gas mesh
+TIME 2 0.000 2 gas slips
+TIME 2 0.672 4 gravity
+MEMORY 2 0.026 gravity
+TIME 2 0.092 4 gravity energy
+MEMORY 2 0.026 gravity energy
+TIME 2 0.016 4 gravity mesh
+TIME 2 0.000 4 gravity messages
+TIME 2 0.033 5 mesh cells
+TIME 2 0.002 2 mesh copies
+TIME 2 0.006 4 mesh deposit
+TIME 3 0.000 5 mesh faces
+TIME 3 0.004 4 mesh fields
+TIME 3 0.005 4 mesh gather
+TIME 3 0.001 5 mesh import
+TIME 3 0.005 44 mesh messages
+TIME 3 0.001 10 mesh search
+TIME 3 0.003 5 mesh wait
+TIME 3 0.007 4 tree build
+TIME 3 0.005 6 tree import
+TIME 3 0.001 6 tree moments
+TIME 3 0.002 4 tree order
+TIME 3 0.006 2 tree wait
+TIME 3 0.203 2 tree walk
+MEMORY 3 0.026 tree walk
+TIME 3 0.000 4 volume sums
+TIME 1 0.016 4 gravity mesh
+TIME 1 0.000 4 gravity messages
+TIME 1 0.031 5 mesh cells
+TIME 1 0.002 2 mesh copies
+TIME 1 0.006 4 mesh deposit
+TIME 1 0.000 5 mesh faces
+TIME 1 0.004 4 mesh fields
+TIME 1 0.005 4 mesh gather
+TIME 1 0.001 5 mesh import
+TIME 1 0.005 44 mesh messages
+TIME 1 0.001 10 mesh search
+TIME 2 0.000 5 mesh faces
+TIME 2 0.004 4 mesh fields
+TIME 2 0.005 4 mesh gather
+TIME 2 0.001 5 mesh import
+TIME 2 0.005 44 mesh messages
+TIME 2 0.001 10 mesh search
+TIME 2 0.006 5 mesh wait
+TIME 2 0.007 4 tree build
+TIME 2 0.005 6 tree import
+TIME 2 0.001 6 tree moments
+TIME 2 0.002 4 tree order
+TIME 2 0.002 2 tree wait
+TIME 2 0.207 2 tree walk
+MEMORY 2 0.026 tree walk
+TIME 2 0.000 4 volume sums
+TIME 1 0.008 5 mesh wait
+TIME 1 0.007 4 tree build
+TIME 1 0.005 6 tree import
+TIME 1 0.001 6 tree moments
+TIME 1 0.002 4 tree order
+TIME 1 0.000 2 tree wait
+TIME 1 0.209 2 tree walk
+MEMORY 1 0.026 tree walk
+TIME 1 0.000 4 volume sums
+TIME 0 0.001 34 copies
+TIME 0 0.012 2 first waits
+TIME 0 0.424 2 first walks
+MEMORY 0 0.026 first walks
+TIME 0 0.023 2 gas
+MEMORY 0 0.026 gas
+TIME 0 0.016 2 gas mesh
+TIME 0 0.000 2 gas slips
+TIME 0 0.672 4 gravity
+MEMORY 0 0.026 gravity
+TIME 0 0.092 4 gravity energy
+MEMORY 0 0.026 gravity energy
+TIME 0 0.016 4 gravity mesh
+TIME 0 0.000 4 gravity messages
+TIME 0 0.039 5 mesh cells
+TIME 0 0.002 2 mesh copies
+TIME 0 0.006 4 mesh deposit
+TIME 0 0.000 5 mesh faces
+TIME 0 0.004 4 mesh fields
+TIME 0 0.005 4 mesh gather
+TIME 0 0.001 5 mesh import
+TIME 0 0.005 44 mesh messages
+TIME 0 0.001 10 mesh search
+TIME 0 0.000 5 mesh wait
+TIME 0 0.007 4 tree build
+TIME 0 0.005 6 tree import
+TIME 0 0.001 6 tree moments
+TIME 0 0.002 4 tree order
+TIME 0 0.003 2 tree wait
+TIME 0 0.205 2 tree walk
+MEMORY 0 0.026 tree walk
+TIME 0 0.000 4 volume sums
+verified guard 4

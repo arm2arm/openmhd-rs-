@@ -6,6 +6,21 @@ The [G3 one-cell results](../../benchmarks/g3/one-zone/README.md) and
 [nonradiative boxes](../../benchmarks/cosmology/gas-box/README.md) have separate
 validation records. Neither establishes the accuracy of this coupling.
 
+## Rank-owned thermal source
+
+The separate [MPI control](../../benchmarks/cosmology/stellar-mpi/README.md)
+uses `Universe::enable_divided_stars(config)` on an initial `Universe::divided`
+box. Every rank then calls `step` together. The global budgets include all
+cells. `expected_by_cell` holds just the owned cells in `Gas::own()` order.
+`stars()` holds only the local particles. Use `sources().unwrap().star_count()`
+for the global count. Star IDs follow the same birth order as in the serial
+box. The nth star, counted from zero, belongs to rank n modulo the rank count.
+
+This experimental path couples cooling, sampled stellar births and subsequent
+TreePM gravity on the common gravity clock. It excludes divided stellar
+checkpoints, winds, K08, sorting, splitting, merging and magnetic fields.
+The file-based driver and restart instructions below remain single-process.
+
 ## Running a case
 
 The following example is a short source test for a REANA job. The 4³ gas
@@ -87,8 +102,8 @@ and after births make this a small-box implementation.
 - `births.tsv` gives each star's ID, parent, step, activation epoch, elapsed
   seconds, mass, metal mass, removed heat, comoving position and velocity u.
   Gas, dark matter and stars occupy consecutive disjoint ranges of namespace
-  zero. Each cell keeps its original index. Sorting, adaptation and distributed
-  layouts are unsupported. The accepted step number and cell ID key each draw.
+  zero. Each cell keeps its original index. The file-based driver excludes
+  sorting, adaptation and distributed layouts. The accepted step number and cell ID key each draw.
 - `Universe::sources()` exposes both budgets and `expected_by_cell` in box
   mass units, including cells that drew no particle. This is the mass used
   for per-cell credit.
