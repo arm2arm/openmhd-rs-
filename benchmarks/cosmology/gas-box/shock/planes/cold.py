@@ -21,13 +21,22 @@ def require(ok, label):
         raise ValueError(label)
 
 
-def measure(layers, n, budget):
+def affine_kinetic(v):
+    """Two-point Gauss integration of v²/2 on each equal gas mass interval."""
+    r = np.roll(v, -1)
+    center, offset = 0.5*(v+r), (v-r)/(2*np.sqrt(3))
+    return p.PART * np.mean((center+offset)**2 + (center-offset)**2) / 4
+
+
+def measure(layers, n, budget, affine=False):
     index, x, v, heat, dark, dv, h = layers.T
     require(np.array_equal(index, np.arange(n)), "layer labels")
     require(np.isfinite(layers).all() and (heat > 0).all() and (h > 0).all(), "gas state")
     np.testing.assert_allclose(h, np.diff(np.append(x, x[0] + 1)), atol=1e-14)
     momentum = np.mean(p.PART*v + (1-p.PART)*dv)
     kinetic = np.mean(p.PART*v**2 + (1-p.PART)*dv**2) / 2
+    if affine:
+        kinetic = affine_kinetic(v) + (1-p.PART)*np.mean(dv**2)/2
     require(abs(momentum) <= 1e-10 and abs(kinetic - budget["kinetic"]) <= 1e-14, "totals")
     mass = np.full(n, p.PART / n)
     mid = x + h/2
@@ -68,7 +77,7 @@ def audit(file, law, n, rate, manifest):
         budgets[label] = b
         layers = [next(lines).split() for _ in range(n)]
         require(all(r[0] == "L" and len(r) == 8 for r in layers), "layer record")
-        row = measure(np.array([r[1:] for r in layers], dtype=float), n, b)
+        row = measure(np.array([r[1:] for r in layers], dtype=float), n, b, law == "affine")
         row["errors"] = p.errors(row, WANTED[label])
         profiles[label] = {**p.plain(row), "errors": row["errors"], "total": row["total"],
                            "front_mass": row["front_mass"]}
@@ -100,7 +109,7 @@ def audit(file, law, n, rate, manifest):
 
 def compare(folder, law, manifest=HERE / "provenance.json"):
     sizes = [(32, 1), (64, 1), (64, 2)]
-    if law not in ("curvature", "compact"):
+    if law not in ("curvature", "compact", "affine"):
         sizes.append((128, 1))
     cases = {f"{n}-{rate}": audit(folder/f"{law}-{n}-{rate}.txt", law, n, rate, manifest)
              for n, rate in sizes}
