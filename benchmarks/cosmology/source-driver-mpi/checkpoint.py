@@ -35,7 +35,10 @@ def decode(data, ranks, cells, target, first, end, sink=False, *, particle_eta=N
         require(unpack_from("<8s2d", data, cursor) == (b"C3wind01", *wind), "wind settings")
         cursor += 16
     controls = unpack_from("<13d2Q", data, cursor + 8)
-    require(controls[9:11] == (0.678, target) and controls[-2:] == (32, 4), "source settings")
+    side = round(cells ** (1 / 3))
+    require(side**3 == cells and controls[3] == 2. / side, "lattice size and softening")
+    mesh = max(32, 2 * side)
+    require(controls[9:11] == (0.678, target) and controls[-2:] == (mesh, 4), "source settings")
     require(data[cursor+128:cursor+160] == (17).to_bytes(32, "little"), "stellar key")
     cursor += 160
     writers, gas, dark, stars = unpack_from("<4Q", data, cursor)

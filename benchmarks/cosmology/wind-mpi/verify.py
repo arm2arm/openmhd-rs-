@@ -65,7 +65,12 @@ def control_set(records, series, matrix):
     return len(seen)
 
 
-def receipts(records=RECORDS, version="8a1b9418f", series="wm30"):
+def receipts(records=RECORDS, version="8a1b9418f", series="wm30", archives=None):
+    def archive(case_key):
+        if archives is not None:
+            return archives[case_key]
+        return (records / (case_key + ".xz")).read_bytes()
+
     runs = json.loads((records / "runs.json").read_bytes())
     require(set(runs) == wind.CASES, "MPI cases")
     for item in ("solver", "mpi.tar", "case.py", "wind.py"):
@@ -82,7 +87,7 @@ def receipts(records=RECORDS, version="8a1b9418f", series="wm30"):
         require("COMMAND " + json.dumps(wind.command(key)) in text, "unexpected args")
         require(text.splitlines()[-1] == "verified " + key, "incomplete workflow")
         if key in wind.READS:
-            seed = sha((records / "seed2.xz").read_bytes())
+            seed = sha(archive("seed2"))
             require(entry["inputs"]["previous.xz"] == seed and f"INPUT {seed}" in text, "restart source")
         if key not in wind.WRITES:
             require("different distributed checkpoint settings" in text and
@@ -94,7 +99,7 @@ def receipts(records=RECORDS, version="8a1b9418f", series="wm30"):
         for label, value in [("TEAM", threads), ("BALANCE", "Counted")]:
             found = re.findall(rf"^MPI_{label} (\d+) (\w+)$", text, re.MULTILINE)
             require(sorted(found) == [(str(i), str(value)) for i in range(n)], key + label)
-        blob = (records / (key + ".xz")).read_bytes()
+        blob = archive(key)
         require(f"OUTPUT {sha(blob)} {len(blob)}" in text, "archive digest")
         digests = json.loads(next(s[6:] for s in text.splitlines() if s.startswith("FILES ")))
         end = "0.0101" if key == "seed2" else "0.010101"
@@ -127,7 +132,7 @@ def traffic(entry, ranks, steps, require_offers):
     return dict(sent_bytes=sum(tx for _, tx, _ in pairs.values()) * 8, rounds=next(iter(offers), 0))
 
 
-def ledger(data, state, sources, loading):
+def ledger(data, state, sources, loading, cells=4096):
     events, earned, pending, spent, mass, last, cumulative = state["wind"]
     history = rows(data["winds.tsv"])
     require(len(history) == len(sources) == state["steps"], "wind history length")
@@ -141,7 +146,7 @@ def ledger(data, state, sources, loading):
     for s, w in zip(sources, history, strict=True):
         require((w["step"], w["a"], w["fraction"], w["loading"]) ==
                 (s["step"], s["a"], 0.25, loading), "wind controls")
-        require(count <= w["events"] <= count + 2048 and w["events"].is_integer(), "number of kicks")
+        require(count <= w["events"] <= count + cells // 2 and w["events"].is_integer(), "number of kicks")
         require(w["pending_J"] >= 0. and w["spent_J"] >= previous and
                 w["launched_kg"] >= previous_mass, "negative reserve or decreasing debit")
         require((w["events"] > count) == (w["spent_J"] > previous) ==

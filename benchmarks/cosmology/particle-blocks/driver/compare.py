@@ -11,7 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "source-driver-mpi"
 from audit import audit, compare_tables, evidence, require
 
 
-def clock(entry, steps):
+def clock(entry, steps, cells=4096):
     records = re.findall(
         r"particle-blocks step=(\d+) a=(\S+) dark=(\[.*?\]) stars=(\[.*?\]) "
         r"hole=(None|Some\(\d+\)) kicks=(\[.*?\]) drifts=(\d+)", entry["progress"])
@@ -24,7 +24,7 @@ def clock(entry, steps):
         require(float(a) == (0.0101 if i == 1 else 0.010101), "epoch")
         require(len(stars) == len(dark) == len(kicks) and int(drifts) == 1 << (len(dark)-1),
                 "clock size")
-        require(sum(dark) == 4096 and sum(stars) == (i-1)*4096, "opening count")
+        require(sum(dark) == cells and sum(stars) == (i-1)*cells, "opening count")
         require(hole is None if i == 1 else hole is not None and 0 <= hole < len(dark), "sink bin")
         output.append(dict(step=i, dark=dark, stars=stars, sink=hole, kicks=kicks, drifts=int(drifts)))
     return output
