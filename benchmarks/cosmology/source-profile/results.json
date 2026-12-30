@@ -1,0 +1,726 @@
+{
+  "cases": {
+    "plain3": {},
+    "profile1": {
+      "peak_bytes": 54743040,
+      "phases": {
+        "all": {
+          "invocations": 1,
+          "max_calls": 974,
+          "max_ns": 10404443464,
+          "max_peer_ns": 2032445,
+          "max_sent_bytes": 0,
+          "min_ns": 10404443464,
+          "reduction_input_bytes": 844584,
+          "sent_bytes": 0
+        },
+        "gas": {
+          "invocations": 2,
+          "max_calls": 54,
+          "max_ns": 78386650,
+          "max_peer_ns": 100191,
+          "max_sent_bytes": 0,
+          "min_ns": 78386650,
+          "reduction_input_bytes": 112,
+          "sent_bytes": 0
+        },
+        "mass refresh": {
+          "invocations": 2,
+          "max_calls": 232,
+          "max_ns": 2682896335,
+          "max_peer_ns": 237702,
+          "max_sent_bytes": 0,
+          "min_ns": 2682896335,
+          "reduction_input_bytes": 156928,
+          "sent_bytes": 0
+        },
+        "orbit and gas": {
+          "invocations": 2,
+          "max_calls": 539,
+          "max_ns": 2447508560,
+          "max_peer_ns": 614135,
+          "max_sent_bytes": 0,
+          "min_ns": 2447508560,
+          "reduction_input_bytes": 600120,
+          "sent_bytes": 0
+        },
+        "particle blocks": {
+          "invocations": 2,
+          "max_calls": 227,
+          "max_ns": 741592819,
+          "max_peer_ns": 248961,
+          "max_sent_bytes": 0,
+          "min_ns": 741592819,
+          "reduction_input_bytes": 443920,
+          "sent_bytes": 0
+        },
+        "route births": {
+          "invocations": 2,
+          "max_calls": 8,
+          "max_ns": 563653,
+          "max_peer_ns": 84920,
+          "max_sent_bytes": 0,
+          "min_ns": 563653,
+          "reduction_input_bytes": 0,
+          "sent_bytes": 0
+        },
+        "save checkpoint": {
+          "invocations": 3,
+          "max_calls": 0,
+          "max_ns": 203585379,
+          "max_peer_ns": 0,
+          "max_sent_bytes": 0,
+          "min_ns": 203585379,
+          "reduction_input_bytes": 0,
+          "sent_bytes": 0
+        },
+        "sink transfer": {
+          "invocations": 2,
+          "max_calls": 6,
+          "max_ns": 691146,
+          "max_peer_ns": 10460,
+          "max_sent_bytes": 0,
+          "min_ns": 691146,
+          "reduction_input_bytes": 9456,
+          "sent_bytes": 0
+        },
+        "source cells": {
+          "invocations": 2,
+          "max_calls": 0,
+          "max_ns": 4335401379,
+          "max_peer_ns": 0,
+          "max_sent_bytes": 0,
+          "min_ns": 4335401379,
+          "reduction_input_bytes": 0,
+          "sent_bytes": 0
+        },
+        "source step": {
+          "invocations": 2,
+          "max_calls": 254,
+          "max_ns": 7028487720,
+          "max_peer_ns": 347162,
+          "max_sent_bytes": 0,
+          "min_ns": 7028487720,
+          "reduction_input_bytes": 166400,
+          "sent_bytes": 0
+        },
+        "trial mesh": {
+          "invocations": 2,
+          "max_calls": 32,
+          "max_ns": 46565345,
+          "max_peer_ns": 94922,
+          "max_sent_bytes": 0,
+          "min_ns": 46565345,
+          "reduction_input_bytes": 64,
+          "sent_bytes": 0
+        }
+      },
+      "unavailable": 0
+    },
+    "profile2": {
+      "peak_bytes": 41435136,
+      "phases": {
+        "all": {
+          "invocations": 1,
+          "max_calls": 1169,
+          "max_ns": 7034529564,
+          "max_peer_ns": 431770403,
+          "max_sent_bytes": 21559752,
+          "min_ns": 7014726278,
+          "reduction_input_bytes": 2442800,
+          "sent_bytes": 42718808
+        },
+        "gas": {
+          "invocations": 2,
+          "max_calls": 54,
+          "max_ns": 46091299,
+          "max_peer_ns": 3671189,
+          "max_sent_bytes": 1419208,
+          "min_ns": 46053708,
+          "reduction_input_bytes": 256,
+          "sent_bytes": 2614920
+        },
+        "mass refresh": {
+          "invocations": 2,
+          "max_calls": 278,
+          "max_ns": 2367438117,
+          "max_peer_ns": 130191103,
+          "max_sent_bytes": 7343704,
+          "min_ns": 2367143814,
+          "reduction_input_bytes": 615776,
+          "sent_bytes": 14674072
+        },
+        "orbit and gas": {
+          "invocations": 2,
+          "max_calls": 596,
+          "max_ns": 1639632701,
+          "max_peer_ns": 87391703,
+          "max_sent_bytes": 10081544,
+          "min_ns": 1639597780,
+          "reduction_input_bytes": 1500256,
+          "sent_bytes": 19999984
+        },
+        "particle blocks": {
+          "invocations": 2,
+          "max_calls": 275,
+          "max_ns": 788860938,
+          "max_peer_ns": 76717579,
+          "max_sent_bytes": 2831584,
+          "min_ns": 788859848,
+          "reduction_input_bytes": 1187680,
+          "sent_bytes": 5614048
+        },
+        "route births": {
+          "invocations": 2,
+          "max_calls": 12,
+          "max_ns": 13973911,
+          "max_peer_ns": 13662134,
+          "max_sent_bytes": 254208,
+          "min_ns": 1123142,
+          "reduction_input_bytes": 64,
+          "sent_bytes": 508416
+        },
+        "save checkpoint": {
+          "invocations": 3,
+          "max_calls": 18,
+          "max_ns": 275199616,
+          "max_peer_ns": 168085836,
+          "max_sent_bytes": 0,
+          "min_ns": 273714280,
+          "reduction_input_bytes": 576,
+          "sent_bytes": 0
+        },
+        "sink transfer": {
+          "invocations": 2,
+          "max_calls": 14,
+          "max_ns": 415764,
+          "max_peer_ns": 77100,
+          "max_sent_bytes": 1312,
+          "min_ns": 412244,
+          "reduction_input_bytes": 19104,
+          "sent_bytes": 1312
+        },
+        "source cells": {
+          "invocations": 2,
+          "max_calls": 0,
+          "max_ns": 2187097848,
+          "max_peer_ns": 0,
+          "max_sent_bytes": 0,
+          "min_ns": 2174198979,
+          "reduction_input_bytes": 0,
+          "sent_bytes": 0
+        },
+        "source step": {
+          "invocations": 2,
+          "max_calls": 312,
+          "max_ns": 4561309852,
+          "max_peer_ns": 131549305,
+          "max_sent_bytes": 8066168,
+          "min_ns": 4561267381,
+          "reduction_input_bytes": 634976,
+          "sent_bytes": 16117688
+        },
+        "trial mesh": {
+          "invocations": 2,
+          "max_calls": 32,
+          "max_ns": 41442897,
+          "max_peer_ns": 13419893,
+          "max_sent_bytes": 397632,
+          "min_ns": 41438927,
+          "reduction_input_bytes": 160,
+          "sent_bytes": 585600
+        }
+      },
+      "unavailable": 0
+    },
+    "profile3": {
+      "peak_bytes": 39591936,
+      "phases": {
+        "all": {
+          "invocations": 1,
+          "max_calls": 1195,
+          "max_ns": 6037985121,
+          "max_peer_ns": 1790625604,
+          "max_sent_bytes": 21114976,
+          "min_ns": 6001365446,
+          "reduction_input_bytes": 3664560,
+          "sent_bytes": 62445880
+        },
+        "gas": {
+          "invocations": 2,
+          "max_calls": 54,
+          "max_ns": 44591873,
+          "max_peer_ns": 24248118,
+          "max_sent_bytes": 1425416,
+          "min_ns": 44568293,
+          "reduction_input_bytes": 432,
+          "sent_bytes": 3904264
+        },
+        "mass refresh": {
+          "invocations": 2,
+          "max_calls": 282,
+          "max_ns": 1570435353,
+          "max_peer_ns": 86500024,
+          "max_sent_bytes": 7131064,
+          "min_ns": 1570245410,
+          "reduction_input_bytes": 923760,
+          "sent_bytes": 21226296
+        },
+        "orbit and gas": {
+          "invocations": 2,
+          "max_calls": 602,
+          "max_ns": 1157714398,
+          "max_peer_ns": 114962612,
+          "max_sent_bytes": 10089656,
+          "min_ns": 1157493324,
+          "reduction_input_bytes": 2250528,
+          "sent_bytes": 29660528
+        },
+        "particle blocks": {
+          "invocations": 2,
+          "max_calls": 277,
+          "max_ns": 543287419,
+          "max_peer_ns": 74122086,
+          "max_sent_bytes": 2990000,
+          "min_ns": 543286829,
+          "reduction_input_bytes": 1781520,
+          "sent_bytes": 8466432
+        },
+        "route births": {
+          "invocations": 2,
+          "max_calls": 12,
+          "max_ns": 1078666001,
+          "max_peer_ns": 1078432629,
+          "max_sent_bytes": 314568,
+          "min_ns": 576146,
+          "reduction_input_bytes": 96,
+          "sent_bytes": 703288
+        },
+        "save checkpoint": {
+          "invocations": 3,
+          "max_calls": 18,
+          "max_ns": 660108401,
+          "max_peer_ns": 456272670,
+          "max_sent_bytes": 0,
+          "min_ns": 660049000,
+          "reduction_input_bytes": 864,
+          "sent_bytes": 0
+        },
+        "sink transfer": {
+          "invocations": 2,
+          "max_calls": 16,
+          "max_ns": 365985,
+          "max_peer_ns": 138113,
+          "max_sent_bytes": 1312,
+          "min_ns": 350825,
+          "reduction_input_bytes": 28656,
+          "sent_bytes": 2624
+        },
+        "source cells": {
+          "invocations": 2,
+          "max_calls": 0,
+          "max_ns": 2149255315,
+          "max_peer_ns": 0,
+          "max_sent_bytes": 0,
+          "min_ns": 1070980967,
+          "reduction_input_bytes": 0,
+          "sent_bytes": 0
+        },
+        "source step": {
+          "invocations": 2,
+          "max_calls": 318,
+          "max_ns": 3725316080,
+          "max_peer_ns": 1145484946,
+          "max_sent_bytes": 7913888,
+          "min_ns": 3725107187,
+          "reduction_input_bytes": 952560,
+          "sent_bytes": 23333040
+        },
+        "trial mesh": {
+          "invocations": 2,
+          "max_calls": 32,
+          "max_ns": 30401144,
+          "max_peer_ns": 18501154,
+          "max_sent_bytes": 403840,
+          "min_ns": 30383714,
+          "reduction_input_bytes": 288,
+          "sent_bytes": 858752
+        }
+      },
+      "unavailable": 0
+    },
+    "profile4": {
+      "peak_bytes": 34566144,
+      "phases": {
+        "all": {
+          "invocations": 1,
+          "max_calls": 1219,
+          "max_ns": 4183512909,
+          "max_peer_ns": 299318557,
+          "max_sent_bytes": 19307632,
+          "min_ns": 4091668473,
+          "reduction_input_bytes": 4886560,
+          "sent_bytes": 75674208
+        },
+        "gas": {
+          "invocations": 2,
+          "max_calls": 54,
+          "max_ns": 24146520,
+          "max_peer_ns": 4928554,
+          "max_sent_bytes": 1431688,
+          "min_ns": 24109380,
+          "reduction_input_bytes": 640,
+          "sent_bytes": 5206024
+        },
+        "mass refresh": {
+          "invocations": 2,
+          "max_calls": 286,
+          "max_ns": 1104387561,
+          "max_peer_ns": 21949259,
+          "max_sent_bytes": 6529648,
+          "min_ns": 1104102987,
+          "reduction_input_bytes": 1231808,
+          "sent_bytes": 25911560
+        },
+        "orbit and gas": {
+          "invocations": 2,
+          "max_calls": 608,
+          "max_ns": 811449732,
+          "max_peer_ns": 44652040,
+          "max_sent_bytes": 9080216,
+          "min_ns": 811290060,
+          "reduction_input_bytes": 3000896,
+          "sent_bytes": 35582240
+        },
+        "particle blocks": {
+          "invocations": 2,
+          "max_calls": 279,
+          "max_ns": 372842965,
+          "max_peer_ns": 27417724,
+          "max_sent_bytes": 2700336,
+          "min_ns": 372842375,
+          "reduction_input_bytes": 2375360,
+          "sent_bytes": 10678776
+        },
+        "route births": {
+          "invocations": 2,
+          "max_calls": 12,
+          "max_ns": 38880480,
+          "max_peer_ns": 38706249,
+          "max_sent_bytes": 209664,
+          "min_ns": 721414,
+          "reduction_input_bytes": 128,
+          "sent_bytes": 838656
+        },
+        "save checkpoint": {
+          "invocations": 3,
+          "max_calls": 18,
+          "max_ns": 766940939,
+          "max_peer_ns": 183478519,
+          "max_sent_bytes": 0,
+          "min_ns": 766927369,
+          "reduction_input_bytes": 1152,
+          "sent_bytes": 0
+        },
+        "sink transfer": {
+          "invocations": 2,
+          "max_calls": 16,
+          "max_ns": 249891,
+          "max_peer_ns": 68351,
+          "max_sent_bytes": 1312,
+          "min_ns": 234421,
+          "reduction_input_bytes": 38208,
+          "sent_bytes": 3936
+        },
+        "source cells": {
+          "invocations": 2,
+          "max_calls": 0,
+          "max_ns": 1080240200,
+          "max_peer_ns": 0,
+          "max_sent_bytes": 0,
+          "min_ns": 1042070614,
+          "reduction_input_bytes": 0,
+          "sent_bytes": 0
+        },
+        "source step": {
+          "invocations": 2,
+          "max_calls": 322,
+          "max_ns": 2188675537,
+          "max_peer_ns": 61635504,
+          "max_sent_bytes": 7207568,
+          "min_ns": 2188504535,
+          "reduction_input_bytes": 1270208,
+          "sent_bytes": 28621928
+        },
+        "trial mesh": {
+          "invocations": 2,
+          "max_calls": 32,
+          "max_ns": 16946516,
+          "max_peer_ns": 5036431,
+          "max_sent_bytes": 410048,
+          "min_ns": 16933286,
+          "reduction_input_bytes": 448,
+          "sent_bytes": 1144320
+        }
+      },
+      "unavailable": 0
+    },
+    "profile8": {
+      "peak_bytes": 36204544,
+      "phases": {
+        "all": {
+          "invocations": 1,
+          "max_calls": 1317,
+          "max_ns": 4229856679,
+          "max_peer_ns": 2581704747,
+          "max_sent_bytes": 16062240,
+          "min_ns": 4120942634,
+          "reduction_input_bytes": 9776960,
+          "sent_bytes": 106227480
+        },
+        "gas": {
+          "invocations": 2,
+          "max_calls": 54,
+          "max_ns": 25857145,
+          "max_peer_ns": 25332539,
+          "max_sent_bytes": 1456776,
+          "min_ns": 25524682,
+          "reduction_input_bytes": 1792,
+          "sent_bytes": 5480200
+        },
+        "mass refresh": {
+          "invocations": 2,
+          "max_calls": 302,
+          "max_ns": 811126724,
+          "max_peer_ns": 256388239,
+          "max_sent_bytes": 5223112,
+          "min_ns": 810676818,
+          "reduction_input_bytes": 2464640,
+          "sent_bytes": 38060392
+        },
+        "orbit and gas": {
+          "invocations": 2,
+          "max_calls": 632,
+          "max_ns": 552368104,
+          "max_peer_ns": 161471153,
+          "max_sent_bytes": 7557280,
+          "min_ns": 551350265,
+          "reduction_input_bytes": 6003328,
+          "sent_bytes": 49947720
+        },
+        "particle blocks": {
+          "invocations": 2,
+          "max_calls": 287,
+          "max_ns": 248057287,
+          "max_peer_ns": 65307923,
+          "max_sent_bytes": 2413912,
+          "min_ns": 248053937,
+          "reduction_input_bytes": 4750720,
+          "sent_bytes": 18377912
+        },
+        "route births": {
+          "invocations": 2,
+          "max_calls": 12,
+          "max_ns": 1149205418,
+          "max_peer_ns": 1149116448,
+          "max_sent_bytes": 233216,
+          "min_ns": 3633282,
+          "reduction_input_bytes": 256,
+          "sent_bytes": 940032
+        },
+        "save checkpoint": {
+          "invocations": 3,
+          "max_calls": 18,
+          "max_ns": 1047697979,
+          "max_peer_ns": 740361457,
+          "max_sent_bytes": 0,
+          "min_ns": 1017693446,
+          "reduction_input_bytes": 2304,
+          "sent_bytes": 0
+        },
+        "sink transfer": {
+          "invocations": 2,
+          "max_calls": 18,
+          "max_ns": 578118,
+          "max_peer_ns": 497357,
+          "max_sent_bytes": 1312,
+          "min_ns": 258874,
+          "reduction_input_bytes": 76416,
+          "sent_bytes": 9184
+        },
+        "source cells": {
+          "invocations": 2,
+          "max_calls": 0,
+          "max_ns": 1145767089,
+          "max_peer_ns": 0,
+          "max_sent_bytes": 0,
+          "min_ns": 2610,
+          "reduction_input_bytes": 0,
+          "sent_bytes": 0
+        },
+        "source step": {
+          "invocations": 2,
+          "max_calls": 340,
+          "max_ns": 1963563948,
+          "max_peer_ns": 1393564149,
+          "max_sent_bytes": 5924584,
+          "min_ns": 1962580187,
+          "reduction_input_bytes": 2541440,
+          "sent_bytes": 40877384
+        },
+        "trial mesh": {
+          "invocations": 2,
+          "max_calls": 32,
+          "max_ns": 42309002,
+          "max_peer_ns": 41682939,
+          "max_sent_bytes": 434880,
+          "min_ns": 32120055,
+          "reduction_input_bytes": 1408,
+          "sent_bytes": 1417472
+        }
+      },
+      "unavailable": 0
+    },
+    "resume3": {
+      "peak_bytes": 38887424,
+      "phases": {
+        "all": {
+          "invocations": 1,
+          "max_calls": 692,
+          "max_ns": 3081476630,
+          "max_peer_ns": 416374780,
+          "max_sent_bytes": 13942128,
+          "min_ns": 3058930822,
+          "reduction_input_bytes": 2276784,
+          "sent_bytes": 40729128
+        },
+        "gas": {
+          "invocations": 1,
+          "max_calls": 27,
+          "max_ns": 25416580,
+          "max_peer_ns": 13520986,
+          "max_sent_bytes": 668040,
+          "min_ns": 25403500,
+          "reduction_input_bytes": 216,
+          "sent_bytes": 1904968
+        },
+        "load checkpoint": {
+          "invocations": 1,
+          "max_calls": 166,
+          "max_ns": 651748608,
+          "max_peer_ns": 29394495,
+          "max_sent_bytes": 3927880,
+          "min_ns": 651449544,
+          "reduction_input_bytes": 459240,
+          "sent_bytes": 11423040
+        },
+        "mass refresh": {
+          "invocations": 1,
+          "max_calls": 143,
+          "max_ns": 946194309,
+          "max_peer_ns": 60894883,
+          "max_sent_bytes": 3785296,
+          "min_ns": 946148929,
+          "reduction_input_bytes": 464952,
+          "sent_bytes": 11251848
+        },
+        "orbit and gas": {
+          "invocations": 1,
+          "max_calls": 304,
+          "max_ns": 893283985,
+          "max_peer_ns": 69870619,
+          "max_sent_bytes": 5678200,
+          "min_ns": 893267905,
+          "reduction_input_bytes": 1336800,
+          "sent_bytes": 16512640
+        },
+        "particle blocks": {
+          "invocations": 1,
+          "max_calls": 155,
+          "max_ns": 458822607,
+          "max_peer_ns": 45242072,
+          "max_sent_bytes": 1952680,
+          "min_ns": 458822157,
+          "reduction_input_bytes": 1102560,
+          "sent_bytes": 5535128
+        },
+        "route births": {
+          "invocations": 1,
+          "max_calls": 6,
+          "max_ns": 30720609,
+          "max_peer_ns": 30602857,
+          "max_sent_bytes": 157328,
+          "min_ns": 321064,
+          "reduction_input_bytes": 48,
+          "sent_bytes": 351776
+        },
+        "save checkpoint": {
+          "invocations": 2,
+          "max_calls": 12,
+          "max_ns": 428306660,
+          "max_peer_ns": 256684515,
+          "max_sent_bytes": 0,
+          "min_ns": 428302950,
+          "reduction_input_bytes": 576,
+          "sent_bytes": 0
+        },
+        "sink transfer": {
+          "invocations": 1,
+          "max_calls": 8,
+          "max_ns": 197402,
+          "max_peer_ns": 72760,
+          "max_sent_bytes": 656,
+          "min_ns": 190102,
+          "reduction_input_bytes": 14328,
+          "sent_bytes": 1312
+        },
+        "source cells": {
+          "invocations": 1,
+          "max_calls": 0,
+          "max_ns": 59917851,
+          "max_peer_ns": 0,
+          "max_sent_bytes": 0,
+          "min_ns": 29518625,
+          "reduction_input_bytes": 0,
+          "sent_bytes": 0
+        },
+        "source step": {
+          "invocations": 1,
+          "max_calls": 161,
+          "max_ns": 1008813040,
+          "max_peer_ns": 72558837,
+          "max_sent_bytes": 4176752,
+          "min_ns": 1008797410,
+          "reduction_input_bytes": 479352,
+          "sent_bytes": 12305352
+        },
+        "trial mesh": {
+          "invocations": 1,
+          "max_calls": 16,
+          "max_ns": 15980057,
+          "max_peer_ns": 7216770,
+          "max_sent_bytes": 253504,
+          "min_ns": 15967686,
+          "reduction_input_bytes": 144,
+          "sent_bytes": 487616
+        }
+      },
+      "unavailable": 0
+    }
+  },
+  "material_sha256": {
+    "dark": "00fc3ce965a9153d187a7d56949ae728997b73c8b4c95ecd29fa2597da2fc5dc",
+    "gas": "72b6d465a951afc62e35d6bdc8ee9abc25620ad76587b6b7e3b7654bb9ea144c",
+    "stars": "8b88d1da286f62f3cce4e68b683ad8e5985746e35dee7be0abd0fc0c7cc9a01a"
+  },
+  "max_relative_source": {
+    "plain3": 0.0,
+    "profile1": 1.0869672834680095e-13,
+    "profile2": 2.4925353494725822e-14,
+    "profile3": 0.0,
+    "profile4": 2.4500489514702698e-14,
+    "profile8": 2.4500489514702698e-14,
+    "resume3": 2.4925353494725822e-14
+  },
+  "stars": 8192
+}

@@ -1,0 +1,95 @@
+{
+  "pr30dc2f5c04-c0": {
+    "args": [
+      "timeout",
+      "420",
+      "./solver",
+      "--exact",
+      "peers::profile::tests::one_peer_excludes_self_and_tracks_nested_calls",
+      "--nocapture"
+    ],
+    "command_sha256": "ae8d93d44afbea36fb49c9fb19e8c59a4ad7eee3225906da98689c0483aab519",
+    "cpu": 1,
+    "end": "Wed Dec 30 10:26:28 AM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "solver": "901c1671c9e8b30f4b6f0977a310071410b31e9ad3366abef63f9a5af36d2502"
+    },
+    "memory": "3Gi",
+    "name": "om26-pr30dc2f5c04-c0.1",
+    "output_sha256": "f6110aee8818e86441d8ec08d89dcf789947d31ec0eed200acea9ac78433f0f9",
+    "progress": "\nrunning 1 test\ntest peers::profile::tests::one_peer_excludes_self_and_tracks_nested_calls ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 33 filtered out; finished in 0.00s\n\n",
+    "receipt": "Wed Dec 30 10:26:28 AM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\n901c1671c9e8b30f4b6f0977a310071410b31e9ad3366abef63f9a5af36d2502  solver\nWed Dec 30 10:26:28 AM UTC 2026\nstatus 0\nf6110aee8818e86441d8ec08d89dcf789947d31ec0eed200acea9ac78433f0f9  progress\n",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "3221225472"
+    ],
+    "source": "dc2f5c04aaa48cca4c67d548f5d670f601204da4",
+    "start": "Wed Dec 30 10:26:28 AM UTC 2026",
+    "threads": 1
+  },
+  "pr30dc2f5c04-c1": {
+    "args": [
+      "timeout",
+      "420",
+      "./solver",
+      "--exact",
+      "peers::profile::tests::three_peers_count_remote_words_once_per_recipient",
+      "--nocapture"
+    ],
+    "command_sha256": "0012f42fc6df457d3e28a3db69a38aa92e2c6790884adc4734ec3240d7d1c375",
+    "cpu": 1,
+    "end": "Wed Dec 30 10:26:24 AM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "solver": "901c1671c9e8b30f4b6f0977a310071410b31e9ad3366abef63f9a5af36d2502"
+    },
+    "memory": "3Gi",
+    "name": "om26-pr30dc2f5c04-c1.1",
+    "output_sha256": "7bdcb934f7eaa2528bea93679bbd18abd03c74e22acbc0ab7ae83f3b2ddff6cc",
+    "progress": "\nrunning 1 test\ntest peers::profile::tests::three_peers_count_remote_words_once_per_recipient ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 33 filtered out; finished in 0.00s\n\n",
+    "receipt": "Wed Dec 30 10:26:24 AM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\n901c1671c9e8b30f4b6f0977a310071410b31e9ad3366abef63f9a5af36d2502  solver\nWed Dec 30 10:26:24 AM UTC 2026\nstatus 0\n7bdcb934f7eaa2528bea93679bbd18abd03c74e22acbc0ab7ae83f3b2ddff6cc  progress\n",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "3221225472"
+    ],
+    "source": "dc2f5c04aaa48cca4c67d548f5d670f601204da4",
+    "start": "Wed Dec 30 10:26:24 AM UTC 2026",
+    "threads": 1
+  },
+  "pr30dc2f5c04-c2": {
+    "args": [
+      "timeout",
+      "420",
+      "./solver",
+      "--exact",
+      "peers::profile::tests::rejected_message_and_unwinding_restore_scope",
+      "--nocapture"
+    ],
+    "command_sha256": "5fec234b9f5808b48f29822ba75fb4a89eda24ce38b295df98746866328f607b",
+    "cpu": 1,
+    "end": "Wed Dec 30 10:26:26 AM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "solver": "901c1671c9e8b30f4b6f0977a310071410b31e9ad3366abef63f9a5af36d2502"
+    },
+    "memory": "3Gi",
+    "name": "om26-pr30dc2f5c04-c2.1",
+    "output_sha256": "74b8a6847316d6567b43b9bf145d853bfc0ba1d2364c7af7f2c774534a8a8f37",
+    "progress": "\nrunning 1 test\ntest peers::profile::tests::rejected_message_and_unwinding_restore_scope ... \nthread '<unnamed>' (21) panicked at crates/mhd-parallel/src/peers/profile/tests.rs:86:35:\ntrial aborted\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 33 filtered out; finished in 0.00s\n\n",
+    "receipt": "Wed Dec 30 10:26:26 AM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\n901c1671c9e8b30f4b6f0977a310071410b31e9ad3366abef63f9a5af36d2502  solver\nWed Dec 30 10:26:26 AM UTC 2026\nstatus 0\n74b8a6847316d6567b43b9bf145d853bfc0ba1d2364c7af7f2c774534a8a8f37  progress\n",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "3221225472"
+    ],
+    "source": "dc2f5c04aaa48cca4c67d548f5d670f601204da4",
+    "start": "Wed Dec 30 10:26:26 AM UTC 2026",
+    "threads": 1
+  }
+}
