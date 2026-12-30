@@ -8,6 +8,8 @@
 //! Prefix the normal arguments with `--mpi-profile` to print one
 //! inclusive report per rank. Use `--mpi-profile-counted` instead to
 //! partition by counted gravity work throughout the profiled run.
+//! `--mpi-profile-single-pass` uses counted work and skips the provisional
+//! walk when the particle catalogue has no previous work estimates.
 //! See benchmarks/cosmology/source-profile.
 #[path = "../../../crates/galaxy-sim/examples/cosmic-box.rs"]
 #[allow(dead_code)]
@@ -55,6 +57,9 @@ fn main() {
         Some((flag, rest)) if flag == "--mpi-profile" => (Some(TreePmBalance::Measured), rest),
         Some((flag, rest)) if flag == "--mpi-profile-counted" => {
             (Some(TreePmBalance::Counted), rest)
+        }
+        Some((flag, rest)) if flag == "--mpi-profile-single-pass" => {
+            (Some(TreePmBalance::CountedSinglePass), rest)
         }
         _ => (None, args.as_slice()),
     };

@@ -47,6 +47,11 @@ pub enum TreePmBalance {
     /// Counted work alone, also for the shortest walks. Boundaries then
     /// repeat exactly from run to run.
     Counted,
+    /// Like `Counted`, but when no prior workload is available, keep
+    /// the first particle-count partition for the force solve. The first
+    /// walk supplies work estimates for the next decomposition. On
+    /// clustered inputs that first partition can be poorly balanced.
+    CountedSinglePass,
 }
 
 thread_local! {
@@ -319,6 +324,7 @@ impl<'a, L: Reductions> DistributedTreePm<'a, L> {
         key.boolean(opening.order == crate::Multipole::Quadrupole);
         key.float(scale_factor);
         key.boolean(balance == TreePmBalance::Measured);
+        key.boolean(balance == TreePmBalance::CountedSinglePass);
         key.boolean(work.is_some());
         if let Some(mass) = other_mass {
             key.string("component-drift-v1");
@@ -379,14 +385,16 @@ impl<'a, L: Reductions> DistributedTreePm<'a, L> {
             weigh: false,
             failed: false,
         };
-        let first = layout.ranks().get() > 1 && work.is_none();
-        state.weigh = weigh && !first;
-        // Without known work start from equal particle counts, then balance the
-        // measured work.
+        // A provisional walk only estimates cost. All other first walks
+        // supply the actual forces and any requested potential together.
+        let repartition = layout.ranks().get() > 1
+            && work.is_none()
+            && balance != TreePmBalance::CountedSinglePass;
+        state.weigh = weigh && !repartition;
         state.place(0)?;
         state.complete_short()?;
         // Forces do not depend on the boundaries, and one rank has none.
-        if first {
+        if repartition {
             state.weigh = weigh;
             state.work[0] = 0;
             state.place(0)?;
@@ -477,7 +485,7 @@ impl<'a, L: Reductions> DistributedTreePm<'a, L> {
         let bodies = std::mem::take(&mut self.bodies);
         let least = match self.balance {
             TreePmBalance::Measured => WORTH_MOVING * l.ranks().get() as u64,
-            TreePmBalance::Counted => 1,
+            TreePmBalance::Counted | TreePmBalance::CountedSinglePass => 1,
         };
         self.cut = choose(self.level, self.cut, &self.known, least);
         let (domain, bodies) = timed(&mut self.seconds.decompose, || {

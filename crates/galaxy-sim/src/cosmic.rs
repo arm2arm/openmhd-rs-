@@ -457,7 +457,8 @@ impl Universe {
             }
         })?;
         let spent = field.seconds();
-        // Without known loads there are two walks, and the first is not balanced.
+        // Without known loads the first partition follows particle counts.
+        // The default policy then repartitions and walks again.
         let kernels = if !reuse {
             ["first walks", "first waits"]
         } else {
