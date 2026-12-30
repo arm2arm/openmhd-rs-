@@ -54,8 +54,13 @@ fn rehashed_inconsistent_energy_headers_are_rejected() {
         ];
         if steps == 1 {
             corrupt.pop();
-            corrupt.push((LAST, 0.));
+        } else {
+            // These launches cannot fit into just the first interval.
+            // Zeroing the final work alone still satisfies the bounds
+            // on total work, so the count must constrain the last step.
+            assert!(s.wind_budget().unwrap().launched.events > 64 / 2);
         }
+        corrupt.push((LAST, 0.));
         for (at, value) in corrupt {
             let mut bad = data.clone();
             bad[at..at + 8].copy_from_slice(&value.to_le_bytes());

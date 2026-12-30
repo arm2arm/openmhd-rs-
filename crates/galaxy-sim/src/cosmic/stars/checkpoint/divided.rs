@@ -272,7 +272,10 @@ impl State {
                 && mass >= 0.
                 && last >= 0.
                 && total >= last
-                && events <= steps.saturating_mul((cells / 2) as u64)
+                // If the final work vanishes, only the previous
+                // intervals can account for any recorded launches.
+                && events <= steps.saturating_sub(u64::from(last == 0.))
+                    .saturating_mul((cells / 2) as u64)
                 && (events == 0) == (mass == 0.)
                 && (events == 0) == (spent == 0.)
                 && (events == 0) == (total == 0.)
