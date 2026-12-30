@@ -52,6 +52,12 @@ RMS divergence rose by 0.43% and 0.47%. Drift had the smallest
 loss and translation error and the largest divergence in every
 comparison below.
 
+The [regional sums](../rim-divergence/README.md) show that
+the rim offsets the increase for the linear and arithmetic
+operators. For the limited-face estimate, most of the extra
+mean square comes from the interior at N = 16 and the rim
+at N = 32.
+
 Magnetic energy is mean squared field relative to the seed.
 Translation is the mean vector error against the discrete curl
 of the shifted seed divided by 0.001. The final three columns

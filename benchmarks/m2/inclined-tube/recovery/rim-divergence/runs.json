@@ -1,0 +1,142 @@
+{
+  "source": "d3d798ef3b714f9bd86644ac71009358deb662ea",
+  "archive": "e3e34891445f2661a89a2e842f0a885f9ed40371",
+  "controls": {
+    "membership": {
+      "name": "om26-itdvgd3d798efc-membership.1",
+      "args": [
+        "timeout",
+        "300",
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_squares.Accounting.test_membership"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "3Gi",
+      "inputs": {
+        "squares.py": "d1ef4ba00c99f94137521040a2f577eebcb81b112c4d889c55a144c7374b4869",
+        "frames.py": "610e602d9ca665e788b3dacd2569dc58b492def8dc15aa0b5288c8f0b493910c",
+        "test_squares.py": "982d7206264950c22be3875ec34ac8ede4776681b86ebd44468545a596c4c6e7"
+      },
+      "command_sha256": "7ae226840a209478d0cb2cddfc978e2522bb049e9019236b980405e109ab2723",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "24f84087b28812369eae3ed1d33623a41aa9b2e4a5a56c20bb5d0f4495f5bb4a",
+      "start": "Wed Dec 30 01:08:37 PM UTC 2026",
+      "end": "Wed Dec 30 01:08:37 PM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "3221225472"
+      ],
+      "receipt": "Wed Dec 30 01:08:37 PM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\nd1ef4ba00c99f94137521040a2f577eebcb81b112c4d889c55a144c7374b4869  squares.py\n610e602d9ca665e788b3dacd2569dc58b492def8dc15aa0b5288c8f0b493910c  frames.py\n982d7206264950c22be3875ec34ac8ede4776681b86ebd44468545a596c4c6e7  test_squares.py\nWed Dec 30 01:08:37 PM UTC 2026\nstatus 0\n24f84087b28812369eae3ed1d33623a41aa9b2e4a5a56c20bb5d0f4495f5bb4a  progress\n",
+      "progress": "test_membership (test_squares.Accounting.test_membership) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.235s\n\nOK\n"
+    },
+    "signed": {
+      "name": "om26-itdvgd3d798efc-signed.1",
+      "args": [
+        "timeout",
+        "300",
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_squares.Accounting.test_signed"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "3Gi",
+      "inputs": {
+        "squares.py": "d1ef4ba00c99f94137521040a2f577eebcb81b112c4d889c55a144c7374b4869",
+        "frames.py": "610e602d9ca665e788b3dacd2569dc58b492def8dc15aa0b5288c8f0b493910c",
+        "test_squares.py": "982d7206264950c22be3875ec34ac8ede4776681b86ebd44468545a596c4c6e7"
+      },
+      "command_sha256": "c297c791e3ad7d9b33e474528216c527f9b187df0b01aedd0c6e19239ad4ef88",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "14be146b3ffdddef14e936c0cbf03a85ea70d0f4d7247530c179fd549e787fa8",
+      "start": "Wed Dec 30 01:08:40 PM UTC 2026",
+      "end": "Wed Dec 30 01:08:40 PM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "3221225472"
+      ],
+      "receipt": "Wed Dec 30 01:08:40 PM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\nd1ef4ba00c99f94137521040a2f577eebcb81b112c4d889c55a144c7374b4869  squares.py\n610e602d9ca665e788b3dacd2569dc58b492def8dc15aa0b5288c8f0b493910c  frames.py\n982d7206264950c22be3875ec34ac8ede4776681b86ebd44468545a596c4c6e7  test_squares.py\nWed Dec 30 01:08:40 PM UTC 2026\nstatus 0\n14be146b3ffdddef14e936c0cbf03a85ea70d0f4d7247530c179fd549e787fa8  progress\n",
+      "progress": "test_signed (test_squares.Accounting.test_signed) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+    }
+  },
+  "reductions": {
+    "n16": {
+      "name": "om26-itdvgd3d798efs16-n16.1",
+      "args": [
+        "timeout",
+        "300",
+        "python3",
+        "-B",
+        "squares.py",
+        "16"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "3Gi",
+      "inputs": {
+        "squares.py": "d1ef4ba00c99f94137521040a2f577eebcb81b112c4d889c55a144c7374b4869",
+        "frames.py": "610e602d9ca665e788b3dacd2569dc58b492def8dc15aa0b5288c8f0b493910c",
+        "prior.json": "be40eabc8be66aa1028d28d05bf519787e1b5f1e861929b661991948996d8f63",
+        "local.bin.xz": "35ded79a0766fbcfe10a6f63c22717d20cfc694c1d523eadec5630e96c80a00f",
+        "rim.bin.xz": "cb1a17144c8af9485942278aa47e8a0f07be7e9887029089847122cc84a89895"
+      },
+      "command_sha256": "a8e178ad86d082cfc8e45ff5ea40209a5ed09d1333e0a202afda511aeea40daf",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "67d4da555a02a401e2ffe54d531af3aed181c63ab8406fd9ad51a3446462afb8",
+      "start": "Wed Dec 30 01:09:12 PM UTC 2026",
+      "end": "Wed Dec 30 01:09:12 PM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "3221225472"
+      ],
+      "receipt": "Wed Dec 30 01:09:12 PM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\nd1ef4ba00c99f94137521040a2f577eebcb81b112c4d889c55a144c7374b4869  squares.py\n610e602d9ca665e788b3dacd2569dc58b492def8dc15aa0b5288c8f0b493910c  frames.py\nbe40eabc8be66aa1028d28d05bf519787e1b5f1e861929b661991948996d8f63  prior.json\n35ded79a0766fbcfe10a6f63c22717d20cfc694c1d523eadec5630e96c80a00f  local.bin.xz\ncb1a17144c8af9485942278aa47e8a0f07be7e9887029089847122cc84a89895  rim.bin.xz\nWed Dec 30 01:09:12 PM UTC 2026\nstatus 0\n67d4da555a02a401e2ffe54d531af3aed181c63ab8406fd9ad51a3446462afb8  progress\n"
+    },
+    "n32": {
+      "name": "om26-itdvgd3d798efs32-n32.1",
+      "args": [
+        "timeout",
+        "300",
+        "python3",
+        "-B",
+        "squares.py",
+        "32"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "3Gi",
+      "inputs": {
+        "squares.py": "d1ef4ba00c99f94137521040a2f577eebcb81b112c4d889c55a144c7374b4869",
+        "frames.py": "610e602d9ca665e788b3dacd2569dc58b492def8dc15aa0b5288c8f0b493910c",
+        "prior.json": "be40eabc8be66aa1028d28d05bf519787e1b5f1e861929b661991948996d8f63",
+        "local.bin.xz": "13fc82b7253abad834908c5360d597052b301e13c29e10834b8d475b19fab85f",
+        "rim.bin.xz": "e054bf4bd788d2c2c05d2588c284028a4680fcf5debaf29f0e6b5ca86a6b8649"
+      },
+      "command_sha256": "75b22d0e25ea54620ee2062ca9a2f61cc200e41eb4330f680e968abdbc09e6e2",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "e240cf6e5c1e6fce3df6414317f589f6adcbb22476b834a5a6ba4cdf43b9d57b",
+      "start": "Wed Dec 30 01:09:32 PM UTC 2026",
+      "end": "Wed Dec 30 01:09:35 PM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "3221225472"
+      ],
+      "receipt": "Wed Dec 30 01:09:32 PM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\nd1ef4ba00c99f94137521040a2f577eebcb81b112c4d889c55a144c7374b4869  squares.py\n610e602d9ca665e788b3dacd2569dc58b492def8dc15aa0b5288c8f0b493910c  frames.py\nbe40eabc8be66aa1028d28d05bf519787e1b5f1e861929b661991948996d8f63  prior.json\n13fc82b7253abad834908c5360d597052b301e13c29e10834b8d475b19fab85f  local.bin.xz\ne054bf4bd788d2c2c05d2588c284028a4680fcf5debaf29f0e6b5ca86a6b8649  rim.bin.xz\nWed Dec 30 01:09:35 PM UTC 2026\nstatus 0\ne240cf6e5c1e6fce3df6414317f589f6adcbb22476b834a5a6ba4cdf43b9d57b  progress\n"
+    }
+  }
+}
