@@ -185,10 +185,7 @@ strong-field qualification follows. Keep the earlier [undamped
 failures](../README.md#six-archive-comparisons-failed) and
 [strong-field limitation](../../DAMPING.md).
 
-The next diagnostic should separate gas entropy advected across
-faces from entropy generated inside cells during the first two
-spacings. Include cells beyond the first two pairs. Compare the
-result with the same initial gas in a zero-field collision using
-its own exact jump. Keep the original and quiet moving meshes and
-ordinary sharing. That would test how much of the early entropy
-excess occurs even without a magnetic force.
+The [next diagnostic](../entropy/README.md) traces the entropy
+carried through faces during the first two spacings and repeats the
+collision with no magnetic field. The excess persists in gas alone
+and exceeds an upper bound from averaging the exact planar states.
