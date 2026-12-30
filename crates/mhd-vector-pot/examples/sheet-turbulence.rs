@@ -4,8 +4,8 @@
 //! `sheet-turbulence [split-heat] GAMMA BETA N SEED END HOURS THREADS FOLDER [KIND BY RM AT]`
 //!
 //! `SEED` may also be the folder of a run with half the cells along each axis. Then the gas
-//! starts at t = 0 as that run ended, and goes on cooling. The end has to be a time at
-//! which the box is a whole number of widths past its image, or a multiple of 2/3.
+//! starts at t = 0 as that run ended, with its field, and goes on cooling. The end has to be
+//! a time at which the box is a whole number of widths past its image, or a multiple of 2/3.
 //!
 //! With `split-heat` the gas conducts its heat in steps of its own, which do not limit
 //! the others. A run goes on with the choice it started with.
@@ -245,6 +245,7 @@ fn run(case: &[String], split: bool, folder: &Path, magnet: Option<&Magnet>) -> 
     // rest, and in these motions it soon empties a cold cell of its heat.
     evolve(
         &case,
+        &mut (),
         || match seed.parse() {
             Ok(seed) => start(gamma, n, seed),
             Err(_) => finer(Path::new(seed), gamma, n),

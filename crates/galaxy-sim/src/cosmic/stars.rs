@@ -229,6 +229,7 @@ impl Universe {
             || self.gas.domain.shear != Default::default()
             || self.steps != 0
             || self.sources.is_some()
+            || self.carried.is_some()
         {
             return Err(CosmicError::Setup(
                 "star formation needs an initial undivided, unsheared box",
@@ -273,6 +274,7 @@ impl Universe {
             accuracy: self.accuracy,
             gas,
             dark: self.dark.clone(),
+            carried: None,
             sources: self.sources.clone(),
             a: self.a,
             steps: self.steps,
