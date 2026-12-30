@@ -272,13 +272,14 @@ impl Mesh {
     fn holes(&self, state: &[CellState3]) -> Vec<usize> {
         let mass = |i: usize| state[i].conserved[0];
         let failed = self.store.map(state.len(), |i| {
-            let near = self
+            let mut near = self
                 .contacts_of(i)
                 .filter_map(|(id, _)| match self.contact(id) {
                     (a, _, other) if a == i => other,
                     (a, ..) => Some(a),
                 });
-            mass(i) < 0.1 * near.map(mass).fold(f64::INFINITY, f64::min)
+            // The first neighbour ends the search for nearly every cell.
+            near.all(|j| mass(i) < 0.1 * mass(j))
         });
         (0..state.len()).filter(|&i| failed[i]).collect()
     }
