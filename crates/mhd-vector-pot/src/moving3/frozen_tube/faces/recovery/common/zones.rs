@@ -137,6 +137,32 @@ fn observe(sample: Sample, n: u32, step: u32, mask: Mask) -> Result<()> {
     Ok(())
 }
 
+// The paired frames omit the auxiliary origin. Integrate Drift only
+// to the start clock, then require identity of the complete frame
+// before evaluating the first intervention.
+fn native_input(n: u32, step: u32, row: &[u8]) -> Result<Sample> {
+    let dt = 1. / f64::from(64 * n);
+    let Sample {
+        sim: nominal,
+        gauge,
+        field,
+    } = recover(tube(n)?, step, dt, row)?;
+    let position = nominal.origin.position;
+    drop(nominal);
+    let mut sim = tube(n)?;
+    for _ in 0..step {
+        let report = sim.step(dt)?;
+        assert_eq!(report.face_reconstruction_fallbacks, [0, 0]);
+    }
+    let mut actual = Vec::new();
+    frame(&mut actual, step, &sim, &gauge, &field)?;
+    if actual != row || sim.time() != dt * f64::from(step) {
+        return Err("unmatched native gas history".into());
+    }
+    println!("ORIGIN {position:?} {:?}", sim.origin.position);
+    Ok(Sample { sim, gauge, field })
+}
+
 #[test]
 #[ignore = "one archived native interval and shared face selection per REANA workflow"]
 fn archived_faces() -> Result<()> {
@@ -156,7 +182,7 @@ fn archived_faces() -> Result<()> {
     parallel::with_threads(4, || {
         let row = std::fs::read("input.bin")?;
         println!("MASK {choice} {:x}", Sha256::digest(&row));
-        let sample = recover(tube(n)?, step, 1. / f64::from(64 * n), &row)?;
+        let sample = native_input(n, step, &row)?;
         observe(sample, n, step, mask)
     })?
 }
@@ -194,4 +220,18 @@ fn zone_replay() -> Result<()> {
         sim,
     };
     observe(sample, 8, 0, Mask::Rim)
+}
+
+#[test]
+fn zone_origin() -> Result<()> {
+    let mut sim = tube(8)?;
+    for _ in 0..2 {
+        sim.step(1. / 512.)?;
+    }
+    let mut row = Vec::new();
+    frame(&mut row, 2, &sim, &potentials(sim.cells()), sim.field())?;
+    let sample = native_input(8, 2, &row)?;
+    assert_eq!(sample.sim.origin.position, sim.origin.position);
+    assert_eq!(sample.field, sim.field());
+    observe(sample, 8, 2, Mask::Exterior)
 }
