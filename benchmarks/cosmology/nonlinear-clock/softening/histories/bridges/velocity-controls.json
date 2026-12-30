@@ -1,0 +1,134 @@
+{
+  "chain": {
+    "args": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_kinematics.Kinematics.test_chain"
+    ],
+    "command_sha256": "9a3071af7727de324723be8e8dca8192071c1f6af50840fcff739192bce2029a",
+    "cpu": 1,
+    "end": "Wed Dec 30 11:38:16 AM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "kinematics.py": "f225f5ec7b1205049652132031f38296db9ac19158c958a0a1ad2b6bde878222",
+      "links.py": "957af80f1bccafa94b5d9fc34142e966fc5861912d77b4d66ef825d1e66b6e0a",
+      "spatial.py": "3ef8303f926e1fad3ce08b3fc74c63c9f5c2db0a5d7718d71a79185f8555175b",
+      "test_kinematics.py": "d84460df1e263e01dbf995663e9f5471cf12e666c4e0925343e4ca156f3ae04f"
+    },
+    "memory": "1Gi",
+    "name": "om26-vel66b7530fadft-chain.1",
+    "output_sha256": "4015f5e5d122fc3cdf4b2592a0ce83e178f9c130080dca9041d270d39e91ade7",
+    "progress": "test_chain (test_kinematics.Kinematics.test_chain) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+    "receipt": "Wed Dec 30 11:38:16 AM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\n957af80f1bccafa94b5d9fc34142e966fc5861912d77b4d66ef825d1e66b6e0a  links.py\nf225f5ec7b1205049652132031f38296db9ac19158c958a0a1ad2b6bde878222  kinematics.py\nd84460df1e263e01dbf995663e9f5471cf12e666c4e0925343e4ca156f3ae04f  test_kinematics.py\n3ef8303f926e1fad3ce08b3fc74c63c9f5c2db0a5d7718d71a79185f8555175b  spatial.py\nWed Dec 30 11:38:16 AM UTC 2026\nstatus 0\n4015f5e5d122fc3cdf4b2592a0ce83e178f9c130080dca9041d270d39e91ade7  progress\n",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "1073741824"
+    ],
+    "start": "Wed Dec 30 11:38:16 AM UTC 2026",
+    "threads": 1
+  },
+  "clipped": {
+    "args": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_kinematics.Kinematics.test_clipped"
+    ],
+    "command_sha256": "69cbfcb8c40b1fc61fb59ed3a926e797a33284f0653a8f68f9bc07bb591bf2c5",
+    "cpu": 1,
+    "end": "Wed Dec 30 11:38:14 AM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "kinematics.py": "f225f5ec7b1205049652132031f38296db9ac19158c958a0a1ad2b6bde878222",
+      "links.py": "957af80f1bccafa94b5d9fc34142e966fc5861912d77b4d66ef825d1e66b6e0a",
+      "spatial.py": "3ef8303f926e1fad3ce08b3fc74c63c9f5c2db0a5d7718d71a79185f8555175b",
+      "test_kinematics.py": "d84460df1e263e01dbf995663e9f5471cf12e666c4e0925343e4ca156f3ae04f"
+    },
+    "memory": "1Gi",
+    "name": "om26-vel66b7530fadft-clipped.1",
+    "output_sha256": "e7f3da98bd915425ab8426700d125b402c570238b4aa51161b0997edf758f60d",
+    "progress": "test_clipped (test_kinematics.Kinematics.test_clipped) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+    "receipt": "Wed Dec 30 11:38:14 AM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\n957af80f1bccafa94b5d9fc34142e966fc5861912d77b4d66ef825d1e66b6e0a  links.py\nf225f5ec7b1205049652132031f38296db9ac19158c958a0a1ad2b6bde878222  kinematics.py\nd84460df1e263e01dbf995663e9f5471cf12e666c4e0925343e4ca156f3ae04f  test_kinematics.py\n3ef8303f926e1fad3ce08b3fc74c63c9f5c2db0a5d7718d71a79185f8555175b  spatial.py\nWed Dec 30 11:38:14 AM UTC 2026\nstatus 0\ne7f3da98bd915425ab8426700d125b402c570238b4aa51161b0997edf758f60d  progress\n",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "1073741824"
+    ],
+    "start": "Wed Dec 30 11:38:14 AM UTC 2026",
+    "threads": 1
+  },
+  "constant": {
+    "args": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_kinematics.Kinematics.test_constant"
+    ],
+    "command_sha256": "579fa1a114f263cc7b7103b2c3a520cec7209eae319d61db7a68c2898cb93f77",
+    "cpu": 1,
+    "end": "Wed Dec 30 11:38:18 AM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "kinematics.py": "f225f5ec7b1205049652132031f38296db9ac19158c958a0a1ad2b6bde878222",
+      "links.py": "957af80f1bccafa94b5d9fc34142e966fc5861912d77b4d66ef825d1e66b6e0a",
+      "spatial.py": "3ef8303f926e1fad3ce08b3fc74c63c9f5c2db0a5d7718d71a79185f8555175b",
+      "test_kinematics.py": "d84460df1e263e01dbf995663e9f5471cf12e666c4e0925343e4ca156f3ae04f"
+    },
+    "memory": "1Gi",
+    "name": "om26-vel66b7530fadft-constant.1",
+    "output_sha256": "5b7ea952f203011a549c79a08f24467350b22bde4bcd7ce34c066c13f2163968",
+    "progress": "test_constant (test_kinematics.Kinematics.test_constant) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+    "receipt": "Wed Dec 30 11:38:18 AM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\n957af80f1bccafa94b5d9fc34142e966fc5861912d77b4d66ef825d1e66b6e0a  links.py\nf225f5ec7b1205049652132031f38296db9ac19158c958a0a1ad2b6bde878222  kinematics.py\nd84460df1e263e01dbf995663e9f5471cf12e666c4e0925343e4ca156f3ae04f  test_kinematics.py\n3ef8303f926e1fad3ce08b3fc74c63c9f5c2db0a5d7718d71a79185f8555175b  spatial.py\nWed Dec 30 11:38:18 AM UTC 2026\nstatus 0\n5b7ea952f203011a549c79a08f24467350b22bde4bcd7ce34c066c13f2163968  progress\n",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "1073741824"
+    ],
+    "start": "Wed Dec 30 11:38:18 AM UTC 2026",
+    "threads": 1
+  },
+  "transverse": {
+    "args": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_kinematics.Kinematics.test_transverse"
+    ],
+    "command_sha256": "d8997a1ed03f5a76a8536456d89153d48d05121daef658d502f6cbe78f87c8bc",
+    "cpu": 1,
+    "end": "Wed Dec 30 11:38:12 AM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "kinematics.py": "f225f5ec7b1205049652132031f38296db9ac19158c958a0a1ad2b6bde878222",
+      "links.py": "957af80f1bccafa94b5d9fc34142e966fc5861912d77b4d66ef825d1e66b6e0a",
+      "spatial.py": "3ef8303f926e1fad3ce08b3fc74c63c9f5c2db0a5d7718d71a79185f8555175b",
+      "test_kinematics.py": "d84460df1e263e01dbf995663e9f5471cf12e666c4e0925343e4ca156f3ae04f"
+    },
+    "memory": "1Gi",
+    "name": "om26-vel66b7530fadft-transverse.1",
+    "output_sha256": "9f8ab90aa0ae9535725266c0ad98170ceb103a473da823bbf6df4cde7521c931",
+    "progress": "test_transverse (test_kinematics.Kinematics.test_transverse) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+    "receipt": "Wed Dec 30 11:38:12 AM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\n957af80f1bccafa94b5d9fc34142e966fc5861912d77b4d66ef825d1e66b6e0a  links.py\nf225f5ec7b1205049652132031f38296db9ac19158c958a0a1ad2b6bde878222  kinematics.py\nd84460df1e263e01dbf995663e9f5471cf12e666c4e0925343e4ca156f3ae04f  test_kinematics.py\n3ef8303f926e1fad3ce08b3fc74c63c9f5c2db0a5d7718d71a79185f8555175b  spatial.py\nWed Dec 30 11:38:12 AM UTC 2026\nstatus 0\n9f8ab90aa0ae9535725266c0ad98170ceb103a473da823bbf6df4cde7521c931  progress\n",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "1073741824"
+    ],
+    "start": "Wed Dec 30 11:38:12 AM UTC 2026",
+    "threads": 1
+  }
+}

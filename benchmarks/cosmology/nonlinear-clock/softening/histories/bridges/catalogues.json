@@ -1,0 +1,219 @@
+{
+  "eps020-coarse": {
+    "args": [
+      "python3",
+      "-B",
+      "links.py",
+      "eps020-coarse"
+    ],
+    "command_sha256": "f42ebe04f9549f3c2a26e1a8fc4095871199b92caeb8d68f2ce665d506f08e8f",
+    "cpu": 1,
+    "end": "Wed Dec 30 11:36:41 AM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "contributors.json": "20c8d0a814600d5bc7232d69a26e8cdaac10a9689512ca0852df54e9a7f87f18",
+      "links.py": "957af80f1bccafa94b5d9fc34142e966fc5861912d77b4d66ef825d1e66b6e0a",
+      "ordered.bin": "03f150ffa77c6df784fe56831de1a577d130bbf2cc67a8013b98a6077b98b5b8",
+      "spatial.py": "3ef8303f926e1fad3ce08b3fc74c63c9f5c2db0a5d7718d71a79185f8555175b"
+    },
+    "memory": "2Gi",
+    "name": "om26-link667238d39a9eps020coarse-joins.1",
+    "output_sha256": "8cb070c0f53d17a894b0e523ad3864aae33c1ee0bfbadb59bf58100d1417b062",
+    "progress": "{\"link\": 0.3125, \"name\": \"eps020-coarse\", \"pairs\": {\"5580\": {\"at_link\": [{\"leader\": 5580, \"primary\": 182, \"secondary\": 0, \"size\": 182}, {\"leader\": 1549, \"primary\": 0, \"secondary\": 99, \"size\": 99}], \"cuts\": [], \"edges\": 8828, \"joined\": false, \"transition\": {\"distance\": 0.3207907879577948, \"ids\": [1613, 30033], \"margin\": 0.00829078795779481, \"sides\": [{\"leader\": 1549, \"primary\": 0, \"secondary\": 99, \"size\": 99}, {\"leader\": 5580, \"primary\": 182, \"secondary\": 0, \"size\": 187}], \"ties\": 1}}, \"742\": {\"at_link\": [{\"leader\": 742, \"primary\": 234, \"secondary\": 0, \"size\": 234}, {\"leader\": 234278, \"primary\": 0, \"secondary\": 82, \"size\": 82}], \"cuts\": [], \"edges\": 10786, \"joined\": false, \"transition\": {\"distance\": 0.33456375807077127, \"ids\": [13223, 250983], \"margin\": 0.022063758070771267, \"sides\": [{\"leader\": 742, \"primary\": 234, \"secondary\": 0, \"size\": 245}, {\"leader\": 234278, \"primary\": 0, \"secondary\": 82, \"size\": 87}], \"ties\": 1}}}, \"search\": 0.46875}\n",
+    "receipt": "Wed Dec 30 11:36:41 AM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n957af80f1bccafa94b5d9fc34142e966fc5861912d77b4d66ef825d1e66b6e0a  links.py\n20c8d0a814600d5bc7232d69a26e8cdaac10a9689512ca0852df54e9a7f87f18  contributors.json\n3ef8303f926e1fad3ce08b3fc74c63c9f5c2db0a5d7718d71a79185f8555175b  spatial.py\n03f150ffa77c6df784fe56831de1a577d130bbf2cc67a8013b98a6077b98b5b8  ordered.bin\nWed Dec 30 11:36:41 AM UTC 2026\nstatus 0\n8cb070c0f53d17a894b0e523ad3864aae33c1ee0bfbadb59bf58100d1417b062  progress\n",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "2147483648"
+    ],
+    "start": "Wed Dec 30 11:36:41 AM UTC 2026",
+    "threads": 1
+  },
+  "eps020-fine": {
+    "args": [
+      "python3",
+      "-B",
+      "links.py",
+      "eps020-fine"
+    ],
+    "command_sha256": "de755c43741803d3b5222f9e4b599ab2aef3ba4caad3a13626ded603c1a2363b",
+    "cpu": 1,
+    "end": "Wed Dec 30 11:36:59 AM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "contributors.json": "20c8d0a814600d5bc7232d69a26e8cdaac10a9689512ca0852df54e9a7f87f18",
+      "links.py": "957af80f1bccafa94b5d9fc34142e966fc5861912d77b4d66ef825d1e66b6e0a",
+      "ordered.bin": "b3d4fb26c98bea9273c60fa8701287e2c5f5261258964870d08f90fc43e91a6b",
+      "spatial.py": "3ef8303f926e1fad3ce08b3fc74c63c9f5c2db0a5d7718d71a79185f8555175b"
+    },
+    "memory": "2Gi",
+    "name": "om26-link667238d39a9eps020fine-joins.1",
+    "output_sha256": "8ec35ba17369253e4bddfa3f029b15cf6ea1ad7e9e21bcdf5c2397f5495e0b01",
+    "progress": "{\"link\": 0.3125, \"name\": \"eps020-fine\", \"pairs\": {\"5580\": {\"at_link\": [{\"leader\": 1549, \"primary\": 163, \"secondary\": 97, \"size\": 285}, {\"leader\": 1549, \"primary\": 163, \"secondary\": 97, \"size\": 285}], \"cuts\": [{\"ids\": [1612, 259723], \"sides\": [{\"leader\": 1549, \"primary\": 2, \"secondary\": 88, \"size\": 97}, {\"leader\": 1677, \"primary\": 161, \"secondary\": 9, \"size\": 188}]}], \"edges\": 8206, \"joined\": true, \"transition\": {\"distance\": 0.2804533746597761, \"ids\": [1612, 259723], \"margin\": -0.0320466253402239, \"sides\": [{\"leader\": 1550, \"primary\": 1, \"secondary\": 78, \"size\": 84}, {\"leader\": 1677, \"primary\": 159, \"secondary\": 8, \"size\": 179}], \"ties\": 1}}, \"742\": {\"at_link\": [{\"leader\": 741, \"primary\": 214, \"secondary\": 79, \"size\": 344}, {\"leader\": 741, \"primary\": 214, \"secondary\": 79, \"size\": 344}], \"cuts\": [], \"edges\": 11031, \"joined\": true, \"transition\": {\"distance\": 0.2666350315090792, \"ids\": [872, 242791], \"margin\": -0.04586496849092081, \"sides\": [{\"leader\": 742, \"primary\": 180, \"secondary\": 3, \"size\": 195}, {\"leader\": 741, \"primary\": 4, \"secondary\": 69, \"size\": 89}], \"ties\": 1}}}, \"search\": 0.46875}\n",
+    "receipt": "Wed Dec 30 11:36:58 AM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n957af80f1bccafa94b5d9fc34142e966fc5861912d77b4d66ef825d1e66b6e0a  links.py\n20c8d0a814600d5bc7232d69a26e8cdaac10a9689512ca0852df54e9a7f87f18  contributors.json\n3ef8303f926e1fad3ce08b3fc74c63c9f5c2db0a5d7718d71a79185f8555175b  spatial.py\nb3d4fb26c98bea9273c60fa8701287e2c5f5261258964870d08f90fc43e91a6b  ordered.bin\nWed Dec 30 11:36:59 AM UTC 2026\nstatus 0\n8ec35ba17369253e4bddfa3f029b15cf6ea1ad7e9e21bcdf5c2397f5495e0b01  progress\n",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "2147483648"
+    ],
+    "start": "Wed Dec 30 11:36:58 AM UTC 2026",
+    "threads": 1
+  },
+  "eps020-joint": {
+    "args": [
+      "python3",
+      "-B",
+      "links.py",
+      "eps020-joint"
+    ],
+    "command_sha256": "6125df7b0fde5ec250d15ff429525d21d57aa34591af74d2dd08e6e586062639",
+    "cpu": 1,
+    "end": "Wed Dec 30 11:37:20 AM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "contributors.json": "20c8d0a814600d5bc7232d69a26e8cdaac10a9689512ca0852df54e9a7f87f18",
+      "links.py": "957af80f1bccafa94b5d9fc34142e966fc5861912d77b4d66ef825d1e66b6e0a",
+      "ordered.bin": "d72cd5d0b68c50f3fa83c4ed3fb527c0d77b450ef5a49fe363b74c7cefca00a4",
+      "spatial.py": "3ef8303f926e1fad3ce08b3fc74c63c9f5c2db0a5d7718d71a79185f8555175b"
+    },
+    "memory": "2Gi",
+    "name": "om26-link667238d39a9eps020joint-joins.1",
+    "output_sha256": "09d5576254f20293558a365329c006ed64517c78b3ee59e3ec21f6307d6b0f4f",
+    "progress": "{\"link\": 0.3125, \"name\": \"eps020-joint\", \"pairs\": {\"5580\": {\"at_link\": [{\"leader\": 1679, \"primary\": 166, \"secondary\": 3, \"size\": 185}, {\"leader\": 1550, \"primary\": 2, \"secondary\": 77, \"size\": 90}], \"cuts\": [], \"edges\": 8563, \"joined\": false, \"transition\": {\"distance\": 0.3336111280553132, \"ids\": [10125, 17803], \"margin\": 0.021111128055313177, \"sides\": [{\"leader\": 1677, \"primary\": 170, \"secondary\": 6, \"size\": 194}, {\"leader\": 1550, \"primary\": 2, \"secondary\": 77, \"size\": 90}], \"ties\": 1}}, \"742\": {\"at_link\": [{\"leader\": 741, \"primary\": 192, \"secondary\": 4, \"size\": 210}, {\"leader\": 5096, \"primary\": 4, \"secondary\": 75, \"size\": 96}], \"cuts\": [], \"edges\": 11326, \"joined\": false, \"transition\": {\"distance\": 0.31561240433375337, \"ids\": [242471, 246563], \"margin\": 0.0031124043337533713, \"sides\": [{\"leader\": 741, \"primary\": 192, \"secondary\": 4, \"size\": 210}, {\"leader\": 5096, \"primary\": 4, \"secondary\": 75, \"size\": 96}], \"ties\": 1}}}, \"search\": 0.46875}\n",
+    "receipt": "Wed Dec 30 11:37:20 AM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n957af80f1bccafa94b5d9fc34142e966fc5861912d77b4d66ef825d1e66b6e0a  links.py\n20c8d0a814600d5bc7232d69a26e8cdaac10a9689512ca0852df54e9a7f87f18  contributors.json\n3ef8303f926e1fad3ce08b3fc74c63c9f5c2db0a5d7718d71a79185f8555175b  spatial.py\nd72cd5d0b68c50f3fa83c4ed3fb527c0d77b450ef5a49fe363b74c7cefca00a4  ordered.bin\nWed Dec 30 11:37:20 AM UTC 2026\nstatus 0\n09d5576254f20293558a365329c006ed64517c78b3ee59e3ec21f6307d6b0f4f  progress\n",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "2147483648"
+    ],
+    "start": "Wed Dec 30 11:37:20 AM UTC 2026",
+    "threads": 1
+  },
+  "eps020-local": {
+    "args": [
+      "python3",
+      "-B",
+      "links.py",
+      "eps020-local"
+    ],
+    "command_sha256": "d148e1b8d4b18fd938980f443a39803277586dd798165f5a645f0ab2b4cecfeb",
+    "cpu": 1,
+    "end": "Wed Dec 30 11:36:45 AM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "contributors.json": "20c8d0a814600d5bc7232d69a26e8cdaac10a9689512ca0852df54e9a7f87f18",
+      "links.py": "957af80f1bccafa94b5d9fc34142e966fc5861912d77b4d66ef825d1e66b6e0a",
+      "ordered.bin": "34533b597bcc6d76ca18cf51e60f2fb0e3bd33e710330683f1604f0e8a062abb",
+      "spatial.py": "3ef8303f926e1fad3ce08b3fc74c63c9f5c2db0a5d7718d71a79185f8555175b"
+    },
+    "memory": "2Gi",
+    "name": "om26-link667238d39a9eps020local-joins.1",
+    "output_sha256": "876d7222f56324c0b3f7e10f9c779ba2622835666a1fbe03cf095110abbd9616",
+    "progress": "{\"link\": 0.3125, \"name\": \"eps020-local\", \"pairs\": {\"5580\": {\"at_link\": [{\"leader\": 1550, \"primary\": 165, \"secondary\": 84, \"size\": 280}, {\"leader\": 1550, \"primary\": 165, \"secondary\": 84, \"size\": 280}], \"cuts\": [{\"ids\": [1868, 9998], \"sides\": [{\"leader\": 1550, \"primary\": 2, \"secondary\": 81, \"size\": 101}, {\"leader\": 1677, \"primary\": 163, \"secondary\": 3, \"size\": 179}]}, {\"ids\": [5580, 9998], \"sides\": [{\"leader\": 1677, \"primary\": 163, \"secondary\": 2, \"size\": 178}, {\"leader\": 1550, \"primary\": 2, \"secondary\": 82, \"size\": 102}]}, {\"ids\": [5580, 21900], \"sides\": [{\"leader\": 1550, \"primary\": 3, \"secondary\": 82, \"size\": 103}, {\"leader\": 1677, \"primary\": 162, \"secondary\": 2, \"size\": 177}]}], \"edges\": 7765, \"joined\": true, \"transition\": {\"distance\": 0.2926436192339467, \"ids\": [5580, 9998], \"margin\": -0.019856380766053283, \"sides\": [{\"leader\": 1677, \"primary\": 163, \"secondary\": 2, \"size\": 177}, {\"leader\": 1550, \"primary\": 2, \"secondary\": 81, \"size\": 98}], \"ties\": 1}}, \"742\": {\"at_link\": [{\"leader\": 741, \"primary\": 190, \"secondary\": 79, \"size\": 306}, {\"leader\": 741, \"primary\": 190, \"secondary\": 79, \"size\": 306}], \"cuts\": [{\"ids\": [234470, 247015], \"sides\": [{\"leader\": 741, \"primary\": 8, \"secondary\": 77, \"size\": 102}, {\"leader\": 742, \"primary\": 182, \"secondary\": 2, \"size\": 204}]}], \"edges\": 10747, \"joined\": true, \"transition\": {\"distance\": 0.2726529327026035, \"ids\": [234470, 246757], \"margin\": -0.03984706729739651, \"sides\": [{\"leader\": 742, \"primary\": 170, \"secondary\": 3, \"size\": 187}, {\"leader\": 234278, \"primary\": 3, \"secondary\": 73, \"size\": 87}], \"ties\": 1}}}, \"search\": 0.46875}\n",
+    "receipt": "Wed Dec 30 11:36:44 AM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n957af80f1bccafa94b5d9fc34142e966fc5861912d77b4d66ef825d1e66b6e0a  links.py\n20c8d0a814600d5bc7232d69a26e8cdaac10a9689512ca0852df54e9a7f87f18  contributors.json\n3ef8303f926e1fad3ce08b3fc74c63c9f5c2db0a5d7718d71a79185f8555175b  spatial.py\n34533b597bcc6d76ca18cf51e60f2fb0e3bd33e710330683f1604f0e8a062abb  ordered.bin\nWed Dec 30 11:36:45 AM UTC 2026\nstatus 0\n876d7222f56324c0b3f7e10f9c779ba2622835666a1fbe03cf095110abbd9616  progress\n",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "2147483648"
+    ],
+    "start": "Wed Dec 30 11:36:44 AM UTC 2026",
+    "threads": 1
+  },
+  "gadget-base": {
+    "args": [
+      "python3",
+      "-B",
+      "links.py",
+      "gadget-base"
+    ],
+    "command_sha256": "bc130f81bc0f0b85bfc7ac9d0e7046236505a5ea8034acdd9f275b0ea8e246c6",
+    "cpu": 1,
+    "end": "Wed Dec 30 11:37:09 AM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "contributors.json": "20c8d0a814600d5bc7232d69a26e8cdaac10a9689512ca0852df54e9a7f87f18",
+      "links.py": "957af80f1bccafa94b5d9fc34142e966fc5861912d77b4d66ef825d1e66b6e0a",
+      "ordered.bin": "57a7f84611c8d2a035be4cba3002fdc1c975273f4b5484bc6e12c089ce603ce7",
+      "spatial.py": "3ef8303f926e1fad3ce08b3fc74c63c9f5c2db0a5d7718d71a79185f8555175b"
+    },
+    "memory": "2Gi",
+    "name": "om26-link667238d39a9gadgetbase-joins.1",
+    "output_sha256": "e6f131d45ef9c80a4bc8bc43bd840eaa9f29644b62309e623637608f8b922dea",
+    "progress": "{\"link\": 0.3125, \"name\": \"gadget-base\", \"pairs\": {\"5580\": {\"at_link\": [{\"leader\": 1675, \"primary\": 156, \"secondary\": 5, \"size\": 183}, {\"leader\": 1550, \"primary\": 3, \"secondary\": 88, \"size\": 103}], \"cuts\": [], \"edges\": 8080, \"joined\": false, \"transition\": {\"distance\": 0.3138635713379639, \"ids\": [1675, 10125], \"margin\": 0.001363571337963887, \"sides\": [{\"leader\": 1675, \"primary\": 156, \"secondary\": 5, \"size\": 183}, {\"leader\": 1550, \"primary\": 3, \"secondary\": 88, \"size\": 103}], \"ties\": 1}}, \"742\": {\"at_link\": [{\"leader\": 741, \"primary\": 208, \"secondary\": 78, \"size\": 347}, {\"leader\": 741, \"primary\": 208, \"secondary\": 78, \"size\": 347}], \"cuts\": [], \"edges\": 25116, \"joined\": true, \"transition\": {\"distance\": 0.20750223700544806, \"ids\": [5096, 9126], \"margin\": -0.10499776299455194, \"sides\": [{\"leader\": 742, \"primary\": 7, \"secondary\": 60, \"size\": 79}, {\"leader\": 743, \"primary\": 153, \"secondary\": 0, \"size\": 167}], \"ties\": 1}}}, \"search\": 0.46875}\n",
+    "receipt": "Wed Dec 30 11:37:08 AM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n957af80f1bccafa94b5d9fc34142e966fc5861912d77b4d66ef825d1e66b6e0a  links.py\n20c8d0a814600d5bc7232d69a26e8cdaac10a9689512ca0852df54e9a7f87f18  contributors.json\n3ef8303f926e1fad3ce08b3fc74c63c9f5c2db0a5d7718d71a79185f8555175b  spatial.py\n57a7f84611c8d2a035be4cba3002fdc1c975273f4b5484bc6e12c089ce603ce7  ordered.bin\nWed Dec 30 11:37:09 AM UTC 2026\nstatus 0\ne6f131d45ef9c80a4bc8bc43bd840eaa9f29644b62309e623637608f8b922dea  progress\n",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "2147483648"
+    ],
+    "start": "Wed Dec 30 11:37:08 AM UTC 2026",
+    "threads": 1
+  },
+  "gadget-force": {
+    "args": [
+      "python3",
+      "-B",
+      "links.py",
+      "gadget-force"
+    ],
+    "command_sha256": "00622933b7487b6f873f4a13cccd6c81b3689c573038c4f84fd1f4590e48ae6a",
+    "cpu": 1,
+    "end": "Wed Dec 30 11:37:23 AM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "contributors.json": "20c8d0a814600d5bc7232d69a26e8cdaac10a9689512ca0852df54e9a7f87f18",
+      "links.py": "957af80f1bccafa94b5d9fc34142e966fc5861912d77b4d66ef825d1e66b6e0a",
+      "ordered.bin": "50ad282e7a1818f87f81eeec95cfc6b8f080760932da83167000345af22f150b",
+      "spatial.py": "3ef8303f926e1fad3ce08b3fc74c63c9f5c2db0a5d7718d71a79185f8555175b"
+    },
+    "memory": "2Gi",
+    "name": "om26-link667238d39a9gadgetforce-joins.1",
+    "output_sha256": "b5c3a80710f1f8d8938337b962c19237517d80471abfd49c7aac3dfa7c8054be",
+    "progress": "{\"link\": 0.3125, \"name\": \"gadget-force\", \"pairs\": {\"5580\": {\"at_link\": [{\"leader\": 1550, \"primary\": 161, \"secondary\": 89, \"size\": 290}, {\"leader\": 1550, \"primary\": 161, \"secondary\": 89, \"size\": 290}], \"cuts\": [{\"ids\": [1613, 259853], \"sides\": [{\"leader\": 1550, \"primary\": 4, \"secondary\": 87, \"size\": 107}, {\"leader\": 1677, \"primary\": 157, \"secondary\": 2, \"size\": 183}]}, {\"ids\": [5581, 259853], \"sides\": [{\"leader\": 1677, \"primary\": 156, \"secondary\": 2, \"size\": 181}, {\"leader\": 1550, \"primary\": 5, \"secondary\": 87, \"size\": 109}]}], \"edges\": 7807, \"joined\": true, \"transition\": {\"distance\": 0.3089702529173217, \"ids\": [1613, 259853], \"margin\": -0.0035297470826782806, \"sides\": [{\"leader\": 1550, \"primary\": 4, \"secondary\": 87, \"size\": 103}, {\"leader\": 1677, \"primary\": 157, \"secondary\": 2, \"size\": 182}], \"ties\": 1}}, \"742\": {\"at_link\": [{\"leader\": 742, \"primary\": 212, \"secondary\": 73, \"size\": 335}, {\"leader\": 742, \"primary\": 212, \"secondary\": 73, \"size\": 335}], \"cuts\": [], \"edges\": 28589, \"joined\": true, \"transition\": {\"distance\": 0.23392893352138344, \"ids\": [9125, 255080], \"margin\": -0.07857106647861656, \"sides\": [{\"leader\": 808, \"primary\": 10, \"secondary\": 68, \"size\": 91}, {\"leader\": 742, \"primary\": 163, \"secondary\": 2, \"size\": 178}], \"ties\": 1}}}, \"search\": 0.46875}\n",
+    "receipt": "Wed Dec 30 11:37:22 AM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n957af80f1bccafa94b5d9fc34142e966fc5861912d77b4d66ef825d1e66b6e0a  links.py\n20c8d0a814600d5bc7232d69a26e8cdaac10a9689512ca0852df54e9a7f87f18  contributors.json\n3ef8303f926e1fad3ce08b3fc74c63c9f5c2db0a5d7718d71a79185f8555175b  spatial.py\n50ad282e7a1818f87f81eeec95cfc6b8f080760932da83167000345af22f150b  ordered.bin\nWed Dec 30 11:37:23 AM UTC 2026\nstatus 0\nb5c3a80710f1f8d8938337b962c19237517d80471abfd49c7aac3dfa7c8054be  progress\n",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "2147483648"
+    ],
+    "start": "Wed Dec 30 11:37:22 AM UTC 2026",
+    "threads": 1
+  },
+  "gadget-time": {
+    "args": [
+      "python3",
+      "-B",
+      "links.py",
+      "gadget-time"
+    ],
+    "command_sha256": "8b0efca4125dff3264dcad5160abbb1706dbc302cf290044b9d54e4824703cc0",
+    "cpu": 1,
+    "end": "Wed Dec 30 11:36:47 AM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "contributors.json": "20c8d0a814600d5bc7232d69a26e8cdaac10a9689512ca0852df54e9a7f87f18",
+      "links.py": "957af80f1bccafa94b5d9fc34142e966fc5861912d77b4d66ef825d1e66b6e0a",
+      "ordered.bin": "991912722e1d56fba43ddedbcc561ed8e8a691d7037ca1e4dae318c309c10671",
+      "spatial.py": "3ef8303f926e1fad3ce08b3fc74c63c9f5c2db0a5d7718d71a79185f8555175b"
+    },
+    "memory": "2Gi",
+    "name": "om26-link667238d39a9gadgettime-joins.1",
+    "output_sha256": "42d5d7aad0acb4e4fd09f2c85687deb12a4a8fd4c2595921f811e5f82d7b6449",
+    "progress": "{\"link\": 0.3125, \"name\": \"gadget-time\", \"pairs\": {\"5580\": {\"at_link\": [{\"leader\": 5580, \"primary\": 162, \"secondary\": 3, \"size\": 188}, {\"leader\": 1550, \"primary\": 2, \"secondary\": 85, \"size\": 103}], \"cuts\": [], \"edges\": 7896, \"joined\": false, \"transition\": {\"distance\": 0.34801550592640906, \"ids\": [10125, 259851], \"margin\": 0.03551550592640906, \"sides\": [{\"leader\": 1550, \"primary\": 2, \"secondary\": 86, \"size\": 108}, {\"leader\": 1549, \"primary\": 165, \"secondary\": 13, \"size\": 212}], \"ties\": 1}}, \"742\": {\"at_link\": [{\"leader\": 742, \"primary\": 205, \"secondary\": 77, \"size\": 335}, {\"leader\": 742, \"primary\": 205, \"secondary\": 77, \"size\": 335}], \"cuts\": [], \"edges\": 26863, \"joined\": true, \"transition\": {\"distance\": 0.16521892007325012, \"ids\": [936, 258982], \"margin\": -0.14728107992674988, \"sides\": [{\"leader\": 742, \"primary\": 100, \"secondary\": 0, \"size\": 111}, {\"leader\": 1127, \"primary\": 29, \"secondary\": 59, \"size\": 103}], \"ties\": 1}}}, \"search\": 0.46875}\n",
+    "receipt": "Wed Dec 30 11:36:46 AM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n957af80f1bccafa94b5d9fc34142e966fc5861912d77b4d66ef825d1e66b6e0a  links.py\n20c8d0a814600d5bc7232d69a26e8cdaac10a9689512ca0852df54e9a7f87f18  contributors.json\n3ef8303f926e1fad3ce08b3fc74c63c9f5c2db0a5d7718d71a79185f8555175b  spatial.py\n991912722e1d56fba43ddedbcc561ed8e8a691d7037ca1e4dae318c309c10671  ordered.bin\nWed Dec 30 11:36:47 AM UTC 2026\nstatus 0\n42d5d7aad0acb4e4fd09f2c85687deb12a4a8fd4c2595921f811e5f82d7b6449  progress\n",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "2147483648"
+    ],
+    "start": "Wed Dec 30 11:36:46 AM UTC 2026",
+    "threads": 1
+  }
+}
