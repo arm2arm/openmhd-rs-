@@ -1,0 +1,137 @@
+{
+  "source": "3624d315ef053dea0a1d11fa87c7e233c7fa0540",
+  "controls": [
+    {
+      "name": "om26-crs3624d315t-test-radius.1",
+      "args": [
+        "timeout",
+        "120",
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_crossed.Crossed.test_radius"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "1Gi",
+      "inputs": {
+        "crossed.py": "45ed716ddbe2bdaa74c56b799266114d114659da0bcb4e44bfb694a2e4bf58bd",
+        "test_crossed.py": "52c6b20bcbb58fedc337b9b85d6fb28bbd9ef923dd58f3c0f0d6aeb52055d4d0"
+      },
+      "command_sha256": "2ee47d0a815466812b338f23461ef4e91573aa1300f07f881a6fbdeac0c7940d",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "ac3d8e7bfa045a22c4eff9ba7fd9a486798606db537e7fdbe52163444bfd59af",
+      "start": "Wed Dec 30 11:07:46 AM UTC 2026",
+      "end": "Wed Dec 30 11:07:46 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "receipt": "Wed Dec 30 11:07:46 AM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\n45ed716ddbe2bdaa74c56b799266114d114659da0bcb4e44bfb694a2e4bf58bd  crossed.py\n52c6b20bcbb58fedc337b9b85d6fb28bbd9ef923dd58f3c0f0d6aeb52055d4d0  test_crossed.py\nWed Dec 30 11:07:46 AM UTC 2026\nstatus 0\nac3d8e7bfa045a22c4eff9ba7fd9a486798606db537e7fdbe52163444bfd59af  progress\n",
+      "progress": "test_radius (test_crossed.Crossed.test_radius) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+    },
+    {
+      "name": "om26-crs3624d315t-test-interval.1",
+      "args": [
+        "timeout",
+        "120",
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_crossed.Crossed.test_interval"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "1Gi",
+      "inputs": {
+        "crossed.py": "45ed716ddbe2bdaa74c56b799266114d114659da0bcb4e44bfb694a2e4bf58bd",
+        "test_crossed.py": "52c6b20bcbb58fedc337b9b85d6fb28bbd9ef923dd58f3c0f0d6aeb52055d4d0"
+      },
+      "command_sha256": "064c7393e5682f379d5857073c92f94df3f5d4e69bf0245e1f3e9a5e4275b858",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "4d96509567f81bc58618451bc59801f31dc58b57cea8427ba179239142d214fc",
+      "start": "Wed Dec 30 11:07:44 AM UTC 2026",
+      "end": "Wed Dec 30 11:07:44 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "receipt": "Wed Dec 30 11:07:44 AM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\n45ed716ddbe2bdaa74c56b799266114d114659da0bcb4e44bfb694a2e4bf58bd  crossed.py\n52c6b20bcbb58fedc337b9b85d6fb28bbd9ef923dd58f3c0f0d6aeb52055d4d0  test_crossed.py\nWed Dec 30 11:07:44 AM UTC 2026\nstatus 0\n4d96509567f81bc58618451bc59801f31dc58b57cea8427ba179239142d214fc  progress\n",
+      "progress": "test_interval (test_crossed.Crossed.test_interval) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+    },
+    {
+      "name": "om26-crs3624d315t-test-missing.1",
+      "args": [
+        "timeout",
+        "120",
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_crossed.Crossed.test_missing"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "1Gi",
+      "inputs": {
+        "crossed.py": "45ed716ddbe2bdaa74c56b799266114d114659da0bcb4e44bfb694a2e4bf58bd",
+        "test_crossed.py": "52c6b20bcbb58fedc337b9b85d6fb28bbd9ef923dd58f3c0f0d6aeb52055d4d0"
+      },
+      "command_sha256": "d3159e5764cff9c1f81743173e9e87aa5d07f495cba51c47c85374cb42ac22e8",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "cbefd2ca9ea36f026fe616db3b650483ad2e53b9b14c6c204f6cca166f70bb64",
+      "start": "Wed Dec 30 11:07:42 AM UTC 2026",
+      "end": "Wed Dec 30 11:07:42 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "receipt": "Wed Dec 30 11:07:42 AM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\n45ed716ddbe2bdaa74c56b799266114d114659da0bcb4e44bfb694a2e4bf58bd  crossed.py\n52c6b20bcbb58fedc337b9b85d6fb28bbd9ef923dd58f3c0f0d6aeb52055d4d0  test_crossed.py\nWed Dec 30 11:07:42 AM UTC 2026\nstatus 0\ncbefd2ca9ea36f026fe616db3b650483ad2e53b9b14c6c204f6cca166f70bb64  progress\n",
+      "progress": "test_missing (test_crossed.Crossed.test_missing) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+    },
+    {
+      "name": "om26-crs3624d315t-test-coupling.1",
+      "args": [
+        "timeout",
+        "120",
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_crossed.Crossed.test_coupling"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "1Gi",
+      "inputs": {
+        "crossed.py": "45ed716ddbe2bdaa74c56b799266114d114659da0bcb4e44bfb694a2e4bf58bd",
+        "test_crossed.py": "52c6b20bcbb58fedc337b9b85d6fb28bbd9ef923dd58f3c0f0d6aeb52055d4d0"
+      },
+      "command_sha256": "3ea8156cbe154ac266cb6130cbf452018134fc662c9422e79320a14a093b31c7",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "cae67734dfa9746e65e9d6939b34574576c203c1a7c528be884e81cec2c261dd",
+      "start": "Wed Dec 30 11:07:33 AM UTC 2026",
+      "end": "Wed Dec 30 11:07:34 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "receipt": "Wed Dec 30 11:07:33 AM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\n45ed716ddbe2bdaa74c56b799266114d114659da0bcb4e44bfb694a2e4bf58bd  crossed.py\n52c6b20bcbb58fedc337b9b85d6fb28bbd9ef923dd58f3c0f0d6aeb52055d4d0  test_crossed.py\nWed Dec 30 11:07:34 AM UTC 2026\nstatus 0\ncae67734dfa9746e65e9d6939b34574576c203c1a7c528be884e81cec2c261dd  progress\n",
+      "progress": "test_coupling (test_crossed.Crossed.test_coupling) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+    }
+  ]
+}
