@@ -4918,3 +4918,27 @@ This approved merging PR #514 into the branch for #513, keeping both prompt hist
 **01:54 UTC · Claude in Orca (user)**
 
 > show me the first 48 pc checks with the damping
+
+**11:40 UTC · Orca (owner task relayed through the coordinator; time recorded when filed)**
+
+> Task: fix one stale row in docs/ISSUE_BACKLOG.md of arm2arm/openmhd-rs-. The owner asked for it. Docs only, no code changes.
+>
+> The row for issue #105 (64³ vortex) currently says:
+>
+> | [#105](https://github.com/arm2arm/openmhd-rs-/issues/105) · 64³ vortex | [Drift, global steps](MHD_METHOD_COMPARISON.md#wave-clocks-and-vortex-accuracy) passes 13/13 frozen comparisons in each chart. Both older local and global runs failed 13/13. | The shared-step recovery is documented. Keep local verification explicit until Drift also passes on both charts at 64³ and t = 1. |
+>
+> This is out of date:
+> - PR #130 (merged 2026-12-13) verified the per-cell (local-timestep) Drift profile at 64³ to t = 1. Fixed and rigid-rest each passed all 13 local-vs-CT128, 13 local-vs-synchronized and 13 synchronized-vs-CT128 checks. Rigid-rest x-momentum came closest, at 98.11% of its frozen limit. The results are in benchmarks/m4/drift-steps/scale/RESULTS.md.
+> - The owner closed #105 as completed on 2026-12-20.
+> - Drift stays opt-in. The original method's 13/13 CT128 failures stay recorded.
+>
+> Steps:
+> 1. Branch from current origin/main. Check the row on main first: another agent may already have changed it. If it is already correct, report that and stop.
+> 2. Rewrite only the #105 row. The evidence column says that Drift passes 13/13 in each chart with global steps and with per-cell steps at 64³ to t = 1, links the per-cell result (relative link to ../benchmarks/m4/drift-steps/scale/RESULTS.md), and keeps the note that the older local and global runs failed 13/13. The next-step column says it was closed on 2026-12-20, that Drift remains opt-in, and that the original failures stay recorded. Match the table's existing style and link format. Verify every number against the committed files before writing it.
+> 3. Leave every other row alone, including #104. If you see that the table's heading or layout expects closed issues somewhere else, keep the change minimal and mention it in your report instead of restructuring.
+> 4. Follow the repo's AGENTS.md / CLAUDE.md conventions for docs PRs, including any prompt.md append rule. Check that the links resolve, and run `git diff --check`.
+> 5. Open a ready-for-review (not draft) PR against main titled "Update the #105 backlog row to the passed 64³ local Drift result". Use a short body that references #105 and PR #130.
+>
+> Limits: do not merge. Do not comment on, label or close any GitHub issue. Do not touch the main checkout or any other workspace; another agent is working on main.
+>
+> You own the pull request you open until it is ready to merge. Watch its checks, fix what fails, resolve any merge conflict with a merge commit from main (no rebase), then report the PR link, head commit and check results.
