@@ -32,7 +32,9 @@ the total to 144. Three disc items and seven cosmology items remain open.
 | C2 · expanding gas and MHD | 15/18 | 3 | Resolve the shock, extend the [planar flux check](../benchmarks/cosmology/magnetic-expansion/growth/motion/flux/README.md) to general motion and compare a matched box. |
 | [C3 · galaxy formation](https://github.com/arm2arm/openmhd-rs-/milestone/2) | 0/4 | 4 | Validate the UV background and cooling tables, measure [MPI source scaling](galaxy/COSMIC_MPI.md) and test star formation and feedback in resolved haloes across mass resolutions. |
 
-The [27 December evidence](../benchmarks/roadmap-20261227/README.md) links three issues to measurements and replay commands.
+The [30 December comparison of cosmology and magnetic transport](../benchmarks/roadmap-20261230/README.md)
+covers the UV clocks, cold carbon, dark identities, failed shock work
+and two carried-field MPI controls. The [27 December evidence](../benchmarks/roadmap-20261227/README.md) links three issues to measurements and replay commands.
 Seven GitHub issues were open at 14:23 UTC on 30 December. The scientific work covers
 [published MHD benchmarks](https://github.com/arm2arm/openmhd-rs-/issues/9),
 [matched dark matter](https://github.com/arm2arm/openmhd-rs-/issues/66),
@@ -1475,6 +1477,8 @@ bands. Both shared-step campaigns remain failed. The adaptive histories
     +47.54% and +11.67% at a = 1.20. The [subcell work check](../benchmarks/cosmology/gas-box/shock/planes/subcell/RESULTS.md)
     preserved impulse balance but increased heat-profile errors at the finer
     resolutions. Neither candidate advances to live feedback.
+    The [internal node trial](../benchmarks/cosmology/gas-box/shock/planes/subcell/crossing/relative/flux/coupled/node/RESULTS.md)
+    increased work error by 0.97–2.59% in all 24 comparisons and stays disabled.
   The [archived profiles](../benchmarks/cosmology/coupled-box/shock-profile/README.md)
   quantify pre-fold heating. At 32³ the two fine-clock runs still
   had 11.36% and 16.10% of gas mass below the entropy bound. None
@@ -1764,8 +1768,11 @@ fail the full density search. The production calibration is unchanged.
 The [four-axis interpolation study](../benchmarks/cosmology/cooling-tables/README.md)
 includes a bounded hot carbon control. Its [expanding comparisons](../benchmarks/cosmology/cooling-tables/coupled/README.md)
 use the same primordial composition at two gas resolutions.
-The physical FG20 run, threshold choice under UV, enriched low-temperature
-cooling and converged galaxy population remain open.
+The [low-temperature carbon experiment](../benchmarks/cosmology/cooling-tables/cii/expanding/mpi/README.md)
+passed 19 MPI controls, including two-to-four rank restarts in a
+uniform 16³ volume with no ionizing radiation. The physical FG20 run,
+threshold choice under UV, enriched multiphase gas and converged
+galaxy population remain open.
 
 - [ ] [#546](https://github.com/arm2arm/openmhd-rs-/issues/546) Couple the evolving ultraviolet background to H I, He I and He II ionization and heating. Specify the treatment before the table begins, resolve the reionization transitions in time and check the thermal history, energy budget and star formation threshold. Verify that serial, MPI and restarted runs use the same rates. Use a matched zero-UV control.
 - [ ] [#547](https://github.com/arm2arm/openmhd-rs-/issues/547) Add cooling and heating tables that depend on physical density, temperature, redshift and metallicity. Record composition, radiation, units, provenance and input hashes. Test interpolation and bounds, recover the matched primordial limit and measure enriched gas cooling times, equilibrium, energy conservation and convergence in a matched expanding volume. Count each UV and microwave term once.
@@ -1847,3 +1854,8 @@ cooling and converged galaxy population remain open.
     black hole. The [full ledgers](../benchmarks/cosmology/formation-history/host/dense/evidence/results.json)
     distinguish the expected rate from the single birth.
     These short starts omit the earlier history of radiative sources.
+    The [native particle histories](../benchmarks/cosmology/formation-history/host/matched/ancestry/native/README.md)
+    retain all dark IDs from z = 63 to 10 on both grids. At z = 10 the
+    [mean temperature in AREPO](../benchmarks/cosmology/formation-history/host/matched/ancestry/native/debt/README.md)
+    remains 24.72% lower at 64³, and no dark group has more than four
+    particles. A resolved stellar mass comparison is still needed.

@@ -1,5 +1,11 @@
 # OpenMHD-RS development review
 
+The [30 December cosmology and MPI follow-up](../benchmarks/roadmap-20261230/README.md)
+compares synthetic UV histories at matched source times, cold carbon
+cooling, particle identities, shock work and magnetic transport across
+MPI ranks. The galaxy and periodic magnetic tests use a shared clock
+without stellar sources.
+
 The [latest simulation report](SIMULATION_FOLLOWUP_20261230.md) covers
 the 64³ halo runs, adaptive clocks, magnetic work and Figure 15.
 The [perpendicular magnetic shock](../benchmarks/m2/planar-motion/perpendicular/README.md)

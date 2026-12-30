@@ -1,0 +1,639 @@
+{
+  "build_receipts": {
+    "mpi": "7fb4fa94ad6ed7a20d6c8136a2c9b9bd1a62ec0b3c22ec713522a3307384014b",
+    "root": "058b3797270dd49c383f9aadf3336efee4621f590bcb900d74dd4997811aff60"
+  },
+  "comparison": {
+    "cases.json": "213d8170341fd87dcb780bebd58656a7a2de6324f58a6fed94fd22ac857deba8",
+    "comparison.json": "7b6126aa33cde601732f4d6922985dd42b8d24a537326da069bfb451a654b8b0",
+    "profiles.json": "395a5dd5e743a17751730ee830ca9790edea4066174e860f3c3cab01cde0992b"
+  },
+  "identical_physical": {
+    "from-2-to-3": "41d5f8633e9f18067562de000b1ce2e6487ae11a4a27c55dd5a58c25661d8469",
+    "from-3-to-2": "41d5f8633e9f18067562de000b1ce2e6487ae11a4a27c55dd5a58c25661d8469",
+    "seed-1": "41d5f8633e9f18067562de000b1ce2e6487ae11a4a27c55dd5a58c25661d8469",
+    "seed-2": "41d5f8633e9f18067562de000b1ce2e6487ae11a4a27c55dd5a58c25661d8469",
+    "seed-3": "41d5f8633e9f18067562de000b1ce2e6487ae11a4a27c55dd5a58c25661d8469",
+    "seed-reference": "41d5f8633e9f18067562de000b1ce2e6487ae11a4a27c55dd5a58c25661d8469",
+    "zero-1": "78c75ed2fd600fe0ce8bdded0a73e9e34aba8838c4a73ee30109b233bf9459dd",
+    "zero-2": "78c75ed2fd600fe0ce8bdded0a73e9e34aba8838c4a73ee30109b233bf9459dd",
+    "zero-3": "78c75ed2fd600fe0ce8bdded0a73e9e34aba8838c4a73ee30109b233bf9459dd",
+    "zero-reference": "78c75ed2fd600fe0ce8bdded0a73e9e34aba8838c4a73ee30109b233bf9459dd"
+  },
+  "integration": "7579316fdf1f2bed941b9b299a8ee4567b3bef16",
+  "mpi_comparisons": 8,
+  "programs": {
+    "mpi": 2,
+    "root": 122
+  },
+  "rejections": 9,
+  "rust_passed": 61,
+  "source": "16a9658635ed124cbc4c1f6b09b204f23670a073",
+  "source_trees": {
+    "Cargo.lock": "b28289ffcc07d5dd20822734da0a2ed3fb124de3",
+    "Cargo.toml": "d5c0a650aa397b462ef9cc5be6dd3aae9a87ae7b",
+    "apps": "cd8fea4aa65b006ee4defa6e2ac67890cd9cdf00",
+    "crates": "9ce272093bc1abdc2032cdd092a69791af93fcd5"
+  },
+  "tests": {
+    "blocks": 6,
+    "carbon": 17,
+    "cooling": 6,
+    "divided": 8,
+    "faces": 3,
+    "magnetic": 5,
+    "system": 3,
+    "tests": 8,
+    "uv": 5
+  },
+  "workflows": {
+    "audit": {
+      "ended": "2026-12-30T21:25:20",
+      "name": "om26-m561-80a4a71d7a-audit",
+      "run_number": "1",
+      "started": "2026-12-30T21:25:07",
+      "status": "finished"
+    },
+    "blocks-0": {
+      "ended": "2026-12-30T21:23:16",
+      "name": "om26-m561-735e830d98-blocks-0",
+      "run_number": "1",
+      "started": "2026-12-30T21:23:06",
+      "status": "finished"
+    },
+    "blocks-1": {
+      "ended": "2026-12-30T21:23:20",
+      "name": "om26-m561-746668f615-blocks-1",
+      "run_number": "1",
+      "started": "2026-12-30T21:23:10",
+      "status": "finished"
+    },
+    "blocks-2": {
+      "ended": "2026-12-30T21:23:24",
+      "name": "om26-m561-4b5de1db37-blocks-2",
+      "run_number": "1",
+      "started": "2026-12-30T21:23:15",
+      "status": "finished"
+    },
+    "blocks-3": {
+      "ended": "2026-12-30T21:23:25",
+      "name": "om26-m561-2dc4bd7626-blocks-3",
+      "run_number": "1",
+      "started": "2026-12-30T21:23:12",
+      "status": "finished"
+    },
+    "blocks-4": {
+      "ended": "2026-12-30T21:23:26",
+      "name": "om26-m561-4616ff013e-blocks-4",
+      "run_number": "1",
+      "started": "2026-12-30T21:23:14",
+      "status": "finished"
+    },
+    "blocks-5": {
+      "ended": "2026-12-30T21:23:27",
+      "name": "om26-m561-05a2c78e93-blocks-5",
+      "run_number": "1",
+      "started": "2026-12-30T21:23:18",
+      "status": "finished"
+    },
+    "carbon-0": {
+      "ended": "2026-12-30T21:21:42",
+      "name": "om26-m561-402e4f990a-carbon-0",
+      "run_number": "1",
+      "started": "2026-12-30T21:21:33",
+      "status": "finished"
+    },
+    "carbon-1": {
+      "ended": "2026-12-30T21:21:48",
+      "name": "om26-m561-5f0203a370-carbon-1",
+      "run_number": "1",
+      "started": "2026-12-30T21:21:39",
+      "status": "finished"
+    },
+    "carbon-10": {
+      "ended": "2026-12-30T21:22:11",
+      "name": "om26-m561-35e9e44708-carbon-10",
+      "run_number": "1",
+      "started": "2026-12-30T21:21:59",
+      "status": "finished"
+    },
+    "carbon-11": {
+      "ended": "2026-12-30T21:22:12",
+      "name": "om26-m561-32fa3b9262-carbon-11",
+      "run_number": "1",
+      "started": "2026-12-30T21:22:02",
+      "status": "finished"
+    },
+    "carbon-12": {
+      "ended": "2026-12-30T21:22:16",
+      "name": "om26-m561-9300838e73-carbon-12",
+      "run_number": "1",
+      "started": "2026-12-30T21:22:04",
+      "status": "finished"
+    },
+    "carbon-13": {
+      "ended": "2026-12-30T21:22:19",
+      "name": "om26-m561-981345ce23-carbon-13",
+      "run_number": "1",
+      "started": "2026-12-30T21:22:06",
+      "status": "finished"
+    },
+    "carbon-14": {
+      "ended": "2026-12-30T21:22:23",
+      "name": "om26-m561-77593268cd-carbon-14",
+      "run_number": "1",
+      "started": "2026-12-30T21:22:10",
+      "status": "finished"
+    },
+    "carbon-15": {
+      "ended": "2026-12-30T21:22:24",
+      "name": "om26-m561-836a37b36a-carbon-15",
+      "run_number": "1",
+      "started": "2026-12-30T21:22:15",
+      "status": "finished"
+    },
+    "carbon-16": {
+      "ended": "2026-12-30T21:22:28",
+      "name": "om26-m561-a271986e59-carbon-16",
+      "run_number": "1",
+      "started": "2026-12-30T21:22:15",
+      "status": "finished"
+    },
+    "carbon-2": {
+      "ended": "2026-12-30T21:21:45",
+      "name": "om26-m561-6c4bcc24e0-carbon-2",
+      "run_number": "1",
+      "started": "2026-12-30T21:21:36",
+      "status": "finished"
+    },
+    "carbon-3": {
+      "ended": "2026-12-30T21:21:50",
+      "name": "om26-m561-4392fc5e82-carbon-3",
+      "run_number": "1",
+      "started": "2026-12-30T21:21:40",
+      "status": "finished"
+    },
+    "carbon-4": {
+      "ended": "2026-12-30T21:21:52",
+      "name": "om26-m561-917e8ef617-carbon-4",
+      "run_number": "1",
+      "started": "2026-12-30T21:21:43",
+      "status": "finished"
+    },
+    "carbon-5": {
+      "ended": "2026-12-30T21:21:57",
+      "name": "om26-m561-d40883a9fd-carbon-5",
+      "run_number": "1",
+      "started": "2026-12-30T21:21:44",
+      "status": "finished"
+    },
+    "carbon-6": {
+      "ended": "2026-12-30T21:21:59",
+      "name": "om26-m561-0b55ed4b22-carbon-6",
+      "run_number": "1",
+      "started": "2026-12-30T21:21:47",
+      "status": "finished"
+    },
+    "carbon-7": {
+      "ended": "2026-12-30T21:22:02",
+      "name": "om26-m561-1305ca8262-carbon-7",
+      "run_number": "1",
+      "started": "2026-12-30T21:21:51",
+      "status": "finished"
+    },
+    "carbon-8": {
+      "ended": "2026-12-30T21:22:05",
+      "name": "om26-m561-2efa64cab7-carbon-8",
+      "run_number": "1",
+      "started": "2026-12-30T21:21:52",
+      "status": "finished"
+    },
+    "carbon-9": {
+      "ended": "2026-12-30T21:22:05",
+      "name": "om26-m561-c0a5e34629-carbon-9",
+      "run_number": "1",
+      "started": "2026-12-30T21:21:56",
+      "status": "finished"
+    },
+    "cooling-0": {
+      "ended": "2026-12-30T21:22:42",
+      "name": "om26-m561-8031f254a3-cooling-0",
+      "run_number": "1",
+      "started": "2026-12-30T21:22:30",
+      "status": "finished"
+    },
+    "cooling-1": {
+      "ended": "2026-12-30T21:22:43",
+      "name": "om26-m561-01460a2d4a-cooling-1",
+      "run_number": "1",
+      "started": "2026-12-30T21:22:32",
+      "status": "finished"
+    },
+    "cooling-2": {
+      "ended": "2026-12-30T21:22:47",
+      "name": "om26-m561-9e04325162-cooling-2",
+      "run_number": "1",
+      "started": "2026-12-30T21:22:35",
+      "status": "finished"
+    },
+    "cooling-3": {
+      "ended": "2026-12-30T21:22:46",
+      "name": "om26-m561-9256edb6a3-cooling-3",
+      "run_number": "1",
+      "started": "2026-12-30T21:22:36",
+      "status": "finished"
+    },
+    "cooling-4": {
+      "ended": "2026-12-30T21:22:53",
+      "name": "om26-m561-9e97937db7-cooling-4",
+      "run_number": "1",
+      "started": "2026-12-30T21:22:40",
+      "status": "finished"
+    },
+    "cooling-5": {
+      "ended": "2026-12-30T21:22:51",
+      "name": "om26-m561-8583223a42-cooling-5",
+      "run_number": "1",
+      "started": "2026-12-30T21:22:42",
+      "status": "finished"
+    },
+    "divided-0": {
+      "ended": "2026-12-30T21:22:57",
+      "name": "om26-m561-7bc55b7b55-divided-0",
+      "run_number": "1",
+      "started": "2026-12-30T21:22:44",
+      "status": "finished"
+    },
+    "divided-1": {
+      "ended": "2026-12-30T21:23:09",
+      "name": "om26-m561-e0363d8ff1-divided-1",
+      "run_number": "1",
+      "started": "2026-12-30T21:22:51",
+      "status": "finished"
+    },
+    "divided-2": {
+      "ended": "2026-12-30T21:23:01",
+      "name": "om26-m561-9d8adcc5c2-divided-2",
+      "run_number": "1",
+      "started": "2026-12-30T21:22:52",
+      "status": "finished"
+    },
+    "divided-3": {
+      "ended": "2026-12-30T21:23:05",
+      "name": "om26-m561-617da6ee1a-divided-3",
+      "run_number": "1",
+      "started": "2026-12-30T21:22:49",
+      "status": "finished"
+    },
+    "divided-4": {
+      "ended": "2026-12-30T21:23:11",
+      "name": "om26-m561-156ffa9488-divided-4",
+      "run_number": "1",
+      "started": "2026-12-30T21:22:56",
+      "status": "finished"
+    },
+    "divided-5": {
+      "ended": "2026-12-30T21:23:15",
+      "name": "om26-m561-9fca465ede-divided-5",
+      "run_number": "1",
+      "started": "2026-12-30T21:23:02",
+      "status": "finished"
+    },
+    "divided-6": {
+      "ended": "2026-12-30T21:23:13",
+      "name": "om26-m561-085d20a4e7-divided-6",
+      "run_number": "1",
+      "started": "2026-12-30T21:22:58",
+      "status": "finished"
+    },
+    "divided-7": {
+      "ended": "2026-12-30T21:23:19",
+      "name": "om26-m561-2ec8e2d008-divided-7",
+      "run_number": "1",
+      "started": "2026-12-30T21:23:04",
+      "status": "finished"
+    },
+    "faces-0": {
+      "ended": "2026-12-30T21:23:49",
+      "name": "om26-m561-2a779f212f-faces-0",
+      "run_number": "1",
+      "started": "2026-12-30T21:23:40",
+      "status": "finished"
+    },
+    "faces-1": {
+      "ended": "2026-12-30T21:24:13",
+      "name": "om26-m561-eeb761feef-faces-1",
+      "run_number": "1",
+      "started": "2026-12-30T21:23:43",
+      "status": "finished"
+    },
+    "faces-2": {
+      "ended": "2026-12-30T21:26:37",
+      "name": "om26-m561-447622d7f0-faces-2",
+      "run_number": "1",
+      "started": "2026-12-30T21:23:45",
+      "status": "finished"
+    },
+    "from-2-to-3": {
+      "ended": "2026-12-30T21:20:45",
+      "name": "om26-m561-ccf9a0d65f-from-2-to-3",
+      "run_number": "1",
+      "started": "2026-12-30T21:20:32",
+      "status": "finished"
+    },
+    "from-3-to-2": {
+      "ended": "2026-12-30T21:20:48",
+      "name": "om26-m561-ae63d7719b-from-3-to-2",
+      "run_number": "1",
+      "started": "2026-12-30T21:20:36",
+      "status": "finished"
+    },
+    "invalid-damage": {
+      "ended": "2026-12-30T21:20:50",
+      "name": "om26-m561-761f2477c5-invalid-damage",
+      "run_number": "1",
+      "started": "2026-12-30T21:20:38",
+      "status": "finished"
+    },
+    "invalid-different": {
+      "ended": "2026-12-30T21:21:13",
+      "name": "om26-m561-e0bc4f5add-invalid-different",
+      "run_number": "1",
+      "started": "2026-12-30T21:21:01",
+      "status": "finished"
+    },
+    "invalid-duplicate": {
+      "ended": "2026-12-30T21:21:05",
+      "name": "om26-m561-3ca5be043b-invalid-duplicate",
+      "run_number": "1",
+      "started": "2026-12-30T21:20:53",
+      "status": "finished"
+    },
+    "invalid-input": {
+      "ended": "2026-12-30T21:20:54",
+      "name": "om26-m561-d1df2b87db-invalid-input",
+      "run_number": "1",
+      "started": "2026-12-30T21:20:42",
+      "status": "finished"
+    },
+    "invalid-legacy": {
+      "ended": "2026-12-30T21:21:09",
+      "name": "om26-m561-ba8f533ce8-invalid-legacy",
+      "run_number": "1",
+      "started": "2026-12-30T21:20:56",
+      "status": "finished"
+    },
+    "invalid-mesh": {
+      "ended": "2026-12-30T21:21:00",
+      "name": "om26-m561-3b87f93ea1-invalid-mesh",
+      "run_number": "1",
+      "started": "2026-12-30T21:20:47",
+      "status": "finished"
+    },
+    "invalid-source": {
+      "ended": "2026-12-30T21:21:01",
+      "name": "om26-m561-32352e97ac-invalid-source",
+      "run_number": "1",
+      "started": "2026-12-30T21:20:49",
+      "status": "finished"
+    },
+    "invalid-stale": {
+      "ended": "2026-12-30T21:20:46",
+      "name": "om26-m561-8ea1997ac6-invalid-stale",
+      "run_number": "1",
+      "started": "2026-12-30T21:20:34",
+      "status": "finished"
+    },
+    "invalid-strong": {
+      "ended": "2026-12-30T21:21:04",
+      "name": "om26-m561-8f2fc6da08-invalid-strong",
+      "run_number": "1",
+      "started": "2026-12-30T21:20:51",
+      "status": "finished"
+    },
+    "magnetic-0": {
+      "ended": "2026-12-30T21:23:35",
+      "name": "om26-m561-f2866fd2bd-magnetic-0",
+      "run_number": "1",
+      "started": "2026-12-30T21:23:20",
+      "status": "finished"
+    },
+    "magnetic-1": {
+      "ended": "2026-12-30T21:31:53",
+      "name": "om26-m561-7dd44ec17e-magnetic-1",
+      "run_number": "1",
+      "started": "2026-12-30T21:23:21",
+      "status": "finished"
+    },
+    "magnetic-2": {
+      "ended": "2026-12-30T21:23:36",
+      "name": "om26-m561-627238e217-magnetic-2",
+      "run_number": "1",
+      "started": "2026-12-30T21:23:26",
+      "status": "finished"
+    },
+    "magnetic-3": {
+      "ended": "2026-12-30T21:36:15",
+      "name": "om26-m561-9deb8778b2-magnetic-3",
+      "run_number": "1",
+      "started": "2026-12-30T21:23:28",
+      "status": "finished"
+    },
+    "magnetic-4": {
+      "ended": "2026-12-30T21:24:20",
+      "name": "om26-m561-f35c502cbc-magnetic-4",
+      "run_number": "1",
+      "started": "2026-12-30T21:23:31",
+      "status": "finished"
+    },
+    "mpi": {
+      "ended": "2026-12-30T21:19:40",
+      "name": "om26-uv-d46cb32fb5-mpi",
+      "run_number": "1.6",
+      "started": "2026-12-30T21:16:18",
+      "status": "finished"
+    },
+    "mpi-compare": {
+      "ended": "2026-12-30T21:24:05",
+      "name": "om26-m561-7d3b69ed04-compare",
+      "run_number": "1",
+      "started": "2026-12-30T21:23:56",
+      "status": "finished"
+    },
+    "root": {
+      "ended": "2026-12-30T21:19:39",
+      "name": "om26-uv-9cfae10acd-root",
+      "run_number": "1.10",
+      "started": "2026-12-30T21:16:20",
+      "status": "finished"
+    },
+    "seed-1": {
+      "ended": "2026-12-30T21:20:31",
+      "name": "om26-m561-6b609b81b9-seed-1",
+      "run_number": "1",
+      "started": "2026-12-30T21:20:18",
+      "status": "finished"
+    },
+    "seed-2": {
+      "ended": "2026-12-30T21:20:28",
+      "name": "om26-m561-29b58d0a42-seed-2",
+      "run_number": "1",
+      "started": "2026-12-30T21:20:16",
+      "status": "finished"
+    },
+    "seed-3": {
+      "ended": "2026-12-30T21:20:34",
+      "name": "om26-m561-92f2b6cf6a-seed-3",
+      "run_number": "1",
+      "started": "2026-12-30T21:20:21",
+      "status": "finished"
+    },
+    "seed-reference": {
+      "ended": "2026-12-30T21:20:36",
+      "name": "om26-m561-1cec5d7713-seed-reference",
+      "run_number": "1",
+      "started": "2026-12-30T21:20:23",
+      "status": "finished"
+    },
+    "system-0": {
+      "ended": "2026-12-30T21:24:06",
+      "name": "om26-m561-40ce2699be-system-0",
+      "run_number": "1",
+      "started": "2026-12-30T21:23:36",
+      "status": "finished"
+    },
+    "system-1": {
+      "ended": "2026-12-30T21:24:02",
+      "name": "om26-m561-16efe44c62-system-1",
+      "run_number": "1",
+      "started": "2026-12-30T21:23:34",
+      "status": "finished"
+    },
+    "system-2": {
+      "ended": "2026-12-30T21:24:29",
+      "name": "om26-m561-dc04fadbf2-system-2",
+      "run_number": "1",
+      "started": "2026-12-30T21:23:37",
+      "status": "finished"
+    },
+    "tests-0": {
+      "ended": "2026-12-30T21:21:25",
+      "name": "om26-m561-db70897cfe-tests-0",
+      "run_number": "1",
+      "started": "2026-12-30T21:21:16",
+      "status": "finished"
+    },
+    "tests-1": {
+      "ended": "2026-12-30T21:21:29",
+      "name": "om26-m561-45006d7acd-tests-1",
+      "run_number": "1",
+      "started": "2026-12-30T21:21:20",
+      "status": "finished"
+    },
+    "tests-2": {
+      "ended": "2026-12-30T21:21:28",
+      "name": "om26-m561-52a8b906d3-tests-2",
+      "run_number": "1",
+      "started": "2026-12-30T21:21:16",
+      "status": "finished"
+    },
+    "tests-3": {
+      "ended": "2026-12-30T21:21:20",
+      "name": "om26-m561-dd8916c067-tests-3",
+      "run_number": "1",
+      "started": "2026-12-30T21:21:10",
+      "status": "finished"
+    },
+    "tests-4": {
+      "ended": "2026-12-30T21:21:33",
+      "name": "om26-m561-0dec8941b9-tests-4",
+      "run_number": "1",
+      "started": "2026-12-30T21:21:21",
+      "status": "finished"
+    },
+    "tests-5": {
+      "ended": "2026-12-30T21:21:36",
+      "name": "om26-m561-19aca97a2f-tests-5",
+      "run_number": "1",
+      "started": "2026-12-30T21:21:27",
+      "status": "finished"
+    },
+    "tests-6": {
+      "ended": "2026-12-30T21:21:46",
+      "name": "om26-m561-fa785d0ed3-tests-6",
+      "run_number": "1",
+      "started": "2026-12-30T21:21:31",
+      "status": "finished"
+    },
+    "tests-7": {
+      "ended": "2026-12-30T21:21:43",
+      "name": "om26-m561-94558cf827-tests-7",
+      "run_number": "1",
+      "started": "2026-12-30T21:21:31",
+      "status": "finished"
+    },
+    "uv-0": {
+      "ended": "2026-12-30T21:22:29",
+      "name": "om26-m561-c00a87adb0-uv-0",
+      "run_number": "1",
+      "started": "2026-12-30T21:22:20",
+      "status": "finished"
+    },
+    "uv-1": {
+      "ended": "2026-12-30T21:22:34",
+      "name": "om26-m561-92245660ad-uv-1",
+      "run_number": "1",
+      "started": "2026-12-30T21:22:20",
+      "status": "finished"
+    },
+    "uv-2": {
+      "ended": "2026-12-30T21:22:33",
+      "name": "om26-m561-c1a449f463-uv-2",
+      "run_number": "1",
+      "started": "2026-12-30T21:22:23",
+      "status": "finished"
+    },
+    "uv-3": {
+      "ended": "2026-12-30T21:22:36",
+      "name": "om26-m561-d93b37907d-uv-3",
+      "run_number": "1",
+      "started": "2026-12-30T21:22:26",
+      "status": "finished"
+    },
+    "uv-4": {
+      "ended": "2026-12-30T21:22:34",
+      "name": "om26-m561-759be6ca6b-uv-4",
+      "run_number": "1",
+      "started": "2026-12-30T21:22:25",
+      "status": "finished"
+    },
+    "zero-1": {
+      "ended": "2026-12-30T21:20:35",
+      "name": "om26-m561-a5b2786f5e-zero-1",
+      "run_number": "1",
+      "started": "2026-12-30T21:20:25",
+      "status": "finished"
+    },
+    "zero-2": {
+      "ended": "2026-12-30T21:20:40",
+      "name": "om26-m561-830e2701c3-zero-2",
+      "run_number": "1",
+      "started": "2026-12-30T21:20:28",
+      "status": "finished"
+    },
+    "zero-3": {
+      "ended": "2026-12-30T21:21:15",
+      "name": "om26-m561-add41e3eec-zero-3",
+      "run_number": "1",
+      "started": "2026-12-30T21:21:00",
+      "status": "finished"
+    },
+    "zero-reference": {
+      "ended": "2026-12-30T21:20:42",
+      "name": "om26-m561-bd9f75c7eb-zero-reference",
+      "run_number": "1",
+      "started": "2026-12-30T21:20:30",
+      "status": "finished"
+    }
+  }
+}
