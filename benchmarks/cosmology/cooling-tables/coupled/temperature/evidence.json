@@ -1,0 +1,341 @@
+{
+  "build": {
+    "commands": [
+      {
+        "argv": [
+          "rustfmt",
+          "--edition",
+          "2024",
+          "/tmp/gas-temperature-bkc48jjk/source/crates/galaxy-ism/examples/temperature.rs"
+        ],
+        "status": 0,
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "argv": [
+          "cargo",
+          "fmt",
+          "-p",
+          "galaxy-ism",
+          "--",
+          "--check"
+        ],
+        "status": 0,
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "argv": [
+          "cargo",
+          "clippy",
+          "--locked",
+          "--offline",
+          "-p",
+          "galaxy-ism",
+          "--example",
+          "temperature",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "status": 0,
+        "stderr": "00d26de38adc30fa98dac800f2731636651540e559bc7b93af875153a463626b",
+        "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "argv": [
+          "cargo",
+          "build",
+          "--release",
+          "--locked",
+          "--offline",
+          "-p",
+          "galaxy-ism",
+          "--example",
+          "temperature"
+        ],
+        "status": 0,
+        "stderr": "8a6545cfbde3ae23fc806d264359282f0b3d8e28b4a6fde6e555489c61e8fa4c",
+        "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "argv": [
+          "ldd",
+          "/tmp/gas-temperature-bkc48jjk/source/target/release/examples/temperature"
+        ],
+        "status": 0,
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout": "6c929b9351c6debdf38a3ebb0bdee3ed5adaad444eb07eb519f666b9b6a63692"
+      }
+    ],
+    "compressed": "4e1e1a1388b8e6b500efc2a0dbff02b2eba10f17ce0ab6e3d5f3d5f323f86785",
+    "compressed_size": 266417,
+    "cpu.max": "max 100000",
+    "crates": 85,
+    "executable": "78c4aeaa7b97f4cd40e3ac6683ac9e3ff26dd30d34261c4cbe78f8e5347b0efe",
+    "memory.max": "17179869184",
+    "nproc": 16,
+    "overlay": "d0717b47b7f5c91265c7d0c50dbe35bc30a12aa2",
+    "plan": "7be3301fb3e07ebfe8786d258bee7a6a1a1ca6452c290b3ad54e7e5156538bbb",
+    "profile": {
+      "CARGO_PROFILE_RELEASE_CODEGEN_UNITS": "16",
+      "CARGO_PROFILE_RELEASE_LTO": "off"
+    },
+    "revision": "798447dc40f4033c042206c1ff606581ae4f1fc2",
+    "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)\nbinary: rustc\ncommit-hash: 4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25\ncommit-date: 2026-12-22\nhost: x86_64-unknown-linux-gnu\nrelease: 1.101.0\nLLVM version: 23.1.8\n",
+    "size": 616040,
+    "source": "f2f89510696358558d207b4724a728022e9cc3697a7da1a21b4432d569d29aea",
+    "status": "finished",
+    "threads": 4,
+    "toolchain": {
+      "cargo": {
+        "sha256": "3e345d27736d3fd84da125f6d9023c493bceaa3a8a6d5007cb3988a28fbca20e",
+        "url": "https://static.rust-lang.org/dist/2026-12-24/cargo-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+      },
+      "clippy-preview": {
+        "sha256": "f5c4516c2e69d95a10ee2103d723470654b9b8ab17c499827736df52299ea40f",
+        "url": "https://static.rust-lang.org/dist/2026-12-24/clippy-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+      },
+      "rust-std": {
+        "sha256": "6114df92459b012144a6cdefd7779549344a115cb145d55541a51cba7719b3b4",
+        "url": "https://static.rust-lang.org/dist/2026-12-24/rust-std-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+      },
+      "rustc": {
+        "sha256": "e4b015cbd2cc8abd44ab79e97f813e9f6053069ef1cb3093829d2f25e1a6baed",
+        "url": "https://static.rust-lang.org/dist/2026-12-24/rustc-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+      },
+      "rustfmt-preview": {
+        "sha256": "e7e9e6336f64abfb6931ebf86fe53f0f5a335d9f839b7e0f8e0a50ad2ea98e05",
+        "url": "https://static.rust-lang.org/dist/2026-12-24/rustfmt-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+      }
+    }
+  },
+  "build_job": {
+    "created": "2026-12-30T16:33:38",
+    "ended": "2026-12-30T16:35:06",
+    "name": "om26-t547-7be3301fb3-build",
+    "progress": "1/1",
+    "run_number": "1",
+    "started": "2026-12-30T16:34:38",
+    "status": "finished"
+  },
+  "case_request": {
+    "cpu": 1,
+    "memory": "2Gi",
+    "threads": 1
+  },
+  "corrected_epoch": {
+    "command": "set -eu\nexport OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1 RAYON_NUM_THREADS=1 RUST_TEST_THREADS=1\necho '4e1e1a1388b8e6b500efc2a0dbff02b2eba10f17ce0ab6e3d5f3d5f323f86785  temperature.gz' | sha256sum -c -\necho '61b619c78de0ce36cdaae963fdcef0c867b9836c16e8692dd45b67bdb67eb4b8  check.py' | sha256sum -c -\ngzip -dc temperature.gz > temperature\nchmod +x temperature\necho '78c4aeaa7b97f4cd40e3ac6683ac9e3ff26dd30d34261c4cbe78f8e5347b0efe  temperature' | sha256sum -c -\nsha256sum temperature temperature.gz check.py execute.sh > receipt\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max >> receipt\nrc=0\ntimeout 120 python3 -B check.py epoch > progress 2> error || rc=$?\necho status $rc >>receipt\nsha256sum progress >>receipt\ncat receipt error progress\nexit $rc\n",
+    "job": {
+      "created": "2026-12-30T16:37:40",
+      "ended": "2026-12-30T16:38:09",
+      "name": "om26-t547-7be3301fb3-61b619-epoch",
+      "progress": "1/1",
+      "run_number": "1",
+      "started": "2026-12-30T16:38:02",
+      "status": "finished"
+    },
+    "progress": "{\"case\": \"epoch\", \"executable\": \"78c4aeaa7b97f4cd40e3ac6683ac9e3ff26dd30d34261c4cbe78f8e5347b0efe\", \"prefix_bytes\": 0, \"reason\": \"OutOfRange\", \"refused\": 1}\n",
+    "receipt": "78c4aeaa7b97f4cd40e3ac6683ac9e3ff26dd30d34261c4cbe78f8e5347b0efe  temperature\n4e1e1a1388b8e6b500efc2a0dbff02b2eba10f17ce0ab6e3d5f3d5f323f86785  temperature.gz\n61b619c78de0ce36cdaae963fdcef0c867b9836c16e8692dd45b67bdb67eb4b8  check.py\n52da31725268de83384cd0c98fb08be019d4298d03f2e8d360a679a0d2e6e3dd  execute.sh\nmax 100000\n2147483648\nstatus 0\nb4a42edf20a039c19224b65ca6bd0381a125340a5c364a741938942f8855007b  progress\n"
+  },
+  "first_controls": {
+    "atomic": {
+      "command": "set -eu\nexport OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1 RAYON_NUM_THREADS=1 RUST_TEST_THREADS=1\necho '4e1e1a1388b8e6b500efc2a0dbff02b2eba10f17ce0ab6e3d5f3d5f323f86785  temperature.gz' | sha256sum -c -\necho '6b206b45e9c87245f0786d1d6b69bfe31bbb0a0eddc05f65e1c7f2bec0f49a5d  check.py' | sha256sum -c -\ngzip -dc temperature.gz > temperature\nchmod +x temperature\necho '78c4aeaa7b97f4cd40e3ac6683ac9e3ff26dd30d34261c4cbe78f8e5347b0efe  temperature' | sha256sum -c -\nsha256sum temperature temperature.gz check.py execute.sh > receipt\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max >> receipt\nrc=0\ntimeout 120 python3 -B check.py atomic > progress 2> error || rc=$?\necho status $rc >>receipt\nsha256sum progress >>receipt\ncat receipt error progress\nexit $rc\n",
+      "job": {
+        "created": "2026-12-30T16:35:59",
+        "ended": "2026-12-30T16:36:58",
+        "name": "om26-t547-7be3301fb3-6b206b-atomic",
+        "progress": "1/1",
+        "run_number": "1",
+        "started": "2026-12-30T16:36:51",
+        "status": "finished"
+      },
+      "progress": "{\"case\": \"atomic\", \"executable\": \"78c4aeaa7b97f4cd40e3ac6683ac9e3ff26dd30d34261c4cbe78f8e5347b0efe\", \"max_relative\": 0.0, \"metadata\": {\"a\": 0.2, \"cells\": 1, \"input_sha256\": \"58fb4345762b14e495e16190a4b36c4eaccb4613c6eca33b4526579d1d849246\", \"model\": \"kwh96-cold-hot-v1\", \"output_sha256\": \"023e53955709632ebd891d30f1ad94c8a5bdf7b2ea89c7cc4371cb37ad6b1df9\", \"profile\": \"zero\", \"uv_sha256\": \"0000000000000000000000000000000000000000000000000000000000000000\"}, \"reference_change\": 3.538882523069741e-80, \"temperatures\": [14000.0]}\n",
+      "receipt": "78c4aeaa7b97f4cd40e3ac6683ac9e3ff26dd30d34261c4cbe78f8e5347b0efe  temperature\n4e1e1a1388b8e6b500efc2a0dbff02b2eba10f17ce0ab6e3d5f3d5f323f86785  temperature.gz\n6b206b45e9c87245f0786d1d6b69bfe31bbb0a0eddc05f65e1c7f2bec0f49a5d  check.py\n1902652099ddebfceb5542c1b8d90df82eafe3acb908220cb69aa757223e112e  execute.sh\nmax 100000\n2147483648\nstatus 0\nf045152fa7cd3148aa82fb430aae2fea3bf62a9be3abcee33df417f2cf0a9c6f  progress\n"
+    },
+    "cold": {
+      "command": "set -eu\nexport OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1 RAYON_NUM_THREADS=1 RUST_TEST_THREADS=1\necho '4e1e1a1388b8e6b500efc2a0dbff02b2eba10f17ce0ab6e3d5f3d5f323f86785  temperature.gz' | sha256sum -c -\necho '6b206b45e9c87245f0786d1d6b69bfe31bbb0a0eddc05f65e1c7f2bec0f49a5d  check.py' | sha256sum -c -\ngzip -dc temperature.gz > temperature\nchmod +x temperature\necho '78c4aeaa7b97f4cd40e3ac6683ac9e3ff26dd30d34261c4cbe78f8e5347b0efe  temperature' | sha256sum -c -\nsha256sum temperature temperature.gz check.py execute.sh > receipt\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max >> receipt\nrc=0\ntimeout 120 python3 -B check.py cold > progress 2> error || rc=$?\necho status $rc >>receipt\nsha256sum progress >>receipt\ncat receipt error progress\nexit $rc\n",
+      "job": {
+        "created": "2026-12-30T16:35:58",
+        "ended": "2026-12-30T16:36:45",
+        "name": "om26-t547-7be3301fb3-6b206b-cold",
+        "progress": "1/1",
+        "run_number": "1",
+        "started": "2026-12-30T16:36:39",
+        "status": "finished"
+      },
+      "progress": "{\"case\": \"cold\", \"executable\": \"78c4aeaa7b97f4cd40e3ac6683ac9e3ff26dd30d34261c4cbe78f8e5347b0efe\", \"max_relative\": 4.440892098500626e-16, \"metadata\": {\"a\": 0.2, \"cells\": 1, \"input_sha256\": \"afebd4841985f8a4cb382d7d876afcfeaf0f6d4a1e881c16ec55f123833117e7\", \"model\": \"kwh96-cold-hot-v1\", \"output_sha256\": \"8067576110a14860dc078c19a4dacfe8dec36ee9112242ea0a09ea07f8344b6d\", \"profile\": \"zero\", \"uv_sha256\": \"0000000000000000000000000000000000000000000000000000000000000000\"}, \"reference_change\": 2.516054353299983e-80, \"temperatures\": [99.99999999999996]}\n",
+      "receipt": "78c4aeaa7b97f4cd40e3ac6683ac9e3ff26dd30d34261c4cbe78f8e5347b0efe  temperature\n4e1e1a1388b8e6b500efc2a0dbff02b2eba10f17ce0ab6e3d5f3d5f323f86785  temperature.gz\n6b206b45e9c87245f0786d1d6b69bfe31bbb0a0eddc05f65e1c7f2bec0f49a5d  check.py\nffb1c2dc0eb29d0c2c0cabc8b25ff9979e049dc7cec220f49cb84e7f315ef725  execute.sh\nmax 100000\n2147483648\nstatus 0\n954bd400fcf71d6ef707c9b8efd9c235ad1cac19cc0feebf5e213c8a30f297ea  progress\n"
+    },
+    "density": {
+      "command": "set -eu\nexport OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1 RAYON_NUM_THREADS=1 RUST_TEST_THREADS=1\necho '4e1e1a1388b8e6b500efc2a0dbff02b2eba10f17ce0ab6e3d5f3d5f323f86785  temperature.gz' | sha256sum -c -\necho '6b206b45e9c87245f0786d1d6b69bfe31bbb0a0eddc05f65e1c7f2bec0f49a5d  check.py' | sha256sum -c -\ngzip -dc temperature.gz > temperature\nchmod +x temperature\necho '78c4aeaa7b97f4cd40e3ac6683ac9e3ff26dd30d34261c4cbe78f8e5347b0efe  temperature' | sha256sum -c -\nsha256sum temperature temperature.gz check.py execute.sh > receipt\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max >> receipt\nrc=0\ntimeout 120 python3 -B check.py density > progress 2> error || rc=$?\necho status $rc >>receipt\nsha256sum progress >>receipt\ncat receipt error progress\nexit $rc\n",
+      "job": {
+        "created": "2026-12-30T16:36:00",
+        "ended": "2026-12-30T16:37:00",
+        "name": "om26-t547-7be3301fb3-6b206b-density",
+        "progress": "1/1",
+        "run_number": "1",
+        "started": "2026-12-30T16:36:53",
+        "status": "finished"
+      },
+      "progress": "{\"case\": \"density\", \"executable\": \"78c4aeaa7b97f4cd40e3ac6683ac9e3ff26dd30d34261c4cbe78f8e5347b0efe\", \"prefix_bytes\": 0, \"reason\": \"record 1\", \"refused\": 1}\n",
+      "receipt": "78c4aeaa7b97f4cd40e3ac6683ac9e3ff26dd30d34261c4cbe78f8e5347b0efe  temperature\n4e1e1a1388b8e6b500efc2a0dbff02b2eba10f17ce0ab6e3d5f3d5f323f86785  temperature.gz\n6b206b45e9c87245f0786d1d6b69bfe31bbb0a0eddc05f65e1c7f2bec0f49a5d  check.py\nd9f7c6d7bb70453b6cc9d1608d0231c8bf7bb80a5e246ddd9d8eab051cfba03b  execute.sh\nmax 100000\n2147483648\nstatus 0\n77132f717de441548c1fafb3cec837ed34e883d33e8436749941dec5df140ab2  progress\n"
+    },
+    "empty": {
+      "command": "set -eu\nexport OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1 RAYON_NUM_THREADS=1 RUST_TEST_THREADS=1\necho '4e1e1a1388b8e6b500efc2a0dbff02b2eba10f17ce0ab6e3d5f3d5f323f86785  temperature.gz' | sha256sum -c -\necho '6b206b45e9c87245f0786d1d6b69bfe31bbb0a0eddc05f65e1c7f2bec0f49a5d  check.py' | sha256sum -c -\ngzip -dc temperature.gz > temperature\nchmod +x temperature\necho '78c4aeaa7b97f4cd40e3ac6683ac9e3ff26dd30d34261c4cbe78f8e5347b0efe  temperature' | sha256sum -c -\nsha256sum temperature temperature.gz check.py execute.sh > receipt\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max >> receipt\nrc=0\ntimeout 120 python3 -B check.py empty > progress 2> error || rc=$?\necho status $rc >>receipt\nsha256sum progress >>receipt\ncat receipt error progress\nexit $rc\n",
+      "job": {
+        "created": "2026-12-30T16:35:58",
+        "ended": "2026-12-30T16:36:36",
+        "name": "om26-t547-7be3301fb3-6b206b-empty",
+        "progress": "1/1",
+        "run_number": "1",
+        "started": "2026-12-30T16:36:30",
+        "status": "finished"
+      },
+      "progress": "{\"case\": \"empty\", \"executable\": \"78c4aeaa7b97f4cd40e3ac6683ac9e3ff26dd30d34261c4cbe78f8e5347b0efe\", \"max_relative\": 0.0, \"metadata\": {\"a\": 0.2, \"cells\": 0, \"input_sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\", \"model\": \"kwh96-cold-hot-v1\", \"output_sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\", \"profile\": \"zero\", \"uv_sha256\": \"0000000000000000000000000000000000000000000000000000000000000000\"}, \"reference_change\": 0.0, \"temperatures\": []}\n",
+      "receipt": "78c4aeaa7b97f4cd40e3ac6683ac9e3ff26dd30d34261c4cbe78f8e5347b0efe  temperature\n4e1e1a1388b8e6b500efc2a0dbff02b2eba10f17ce0ab6e3d5f3d5f323f86785  temperature.gz\n6b206b45e9c87245f0786d1d6b69bfe31bbb0a0eddc05f65e1c7f2bec0f49a5d  check.py\n90088f304899d8079e4d25da6adfb1c6399fa7cad21c9f5ce93c20e762678759  execute.sh\nmax 100000\n2147483648\nstatus 0\n615242fce9ac1ed0f38190a2a1905568229ebb0b656e341038e6419d8dedfa68  progress\n"
+    },
+    "epoch": {
+      "command": "set -eu\nexport OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1 RAYON_NUM_THREADS=1 RUST_TEST_THREADS=1\necho '4e1e1a1388b8e6b500efc2a0dbff02b2eba10f17ce0ab6e3d5f3d5f323f86785  temperature.gz' | sha256sum -c -\necho '6b206b45e9c87245f0786d1d6b69bfe31bbb0a0eddc05f65e1c7f2bec0f49a5d  check.py' | sha256sum -c -\ngzip -dc temperature.gz > temperature\nchmod +x temperature\necho '78c4aeaa7b97f4cd40e3ac6683ac9e3ff26dd30d34261c4cbe78f8e5347b0efe  temperature' | sha256sum -c -\nsha256sum temperature temperature.gz check.py execute.sh > receipt\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max >> receipt\nrc=0\ntimeout 120 python3 -B check.py epoch > progress 2> error || rc=$?\necho status $rc >>receipt\nsha256sum progress >>receipt\ncat receipt error progress\nexit $rc\n",
+      "job": {
+        "created": "2026-12-30T16:35:58",
+        "ended": "2026-12-30T16:36:44",
+        "name": "om26-t547-7be3301fb3-6b206b-epoch",
+        "progress": "0/1",
+        "run_number": "1",
+        "started": "2026-12-30T16:36:34",
+        "status": "failed"
+      },
+      "progress": "",
+      "receipt": "78c4aeaa7b97f4cd40e3ac6683ac9e3ff26dd30d34261c4cbe78f8e5347b0efe  temperature\n4e1e1a1388b8e6b500efc2a0dbff02b2eba10f17ce0ab6e3d5f3d5f323f86785  temperature.gz\n6b206b45e9c87245f0786d1d6b69bfe31bbb0a0eddc05f65e1c7f2bec0f49a5d  check.py\n44c69d78ab7eb9fc5e19f94f459290f3998ba3b2afb5391fed58bec8085997ce  execute.sh\nmax 100000\n2147483648\nstatus 1\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  progress\n"
+    },
+    "hot": {
+      "command": "set -eu\nexport OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1 RAYON_NUM_THREADS=1 RUST_TEST_THREADS=1\necho '4e1e1a1388b8e6b500efc2a0dbff02b2eba10f17ce0ab6e3d5f3d5f323f86785  temperature.gz' | sha256sum -c -\necho '6b206b45e9c87245f0786d1d6b69bfe31bbb0a0eddc05f65e1c7f2bec0f49a5d  check.py' | sha256sum -c -\ngzip -dc temperature.gz > temperature\nchmod +x temperature\necho '78c4aeaa7b97f4cd40e3ac6683ac9e3ff26dd30d34261c4cbe78f8e5347b0efe  temperature' | sha256sum -c -\nsha256sum temperature temperature.gz check.py execute.sh > receipt\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max >> receipt\nrc=0\ntimeout 120 python3 -B check.py hot > progress 2> error || rc=$?\necho status $rc >>receipt\nsha256sum progress >>receipt\ncat receipt error progress\nexit $rc\n",
+      "job": {
+        "created": "2026-12-30T16:35:58",
+        "ended": "2026-12-30T16:36:43",
+        "name": "om26-t547-7be3301fb3-6b206b-hot",
+        "progress": "1/1",
+        "run_number": "1",
+        "started": "2026-12-30T16:36:37",
+        "status": "finished"
+      },
+      "progress": "{\"case\": \"hot\", \"executable\": \"78c4aeaa7b97f4cd40e3ac6683ac9e3ff26dd30d34261c4cbe78f8e5347b0efe\", \"max_relative\": 6.661338147750939e-16, \"metadata\": {\"a\": 0.5, \"cells\": 1, \"input_sha256\": \"8574c439526d4cf914949a3b65f135e011330e4a5df6decb59e69573c8c55cbf\", \"model\": \"kwh96-cold-hot-v1\", \"output_sha256\": \"3fe30fafe72ff5e6ca6b02ed45f472af7c4b9c0efeef1e234ceff160d2ed55d1\", \"profile\": \"zero\", \"uv_sha256\": \"0000000000000000000000000000000000000000000000000000000000000000\"}, \"reference_change\": 4.461005701347244e-80, \"temperatures\": [999999999.9999993]}\n",
+      "receipt": "78c4aeaa7b97f4cd40e3ac6683ac9e3ff26dd30d34261c4cbe78f8e5347b0efe  temperature\n4e1e1a1388b8e6b500efc2a0dbff02b2eba10f17ce0ab6e3d5f3d5f323f86785  temperature.gz\n6b206b45e9c87245f0786d1d6b69bfe31bbb0a0eddc05f65e1c7f2bec0f49a5d  check.py\n6da67f4649e69708f97ad75c7c3a1db81c6fad20ab478db67f1d04d64bfc184a  execute.sh\nmax 100000\n2147483648\nstatus 0\nd118cb5f4b8e094b0468eae6d806609871ae768a1a29b1aac6e88698e6953bd7  progress\n"
+    },
+    "later": {
+      "command": "set -eu\nexport OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1 RAYON_NUM_THREADS=1 RUST_TEST_THREADS=1\necho '4e1e1a1388b8e6b500efc2a0dbff02b2eba10f17ce0ab6e3d5f3d5f323f86785  temperature.gz' | sha256sum -c -\necho '6b206b45e9c87245f0786d1d6b69bfe31bbb0a0eddc05f65e1c7f2bec0f49a5d  check.py' | sha256sum -c -\ngzip -dc temperature.gz > temperature\nchmod +x temperature\necho '78c4aeaa7b97f4cd40e3ac6683ac9e3ff26dd30d34261c4cbe78f8e5347b0efe  temperature' | sha256sum -c -\nsha256sum temperature temperature.gz check.py execute.sh > receipt\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max >> receipt\nrc=0\ntimeout 120 python3 -B check.py later > progress 2> error || rc=$?\necho status $rc >>receipt\nsha256sum progress >>receipt\ncat receipt error progress\nexit $rc\n",
+      "job": {
+        "created": "2026-12-30T16:35:58",
+        "ended": "2026-12-30T16:36:56",
+        "name": "om26-t547-7be3301fb3-6b206b-later",
+        "progress": "1/1",
+        "run_number": "1",
+        "started": "2026-12-30T16:36:47",
+        "status": "finished"
+      },
+      "progress": "{\"case\": \"later\", \"executable\": \"78c4aeaa7b97f4cd40e3ac6683ac9e3ff26dd30d34261c4cbe78f8e5347b0efe\", \"max_relative\": 3.3306690738754696e-16, \"metadata\": {\"a\": 0.5, \"cells\": 1, \"input_sha256\": \"718c28f814dd8a03124b986f68c0c9d41b5e137ec56dfbdae8b6dfe434e2e176\", \"model\": \"kwh96-cold-hot-v1\", \"output_sha256\": \"74398e7b429e44b420bf2e7e25765ee7db84370ebc8f4f9a0a972c77430d947a\", \"profile\": \"synthetic\", \"uv_sha256\": \"25c3a2a53edaa012cd57d5962002b3c64e300d585679ee2bbbf4bc184f6df64c\"}, \"reference_change\": 3.2845388784572666e-80, \"temperatures\": [44999.999999999985]}\n",
+      "receipt": "78c4aeaa7b97f4cd40e3ac6683ac9e3ff26dd30d34261c4cbe78f8e5347b0efe  temperature\n4e1e1a1388b8e6b500efc2a0dbff02b2eba10f17ce0ab6e3d5f3d5f323f86785  temperature.gz\n6b206b45e9c87245f0786d1d6b69bfe31bbb0a0eddc05f65e1c7f2bec0f49a5d  check.py\nd732629bf16ca36e94e428dcd9032136a0f453f0283e1818bc0c60b91773ef89  execute.sh\nmax 100000\n2147483648\nstatus 0\n87f3d28017b3b3b386989ba417ba563fbe3b5c644240980ce66166a1006a10e1  progress\n"
+    },
+    "lit": {
+      "command": "set -eu\nexport OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1 RAYON_NUM_THREADS=1 RUST_TEST_THREADS=1\necho '4e1e1a1388b8e6b500efc2a0dbff02b2eba10f17ce0ab6e3d5f3d5f323f86785  temperature.gz' | sha256sum -c -\necho '6b206b45e9c87245f0786d1d6b69bfe31bbb0a0eddc05f65e1c7f2bec0f49a5d  check.py' | sha256sum -c -\ngzip -dc temperature.gz > temperature\nchmod +x temperature\necho '78c4aeaa7b97f4cd40e3ac6683ac9e3ff26dd30d34261c4cbe78f8e5347b0efe  temperature' | sha256sum -c -\nsha256sum temperature temperature.gz check.py execute.sh > receipt\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max >> receipt\nrc=0\ntimeout 120 python3 -B check.py lit > progress 2> error || rc=$?\necho status $rc >>receipt\nsha256sum progress >>receipt\ncat receipt error progress\nexit $rc\n",
+      "job": {
+        "created": "2026-12-30T16:35:58",
+        "ended": "2026-12-30T16:36:37",
+        "name": "om26-t547-7be3301fb3-6b206b-lit",
+        "progress": "1/1",
+        "run_number": "1",
+        "started": "2026-12-30T16:36:28",
+        "status": "finished"
+      },
+      "progress": "{\"case\": \"lit\", \"executable\": \"78c4aeaa7b97f4cd40e3ac6683ac9e3ff26dd30d34261c4cbe78f8e5347b0efe\", \"max_relative\": 0.0, \"metadata\": {\"a\": 0.2, \"cells\": 1, \"input_sha256\": \"759818136e4ced1dffe801963592ada7b1dbbe0a994c50699f38f5232b87f1d7\", \"model\": \"kwh96-cold-hot-v1\", \"output_sha256\": \"023e53955709632ebd891d30f1ad94c8a5bdf7b2ea89c7cc4371cb37ad6b1df9\", \"profile\": \"synthetic\", \"uv_sha256\": \"25c3a2a53edaa012cd57d5962002b3c64e300d585679ee2bbbf4bc184f6df64c\"}, \"reference_change\": 5.9940871617408104e-80, \"temperatures\": [14000.0]}\n",
+      "receipt": "78c4aeaa7b97f4cd40e3ac6683ac9e3ff26dd30d34261c4cbe78f8e5347b0efe  temperature\n4e1e1a1388b8e6b500efc2a0dbff02b2eba10f17ce0ab6e3d5f3d5f323f86785  temperature.gz\n6b206b45e9c87245f0786d1d6b69bfe31bbb0a0eddc05f65e1c7f2bec0f49a5d  check.py\n42953ceabd4c1d5ca6b7a3a9c7d2109b6571cca9aea61474d3aa73408ad30361  execute.sh\nmax 100000\n2147483648\nstatus 0\n25e4462c2eed5fca5c765194df3d5bde457d962df24597ff8c64aa2058565177  progress\n"
+    },
+    "nonfinite": {
+      "command": "set -eu\nexport OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1 RAYON_NUM_THREADS=1 RUST_TEST_THREADS=1\necho '4e1e1a1388b8e6b500efc2a0dbff02b2eba10f17ce0ab6e3d5f3d5f323f86785  temperature.gz' | sha256sum -c -\necho '6b206b45e9c87245f0786d1d6b69bfe31bbb0a0eddc05f65e1c7f2bec0f49a5d  check.py' | sha256sum -c -\ngzip -dc temperature.gz > temperature\nchmod +x temperature\necho '78c4aeaa7b97f4cd40e3ac6683ac9e3ff26dd30d34261c4cbe78f8e5347b0efe  temperature' | sha256sum -c -\nsha256sum temperature temperature.gz check.py execute.sh > receipt\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max >> receipt\nrc=0\ntimeout 120 python3 -B check.py nonfinite > progress 2> error || rc=$?\necho status $rc >>receipt\nsha256sum progress >>receipt\ncat receipt error progress\nexit $rc\n",
+      "job": {
+        "created": "2026-12-30T16:35:59",
+        "ended": "2026-12-30T16:36:47",
+        "name": "om26-t547-7be3301fb3-6b206b-nonfinite",
+        "progress": "1/1",
+        "run_number": "1",
+        "started": "2026-12-30T16:36:41",
+        "status": "finished"
+      },
+      "progress": "{\"case\": \"nonfinite\", \"executable\": \"78c4aeaa7b97f4cd40e3ac6683ac9e3ff26dd30d34261c4cbe78f8e5347b0efe\", \"prefix_bytes\": 0, \"reason\": \"record 1\", \"refused\": 1}\n",
+      "receipt": "78c4aeaa7b97f4cd40e3ac6683ac9e3ff26dd30d34261c4cbe78f8e5347b0efe  temperature\n4e1e1a1388b8e6b500efc2a0dbff02b2eba10f17ce0ab6e3d5f3d5f323f86785  temperature.gz\n6b206b45e9c87245f0786d1d6b69bfe31bbb0a0eddc05f65e1c7f2bec0f49a5d  check.py\n86283e2d3f80a6e42346ad14ccecdb0330ac4b107d2dd76174f83cf654a46e45  execute.sh\nmax 100000\n2147483648\nstatus 0\n5f9fa151be47b5d6df5097f4d5d819bb2c4a4413ebc12a7610b918c224dfda04  progress\n"
+    },
+    "onset": {
+      "command": "set -eu\nexport OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1 RAYON_NUM_THREADS=1 RUST_TEST_THREADS=1\necho '4e1e1a1388b8e6b500efc2a0dbff02b2eba10f17ce0ab6e3d5f3d5f323f86785  temperature.gz' | sha256sum -c -\necho '6b206b45e9c87245f0786d1d6b69bfe31bbb0a0eddc05f65e1c7f2bec0f49a5d  check.py' | sha256sum -c -\ngzip -dc temperature.gz > temperature\nchmod +x temperature\necho '78c4aeaa7b97f4cd40e3ac6683ac9e3ff26dd30d34261c4cbe78f8e5347b0efe  temperature' | sha256sum -c -\nsha256sum temperature temperature.gz check.py execute.sh > receipt\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max >> receipt\nrc=0\ntimeout 120 python3 -B check.py onset > progress 2> error || rc=$?\necho status $rc >>receipt\nsha256sum progress >>receipt\ncat receipt error progress\nexit $rc\n",
+      "job": {
+        "created": "2026-12-30T16:35:58",
+        "ended": "2026-12-30T16:36:55",
+        "name": "om26-t547-7be3301fb3-6b206b-onset",
+        "progress": "1/1",
+        "run_number": "1",
+        "started": "2026-12-30T16:36:49",
+        "status": "finished"
+      },
+      "progress": "{\"case\": \"onset\", \"executable\": \"78c4aeaa7b97f4cd40e3ac6683ac9e3ff26dd30d34261c4cbe78f8e5347b0efe\", \"max_relative\": 0.0, \"metadata\": {\"a\": 0.1, \"cells\": 1, \"input_sha256\": \"58fb4345762b14e495e16190a4b36c4eaccb4613c6eca33b4526579d1d849246\", \"model\": \"kwh96-cold-hot-v1\", \"output_sha256\": \"023e53955709632ebd891d30f1ad94c8a5bdf7b2ea89c7cc4371cb37ad6b1df9\", \"profile\": \"synthetic\", \"uv_sha256\": \"25c3a2a53edaa012cd57d5962002b3c64e300d585679ee2bbbf4bc184f6df64c\"}, \"reference_change\": 3.538882523069741e-80, \"temperatures\": [14000.0]}\n",
+      "receipt": "78c4aeaa7b97f4cd40e3ac6683ac9e3ff26dd30d34261c4cbe78f8e5347b0efe  temperature\n4e1e1a1388b8e6b500efc2a0dbff02b2eba10f17ce0ab6e3d5f3d5f323f86785  temperature.gz\n6b206b45e9c87245f0786d1d6b69bfe31bbb0a0eddc05f65e1c7f2bec0f49a5d  check.py\nd403cc6803ab34145cf8a0422045f994badc96f5b2d6807f3ae7940be5bbd101  execute.sh\nmax 100000\n2147483648\nstatus 0\n29568ad78d9f28536ae45c57c0edbbce26bcc4cef5d6c9067db3d17426e265c9  progress\n"
+    },
+    "outside": {
+      "command": "set -eu\nexport OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1 RAYON_NUM_THREADS=1 RUST_TEST_THREADS=1\necho '4e1e1a1388b8e6b500efc2a0dbff02b2eba10f17ce0ab6e3d5f3d5f323f86785  temperature.gz' | sha256sum -c -\necho '6b206b45e9c87245f0786d1d6b69bfe31bbb0a0eddc05f65e1c7f2bec0f49a5d  check.py' | sha256sum -c -\ngzip -dc temperature.gz > temperature\nchmod +x temperature\necho '78c4aeaa7b97f4cd40e3ac6683ac9e3ff26dd30d34261c4cbe78f8e5347b0efe  temperature' | sha256sum -c -\nsha256sum temperature temperature.gz check.py execute.sh > receipt\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max >> receipt\nrc=0\ntimeout 120 python3 -B check.py outside > progress 2> error || rc=$?\necho status $rc >>receipt\nsha256sum progress >>receipt\ncat receipt error progress\nexit $rc\n",
+      "job": {
+        "created": "2026-12-30T16:35:59",
+        "ended": "2026-12-30T16:37:02",
+        "name": "om26-t547-7be3301fb3-6b206b-outside",
+        "progress": "1/1",
+        "run_number": "1",
+        "started": "2026-12-30T16:36:55",
+        "status": "finished"
+      },
+      "progress": "{\"case\": \"outside\", \"executable\": \"78c4aeaa7b97f4cd40e3ac6683ac9e3ff26dd30d34261c4cbe78f8e5347b0efe\", \"prefix_bytes\": 0, \"reason\": \"record 1\", \"refused\": 1}\n",
+      "receipt": "78c4aeaa7b97f4cd40e3ac6683ac9e3ff26dd30d34261c4cbe78f8e5347b0efe  temperature\n4e1e1a1388b8e6b500efc2a0dbff02b2eba10f17ce0ab6e3d5f3d5f323f86785  temperature.gz\n6b206b45e9c87245f0786d1d6b69bfe31bbb0a0eddc05f65e1c7f2bec0f49a5d  check.py\n2a827e5eebda82b5c3b618bba932a0c2eb0dfc0b8f36759dc6740b2a50f3a3ab  execute.sh\nmax 100000\n2147483648\nstatus 0\n38de88dea308139965b3715e5941678ea2859268a30743efa95cd8d376e6d8f6  progress\n"
+    },
+    "profile": {
+      "command": "set -eu\nexport OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1 RAYON_NUM_THREADS=1 RUST_TEST_THREADS=1\necho '4e1e1a1388b8e6b500efc2a0dbff02b2eba10f17ce0ab6e3d5f3d5f323f86785  temperature.gz' | sha256sum -c -\necho '6b206b45e9c87245f0786d1d6b69bfe31bbb0a0eddc05f65e1c7f2bec0f49a5d  check.py' | sha256sum -c -\ngzip -dc temperature.gz > temperature\nchmod +x temperature\necho '78c4aeaa7b97f4cd40e3ac6683ac9e3ff26dd30d34261c4cbe78f8e5347b0efe  temperature' | sha256sum -c -\nsha256sum temperature temperature.gz check.py execute.sh > receipt\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max >> receipt\nrc=0\ntimeout 120 python3 -B check.py profile > progress 2> error || rc=$?\necho status $rc >>receipt\nsha256sum progress >>receipt\ncat receipt error progress\nexit $rc\n",
+      "job": {
+        "created": "2026-12-30T16:35:58",
+        "ended": "2026-12-30T16:36:39",
+        "name": "om26-t547-7be3301fb3-6b206b-profile",
+        "progress": "1/1",
+        "run_number": "1",
+        "started": "2026-12-30T16:36:32",
+        "status": "finished"
+      },
+      "progress": "{\"case\": \"profile\", \"executable\": \"78c4aeaa7b97f4cd40e3ac6683ac9e3ff26dd30d34261c4cbe78f8e5347b0efe\", \"prefix_bytes\": 0, \"reason\": \"unknown radiation profile\", \"refused\": 1}\n",
+      "receipt": "78c4aeaa7b97f4cd40e3ac6683ac9e3ff26dd30d34261c4cbe78f8e5347b0efe  temperature\n4e1e1a1388b8e6b500efc2a0dbff02b2eba10f17ce0ab6e3d5f3d5f323f86785  temperature.gz\n6b206b45e9c87245f0786d1d6b69bfe31bbb0a0eddc05f65e1c7f2bec0f49a5d  check.py\n37af5918cc9085ac77007f08c262c2fb9bdb09abb1dadd404db96ac5814f7c59  execute.sh\nmax 100000\n2147483648\nstatus 0\n858c0978728ad53d8b6c17d5857f986b57fbe137adce1f2469748b161f521e71  progress\n"
+    },
+    "stream": {
+      "command": "set -eu\nexport OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1 RAYON_NUM_THREADS=1 RUST_TEST_THREADS=1\necho '4e1e1a1388b8e6b500efc2a0dbff02b2eba10f17ce0ab6e3d5f3d5f323f86785  temperature.gz' | sha256sum -c -\necho '6b206b45e9c87245f0786d1d6b69bfe31bbb0a0eddc05f65e1c7f2bec0f49a5d  check.py' | sha256sum -c -\ngzip -dc temperature.gz > temperature\nchmod +x temperature\necho '78c4aeaa7b97f4cd40e3ac6683ac9e3ff26dd30d34261c4cbe78f8e5347b0efe  temperature' | sha256sum -c -\nsha256sum temperature temperature.gz check.py execute.sh > receipt\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max >> receipt\nrc=0\ntimeout 120 python3 -B check.py stream > progress 2> error || rc=$?\necho status $rc >>receipt\nsha256sum progress >>receipt\ncat receipt error progress\nexit $rc\n",
+      "job": {
+        "created": "2026-12-30T16:36:00",
+        "ended": "2026-12-30T16:36:51",
+        "name": "om26-t547-7be3301fb3-6b206b-stream",
+        "progress": "1/1",
+        "run_number": "1",
+        "started": "2026-12-30T16:36:45",
+        "status": "finished"
+      },
+      "progress": "{\"case\": \"stream\", \"executable\": \"78c4aeaa7b97f4cd40e3ac6683ac9e3ff26dd30d34261c4cbe78f8e5347b0efe\", \"max_relative\": 1.7763568394002505e-15, \"metadata\": {\"a\": 0.2, \"cells\": 1539, \"input_sha256\": \"bbce8746d4b4e06ca123c8b4588c77bc6fa2641274e28553c6dd79ba4ca61e29\", \"model\": \"kwh96-cold-hot-v1\", \"output_sha256\": \"7d510b629cb6f7eb325b077e1bd194ba4893f4f35629e6853ceefd221a37df34\", \"profile\": \"synthetic\", \"uv_sha256\": \"25c3a2a53edaa012cd57d5962002b3c64e300d585679ee2bbbf4bc184f6df64c\"}, \"reference_change\": 5.9940871617408104e-80, \"temperatures\": [14000.0, 13999.999999999975, 50000.00000000001]}\n",
+      "receipt": "78c4aeaa7b97f4cd40e3ac6683ac9e3ff26dd30d34261c4cbe78f8e5347b0efe  temperature\n4e1e1a1388b8e6b500efc2a0dbff02b2eba10f17ce0ab6e3d5f3d5f323f86785  temperature.gz\n6b206b45e9c87245f0786d1d6b69bfe31bbb0a0eddc05f65e1c7f2bec0f49a5d  check.py\n562ba45416ad614337054fc086f06a96905a92bbc5dc4a7556b4cee667d74d3f  execute.sh\nmax 100000\n2147483648\nstatus 0\nb2976b0fac76d119ed6633c5dafaca333ead05aa1052e80fbb8d2bd789418b58  progress\n"
+    },
+    "tail": {
+      "command": "set -eu\nexport OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1 RAYON_NUM_THREADS=1 RUST_TEST_THREADS=1\necho '4e1e1a1388b8e6b500efc2a0dbff02b2eba10f17ce0ab6e3d5f3d5f323f86785  temperature.gz' | sha256sum -c -\necho '6b206b45e9c87245f0786d1d6b69bfe31bbb0a0eddc05f65e1c7f2bec0f49a5d  check.py' | sha256sum -c -\ngzip -dc temperature.gz > temperature\nchmod +x temperature\necho '78c4aeaa7b97f4cd40e3ac6683ac9e3ff26dd30d34261c4cbe78f8e5347b0efe  temperature' | sha256sum -c -\nsha256sum temperature temperature.gz check.py execute.sh > receipt\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max >> receipt\nrc=0\ntimeout 120 python3 -B check.py tail > progress 2> error || rc=$?\necho status $rc >>receipt\nsha256sum progress >>receipt\ncat receipt error progress\nexit $rc\n",
+      "job": {
+        "created": "2026-12-30T16:35:58",
+        "ended": "2026-12-30T16:36:52",
+        "name": "om26-t547-7be3301fb3-6b206b-tail",
+        "progress": "1/1",
+        "run_number": "1",
+        "started": "2026-12-30T16:36:43",
+        "status": "finished"
+      },
+      "progress": "{\"case\": \"tail\", \"executable\": \"78c4aeaa7b97f4cd40e3ac6683ac9e3ff26dd30d34261c4cbe78f8e5347b0efe\", \"prefix_bytes\": 8, \"reason\": \"record 2\", \"refused\": 1}\n",
+      "receipt": "78c4aeaa7b97f4cd40e3ac6683ac9e3ff26dd30d34261c4cbe78f8e5347b0efe  temperature\n4e1e1a1388b8e6b500efc2a0dbff02b2eba10f17ce0ab6e3d5f3d5f323f86785  temperature.gz\n6b206b45e9c87245f0786d1d6b69bfe31bbb0a0eddc05f65e1c7f2bec0f49a5d  check.py\n4aaceb7d8be5ab26d559e7a784783ad625b0ddc00e76a356871aa15abec95ccf  execute.sh\nmax 100000\n2147483648\nstatus 0\n27c5839349b8d0a910877bdb39d5ad82446eb5c1bebcf9f658eea5d5b035ec99  progress\n"
+    }
+  },
+  "image": "sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7"
+}
