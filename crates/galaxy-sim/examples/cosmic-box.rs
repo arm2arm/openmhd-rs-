@@ -22,8 +22,9 @@
 //! `FOLDER/history.tsv` gets a row and `FOLDER/a-N.NNNN.bin` the state at each
 //! of the epochs. Units: Mpc/h, 10^10 solar masses/h and km/s.
 //!
-//! Add `--dark-ids` after FOLDER for unrefined `gas` only. Keep the
-//! initial snapshot and the .bin.ids companions when moving a run.
+//! Add `--dark-ids` after FOLDER for unrefined `gas`. Explicit collapsing
+//! and angled names also work where the driver defines those motions.
+//! Keep the initial snapshot and the .bin.ids companions when moving a run.
 
 #[path = "cosmic_box/dark_ids.rs"]
 pub(crate) mod dark_ids;
@@ -581,6 +582,13 @@ impl SourceHistory {
     }
 }
 
+// Match the resolved motion name. Some driver revisions name an older
+// default explicitly on restart. Unknown modes fall back to Flow in
+// motion(), so their names alone must never enable a new mode.
+fn supports_dark_ids(kind: &str) -> bool {
+    matches!(kind, "gas" | "gas-collapsing" | "gas-angled") && motion(kind) != Motion::Flow
+}
+
 fn main() -> Result<()> {
     run(&std::env::args().skip(1).collect::<Vec<_>>())
 }
@@ -620,10 +628,10 @@ pub fn run(args: &[String]) -> Result<()> {
                 wind: options.wind,
             })
         }
-        (_, [flag]) if args[0] == "gas" && flag == "--dark-ids" => None,
+        (mode, [flag]) if supports_dark_ids(mode) && flag == "--dark-ids" => None,
         _ => return Err(USAGE.into()),
     };
-    let tracked = args[0] == "gas" && !extra.is_empty();
+    let tracked = supports_dark_ids(kind) && !extra.is_empty();
     let (group, end, hours): (usize, f64, f64) = (group.parse()?, end.parse()?, hours.parse()?);
     if tracked && end > FIRST && format!("{end:.4}") == "0.0156" {
         return Err("end would overwrite the dark ID origin snapshot".into());
@@ -664,7 +672,7 @@ pub fn run(args: &[String]) -> Result<()> {
     if kind.starts_with("gas") {
         keep_motion(folder, kind, resumed)?;
     }
-    let mut ids = if args[0] == "gas" {
+    let mut ids = if supports_dark_ids(kind) {
         DarkIds::begin(&restart, side.pow(3), resumed, tracked)?
     } else {
         None
