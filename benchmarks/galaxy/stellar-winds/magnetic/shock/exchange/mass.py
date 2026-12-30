@@ -1,6 +1,7 @@
 """Close all flux ledgers and apply the fixed window comparison to downloaded rows."""
 import argparse
 import csv
+from itertools import accumulate
 from math import fsum
 from pathlib import Path
 from statistics import mean
@@ -117,6 +118,22 @@ def summary(steps, stages, label, lo, hi):
     return row
 
 
+def split(steps, stages, window):
+    """Descriptive split only, using the observed trajectory for every method."""
+    first = [q for q in steps if q["start"] < 1.]
+    series = list(accumulate(q["error"] for q in first))
+    low = series.index(min(series))
+    left, right = first[low:low+2]
+    require(.30 <= left["start"] < right["start"] < .65, "minimum outside primary window")
+    pivot = right["start"]
+    a = summary(steps, stages, "fall", .30, pivot)
+    b = summary(steps, stages, "rise", pivot, .65)
+    for k in window:
+        if k not in ("window", "start", "stop") and not k.endswith("_min"):
+            check({}, "split "+k, window[k] - (a[k]+b[k]))
+    return [dict(row, minimum=series[low], travel=left["stop"]) for row in (a, b)]
+
+
 def verify():
     packets = receipts()
     controls = packets["controls"]
@@ -126,7 +143,7 @@ def verify():
     plain, traced = (digest(iter([next(l for l in observed if l.startswith(tag+" "))]), tag)
                      for tag in ("PLAIN", "TRACED"))
     require(plain == traced, "observer changed restart")
-    data = {k: [] for k in ("cases", "steps", "stages", "windows", "screens")}
+    data = {k: [] for k in ("cases", "steps", "stages", "windows", "screens", "turn")}
     for mode in MODES:
         for seed in SEEDS:
             case = dict(mode=mode, seed=seed)
@@ -139,6 +156,7 @@ def verify():
                 data["windows"].append(dict(case, **row))
                 if label != "primary":
                     continue
+                data["turn"].extend(dict(case, **q) for q in split(steps, stages, row))
                 require(row["native"] != 0. and row["native_abs"] > 0., "zero baseline")
                 for method in METHODS[1:]:
                     gain = 1 - abs(row[method] / row["native"])
@@ -167,6 +185,13 @@ def report(data):
                         "slip", "target", "old_native", "new_native", "adjacent_native",
                         "farther_native", "farther_faces", *METHODS, *(k + "_abs" for k in METHODS)):
                 print(" ", key, f"{mean(q[key] for q in windows):+.8f}")
+        for label in ("fall", "rise"):
+            halves = [q for q in data["turn"] if q["mode"] == mode and q["window"] == label]
+            print(mode, label, "descriptive split")
+            for key in ("travel", "minimum", "measured", "reference", "error", "integration",
+                        "slip", "target", "old_native", "new_native", "adjacent_native",
+                        "farther_native", *METHODS, "native_abs"):
+                print(" ", key, f"{mean(q[key] for q in halves):+.8f}")
         for method in METHODS[1:]:
             flags = [q for q in data["screens"] if q["mode"] == mode and q["method"] == method]
             outcome = "PASS" if all(q["passed"] for q in flags) else "FAIL"
