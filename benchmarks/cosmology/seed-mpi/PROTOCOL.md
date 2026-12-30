@@ -23,8 +23,10 @@ subcycling and halo identification.
    divided solve with 1, 2 and 4 MPI ranks, one Rayon thread per rank.
    At each endpoint use a = 0.0100001 or later, the final dark ID as
    anchor, and a 2 physical kpc/h radius. Require identical positions
-   in binary64, all existing box diagnostics and particle fingerprints
-   equal, and at least one birth in every interval. Check that a
+   in binary64, equality of all existing box diagnostics under the
+   linked G3 rules (exact fingerprints and counts, 10⁻¹¹ relative for
+   floating sums), and at least one birth in every interval. Also check
+   the stricter question of bitwise identity for the sums. Check that a
    rank-dependent anchor and a premature query are rejected collectively.
    Keep the existing guard against enabling distributed K08 evolution.
 

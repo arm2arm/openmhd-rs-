@@ -109,15 +109,15 @@ impl Sources<'_> {
             .flat_map(|row| row.iter().map(|&(j, _)| j))
     }
 
-    pub(super) fn sample<L: Reductions>(
+    pub(super) fn sample<L: Reductions, const D: usize>(
         &self,
         route: &Route<'_, L>,
         cut: &Cut,
-        grid: &[Vec<Complex64>; 3],
-    ) -> Result<(Vec<Vec3>, usize)> {
+        grid: &[Vec<Complex64>; D],
+    ) -> Result<(Vec<[f64; D]>, usize)> {
         let paired = self.transfer.pair.is_some();
         let mut order = vec![Vec::new(); cut.planes.len()];
-        let mut sampled = HashMap::<usize, [Complex64; 3]>::new();
+        let mut sampled = HashMap::<usize, [Complex64; D]>::new();
         let out = joined(
             route.layout,
             (|| {
@@ -127,7 +127,7 @@ impl Sources<'_> {
                         let (owner, local) = cut.x_node(node)?;
                         out[owner].usize(local);
                         order[owner].push(node);
-                        slot.insert([Complex64::default(); 3]);
+                        slot.insert([Complex64::default(); D]);
                     }
                 }
                 Ok(out)
@@ -206,7 +206,7 @@ impl Sources<'_> {
         });
         joined(
             route.layout,
-            result.and_then(|rows: Vec<Vec3>| {
+            result.and_then(|rows: Vec<[f64; D]>| {
                 if rows.iter().flatten().all(|v| v.is_finite()) {
                     Ok((rows, sampled.len()))
                 } else {
