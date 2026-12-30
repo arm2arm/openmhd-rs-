@@ -35,9 +35,10 @@ field there, versus 6.910 × 10⁻⁸ from null modes.
 The earlier [Drift history](../phase/README.md) has positive
 cumulative axial separation. Its face choice on an evolved Local
 state is insufficient to recover that ordering in one interval.
-A useful next probe is the reciprocal intervention on the saved
-Drift state with a Drift predictor. This would test the dependence
-on the incoming trajectory while keeping the face comparison paired.
+The [reciprocal comparison](../reciprocal/README.md) subsequently
+recovered a positive rate difference for Drift faces on Drift's
+incoming state with either predictor. Local and Jump remained
+negative in all four pairings at 1/16.
 
 ## Energy and translation
 

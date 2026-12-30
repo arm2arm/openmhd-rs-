@@ -151,3 +151,12 @@ reverse it throughout. For Local the reversal persists at the
 last 23 times even when combining the most favorable measured
 deviations from each cell's trend. Most of the final Local
 difference enters when recovering the field as a discrete curl.
+
+At 1/16 the [paired forward probes](recovery/reciprocal/README.md)
+isolate sensitivity to the incoming magnetic state and the face
+rule. Only Drift faces on a Drift state gave a positive fine minus
+coarse axial rate, with either magnetic predictor. With Drift faces,
+switching the incoming state from Local to Drift changed that rate
+by +0.006939 per crossing, averaged over both predictors. Switching
+the predictor changed it by −0.000014. The measurements cover
+one forward interval and leave Figure 15 agreement open.
