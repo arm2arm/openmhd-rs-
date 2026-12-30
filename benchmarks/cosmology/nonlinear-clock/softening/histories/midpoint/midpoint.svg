@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="660" viewBox="0 0 1060 660" font-family="Arial, Helvetica, sans-serif">
+<title>Effect of changing one neighbour’s clock at the PM midpoint</title>
+<desc>Bars give magnitudes on particle 246757 and RMS magnitudes on all 19 IDs. Each column has its own linear scale, starting at zero.</desc>
+<rect width="1060" height="660" fill="white"/>
+<text x="26" y="40" text-anchor="start" font-size="27" font-weight="700" fill="#213449">How much does one neighbour’s longer timestep change q?</text>
+<text x="26" y="74" text-anchor="start" font-size="17" font-weight="400" fill="#213449">Change in canonical momentum per unit mass, in m/s. Each column has a separate linear scale.</text>
+<text x="390" y="120" text-anchor="start" font-size="19" font-weight="700" fill="#006e73">Particle 246757</text>
+<text x="720" y="120" text-anchor="start" font-size="19" font-weight="700" fill="#365da3">RMS across 19 IDs</text>
+<rect x="22" y="134" width="1016" height="32" fill="#eef2f6" rx="4"/>
+<text x="32" y="156" text-anchor="start" font-size="17" font-weight="700" fill="#213449">Compare with one PM step</text>
+<text x="32" y="198" text-anchor="start" font-size="17" font-weight="400" fill="#213449">Two PM steps, refresh bins</text>
+<rect x="390" y="185" width="216" height="13" fill="#edf1f4"/>
+<rect x="390" y="185" width="216.00000" height="13" fill="#006e73"/>
+<text x="692" y="198" text-anchor="end" font-size="16" font-weight="600" fill="#006e73">34.26</text>
+<rect x="720" y="185" width="216" height="13" fill="#edf1f4"/>
+<rect x="720" y="185" width="216.00000" height="13" fill="#365da3"/>
+<text x="1022" y="198" text-anchor="end" font-size="16" font-weight="600" fill="#365da3">7.87</text>
+<text x="32" y="240" text-anchor="start" font-size="17" font-weight="400" fill="#213449">Two PM steps, keep bins</text>
+<rect x="390" y="227" width="216" height="13" fill="#edf1f4"/>
+<rect x="390" y="227" width="21.52192" height="13" fill="#006e73"/>
+<text x="692" y="240" text-anchor="end" font-size="16" font-weight="600" fill="#006e73">3.414</text>
+<rect x="720" y="227" width="216" height="13" fill="#edf1f4"/>
+<rect x="720" y="227" width="24.26555" height="13" fill="#365da3"/>
+<text x="1022" y="240" text-anchor="end" font-size="16" font-weight="600" fill="#365da3">0.8841</text>
+<rect x="22" y="267" width="1016" height="32" fill="#eef2f6" rx="4"/>
+<text x="32" y="289" text-anchor="start" font-size="17" font-weight="700" fill="#213449">Change only the midpoint assignment</text>
+<text x="32" y="331" text-anchor="start" font-size="17" font-weight="400" fill="#213449">Refresh all bins</text>
+<rect x="390" y="318" width="216" height="13" fill="#edf1f4"/>
+<rect x="390" y="318" width="197.96698" height="13" fill="#006e73"/>
+<text x="692" y="331" text-anchor="end" font-size="16" font-weight="600" fill="#006e73">31.4</text>
+<rect x="720" y="318" width="216" height="13" fill="#edf1f4"/>
+<rect x="720" y="318" width="197.75347" height="13" fill="#365da3"/>
+<text x="1022" y="331" text-anchor="end" font-size="16" font-weight="600" fill="#365da3">7.205</text>
+<text x="32" y="373" text-anchor="start" font-size="17" font-weight="400" fill="#213449">Refresh only 246758</text>
+<rect x="390" y="360" width="216" height="13" fill="#edf1f4"/>
+<rect x="390" y="360" width="197.97166" height="13" fill="#006e73"/>
+<text x="692" y="373" text-anchor="end" font-size="16" font-weight="600" fill="#006e73">31.4</text>
+<rect x="720" y="360" width="216" height="13" fill="#edf1f4"/>
+<rect x="720" y="360" width="197.75853" height="13" fill="#365da3"/>
+<text x="1022" y="373" text-anchor="end" font-size="16" font-weight="600" fill="#365da3">7.205</text>
+<text x="32" y="415" text-anchor="start" font-size="17" font-weight="400" fill="#213449">Refresh 246758 with others updated</text>
+<rect x="390" y="402" width="216" height="13" fill="#edf1f4"/>
+<rect x="390" y="402" width="198.11272" height="13" fill="#006e73"/>
+<text x="692" y="415" text-anchor="end" font-size="16" font-weight="600" fill="#006e73">31.42</text>
+<rect x="720" y="402" width="216" height="13" fill="#edf1f4"/>
+<rect x="720" y="402" width="197.89928" height="13" fill="#365da3"/>
+<text x="1022" y="415" text-anchor="end" font-size="16" font-weight="600" fill="#365da3">7.21</text>
+<rect x="22" y="442" width="1016" height="32" fill="#eef2f6" rx="4"/>
+<text x="32" y="464" text-anchor="start" font-size="17" font-weight="700" fill="#213449">Change the remaining clocks</text>
+<text x="32" y="506" text-anchor="start" font-size="17" font-weight="400" fill="#213449">With 246758 updated</text>
+<rect x="390" y="493" width="216" height="13" fill="#edf1f4"/>
+<rect x="390" y="493" width="0.04006" height="13" fill="#006e73"/>
+<text x="692" y="506" text-anchor="end" font-size="16" font-weight="600" fill="#006e73">0.006354</text>
+<rect x="720" y="493" width="216" height="13" fill="#edf1f4"/>
+<rect x="720" y="493" width="0.43982" height="13" fill="#365da3"/>
+<text x="1022" y="506" text-anchor="end" font-size="16" font-weight="600" fill="#365da3">0.01602</text>
+<text x="32" y="548" text-anchor="start" font-size="17" font-weight="400" fill="#213449">With 246758 held fixed</text>
+<rect x="390" y="535" width="216" height="13" fill="#edf1f4"/>
+<rect x="390" y="535" width="0.15414" height="13" fill="#006e73"/>
+<text x="692" y="548" text-anchor="end" font-size="16" font-weight="600" fill="#006e73">0.02445</text>
+<rect x="720" y="535" width="216" height="13" fill="#edf1f4"/>
+<rect x="720" y="535" width="0.46372" height="13" fill="#365da3"/>
+<text x="1022" y="548" text-anchor="end" font-size="16" font-weight="600" fill="#365da3">0.01689</text>
+<text x="32" y="590" text-anchor="start" font-size="17" font-weight="400" fill="#213449">Difference between these vectors</text>
+<rect x="390" y="577" width="216" height="13" fill="#edf1f4"/>
+<rect x="390" y="577" width="0.16649" height="13" fill="#006e73"/>
+<text x="692" y="590" text-anchor="end" font-size="16" font-weight="600" fill="#006e73">0.02641</text>
+<rect x="720" y="577" width="216" height="13" fill="#edf1f4"/>
+<rect x="720" y="577" width="0.16640" height="13" fill="#365da3"/>
+<text x="1022" y="590" text-anchor="end" font-size="16" font-weight="600" fill="#365da3">0.006063</text>
+<text x="26" y="637" text-anchor="start" font-size="16" font-weight="400" fill="#53667b">The bars show norms of vector differences. Their lengths do not add.</text>
+</svg>
