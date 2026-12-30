@@ -1,0 +1,155 @@
+{
+  "revision": "83cac931f00316a619be531ff8c3ddfdfb286456",
+  "runs": {
+    "balanced_loss": {
+      "args": [
+        "python3",
+        "-B",
+        "test_material.py",
+        "Flux.test_balanced_loss",
+        "-v"
+      ],
+      "command_sha256": "73549f8be0a22e5e47e578085b9f0ed1d4baa2aab46e9cd34a2179257a2d65c1",
+      "cpu": 1,
+      "end": "Wed Dec 30 12:40:34 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "material.py": "5ca7c30012f2bd9ec7d67a46670d48d83fc546e5f52d2a33ff556bda1f271db1",
+        "test_material.py": "8d2f630a6a7c912ab565f9055d5693d700dfa9884522b560b43310b9cff74783"
+      },
+      "memory": "1Gi",
+      "name": "om26-c2flux3083cac931-balanced-loss.1",
+      "output_sha256": "e90e98d1037d2c947275540c87c6203e3911fdeeeae3f380347f9b1e2e365531",
+      "progress": "test_balanced_loss (__main__.Flux.test_balanced_loss) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+      "receipt": "Wed Dec 30 12:40:34 PM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\n5ca7c30012f2bd9ec7d67a46670d48d83fc546e5f52d2a33ff556bda1f271db1  material.py\n8d2f630a6a7c912ab565f9055d5693d700dfa9884522b560b43310b9cff74783  test_material.py\nWed Dec 30 12:40:34 PM UTC 2026\nstatus 0\ne90e98d1037d2c947275540c87c6203e3911fdeeeae3f380347f9b1e2e365531  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "start": "Wed Dec 30 12:40:34 PM UTC 2026",
+      "threads": 1
+    },
+    "compression": {
+      "args": [
+        "python3",
+        "-B",
+        "test_material.py",
+        "Flux.test_compression",
+        "-v"
+      ],
+      "command_sha256": "13d9b9b686706b07bef4be917222e2c764b7897ac6414bc45885a67b94f73603",
+      "cpu": 1,
+      "end": "Wed Dec 30 12:40:43 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "material.py": "5ca7c30012f2bd9ec7d67a46670d48d83fc546e5f52d2a33ff556bda1f271db1",
+        "test_material.py": "8d2f630a6a7c912ab565f9055d5693d700dfa9884522b560b43310b9cff74783"
+      },
+      "memory": "1Gi",
+      "name": "om26-c2flux3083cac931-compression.1",
+      "output_sha256": "e730b01ed2d3e4bc4e089c832d8a517f4722666dc09c1e40d6499310a562df0e",
+      "progress": "test_compression (__main__.Flux.test_compression) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+      "receipt": "Wed Dec 30 12:40:43 PM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\n5ca7c30012f2bd9ec7d67a46670d48d83fc546e5f52d2a33ff556bda1f271db1  material.py\n8d2f630a6a7c912ab565f9055d5693d700dfa9884522b560b43310b9cff74783  test_material.py\nWed Dec 30 12:40:43 PM UTC 2026\nstatus 0\ne730b01ed2d3e4bc4e089c832d8a517f4722666dc09c1e40d6499310a562df0e  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "start": "Wed Dec 30 12:40:43 PM UTC 2026",
+      "threads": 1
+    },
+    "initial": {
+      "args": [
+        "python3",
+        "-B",
+        "test_material.py",
+        "Flux.test_initial",
+        "-v"
+      ],
+      "command_sha256": "0e05a3dca854fb200985217c5fa6c2e46e163f7afe8919659051cc814811f813",
+      "cpu": 1,
+      "end": "Wed Dec 30 12:40:41 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "material.py": "5ca7c30012f2bd9ec7d67a46670d48d83fc546e5f52d2a33ff556bda1f271db1",
+        "test_material.py": "8d2f630a6a7c912ab565f9055d5693d700dfa9884522b560b43310b9cff74783"
+      },
+      "memory": "1Gi",
+      "name": "om26-c2flux3083cac931-initial.1",
+      "output_sha256": "d93a832eff7c234389ff85acc5814253ea3b9964d7616ef5954c23f47005320f",
+      "progress": "test_initial (__main__.Flux.test_initial) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+      "receipt": "Wed Dec 30 12:40:41 PM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\n5ca7c30012f2bd9ec7d67a46670d48d83fc546e5f52d2a33ff556bda1f271db1  material.py\n8d2f630a6a7c912ab565f9055d5693d700dfa9884522b560b43310b9cff74783  test_material.py\nWed Dec 30 12:40:41 PM UTC 2026\nstatus 0\nd93a832eff7c234389ff85acc5814253ea3b9964d7616ef5954c23f47005320f  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "start": "Wed Dec 30 12:40:41 PM UTC 2026",
+      "threads": 1
+    },
+    "invalid": {
+      "args": [
+        "python3",
+        "-B",
+        "test_material.py",
+        "Flux.test_invalid",
+        "-v"
+      ],
+      "command_sha256": "06f90eea89e932597f0743e7d7ce5eebd9198fcdc1c1439d0d3b67c3ddb06f7d",
+      "cpu": 1,
+      "end": "Wed Dec 30 12:40:38 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "material.py": "5ca7c30012f2bd9ec7d67a46670d48d83fc546e5f52d2a33ff556bda1f271db1",
+        "test_material.py": "8d2f630a6a7c912ab565f9055d5693d700dfa9884522b560b43310b9cff74783"
+      },
+      "memory": "1Gi",
+      "name": "om26-c2flux3083cac931-invalid.1",
+      "output_sha256": "9da0b212b7f9a391e9a9afc842972d957f3146764e016fb8eb0a60b844eeec56",
+      "progress": "test_invalid (__main__.Flux.test_invalid) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+      "receipt": "Wed Dec 30 12:40:38 PM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\n5ca7c30012f2bd9ec7d67a46670d48d83fc546e5f52d2a33ff556bda1f271db1  material.py\n8d2f630a6a7c912ab565f9055d5693d700dfa9884522b560b43310b9cff74783  test_material.py\nWed Dec 30 12:40:38 PM UTC 2026\nstatus 0\n9da0b212b7f9a391e9a9afc842972d957f3146764e016fb8eb0a60b844eeec56  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "start": "Wed Dec 30 12:40:38 PM UTC 2026",
+      "threads": 1
+    },
+    "inverse": {
+      "args": [
+        "python3",
+        "-B",
+        "test_material.py",
+        "Flux.test_inverse",
+        "-v"
+      ],
+      "command_sha256": "57c87303491f9039502a45f3d78bb83b2acea7781ae480fa66fd7b204342929b",
+      "cpu": 1,
+      "end": "Wed Dec 30 12:40:36 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "material.py": "5ca7c30012f2bd9ec7d67a46670d48d83fc546e5f52d2a33ff556bda1f271db1",
+        "test_material.py": "8d2f630a6a7c912ab565f9055d5693d700dfa9884522b560b43310b9cff74783"
+      },
+      "memory": "1Gi",
+      "name": "om26-c2flux3083cac931-inverse.1",
+      "output_sha256": "c3e2d21f31fc85851ae7aa35c5ba56cbcf76b3e9c0e0427c7c64c9ed042a1ea2",
+      "progress": "test_inverse (__main__.Flux.test_inverse) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.005s\n\nOK\n",
+      "receipt": "Wed Dec 30 12:40:36 PM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\n5ca7c30012f2bd9ec7d67a46670d48d83fc546e5f52d2a33ff556bda1f271db1  material.py\n8d2f630a6a7c912ab565f9055d5693d700dfa9884522b560b43310b9cff74783  test_material.py\nWed Dec 30 12:40:36 PM UTC 2026\nstatus 0\nc3e2d21f31fc85851ae7aa35c5ba56cbcf76b3e9c0e0427c7c64c9ed042a1ea2  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "start": "Wed Dec 30 12:40:36 PM UTC 2026",
+      "threads": 1
+    }
+  }
+}
