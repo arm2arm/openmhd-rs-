@@ -74,7 +74,7 @@ fn place(i: usize, p: &mut Dark, round: usize, tied: [usize; 2]) {
     }
 }
 
-fn reorder(folder: &Path) {
+pub(crate) fn reorder(folder: &Path) {
     let restart = folder.join("restart.bin");
     let (gas, mut expected) = seed();
     let own = peers::own_range(N);
