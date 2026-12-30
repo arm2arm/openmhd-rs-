@@ -647,6 +647,36 @@ impl<'a, L: Reductions> DistributedTreePm<'a, L> {
         eta: f64,
         maximum_bin: u8,
     ) -> Result<(Vec<ComovingParticle>, BlockStepReport)> {
+        Self::drift_component_observed(
+            layout,
+            background,
+            mesh,
+            interval,
+            particles,
+            other_mass,
+            eta,
+            maximum_bin,
+            |_, _| {},
+        )
+    }
+
+    /// As [Self::drift_component], visiting each returned local particle
+    /// with the bin carried through the drift. Use this to count species
+    /// without gathering IDs or repeating the initial TreePM evaluation.
+    /// The callback runs after the successful final correction. It must
+    /// not perform collectives since the number of local particles varies.
+    #[expect(clippy::too_many_arguments)]
+    pub fn drift_component_observed(
+        layout: &'a L,
+        background: FlatLambdaCdm,
+        mesh: ParticleMesh,
+        interval: std::ops::Range<f64>,
+        particles: Vec<ComovingParticle>,
+        other_mass: f64,
+        eta: f64,
+        maximum_bin: u8,
+        mut observe: impl FnMut(&ComovingParticle, u8),
+    ) -> Result<(Vec<ComovingParticle>, BlockStepReport)> {
         let mut field = Self::start(
             layout,
             background,
@@ -662,7 +692,15 @@ impl<'a, L: Reductions> DistributedTreePm<'a, L> {
         field.epoch("component-drift-v1", end, &[eta, f64::from(maximum_bin)])?;
         let bins = field.bins(end, eta, maximum_bin)?;
         let report = field.block(end, bins, true, Kicks::ShortCorrection)?;
-        Ok((field.bodies.into_iter().map(|b| b.p).collect(), report))
+        let particles = field
+            .bodies
+            .into_iter()
+            .map(|b| {
+                observe(&b.p, b.bin);
+                b.p
+            })
+            .collect();
+        Ok((particles, report))
     }
 
     fn block_step(

@@ -21,8 +21,10 @@
 //!
 //! For a small manufactured source fixture, replace `START.csv GROUP` with
 //! `--dense SIDE`. See `docs/galaxy/COSMIC_STARS.md`. The MPI driver
-//! divides thermal sources, supports `--dark-blocks ETA MAX_BIN` and
-//! resumes from its own format across rank counts. Winds require one process.
+//! divides thermal sources and resumes across rank counts. Select either
+//! `--dark-blocks ETA MAX_BIN` for dark pairs or `--particle-blocks ETA MAX_BIN`
+//! for all short dark, stellar and K08 pairs. Winds require a shared clock
+//! and one process.
 //!
 //! `START.csv` holds the 128³ dark matter particles at z = 63. `GROUP` joins that
 //! many neighbours along each axis. `END` is the last scale factor. The run
@@ -37,7 +39,9 @@ mod options;
 
 use cosmology::FlatLambdaCdm;
 use galaxy_sim::{
-    cosmic::{Accuracy, Dark, FAINT, GAMMA, K08Config, StarConfig, Universe, WEIGHED},
+    cosmic::{
+        Accuracy, Dark, FAINT, GAMMA, GravityClock, K08Config, StarConfig, Universe, WEIGHED,
+    },
     gas::{Conserved, Gas, Motion, Primitive, TRACERS, bounds, conserved},
     vector::{Vec3, add, scale, shift, sub},
     voronoi::Domain,
@@ -317,9 +321,9 @@ const PARTICLE: usize = 7;
 /// site, contents, centre and volume; then mass, place and velocity of the dark matter.
 ///
 /// Processes that divide the box write their own parts.
-fn save(universe: &Universe, path: &Path, clock: Option<(f64, u8)>) -> Result<()> {
+fn save(universe: &Universe, path: &Path, clock: GravityClock) -> Result<()> {
     if universe.sources().is_some() && universe.gas.part().is_some() {
-        return Ok(universe.write_divided_checkpoint(path, clock)?);
+        return Ok(universe.write_divided_checkpoint_with_clock(path, clock)?);
     }
     let part = path.with_extension("part");
     if universe.sources().is_some() {
@@ -679,7 +683,7 @@ fn main() -> Result<()> {
 fn block_clock(eta: &str, maximum: &str) -> Result<(f64, u8)> {
     let (eta, maximum) = (eta.parse::<f64>()?, maximum.parse::<u8>()?);
     if !(eta > 0. && eta.is_finite() && maximum <= 16) {
-        return Err("dark blocks require a finite positive ETA and MAX_BIN in 0..=16".into());
+        return Err("gravity blocks require a finite positive ETA and MAX_BIN in 0..=16".into());
     }
     Ok((eta, maximum))
 }
@@ -696,7 +700,10 @@ fn divided_sources(restart: &Path, resumed: bool, config: StarConfig) -> Result<
     if resumed {
         let mut magic = [0; 8];
         File::open(restart)?.read_exact(&mut magic)?;
-        return Ok(magic == Universe::DIVIDED_STELLAR_MAGIC);
+        return Ok(matches!(
+            magic,
+            Universe::DIVIDED_STELLAR_MAGIC | Universe::PARTICLE_BLOCK_MAGIC
+        ));
     }
     Ok(config.wind.is_none())
 }
@@ -708,7 +715,7 @@ pub fn run(args: &[String]) -> Result<()> {
             return Err("different cosmic-box arguments across ranks".into());
         }
     }
-    const USAGE: &str = "expected {gas|gas-collapsing|gas-refined|gas-flow|dark} START.csv GROUP END HOURS FOLDER [--dark-blocks ETA MAX_BIN] or stars-zero-uv {START.csv GROUP|--dense SIDE} END HOURS FOLDER H TARGET SEED [--k08-bh SEED_A DARK_INDEX RADIUS_KPC_H] [--wind-fraction F --wind-loading ETA] [--dark-blocks ETA MAX_BIN]";
+    const USAGE: &str = "expected {gas|gas-collapsing|gas-refined|gas-flow|dark} START.csv GROUP END HOURS FOLDER [--dark-blocks ETA MAX_BIN] or stars-zero-uv {START.csv GROUP|--dense SIDE} END HOURS FOLDER H TARGET SEED [--k08-bh SEED_A DARK_INDEX RADIUS_KPC_H] [--wind-fraction F --wind-loading ETA] [--dark-blocks ETA MAX_BIN | --particle-blocks ETA MAX_BIN]";
     let [kind, input, group, end, hours, folder, extra @ ..] = args else {
         return Err(USAGE.into());
     };
@@ -717,13 +724,13 @@ pub fn run(args: &[String]) -> Result<()> {
         kind => kind,
     };
     let mut k08 = None;
-    let mut dark_blocks = None;
+    let mut gravity = GravityClock::Shared;
     let stars = match (kind, extra) {
         ("gas-angled" | "gas-collapsing" | "gas-refined" | "gas-flow" | "dark", []) => None,
         ("gas-angled" | "gas-collapsing" | "gas-flow", [flag, eta, maximum])
             if flag == "--dark-blocks" =>
         {
-            dark_blocks = Some(block_clock(eta, maximum)?);
+            gravity = Some(block_clock(eta, maximum)?).into();
             None
         }
         ("stars-zero-uv", [h, target, seed, flags @ ..]) => {
@@ -737,17 +744,32 @@ pub fn run(args: &[String]) -> Result<()> {
                 });
                 flags.drain(i..i + 4);
             }
-            if let Some(i) = flags.iter().position(|f| f == "--dark-blocks") {
+            if let Some(i) = flags
+                .iter()
+                .position(|f| matches!(f.as_str(), "--dark-blocks" | "--particle-blocks"))
+            {
                 let values = flags.get(i + 1..i + 3).ok_or(USAGE)?;
-                dark_blocks = Some(block_clock(&values[0], &values[1])?);
+                let (eta, depth) = block_clock(&values[0], &values[1])?;
+                gravity = if flags[i] == "--particle-blocks" {
+                    GravityClock::Particles(eta, depth)
+                } else {
+                    GravityClock::Dark(eta, depth)
+                };
                 flags.drain(i..i + 3);
+                if flags
+                    .iter()
+                    .any(|f| matches!(f.as_str(), "--dark-blocks" | "--particle-blocks"))
+                {
+                    return Err("select only one block gravity clock".into());
+                }
             }
             let options = options::parse(&flags)?;
             if !options.positional.is_empty() || options.sfr {
                 return Err(USAGE.into());
             }
             if options.wind.is_some()
-                && (dark_blocks.is_some() || peers::current().is_some_and(|p| p.size() > 1))
+                && (gravity != GravityClock::Shared
+                    || peers::current().is_some_and(|p| p.size() > 1))
             {
                 return Err("winds require a single process and the ordinary gravity clock".into());
             }
@@ -806,22 +828,24 @@ pub fn run(args: &[String]) -> Result<()> {
     if kind.starts_with("gas")
         || (!divided
             && stars.is_some()
-            && (dark_blocks.is_some() || folder.join("motion.txt").exists()))
+            && (gravity != GravityClock::Shared || folder.join("motion.txt").exists()))
     {
-        let word =
-            dark_blocks.map(|(eta, maximum)| format!("{kind} dark-blocks-v1 {eta} {maximum}"));
+        let word = match gravity {
+            GravityClock::Shared => None,
+            GravityClock::Dark(eta, maximum) => {
+                Some(format!("{kind} dark-blocks-v1 {eta} {maximum}"))
+            }
+            GravityClock::Particles(eta, maximum) => {
+                Some(format!("{kind} particle-blocks-v1 {eta} {maximum}"))
+            }
+        };
         keep_motion(folder, word.as_deref().unwrap_or(kind), resumed)?;
     }
     let mut universe = if let Some(config) = stars {
         if resumed {
             let run = if divided {
-                Universe::from_divided_checkpoint(
-                    &restart,
-                    background,
-                    accuracy,
-                    config,
-                    k08,
-                    dark_blocks,
+                Universe::from_divided_checkpoint_with_clock(
+                    &restart, background, accuracy, config, k08, gravity,
                 )?
             } else {
                 Universe::from_source_checkpoint(
@@ -946,7 +970,7 @@ pub fn run(args: &[String]) -> Result<()> {
     };
     if !resumed {
         collectively(write(&mut universe))?;
-        save(&universe, &snapshot(first), dark_blocks)?;
+        save(&universe, &snapshot(first), gravity)?;
     }
     let mut row = universe.a * WEIGHED;
     let mut saved = Instant::now();
@@ -955,20 +979,36 @@ pub fn run(args: &[String]) -> Result<()> {
         let epoch = epoch.min(end);
         while universe.a < epoch {
             let begun = Instant::now();
-            if let Some((eta, maximum)) = dark_blocks {
-                let report = universe.step_dark_blocks(epoch, eta, maximum)?;
-                if writes() {
-                    println!(
-                        "dark-blocks step={} a={} bins={:?} kicks={:?} drifts={}",
-                        universe.steps,
-                        universe.a,
-                        report.particles_per_bin,
-                        report.pair_kicks_per_bin,
-                        report.finest_intervals
-                    );
+            match gravity {
+                GravityClock::Shared => universe.step(epoch)?,
+                GravityClock::Particles(eta, maximum) => {
+                    let p = universe.step_particle_blocks(epoch, eta, maximum)?;
+                    if writes() {
+                        println!(
+                            "particle-blocks step={} a={} dark={:?} stars={:?} hole={:?} kicks={:?} drifts={}",
+                            universe.steps,
+                            universe.a,
+                            p.dark_per_bin,
+                            p.stars_per_bin,
+                            p.hole_bin,
+                            p.gravity.pair_kicks_per_bin,
+                            p.gravity.finest_intervals
+                        );
+                    }
                 }
-            } else {
-                universe.step(epoch)?;
+                GravityClock::Dark(eta, maximum) => {
+                    let report = universe.step_dark_blocks(epoch, eta, maximum)?;
+                    if writes() {
+                        println!(
+                            "dark-blocks step={} a={} bins={:?} kicks={:?} drifts={}",
+                            universe.steps,
+                            universe.a,
+                            report.particles_per_bin,
+                            report.pair_kicks_per_bin,
+                            report.finest_intervals
+                        );
+                    }
+                }
             }
             // Matter moves away from its neighbours in memory. The rule depends on the
             // state alone, so that restarts and the number of processes do not matter.
@@ -985,7 +1025,7 @@ pub fn run(args: &[String]) -> Result<()> {
             // The clocks of the processes differ.
             let stop = !peers::agree(clock.elapsed().as_secs_f64() <= 3600.0 * hours);
             if stop || !peers::agree(saved.elapsed().as_secs() <= 900) {
-                save(&universe, &restart, dark_blocks)?;
+                save(&universe, &restart, gravity)?;
                 saved = Instant::now();
                 if stop {
                     println!(
@@ -996,8 +1036,8 @@ pub fn run(args: &[String]) -> Result<()> {
                 }
             }
             if universe.a == epoch {
-                save(&universe, &snapshot(epoch), dark_blocks)?;
-                save(&universe, &restart, dark_blocks)?;
+                save(&universe, &snapshot(epoch), gravity)?;
+                save(&universe, &restart, gravity)?;
             }
         }
     }

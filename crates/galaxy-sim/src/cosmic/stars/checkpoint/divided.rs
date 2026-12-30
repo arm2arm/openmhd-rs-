@@ -4,7 +4,7 @@ use super::{
     Accuracy, BAD, Conserved, CosmicError as Error, Dark, Domain, FlatLambdaCdm, GAMMA, Gas, Input,
     K08Config, Motion, Output, Star, StarConfig, StellarSources, Universe, header,
 };
-use crate::gas::bounds;
+use crate::{cosmic::GravityClock, gas::bounds};
 use mhd_parallel::peers::{self, Peers, current, range};
 use pages::Layout;
 use sha2::{Digest, Sha256};
@@ -18,8 +18,10 @@ mod rows;
 const HEADER: usize = 2048;
 const END: usize = HEADER - 32;
 const MAGIC: &[u8; 8] = b"C3part01";
+// Distinct from a dark-only clock at the same accuracy and depth.
+// Preserve every byte of the original shared and dark-only layouts.
+const PARTICLES: &[u8; 8] = b"C3part02";
 const MISMATCH: Error = Error::Setup("different distributed checkpoint settings or paths");
-type Clock = Option<(f64, u8)>;
 
 // A rank with a local error stays in the same vote as all other ranks.
 // Never start an exchange, mesh rebuild or publication after a failed vote.
@@ -56,7 +58,7 @@ struct Settings {
     accuracy: Accuracy,
     config: StarConfig,
     k08: Option<K08Config>,
-    clock: Clock,
+    clock: GravityClock,
 }
 
 impl Settings {
@@ -64,9 +66,13 @@ impl Settings {
         if self.config.wind.is_some() {
             return Err(BAD);
         }
-        let mut out = Output(MAGIC.to_vec());
-        let (eta, depth) = self.clock.unwrap_or_default();
-        if self.clock.is_some() && !(eta.is_finite() && eta > 0. && depth <= 16) {
+        let magic = match self.clock {
+            GravityClock::Particles(..) => PARTICLES,
+            _ => MAGIC,
+        };
+        let mut out = Output(magic.to_vec());
+        let (_, eta, depth) = self.clock.settings();
+        if self.clock != GravityClock::Shared && !(eta.is_finite() && eta > 0. && depth <= 16) {
             return Err(BAD);
         }
         out.put(&[eta, f64::from(depth)]);
@@ -94,7 +100,7 @@ struct State {
 }
 
 impl State {
-    fn encode(run: &Universe, peers: &dyn Peers, clock: Clock) -> Result<Vec<u8>, Error> {
+    fn encode(run: &Universe, peers: &dyn Peers, clock: GravityClock) -> Result<Vec<u8>, Error> {
         let s = run.sources().ok_or(BAD)?;
         let gas = &run.gas;
         let part = gas.part().ok_or(BAD)?;
@@ -217,7 +223,7 @@ impl State {
             && (steps == 0) == (a == start)
             && (steps == 0) == (sources.total.seconds == 0.)
             && (steps != 0 || stars == 0)
-            && (settings.clock.is_none() || dark != 0))
+            && (settings.clock == GravityClock::Shared || dark != 0))
         {
             return Err(BAD);
         }
@@ -251,6 +257,9 @@ impl Universe {
     /// Identifies the block-checksummed distributed stellar restart format.
     pub const DIVIDED_STELLAR_MAGIC: [u8; 8] = *MAGIC;
 
+    /// Same page layout, binding the next step to all collisionless pairs.
+    pub const PARTICLE_BLOCK_MAGIC: [u8; 8] = *PARTICLES;
+
     /// Collectively replace a file on a shared filesystem at a synchronized
     /// endpoint of a divided thermal G3 run, with or without one K08 sink.
     /// The caller records the *next* short-range dark clock as (eta, depth)
@@ -261,8 +270,18 @@ impl Universe {
         path: &Path,
         dark_clock: Option<(f64, u8)>,
     ) -> Result<(), Error> {
+        self.write_divided_checkpoint_with_clock(path, dark_clock.into())
+    }
+
+    /// As [Self::write_divided_checkpoint], including the choice of
+    /// short-range pair species for the next interval.
+    pub fn write_divided_checkpoint_with_clock(
+        &self,
+        path: &Path,
+        clock: GravityClock,
+    ) -> Result<(), Error> {
         let peers = team(path, true)?;
-        let meta = together(State::encode(self, &*peers, dark_clock))?;
+        let meta = together(State::encode(self, &*peers, clock))?;
         consistent(&meta)?;
         let size = peers.size();
         let rank = peers.rank();
@@ -323,13 +342,33 @@ impl Universe {
         k08: Option<K08Config>,
         dark_clock: Option<(f64, u8)>,
     ) -> Result<Self, Error> {
+        Self::from_divided_checkpoint_with_clock(
+            path,
+            background,
+            accuracy,
+            config,
+            k08,
+            dark_clock.into(),
+        )
+    }
+
+    /// As [Self::from_divided_checkpoint], with an explicit next clock.
+    /// The reader rejects other pair choices even at equal eta and depth.
+    pub fn from_divided_checkpoint_with_clock(
+        path: &Path,
+        background: FlatLambdaCdm,
+        accuracy: Accuracy,
+        config: StarConfig,
+        k08: Option<K08Config>,
+        clock: GravityClock,
+    ) -> Result<Self, Error> {
         let peers = team(path, false)?;
         let settings = Settings {
             background,
             accuracy,
             config,
             k08,
-            clock: dark_clock,
+            clock,
         };
         let mut bytes = [0; HEADER];
         let mut open = || -> Result<_, Error> {

@@ -1,12 +1,11 @@
 //! Multirate short-range dark gravity between ordinary gas-box endpoints.
 
 use super::{
-    ComovingParticle, CosmicError, Dark, DistributedTreePm, EntityId, LocalLayout, NonZeroUsize,
-    ParticleId, PeerLayout, Reductions, Universe, Vec3, current, exchange_sized, failed, noted,
-    peers, range, shift,
+    ComovingParticle, CosmicError, Dark, DistributedTreePm, Drift, EntityId, GravityClock,
+    LocalLayout, NonZeroUsize, ParticleId, PeerLayout, Reductions, Universe, Vec3, current,
+    exchange_sized, failed, noted, peers, range, shift,
 };
 use cosmology::BlockStepReport;
-use std::ops::Range;
 
 impl Universe {
     /// Advance one synchronized step, resolving dark self-gravity on
@@ -30,7 +29,7 @@ impl Universe {
         eta: f64,
         maximum_bin: u8,
     ) -> Result<BlockStepReport, CosmicError> {
-        if !self.matching_step(end, Some((eta, maximum_bin))) {
+        if !self.matching_step(end, GravityClock::Dark(eta, maximum_bin)) {
             return Err(CosmicError::Setup(
                 "different dark block clocks across ranks",
             ));
@@ -93,7 +92,7 @@ impl Universe {
             }
         })
         .map_err(CosmicError::Gravity)?;
-        let site = self.advance_to(next, end, Some(dark))?;
+        let site = self.advance_to(next, end, Drift::Dark(dark))?;
         Ok((site, report))
     }
 
@@ -143,7 +142,7 @@ impl Universe {
             let stars = self.stars().iter().fold(gas, |m, p| m + p.mass);
             [self.owned_hole().map_or(stars, |hole| stars + hole.mass)]
         });
-        let (mut rows, report) = DistributedTreePm::drift_component(
+        let (rows, report) = DistributedTreePm::drift_component(
             layout,
             self.background,
             self.split()?,
@@ -153,26 +152,8 @@ impl Universe {
             eta,
             maximum_bin,
         )?;
-        // The Hilbert partitions can change at every drift. Send each
-        // particle once to the owner of its original catalogue index.
-        let messages = if let Some(peers) = current().filter(|p| p.size() > 1) {
-            let mut out = vec![Vec::new(); peers.size()];
-            rows.retain(|p| {
-                let i = index(p);
-                if mine.contains(&i) {
-                    return true;
-                }
-                let row = &mut out[((i + 1) * peers.size() - 1) / count];
-                row.extend([i as f64, p.mass()]);
-                row.extend(p.position());
-                row.extend(p.canonical_momentum());
-                false
-            });
-            exchange_sized(&*peers, out)?
-        } else {
-            Vec::new()
-        };
-        let dark = receive_drift(rows, messages, mine)?
+        let size = layout.ranks().get();
+        let dark = return_orbits(rows, mine, |i| ((i + 1) * size - 1) / count)?
             .into_iter()
             .map(|p| Dark {
                 mass: p.mass(),
@@ -184,7 +165,36 @@ impl Universe {
     }
 }
 
-fn index(p: &ComovingParticle) -> usize {
+// The Hilbert partitions can change at every drift. Send each
+// particle once to its original catalogue owner. The owner's expected
+// ID sequence can include noncontiguous (cyclic) stellar records.
+pub(super) fn return_orbits(
+    mut rows: Vec<ComovingParticle>,
+    mine: impl Iterator<Item = usize>,
+    owner: impl Fn(usize) -> usize,
+) -> Result<Vec<ComovingParticle>, String> {
+    let messages = if let Some(peers) = current().filter(|p| p.size() > 1) {
+        let mut out = vec![Vec::new(); peers.size()];
+        rows.retain(|p| {
+            let i = index(p);
+            let dest = owner(i);
+            if dest == peers.rank() {
+                return true;
+            }
+            let row = &mut out[dest];
+            row.extend([i as f64, p.mass()]);
+            row.extend(p.position());
+            row.extend(p.canonical_momentum());
+            false
+        });
+        exchange_sized(&*peers, out)?
+    } else {
+        Vec::new()
+    };
+    receive_drift(rows, messages, mine)
+}
+
+pub(super) fn index(p: &ComovingParticle) -> usize {
     p.id().entity().counter() as usize
 }
 
@@ -193,14 +203,14 @@ fn index(p: &ComovingParticle) -> usize {
 fn receive_drift(
     mut rows: Vec<ComovingParticle>,
     messages: Vec<Vec<f64>>,
-    mine: Range<usize>,
+    mine: impl Iterator<Item = usize>,
 ) -> Result<Vec<ComovingParticle>, String> {
     let valid = messages.into_iter().all(|words| {
         let (particles, tail) = words.as_chunks::<8>();
         tail.is_empty()
             && particles.iter().all(|&[name, mass, x, y, z, u, v, w]| {
                 let i = name as usize;
-                if name != i as f64 || !mine.contains(&i) {
+                if name != i as f64 {
                     return false;
                 }
                 let id = ParticleId::new(EntityId::new(0, i as u64));
@@ -215,7 +225,7 @@ fn receive_drift(
     });
     rows.sort_unstable_by_key(index);
     if !peers::agree(valid && rows.iter().map(index).eq(mine)) {
-        return Err("invalid or incomplete dark drift returns".into());
+        return Err("invalid or incomplete particle drift returns".into());
     }
     Ok(rows)
 }

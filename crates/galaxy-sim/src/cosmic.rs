@@ -33,6 +33,8 @@ use std::num::NonZeroUsize;
 mod adapt;
 mod block_clock;
 mod order;
+mod particle_clock;
+pub use particle_clock::{GravityClock, ParticleStepReport};
 mod returns;
 mod seed;
 pub(crate) use order::hilbert;
@@ -103,6 +105,14 @@ impl Accuracy {
         controls.extend_from_slice(clock);
         peers::alike(&controls)
     }
+}
+
+// Which opening kicks and drifts have already been supplied. In the
+// all-particle case the updated orbits live inside the private G3 trial.
+enum Drift {
+    Shared,
+    Dark(Vec<Dark>),
+    Particles,
 }
 
 /// A particle of dark matter.
@@ -812,20 +822,22 @@ impl Universe {
         Ok(s.longest.min(fall).min(flow))
     }
 
-    fn kick(&mut self, factor: f64, include_dark: bool) {
+    fn kick(&mut self, factor: f64, drift: &Drift) {
         let own = self.gas.own();
         let (cells, dark) = self.pull.split_at(own.len());
         self.gas.cells[own]
             .par_iter_mut()
             .zip(cells)
             .for_each(|(cell, g)| cell.kick(scale(factor, *g)));
-        if include_dark {
+        if matches!(drift, Drift::Shared) {
             self.dark
                 .par_iter_mut()
                 .zip(dark)
                 .for_each(|(p, g)| p.velocity = shift(p.velocity, factor, *g));
         }
-        if let Some(sources) = &mut self.sources {
+        if !matches!(drift, Drift::Particles)
+            && let Some(sources) = &mut self.sources
+        {
             for (p, g) in sources.stars.iter_mut().zip(&dark[self.dark.len()..]) {
                 p.velocity = shift(p.velocity, factor, *g);
             }
@@ -839,10 +851,10 @@ impl Universe {
         }
     }
 
-    // The first collective is shared by the two public step entry points.
+    // The first collective is shared by all public step entry points.
     // A rank selecting the wrong method must not enter a different solver.
-    fn matching_step(&self, end: f64, blocks: Option<(f64, u8)>) -> bool {
-        let (eta, maximum) = blocks.unwrap_or_default();
+    fn matching_step(&self, end: f64, clock: GravityClock) -> bool {
+        let (mode, eta, maximum) = clock.settings();
         self.accuracy.matches(
             self.background,
             &self.gas,
@@ -850,7 +862,7 @@ impl Universe {
                 self.a,
                 end,
                 f64::from_bits(self.steps),
-                f64::from(blocks.is_some()),
+                mode,
                 eta,
                 f64::from(maximum),
                 self.particles() as f64,
@@ -866,7 +878,7 @@ impl Universe {
 
     /// Advances by one step that ends at the scale factor `end` at the latest.
     pub fn step(&mut self, end: f64) -> Result<(), CosmicError> {
-        if !self.matching_step(end, None) {
+        if !self.matching_step(end, GravityClock::Shared) {
             return Err(CosmicError::Setup(
                 "different box clocks or controls across ranks",
             ));
@@ -887,16 +899,16 @@ impl Universe {
     }
 
     fn advance(&mut self, end: f64) -> Result<Option<Vec3>, CosmicError> {
-        self.advance_to(self.next_epoch(end)?, end, None)
+        self.advance_to(self.next_epoch(end)?, end, Drift::Shared)
     }
 
-    /// Optional dark state after its opening kick and drift, before the
-    /// common closing kick. Gas always sees the full synchronized field.
+    /// Follow a common gas interval. For each subcycled species the
+    /// opening impulse and corrected drift have already been computed.
     fn advance_to(
         &mut self,
         next: f64,
         end: f64,
-        drifted: Option<Vec<Dark>>,
+        drifted: Drift,
     ) -> Result<Option<Vec3>, CosmicError> {
         let (first, drift, last) = self
             .background
@@ -904,22 +916,22 @@ impl Universe {
             .map_err(|error| CosmicError::Gravity(error.to_string()))?;
         let adapting = self.adapts()?;
         self.gas.cool = self.accuracy.cool * self.a * self.a;
-        // Dark blocks already include their opening kick. The other
-        // species always receive both synchronized endpoint impulses.
-        self.kick(first, drifted.is_none());
+        self.kick(first, &drifted);
         noted("gas", || self.flow(drift, (first + last) / drift))?;
         if adapting {
             noted("adapt", || self.adapt((first + last) / drift))?;
         }
         let domain = self.gas.domain;
-        if let Some(dark) = drifted {
-            self.dark = dark;
-        } else {
-            self.dark
+        let move_stars = !matches!(drifted, Drift::Particles);
+        match drifted {
+            Drift::Dark(dark) => self.dark = dark,
+            Drift::Shared => self
+                .dark
                 .par_iter_mut()
-                .for_each(|p| p.position = domain.wrap(shift(p.position, drift, p.velocity)));
+                .for_each(|p| p.position = domain.wrap(shift(p.position, drift, p.velocity))),
+            Drift::Particles => {}
         }
-        if let Some(sources) = &mut self.sources {
+        if move_stars && let Some(sources) = &mut self.sources {
             for p in &mut sources.stars {
                 p.position = domain.wrap(shift(p.position, drift, p.velocity));
             }
@@ -930,7 +942,7 @@ impl Universe {
         self.a = next;
         let seed_site =
             self.attract(self.sources.is_some() || next >= WEIGHED * self.weighed || next == end)?;
-        self.kick(last, true);
+        self.kick(last, &Drift::Shared);
         self.steps += 1;
         Ok(seed_site)
     }
