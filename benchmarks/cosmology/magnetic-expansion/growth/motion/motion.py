@@ -13,7 +13,9 @@ sys.path.append(str(HERE.parent))
 import growth as g
 from growth import j, require, vector, GAS, GUIDE, GAMMA, DM, BUDGET, START
 
-GRIDS = {"fixed-linear": "EXPANDING_FIXED_LINEAR_V1", "planes": "EXPANDING_PLANES_V1"}
+PROFILES = {"linear": ("fixed-linear", "planes"), "compact": ("fixed-compact", "planes-compact")}
+GRIDS = {name: "EXPANDING_"+name.replace("-", "_").upper()+"_V1"
+         for pair in PROFILES.values() for name in pair}
 
 
 def values(stream, name, i, count):
@@ -151,7 +153,7 @@ def history(raw, grid, name, n, steps):
     guide = j.SCALES[name.removeprefix("warm-")]
     require(len(header) == 6 and header[:5] == [GRIDS[grid], name, str(n), str(4*n), str(steps)]
             and float(header[5]) == guide, "header")
-    moving = grid == "planes" and warm
+    moving = grid in ("planes", "planes-compact") and warm
     audit, clocks = j.Audit(), []
     rows, intervals, cumulative = [], [], {}
     reference, _ = g.reference(guide, steps)
@@ -247,9 +249,10 @@ def history(raw, grid, name, n, steps):
                 rows=rows, checkpoints=clocks, max_cfl=max(t["cfl"] for t in intervals), **extra)
 
 
-def inventory(through):
+def inventory(through, profile="linear"):
+    require(profile in PROFILES and through in ("null", "n8", "n16"), "profile or stage")
     result = {}
-    for grid in GRIDS:
+    for grid in PROFILES[profile]:
         for field in j.SCALES:
             result[grid+"-"+field] = (grid, field, 8, 32)
             for n in {"null": (), "n8": (8,), "n16": (8, 16)}[through]:
@@ -278,7 +281,8 @@ def authenticate(path, key, job, binary, case):
 def review(path):
     archive = json.loads((path/"provenance.json").read_bytes(), object_pairs_hook=j.unique)
     jobs = archive["runs"]
-    cases = inventory(archive["through"])
+    profile = archive.get("profile", "linear")
+    cases = inventory(archive["through"], profile)
     binary = archive["solver"]
     require(cases.keys() == jobs.keys() and j.DIGEST.fullmatch(binary)
             and len({job["name"] for job in jobs.values()}) == len(cases), "run inventory")
@@ -287,7 +291,7 @@ def review(path):
         raw = authenticate(path, key, jobs[key], binary, case)
         data[key] = history(raw, *case)
     comparisons = {}
-    for grid in GRIDS:
+    for grid in PROFILES[profile]:
         subset = {k.removeprefix(grid+"-"): v for k, v in data.items() if k.startswith(grid+"-")}
         for n in (8, 16):
             if f"warm-guide-{n}-32" in subset:

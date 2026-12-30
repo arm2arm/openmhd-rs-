@@ -76,10 +76,25 @@ def mock(grid="planes"):
 class Motion(unittest.TestCase):
     def test_inventory(self):
         self.assertEqual([len(m.inventory(k)) for k in ("null", "n8", "n16")], [4, 12, 20])
-        for method in m.GRIDS:
+        for method in m.PROFILES["linear"]:
             self.assertEqual(m.inventory("n16")[method+"-warm-guide-16-64"], (method, "warm-guide", 16, 64))
         with self.assertRaises(ValueError):
             m.history(mock("fixed-linear"), "planes", "warm-zero", 8, 32)
+
+    def test_compact_pair(self):
+        linear = m.inventory("n16")
+        cases = m.inventory("n16", "compact")
+        self.assertEqual(len(cases), 20)
+        self.assertTrue(cases.keys().isdisjoint(linear))
+        with self.assertRaises(ValueError):
+            m.inventory("n8", "unknown")
+        for grid, moving in (("fixed-compact", False), ("planes-compact", True)):
+            self.assertEqual(cases[grid+"-warm-guide-16-64"], (grid, "warm-guide", 16, 64))
+            raw = mock(grid)
+            report = m.history(raw, grid, "warm-zero", 8, 32)
+            self.assertEqual(any(v["check"] == "missing_motion" for v in report["failures"]), moving)
+            with self.assertRaises(ValueError):
+                m.history(raw, "planes" if moving else "fixed-linear", "warm-zero", 8, 32)
 
     def test_periodic_planes(self):
         coords = [.98, .23, .42, .69]*3
