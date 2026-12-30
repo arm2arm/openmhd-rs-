@@ -35,7 +35,7 @@ fn cube(count: usize) -> Option<usize> {
 }
 
 /// The cells of one process if the shared solve applies to `method`.
-pub(super) fn own_cells(
+pub(in super::super) fn own_cells(
     count: usize,
     method: InductionCorrection3,
     rank: usize,
@@ -256,7 +256,7 @@ impl Share {
 }
 
 /// One process of the team that solves with `screen`.
-pub(super) struct Team<'a> {
+pub(in super::super) struct Team<'a> {
     screen: &'a ScreenedCurl,
     share: Arc<Share>,
     peers: Option<Arc<dyn Peers>>,
@@ -265,7 +265,7 @@ pub(super) struct Team<'a> {
 impl<'a> Team<'a> {
     /// `None` if this operator has no cubic lattice of cells, holds only a
     /// part of the matrix or has the direct Fourier solve.
-    pub(super) fn new(screen: &'a ScreenedCurl) -> Option<Self> {
+    pub(in super::super) fn new(screen: &'a ScreenedCurl) -> Option<Self> {
         if screen.restricted.is_some() || screen.pending.is_some() || screen.periodic.is_some() {
             return None;
         }

@@ -555,6 +555,22 @@ impl MovingSharedFaceCurl3 {
         }
         Ok(())
     }
+    /// Borrow one checked motion row without materializing the other owners.
+    pub(crate) fn motion_row(
+        &self,
+        g: &SupportedGeometry3,
+        m: &PrescribedPolygonRates3,
+        i: usize,
+    ) -> Result<&Row<Vec3>, FitError3> {
+        self.check(g, m)?;
+        let index = match &self.own {
+            Some(own) => own.contains(&i).then(|| i - own.start),
+            None => slot(self.targets.as_deref(), i),
+        };
+        index
+            .and_then(|k| self.rows.get(k))
+            .ok_or(FitError3::InvalidSample)
+    }
     pub(crate) fn sample_work(&self) -> Option<[usize; 6]> {
         self.sample_work
     }

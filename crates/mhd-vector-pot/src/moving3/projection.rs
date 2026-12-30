@@ -17,7 +17,7 @@ type Coefficients = Arc<[Vec<(usize, Vec3)>]>;
 mod spectral;
 #[cfg(test)]
 mod strips;
-mod team;
+pub(super) mod team;
 pub(super) use distributed::Partitioned;
 use spectral::PeriodicScreen;
 pub(super) use team::follows_ranges;

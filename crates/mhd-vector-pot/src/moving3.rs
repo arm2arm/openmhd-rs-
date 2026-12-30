@@ -17,6 +17,7 @@ pub mod local_steps;
 mod magnetic;
 pub mod midpoint;
 mod orbit;
+pub mod owned;
 pub use orbit::OrbitalShear3;
 mod projection;
 mod remap;
@@ -3237,7 +3238,7 @@ mod tests {
     }
 
     /// 8³ sites whose first planes are displaced.
-    fn irregular_planes(planes: usize) -> Vec<Generator3> {
+    pub(super) fn irregular_planes(planes: usize) -> Vec<Generator3> {
         let site = |i: usize| {
             let cell = [i / 64, i / 8 % 8, i % 8];
             let shift = |k: usize| match cell[0] < planes {

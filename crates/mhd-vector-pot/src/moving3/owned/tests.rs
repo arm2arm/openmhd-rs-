@@ -1,0 +1,340 @@
+use super::*;
+use crate::benchmarks::oblique3::ObliqueWave3;
+use crate::operators3::{IndependentDivergence3, independent_divergences};
+use parallel::partition::EntityId;
+
+fn domain() -> Domain3 {
+    Domain3 {
+        anchor: [0.; 3],
+        width: [1.; 3],
+        boundary: Boundary3::Periodic,
+    }
+}
+
+#[test]
+fn sparse_ids_idle_peer_and_collective_faults() {
+    let mut sites = super::super::tests::cubic_jitter_sites();
+    for (i, s) in sites.iter_mut().enumerate() {
+        s.id = CellId::new(EntityId::new(554, (1 << 60) + 3 * i as u64));
+    }
+    let g = HalfSpaceOracle3::build_supported_periodic(domain(), &sites).unwrap();
+    let bounds = [0, 9, 9, 27];
+    let key = FaceKey3::Interior {
+        lo: sites[0].id,
+        hi: sites[20].id,
+        hi_image: Image3([0, 0, -1]),
+    };
+    let results = peers::local::run(3, |r| {
+        let p = peers::current().unwrap();
+        let mut cut = Cut {
+            peers: &p,
+            bounds: &bounds,
+            own: bounds[r]..bounds[r + 1],
+            cells: g.geometry().cells(),
+            stamp: Stamp {
+                step: 10,
+                trial: 3,
+                stage: 2,
+                generation: 14,
+            },
+        };
+        let values: Vec<_> = cut.own.clone().map(|j| [j as f64]).collect();
+        let mut status = Vec::new();
+        let want = if r == 0 {
+            BTreeSet::from([20])
+        } else {
+            BTreeSet::new()
+        };
+        for bad in 0..4 {
+            let good = cut.stamp;
+            if r == 2 {
+                match bad {
+                    0 => cut.stamp.generation += 1,
+                    1 => cut.stamp.step += 1,
+                    2 => cut.stamp.stage += 1,
+                    _ => cut.stamp.trial += 1,
+                }
+            }
+            status.push(cut.field(1, 0, &values, want.clone()).is_err());
+            cut.stamp = good;
+        }
+        let keys = if r == 1 { vec![] } else { vec![key] };
+        let row = (key, [2.; 8]);
+        for fault in 0..4 {
+            let mut k = keys.clone();
+            let mut send = BTreeMap::new();
+            if r == 0 && fault != 0 {
+                send.insert(row.0, row.1);
+            }
+            if r == 2 {
+                match fault {
+                    1 => {
+                        k.push(key);
+                    }
+                    2 => {
+                        send.insert(row.0, row.1);
+                    }
+                    3 => {
+                        k.clear();
+                    }
+                    _ => {}
+                }
+            }
+            status.push(cut.deliver(0x557102, &k, true, &send).is_err());
+        }
+        let v = cut.field(1, 1, &values, want).unwrap();
+        let fetched = v.get(20).copied();
+        let sent = if r == 0 {
+            BTreeMap::from([row])
+        } else {
+            BTreeMap::new()
+        };
+        let received = cut.deliver(0x557102, &keys, true, &sent).unwrap();
+        (status, fetched, received)
+    });
+    for (r, (failed, sample, received)) in results.into_iter().enumerate() {
+        assert_eq!(failed, vec![true; 8]);
+        assert_eq!(sample, (r != 1).then_some([20.]));
+        assert_eq!(received.get(&key).copied(), (r == 2).then_some([2.; 8]));
+    }
+}
+
+fn reference(reuse: bool) -> PeriodicMhd3 {
+    let sites = super::super::tests::irregular_planes(8);
+    let wave = ObliqueWave3::Standing;
+    let velocity = sites
+        .iter()
+        .map(|s| {
+            let [x, y, z] = s.position;
+            (
+                s.id,
+                [y, z, x].map(|u| 0.2 * (std::f64::consts::TAU * u).sin()),
+            )
+        })
+        .collect();
+    let mut sim = PeriodicMhd3::from_conserved_integrals_with_methods(
+        domain(),
+        &sites,
+        velocity,
+        wave.model().unwrap(),
+        METHODS,
+        |g, i| Ok(wave.sample(g, i, 0.)?.state),
+    )
+    .unwrap();
+    if reuse {
+        sim.reuse_projections().unwrap()
+    }
+    sim
+}
+
+fn bits<const N: usize>(rows: &[[f64; N]]) -> Vec<[u64; N]> {
+    rows.iter().map(|r| r.map(f64::to_bits)).collect()
+}
+fn state_bits(rows: &[CellState3]) -> Vec<[u64; 9]> {
+    rows.iter()
+        .map(|s| {
+            let mut v = Vec::new();
+            s.write(&mut v);
+            v.into_iter()
+                .map(f64::to_bits)
+                .collect::<Vec<_>>()
+                .try_into()
+                .unwrap()
+        })
+        .collect()
+}
+
+fn compare_stage(own: &Range<usize>, local: &StageReport3, full: &StageReport3) {
+    assert_eq!(local.solve.iterations, full.solve.iterations);
+    assert_eq!(
+        local.solve.rhs_norm.to_bits(),
+        full.solve.rhs_norm.to_bits()
+    );
+    assert_eq!(
+        local.solve.true_residual.to_bits(),
+        full.solve.true_residual.to_bits()
+    );
+    assert_eq!(
+        local.mean_field.map(f64::to_bits),
+        full.mean_field.map(f64::to_bits)
+    );
+    assert_eq!(local.min_density.to_bits(), full.min_density.to_bits());
+    assert_eq!(local.min_pressure.to_bits(), full.min_pressure.to_bits());
+    assert_eq!(local.auxiliary_intervals, full.auxiliary_intervals);
+    assert_eq!(
+        local.max_gcl_residual.to_bits(),
+        full.max_gcl_residual.to_bits()
+    );
+    assert_eq!(
+        local.max_relative_sweep_correction.to_bits(),
+        full.max_relative_sweep_correction.to_bits()
+    );
+    assert_eq!(
+        bits(&local.target_field),
+        bits(&full.target_field[own.clone()])
+    );
+    assert_eq!(
+        bits(&local.magnetic_transfers),
+        bits(&full.magnetic_transfers[own.clone()])
+    );
+    for (key, row) in &local.exchanges {
+        assert_eq!(row.map(f64::to_bits), full.exchanges[key].map(f64::to_bits));
+    }
+}
+
+fn compare(
+    local: &OwnedWave3,
+    step: &OwnedStep3,
+    div: &IndependentDivergence3,
+    full: &PeriodicMhd3,
+    expected: &event::EventStep3,
+) {
+    let range = local.rows();
+    assert_eq!(
+        state_bits(local.cells()),
+        state_bits(&full.state[range.clone()])
+    );
+    assert_eq!(bits(local.field()), bits(&full.field()[range.clone()]));
+    assert_eq!(
+        local.gauge_offset().map(f64::to_bits),
+        full.gauge_offset().map(f64::to_bits)
+    );
+    assert_eq!(
+        local.origin().position.map(f64::to_bits),
+        full.origin().position.map(f64::to_bits)
+    );
+    assert_eq!(local.origin().winding, full.origin().winding);
+    assert_eq!(local.time().to_bits(), full.time().to_bits());
+    assert_eq!(
+        local.timestep_limit().to_bits(),
+        full.timestep_limit().to_bits()
+    );
+    let rates = &local.accepted.rates;
+    assert_eq!(bits(&rates.raw), bits(&full.staged.raw[range.clone()]));
+    assert_eq!(
+        bits(&rates.defect),
+        bits(&full.staged.defect[range.clone()])
+    );
+    assert_eq!(rates.chi, full.staged.chi[range.clone()]);
+    assert_eq!(rates.counts[0], full.geometry().faces().len());
+    assert_eq!(step.report.riemann_solves, expected.report.riemann_solves);
+    assert_eq!(
+        step.report.face_reconstruction_fallbacks,
+        expected.report.face_reconstruction_fallbacks
+    );
+    compare_stage(&range, &step.report.predictor, &expected.report.predictor);
+    compare_stage(&range, &step.report.corrector, &expected.report.corrector);
+    assert_eq!(
+        state_bits(&step.predictor.cells),
+        state_bits(&expected.predictor.cells[range.clone()])
+    );
+    assert_eq!(
+        bits(&step.predictor.field),
+        bits(&expected.predictor.field[range.clone()])
+    );
+    let wanted = expected.ledger.faces().keys().filter(|&&key| {
+        let FaceKey3::Interior { lo, hi, .. } = key else {
+            panic!()
+        };
+        [lo, hi].iter().any(|id| {
+            full.geometry().cells()[range.clone()]
+                .binary_search_by_key(id, |c| c.generator.id)
+                .is_ok()
+        })
+    });
+    assert!(step.faces.keys().eq(wanted));
+    assert!(step.faces.keys().eq(step.report.corrector.exchanges.keys()));
+    for (key, row) in &step.faces {
+        assert_eq!(
+            format!("{row:?}"),
+            format!("{:?}", expected.ledger.faces()[key])
+        );
+    }
+    let truth = independent_divergences(full.geometry(), &[full.field()])
+        .unwrap()
+        .pop()
+        .unwrap();
+    for (actual, expected) in [
+        (&div.cell_ls, &truth.cell_ls),
+        (&div.face_mean, &truth.face_mean),
+        (&div.face_limited, &truth.face_limited),
+    ] {
+        assert!(
+            actual
+                .iter()
+                .map(|x| x.to_bits())
+                .eq(expected[range.clone()].iter().map(|x| x.to_bits()))
+        );
+    }
+    let earlier = |h: &Option<projection::Earlier>, r: Range<usize>| {
+        h.as_ref().map(|h| {
+            h.0.iter()
+                .flat_map(|parts| parts.iter().map(|part| bits(&part[r.clone()])))
+                .collect::<Vec<_>>()
+        })
+    };
+    assert_eq!(
+        earlier(&local.accepted.earlier, 0..range.len()),
+        earlier(&full.earlier, range)
+    );
+}
+
+#[test]
+fn sampled_stages_retry_and_restart_on_new_planes() {
+    let clock = DyadicClock3::new(0., 1. / 1024., 1.).unwrap();
+    for reuse in [false, true] {
+        let control = reference(reuse);
+        let mut full = control.sampled_coarse_branch(3, clock).unwrap();
+        let first = full.advance().unwrap().unwrap();
+        let mut saved = Vec::new();
+        let mut restart = None;
+        for size in [1, 2] {
+            let results = peers::local::run_divided(size, |rank| -> Result<_> {
+                let mut local = OwnedWave3::start(&control, clock, 3, 7)?;
+                if size == 2 {
+                    let before = state_bits(local.cells());
+                    let rejected = local.advance(8, |_, _| {
+                        if rank == 1 {
+                            Err("reject".into())
+                        } else {
+                            Ok(())
+                        }
+                    });
+                    assert!(rejected.is_err());
+                    assert_eq!(before, state_bits(local.cells()));
+                    assert_eq!(local.generation(), 7);
+                    assert!(local.advance(8, |_, _| Ok(())).is_err());
+                }
+                let step = local.advance(9, |_, _| Ok(()))?.unwrap();
+                let div = local.divergences(local.field())?;
+                Ok((local, step, div))
+            });
+            for part in results {
+                let (local, step, div) = part.unwrap();
+                compare(&local, &step, &div, full.state(), &first);
+                if size == 2 {
+                    restart = Some(local.restart());
+                    saved.extend(local.restart_rows().map(|(_, b)| b));
+                }
+            }
+        }
+        let restart = restart.unwrap();
+        let second = full.advance().unwrap().unwrap();
+        let results = peers::local::run_divided(3, |rank| -> Result<_> {
+            let rows = &saved[restart.rows(rank, 3)?];
+            let mut bad = rows.to_vec();
+            if rank == 1 {
+                bad.swap(0, 1)
+            }
+            assert!(restart.resume(10, &bad).is_err());
+            let mut local = restart.resume(11, rows)?;
+            let step = local.advance(12, |_, _| Ok(()))?.unwrap();
+            let div = local.divergences(local.field())?;
+            Ok((local, step, div))
+        });
+        for part in results {
+            let (local, step, div) = part.unwrap();
+            compare(&local, &step, &div, full.state(), &second);
+        }
+    }
+}

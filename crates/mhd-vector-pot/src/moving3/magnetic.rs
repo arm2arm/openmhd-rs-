@@ -128,6 +128,17 @@ impl MagneticStage {
         })
     }
 
+    pub(super) fn wave_row(
+        &self,
+        support: &SupportedGeometry3,
+        i: usize,
+    ) -> Result<&crate::operators3::Row<Vec3>> {
+        let Curl::Quadratic(op) = &self.curl else {
+            return Err("wave requires a quadratic moving curl".into());
+        };
+        Ok(op.motion_row(support, &self.rates, i)?)
+    }
+
     pub(super) fn synchronized_rows(&self) -> Option<&MovingSharedFaceCurl3> {
         match &self.curl {
             Curl::Synchronized(op) => Some(op),
