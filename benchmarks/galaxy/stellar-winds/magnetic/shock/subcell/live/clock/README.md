@@ -97,10 +97,10 @@ between accepted steps. In native the positive face contribution
 shrinks from 3.734 to 0.164 percentage points. It no longer offsets
 most of the negative integration and initialization contributions.
 
-The next diagnostic should test time integration across the
-estimated front crossing, with a separate moving-face check.
-The current comparison changes the trajectory as the step changes.
-It cannot establish a unique cause or a convergence order.
+The [crossing-time diagnostic](timing/README.md) tests quadrature
+at locally predicted crossings and keeps the moving-face terms
+visible. The current comparison changes the trajectory as the step
+changes. It cannot establish a unique cause or a convergence order.
 
 ## Checks and boundaries
 
