@@ -728,10 +728,15 @@ pub struct OwnedGeometryStats3 {
     pub peak_sites: usize,
     pub peak_measures: usize,
     pub retained_bytes: usize,
+    /// Sum of component maxima, including the clip estimate. Excludes
+    /// runtime and transport copies. A live parent has separate counters.
     pub temporary_bytes: usize,
     pub peak_index_bytes: usize,
     pub peak_exchange_bytes: usize,
+    /// Logical side payload estimate using the largest observed row sizes.
     pub peak_clip_bytes: usize,
+    pub peak_staging_bytes: usize,
+    /// Sealed site, side, face and measure packets. Excludes control traffic.
     pub sent_bytes: usize,
     pub received_bytes: usize,
     pub site_sent_bytes: usize,

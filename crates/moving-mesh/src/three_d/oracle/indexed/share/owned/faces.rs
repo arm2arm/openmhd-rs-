@@ -8,23 +8,21 @@ pub(super) struct Trial {
     sides: Vec<Encoder>,
     wanted: BTreeSet<FaceKey3>,
     costs: Vec<usize>,
-    pub scratch: usize,
 }
 
 impl Patch {
-    pub fn clip(&self, team: &Team) -> Result<Trial> {
+    pub fn clip(&self, team: &Team, stats: &mut OwnedGeometryStats3) -> Result<Trial> {
         let work = self.cloud.clipping(true);
         let mut trial = Trial {
             assembly: Default::default(),
             sides: encoders(team),
             wanted: BTreeSet::new(),
             costs: Vec::with_capacity(self.own.len()),
-            scratch: 0,
         };
         let batch = NonZeroUsize::new(crate::parallel::team_size().saturating_mul(16)).unwrap();
         let mut largest = 0;
-        let mut pending = 0usize;
-        crate::parallel::visit_ordered(
+        let (mut widest, mut buffered) = (0, 0);
+        let result = crate::parallel::visit_ordered(
             self.own.len(),
             batch,
             NonZeroUsize::MIN,
@@ -40,14 +38,9 @@ impl Patch {
                 for side in piece.raw.values().flatten() {
                     let payload = raw_bytes(side);
                     bytes += payload;
-                    if side.plane.sign == 1 {
-                        pending += payload;
-                    } else if side.plane.neighbour.is_some_and(|j| self.own.contains(&j)) {
-                        pending = pending.saturating_sub(payload);
-                    }
+                    widest = widest.max(payload);
                 }
                 largest = largest.max(bytes);
-                trial.scratch = trial.scratch.max(pending);
                 piece.raw.retain(|&key, rows| {
                     rows.retain(|side| {
                         let Some(left) = side.plane.neighbour.filter(|_| side.plane.sign == -1)
@@ -75,16 +68,22 @@ impl Patch {
                     work.generators,
                     work.width,
                     work.length,
-                )
+                )?;
+                buffered = buffered.max(trial.assembly.buffered_sides());
+                Ok::<_, GeometryError3>(())
             },
-        )?;
+        );
         let live = if crate::parallel::team_size() == 1 {
             1
         } else {
             2 * batch.get()
         };
-        trial.scratch +=
-            live.min(self.own.len()) * largest + trial.costs.capacity() * size_of::<usize>();
+        // Include discarded rounds and both batches of an overlapped commit.
+        let scratch = buffered * widest
+            + live.min(self.own.len()) * largest
+            + trial.costs.capacity() * size_of::<usize>();
+        stats.peak_clip_bytes = stats.peak_clip_bytes.max(scratch);
+        result?;
         Ok(trial)
     }
 }
@@ -104,6 +103,7 @@ impl Trial {
         stats: &mut OwnedGeometryStats3,
     ) -> Wire<Published> {
         let work = patch.cloud.clipping(true);
+        let mut remote = 0;
         team.exchange(SIDES, stats, self.sides, |src, d, len| {
             let mut sides = Vec::new();
             while d.consumed().len() < len {
@@ -115,8 +115,10 @@ impl Trial {
                 )?;
                 sides.push(side);
             }
+            remote = remote.max(sides.iter().map(|(_, s)| raw_bytes(s)).sum::<usize>());
             text(self.assembly.append_sides(sides, work.generators))
         })?;
+        stats.peak_clip_bytes += remote;
         let (mut cells, mut closed, mut quality) =
             team.agree("reciprocal polygons", text(self.assembly.into_parts()))?;
         stats.produced_faces = closed.len();
@@ -173,6 +175,8 @@ impl Trial {
             },
         )?;
         closed.sort_unstable_by_key(|row| row.face.key);
+        stats.peak_staging_bytes = cells.capacity() * size_of::<CellGeometry3>()
+            + closed.capacity() * size_of::<ClosedFace>();
         let mut faces = Vec::with_capacity(closed.len());
         let mut support = Vec::with_capacity(closed.len());
         let publish = || -> Result<()> {

@@ -32,7 +32,8 @@ impl Patch {
         // Gate on counts before sending coordinates, even on a discarded trial.
         let counts = team
             .peers
-            .lengths(&send.iter().map(Vec::len).collect::<Vec<_>>())?;
+            .lengths(&send.iter().map(Vec::len).collect::<Vec<_>>());
+        let counts = team.agree("candidate counts", counts)?;
         let mut receive = Vec::new();
         let mut n = 0usize;
         let mut check = || -> Wire<()> {

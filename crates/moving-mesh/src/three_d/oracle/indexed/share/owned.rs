@@ -50,7 +50,9 @@ impl OwnedGeometry3 {
             let patch = timed(Some(&*team.peers), "owned sites", || {
                 Patch::request(&team, local, radius, &mut stats)
             })?;
-            let trial = timed(Some(&*team.peers), "owned clip", || patch.clip(&team));
+            let trial = timed(Some(&*team.peers), "owned clip", || {
+                patch.clip(&team, &mut stats)
+            });
             let trial = match trial {
                 Err(GeometryError3::InvalidTopology("indexed vertex outside covering radius")) => {
                     Ok(None)
@@ -65,7 +67,6 @@ impl OwnedGeometry3 {
                 continue;
             }
             let trial = trial.ok_or("inconsistent radius vote")?;
-            stats.peak_clip_bytes = trial.scratch;
             let (owned, faces, support) = timed(Some(&*team.peers), "owned faces", || {
                 trial.close(&team, &patch, &mut stats)
             })?;
@@ -95,8 +96,10 @@ impl OwnedGeometry3 {
                 stats,
             };
             mesh.stats.retained_bytes = mesh.storage();
-            mesh.stats.temporary_bytes =
-                stats.peak_index_bytes + stats.peak_clip_bytes + stats.peak_exchange_bytes;
+            mesh.stats.temporary_bytes = stats.peak_index_bytes
+                + stats.peak_clip_bytes
+                + stats.peak_exchange_bytes
+                + stats.peak_staging_bytes;
             return Ok(mesh);
         }
     }
@@ -142,7 +145,9 @@ impl OwnedGeometry3 {
         if times[0] != -times[1] {
             return Err("inconsistent drift intervals".into());
         }
-        Self::build(self.domain, generation, &local, peers)
+        let mut next = Self::build(self.domain, generation, &local, peers)?;
+        next.stats.temporary_bytes += local.capacity() * size_of::<Generator3>();
+        Ok(next)
     }
 
     fn storage(&self) -> usize {
