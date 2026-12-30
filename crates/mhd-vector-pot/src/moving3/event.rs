@@ -657,6 +657,9 @@ impl FrozenEventBranch3<'_> {
             },
         )?;
         self.cursor += 1;
+        if moving_mesh::parallel::profile::active() {
+            super::profile::accepted(&self.trial);
+        }
         let mut step = EventStep3 {
             clocks: None,
             interval,
