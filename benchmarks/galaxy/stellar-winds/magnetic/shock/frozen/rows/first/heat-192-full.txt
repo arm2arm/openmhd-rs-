@@ -1,0 +1,14 @@
+om26-msf-35afeae3-heat-192-full.1
+2b3631d06094d9c91ff4ca1bd2720111965fa462ad1052c103ab78817669bbab  execute.sh
+= rerun through test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 81 filtered out; finished in 173.21s
+
+--- REANA receipt ---
+Wed Dec 30 01:16:34 AM UTC 2026
+x86_64
+1
+max 100000
+4294967296
+6215ac77780c1a52df14a6bb78acb134cf9e028f1650ad23b824d4bc579a7252  solver
+Wed Dec 30 01:19:27 AM UTC 2026
+status 0
+569d3401659c018f426e60bbdb6bb9f674ba9ef3dd25a0e0e95cfdbb48855785  progress
