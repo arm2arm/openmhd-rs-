@@ -15,6 +15,7 @@ Python 3 and, for plots, Matplotlib 3.9.4.
 d=benchmarks/galaxy/stellar-winds/magnetic/shock/front
 python3 -B "$d/front.py" receipts
 python3 -B "$d/sides.py" --csv results/front-report
+python3 -B "$d/timing.py" results/front-report
 python3 -B "$d/plot.py" results/front-report
 ```
 
@@ -84,6 +85,39 @@ as the [exchange rows](../exchange/REPRODUCE.md#records-and-checks).
   tile and stratum. A blank ratio has a zero baseline. The both-side
   control cannot pass. A method needs flags on all six tiles to
   satisfy a stratum's comparison.
+* `timing.csv` gives the [descriptive timing check](TIMING.md).
+  The `native`, `inner_p` and `inner` columns there are **transfers**,
+  formed by adding the signed error to the target. Step numbering
+  starts at zero.
+
+## Observed checks
+
+All five controls and six profiles finished successfully with
+`nproc=1`, CPU limit `max 100000` and 4294967296 bytes. No CPU
+reservation is inferred. The observer preserved the exact restart
+and all 129 accepted step records and archived exchanges matched.
+Maximum live and resolved patch flux residuals were within
+8.89 × 10⁻¹⁶ in h² units. Face counts matched exactly. Recombining
+classes reproduced signed and absolute errors and the reference
+within 2.43 × 10⁻¹⁷.
+
+Keeping a single velocity for a cut face with both states exact gives
+total absolute errors of 0.00330 and 0.00021 in the main window. The
+control resolving the local frame removes that residual to rounding.
+The live group mass ledger closes to 1.32 × 10⁻¹⁶. The separate
+swept-volume discrepancy still reaches 5.44 × 10⁻⁹ h³. Endpoint
+mass and energy (including the owed tracer) drift by at most
+5.33 × 10⁻¹⁵ and 2.05 × 10⁻¹⁴. Momentum changes by at most
+1.16 × 10⁻¹⁵ in initial mass times speed units. Gas density and
+pressure remain above 0.329 and 0.143 at outer endpoints, with
+zero retries. Magnetic divergence is inapplicable.
+
+Repeated reductions gave byte-identical CSVs and figures. The
+previous exchange report and historical integration replay reproduced
+exactly, including the six of eighteen archived undamped N ≥ 192
+differences outside ±0.00005. Formatting, strict galaxy-sim Clippy
+and all-target, all-feature workspace Clippy passed. The full
+workspace test suite was not run.
 
 ## Rebuild and resubmit
 

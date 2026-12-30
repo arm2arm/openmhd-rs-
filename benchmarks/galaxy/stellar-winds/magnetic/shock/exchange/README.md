@@ -105,15 +105,11 @@ No alternative was fed back into a simulation. This result gives no
 convergence order, magnetic qualification or prediction for how
 a different solver would evolve the gas.
 
-The next useful test is to separate faces still entirely in the
-incoming stream from faces intersected by the analytic front and
-those already behind it. For each, record the predicted normal
-velocity, density and pressure on both sides. Replace one side at a
-time by its exact patch state at fixed face motion. This would test
-whether the flux reverses prematurely because of a state extrapolated
-from the central cell or a disturbance in the adjacent cell. Keep a
-fixed window around 0.3–0.55 spacing and the original full window to
-avoid hiding the recovery.
+The [one-sided comparison](../front/README.md) now separates upstream,
+cut and downstream faces. It measures the effects of changing each
+side or a single field while keeping the observed prediction and
+motion fixed. The original signed and absolute comparisons remain
+unchanged.
 
 The [previous intervention failures](../planar/README.md),
 [undamped discrepancies](../README.md#six-archive-comparisons-failed)

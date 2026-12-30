@@ -19,6 +19,9 @@ and an exact first pressure impulse.
 The [boundary mass comparison](exchange/README.md) tracks the central
 outflow and the compensating error during recovery. It tests the
 Riemann solver and spatial reconstruction at fixed motion.
+The [one-sided comparison](front/README.md) isolates the excess
+pressure on the inner side of still-upstream faces and shows where
+a pressure-only change would overcorrect.
 
 The [heating option](../HEAT.md) conserves energy in this collision.
 **Without damping, downstream pressure and magnetic field fail to converge.**
