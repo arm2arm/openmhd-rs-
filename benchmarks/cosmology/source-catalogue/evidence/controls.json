@@ -1,0 +1,95 @@
+{
+  "c0": {
+    "args": [
+      "timeout",
+      "420",
+      "./solver",
+      "--exact",
+      "permuted_groups_across_rows_and_periodic_edges",
+      "--nocapture"
+    ],
+    "command_sha256": "14c1a6262f76b25ac686a79ae45615bcd875a07908d60f29096c60923af8c94f",
+    "cpu": 1,
+    "end": "Wed Dec 30 09:44:41 AM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "solver": "dbd3259ac87ef850a10a5d947c357c520e94690e9d9e8a4b45a9745d5503c50e"
+    },
+    "memory": "3Gi",
+    "name": "om26-s30ck879428bbcatalogue-c0.1",
+    "output_sha256": "b66b50c43d0830fee7becc5c5cd473f656b952a0ef97b1445f8bed121232c22a",
+    "progress": "\nrunning 1 test\ntest permuted_groups_across_rows_and_periodic_edges ... CATALOGUE rank=0 bytes=558481 raw=10926 joined=1365 spatial=1366 gas=1024 dark=1365\nCATALOGUE rank=2 bytes=558481 raw=10921 joined=1366 spatial=1365 gas=2048 dark=1366\nCATALOGUE rank=1 bytes=558481 raw=10921 joined=1365 spatial=1365 gas=1024 dark=1365\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.03s\n\n",
+    "receipt": "Wed Dec 30 09:44:41 AM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\ndbd3259ac87ef850a10a5d947c357c520e94690e9d9e8a4b45a9745d5503c50e  solver\nWed Dec 30 09:44:41 AM UTC 2026\nstatus 0\nb66b50c43d0830fee7becc5c5cd473f656b952a0ef97b1445f8bed121232c22a  progress\n",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "3221225472"
+    ],
+    "source": "879428bb611f4afb016ac8fd8342d8344a0c8d92",
+    "start": "Wed Dec 30 09:44:41 AM UTC 2026",
+    "threads": 1
+  },
+  "c1": {
+    "args": [
+      "timeout",
+      "420",
+      "./solver",
+      "--exact",
+      "stable_ties_uneven_slices_and_empty_cell_owners",
+      "--nocapture"
+    ],
+    "command_sha256": "bd7f98ee6dc902f602c9e0ce3f36f913f0411f1eb1edbac65c6bf0e0dbb71469",
+    "cpu": 1,
+    "end": "Wed Dec 30 09:44:39 AM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "solver": "dbd3259ac87ef850a10a5d947c357c520e94690e9d9e8a4b45a9745d5503c50e"
+    },
+    "memory": "3Gi",
+    "name": "om26-s30ck879428bbcatalogue-c1.1",
+    "output_sha256": "9f64a5716fa84d4421d8f69522276464f149c3623af47ca8a828ca505cc1339c",
+    "progress": "\nrunning 1 test\ntest stable_ties_uneven_slices_and_empty_cell_owners ... CATALOGUE rank=5 bytes=27943 raw=586 joined=585 spatial=585 gas=1024 dark=585\nCATALOGUE rank=1 bytes=27943 raw=584 joined=585 spatial=585 gas=1024 dark=585\nCATALOGUE rank=6 bytes=27944 raw=584 joined=586 spatial=586 gas=1024 dark=586\nCATALOGUE rank=2 bytes=27944 raw=586 joined=585 spatial=585 gas=0 dark=585\nCATALOGUE rank=4 bytes=27944 raw=585 joined=585 spatial=585 gas=0 dark=585\nCATALOGUE rank=0 bytes=27943 raw=586 joined=585 spatial=585 gas=0 dark=585\nCATALOGUE rank=3 bytes=27943 raw=585 joined=585 spatial=585 gas=1024 dark=585\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.04s\n\n",
+    "receipt": "Wed Dec 30 09:44:38 AM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\ndbd3259ac87ef850a10a5d947c357c520e94690e9d9e8a4b45a9745d5503c50e  solver\nWed Dec 30 09:44:39 AM UTC 2026\nstatus 0\n9f64a5716fa84d4421d8f69522276464f149c3623af47ca8a828ca505cc1339c  progress\n",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "3221225472"
+    ],
+    "source": "879428bb611f4afb016ac8fd8342d8344a0c8d92",
+    "start": "Wed Dec 30 09:44:38 AM UTC 2026",
+    "threads": 1
+  },
+  "c2": {
+    "args": [
+      "timeout",
+      "420",
+      "./solver",
+      "--exact",
+      "malformed_single_reader_and_incomplete_groups_fail_together",
+      "--nocapture"
+    ],
+    "command_sha256": "b6fa9cfb704a915f178857da536fe71b2f3b1cba9de966b62cbd22480ff16c77",
+    "cpu": 1,
+    "end": "Wed Dec 30 09:44:36 AM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "solver": "dbd3259ac87ef850a10a5d947c357c520e94690e9d9e8a4b45a9745d5503c50e"
+    },
+    "memory": "3Gi",
+    "name": "om26-s30ck879428bbcatalogue-c2.1",
+    "output_sha256": "5f6562805b765a4678f10551960f8f24922035bc275b53350ad05f1de1f1fede",
+    "progress": "\nrunning 1 test\ntest malformed_single_reader_and_incomplete_groups_fail_together ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.07s\n\n",
+    "receipt": "Wed Dec 30 09:44:36 AM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\ndbd3259ac87ef850a10a5d947c357c520e94690e9d9e8a4b45a9745d5503c50e  solver\nWed Dec 30 09:44:36 AM UTC 2026\nstatus 0\n5f6562805b765a4678f10551960f8f24922035bc275b53350ad05f1de1f1fede  progress\n",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "3221225472"
+    ],
+    "source": "879428bb611f4afb016ac8fd8342d8344a0c8d92",
+    "start": "Wed Dec 30 09:44:36 AM UTC 2026",
+    "threads": 1
+  }
+}
