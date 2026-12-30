@@ -3,7 +3,8 @@
 //! All axes and stored fields use physical SI units. Interpolate the gross
 //! channels (including UV heating) separately. The table excludes Compton
 //! exchange with the CMB. The caller binds a single redshift and abundance
-//! per source solve and must bind again when either changes.
+//! per source solve and must bind again when either changes. The optional
+//! [CoolingTable::cold_carbon] line responds to CMB photons separately.
 
 use crate::{
     IsmError,
@@ -11,6 +12,7 @@ use crate::{
 };
 use sha2::{Digest, Sha256};
 
+mod carbon;
 mod generate;
 
 #[cfg(test)]
@@ -138,20 +140,23 @@ impl Sample {
     }
 }
 
-/// Interpolated state including the separate signed CMB term.
+/// Interpolated state including the separate signed radiation terms.
 #[derive(Clone, Copy)]
 pub struct Evaluation {
     pub sample: Sample,
     pub temperature: f64,
-    /// W/m³. Positive for cooling.
+    /// Compton exchange in W/m³. Positive for cooling.
     pub microwave: f64,
+    /// Net [C II] exchange including CMB pumping in W/m³, positive for
+    /// cooling. Zero unless using [CoolingTable::cold_carbon].
+    pub carbon_line: f64,
 }
 
 impl Evaluation {
     pub fn exchange(&self) -> Exchange {
         Exchange {
-            cooling: self.sample.cooling + self.microwave.max(0.),
-            heating: self.sample.heating + (-self.microwave).max(0.),
+            cooling: self.sample.cooling + self.microwave.max(0.) + self.carbon_line.max(0.),
+            heating: self.sample.heating + (-self.microwave).max(0.) + (-self.carbon_line).max(0.),
             temperature: self.temperature,
         }
     }
@@ -164,6 +169,7 @@ impl Evaluation {
 pub struct CoolingTable {
     axes: Axes,
     samples: Vec<Sample>,
+    carbon: Option<Vec<f64>>,
     provenance: Provenance,
     identity: [u8; 32],
 }
@@ -223,6 +229,7 @@ impl CoolingTable {
         Ok(Self {
             axes,
             samples,
+            carbon: None,
             provenance,
             identity: digest.finalize().into(),
         })
@@ -264,6 +271,7 @@ impl CoolingTable {
         Ok(BoundCooling {
             table: self,
             redshift,
+            metallicity,
             z: Location::on(&self.axes.redshifts, redshift, "redshift")?,
             metals: Location::on(&self.axes.metallicities, metallicity, "metallicity")?,
         })
@@ -319,13 +327,13 @@ impl Location {
         })
     }
 
-    fn blend(self, at: impl Fn(usize) -> Sample) -> Sample {
+    fn blend<T>(self, at: impl Fn(usize) -> T, combine: fn(T, T, f64) -> T) -> T {
         if self.weight == 0. {
             at(self.left)
         } else if self.weight == 1. {
             at(self.right)
         } else {
-            at(self.left).mix(at(self.right), self.weight)
+            combine(at(self.left), at(self.right), self.weight)
         }
     }
 }
@@ -344,6 +352,7 @@ fn mix(a: f64, b: f64, w: f64) -> f64 {
 pub struct BoundCooling<'a> {
     table: &'a CoolingTable,
     redshift: f64,
+    metallicity: f64,
     z: Location,
     metals: Location,
 }
@@ -351,27 +360,66 @@ pub struct BoundCooling<'a> {
 impl BoundCooling<'_> {
     /// Interpolate at one temperature index before blending in T. The
     /// resulting piecewise-linear u(T) has the same knots in both directions.
-    fn column(&self, rho: Location, temperature: usize) -> Sample {
+    fn column<T: Copy>(
+        &self,
+        rho: Location,
+        temperature: usize,
+        values: &[T],
+        combine: fn(T, T, f64) -> T,
+    ) -> T {
         let axes = &self.table.axes;
-        self.z.blend(|i| {
-            self.metals.blend(|j| {
-                let slab = (i * axes.metallicities.len() + j) * axes.densities.len();
-                rho.blend(|k| {
-                    self.table.samples[(slab + k) * axes.temperatures.len() + temperature]
-                })
-            })
-        })
+        self.z.blend(
+            |i| {
+                self.metals.blend(
+                    |j| {
+                        let slab = (i * axes.metallicities.len() + j) * axes.densities.len();
+                        rho.blend(
+                            |k| values[(slab + k) * axes.temperatures.len() + temperature],
+                            combine,
+                        )
+                    },
+                    combine,
+                )
+            },
+            combine,
+        )
     }
 
-    fn at(&self, rho: Location, t: Location, temperature: f64) -> Result<Evaluation, TableError> {
-        let sample = t.blend(|index| self.column(rho, index));
+    fn at(
+        &self,
+        density: f64,
+        rho: Location,
+        t: Location,
+        temperature: f64,
+    ) -> Result<Evaluation, TableError> {
+        let sample = t.blend(
+            |index| self.column(rho, index, &self.table.samples, Sample::mix),
+            Sample::mix,
+        );
+        let carbon_line = match &self.table.carbon {
+            Some(values) if self.metallicity > 0. => {
+                let factor = t.blend(|index| self.column(rho, index, values, mix), mix);
+                carbon::loss(
+                    factor,
+                    density,
+                    self.metallicity,
+                    temperature,
+                    self.redshift,
+                )
+            }
+            _ => 0.,
+        };
         let result = Evaluation {
             sample,
             temperature,
+            carbon_line,
             microwave: microwave_loss(sample.electrons, self.redshift, temperature),
         };
         let rates = result.exchange();
-        if !result.microwave.is_finite() || !rates.cooling.is_finite() || !rates.heating.is_finite()
+        if !result.microwave.is_finite()
+            || !carbon_line.is_finite()
+            || !rates.cooling.is_finite()
+            || !rates.heating.is_finite()
         {
             return Err(TableError::InvalidSample);
         }
@@ -382,7 +430,7 @@ impl BoundCooling<'_> {
         let axes = &self.table.axes;
         let rho = Location::on(&axes.densities, density, "density")?;
         let t = Location::on(&axes.temperatures, temperature, "temperature")?;
-        self.at(rho, t, temperature)
+        self.at(density, rho, t, temperature)
     }
 
     pub fn from_energy(&self, density: f64, energy: f64) -> Result<Evaluation, TableError> {
@@ -390,10 +438,10 @@ impl BoundCooling<'_> {
         let rho = Location::on(&axes.densities, density, "density")?;
         let temperatures = &axes.temperatures;
         let t = Location::find(temperatures.len(), energy, "energy", |i| {
-            self.column(rho, i).energy
+            self.column(rho, i, &self.table.samples, Sample::mix).energy
         })?;
         let temperature = mix(temperatures[t.left], temperatures[t.right], t.weight);
-        self.at(rho, t, temperature)
+        self.at(density, rho, t, temperature)
     }
 }
 
