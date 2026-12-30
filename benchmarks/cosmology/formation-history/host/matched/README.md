@@ -32,6 +32,15 @@ A [transfer interruption](evidence/upload-interruption.json)
 left the 64³ inputs incomplete. Both original workflow IDs were
 retained for recovery. No joint verdict follows from this partial set.
 
+The [published 64³ opening measurement](../dense/evidence/z4.json)
+has 203 dark rows and 116 gas sites with four over threshold.
+The shared nominal selection requires 64 coarse or 512 fine members.
+The published fine target fails that second count as well. This
+comparison of existing counts leaves the spatial association and
+source-era retention to the registered observer replay.
+
+[How to replay the verified records](REPLAY.md)
+
 ## What can be matched
 
 The [earlier check](../../../cooling-tables/coupled/parents/PROVENANCE.md)
