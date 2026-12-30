@@ -55,3 +55,18 @@ per rank and one thread in each numerical library.
 The [single-process source tests](../../../crates/galaxy-sim/tests/cosmic_stars.rs)
 remain independent regressions. Keep failures visible and record the precise
 scope of any reruns.
+
+## Additional empty-owner control, 30 December 2026
+
+Registered after the six controls passed at `1ee6aab51`, before running any
+empty-owner case. Test the transition from no owned matter to stars on a
+rank that still has no gas. Place all the mass in 4³ gas cells with no
+dark particles, conserving the same cosmic mean. Keep the 16³ control's
+other settings except for a target of 5 × 10⁻⁷ times the initial cell
+mass to retain both outcomes of the draw. Initially three of the four ranks
+own no matter because the gas block size is 1024. Require stars on all four
+ranks after the first step, the same IDs and record fingerprints as the
+undivided control for three steps, mass and enrichment closure at 10⁻¹¹,
+and the same limits on source budgets and energy. Compare each energy
+against its undivided value. Retain the original six cases and rerun them
+with the same executable as the two new controls.
