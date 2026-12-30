@@ -65,3 +65,19 @@ four Rayon threads and 16 GiB. Keep ancillary libraries and the
 test harness at one thread. Use one independent reduction workflow
 with one CPU and 3 GiB. Bound commands at 600 s. Retain all
 outcomes. No full crossing or long qualification runs.
+
+## Auxiliary origin before releasing cases
+
+Source inspection during the controls showed that the actual
+auxiliary origin integrates the volume-averaged gas velocity at
+both stages. The paired files preserve the accepted gas and both
+magnetic potentials but omit that origin and the predictor gas.
+The reconstruction from the nominal velocity alone cannot certify
+the original auxiliary state. Before releasing any masked interval,
+use the short native Drift prefix for every input, as allowed above.
+Recover the archived input and independently demand the entire
+paired frame from the native gas plus the saved Local state. Record
+both origins and use the native one even when the nominal difference
+is small. Replay no masked history. Retain the initial controls and
+require a further control of this exact-prefix path on the final
+executable before the twelve cases. No outcome or limit changes.
