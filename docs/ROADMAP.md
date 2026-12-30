@@ -747,6 +747,15 @@ the N = 32 axial ratio stayed above the N = 16 ratio at 12/1024
 and 13/1024 of a crossing. Energy and translation errors fell
 relative to Local, but all three divergence estimates grew on
 both grids. These replays used the same Drift gas history.
+With [gas feedback](../benchmarks/m2/inclined-tube/recovery/rim-coupled/README.md)
+the final fine-minus-coarse axial difference was +23.443 millionths
+for the rim rule and −5.064 millionths for Local on every face.
+The three divergence penalties persisted. The two intervals used
+the known radius and a common initial gas history.
+The [regional measurements](../benchmarks/m2/inclined-tube/recovery/rim-divergence/README.md)
+locate 79–83% of the limited-face increase at the rim on the
+fine grid. The other two operators have smaller errors at the rim
+and larger errors elsewhere.
 Agreement with Figure 15 remains open.
 
 The [gas-driven blast](../benchmarks/m2/c03/live-blast/RESULTS.md)
@@ -1196,6 +1205,10 @@ Validation outline. Its gates are frozen before runs:
   the inferred flux coefficient reversed sign in all 21 selected
   bins at both resolutions, as predicted. This short drag test
   leaves the turbulent dust comparison and paper II open.
+  The [independent width comparison](../benchmarks/discs/matched-width/README.md)
+  found that 90.99% of the excess vertical second moment came
+  from dust outside half a gas scale height. Both changes in
+  width exceeded the registered 15% limit.
   [Registered gas runs](../benchmarks/discs/layer-turbulence/PROTOCOL.md) in
   the paper's box, with its start, grids and least density, are under way.
 
@@ -1283,6 +1296,13 @@ The existing collisionless merger starts from two assembled galaxies in isolated
   residuals against a finer clock fell for all 20 incoming and eight
   outgoing pairs in separate controls. The largest momentum RMS
   change over the full box was 0.447%.
+  [Holding the finer step for one interval](../benchmarks/cosmology/nonlinear-clock/softening/histories/crossing-clock/RESULTS.md)
+  reduced both residuals in all 28 pairs. Two [direct gravity
+  restarts](../benchmarks/cosmology/nonlinear-clock/softening/histories/crossing-restart/RESULTS.md)
+  reproduced six particle snapshots, six clock files and all 110
+  holds. [Repeated crossings](../benchmarks/cosmology/nonlinear-clock/softening/histories/repeated-crossings/RESULTS.md)
+  also preserved release, a second justified hold and immediate
+  refinement. The 35 versus 42 halo count remains unresolved.
 
 - [x] [Planar 50 Mpc/h demonstration](../benchmarks/cosmology/planar/README.md).
   Six REANA workflows at 64² and 128² passed the registered controls
@@ -1633,6 +1653,12 @@ zero-field subset of steps 1 and 2. Register each extension before running.
   fell by a factor of 6.14 relative to the same guide-field scale.
   The calculation assumes reflection symmetry, rectangular cells
   and centroid gravity. General flux freezing remains open.
+  [Halving the softening](../benchmarks/cosmology/magnetic-expansion/growth/motion/half/RESULTS.md)
+  improved all eight dark matter results at 16³ and worsened
+  all 16 gas results, with all original physical limits still met.
+  [Integrating the force from dark particles over the gas volume](../benchmarks/cosmology/magnetic-expansion/growth/motion/half/force/README.md)
+  restored the expected sign of the initial gas response. The
+  live calculations still use centroids.
   The [synchronized moving-volume cases](../benchmarks/cosmology/volume-expansion/magnetic/RESULTS.md)
   passed all 32 intervals and four restart comparisons with 27 live
   gas cells and 27 particles. With a transverse guide field the
@@ -1703,6 +1729,10 @@ zero-field subset of steps 1 and 2. Register each extension before running.
     change the catalogue. It preserved the physical records and
     cut gravity-refresh traffic by 8.22% on four ranks and 12.51%
     on eight in the manufactured 32³ test.
+    The [rank placement records](../benchmarks/cosmology/wind-mpi/owners/domains/README.md)
+    show one shared-memory group throughout. The driver took
+    22.25 s on four ranks and 13.40 s on eight, while checkpoint
+    time grew from 1.29 s to 2.14 s. Multi-node scaling is open.
 - [ ] Demonstrate galaxy formation in a periodic volume with haloes resolved well enough to host the modelled galaxies. Measure cosmic star-formation-rate density, stellar mass versus halo mass, and baryon accounting across resolution. A subsequent zoom-in should reproduce its target halo in the parent dark-matter volume and quantify contamination by coarse particles.
   - The [rate reader](../benchmarks/cosmology/formation-history/README.md)
     separates processed gas, return, sampled births, seed mass and
