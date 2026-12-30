@@ -1,0 +1,112 @@
+{
+  "2-10-512-1": {
+    "after": {
+      "cells": "a4966907c87d16fb143a56ab5bbf8207b7bbc9a5926cb2eb79702c73d6da8a1b",
+      "driver": "3711010000000000cf0200000000000032dfc6aaf7745a3f0000000000000000",
+      "dt": 0.0016148012756342475,
+      "halved": 719,
+      "held": 0,
+      "history_sha256": "b906e805851a0ec4f030b4b8c090e31b3492177977738158d0a07d42543c44c7",
+      "last": 112.25,
+      "rows": 450,
+      "sha256": "f4f7e01ace20ec3b1588bfcd4a90b6682b8e2baf33f254022ae97bc2c3b93061",
+      "steps": 69943,
+      "time": 112.34060315015424
+    },
+    "case": "2-10-512-1",
+    "holdout": 16,
+    "math": "eaf47111e848a75348fff6a2232a1fbac70e262fb342beedcea4b914822ad937",
+    "rc": 0,
+    "reference": "4184a99606f3a261930e99147ce359f68ce9852bc00bfee2eaa533842d5ee595",
+    "solver": "db89652d614a0250c282c6575c42662562fe3391c7079a1b39d87b6d8a61eb6e",
+    "stage": "archive"
+  },
+  "2-20-512-1": {
+    "after": {
+      "cells": "b8da6129757162a23d027d98b67a5ab5adc973f3a5e74709841bcc8a855904d0",
+      "driver": "b7120100000000008905000000000000e3933ae7a268633f0000000000000000",
+      "dt": 0.002369230432878387,
+      "halved": 1417,
+      "held": 0,
+      "history_sha256": "dc1a227aca8822bd90f77a3bf69310cbaac35ab1bfe72f533468de37c8e4403b",
+      "last": 113.0,
+      "rows": 453,
+      "sha256": "64f981f9ba6ec11f02acace52bc47141ca71c768d41d2cb6d1d310e38a5e6ec6",
+      "steps": 70327,
+      "time": 113.02160738154791
+    },
+    "case": "2-20-512-1",
+    "holdout": 16,
+    "math": "eaf47111e848a75348fff6a2232a1fbac70e262fb342beedcea4b914822ad937",
+    "rc": 0,
+    "reference": "3921030b883589e2fa2072a0efe4203cf245b1c32a047880ad92b4e339be1ed0",
+    "solver": "db89652d614a0250c282c6575c42662562fe3391c7079a1b39d87b6d8a61eb6e",
+    "stage": "archive"
+  },
+  "2-50-512-1": {
+    "after": {
+      "cells": "4a4afc6cf1b805b21c93cff30d69ac418d56822c308d7dd453794f4f9aac02cb",
+      "driver": "3d12010000000000600700000000000076a90c9c6b3c613f1400000000000000",
+      "dt": 0.0021040059804324175,
+      "halved": 1888,
+      "held": 20,
+      "history_sha256": "48e2bcd1a4dfe7794e544db7e5e06fb3268c500d4d178851b52291849b4fda37",
+      "last": 125.25,
+      "rows": 502,
+      "sha256": "63763bfb51b1d6f70bdb70750cb1491030cb48ac8120c6ab2f33b9f339502c37",
+      "steps": 70205,
+      "time": 125.49758698334665
+    },
+    "case": "2-50-512-1",
+    "holdout": 18,
+    "math": "eaf47111e848a75348fff6a2232a1fbac70e262fb342beedcea4b914822ad937",
+    "rc": 0,
+    "reference": "32f1858c98ad071213107fff78c05dc09c53ede9fa70d357552d96d9d23a2686",
+    "solver": "db89652d614a0250c282c6575c42662562fe3391c7079a1b39d87b6d8a61eb6e",
+    "stage": "archive"
+  },
+  "53-20-512-1": {
+    "after": {
+      "cells": "c7d5c75180bd81faed20db8190c415abca4b2f13780be88a803fbb99996dd4e4",
+      "driver": "17120100000000008a0500000000000012828bd6f129553f0b00000000000000",
+      "dt": 0.0012917386722436403,
+      "halved": 1418,
+      "held": 11,
+      "history_sha256": "da272a9593f1429327cb401a9d5110792af1140a51f2a196108aacef24f2fa16",
+      "last": 134.5,
+      "rows": 539,
+      "sha256": "33fc9e052e0734cb644a036220886cee86362bcce3e48829b07e64a77563866f",
+      "steps": 70167,
+      "time": 134.5
+    },
+    "case": "53-20-512-1",
+    "holdout": 15,
+    "math": "eaf47111e848a75348fff6a2232a1fbac70e262fb342beedcea4b914822ad937",
+    "rc": 0,
+    "reference": "2ce0eaa344ab807628a02868f22bc72f779c503749e7d6ac097e90b6b55ffff8",
+    "solver": "db89652d614a0250c282c6575c42662562fe3391c7079a1b39d87b6d8a61eb6e",
+    "stage": "archive"
+  },
+  "53-50-512-1": {
+    "after": {
+      "cells": "faeface0564c793c516ce924e578787a2c3d6165537531d8feb6feddc7833a5d",
+      "driver": "fd0d0100000000005c07000000000000412abc34f4ac5b3f0300000000000000",
+      "dt": 0.0016891846489125591,
+      "halved": 1884,
+      "held": 3,
+      "history_sha256": "c5de679992c05847da23c427261321cbbfd24d3a9720d3aa2460b80a405727fb",
+      "last": 125.75,
+      "rows": 504,
+      "sha256": "cac6f986978f85edf2a2d40da5cca9bcc5208a634df13dc90736f9fe94d56bb7",
+      "steps": 69117,
+      "time": 125.89252383313314
+    },
+    "case": "53-50-512-1",
+    "holdout": 11,
+    "math": "eaf47111e848a75348fff6a2232a1fbac70e262fb342beedcea4b914822ad937",
+    "rc": 0,
+    "reference": "440d37e6250d38bd1a267886f69d9107e2f73b49df3f57ecbc4dab5ffd6499bf",
+    "solver": "db89652d614a0250c282c6575c42662562fe3391c7079a1b39d87b6d8a61eb6e",
+    "stage": "archive"
+  }
+}
