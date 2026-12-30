@@ -1,6 +1,7 @@
 //! Test-only comparison of face methods at fixed gas state. See
 //! benchmarks/m2/inclined-tube/face-replay/PROTOCOL.md.
 use super::*;
+use stage::tube::{Part, Replay};
 
 const COMPACT: FaceReconstruction3 = FaceReconstruction3::CompactCellAveragesHlld;
 const DRIFT: FaceReconstruction3 = FaceReconstruction3::CartesianDriftHlld;
@@ -10,6 +11,7 @@ enum Mode {
     Shared,
     Field,
     Coupled,
+    Trace(Part),
 }
 
 // Independently validated meshes carry distinct epoch handles even when
@@ -79,7 +81,7 @@ fn evaluate(
     for (i, c) in cells.iter_mut().enumerate() {
         c.potential = state[i].a;
         c.phi = state[i].phi;
-        if mode == Mode::Field {
+        if matches!(mode, Mode::Field | Mode::Trace(_)) {
             // The conserved face reconstruction needs the corresponding
             // magnetic energy. Keep the material primitives exactly fixed.
             let v = sim.geometry().cells()[i].volume;
@@ -93,7 +95,11 @@ fn evaluate(
         }
     }
     let mut physical = Vec::with_capacity(b.len());
-    let rates = epoch.stage_geometry(side).rates_observing::<true>(
+    let mut stage = epoch.stage_geometry(side);
+    if let Mode::Trace(part) = mode {
+        stage.tube = Some(Replay::new(part, epoch, &sim.model, reference, closed)?);
+    }
+    let rates = stage.rates_observing::<true>(
         &cells,
         &supplied,
         &sim.model,
@@ -117,7 +123,7 @@ fn evaluate(
         return Err("face reconstruction, geometry, material or clock check".into());
     }
     for (a, r) in rates.average_rows.iter().zip(&reference.average_rows) {
-        if a[..4] != r[..4] || (mode != Mode::Field && a != r) {
+        if a[..4] != r[..4] || (matches!(mode, Mode::Shared | Mode::Coupled) && a != r) {
             return Err("face inputs changed".into());
         }
     }
@@ -351,6 +357,48 @@ fn identity_steps(method: FaceReconstruction3) -> Result<()> {
 }
 
 #[test]
+fn material_identity() -> Result<()> {
+    let mut sim = tube(8)?;
+    for _ in 0..3 {
+        let start = sim.field().to_vec();
+        let shadow = potentials(sim.cells());
+        let (r, h) = sim.step_observing::<false, _>(
+            1. / 512.,
+            None,
+            |_| {},
+            |s| replay_faces(s, &s.old.epoch, Mode::Trace(Part::Line), &shadow, &start),
+        )?;
+        check(Mode::Coupled, &sim, &r, &h)?;
+        assert_eq!(h.pair.faces, h.stage.map(|v| v.faces));
+        assert_eq!(h.pair.reference_predictor, h.pair.shadow[0]);
+    }
+    Ok(())
+}
+
+#[test]
+fn magnetic_opening() -> Result<()> {
+    let mut sim = tube(8)?;
+    let start = sim.field().to_vec();
+    let shadow = potentials(sim.cells());
+    sim.step_observing::<false, _>(
+        1. / 512.,
+        None,
+        |_| {},
+        |s| {
+            let mut targets = Vec::new();
+            for part in [Part::Line, Part::Mean, Part::Jump, Part::Both] {
+                let flux = evaluate(s, &s.old.epoch, Mode::Trace(part), &shadow, &start, false)?;
+                let (field, _) = target(s, &start, &flux, None)?;
+                assert!(!targets.contains(&field));
+                targets.push(field);
+            }
+            Ok(())
+        },
+    )?;
+    Ok(())
+}
+
+#[test]
 fn first_face() -> Result<()> {
     let mut drift = tube(8)?;
     let mut compact = tube_with(8, COMPACT)?;
@@ -413,7 +461,7 @@ fn run_faces(n: u32, full: bool, mode: Mode) -> Result<()> {
             DRIFT
         },
     )?;
-    let other = if mode == Mode::Coupled {
+    let other = if matches!(mode, Mode::Coupled | Mode::Trace(_)) {
         Arc::clone(&sim.epoch)
     } else {
         compact_on(&sim)?
@@ -493,6 +541,9 @@ fn trajectory() -> Result<()> {
         "shared" => Mode::Shared,
         "field" => Mode::Field,
         "coupled" => Mode::Coupled,
+        "mean" if !full => Mode::Trace(Part::Mean),
+        "jump" if !full => Mode::Trace(Part::Jump),
+        "both" if !full => Mode::Trace(Part::Both),
         _ => return Err("unregistered face inputs".into()),
     };
     parallel::with_threads(4, || run_faces(n, full, mode))?

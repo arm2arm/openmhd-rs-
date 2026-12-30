@@ -594,6 +594,8 @@ struct Epoch {
 }
 
 struct StageGeometry<'a> {
+    #[cfg(test)]
+    tube: Option<stage::tube::Replay>,
     epoch: &'a Epoch,
     magnetic: &'a MagneticStage,
 }
@@ -767,6 +769,8 @@ impl Epoch {
             _ => &self.magnetic,
         };
         StageGeometry {
+            #[cfg(test)]
+            tube: None,
             epoch: self,
             magnetic,
         }

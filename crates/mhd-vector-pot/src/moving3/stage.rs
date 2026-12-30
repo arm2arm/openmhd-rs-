@@ -5,6 +5,8 @@ pub(super) mod linear;
 mod owner_slopes;
 pub(super) mod routing;
 pub(super) mod stencil;
+#[cfg(test)]
+pub(super) mod tube;
 use super::*;
 use crate::auxiliary3::{SmoothVelocity3, VelocitySample3};
 use mhd_core::{FaceCompletion, Primitive, cross, riemann_with_pressure_blend};
@@ -1425,7 +1427,14 @@ impl StageGeometry<'_> {
                     model.eos.recover([rho, x, y, z, energy], [bx, by, bz])
                 };
                 match (recover(left), recover(right)) {
-                    (Ok(left), Ok(right)) if trace_weight == 1. => (left, right, 0),
+                    (Ok(left), Ok(right)) if trace_weight == 1. => {
+                        #[cfg(test)]
+                        let [left, right] = match &self.tube {
+                            Some(replay) => replay.replace(j, [left, right], pair),
+                            None => [left, right],
+                        };
+                        (left, right, 0)
+                    }
                     (Ok(left), Ok(right)) if trace_weight > 0. => {
                         let blend = |base, high| {
                             let (a, b) = (pack(base), pack(high));
@@ -1495,6 +1504,13 @@ impl StageGeometry<'_> {
             } else {
                 0.
             };
+            #[cfg(test)]
+            if self.tube.is_some() {
+                tube::check(
+                    [trace_weight, hlld_weight, cold, guide_squared, delta],
+                    fallback,
+                )?;
+            }
             let mut flux = if delta != 0. {
                 cartesian::drift_flux(
                     model.eos,
