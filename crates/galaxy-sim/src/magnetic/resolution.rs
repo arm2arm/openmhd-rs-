@@ -38,7 +38,10 @@ pub(super) fn quadratic(points: &[(Vec3, Vec3)], h: f64) -> Result<[[f64; 3]; 10
         .map(|&(offset, [a, b, c])| {
             let d = scale(1. / h, offset);
             let [x, y, z] = d;
-            let w = 1. / (1. + dot(d, d)).sqrt().sqrt();
+            static POWER: std::sync::LazyLock<f64> = std::sync::LazyLock::new(|| {
+                std::env::var("POWER").map_or(0.25, |p| p.parse().unwrap())
+            });
+            let w = (1. + dot(d, d)).powf(-*POWER);
             [
                 1.,
                 x,

@@ -16,7 +16,8 @@
 //! field, see `benchmarks/cosmology/gas-box/magnetic/PROTOCOL.md`. At the start it is the same
 //! everywhere, along z, and `SEED` is the comoving field a² B in units of h gauss. It needs a
 //! single process. `history.tsv` then has more columns, see [`Seen`], and next to every
-//! `a-N.NNNN.bin` the file `b-N.NNNN.bin` has the comoving field of the cells in h gauss.
+//! `a-N.NNNN.bin` the file `b-N.NNNN.bin` has the comoving field of the cells in h gauss, as
+//! the force feels it, and `m-N.NNNN.bin` its mean over every cell.
 //!
 //! `cosmic-box stars-zero-uv START.csv GROUP END HOURS FOLDER H TARGET SEED [--k08-bh SEED_A DARK_INDEX RADIUS_KPC_H] [--wind-fraction F --wind-loading ETA]`
 //!
@@ -373,9 +374,12 @@ impl Seen {
         };
         let unit = 1.0 / (gauss() * universe.a.sqrt());
         let (b, _) = field.field(&universe.gas);
-        let file = File::create(folder.join(format!("b-{:.4}.bin", universe.a)))?;
-        let numbers = b.iter().flat_map(|b| scale(unit, *b));
-        Ok(write_at(&file, 0, numbers)?)
+        let means = field.means(&universe.gas)?;
+        for (name, b) in [("b", b), ("m", means)] {
+            let file = File::create(folder.join(format!("{name}-{:.4}.bin", universe.a)))?;
+            write_at(&file, 0, b.iter().flat_map(|b| scale(unit, *b)))?;
+        }
+        Ok(())
     }
 }
 

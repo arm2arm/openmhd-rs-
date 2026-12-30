@@ -189,7 +189,10 @@ impl Fit {
             mean,
         };
         let solution = quadratic(&points, h);
-        if let Ok(all) = solution
+        static NEAR: std::sync::LazyLock<bool> =
+            std::sync::LazyLock::new(|| std::env::var("NEAR").is_ok());
+        if !*NEAR
+            && let Ok(all) = solution
             && all.as_flattened().iter().all(|x| x.is_finite())
         {
             for k in 0..3 {
@@ -354,7 +357,13 @@ impl Carried {
                     std::array::from_fn(|k| shift(identity[k], -0.5 * dt, add(late[k], early[k])));
                 let way = sub(origin, moved);
                 let along = left(way, &fit.slopes(origin));
-                let mut a = sub(fit.at(origin), left(along, &map));
+                static LIE: std::sync::LazyLock<bool> =
+                    std::sync::LazyLock::new(|| std::env::var("LIE").is_ok());
+                let mut a = if *LIE {
+                    left(fit.at(origin), &map)
+                } else {
+                    sub(fit.at(origin), left(along, &map))
+                };
                 if self.mean != [0.0; 3] {
                     let e = cross(self.mean, way);
                     a = shift(a, 0.5, add(e, left(e, &map)));
@@ -453,6 +462,45 @@ impl Carried {
             .collect();
         let failed = all.iter().filter(|row| row.1).count();
         (all.into_iter().map(|row| row.0).collect(), failed)
+    }
+
+    /// The mean of B over every cell, from the potential along its faces, and zero in cells at a
+    /// wall. The fits reach over two rings of neighbours and smooth the field, which
+    /// the force and the motion of the potential need. This does not, and the total flux is
+    /// exact.
+    pub fn means(&self, gas: &Gas) -> Result<Vec<Vec3>, &'static str> {
+        let fits = self.fits(gas)?;
+        let along: Vec<_> = gas
+            .mesh
+            .faces
+            .par_iter()
+            .map(|face| {
+                let at = |cell: u32, from_site: Vec3| {
+                    let offset = sub(from_site, gas.mesh.shapes[cell as usize].center);
+                    fits[cell as usize].as_ref().map(|fit| fit.at(offset))
+                };
+                if face.right == WALL {
+                    return None;
+                }
+                let left = at(face.left, face.from_left);
+                let right = at(face.right, sub(face.from_left, face.offset));
+                let none = [0.0; 3];
+                let a = add(left.unwrap_or(none), right.unwrap_or(none));
+                Some(scale(0.5 * face.area, cross(face.normal, a)))
+            })
+            .collect();
+        let cells = (0..gas.len()).into_par_iter();
+        let means = cells.map(|i| {
+            let faces = gas.mesh.faces_of(i).iter();
+            let sum = faces.map(|&index| {
+                let left = gas.mesh.faces[index as usize].left as usize == i;
+                along[index as usize].map(|a| scale(if left { 1.0 } else { -1.0 }, a))
+            });
+            let sum = sum.try_fold([0.0; 3], |sum, a| a.map(|a| add(sum, a)));
+            let curl = |sum| add(self.mean, scale(1.0 / gas.mesh.shapes[i].volume, sum));
+            sum.map_or([0.0; 3], curl)
+        });
+        Ok(means.collect())
     }
 
     /// Sums over the field, with the axis through `middle`.
