@@ -1,0 +1,409 @@
+{
+  "controls": {
+    "fixed_width_on_every_kick_including_the_seam": {
+      "args": [
+        "timeout",
+        "240",
+        "./solver",
+        "--exact",
+        "tests::fixed_width_on_every_kick_including_the_seam",
+        "--nocapture"
+      ],
+      "command_sha256": "c42a8b142df16ceb43c5286a4d952b6f3dc0626974373672d1bcb53d82cd1c41",
+      "cpu": 4,
+      "end": "Wed Dec 30 09:41:45 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "404bdb98bfa423fafc5faf07c537dd295329f0b7100e5a250092f03c6c4b43f8"
+      },
+      "memory": "6Gi",
+      "name": "om26-pmtr2661670dtsc-case1.1",
+      "output_sha256": "b67c7d2c8625d0fc2058e179dec812cf6ec098eb4531d83ed7df3c983917a3d6",
+      "progress": "\nrunning 1 test\ntest tests::fixed_width_on_every_kick_including_the_seam ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.03s\n\n",
+      "receipt": "Wed Dec 30 09:41:44 AM UTC 2026\nx86_64\n1\nmax 100000\n6442450944\n404bdb98bfa423fafc5faf07c537dd295329f0b7100e5a250092f03c6c4b43f8  solver\nWed Dec 30 09:41:45 AM UTC 2026\nstatus 0\nb67c7d2c8625d0fc2058e179dec812cf6ec098eb4531d83ed7df3c983917a3d6  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "6442450944"
+      ],
+      "start": "Wed Dec 30 09:41:44 AM UTC 2026",
+      "threads": 4
+    },
+    "initial_particle_csv_converts_peculiar_velocity": {
+      "args": [
+        "timeout",
+        "240",
+        "./solver",
+        "--exact",
+        "tests::initial_particle_csv_converts_peculiar_velocity",
+        "--nocapture"
+      ],
+      "command_sha256": "8b10b65798c9022fd56cd8f6cc6d5f83667195e4f496bc55e8af33f143efbad4",
+      "cpu": 4,
+      "end": "Wed Dec 30 09:41:47 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "995e07a0f98b0df53e5b828353ba10e21437f26490f679860a454816d1f50ebe"
+      },
+      "memory": "6Gi",
+      "name": "om26-pmtr2661670dbox-case3.1",
+      "output_sha256": "419b9ee5205a584b07a780972b16d98c45042fd3ebabb01ba96f7c28a98466ed",
+      "progress": "\nrunning 1 test\ntest tests::initial_particle_csv_converts_peculiar_velocity ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s\n\n",
+      "receipt": "Wed Dec 30 09:41:47 AM UTC 2026\nx86_64\n1\nmax 100000\n6442450944\n995e07a0f98b0df53e5b828353ba10e21437f26490f679860a454816d1f50ebe  solver\nWed Dec 30 09:41:47 AM UTC 2026\nstatus 0\n419b9ee5205a584b07a780972b16d98c45042fd3ebabb01ba96f7c28a98466ed  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "6442450944"
+      ],
+      "start": "Wed Dec 30 09:41:47 AM UTC 2026",
+      "threads": 4
+    },
+    "invalid_control_is_rejected": {
+      "args": [
+        "timeout",
+        "240",
+        "./solver",
+        "--exact",
+        "tests::invalid_control_is_rejected",
+        "--nocapture"
+      ],
+      "command_sha256": "61ec07ac136170724b57de1a5208d8286e473dadc976230f72742b1972ee2544",
+      "cpu": 4,
+      "end": "Wed Dec 30 09:41:49 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "404bdb98bfa423fafc5faf07c537dd295329f0b7100e5a250092f03c6c4b43f8"
+      },
+      "memory": "6Gi",
+      "name": "om26-pmtr2661670dtsc-case2.1",
+      "output_sha256": "8847163e3e8baafbc42cb94d020a9a08092ecae85782e08b22577dbb0adf44fc",
+      "progress": "\nrunning 1 test\ntest tests::invalid_control_is_rejected ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s\n\n",
+      "receipt": "Wed Dec 30 09:41:49 AM UTC 2026\nx86_64\n1\nmax 100000\n6442450944\n404bdb98bfa423fafc5faf07c537dd295329f0b7100e5a250092f03c6c4b43f8  solver\nWed Dec 30 09:41:49 AM UTC 2026\nstatus 0\n8847163e3e8baafbc42cb94d020a9a08092ecae85782e08b22577dbb0adf44fc  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "6442450944"
+      ],
+      "start": "Wed Dec 30 09:41:49 AM UTC 2026",
+      "threads": 4
+    },
+    "nominal_width_matches_the_default_stepper": {
+      "args": [
+        "timeout",
+        "240",
+        "./solver",
+        "--exact",
+        "tests::nominal_width_matches_the_default_stepper",
+        "--nocapture"
+      ],
+      "command_sha256": "f28cc8c86c1a748a94971e71e18d5dd545f50c918a1f4689b9c76e01d1bdaa3f",
+      "cpu": 4,
+      "end": "Wed Dec 30 09:41:37 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "404bdb98bfa423fafc5faf07c537dd295329f0b7100e5a250092f03c6c4b43f8"
+      },
+      "memory": "6Gi",
+      "name": "om26-pmtr2661670dtsc-case0.1",
+      "output_sha256": "01bdd9ade0e67ce9c75a595be851485e455855ad79f165d5bf0163d4ed0e5731",
+      "progress": "\nrunning 1 test\ntest tests::nominal_width_matches_the_default_stepper ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.04s\n\n",
+      "receipt": "Wed Dec 30 09:41:37 AM UTC 2026\nx86_64\n1\nmax 100000\n6442450944\n404bdb98bfa423fafc5faf07c537dd295329f0b7100e5a250092f03c6c4b43f8  solver\nWed Dec 30 09:41:37 AM UTC 2026\nstatus 0\n01bdd9ade0e67ce9c75a595be851485e455855ad79f165d5bf0163d4ed0e5731  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "6442450944"
+      ],
+      "start": "Wed Dec 30 09:41:37 AM UTC 2026",
+      "threads": 4
+    },
+    "physical_split_reproduces_legacy_and_conserves_momentum": {
+      "args": [
+        "timeout",
+        "240",
+        "./solver",
+        "--exact",
+        "tests::physical_split_reproduces_legacy_and_conserves_momentum",
+        "--nocapture"
+      ],
+      "command_sha256": "7c8f5a92d53e9da625235e9a187b918a915a9f51b8715503ec9d43673f2ca866",
+      "cpu": 4,
+      "end": "Wed Dec 30 09:41:40 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "995e07a0f98b0df53e5b828353ba10e21437f26490f679860a454816d1f50ebe"
+      },
+      "memory": "6Gi",
+      "name": "om26-pmtr2661670dbox-case1.1",
+      "output_sha256": "a6ba5fc7e11e578bca4e23d3666220a2e7b55d74e6e6e1c721be27e706b5fcec",
+      "progress": "\nrunning 1 test\ntest tests::physical_split_reproduces_legacy_and_conserves_momentum ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.01s\n\n",
+      "receipt": "Wed Dec 30 09:41:40 AM UTC 2026\nx86_64\n1\nmax 100000\n6442450944\n995e07a0f98b0df53e5b828353ba10e21437f26490f679860a454816d1f50ebe  solver\nWed Dec 30 09:41:40 AM UTC 2026\nstatus 0\na6ba5fc7e11e578bca4e23d3666220a2e7b55d74e6e6e1c721be27e706b5fcec  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "6442450944"
+      ],
+      "start": "Wed Dec 30 09:41:40 AM UTC 2026",
+      "threads": 4
+    },
+    "physical_split_requires_direct_initial_forces": {
+      "args": [
+        "timeout",
+        "240",
+        "./solver",
+        "--exact",
+        "tests::physical_split_requires_direct_initial_forces",
+        "--nocapture"
+      ],
+      "command_sha256": "d571fb2609e64566fc6a86d1cfa881e0db4b7fa3e7a506ee7ba46d5d73883070",
+      "cpu": 4,
+      "end": "Wed Dec 30 09:41:43 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "995e07a0f98b0df53e5b828353ba10e21437f26490f679860a454816d1f50ebe"
+      },
+      "memory": "6Gi",
+      "name": "om26-pmtr2661670dbox-case0.1",
+      "output_sha256": "bfaa744fab80995789229127ef205c3045770d4b6f1392760f85549e56e918e7",
+      "progress": "\nrunning 1 test\ntest tests::physical_split_requires_direct_initial_forces ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s\n\n",
+      "receipt": "Wed Dec 30 09:41:43 AM UTC 2026\nx86_64\n1\nmax 100000\n6442450944\n995e07a0f98b0df53e5b828353ba10e21437f26490f679860a454816d1f50ebe  solver\nWed Dec 30 09:41:43 AM UTC 2026\nstatus 0\nbfaa744fab80995789229127ef205c3045770d4b6f1392760f85549e56e918e7  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "6442450944"
+      ],
+      "start": "Wed Dec 30 09:41:43 AM UTC 2026",
+      "threads": 4
+    },
+    "snapshot_preserves_stored_canonical_momentum": {
+      "args": [
+        "timeout",
+        "240",
+        "./solver",
+        "--exact",
+        "tests::snapshot_preserves_stored_canonical_momentum",
+        "--nocapture"
+      ],
+      "command_sha256": "0ebc7240c9136aaa7f94cce407aeaf9a4bdab5ace141ccfce0fe6f324c9bd4de",
+      "cpu": 4,
+      "end": "Wed Dec 30 09:41:39 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "995e07a0f98b0df53e5b828353ba10e21437f26490f679860a454816d1f50ebe"
+      },
+      "memory": "6Gi",
+      "name": "om26-pmtr2661670dbox-case2.1",
+      "output_sha256": "16fdd82f04eefa194902146c2a0e8496da02e1dcec74c0a8066f327fd4c879c5",
+      "progress": "\nrunning 1 test\ntest tests::snapshot_preserves_stored_canonical_momentum ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s\n\n",
+      "receipt": "Wed Dec 30 09:41:39 AM UTC 2026\nx86_64\n1\nmax 100000\n6442450944\n995e07a0f98b0df53e5b828353ba10e21437f26490f679860a454816d1f50ebe  solver\nWed Dec 30 09:41:39 AM UTC 2026\nstatus 0\n16fdd82f04eefa194902146c2a0e8496da02e1dcec74c0a8066f327fd4c879c5  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "6442450944"
+      ],
+      "start": "Wed Dec 30 09:41:39 AM UTC 2026",
+      "threads": 4
+    }
+  },
+  "source": "2661670d2f732b713f6cba74821b1e7f705a5777",
+  "trajectories": {
+    "m128-s4": {
+      "args": [
+        "timeout",
+        "960",
+        "python3",
+        "-B",
+        "case.py",
+        "m128-s4"
+      ],
+      "command_sha256": "d98d627b14e891496248d9b2a39505d8d2b35ce43e4e0eee8e6e1ead195324df",
+      "cpu": 8,
+      "end": "Wed Dec 30 09:44:42 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "case.py": "e4bede1c2a6995f655c7e83e28f893529a5d67f0d31f5cd196a76c0463b0f0c2",
+        "initial.csv": "01031636248e545b2330f3f7577eba82bfafeb94d5177d6a84e64066587cad5c",
+        "solver": "52c623de971e7cb516f373c928bddb3f3b28bac0aea667480c0994df94492bee"
+      },
+      "memory": "20Gi",
+      "name": "om26-pmtr2661670dm128s4-end.1",
+      "output_sha256": "3b5ff332801f367a785ccea0ea443fe4f0cbdb1e535b7887dc0b0df02b806bf8",
+      "progress": "{\"binary\": \"52c623de971e7cb516f373c928bddb3f3b28bac0aea667480c0994df94492bee\", \"case\": \"m128-s4\", \"command\": [\"./solver\", \"--threads\", \"8\", \"initial.csv\", \"100\", \"128\", \"0.308\", \"100\", \"43.0187083681447\", \"0.01\", \"1.171875\", \"1\", \"0.000078125\", \"target.txt\", \"endpoint.csv\"], \"epochs\": [1.0, 1.0000781280518374, 1.0001562622076672, 1.0002344024679664, 1.0003], \"initial\": \"01031636248e545b2330f3f7577eba82bfafeb94d5177d6a84e64066587cad5c\", \"packet\": \"f103f1a05b67ff6694f06097718d0d20e877113d0c6b0628a6be3547162e89d1\", \"raw\": \"58e6c3d44e9472c0bd5a998764a26d8e0f19e286c3d60fc7293875dd78943e43\"}\n",
+      "receipt": "Wed Dec 30 09:44:18 AM UTC 2026\nx86_64\n1\nmax 100000\n21474836480\n52c623de971e7cb516f373c928bddb3f3b28bac0aea667480c0994df94492bee  solver\ne4bede1c2a6995f655c7e83e28f893529a5d67f0d31f5cd196a76c0463b0f0c2  case.py\n01031636248e545b2330f3f7577eba82bfafeb94d5177d6a84e64066587cad5c  initial.csv\nWed Dec 30 09:44:42 AM UTC 2026\nstatus 0\n3b5ff332801f367a785ccea0ea443fe4f0cbdb1e535b7887dc0b0df02b806bf8  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "21474836480"
+      ],
+      "start": "Wed Dec 30 09:44:18 AM UTC 2026",
+      "threads": 8
+    },
+    "m128-s8": {
+      "args": [
+        "timeout",
+        "960",
+        "python3",
+        "-B",
+        "case.py",
+        "m128-s8"
+      ],
+      "command_sha256": "099a8b0cc38341ffad8016d971c84214213f39c3a80cf816ffe8d688e59d7b2a",
+      "cpu": 8,
+      "end": "Wed Dec 30 09:45:10 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "case.py": "e4bede1c2a6995f655c7e83e28f893529a5d67f0d31f5cd196a76c0463b0f0c2",
+        "initial.csv": "01031636248e545b2330f3f7577eba82bfafeb94d5177d6a84e64066587cad5c",
+        "solver": "52c623de971e7cb516f373c928bddb3f3b28bac0aea667480c0994df94492bee"
+      },
+      "memory": "20Gi",
+      "name": "om26-pmtr2661670dm128s8-end.1",
+      "output_sha256": "319991ab1dd93720fba604c6d93e6d97fdcdaded64c621efbc76875906e6f39b",
+      "progress": "{\"binary\": \"52c623de971e7cb516f373c928bddb3f3b28bac0aea667480c0994df94492bee\", \"case\": \"m128-s8\", \"command\": [\"./solver\", \"--threads\", \"8\", \"initial.csv\", \"100\", \"128\", \"0.308\", \"100\", \"43.0187083681447\", \"0.01\", \"1.171875\", \"1\", \"0.0000390625\", \"target.txt\", \"endpoint.csv\"], \"epochs\": [1.0, 1.0000390632629494, 1.0000781280518374, 1.0001171943667233, 1.000156262207667, 1.000195331574728, 1.0002344024679661, 1.0002734748874407, 1.0003], \"initial\": \"01031636248e545b2330f3f7577eba82bfafeb94d5177d6a84e64066587cad5c\", \"packet\": \"77b02bf37258a3847e9be059d145c9096f982925df222f3ed580b88876f87c62\", \"raw\": \"7ec57dd91ec520101535c72e3b8711bb9bf792590b612060291501b875194a47\"}\n",
+      "receipt": "Wed Dec 30 09:44:20 AM UTC 2026\nx86_64\n1\nmax 100000\n21474836480\n52c623de971e7cb516f373c928bddb3f3b28bac0aea667480c0994df94492bee  solver\ne4bede1c2a6995f655c7e83e28f893529a5d67f0d31f5cd196a76c0463b0f0c2  case.py\n01031636248e545b2330f3f7577eba82bfafeb94d5177d6a84e64066587cad5c  initial.csv\nWed Dec 30 09:45:10 AM UTC 2026\nstatus 0\n319991ab1dd93720fba604c6d93e6d97fdcdaded64c621efbc76875906e6f39b  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "21474836480"
+      ],
+      "start": "Wed Dec 30 09:44:20 AM UTC 2026",
+      "threads": 8
+    },
+    "m256-s4": {
+      "args": [
+        "timeout",
+        "960",
+        "python3",
+        "-B",
+        "case.py",
+        "m256-s4"
+      ],
+      "command_sha256": "3b2c6792dc16363ea96d1a9acb213c50d412540fabbadffc7cf81b68b7653ef8",
+      "cpu": 8,
+      "end": "Wed Dec 30 09:45:47 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "case.py": "e4bede1c2a6995f655c7e83e28f893529a5d67f0d31f5cd196a76c0463b0f0c2",
+        "initial.csv": "01031636248e545b2330f3f7577eba82bfafeb94d5177d6a84e64066587cad5c",
+        "solver": "52c623de971e7cb516f373c928bddb3f3b28bac0aea667480c0994df94492bee"
+      },
+      "memory": "20Gi",
+      "name": "om26-pmtr2661670dm256s4-end.1",
+      "output_sha256": "7d12204f501db87cb3b7e94fdfd78c9691b3ac631a985b71dd6e80dfd1876b17",
+      "progress": "{\"binary\": \"52c623de971e7cb516f373c928bddb3f3b28bac0aea667480c0994df94492bee\", \"case\": \"m256-s4\", \"command\": [\"./solver\", \"--threads\", \"8\", \"initial.csv\", \"100\", \"256\", \"0.308\", \"100\", \"43.0187083681447\", \"0.01\", \"1.171875\", \"1\", \"0.000078125\", \"target.txt\", \"endpoint.csv\"], \"epochs\": [1.0, 1.0000781280518374, 1.0001562622076672, 1.0002344024679664, 1.0003], \"initial\": \"01031636248e545b2330f3f7577eba82bfafeb94d5177d6a84e64066587cad5c\", \"packet\": \"6cda3561800abbd8fd78e5581b96b09e3b5accd57e27576ca655627ded531dd6\", \"raw\": \"8287acd74e75573bbc3bb0000bff15aceb8613918fb330aaa48d3cbaecbf1e6b\"}\n",
+      "receipt": "Wed Dec 30 09:45:13 AM UTC 2026\nx86_64\n1\nmax 100000\n21474836480\n52c623de971e7cb516f373c928bddb3f3b28bac0aea667480c0994df94492bee  solver\ne4bede1c2a6995f655c7e83e28f893529a5d67f0d31f5cd196a76c0463b0f0c2  case.py\n01031636248e545b2330f3f7577eba82bfafeb94d5177d6a84e64066587cad5c  initial.csv\nWed Dec 30 09:45:47 AM UTC 2026\nstatus 0\n7d12204f501db87cb3b7e94fdfd78c9691b3ac631a985b71dd6e80dfd1876b17  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "21474836480"
+      ],
+      "start": "Wed Dec 30 09:45:13 AM UTC 2026",
+      "threads": 8
+    },
+    "m256-s8": {
+      "args": [
+        "timeout",
+        "960",
+        "python3",
+        "-B",
+        "case.py",
+        "m256-s8"
+      ],
+      "command_sha256": "b972ec29e8b711541795bb2952fe2d14d0d8d837b45122ea5d1ccc720cba771e",
+      "cpu": 8,
+      "end": "Wed Dec 30 09:45:37 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "case.py": "e4bede1c2a6995f655c7e83e28f893529a5d67f0d31f5cd196a76c0463b0f0c2",
+        "initial.csv": "01031636248e545b2330f3f7577eba82bfafeb94d5177d6a84e64066587cad5c",
+        "solver": "52c623de971e7cb516f373c928bddb3f3b28bac0aea667480c0994df94492bee"
+      },
+      "memory": "20Gi",
+      "name": "om26-pmtr2661670dm256s8-end.1",
+      "output_sha256": "ca7de2034d04b1758f8225bb36cb7bdca579887c5bca02e285e1ea62c67431ba",
+      "progress": "{\"binary\": \"52c623de971e7cb516f373c928bddb3f3b28bac0aea667480c0994df94492bee\", \"case\": \"m256-s8\", \"command\": [\"./solver\", \"--threads\", \"8\", \"initial.csv\", \"100\", \"256\", \"0.308\", \"100\", \"43.0187083681447\", \"0.01\", \"1.171875\", \"1\", \"0.0000390625\", \"target.txt\", \"endpoint.csv\"], \"epochs\": [1.0, 1.0000390632629494, 1.0000781280518374, 1.0001171943667233, 1.000156262207667, 1.000195331574728, 1.0002344024679661, 1.0002734748874407, 1.0003], \"initial\": \"01031636248e545b2330f3f7577eba82bfafeb94d5177d6a84e64066587cad5c\", \"packet\": \"46bc3babd6e6bf9335e8ac9f2c782e2e698e7b7884a08b64dea27d6a605945a1\", \"raw\": \"8b22f537a1593685367d33342f55f2b0c0569fa13ce9e637b4d18580ec58f84a\"}\n",
+      "receipt": "Wed Dec 30 09:44:46 AM UTC 2026\nx86_64\n1\nmax 100000\n21474836480\n52c623de971e7cb516f373c928bddb3f3b28bac0aea667480c0994df94492bee  solver\ne4bede1c2a6995f655c7e83e28f893529a5d67f0d31f5cd196a76c0463b0f0c2  case.py\n01031636248e545b2330f3f7577eba82bfafeb94d5177d6a84e64066587cad5c  initial.csv\nWed Dec 30 09:45:37 AM UTC 2026\nstatus 0\nca7de2034d04b1758f8225bb36cb7bdca579887c5bca02e285e1ea62c67431ba  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "21474836480"
+      ],
+      "start": "Wed Dec 30 09:44:46 AM UTC 2026",
+      "threads": 8
+    },
+    "m512-s4": {
+      "args": [
+        "timeout",
+        "960",
+        "python3",
+        "-B",
+        "case.py",
+        "m512-s4"
+      ],
+      "command_sha256": "6a7b0b8b8c85a48e92405b9d6425396f762ab96b39642ac2b144b46996ad124e",
+      "cpu": 8,
+      "end": "Wed Dec 30 09:46:46 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "case.py": "e4bede1c2a6995f655c7e83e28f893529a5d67f0d31f5cd196a76c0463b0f0c2",
+        "initial.csv": "01031636248e545b2330f3f7577eba82bfafeb94d5177d6a84e64066587cad5c",
+        "solver": "52c623de971e7cb516f373c928bddb3f3b28bac0aea667480c0994df94492bee"
+      },
+      "memory": "20Gi",
+      "name": "om26-pmtr2661670dm512s4-end.1",
+      "output_sha256": "e6a6d1152365f6628b355529d3058d5701f02049ed317b0bc3eab76d0b3db9e2",
+      "progress": "{\"binary\": \"52c623de971e7cb516f373c928bddb3f3b28bac0aea667480c0994df94492bee\", \"case\": \"m512-s4\", \"command\": [\"./solver\", \"--threads\", \"8\", \"initial.csv\", \"100\", \"512\", \"0.308\", \"100\", \"43.0187083681447\", \"0.01\", \"1.171875\", \"1\", \"0.000078125\", \"target.txt\", \"endpoint.csv\"], \"epochs\": [1.0, 1.0000781280518374, 1.0001562622076672, 1.0002344024679664, 1.0003], \"initial\": \"01031636248e545b2330f3f7577eba82bfafeb94d5177d6a84e64066587cad5c\", \"packet\": \"6301459052141b8f31e91e7d2817348e42185fb11e0265d655c06518c7ce70b7\", \"raw\": \"5e76a9b3d0623c552583d857d0d23ed13153f1dda8b89db9af6f59eb3e10c0b5\"}\n",
+      "receipt": "Wed Dec 30 09:45:41 AM UTC 2026\nx86_64\n1\nmax 100000\n21474836480\n52c623de971e7cb516f373c928bddb3f3b28bac0aea667480c0994df94492bee  solver\ne4bede1c2a6995f655c7e83e28f893529a5d67f0d31f5cd196a76c0463b0f0c2  case.py\n01031636248e545b2330f3f7577eba82bfafeb94d5177d6a84e64066587cad5c  initial.csv\nWed Dec 30 09:46:46 AM UTC 2026\nstatus 0\ne6a6d1152365f6628b355529d3058d5701f02049ed317b0bc3eab76d0b3db9e2  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "21474836480"
+      ],
+      "start": "Wed Dec 30 09:45:41 AM UTC 2026",
+      "threads": 8
+    },
+    "m512-s8": {
+      "args": [
+        "timeout",
+        "960",
+        "python3",
+        "-B",
+        "case.py",
+        "m512-s8"
+      ],
+      "command_sha256": "4eef95527ca1a1b61251c2c1f3189ab2e514da26160cb98e20fb81c6e6732e05",
+      "cpu": 8,
+      "end": "Wed Dec 30 09:47:42 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "case.py": "e4bede1c2a6995f655c7e83e28f893529a5d67f0d31f5cd196a76c0463b0f0c2",
+        "initial.csv": "01031636248e545b2330f3f7577eba82bfafeb94d5177d6a84e64066587cad5c",
+        "solver": "52c623de971e7cb516f373c928bddb3f3b28bac0aea667480c0994df94492bee"
+      },
+      "memory": "20Gi",
+      "name": "om26-pmtr2661670dm512s8-end.1",
+      "output_sha256": "b3724a6da28d4f698ef40eaffedd9d8b1026a446ed1d25994495af03df40f788",
+      "progress": "{\"binary\": \"52c623de971e7cb516f373c928bddb3f3b28bac0aea667480c0994df94492bee\", \"case\": \"m512-s8\", \"command\": [\"./solver\", \"--threads\", \"8\", \"initial.csv\", \"100\", \"512\", \"0.308\", \"100\", \"43.0187083681447\", \"0.01\", \"1.171875\", \"1\", \"0.0000390625\", \"target.txt\", \"endpoint.csv\"], \"epochs\": [1.0, 1.0000390632629494, 1.0000781280518374, 1.0001171943667233, 1.000156262207667, 1.000195331574728, 1.0002344024679661, 1.0002734748874407, 1.0003], \"initial\": \"01031636248e545b2330f3f7577eba82bfafeb94d5177d6a84e64066587cad5c\", \"packet\": \"d296df13973d7caba44b6a59691d1a5f4cc47baecda934e470d734cdef597e5c\", \"raw\": \"17390898440f098976e1b4cf970c455a8d2ac752394db04038d8668f556892de\"}\n",
+      "receipt": "Wed Dec 30 09:45:50 AM UTC 2026\nx86_64\n1\nmax 100000\n21474836480\n52c623de971e7cb516f373c928bddb3f3b28bac0aea667480c0994df94492bee  solver\ne4bede1c2a6995f655c7e83e28f893529a5d67f0d31f5cd196a76c0463b0f0c2  case.py\n01031636248e545b2330f3f7577eba82bfafeb94d5177d6a84e64066587cad5c  initial.csv\nWed Dec 30 09:47:42 AM UTC 2026\nstatus 0\nb3724a6da28d4f698ef40eaffedd9d8b1026a446ed1d25994495af03df40f788  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "21474836480"
+      ],
+      "start": "Wed Dec 30 09:45:50 AM UTC 2026",
+      "threads": 8
+    }
+  }
+}

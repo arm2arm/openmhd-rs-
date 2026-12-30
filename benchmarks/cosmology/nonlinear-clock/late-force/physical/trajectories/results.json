@@ -1,0 +1,846 @@
+{
+  "a": 1.0003,
+  "binary": "52c623de971e7cb516f373c928bddb3f3b28bac0aea667480c0994df94492bee",
+  "checks": {
+    "m128-s4_momentum": true,
+    "m128-s8_momentum": true,
+    "m128_position": true,
+    "m128_power": true,
+    "m128_velocity": true,
+    "m256-s4_momentum": true,
+    "m256-s8_momentum": true,
+    "m256_position": true,
+    "m256_power": true,
+    "m256_velocity": true,
+    "m512-s4_momentum": true,
+    "m512-s8_momentum": true,
+    "m512_position": true,
+    "m512_power": true,
+    "m512_velocity": true
+  },
+  "clock": {
+    "m128": {
+      "bands": [
+        {
+          "candidate_power": 2306.862529980122,
+          "coherence": 0.9999999999999998,
+          "cross_power": 2306.8625299804235,
+          "high": 4,
+          "low": 2,
+          "modes": 112,
+          "passed": true,
+          "reference_power": 2306.862529980726,
+          "relative_difference": 2.617905892066119e-13,
+          "resolved": true,
+          "signed": -2.617905892066119e-13
+        },
+        {
+          "candidate_power": 999.9223997073808,
+          "coherence": 0.9999999999999999,
+          "cross_power": 999.9223997081282,
+          "high": 8,
+          "low": 4,
+          "modes": 926,
+          "passed": true,
+          "reference_power": 999.9223997088757,
+          "relative_difference": 1.4950263249602358e-12,
+          "resolved": true,
+          "signed": -1.4950263249602358e-12
+        },
+        {
+          "candidate_power": 608.3767487172221,
+          "coherence": 1.0,
+          "cross_power": 608.3767487184767,
+          "high": 12,
+          "low": 8,
+          "modes": 2510,
+          "passed": true,
+          "reference_power": 608.3767487197312,
+          "relative_difference": 4.1242564918775315e-12,
+          "resolved": true,
+          "signed": -4.1242564918775315e-12
+        },
+        {
+          "candidate_power": 429.8731811728681,
+          "coherence": 1.0,
+          "cross_power": 429.87318117453,
+          "high": 16,
+          "low": 12,
+          "modes": 4977,
+          "passed": true,
+          "reference_power": 429.87318117619185,
+          "relative_difference": 7.731926210396978e-12,
+          "resolved": true,
+          "signed": -7.731926210396978e-12
+        }
+      ],
+      "candidate": "m128-s4",
+      "groups": {
+        "added_pairs": 0,
+        "common_pairs": 12043599,
+        "counts": [
+          114,
+          49,
+          32,
+          15,
+          6,
+          0,
+          0
+        ],
+        "entered": 0,
+        "left": 0,
+        "lost_pairs": 0,
+        "particles": 48867,
+        "reference_counts": [
+          114,
+          49,
+          32,
+          15,
+          6,
+          0,
+          0
+        ],
+        "reference_pairs": 12043599,
+        "same_group_pairs": 12043599,
+        "signed_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "position": {
+        "changed": 262143,
+        "maximum": 2.7318540038169e-07,
+        "rms": 4.0349182233362e-09,
+        "scaled": 4.0349182233362e-07
+      },
+      "reference": "m128-s8",
+      "velocity": {
+        "changed": 262144,
+        "maximum": 0.04244330551154802,
+        "rms": 0.00035122788008641967,
+        "scaled": 6.68409830301172e-07
+      }
+    },
+    "m256": {
+      "bands": [
+        {
+          "candidate_power": 2306.8625299801397,
+          "coherence": 1.0,
+          "cross_power": 2306.8625299804435,
+          "high": 4,
+          "low": 2,
+          "modes": 112,
+          "passed": true,
+          "reference_power": 2306.862529980747,
+          "relative_difference": 2.631228568361621e-13,
+          "resolved": true,
+          "signed": -2.631228568361621e-13
+        },
+        {
+          "candidate_power": 999.9223997072461,
+          "coherence": 0.9999999999999999,
+          "cross_power": 999.9223997079933,
+          "high": 8,
+          "low": 4,
+          "modes": 926,
+          "passed": true,
+          "reference_power": 999.9223997087408,
+          "relative_difference": 1.4949153026577733e-12,
+          "resolved": true,
+          "signed": -1.4949153026577733e-12
+        },
+        {
+          "candidate_power": 608.3767487170315,
+          "coherence": 1.0,
+          "cross_power": 608.3767487182859,
+          "high": 12,
+          "low": 8,
+          "modes": 2510,
+          "passed": true,
+          "reference_power": 608.3767487195399,
+          "relative_difference": 4.123035246550444e-12,
+          "resolved": true,
+          "signed": -4.123035246550444e-12
+        },
+        {
+          "candidate_power": 429.8731811727375,
+          "coherence": 1.0,
+          "cross_power": 429.8731811743995,
+          "high": 16,
+          "low": 12,
+          "modes": 4977,
+          "passed": true,
+          "reference_power": 429.87318117606145,
+          "relative_difference": 7.73248132190929e-12,
+          "resolved": true,
+          "signed": -7.73248132190929e-12
+        }
+      ],
+      "candidate": "m256-s4",
+      "groups": {
+        "added_pairs": 0,
+        "common_pairs": 12043599,
+        "counts": [
+          114,
+          49,
+          32,
+          15,
+          6,
+          0,
+          0
+        ],
+        "entered": 0,
+        "left": 0,
+        "lost_pairs": 0,
+        "particles": 48867,
+        "reference_counts": [
+          114,
+          49,
+          32,
+          15,
+          6,
+          0,
+          0
+        ],
+        "reference_pairs": 12043599,
+        "same_group_pairs": 12043599,
+        "signed_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "position": {
+        "changed": 262144,
+        "maximum": 2.7318559524725456e-07,
+        "rms": 4.0349184398672235e-09,
+        "scaled": 4.034918439867223e-07
+      },
+      "reference": "m256-s8",
+      "velocity": {
+        "changed": 262144,
+        "maximum": 0.04244330454146036,
+        "rms": 0.0003512278813317817,
+        "scaled": 6.684098330274718e-07
+      }
+    },
+    "m512": {
+      "bands": [
+        {
+          "candidate_power": 2306.8625299801465,
+          "coherence": 1.0,
+          "cross_power": 2306.8625299804476,
+          "high": 4,
+          "low": 2,
+          "modes": 112,
+          "passed": true,
+          "reference_power": 2306.8625299807472,
+          "relative_difference": 2.604583215770617e-13,
+          "resolved": true,
+          "signed": -2.604583215770617e-13
+        },
+        {
+          "candidate_power": 999.922399707234,
+          "coherence": 1.0,
+          "cross_power": 999.9223997079816,
+          "high": 8,
+          "low": 4,
+          "modes": 926,
+          "passed": true,
+          "reference_power": 999.9223997087291,
+          "relative_difference": 1.4952483695651608e-12,
+          "resolved": true,
+          "signed": -1.4952483695651608e-12
+        },
+        {
+          "candidate_power": 608.376748717001,
+          "coherence": 1.0,
+          "cross_power": 608.3767487182553,
+          "high": 12,
+          "low": 8,
+          "modes": 2510,
+          "passed": true,
+          "reference_power": 608.3767487195096,
+          "relative_difference": 4.123479335760294e-12,
+          "resolved": true,
+          "signed": -4.123479335760294e-12
+        },
+        {
+          "candidate_power": 429.8731811727013,
+          "coherence": 0.9999999999999999,
+          "cross_power": 429.8731811743631,
+          "high": 16,
+          "low": 12,
+          "modes": 4977,
+          "passed": true,
+          "reference_power": 429.8731811760249,
+          "relative_difference": 7.731482121187128e-12,
+          "resolved": true,
+          "signed": -7.731482121187128e-12
+        }
+      ],
+      "candidate": "m512-s4",
+      "groups": {
+        "added_pairs": 0,
+        "common_pairs": 12043599,
+        "counts": [
+          114,
+          49,
+          32,
+          15,
+          6,
+          0,
+          0
+        ],
+        "entered": 0,
+        "left": 0,
+        "lost_pairs": 0,
+        "particles": 48867,
+        "reference_counts": [
+          114,
+          49,
+          32,
+          15,
+          6,
+          0,
+          0
+        ],
+        "reference_pairs": 12043599,
+        "same_group_pairs": 12043599,
+        "signed_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "position": {
+        "changed": 262142,
+        "maximum": 2.731856440122687e-07,
+        "rms": 4.034918544743454e-09,
+        "scaled": 4.034918544743454e-07
+      },
+      "reference": "m512-s8",
+      "velocity": {
+        "changed": 262144,
+        "maximum": 0.042443304198343156,
+        "rms": 0.0003512278817609745,
+        "scaled": 6.684098338362617e-07
+      }
+    }
+  },
+  "controls_passed": true,
+  "drift": {
+    "m128-s4": 3.1320500792668845e-19,
+    "m128-s8": 2.4879756656324973e-19,
+    "m256-s4": 1.5963896983960678e-19,
+    "m256-s8": 4.860119397461454e-19,
+    "m512-s4": 2.714620306084305e-19,
+    "m512-s8": 4.667365906159705e-19
+  },
+  "endpoints": {
+    "m128-s4": "58e6c3d44e9472c0bd5a998764a26d8e0f19e286c3d60fc7293875dd78943e43",
+    "m128-s8": "7ec57dd91ec520101535c72e3b8711bb9bf792590b612060291501b875194a47",
+    "m256-s4": "8287acd74e75573bbc3bb0000bff15aceb8613918fb330aaa48d3cbaecbf1e6b",
+    "m256-s8": "8b22f537a1593685367d33342f55f2b0c0569fa13ce9e637b4d18580ec58f84a",
+    "m512-s4": "5e76a9b3d0623c552583d857d0d23ed13153f1dda8b89db9af6f59eb3e10c0b5",
+    "m512-s8": "17390898440f098976e1b4cf970c455a8d2ac752394db04038d8668f556892de"
+  },
+  "initial": "01031636248e545b2330f3f7577eba82bfafeb94d5177d6a84e64066587cad5c",
+  "limits": {
+    "position_rms_over_softening": 0.00207873,
+    "relative_velocity_rms": 0.0005504
+  },
+  "mesh": {
+    "s4": {
+      "128_minus_256": {
+        "bands": [
+          {
+            "candidate_power": 2306.862529980122,
+            "coherence": 1.0,
+            "cross_power": 2306.862529980131,
+            "high": 4,
+            "low": 2,
+            "modes": 112,
+            "passed": true,
+            "reference_power": 2306.8625299801397,
+            "relative_difference": 7.66053886991358e-15,
+            "resolved": true,
+            "signed": -7.66053886991358e-15
+          },
+          {
+            "candidate_power": 999.9223997073808,
+            "coherence": 0.9999999999999999,
+            "cross_power": 999.9223997073134,
+            "high": 8,
+            "low": 4,
+            "modes": 926,
+            "passed": true,
+            "reference_power": 999.9223997072461,
+            "relative_difference": 1.34781075189494e-13,
+            "resolved": true,
+            "signed": 1.34781075189494e-13
+          },
+          {
+            "candidate_power": 608.3767487172221,
+            "coherence": 1.0,
+            "cross_power": 608.3767487171268,
+            "high": 12,
+            "low": 8,
+            "modes": 2510,
+            "passed": true,
+            "reference_power": 608.3767487170315,
+            "relative_difference": 3.1308289294429414e-13,
+            "resolved": true,
+            "signed": 3.1308289294429414e-13
+          },
+          {
+            "candidate_power": 429.8731811728681,
+            "coherence": 1.0,
+            "cross_power": 429.87318117280284,
+            "high": 16,
+            "low": 12,
+            "modes": 4977,
+            "passed": true,
+            "reference_power": 429.8731811727375,
+            "relative_difference": 3.0397906414236786e-13,
+            "resolved": true,
+            "signed": 3.0397906414236786e-13
+          }
+        ],
+        "candidate": "m128-s4",
+        "groups": {
+          "added_pairs": 0,
+          "common_pairs": 12043599,
+          "counts": [
+            114,
+            49,
+            32,
+            15,
+            6,
+            0,
+            0
+          ],
+          "entered": 0,
+          "left": 0,
+          "lost_pairs": 0,
+          "particles": 48867,
+          "reference_counts": [
+            114,
+            49,
+            32,
+            15,
+            6,
+            0,
+            0
+          ],
+          "reference_pairs": 12043599,
+          "same_group_pairs": 12043599,
+          "signed_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "position": {
+          "changed": 262144,
+          "maximum": 2.0613961051829606e-09,
+          "rms": 2.6575395191811837e-10,
+          "scaled": 2.6575395191811837e-08
+        },
+        "reference": "m256-s4",
+        "velocity": {
+          "changed": 262144,
+          "maximum": 0.001373280393338567,
+          "rms": 0.00017720545072741448,
+          "scaled": 3.3723366604751523e-07
+        }
+      },
+      "256_minus_512": {
+        "bands": [
+          {
+            "candidate_power": 2306.8625299801397,
+            "coherence": 0.9999999999999998,
+            "cross_power": 2306.862529980143,
+            "high": 4,
+            "low": 2,
+            "modes": 112,
+            "passed": true,
+            "reference_power": 2306.8625299801465,
+            "relative_difference": 2.9976021664879227e-15,
+            "resolved": true,
+            "signed": -2.9976021664879227e-15
+          },
+          {
+            "candidate_power": 999.9223997072461,
+            "coherence": 1.0,
+            "cross_power": 999.9223997072401,
+            "high": 8,
+            "low": 4,
+            "modes": 926,
+            "passed": true,
+            "reference_power": 999.922399707234,
+            "relative_difference": 1.199040866595169e-14,
+            "resolved": true,
+            "signed": 1.199040866595169e-14
+          },
+          {
+            "candidate_power": 608.3767487170315,
+            "coherence": 0.9999999999999998,
+            "cross_power": 608.3767487170162,
+            "high": 12,
+            "low": 8,
+            "modes": 2510,
+            "passed": true,
+            "reference_power": 608.376748717001,
+            "relative_difference": 5.0182080713057076e-14,
+            "resolved": true,
+            "signed": 5.0182080713057076e-14
+          },
+          {
+            "candidate_power": 429.8731811727375,
+            "coherence": 1.0,
+            "cross_power": 429.87318117271946,
+            "high": 16,
+            "low": 12,
+            "modes": 4977,
+            "passed": true,
+            "reference_power": 429.8731811727013,
+            "relative_difference": 8.415490526658687e-14,
+            "resolved": true,
+            "signed": 8.415490526658687e-14
+          }
+        ],
+        "candidate": "m256-s4",
+        "groups": {
+          "added_pairs": 0,
+          "common_pairs": 12043599,
+          "counts": [
+            114,
+            49,
+            32,
+            15,
+            6,
+            0,
+            0
+          ],
+          "entered": 0,
+          "left": 0,
+          "lost_pairs": 0,
+          "particles": 48867,
+          "reference_counts": [
+            114,
+            49,
+            32,
+            15,
+            6,
+            0,
+            0
+          ],
+          "reference_pairs": 12043599,
+          "same_group_pairs": 12043599,
+          "signed_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "position": {
+          "changed": 262143,
+          "maximum": 2.440379729010176e-10,
+          "rms": 3.068195397304986e-11,
+          "scaled": 3.068195397304986e-09
+        },
+        "reference": "m512-s4",
+        "velocity": {
+          "changed": 262144,
+          "maximum": 0.0001630256867983092,
+          "rms": 2.0458480872796944e-05,
+          "scaled": 3.893383910084447e-08
+        }
+      },
+      "position": {
+        "decreasing": true,
+        "ratio": 8.661571950454945
+      },
+      "velocity": {
+        "decreasing": true,
+        "ratio": 8.661711093272789
+      }
+    },
+    "s8": {
+      "128_minus_256": {
+        "bands": [
+          {
+            "candidate_power": 2306.862529980726,
+            "coherence": 1.0,
+            "cross_power": 2306.8625299807363,
+            "high": 4,
+            "low": 2,
+            "modes": 112,
+            "passed": true,
+            "reference_power": 2306.862529980747,
+            "relative_difference": 9.103828801926284e-15,
+            "resolved": true,
+            "signed": -9.103828801926284e-15
+          },
+          {
+            "candidate_power": 999.9223997088757,
+            "coherence": 1.0,
+            "cross_power": 999.9223997088083,
+            "high": 8,
+            "low": 4,
+            "modes": 926,
+            "passed": true,
+            "reference_power": 999.9223997087408,
+            "relative_difference": 1.34781075189494e-13,
+            "resolved": true,
+            "signed": 1.34781075189494e-13
+          },
+          {
+            "candidate_power": 608.3767487197312,
+            "coherence": 1.0,
+            "cross_power": 608.3767487196355,
+            "high": 12,
+            "low": 8,
+            "modes": 2510,
+            "passed": true,
+            "reference_power": 608.3767487195399,
+            "relative_difference": 3.1441516057384433e-13,
+            "resolved": true,
+            "signed": 3.1441516057384433e-13
+          },
+          {
+            "candidate_power": 429.87318117619185,
+            "coherence": 0.9999999999999999,
+            "cross_power": 429.8731811761266,
+            "high": 16,
+            "low": 12,
+            "modes": 4977,
+            "passed": true,
+            "reference_power": 429.87318117606145,
+            "relative_difference": 3.0331293032759277e-13,
+            "resolved": true,
+            "signed": 3.0331293032759277e-13
+          }
+        ],
+        "candidate": "m128-s8",
+        "groups": {
+          "added_pairs": 0,
+          "common_pairs": 12043599,
+          "counts": [
+            114,
+            49,
+            32,
+            15,
+            6,
+            0,
+            0
+          ],
+          "entered": 0,
+          "left": 0,
+          "lost_pairs": 0,
+          "particles": 48867,
+          "reference_counts": [
+            114,
+            49,
+            32,
+            15,
+            6,
+            0,
+            0
+          ],
+          "reference_pairs": 12043599,
+          "same_group_pairs": 12043599,
+          "signed_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "position": {
+          "changed": 262144,
+          "maximum": 2.061261657448712e-09,
+          "rms": 2.6575474265117503e-10,
+          "scaled": 2.65754742651175e-08
+        },
+        "reference": "m256-s8",
+        "velocity": {
+          "changed": 262144,
+          "maximum": 0.0013732829690379829,
+          "rms": 0.0001772055723926728,
+          "scaled": 3.3723389670945845e-07
+        }
+      },
+      "256_minus_512": {
+        "bands": [
+          {
+            "candidate_power": 2306.862529980747,
+            "coherence": 1.0,
+            "cross_power": 2306.8625299807472,
+            "high": 4,
+            "low": 2,
+            "modes": 112,
+            "passed": true,
+            "reference_power": 2306.8625299807472,
+            "relative_difference": 2.220446049250313e-16,
+            "resolved": true,
+            "signed": -2.220446049250313e-16
+          },
+          {
+            "candidate_power": 999.9223997087408,
+            "coherence": 0.9999999999999999,
+            "cross_power": 999.9223997087349,
+            "high": 8,
+            "low": 4,
+            "modes": 926,
+            "passed": true,
+            "reference_power": 999.9223997087291,
+            "relative_difference": 1.176836406102666e-14,
+            "resolved": true,
+            "signed": 1.176836406102666e-14
+          },
+          {
+            "candidate_power": 608.3767487195399,
+            "coherence": 1.0,
+            "cross_power": 608.3767487195248,
+            "high": 12,
+            "low": 8,
+            "modes": 2510,
+            "passed": true,
+            "reference_power": 608.3767487195096,
+            "relative_difference": 4.9960036108132044e-14,
+            "resolved": true,
+            "signed": 4.9960036108132044e-14
+          },
+          {
+            "candidate_power": 429.87318117606145,
+            "coherence": 1.0,
+            "cross_power": 429.8731811760432,
+            "high": 16,
+            "low": 12,
+            "modes": 4977,
+            "passed": true,
+            "reference_power": 429.8731811760249,
+            "relative_difference": 8.504308368628699e-14,
+            "resolved": true,
+            "signed": 8.504308368628699e-14
+          }
+        ],
+        "candidate": "m256-s8",
+        "groups": {
+          "added_pairs": 0,
+          "common_pairs": 12043599,
+          "counts": [
+            114,
+            49,
+            32,
+            15,
+            6,
+            0,
+            0
+          ],
+          "entered": 0,
+          "left": 0,
+          "lost_pairs": 0,
+          "particles": 48867,
+          "reference_counts": [
+            114,
+            49,
+            32,
+            15,
+            6,
+            0,
+            0
+          ],
+          "reference_pairs": 12043599,
+          "same_group_pairs": 12043599,
+          "signed_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "position": {
+          "changed": 262144,
+          "maximum": 2.440723883179872e-10,
+          "rms": 3.068209188117216e-11,
+          "scaled": 3.068209188117216e-09
+        },
+        "reference": "m512-s8",
+        "velocity": {
+          "changed": 262144,
+          "maximum": 0.0001630269930438268,
+          "rms": 2.0458545216634426e-05,
+          "scaled": 3.893396145038529e-08
+        }
+      },
+      "position": {
+        "decreasing": true,
+        "ratio": 8.661558790724223
+      },
+      "velocity": {
+        "decreasing": true,
+        "ratio": 8.661689798382662
+      }
+    }
+  },
+  "power_protocol": "de6e2b07dc986cfd54acf0fc10ed5eed48f456705a2d2dec93c67f40b5ddf681",
+  "prerequisites": {
+    "late-force/physical/results.json": "be64e92aa273e9e89467e314a0504acb31846aec7d5ad2498a54ab361fef87fc",
+    "opening/trajectories/late.json": "c5e33a91e2beccd347d276ece142e6e19808c2f2657971ed71b97f9f71cd960c",
+    "softening/trajectories/results.json": "c8274ff842ded21ed73e3988a649f30f93b43275d819e008b41fc4d68785fc58"
+  },
+  "response_difference": {
+    "128_minus_256": {
+      "position": {
+        "relative": 0.00023591183430757872,
+        "rms": 6.269468881477723e-14
+      },
+      "velocity": {
+        "relative": 1.7422499780318877e-06,
+        "rms": 3.087364046082623e-10
+      }
+    },
+    "256_minus_512": {
+      "position": {
+        "relative": 0.0008824611005548231,
+        "rms": 2.707575256878339e-14
+      },
+      "velocity": {
+        "relative": 7.4394150754410755e-06,
+        "rms": 1.5219960970622305e-10
+      }
+    }
+  },
+  "schema": "openmhd-c1-fixed-split-trajectory-v1",
+  "source": "2661670d2f732b713f6cba74821b1e7f705a5777"
+}
