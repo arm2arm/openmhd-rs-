@@ -51,7 +51,7 @@ accounts for seam work and heat. The separate nonmagnetic solver passes
 and [two self-gravitating profile checks](benchmarks/discs/joint-vertical/RESULTS.md).
 Nonlinear saturation and turbulent settling remain open.
 
-The [roadmap](docs/ROADMAP.md) records 132 of 142 items checked, including
+The [roadmap](docs/ROADMAP.md) records 134 of 142 items checked, including
 all 92 core and release decisions. The remaining items cover discs and
 cosmology. The [knowledge graph](docs/KNOWLEDGE_GRAPH.md) links the methods
 to their citations and records the development history.

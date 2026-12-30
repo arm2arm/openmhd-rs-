@@ -17,17 +17,17 @@ memory limitation remain on record. The [scientific release](M5_RELEASE.md)
 replays offline. This checklist covers engineering decisions.
 It does not establish a general solution for magnetized galaxies or discs.
 
-**Across all milestones, 133 of 142 items are checked (93.7%).** The
+**Across all milestones, 134 of 142 items are checked (94.4%).** The
 [25 December graph](https://github.com/arm2arm/openmhd-rs-/blob/cb8a0cadc1d5cf2c44f0b51c21d5b8f0089839a4/docs/ROADMAP.md)
 recorded 101. Eight core and release decisions, seventeen disc items,
-five dark matter items and two gas measurements account for
-the increase. Three disc items and six cosmology items remain open.
+six dark matter items and two gas items account for
+the increase. Three disc items and five cosmology items remain open.
 
 | Active milestone | Checked | Open | Next comparison |
 | --- | ---: | ---: | --- |
 | M6a · magnetic sheet | 8/10 | 2 | Resolve [six failed mean Q checks](../benchmarks/discs/sheet-turbulence/README.md) with longer histories and finer grids, then compare the magnetised series. |
 | M6b · stratified disc | 9/10 | 1 | Compare stratified turbulence and dust scale heights with the published results. |
-| C1 · dark matter | 9/10 | 1 | Resolve the [coarse halo count](../benchmarks/cosmology/nonlinear-clock/softening/histories/matched-objects/RESULTS.md) at the largest softening while keeping the independent clock checks. |
+| C1 · dark matter | 10/10 | 0 | Closed by the owner on 30 December 2026 with one failed halo count on record. |
 | C2 · expanding gas and MHD | 15/18 | 3 | Resolve the shock, extend the [planar flux check](../benchmarks/cosmology/magnetic-expansion/growth/motion/flux/README.md) to general motion and compare a matched box. |
 | C3 · galaxy formation | 0/2 | 2 | Measure [MPI source scaling](galaxy/COSMIC_MPI.md) and, after C2, validate star formation and feedback in resolved haloes across mass resolutions. |
 
@@ -1227,7 +1227,7 @@ The [cosmological galaxy-formation slides (PowerPoint)](slides/cosmological-gala
 
 The companion [code internals slides (PowerPoint)](slides/code-internals.pptx) trace the Rust solvers for gas, magnetic fields and collisionless particles. Benchmark figures illustrate the code paths for mesh motion, field reconstruction, timestepping and MPI exchange. Embedded movies and stills show the 2D Orszag–Tang mesh replay and a prescribed 3D Voronoi deformation.
 
-The existing collisionless merger starts from two assembled galaxies in isolated, non-expanding coordinates. The cosmological target starts from small density fluctuations and follows the growth of haloes and galaxies. C1 is in progress. The C2 operator controls below can run independently. Matched C2 evolution and C3 depend on C1 validation. [Isolated merger setup](galaxy/NBODY_MERGER_100.md#initial-conditions-and-evolution)
+The existing collisionless merger starts from two assembled galaxies in isolated, non-expanding coordinates. The cosmological target starts from small density fluctuations and follows the growth of haloes and galaxies. C1 is closed with one failed halo count on record. The C2 operator controls below can run independently. C3 depends on C2. [Isolated merger setup](galaxy/NBODY_MERGER_100.md#initial-conditions-and-evolution)
 
 ### C1 — Periodic dark-matter cosmology
 
@@ -1251,7 +1251,7 @@ The existing collisionless merger starts from two assembled galaxies in isolated
   trees rebuild at each finest substep. An [opt-in import filter](../benchmarks/cosmology/treepm/distributed/active-imports/RESULTS.md)
   saved 1.09% to 17.97% of particle rows in two simulated eight-rank
   steps. Cluster speedup remains unmeasured. This covers dark matter only.
-- [ ] Verify on the matched 3D cosmological initial conditions.
+- [x] Verify on the matched 3D cosmological initial conditions.
   Require convergence in opening angle, local and coarse time limits,
   PM resolution and softening separately. At a = 1 the
   [spline difference check](../benchmarks/cosmology/nonlinear-clock/softening/RESULTS.md)
@@ -1306,7 +1306,9 @@ The existing collisionless merger starts from two assembled galaxies in isolated
   reproduced six particle snapshots, six clock files and all 110
   holds. [Repeated crossings](../benchmarks/cosmology/nonlinear-clock/softening/histories/repeated-crossings/RESULTS.md)
   also preserved release, a second justified hold and immediate
-  refinement. The 35 versus 42 halo count remains unresolved.
+  refinement. On 30 December 2026 the
+  owner [closed this item](../benchmarks/cosmology/nonlinear-clock/softening/histories/closure.json)
+  with that failed limit on record. No limit changed.
 
 - [x] [Planar 50 Mpc/h demonstration](../benchmarks/cosmology/planar/README.md).
   Six REANA workflows at 64² and 128² passed the registered controls
