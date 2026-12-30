@@ -4,11 +4,12 @@ from decimal import Decimal as D, getcontext
 from itertools import product
 import json
 from math import log2
+from pathlib import Path
 import re
 import sys
 
 # Stage the original table receipt reader next to this file.
-from reduce import measure, records, require
+from reduce import digest, measure, records, require
 
 
 getcontext().prec = 70
@@ -57,8 +58,11 @@ def population(rho, z, metal):
     return cv, evaluate
 
 
-def reference_path(rho, t, z, metal):
+def reference_path(label, n):
     """Integrate dT/dt at fixed volume with no interpolation or trial solves."""
+    t, z = {"cool": (D(400), D(3)), "heat": (D(110), D(60))}[label]
+    rho, metal = D("2e-23"), D("0.002")
+    require(n in (256, 512), "reference resolution")
     cv, evaluate = population(rho, z, metal)
     u, _, _, _, _, seconds = evaluate(t)
     duration = seconds / 10
@@ -77,11 +81,9 @@ def reference_path(rho, t, z, metal):
             temp += h * (k1 + 2 * k2 + 2 * k3 + k4) / 6
         return temp * cv
 
-    coarse = endpoint(256)
-    fine = endpoint(512)
-    relative = abs(coarse / fine - 1)
-    require(relative <= LIMIT, "RK4 reference")
-    return u, duration, fine, fine / cv, relative
+    final = endpoint(n)
+    return dict(case=label, steps=n, u=str(u), duration=str(duration),
+                energy=str(final), kelvin=str(final / cv))
 
 
 def snapshots(rows, nodes):
@@ -109,9 +111,13 @@ def snapshots(rows, nodes):
     return dict(states=len(rows), worst_relative=worst)
 
 
-def histories(data, label, t, z):
+def histories(data, references, label, t, z):
     inputs = (D("2e-23"), D(t), D(z), D("0.002"))
-    u, duration, exact, final_t, reference_change = reference_path(*inputs)
+    coarse, fine = (references[f"{label}-{n}"] for n in (256, 512))
+    require((coarse["u"], coarse["duration"]) == (fine["u"], fine["duration"]), "initial data")
+    u, duration, exact, final_t = (D(fine[k]) for k in ("u", "duration", "energy", "kelvin"))
+    reference_change = abs(D(coarse["energy"]) / exact - 1)
+    require(reference_change <= LIMIT, "RK4 reference")
     levels = []
     for n in (8, 16, 32):
         row, = data(f"zone_carbon_{label}_{n}", "HISTORY")
@@ -136,7 +142,30 @@ def histories(data, label, t, z):
                 rk4_relative_change=float(reference_change), levels=levels)
 
 
-def compare(path):
+def read_references(path, runs):
+    results = {}
+    controls_end = max(job["end"] for job in runs["tests"]
+                       if not job["test"].split("::")[-1].startswith("zone_"))
+    prefix = "om26-ct547-" + runs["build"]["plan"][:10] + "-rk4-"
+    for job in json.loads(Path(path).read_bytes()):
+        record = json.loads(job["progress"])
+        key = f'{record["case"]}-{record["steps"]}'
+        require(key not in results and job["workflow"] == prefix + key + ".1", "reference name")
+        require(job["status"] == "finished" and job["start"] >= controls_end, "reference ordering")
+        require(f'python3 -B measure.py rk4 {record["case"]} {record["steps"]} >' in job["command"],
+                "reference invocation")
+        lines = job["receipt"].splitlines()
+        require(lines[:2] == [digest(Path(name).read_bytes()) + "  " + name
+                              for name in ("measure.py", "reduce.py")], "reference code")
+        require(lines[2] == digest(job["command"].encode()) + "  execute.sh", "reference script")
+        require(lines[4:] == [str(2 << 30), "status 0",
+                              digest(job["progress"].encode()) + "  progress"], "reference proof")
+        results[key] = record
+    require(len(results) == 4, "reference inventory")
+    return results
+
+
+def compare(path, references_path):
     # Re-run all original numerical limits and check the same three tables.
     original = measure(path, **COUNTS)
     require(original["identities"] == {
@@ -177,10 +206,16 @@ def compare(path):
         else:
             require(all(v * offset > 0 for v in (line, cmb, net, inverse)), "thermal signs")
     result["offset_temperature_line_compton_net_inverse_net"] = signs
-    result["cool"] = histories(rows, "cool", 400, 3)
-    result["heat"] = histories(rows, "heat", 110, 60)
+    references = read_references(references_path, json.loads(Path(path).read_bytes()))
+    result["references"] = digest(Path(references_path).read_bytes())
+    result["cool"] = histories(rows, references, "cool", 400, 3)
+    result["heat"] = histories(rows, references, "heat", 110, 60)
     return result
 
 
 if __name__ == "__main__":
-    print(json.dumps(compare(sys.argv[1]), indent=2, sort_keys=True, allow_nan=False))
+    if sys.argv[1] == "rk4":
+        result = reference_path(sys.argv[2], int(sys.argv[3]))
+    else:
+        result = compare(sys.argv[1], sys.argv[2])
+    print(json.dumps(result, indent=2, sort_keys=True, allow_nan=False))
