@@ -24,6 +24,9 @@ pub struct StageLimit {
     pub high: f64,
     /// Sum of twice the thermal conductance over the positive face directions.
     pub conductance: f64,
+    /// Cells with first-order fluxes through all their faces, because the step would
+    /// otherwise have left them without heat.
+    pub repaired: usize,
 }
 
 #[derive(Default)]
@@ -69,6 +72,7 @@ impl StageLimit {
             low,
             high,
             conductance,
+            repaired: 0,
         }
     }
 }

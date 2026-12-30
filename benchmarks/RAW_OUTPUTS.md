@@ -1,7 +1,7 @@
 # Raw outputs outside Git
 
-The roadmap runs since 26 December 2026 wrote 468 raw text and binary
-outputs larger than 100 kB, 1,134 MB in total. They are attached to the
+The roadmap runs since 26 December 2026 wrote 493 raw text and binary
+outputs larger than 100 kB, 1,229 MB in total. They are attached to the
 [release](https://github.com/arm2arm/openmhd-rs-/releases/tag/roadmap-evidence-2026-12-27)
 instead of being stored in Git. Code, result tables, plots, receipts and
 smaller outputs are in the repository.
@@ -37,6 +37,7 @@ pull request does not need them.
 | [`raw-discs-sheet-balance.tar`](https://github.com/arm2arm/openmhd-rs-/releases/download/roadmap-evidence-2026-12-27/raw-discs-sheet-balance.tar) | 27 | 16.7 |
 | [`raw-discs-sheet-cooled.tar`](https://github.com/arm2arm/openmhd-rs-/releases/download/roadmap-evidence-2026-12-27/raw-discs-sheet-cooled.tar) | 30 | 12.6 |
 | [`raw-discs-sheet-onset.tar`](https://github.com/arm2arm/openmhd-rs-/releases/download/roadmap-evidence-2026-12-27/raw-discs-sheet-onset.tar) | 120 | 282.4 |
+| [`raw-discs-sheet-turbulence.tar`](https://github.com/arm2arm/openmhd-rs-/releases/download/roadmap-evidence-2026-12-27/raw-discs-sheet-turbulence.tar) | 12 | 6.5 |
 | [`raw-discs-square-12.tar`](https://github.com/arm2arm/openmhd-rs-/releases/download/roadmap-evidence-2026-12-27/raw-discs-square-12.tar) | 12 | 49.9 |
 | [`raw-discs-square-18.tar`](https://github.com/arm2arm/openmhd-rs-/releases/download/roadmap-evidence-2026-12-27/raw-discs-square-18.tar) | 13 | 89.2 |
 | [`raw-discs-square-6.tar`](https://github.com/arm2arm/openmhd-rs-/releases/download/roadmap-evidence-2026-12-27/raw-discs-square-6.tar) | 12 | 24.3 |

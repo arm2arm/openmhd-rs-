@@ -1,7 +1,8 @@
 //! Step-boundary persistence. The image phase and mesh are functions of
 //! the stored absolute time. Only the same source and executable can resume.
 use super::{
-    CellState3, Config, Disc, Exchange, Gravity, OrbitalShear3, ShearingBox, Snapshot, Transport,
+    CellState3, Config, Disc, Exchange, Floor, Gravity, OrbitalShear3, ShearingBox, Snapshot,
+    Transport,
 };
 use crate::general::{Simulation, checkpoint::executable_fingerprint};
 use mhd_io::{Decoder, Encoder, seal, unseal};
@@ -35,6 +36,10 @@ impl ShearingBox {
             Gravity::Stratified { g, nu } => {
                 w.usize(3);
                 w.floats(&[g, nu, s.exchange.wall]);
+                let floor = s.floor.map_or([0.; 2], |f| [f.density, f.temperature]);
+                w.floats(&floor);
+                w.floats(&s.exchange.lifted);
+                w.floats(&[s.exchange.lift_energy, s.exchange.moved]);
             }
         }
         w.float(s.disc.beta.unwrap_or(0.));
@@ -93,7 +98,7 @@ impl ShearingBox {
             vertical_speed,
             mean: r.floats()?,
         };
-        let mut wall = 0.;
+        let (mut wall, mut floor, mut lifted, mut lift) = (0., None, [0.; 5], [0.; 2]);
         let gravity = match r.usize()? {
             0 => Gravity::None,
             1 => Gravity::Sheet(r.float()?),
@@ -101,6 +106,13 @@ impl ShearingBox {
             3 => {
                 let [g, nu, impulse] = r.floats()?;
                 wall = impulse;
+                let [density, temperature] = r.floats()?;
+                floor = (density > 0.).then_some(Floor {
+                    density,
+                    temperature,
+                });
+                lifted = r.floats()?;
+                lift = r.floats()?;
                 Gravity::Stratified { g, nu }
             }
             _ => return Err("unknown disc gravity".into()),
@@ -122,6 +134,9 @@ impl ShearingBox {
         let initial = r.floats()?;
         let mut exchange = Exchange {
             wall,
+            lifted,
+            lift_energy: lift[0],
+            moved: lift[1],
             seam: r.floats()?,
             orbit: r.floats()?,
             gravity: r.floats()?,
@@ -163,6 +178,7 @@ impl ShearingBox {
             config,
             disc,
             transport,
+            floor,
             initial_potential,
             time,
             state,

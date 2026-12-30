@@ -1,0 +1,37 @@
+Wed Dec 30 00:56:58 UTC 2026
+78791fe8cbe2d73413bd115c3cfbe99fbd229ef3cbbd9d440d7ee6cd085fcfcc  disc
+
+running 1 test
+test models::graded::readiness::frame::forced_thermal ... REFINED sha256 4fc4134b674218b8bc9667b62cac61ce482fc4263c7b739bcdb4cfa841db5e2f
+CARRIED 306 myr 0.0000 cells 705750 with_field 313866 energy_J 6.25283742e43 toroidal 0.991776 peak_uG 1.012184e-1 ratio 2.4329e-4 strong 0.0000e0 gradient_l1 7.1160e-2 face_l1 6.9894e-2 failed 0 linear 0 high 1.9222e-3 0.0000e0 0.0000e0 wide 4.3912e-18 mass_change 0.00e0 seconds 1
+PASS 306 true
+WORK 306 0.00000000e0
+GROWTH 306 0.0000e0
+CARRIED 310 myr 1.3321 cells 714787 with_field 390460 energy_J 6.40386553e43 toroidal 0.989930 peak_uG 1.049086e-1 ratio 1.5360e-3 strong 0.0000e0 gradient_l1 6.7826e-2 face_l1 6.6839e-2 failed 0 linear 0 high 1.3890e-3 3.1664e-6 1.0262e-10 wide 1.6366e-16 mass_change 2.22e-16 seconds 188
+PASS 310 true
+WORK 310 -1.99147726e42
+GROWTH 310 1.2163e-4
+CARRIED 314 myr 2.4899 cells 726367 with_field 403969 energy_J 6.62846187e43 toroidal 0.984140 peak_uG 1.420394e-1 ratio 2.1418e-3 strong 0.0000e0 gradient_l1 6.7739e-2 face_l1 6.6851e-2 failed 0 linear 0 high 1.9772e-3 1.9698e-5 5.8420e-9 wide 4.8192e-16 mass_change -4.44e-16 seconds 339
+PASS 314 true
+WORK 314 -4.32087109e42
+GROWTH 314 3.3083e-4
+CARRIED 318 myr 3.4254 cells 738043 with_field 416100 energy_J 6.88909321e43 toroidal 0.977968 peak_uG 1.777902e-1 ratio 3.2105e-3 strong 0.0000e0 gradient_l1 6.7736e-2 face_l1 6.6928e-2 failed 0 linear 0 high 2.7408e-3 5.7742e-5 4.5676e-8 wide 1.4793e-15 mass_change -4.44e-16 seconds 449
+PASS 318 true
+WORK 318 -7.02534787e42
+GROWTH 318 5.5865e-4
+CARRIED 322 myr 4.2918 cells 749619 with_field 427939 energy_J 7.18520631e43 toroidal 0.971857 peak_uG 2.167104e-1 ratio 5.4752e-3 strong 0.0000e0 gradient_l1 6.8069e-2 face_l1 6.7346e-2 failed 0 linear 0 high 3.6513e-3 1.2094e-4 2.1706e-7 wide 4.9124e-15 mass_change -3.33e-16 seconds 545
+PASS 322 true
+WORK 322 -1.03610982e43
+GROWTH 322 8.3505e-4
+CARRIED 326 myr 5.0000 cells 760713 with_field 439302 energy_J 7.48230598e43 toroidal 0.966899 peak_uG 2.374140e-1 ratio 1.2132e-2 strong 0.0000e0 gradient_l1 6.8837e-2 face_l1 6.8171e-2 failed 0 linear 0 high 4.4252e-3 2.0675e-4 5.5437e-7 wide 1.3048e-14 mass_change -1.44e-15 seconds 625
+PASS 326 true
+WORK 326 -1.37600215e43
+GROWTH 326 1.3643e-3
+LAYER with cells 760713 gas 3.56360739e-1 height_kpc 1.965731e-1 radial_rms 1.122339e1 around 1.73919573e2 vertical_rms 1.692205e1 thermal_J 9.97297298e48 kinetic_J 1.11886129e50 bodies 4.32236233e1
+LAYER without cells 760684 gas 3.56363877e-1 height_kpc 1.965727e-1 radial_rms 1.122374e1 around 1.73919096e2 vertical_rms 1.692308e1 thermal_J 9.97316973e48 kinetic_J 1.11886926e50 bodies 4.32236201e1
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 84 filtered out; finished in 636.24s
+
+COMPLETE 0
+Wed Dec 30 01:07:35 UTC 2026

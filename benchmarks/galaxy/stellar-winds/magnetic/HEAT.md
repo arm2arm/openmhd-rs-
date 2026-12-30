@@ -57,7 +57,7 @@ not a loss. The mean error of the entropy, which should not change, is larger wi
 
 With the force alone the gas behind the shock gets energy from nowhere, and more of it with smaller cells. The conserved energy
 prevents that. **But the errors with heat do not converge either:** those of the pressure and the field stop falling at about 2 to 4%. Later runs found the reason:
-[the force is unstable in strong fields](SHOCK.md), also without a shock. Neither scheme should be used there.
+[the force is unstable in strong fields](SHOCK.md), also without a shock. Neither scheme should be used there without [damping](DAMPING.md).
 
 ## Runs
 

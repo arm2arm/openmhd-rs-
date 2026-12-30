@@ -280,6 +280,7 @@ fn stage_limits_match_uniform_rates() {
                 low: 2.,
                 high: 2.,
                 conductance,
+                repaired: 0,
             }))
         );
     }
@@ -810,4 +811,47 @@ fn trace_contact_restart_on_sliding_faces() {
     reset.step_contact_with_work(DT).unwrap();
     sim.step_contact(DT).unwrap();
     assert_eq!(sim.checkpoint().unwrap(), reset.checkpoint().unwrap());
+}
+
+/// The fastest column of a sheet has almost no heat and runs into slower and warmer gas,
+/// as in a turbulent disc. The other numbers are rolled ones.
+fn cold_jet() -> ShearingBox {
+    let density = [0.95, 0.9, 0.45, 1.65, 1.8, 0.4, 1.3, 0.9];
+    let pressure = [0.35, 2.25, 0.45, 1e-5, 0.9, 2.3, 2.15, 1.8];
+    let speed = [3.2, 2.25, 3.05, 4., 3.2, 3.35, 1.6, 2.9];
+    ShearingBox::new_disc(config(), disc(), |[x, _, _]| {
+        let i = (x + 4.) as usize;
+        Initial {
+            pressure: pressure[i],
+            peculiar: [speed[i], 0., 0.],
+            ..gas(density[i])
+        }
+    })
+    .unwrap()
+}
+
+#[test]
+fn first_order_faces_keep_a_cold_cell_warm() {
+    let sim = cold_jet();
+    let cold: Vec<_> = (0..64).filter(|i| i % 8 == 3).collect();
+    // A shorter step does not help: the reconstructed fluxes take the heat at a rate that
+    // does not depend on what is left of it.
+    for part in 0..12 {
+        let dt = 1. / 32. / f64::from(1 << part);
+        let mut lost = Vec::new();
+        let kind = AverageFlux::TraceContact;
+        let failed = sim.clone().attempt(dt, kind, &[], &mut lost, None, None);
+        assert!(failed.unwrap_err().contains("positive density"), "{dt}");
+        assert_eq!(lost, cold);
+
+        let (mut next, mut limits) = (sim.clone(), [None; 3]);
+        next.step_trace_contact_with_limits(dt, &mut limits)
+            .unwrap();
+        assert!(limits.iter().all(|s| s.unwrap().repaired == cold.len()));
+        assert!(next.primitives().unwrap()[3].pressure > 1e-5);
+        // What a cell gets, another one loses.
+        let budget = next.diagnostics().unwrap().budget;
+        assert!(budget.iter().all(|x| x.abs() < 1e-11), "{budget:?}");
+        assert_eq!(next.snapshot().time, dt);
+    }
 }

@@ -1089,8 +1089,13 @@ Validation outline. Its gates are frozen before runs:
   where it ends. The gas contracted into one ring, 10 times as dense as
   the mean for γ = 2 and 16 times for γ = 5/3. It is only 4 to 6 cells
   wide, and stored energy still paid for the cooling. An axisymmetric
-  start gives no turbulence. The [runs from random seeds](../benchmarks/discs/sheet-turbulence/PROTOCOL.md)
-  through Ωt = 600 are under way.
+  start gives no turbulence. The [runs from random motions](../benchmarks/discs/sheet-turbulence/README.md)
+  do. In all twelve, for both γ and cooling times of 10 to 50/Ω, α stays
+  within 4.4% of the energy balance over Ωt = 200 to 600, and the budget
+  closes within 2.5%. The mean Q failed 6 of its 15 checks: it is 2.5 to 2.6
+  at Ωτ = 10, where the paper has 2, and one window is too short for the
+  slow drift of Q at Ωτ = 50. A [longer study](../benchmarks/discs/sheet-turbulence/LONG.md)
+  with four starts per cooling time and a finer grid is under way.
   At γ = 2 stored energy supplied
   about 65% of late cooling in the unshifted leading wave.
 
@@ -1150,6 +1155,8 @@ Validation outline. Its gates are frozen before runs:
   the inferred flux coefficient reversed sign in all 21 selected
   bins at both resolutions, as predicted. This short drag test
   leaves the turbulent dust comparison and paper II open.
+  [Registered gas runs](../benchmarks/discs/layer-turbulence/PROTOCOL.md) in
+  the paper's box, with its start, grids and least density, are under way.
 
 **Gate (frozen before runs):** the drag, vertical-equilibrium and Poisson checks pass their registered tolerances, and then the 3D results are compared quantitatively with the target papers.
 

@@ -10,10 +10,12 @@
 //! the field and the mesh of that time. The field moves with the velocity in between,
 //! which makes this a leapfrog for magnetic waves.
 //!
+//! In strong fields this is unstable, see [`super::damp`].
+//!
 //! This is for weak fields. The Riemann solver of the gas does not know the field, so
 //! there is no dissipation in magnetic shocks beyond that of the gas.
 
-use super::{Carried, Fits};
+use super::{Carried, Fits, damp::Signs};
 use crate::{
     gas::Gas,
     vector::{Vec3, add, dot, scale, shift, sub},
@@ -26,21 +28,26 @@ pub(crate) struct Pushes {
     pub forces: Vec<Vec3>,
     /// The field at every face.
     pub field: Vec<Vec3>,
+    /// Momentum through a unit of every face from left to right in a unit of time.
+    pub stress: Vec<Vec3>,
+    /// Change of the potential of every cell in a unit of time by damping, or nothing.
+    pub seep: Vec<Vec3>,
     pub courant: f64,
+    pub signs: Signs,
 }
 
 /// Momentum through a face from left to right for each unit of area and time.
-pub(super) fn stress(b: Vec3, normal: Vec3) -> Vec3 {
+fn stress(b: Vec3, normal: Vec3) -> Vec3 {
     shift(scale(0.5 * dot(b, b), normal), -dot(b, normal), b)
 }
 
-/// The force on every cell from the field at each face, seen from the left cell.
-fn forces(gas: &Gas, field: &[Vec3]) -> Vec<Vec3> {
+/// The force on every cell from the momentum through each face.
+fn forces(gas: &Gas, stress: &[Vec3]) -> Vec<Vec3> {
     let through: Vec<_> = (0..gas.mesh.faces.len())
         .into_par_iter()
         .map(|index| {
             let face = &gas.mesh.faces[index];
-            scale(face.area, stress(field[index], face.normal))
+            scale(face.area, stress[index])
         })
         .collect();
     (0..gas.len())
@@ -72,7 +79,10 @@ impl Carried {
             scale(0.5, add(left.unwrap_or(none), right.unwrap_or(none)))
         };
         let field: Vec<_> = gas.mesh.faces.par_iter().map(field).collect();
-        let forces = forces(gas, &field);
+        let faces = gas.mesh.faces.par_iter().zip(&field);
+        let mut stress: Vec<_> = faces.map(|(face, b)| stress(*b, face.normal)).collect();
+        let seep = self.damp(gas, fits, &field, &mut stress);
+        let forces = forces(gas, &stress);
         let courant = (0..gas.len())
             .into_par_iter()
             .filter_map(|cell| {
@@ -85,7 +95,10 @@ impl Carried {
         Pushes {
             forces,
             field,
+            stress,
+            seep,
             courant,
+            signs: Self::signs(gas, fits),
         }
     }
 
