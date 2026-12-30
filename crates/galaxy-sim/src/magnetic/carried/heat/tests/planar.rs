@@ -339,6 +339,43 @@ fn two_spacings() {
     trajectory(Some(&model), None, None, true);
 }
 
+fn probe_mode() -> (&'static str, bool) {
+    match std::env::var("PROBE").unwrap().as_str() {
+        "native" => ("original", false),
+        "area" => ("live-area", false),
+        "margin" => ("live-margin", false),
+        "area-split" => ("live-area", true),
+        "margin-split" => ("live-margin", true),
+        _ => panic!("unregistered integral observer"),
+    }
+}
+
+#[test]
+#[ignore = "one independent restart identity control per probe"]
+fn integral_identity() {
+    let (model, feed) = probe_mode();
+    let [plain, traced] = [false, true].map(|measure| {
+        let mut s = start(11, true, "original");
+        let capture = Observer::begin(model, behind(1., 0.6, 0.));
+        capture.interval(feed);
+        if measure {
+            capture.integrals();
+        }
+        s.step(0.6).unwrap();
+        hashes(&s, if measure { "TRACED" } else { "PLAIN" });
+        s.to_bytes()
+    });
+    assert!(plain == traced);
+}
+
+#[test]
+#[ignore = "one read-only moving-face reference on an archived gas history"]
+fn integrated() {
+    let (model, feed) = probe_mode();
+    let observer = (model != "original").then_some(model);
+    trajectory(observer, None, Some(Observer::integrals), feed);
+}
+
 fn evolve(observer: Option<&str>, refinement: Option<u32>, audit: Option<fn(&Observer)>) {
     trajectory(observer, refinement, audit, false);
 }
@@ -384,6 +421,11 @@ fn trajectory(
             "LEVEL {factor} {:.16e} {}",
             s.settings.courant, s.settings.gas_steps
         );
+    }
+    if refinement.is_none()
+        && let Some(measure) = audit
+    {
+        measure(&capture);
     }
     let mut previous = 0.;
     let mut minima = [f64::INFINITY; 2];
@@ -433,14 +475,7 @@ fn trajectory(
 #[ignore = "one ordinary outer interval of the quiet regression tile"]
 fn interval() {
     let mode = std::env::var("PROBE").unwrap();
-    let (model, feed) = match mode.as_str() {
-        "native" => ("original", false),
-        "area" => ("live-area", false),
-        "margin" => ("live-margin", false),
-        "area-split" => ("live-area", true),
-        "margin-split" => ("live-margin", true),
-        _ => panic!("unregistered interval"),
-    };
+    let (model, feed) = probe_mode();
     let seed = 104729;
     let jump = behind(1., 0.6, 0.);
     let [r, p, speed] = jump;

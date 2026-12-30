@@ -53,7 +53,7 @@ pub(crate) fn integrate(polygon: &[Vec3], unit: Vec3) -> Patch {
 }
 
 /// At t = 0 also split the far velocity discontinuity at the box seam.
-fn slice(ring: &[Vec3], normal: Vec3, x: f64, travel: f64) -> [Patch; 3] {
+pub(crate) fn slice(ring: &[Vec3], normal: Vec3, x: f64, travel: f64) -> [Patch; 3] {
     let center = (x - 3.).abs() < 1.5;
     assert!(center || travel == 0.);
     let pos = |v: Vec3| {
@@ -72,6 +72,37 @@ fn slice(ring: &[Vec3], normal: Vec3, x: f64, travel: f64) -> [Patch; 3] {
     let right = clip(ring, |v| travel - pos(v));
     let middle = clip(&clip(ring, |v| -travel - pos(v)), |v| pos(v) - travel);
     [left, middle, right].map(|p| integrate(&p, normal))
+}
+
+/// Independent intermediate geometry for the integral observer. Unlike
+/// polygons(), this uses no endpoint mesh and also visits lower neighbours.
+pub(crate) fn periodic_sides(
+    sites: &[Vec3],
+    domain: Domain,
+    ids: &[usize],
+    mut visit: impl FnMut(usize, usize, Vec3, &[Vec3]),
+) {
+    let search = Search::new(sites);
+    let mut body = Polyhedron::default();
+    let mut queue = BinaryHeap::new();
+    let mut out = Block::default();
+    let mut ring = Vec::new();
+    for &i in ids {
+        out.shapes.clear();
+        out.faces.clear();
+        build_cell(i, sites, domain, &search, &mut body, &mut queue, &mut out).unwrap();
+        for &(other, offset, first, last) in &body.sides {
+            assert_ne!(other, WALL);
+            assert_ne!(other as usize, i);
+            ring.clear();
+            ring.extend(
+                body.loops[first as usize..last as usize]
+                    .iter()
+                    .map(|&ix| body.vertices[ix as usize]),
+            );
+            visit(i, other as usize, offset, &ring);
+        }
+    }
 }
 
 /// Visit raw polygons of the requested owners without supplying a shock model.
