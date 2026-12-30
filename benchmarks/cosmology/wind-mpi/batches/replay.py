@@ -25,11 +25,11 @@ def controls():
     ]})
 
 
-def recover(files):
+def recover(files, records=RECORDS):
     # Store only changed columns. Rebuild the precise input to the original
     # case.py packer. receipts() verifies the MPI job's output and raw-file
     # digests independently, including the two-rank pack used for resumption.
-    wall = json.loads((RECORDS / "wall.json").read_bytes())
+    wall = json.loads((records / "wall.json").read_bytes())
     require(set(wall) == set(files), "elapsed cases")
     packed = {}
     for key, before in files.items():
