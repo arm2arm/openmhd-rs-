@@ -33,7 +33,9 @@ pub(super) struct WaveRates {
 pub struct OwnedStep3 {
     pub report: StepReport3,
     pub predictor: PredictorState3,
-    pub faces: BTreeMap<FaceKey3, super::ledger::HeunFaceExchange3>,
+    /// Exposure queries are local to the incident union. Use the lower-ID
+    /// owner for reductions that count each global face only once.
+    pub ledger: super::ledger::HeunFaceLedger3,
 }
 
 struct Accepted {
@@ -51,6 +53,7 @@ struct Accepted {
 struct Path {
     identity: [u8; 32],
     base: GeneratorPath3,
+    parent: GeometryEpoch3,
     velocity: BTreeMap<CellId, Vec3>,
     model: Model3,
     initial: Conservative,
@@ -344,6 +347,7 @@ impl OwnedWave3 {
         let path = Arc::new(Path {
             identity,
             base: GeneratorPath3::new(reference.geometry()),
+            parent: reference.geometry().epoch(),
             velocity: reference.velocity.clone(),
             model: reference.model,
             initial: reference.initial_totals,
@@ -570,6 +574,14 @@ impl OwnedWave3 {
         self.last_trial = trial;
         let interval = self.path.clock.interval(self.path.knots[old.step], next)?;
         let dt = interval.step_arg;
+        if !dt.is_finite()
+            || dt <= 0.
+            || !interval.end.time_arg.is_finite()
+            || interval.end.time_arg <= self.time()
+            || interval.begin.time_arg.to_bits() != self.time().to_bits()
+        {
+            return Err("invalid wave interval".into());
+        }
         if dt > old.rates.limit {
             return Err("wave old CFL exceeded".into());
         }
@@ -694,7 +706,13 @@ impl OwnedWave3 {
                 origin: op,
                 gauge_offset: gauge,
             },
-            faces,
+            ledger: super::ledger::HeunFaceLedger3::incident(
+                [g.epoch(), new.epoch()],
+                faces,
+                self.path.clock,
+                interval,
+                self.path.parent,
+            )?,
         };
         cut.vote(accept(&result, &corrected.state))?;
         self.accepted = Accepted {

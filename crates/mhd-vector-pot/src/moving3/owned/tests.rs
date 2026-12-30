@@ -242,9 +242,15 @@ fn compare(
                 .is_ok()
         })
     });
-    assert!(step.faces.keys().eq(wanted));
-    assert!(step.faces.keys().eq(step.report.corrector.exchanges.keys()));
-    for (key, row) in &step.faces {
+    assert_eq!(step.ledger.interval(), expected.ledger.interval());
+    assert!(step.ledger.faces().keys().eq(wanted));
+    assert!(
+        step.ledger
+            .faces()
+            .keys()
+            .eq(step.report.corrector.exchanges.keys())
+    );
+    for (key, row) in step.ledger.faces() {
         assert_eq!(
             format!("{row:?}"),
             format!("{:?}", expected.ledger.faces()[key])
