@@ -98,7 +98,9 @@ Serial continuation reproduced checkpoint bytes after the next step.
 Changing table policy or removing the table failed. In-process peers
 preserved the source budgets across a two-to-three-owner restart.
 An unsupported cell on one owner rejected activation for all three.
-These distributed code checks do not exercise an MPI runtime.
+Those checks used in-process peers. The [MPICH follow-up](mpi/README.md)
+compares four-rank evolution with restarts from two writers in the
+same physical regime at 16³, including collective rejection and recovery.
 
 A trial expanding below 100 K preserved gravity and checkpoint bytes.
 An independent dense, pristine trial formed 64 stellar particles in

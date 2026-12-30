@@ -1,0 +1,248 @@
+{
+  "cases": 19,
+  "cool": {
+    "advance_ratio": 0.9785856877174252,
+    "checkpoint": {
+      "dark": "af389dd7cb8f2ca01e9e7a983b4c9bedf7a4fff23796a8be13e5286eac88343e",
+      "gas": "8fc74f056131dba39641e3992e249ede2231b99269363a44790039a7d108a196",
+      "header": "878c616ed6b5fb701df7979caebc21ac03a20074c399b5b4bdad2d05aae4ea9f",
+      "length": 691200,
+      "sha256": "8780d96d504f371d6b48a9d1754af64f00bd3c5f7417e0d5564f8c9dafaa3d8b",
+      "threshold": 2.8673598055104375e-22
+    },
+    "direct": {
+      "mass_error": 0.0,
+      "thermal_error": 4.4386888979999107e-172
+    },
+    "direct_transfer_j_kg": 1.7929884988094537e-165,
+    "elapsed_s": 88700290848950.8,
+    "final_u_j_kg": 4008973.995039451,
+    "line": {
+      "mass_error": 0.0,
+      "thermal_error": 1.2046280757133808e-13
+    },
+    "relative_8": {
+      "density": 1.333377852574813e-13,
+      "energy": 1.2390088954816747e-13,
+      "seconds": 0.0,
+      "transfer": 8.659739592076221e-14
+    },
+    "signed_scaled_energy_effect": 0.0013636706339549374,
+    "transfer_j_kg": 5494.917915941277
+  },
+  "costs": {
+    "cool-direct": {
+      "advance_s": 0.679837849,
+      "launcher_s": 0.977609517001838,
+      "model_s": 4.4e-07,
+      "peak_bytes": 30920704,
+      "ranks": 4,
+      "setup_s": 0.219284397,
+      "write_s": 0.008460247
+    },
+    "cool-half": {
+      "advance_s": 0.644675515,
+      "launcher_s": 1.3100653950023116,
+      "model_s": 0.122186144,
+      "peak_bytes": 44965888,
+      "ranks": 2,
+      "setup_s": 0.446178945,
+      "write_s": 0.025770412
+    },
+    "cool-line": {
+      "advance_s": 0.6652795890000001,
+      "launcher_s": 1.1101293789979536,
+      "model_s": 0.13177653,
+      "peak_bytes": 41025536,
+      "ranks": 4,
+      "setup_s": 0.239569808,
+      "write_s": 0.01098191
+    },
+    "cool-resume": {
+      "advance_s": 0.32983310200000004,
+      "launcher_s": 0.7470900920015993,
+      "model_s": 0.121621822,
+      "peak_bytes": 39952384,
+      "ranks": 4,
+      "setup_s": 0.219247273,
+      "write_s": 0.008104775
+    },
+    "heat-direct": {
+      "advance_s": 0.660917781,
+      "launcher_s": 0.9607373219987494,
+      "model_s": 3.7e-07,
+      "peak_bytes": 32587776,
+      "ranks": 4,
+      "setup_s": 0.220420334,
+      "write_s": 0.008346236
+    },
+    "heat-half": {
+      "advance_s": 0.655967337,
+      "launcher_s": 1.2938384500012035,
+      "model_s": 0.12098046,
+      "peak_bytes": 46370816,
+      "ranks": 2,
+      "setup_s": 0.439696681,
+      "write_s": 0.008455417
+    },
+    "heat-line": {
+      "advance_s": 0.657547557,
+      "launcher_s": 1.0784100710006896,
+      "model_s": 0.124149341,
+      "peak_bytes": 40468480,
+      "ranks": 4,
+      "setup_s": 0.222470439,
+      "write_s": 0.007574162
+    },
+    "heat-resume": {
+      "advance_s": 0.327678658,
+      "launcher_s": 0.7489801550036645,
+      "model_s": 0.122251197,
+      "peak_bytes": 42799104,
+      "ranks": 4,
+      "setup_s": 0.220818684,
+      "write_s": 0.007437158
+    },
+    "marker": {
+      "advance_s": 0.0,
+      "launcher_s": 0.6243045160008478,
+      "model_s": 0.121356855,
+      "peak_bytes": 40939520,
+      "ranks": 2,
+      "setup_s": 0.427877597,
+      "write_s": 0.008463013
+    },
+    "pristine-direct": {
+      "advance_s": 0.8204823669999999,
+      "launcher_s": 1.1260982289968524,
+      "model_s": 5.4e-07,
+      "peak_bytes": 30560256,
+      "ranks": 4,
+      "setup_s": 0.221889801,
+      "write_s": 0.009279122
+    },
+    "pristine-line": {
+      "advance_s": 0.819676907,
+      "launcher_s": 1.3008104109976557,
+      "model_s": 0.121952242,
+      "peak_bytes": 41713664,
+      "ranks": 4,
+      "setup_s": 0.223157785,
+      "write_s": 0.066015856
+    },
+    "read-damage": {
+      "advance_s": 0.0,
+      "launcher_s": 0.4220488229984767,
+      "model_s": 0.122839131,
+      "peak_bytes": 40144896,
+      "ranks": 4,
+      "setup_s": 0.223493609,
+      "write_s": 0.00722566
+    },
+    "read-direct": {
+      "advance_s": 0.0,
+      "launcher_s": 0.41972544800228206,
+      "model_s": 0.122344205,
+      "peak_bytes": 37634048,
+      "ranks": 4,
+      "setup_s": 0.220665688,
+      "write_s": 0.008448514
+    },
+    "read-live": {
+      "advance_s": 0.0,
+      "launcher_s": 0.5439606789950631,
+      "model_s": 0.121633982,
+      "peak_bytes": 37388288,
+      "ranks": 4,
+      "setup_s": 0.345896759,
+      "write_s": 0.009694656
+    },
+    "read-policy": {
+      "advance_s": 0.0,
+      "launcher_s": 0.5427252699955716,
+      "model_s": 0.121723259,
+      "peak_bytes": 37453824,
+      "ranks": 4,
+      "setup_s": 0.345548752,
+      "write_s": 0.007169069
+    },
+    "read-table": {
+      "advance_s": 0.0,
+      "launcher_s": 0.5464943019978818,
+      "model_s": 0.121116593,
+      "peak_bytes": 37588992,
+      "ranks": 4,
+      "setup_s": 0.343800282,
+      "write_s": 0.011955171
+    },
+    "start-owner": {
+      "advance_s": 0.0,
+      "launcher_s": 0.4248362829966936,
+      "model_s": 0.12273499,
+      "peak_bytes": 37773312,
+      "ranks": 4,
+      "setup_s": 0.226519242,
+      "write_s": 0.006456611
+    },
+    "start-policy": {
+      "advance_s": 0.0,
+      "launcher_s": 0.539904530000058,
+      "model_s": 0.122539707,
+      "peak_bytes": 45027328,
+      "ranks": 4,
+      "setup_s": 0.343973493,
+      "write_s": 0.007358642
+    },
+    "start-table": {
+      "advance_s": 0.0,
+      "launcher_s": 0.539910380000947,
+      "model_s": 0.121604227,
+      "peak_bytes": 43298816,
+      "ranks": 4,
+      "setup_s": 0.34081563,
+      "write_s": 0.007449182
+    }
+  },
+  "heat": {
+    "advance_ratio": 0.9949006909832254,
+    "checkpoint": {
+      "dark": "5de79de9340d7dc6016887c679ee4fbfecbcb4ba0545bcf20d23a7543285b2a1",
+      "gas": "a37c265c96218a6075d8199e6a395090b43f2050b24529fb844c0cf519bd0452",
+      "header": "a7451875681f930bf148191409a80965654b743c402de586665fbe3904a67e14",
+      "length": 691200,
+      "sha256": "066627d8a310fe5cc1dced1d688f5bae6b2cfe7d15f651e1de9212ad5028739e",
+      "threshold": 2.8673598055104375e-22
+    },
+    "direct": {
+      "mass_error": 0.0,
+      "thermal_error": 0.0
+    },
+    "direct_transfer_j_kg": 0.0,
+    "elapsed_s": 12127571600048.889,
+    "final_u_j_kg": 1105962.995099396,
+    "line": {
+      "mass_error": 0.0,
+      "thermal_error": 1.2986022178787807e-13
+    },
+    "relative_8": {
+      "density": 1.326716514427062e-13,
+      "energy": 1.438849039914203e-13,
+      "seconds": 0.0,
+      "transfer": 8.260059303211165e-14
+    },
+    "signed_scaled_energy_effect": -0.0018022994567784456,
+    "transfer_j_kg": -1997.1230190358351
+  },
+  "launcher_rank_seconds": 54.57430028595263,
+  "max_peak_bytes_per_rank": 46370816,
+  "pristine": {
+    "cooled": 1.619991010757804e-06,
+    "dark_rows": "9a2d937f1d7a0feefd11009989bab261c190da24bed71bb5d7f882346f93b892",
+    "gas_rows": "e7966ddd467ab59da6d3794b8ecebd82150ac9f8b009f5e1037baeaa38639d95",
+    "mass_error": 0.0,
+    "thermal_error": 1.1824872230811275e-13
+  },
+  "runs": "46b8763825ab95f1c478666530aae3e80da6d1d0b968cec44aa2eaa95afba084",
+  "serial": "9179229e3b0084734f834be88268d9aa16ed6e708a623e5df58744f220858bf2",
+  "source": "90808c1e035ae0a856d76f43d9f4c1f26003e3b0"
+}
