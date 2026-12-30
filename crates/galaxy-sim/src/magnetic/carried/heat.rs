@@ -103,41 +103,43 @@ impl Carried {
             shift(q.velocity(), -0.5 * time / q.mass, pushes.forces[cell])
         };
         let through = divided::faces(gas, |index| {
-                let (face, b) = (&gas.mesh.faces[index], pushes.field[index]);
-                if face.right == WALL {
-                    return [0.0];
-                }
-                let (left, right) = (face.left as usize, face.right as usize);
-                let slip = slips.get(index).map_or(0.0, |&slip| {
-                    let giver = if slip > 0.0 { right } else { left };
-                    let b = fits[giver].as_ref().map_or([0.0; 3], |f| f.field([0.0; 3]));
-                    0.5 * slip * dot(b, b)
-                });
-                if b == [0.0; 3] {
-                    return [-slip];
-                }
-                let at = |cell: usize, from_site: Vec3| {
-                    let offset = sub(from_site, gas.mesh.shapes[cell].center);
-                    add(velocity(cell), turns[cell].map(|row| dot(row, offset)))
-                };
-                let v = scale(
-                    0.5,
-                    add(
-                        at(left, face.from_left),
-                        at(right, sub(face.from_left, face.offset)),
-                    ),
-                );
-                let past = dot(sub(v, face_velocity(face, sites)), face.normal);
-                let power = dot(pushes.stress[index], v) + 0.5 * dot(b, b) * past;
-                [time * face.area * power - slip]
-            }).into_flattened();
+            let (face, b) = (&gas.mesh.faces[index], pushes.field[index]);
+            if face.right == WALL {
+                return [0.0];
+            }
+            let (left, right) = (face.left as usize, face.right as usize);
+            let slip = slips.get(index).map_or(0.0, |&slip| {
+                let giver = if slip > 0.0 { right } else { left };
+                let b = fits[giver].as_ref().map_or([0.0; 3], |f| f.field([0.0; 3]));
+                0.5 * slip * dot(b, b)
+            });
+            if b == [0.0; 3] {
+                return [-slip];
+            }
+            let at = |cell: usize, from_site: Vec3| {
+                let offset = sub(from_site, gas.mesh.shapes[cell].center);
+                add(velocity(cell), turns[cell].map(|row| dot(row, offset)))
+            };
+            let v = scale(
+                0.5,
+                add(
+                    at(left, face.from_left),
+                    at(right, sub(face.from_left, face.offset)),
+                ),
+            );
+            let past = dot(sub(v, face_velocity(face, sites)), face.normal);
+            let power = dot(pushes.stress[index], v) + 0.5 * dot(b, b) * past;
+            [time * face.area * power - slip]
+        })
+        .into_flattened();
         gas.rows(|cell| {
-                let faces = gas.mesh.faces_of(cell).iter();
-                [faces.fold(-work[cell], |sum, &index| {
-                    let left = gas.mesh.faces[index as usize].left as usize == cell;
-                    sum + if left { -1.0 } else { 1.0 } * through[index as usize]
-                })]
-            }).into_flattened()
+            let faces = gas.mesh.faces_of(cell).iter();
+            [faces.fold(-work[cell], |sum, &index| {
+                let left = gas.mesh.faces[index as usize].left as usize == cell;
+                sum + if left { -1.0 } else { 1.0 } * through[index as usize]
+            })]
+        })
+        .into_flattened()
     }
 
     /// Adds the energy gained by every cell when the scale factor of the box grew by
@@ -154,7 +156,9 @@ impl Carried {
             gain
         });
         let gains: Vec<f64> = gains.collect();
-        let [total] = divided::totals(gas,[0.0],|[n]| [gains[gas.own()].iter().fold(n,|sum,g|sum+g)]);
+        let [total] = divided::totals(gas, [0.0], |[n]| {
+            [gains[gas.own()].iter().fold(n, |sum, g| sum + g)]
+        });
         self.grown += total;
     }
 
@@ -184,12 +188,16 @@ impl Carried {
         }
         let floor = gas.floor;
         let own = gas.own();
-        let cells = gas.cells[own.clone()].par_iter_mut().zip(&lost[own.clone()]);
+        let cells = gas.cells[own.clone()]
+            .par_iter_mut()
+            .zip(&lost[own.clone()]);
         cells
             .filter(|(_, lost)| **lost != 0.0)
             .for_each(|(cell, lost)| warm(cell, *lost, floor));
-        let [given,taken] = divided::totals(gas,[0.0;2], |start| {
-            lost[own].iter().fold(start,|[give,take],x| [give+x.max(0.),take+(-x).max(0.)])
+        let [given, taken] = divided::totals(gas, [0.0; 2], |start| {
+            lost[own].iter().fold(start, |[give, take], x| {
+                [give + x.max(0.), take + (-x).max(0.)]
+            })
         });
         heat.given += given;
         heat.taken += taken;
@@ -210,10 +218,14 @@ fn spread(gas: &Gas, all: &[f64]) -> Vec<f64> {
     let mass = |cell: usize| gas.cells[cell].mass;
     // Each owner computes the shares on its complete face list. The next
     // ring uses the newly exchanged shares, including those across ranks.
-    let parts = gas.rows(|cell| [match all[cell] {
-            0.0 => 0.0,
-            x => x / near(cell).fold(mass(cell), |sum, other| sum + mass(other)),
-        }]).into_flattened();
+    let parts = gas
+        .rows(|cell| {
+            [match all[cell] {
+                0.0 => 0.0,
+                x => x / near(cell).fold(mass(cell), |sum, other| sum + mass(other)),
+            }]
+        })
+        .into_flattened();
     let gain = |cell: usize| near(cell).fold(parts[cell], |sum, other| sum + parts[other]);
     gas.rows(|cell| [mass(cell) * gain(cell)]).into_flattened()
 }

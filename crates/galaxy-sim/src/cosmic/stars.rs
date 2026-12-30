@@ -378,6 +378,7 @@ impl Universe {
             gas,
             dark: self.dark.clone(),
             carried: None,
+            field_ids: None,
             sources: self.sources.clone(),
             a: self.a,
             steps: self.steps,

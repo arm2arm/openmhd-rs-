@@ -30,7 +30,7 @@ impl Universe {
         eta: f64,
         maximum_bin: u8,
     ) -> Result<BlockStepReport, CosmicError> {
-        if !self.matching_step(end, GravityClock::Dark(eta, maximum_bin)) {
+        if !self.matching_step(end, GravityClock::Dark(eta, maximum_bin)) || self.field_ids.is_some() {
             return Err(CosmicError::Setup(
                 "different dark block clocks across ranks",
             ));

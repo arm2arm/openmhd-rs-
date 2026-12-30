@@ -11,9 +11,9 @@
 
 use super::{Carried, Fits};
 use crate::{
-    voronoi::Face,
     gas::Gas,
     vector::{Vec3, add, dot, scale, shift, sub},
+    voronoi::Face,
 };
 use rayon::prelude::*;
 
@@ -53,7 +53,8 @@ impl Carried {
             growth: 0.0,
             ratio: 0.0,
         };
-        let mut signs = gas.own()
+        let mut signs = gas
+            .own()
             .into_par_iter()
             .filter_map(|cell| {
                 let b = fits[cell].as_ref()?.field([0.0; 3]);
@@ -92,7 +93,12 @@ impl Carried {
     /// Apply the original face damping to an oriented stress. Return the flux
     /// of potential from the left cell to the right cell.
     pub(super) fn damp_face(
-        gas: &Gas, fits: &Fits, turns: &[[Vec3;3]], face: &Face, b: Vec3, stress: &mut Vec3,
+        gas: &Gas,
+        fits: &Fits,
+        turns: &[[Vec3; 3]],
+        face: &Face,
+        b: Vec3,
+        stress: &mut Vec3,
     ) -> Vec3 {
         if b == [0.0; 3] {
             return [0.0; 3];

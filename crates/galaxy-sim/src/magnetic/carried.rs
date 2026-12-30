@@ -139,13 +139,43 @@ pub struct Summary {
 }
 
 impl Summary {
-    fn row(self) -> [f64;9] {
-        [self.cells as f64, self.energy, self.toroidal, self.magnitude, self.peak, self.ratio, self.strong, self.divergence[0], self.divergence[1]]
+    fn row(self) -> [f64; 9] {
+        [
+            self.cells as f64,
+            self.energy,
+            self.toroidal,
+            self.magnitude,
+            self.peak,
+            self.ratio,
+            self.strong,
+            self.divergence[0],
+            self.divergence[1],
+        ]
     }
 
-    fn from_row(row:[f64;9], failed:usize) -> Self {
-        let [cells,energy,toroidal,magnitude,peak,ratio,strong,d0,d1]=row;
-        Self { cells: cells as usize, energy,toroidal,magnitude,peak,ratio,strong,divergence:[d0,d1],failed }
+    fn from_row(row: [f64; 9], failed: usize) -> Self {
+        let [
+            cells,
+            energy,
+            toroidal,
+            magnitude,
+            peak,
+            ratio,
+            strong,
+            d0,
+            d1,
+        ] = row;
+        Self {
+            cells: cells as usize,
+            energy,
+            toroidal,
+            magnitude,
+            peak,
+            ratio,
+            strong,
+            divergence: [d0, d1],
+            failed,
+        }
     }
 }
 
@@ -361,7 +391,8 @@ impl Carried {
         let identity = [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]];
         // m n, and v m from the left.
         let times = |m: &[Vec3; 3], n: &[Vec3; 3]| m.map(|row| left(row, n));
-        let next: Result<Vec<_>, &'static str> = own.clone()
+        let next: Result<Vec<_>, &'static str> = own
+            .clone()
             .into_par_iter()
             .map(|i| {
                 let old_place = before.own.start + (i - own.start);
@@ -404,12 +435,18 @@ impl Carried {
             let next = next?;
             self.potential = gas.rows(|i| next[i - own.start]);
             if let Some(heat) = &mut self.heat {
-                heat.energy = gas.rows(|i| [heat.energy[before.own.start + (i - own.start)]]).into_flattened();
+                heat.energy = gas
+                    .rows(|i| [heat.energy[before.own.start + (i - own.start)]])
+                    .into_flattened();
             }
         } else {
             self.potential = next?;
         }
-        let linear = before.fits[before.own.clone()].par_iter().flatten().filter(|fit| fit.linear).count();
+        let linear = before.fits[before.own.clone()]
+            .par_iter()
+            .flatten()
+            .filter(|fit| fit.linear)
+            .count();
         let [total] = divided::totals(gas, [0.0], |[n]| [n + linear as f64]);
         self.linear += total as u64;
         if gas.most(f64::from(self.touches_wall(gas))) != 0.0 {
@@ -483,12 +520,19 @@ impl Carried {
             let Ok(fits) = self.fits(gas) else {
                 return (vec![[0.0; 3]; gas.len()], gas.count());
             };
-            let failed = fits[gas.own()].iter().flatten().filter(|fit| fit.linear).count();
+            let failed = fits[gas.own()]
+                .iter()
+                .flatten()
+                .filter(|fit| fit.linear)
+                .count();
             let [total] = divided::totals(gas, [0.0], |[n]| [n + failed as f64]);
-            let rows = fits.into_par_iter().map(|fit| match fit {
-                Some(f) if !f.linear => f.field([0.0; 3]),
-                _ => [0.0; 3],
-            }).collect();
+            let rows = fits
+                .into_par_iter()
+                .map(|fit| match fit {
+                    Some(f) if !f.linear => f.field([0.0; 3]),
+                    _ => [0.0; 3],
+                })
+                .collect();
             return (rows, total as usize);
         }
         let all: Vec<_> = (0..gas.len())
@@ -506,34 +550,35 @@ impl Carried {
     /// Sums over the field, with the axis through `middle`.
     pub fn summary(&self, gas: &Gas, middle: Vec3) -> Summary {
         let (b, failed) = self.field(gas);
-        let divergence: Vec<_> = gas.own()
+        let divergence: Vec<_> = gas
+            .own()
             .into_par_iter()
             .map(|i| super::resolution::divergence(gas, &b, i))
             .collect();
         let row = divided::totals(gas, [0.0; 9], |row| {
-        let mut sum = Summary::from_row(row, failed);
-        for (i, divergence) in gas.own().zip(divergence) {
-            let b = b[i];
-            let volume = gas.mesh.shapes[i].volume;
-            for (sum, d) in sum.divergence.iter_mut().zip(divergence) {
-                *sum += volume * volume.cbrt() * d.abs();
+            let mut sum = Summary::from_row(row, failed);
+            for (i, divergence) in gas.own().zip(divergence) {
+                let b = b[i];
+                let volume = gas.mesh.shapes[i].volume;
+                for (sum, d) in sum.divergence.iter_mut().zip(divergence) {
+                    *sum += volume * volume.cbrt() * d.abs();
+                }
+                if b == [0.0; 3] {
+                    continue;
+                }
+                let [x, y, _] = sub(gas.center(i), middle);
+                let around = (x * b[1] - y * b[0]) / x.hypot(y).max(f64::MIN_POSITIVE);
+                let energy = 0.5 * volume * dot(b, b);
+                let ratio = 0.5 * dot(b, b) / gas.primitive(i).pressure;
+                sum.cells += 1;
+                sum.energy += energy;
+                sum.toroidal += 0.5 * volume * around * around;
+                sum.magnitude += volume * norm(b);
+                sum.peak = sum.peak.max(norm(b));
+                sum.ratio = sum.ratio.max(ratio);
+                sum.strong += if ratio > 0.1 { energy } else { 0.0 };
             }
-            if b == [0.0; 3] {
-                continue;
-            }
-            let [x, y, _] = sub(gas.center(i), middle);
-            let around = (x * b[1] - y * b[0]) / x.hypot(y).max(f64::MIN_POSITIVE);
-            let energy = 0.5 * volume * dot(b, b);
-            let ratio = 0.5 * dot(b, b) / gas.primitive(i).pressure;
-            sum.cells += 1;
-            sum.energy += energy;
-            sum.toroidal += 0.5 * volume * around * around;
-            sum.magnitude += volume * norm(b);
-            sum.peak = sum.peak.max(norm(b));
-            sum.ratio = sum.ratio.max(ratio);
-            sum.strong += if ratio > 0.1 { energy } else { 0.0 };
-        }
-        sum.row()
+            sum.row()
         });
         let mut sum = Summary::from_row(row, failed);
         sum.divergence = sum.divergence.map(|d| d / sum.magnitude);

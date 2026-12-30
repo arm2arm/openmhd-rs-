@@ -54,11 +54,11 @@ fn forces(gas: &Gas, stress: &[Vec3]) -> Vec<Vec3> {
 }
 
 fn signed(gas: &Gas, cell: usize, through: &[Vec3]) -> Vec3 {
-            let faces = gas.mesh.faces_of(cell).iter();
-            faces.fold([0.0; 3], |sum, &index| {
-                let left = gas.mesh.faces[index as usize].left as usize == cell;
-                shift(sum, if left { -1.0 } else { 1.0 }, through[index as usize])
-            })
+    let faces = gas.mesh.faces_of(cell).iter();
+    faces.fold([0.0; 3], |sum, &index| {
+        let left = gas.mesh.faces[index as usize].left as usize == cell;
+        shift(sum, if left { -1.0 } else { 1.0 }, through[index as usize])
+    })
 }
 
 impl Carried {
@@ -81,20 +81,28 @@ impl Carried {
             let face = &gas.mesh.faces[k];
             let b = field(face);
             let mut s = stress(b, face.normal);
-            let a = turns.as_ref().map_or([0.;3], |t| Self::damp_face(gas, fits, t, face, b, &mut s));
-            [b[0],b[1],b[2],s[0],s[1],s[2],a[0],a[1],a[2]]
+            let a = turns
+                .as_ref()
+                .map_or([0.; 3], |t| Self::damp_face(gas, fits, t, face, b, &mut s));
+            [b[0], b[1], b[2], s[0], s[1], s[2], a[0], a[1], a[2]]
         });
-        let field = flux.iter().map(|r| [r[0],r[1],r[2]]).collect();
-        let stress:Vec<_> = flux.iter().map(|r| [r[3],r[4],r[5]]).collect();
+        let field = flux.iter().map(|r| [r[0], r[1], r[2]]).collect();
+        let stress: Vec<_> = flux.iter().map(|r| [r[3], r[4], r[5]]).collect();
         let seep = if self.damped {
-            let across: Vec<_> = flux.iter().map(|r| [r[6],r[7],r[8]]).collect();
-            gas.rows(|cell| scale(1.0 / gas.mesh.shapes[cell].volume, signed(gas,cell,&across)))
+            let across: Vec<_> = flux.iter().map(|r| [r[6], r[7], r[8]]).collect();
+            gas.rows(|cell| {
+                scale(
+                    1.0 / gas.mesh.shapes[cell].volume,
+                    signed(gas, cell, &across),
+                )
+            })
         } else {
             Vec::new()
         };
         drop(flux);
         let forces = forces(gas, &stress);
-        let courant = gas.own()
+        let courant = gas
+            .own()
             .into_par_iter()
             .filter_map(|cell| {
                 let b = fits[cell].as_ref()?.field([0.0; 3]);
@@ -118,9 +126,11 @@ impl Carried {
     /// every cell.
     pub(crate) fn push(&mut self, gas: &mut Gas, forces: &[Vec3], time: f64) -> Vec<f64> {
         let own = gas.own();
-        let mut work = vec![0.0;gas.len()];
-        gas.cells[own.clone()].par_iter_mut()
-            .zip(&forces[own.clone()]).zip(&mut work[own.clone()])
+        let mut work = vec![0.0; gas.len()];
+        gas.cells[own.clone()]
+            .par_iter_mut()
+            .zip(&forces[own.clone()])
+            .zip(&mut work[own.clone()])
             .for_each(|((cell, force), change)| {
                 if *force == [0.0; 3] {
                     return;
@@ -130,7 +140,9 @@ impl Carried {
                 *change = cell.energy - before;
             });
         gas.refresh();
-        let [total] = divided::totals(gas, [0.0], |[n]| [work[own].iter().fold(n, |sum,x| sum+x)]);
+        let [total] = divided::totals(gas, [0.0], |[n]| {
+            [work[own].iter().fold(n, |sum, x| sum + x)]
+        });
         self.work += total;
         work
     }

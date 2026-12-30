@@ -160,9 +160,19 @@ impl Universe {
         let keys: Vec<_> = (gas.sites[own.clone()].par_iter())
             .map(|&x| hilbert(x, &domain))
             .collect();
-        if let Some(field) = &mut self.carried {
-            field.sort(&order_of(&keys));
-        }
+        let ends = bounds(count, size);
+        let magnetic = match (&self.carried, &self.field_ids) {
+            (Some(field), Some(ids)) => {
+                let heat = field.heat.as_ref().expect("divided field has heat");
+                let rows = own.clone().map(|i| {
+                    let [x,y,z] = field.potential[i];
+                    [f64::from(ids[i-own.start]),x,y,z,heat.energy[i]]
+                }).collect();
+                Some(sorted(peers, &keys, rows, ends[rank], &ends).map_err(CosmicError::Gravity)?)
+            }
+            _ => None,
+        };
+        let serial = (self.carried.is_some() && self.field_ids.is_none()).then(|| order_of(&keys));
         let rows = own.clone().into_par_iter().map(|cell| {
             let (k, q) = (cell - own.start, &gas.cells[cell]);
             let ([x, y, z], [u, v, w], [a, b, c]) = (gas.sites[cell], q.momentum, self.pull[k]);
@@ -173,7 +183,6 @@ impl Universe {
                 x, y, z, q.mass, u, v, w, q.energy, s, t, o, e, volume, a, b, c, load,
             ]
         });
-        let ends = bounds(count, size);
         let cells = sorted(peers, &keys, rows.collect(), ends[rank], &ends);
         let cells = cells.map_err(CosmicError::Gravity)?;
         let particles = self.particles();
@@ -233,6 +242,19 @@ impl Universe {
         };
         (next.floor, next.added) = (gas.floor, gas.added);
         (next.faint, next.cool) = (gas.faint, gas.cool);
+        // Publish the field only after every sort and the new mesh succeeded.
+        if let (Some(field),Some(rows)) = (&mut self.carried,magnetic) {
+            let first = next.own().start;
+            let data = next.rows(|i| {
+                let [_,x,y,z,e] = rows[i-first];
+                [x,y,z,e]
+            });
+            field.potential = data.iter().map(|r| [r[0],r[1],r[2]]).collect();
+            field.heat.as_mut().unwrap().energy = data.iter().map(|r|r[3]).collect();
+            self.field_ids = Some(rows.iter().map(|r|r[0] as u32).collect());
+        } else if let (Some(field), Some(order)) = (&mut self.carried, serial) {
+            field.sort(&order);
+        }
         self.gas = next;
         let pulls = cells.iter().map(|r| [r[13], r[14], r[15]]);
         self.pull = pulls
