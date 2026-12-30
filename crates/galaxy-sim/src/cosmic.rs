@@ -960,7 +960,7 @@ impl Universe {
             // Equal steps to the end, up to 10% longer than wanted.
             let count = (left / (1.1 * safe)).ceil().max(1.0);
             let ds = left / count;
-            let lags = match self.gas.step(&prepared, ds) {
+            let lags = match self.gas.transport(&prepared, ds, self.sources.is_some()) {
                 Ok(moved) => moved.lags,
                 Err(error) => {
                     self.repeated += 1;

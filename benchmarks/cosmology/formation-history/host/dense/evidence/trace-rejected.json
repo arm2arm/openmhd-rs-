@@ -1,0 +1,197 @@
+{
+  "case": "z4shared",
+  "complete": false,
+  "inputs": {
+    "cosmic_groups.py": "4e37746e80ac82c734930db1a19da6c2953e97c6e32b93bed76d8b4e70384704",
+    "mpi.tar": "8a311d773305e02e310380531e8c11b4a420df5952b31dca7cfad22ee4933095",
+    "parent.bin": "ad00da80139ff88a8ec16dd4b2630e0c45b5b96e21e17953e176166f99f173f8",
+    "parent.json": "362e9b7434527e32c46a4df6504f898b6fb8b59733e7a4e7b9177ec988ba909b",
+    "parent.py": "1122284b12b1cf337e098db6c9d4eb5a042b751d5fc5fe91f19983c9441cd2b9",
+    "run.py": "3db5f36676ba7ef229733a1f546c911d7275bf16ffdfb63e40dbf50434a6335d",
+    "solver": "4e276e9d4e8d2ab5a3e7711d1bfb5b11c56cb43ed1df35e5000edfcde03f8989"
+  },
+  "name": "om26-c3h30ecbe85e0trace-test.1",
+  "receipt": [
+    "Wed Dec 30 02:17:50 PM UTC 2026",
+    "x86_64",
+    "1",
+    "max 100000",
+    "25769803776",
+    "8a311d773305e02e310380531e8c11b4a420df5952b31dca7cfad22ee4933095  mpi.tar",
+    "3db5f36676ba7ef229733a1f546c911d7275bf16ffdfb63e40dbf50434a6335d  run.py",
+    "1122284b12b1cf337e098db6c9d4eb5a042b751d5fc5fe91f19983c9441cd2b9  parent.py",
+    "4e37746e80ac82c734930db1a19da6c2953e97c6e32b93bed76d8b4e70384704  cosmic_groups.py",
+    "4e276e9d4e8d2ab5a3e7711d1bfb5b11c56cb43ed1df35e5000edfcde03f8989  solver",
+    "362e9b7434527e32c46a4df6504f898b6fb8b59733e7a4e7b9177ec988ba909b  parent.json",
+    "ad00da80139ff88a8ec16dd4b2630e0c45b5b96e21e17953e176166f99f173f8  parent.bin",
+    "Wed Dec 30 02:18:51 PM UTC 2026",
+    "status 1",
+    "ecac6796ba1c7b4838c61c68ca80c3aee97c3aa04029d5402983581110e0b9b5  progress"
+  ],
+  "rejection": [
+    "rejected source rank=0 step=7 a=2.0236249582929133e-1 m=1.5570942851752947e0 volume=4.274784113818187e-3 thermal=5.0275547557453265e3 metals=-6.465543307039336e-12 cold=0e0: source in cell 23983: metal fraction -0.000000000004152313298299375 out of range",
+    "rank 6: setup: another rank rejected a stellar source",
+    "setup: another rank rejected a stellar source",
+    "rank 7: setup: another rank rejected a stellar source"
+  ],
+  "requested_a": 0.205,
+  "summary": {
+    "bh_accreted": 0.0,
+    "bh_mass": 0.002,
+    "drawn": 0.0,
+    "events": 0,
+    "expected": 0.018242210134109312,
+    "final_expected_sfr": 41.93443851428944,
+    "formed": 0.020269122371232566,
+    "last_a": 0.202,
+    "last_step": 6,
+    "peak_expected_sfr": 43.39162315004565,
+    "rates": {
+      "duration_years": 23091004.27375211,
+      "h": 0.678,
+      "history": [
+        {
+          "a": 0.20037409778321333,
+          "bh_msun": 0.0,
+          "birth_count": 0,
+          "dt_years": 4310875.82333883,
+          "gas_msun": 2465763308404002.5,
+          "rates": {
+            "bh_accreted": 0.0,
+            "expected_locked": 0.0,
+            "formed": 0.0,
+            "returned": 0.0,
+            "sampled_stars": 0.0
+          },
+          "redshift": 3.9906650164030166,
+          "seed_msun": 0.0,
+          "stars": 0,
+          "stellar_msun": 0.0,
+          "step": 1
+        },
+        {
+          "a": 0.20074056901813697,
+          "bh_msun": 0.0,
+          "birth_count": 0,
+          "dt_years": 4226687.920084115,
+          "gas_msun": 2465763308403883.5,
+          "rates": {
+            "bh_accreted": 0.0,
+            "expected_locked": 0.0,
+            "formed": 0.0,
+            "returned": 0.0,
+            "sampled_stars": 0.0
+          },
+          "redshift": 3.9815540769422135,
+          "seed_msun": 0.0,
+          "stars": 0,
+          "stellar_msun": 0.0,
+          "step": 2
+        },
+        {
+          "a": 0.20110053189642565,
+          "bh_msun": 0.0,
+          "birth_count": 0,
+          "dt_years": 4155180.30907673,
+          "gas_msun": 2465763308403978.5,
+          "rates": {
+            "bh_accreted": 0.0,
+            "expected_locked": 0.0,
+            "formed": 0.0,
+            "returned": 0.0,
+            "sampled_stars": 0.0
+          },
+          "redshift": 3.9726372703729975,
+          "seed_msun": 0.0,
+          "stars": 0,
+          "stellar_msun": 0.0,
+          "step": 3
+        },
+        {
+          "a": 0.20145769821727985,
+          "bh_msun": 0.0,
+          "birth_count": 0,
+          "dt_years": 4126377.8499638047,
+          "gas_msun": 2465763308403957.0,
+          "rates": {
+            "bh_accreted": 0.0,
+            "expected_locked": 0.0,
+            "formed": 0.0,
+            "returned": 0.0,
+            "sampled_stars": 0.0
+          },
+          "redshift": 3.963821233187434,
+          "seed_msun": 0.0,
+          "stars": 0,
+          "stellar_msun": 0.0,
+          "step": 4
+        },
+        {
+          "a": 0.20181684259900945,
+          "bh_msun": 0.0,
+          "birth_count": 0,
+          "dt_years": 4152720.736028875,
+          "gas_msun": 2465763308404008.0,
+          "rates": {
+            "bh_accreted": 0.0,
+            "expected_locked": 0.00010818946287647672,
+            "formed": 0.00012021051430719636,
+            "returned": 1.2021051430719637e-05,
+            "sampled_stars": 0.0
+          },
+          "redshift": 3.9549878351179206,
+          "seed_msun": 0.0,
+          "stars": 0,
+          "stellar_msun": 0.0,
+          "step": 5
+        },
+        {
+          "a": 0.202,
+          "bh_msun": 29498525.073746312,
+          "birth_count": 0,
+          "dt_years": 2119161.6352597517,
+          "gas_msun": 2465763278905362.5,
+          "rates": {
+            "bh_accreted": 0.0,
+            "expected_locked": 0.00010455622651403028,
+            "formed": 0.00011617358501558917,
+            "returned": 1.1617358501558918e-05,
+            "sampled_stars": 0.0
+          },
+          "redshift": 3.9504950495049505,
+          "seed_msun": 29498525.073746312,
+          "stars": 0,
+          "stellar_msun": 0.0,
+          "step": 6
+        }
+      ],
+      "initial_inventory": "supplied",
+      "max_relative_baryon_error": 2.872453561839351e-14,
+      "mean_rates": {
+        "bh_accreted": 0.0,
+        "expected_locked": 2.9052533268360275e-05,
+        "formed": 3.228059252040031e-05,
+        "returned": 3.2280592520400313e-06,
+        "sampled_stars": 0.0
+      },
+      "rate_units": "Msun yr^-1 cMpc^-3",
+      "reference_baryons_msun": 2465763308403937.0,
+      "volume_cmpc3": 401070.6957625552
+    },
+    "returned": 0.002026912237123257
+  },
+  "tables": {
+    "births-rank-000000.tsv": "step\ta\telapsed_s\tid\tparent\tmass\tmetals\tthermal\tx\ty\tz\tu\tv\tw\n",
+    "births-rank-000001.tsv": "step\ta\telapsed_s\tid\tparent\tmass\tmetals\tthermal\tx\ty\tz\tu\tv\tw\n",
+    "births-rank-000002.tsv": "step\ta\telapsed_s\tid\tparent\tmass\tmetals\tthermal\tx\ty\tz\tu\tv\tw\n",
+    "births-rank-000003.tsv": "step\ta\telapsed_s\tid\tparent\tmass\tmetals\tthermal\tx\ty\tz\tu\tv\tw\n",
+    "births-rank-000004.tsv": "step\ta\telapsed_s\tid\tparent\tmass\tmetals\tthermal\tx\ty\tz\tu\tv\tw\n",
+    "births-rank-000005.tsv": "step\ta\telapsed_s\tid\tparent\tmass\tmetals\tthermal\tx\ty\tz\tu\tv\tw\n",
+    "births-rank-000006.tsv": "step\ta\telapsed_s\tid\tparent\tmass\tmetals\tthermal\tx\ty\tz\tu\tv\tw\n",
+    "births-rank-000007.tsv": "step\ta\telapsed_s\tid\tparent\tmass\tmetals\tthermal\tx\ty\tz\tu\tv\tw\n",
+    "history.tsv": "0.200000\t0\t0\t9.5833087474e6\t-3.2776224985e6\t1.0774648383e9\t-8.4618541884e9\t0.0000000000e0\t1.671787523098e5\t4.308e-13\t5.8421e-2\t9.0911e0\t6.6\n",
+    "holes.tsv": "step\ta\thost_stars\tmass\tmetals\tx\ty\tz\tu\tv\tw\tactive_since\tradius_kpc_h\tdensity_kg_m3\tsound_m_s\tbondi_kg_s\teddington_kg_s\tactual_kg_s\tseeded_step\taccreted_step\theat_step\tswallowed_step\tseeded\taccreted\theat\tswallowed\tscaled_exchange\n1\t0.20037409778321333\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\n2\t0.20074056901813697\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\n3\t0.20110053189642565\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\n4\t0.20145769821727985\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\n5\t0.20181684259900945\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\n6\t0.202\t-0\t0.002\t0\t11.988780084712898\t25.62716566531682\t12.40981265191707\t10.921713192879514\t-12.09746564426466\t14.623117071507492\t0\t56.11759791601498\t0.00000000000000000000006739406826927127\t269790.52977564966\t0\t0\t0\t0.002\t0\t0\t409.0372622981101\t0.002\t0\t0\t409.0372622981101\t-16.690356450812086\n",
+    "sources.tsv": "step\ta\tz\tdt_s\texpected_sfr_msun_yr\texpected_step\tdrawn_step\tstars\telapsed_s\tgas\tgas_metals\tformed\treturned\texpected\tdrawn\tnew_metals\tstellar_metals\tpx\tpy\tpz\tcooled\theated\tsupernovae\tstellar_thermal\tstellar_kinetic\tscaled_thermal\tscaled_binding\n1\t0.20037409778321333\t3.9906650164030166\t136040894882597.47\t0\t0\t0\t0\t136040894882597.47\t167178.75230979137\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t3430976.9217099687\t0\t0\t0\t0\t-137752.96537497456\t0\n2\t0.20074056901813697\t3.9815540769422135\t133384126706846.47\t0\t0\t0\t0\t269425021589443.94\t167178.7523097833\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t6632462.828409879\t0\t0\t0\t0\t-266762.525983613\t0\n3\t0.20110053189642565\t3.9726372703729975\t131127518121719.81\t0\t0\t0\t0\t400552539711163.75\t167178.75230978976\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t9634931.069386782\t0\t0\t0\t0\t-388186.6169503949\t0\n4\t0.20145769821727985\t3.963821233187434\t130218581638017.77\t0\t0\t0\t0\t530771121349181.5\t167178.75230978828\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t12453516.44555877\t0\t0\t0\t0\t-502579.47991574276\t0\n5\t0.20181684259900945\t3.9549878351179206\t131049899899304.83\t43.39162315004565\t0.012217105280664843\t0\t0\t661821021248486.4\t167178.75230979174\t0.0002443421056132969\t0.013574561422960936\t0.0013574561422960937\t0.012217105280664843\t0\t0.00024434210561329685\t0\t0\t0\t0\t15199693.438521367\t0\t2142.9535028073838\t0\t0\t-614344.0904972339\t0\n6\t0.202\t3.9504950495049505\t66875655220873.14\t41.93443851428944\t0.006025104853444469\t0\t0\t728696676469359.5\t167178.7503097836\t0.0003648442026821863\t0.020269122371232566\t0.002026912237123257\t0.018242210134109312\t0\t0.0003648442026821862\t0\t0\t0\t0\t16570824.885179754\t0\t3199.7930121553754\t0\t0\t-670248.6147673434\t-13.492348056793213\n",
+    "winds.tsv": "step\ta\tfraction\tloading\tearned_J\tpending_J\tspent_J\tevents\tlaunched_kg\tscaled_wind\n1\t0.20037409778321333\t0.25\t2\t0\t0\t0\t0\t0\t0\n2\t0.20074056901813697\t0.25\t2\t0\t0\t0\t0\t0\t0\n3\t0.20110053189642565\t0.25\t2\t0\t0\t0\t0\t0\t0\n4\t0.20145769821727985\t0.25\t2\t0\t0\t0\t0\t0\t0\n5\t0.20181684259900945\t0.25\t2\t20949212868383310000000000000000000000000000000000\t20949212868383310000000000000000000000000000000000\t0\t0\t0\t0\n6\t0.202\t0.25\t2\t31280727677288090000000000000000000000000000000000\t31280727677288090000000000000000000000000000000000\t0\t0\t0\t0\n"
+  }
+}
