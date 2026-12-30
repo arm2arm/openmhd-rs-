@@ -30,6 +30,18 @@ resumes at a common endpoint with a different number of ranks. Distributed
 winds, sorting during evolution, splitting, merging and magnetic fields
 remain unsupported in this path.
 
+### Threaded cooling and births
+
+The independent cell calculations use the existing Rayon team in
+batches of at most 1,024 cells per rank. Set `RAYON_NUM_THREADS`
+to the number of workers allocated per process. The caller applies
+the results in gas order, including the first error, stellar IDs,
+wind credits and running totals. MPI calls stay on the calling thread.
+The [thread controls](../../benchmarks/cosmology/source-profile/README.md#rayon-within-each-mpi-process)
+reproduced fractional births, a failed trial and a retry at one and
+four workers. A separate three-rank reader with two workers per rank
+reproduced the one-worker checkpoint and histories after restart.
+
 ## Running a case
 
 The following single-process example is a short REANA test. The 4³ gas

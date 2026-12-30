@@ -1621,6 +1621,13 @@ zero-field subset of steps 1 and 2. Register each extension before running.
     per halving over 8, 16 and 32 substeps. Only short particle pairs
     use these clocks. Gas dynamics keep their Courant limit, and source
     events, the long force and interactions with gas stay synchronized.
+  - [MPI profiling and threaded cooling](../benchmarks/cosmology/source-profile/README.md)
+    reproduced the 16³ physical records with one, two, three, four
+    and eight MPI ranks. At eight ranks, four had no gas cells.
+    Four hybrid layouts failed the exact source payload check under
+    time-dependent gravity balancing, including a one-thread repeat.
+    The separate counted-work profiles repeated remote and reduction
+    totals at fixed rank count. Multi-node source scaling remains open.
   - [Distributed stellar checkpoints](../benchmarks/cosmology/source-restart/README.md)
     resumed a live black hole on 4 → 3 → 2 ranks and thermal stars on
     1 → 4 → 1 ranks. The [file-based MPI driver](../benchmarks/cosmology/source-driver-mpi/README.md)

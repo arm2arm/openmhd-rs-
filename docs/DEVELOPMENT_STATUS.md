@@ -11,7 +11,11 @@ a = 0.016 with no stars. These results extend the single-process
 controls described below. The [joint short gravity clock](../benchmarks/cosmology/particle-blocks/README.md)
 adds adaptive pair steps for dark matter, existing stars and one sink.
 The gas retains its Courant clock and sources synchronize at the outer
-boundaries. C3 still needs resolved hosts and convergence.
+boundaries. In the [MPI and Rayon study](../benchmarks/cosmology/source-profile/README.md),
+the thermal update preserved physical records through eight ranks.
+The normal gravity partition varied the source payload in four
+comparisons. The counted-work diagnostic repeated it. C3 still needs
+resolved hosts, convergence and multi-node scaling measurements.
 
 OpenMHD-RS evolves a cell-centred vector potential on a moving Voronoi mesh.
 Its strongest results are for periodic ideal MHD. The [2.5D reference](M1_FINAL_OUTPUT_ARCHIVE_REVIEW.md)

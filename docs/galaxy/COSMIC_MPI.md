@@ -27,7 +27,7 @@ flowchart TD
     Q --> H
     G --> H
     H --> I["On seeding, retain the potential minimum before new births"]
-    I --> J["Local thermal G3, stellar births and owner transfer"]
+    I --> J["Threaded thermal G3 and draws, ordered births and owner transfer"]
     J --> K["Update the stellar aperture, gas donors and sink"]
     K --> L["Refresh gravity after any mass transfer and book binding once"]
     L --> M["Publish the accepted trial and synchronized clock report"]
@@ -157,6 +157,25 @@ a shared filesystem with consistent reads and rename, and live peers.
 A process failure may leave a `.part` file to inspect before retrying.
 Restarts inside a substep and distributed winds remain unsupported.
 
+## Profile a run
+
+Put `--mpi-profile` immediately after `cosmic-box-mpi` in the commands
+above. Each rank prints the elapsed time, peer calls and remote payload
+by phase, together with the team size and peak resident memory when
+available. Parent phases include their children. Use the same switch
+on every process. For reproducible transfer counts, the separate
+`--mpi-profile-counted` option partitions TreePM by operation counts
+throughout the profiled run. The ordinary driver still considers
+measured walk time when balancing ranks.
+
+The [profile and instructions](../../benchmarks/cosmology/source-profile/README.md)
+cover both switches. With measured balance, four hybrid layouts
+reproduced all physical files at fixed MPI size but missed the exact
+source payload limit. Repeating the same binaries varied only the
+gravity portion of that payload. With counted balance all reported
+phases repeated their transfer and reduction totals within each
+tested rank layout.
+
 ## Evidence for scale
 
 The [earlier source-free benchmark](../../benchmarks/cosmology/gas-box-ranks/README.md)
@@ -168,8 +187,12 @@ nodes and checked output identity only.
 
 The new source tests launched real MPICH processes inside individual
 REANA jobs. Distinct layouts agreed on the measured state. Their
-containers reported one processor. No multi-node timing or efficiency
-claim follows for the active configuration. Potential costs include
+containers reported one processor. In the 16³ [rank study](../../benchmarks/cosmology/source-profile/README.md#one-worker-per-rank),
+four ranks each owned 1,024 gas cells. At eight ranks the same four
+groups left half the ranks with no cells to cool. Increasing rank
+count from four to eight raised application payload from 75.67 MB to
+106.23 MB. No multi-node timing or efficiency claim follows for the
+active configuration. Potential costs include
 the additional particle mesh solve for bin selection, the extra potential
 transform at seeding, the private trial, rank summaries, and gravity
 refresh after mass exchange.
