@@ -75,6 +75,15 @@ densities. It needs a registration of its own.
 
 Neither result is the truth. This program's own [128³ box](../README.md) has a mean temperature of 2.68 million K, closer to AREPO at 64³ than to itself.
 
+## AREPO with cells joined and split
+
+`arepo-refined-64` finished after this verdict. It has no partner here, because the refined box of this program was withdrawn. Its mean temperature is 2.61 million K, and its largest halo has 1.26e14 Msun/h
+at 18.4 million K, with 166 halos. That is what AREPO finds without joining and splitting. Its cells keep 0.22 to 2.2 times the mean mass.
+
+## A new mesh motion
+
+Since 30 December this program steers its cells by the [same kind of rule](../angle/README.md) as AREPO. The mean temperature then differs by 2.3%. The mass and temperature of the largest halo still miss their limits.
+
 ## Run time
 
 On one node with 48 cores of the same kind AREPO took 170 s for 32³ and 1 697 s for 64³. This program took 458 s and 5 077 s, about three times as long. AREPO gives each cell its own

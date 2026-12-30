@@ -1574,6 +1574,8 @@ zero-field subset of steps 1 and 2. Register each extension before running.
   at 32³ and 64³. [Joining and splitting cells](../benchmarks/cosmology/gas-box/refinement/README.md) halved the
   temperature at 32³ and was withdrawn. At 64³ the box [compares with AREPO](../benchmarks/cosmology/gas-box/arepo/README.md) from the same first
   state in five of seven registered measures. The mass and temperature of the largest halo differ by 7.7% and 12.9%, above their limits.
+  Since 30 December the mesh [steers only cells with a wide face](../benchmarks/cosmology/gas-box/angle/README.md). That keeps the cell masses even
+  at all densities and brings the mean temperature within 2.3% of AREPO. The same two measures of the halo still miss, by 7.0% and 10.9%.
 
 ### C3 — Galaxy formation in large-scale structure
 

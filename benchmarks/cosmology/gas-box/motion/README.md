@@ -2,7 +2,9 @@
 
 The rules are in [PROTOCOL.md](PROTOCOL.md) and were written before the first run.
 All four boxes reached z = 0 on 29 December 2026, and all three rules hold. New boxes of gas and dark matter therefore move their mesh with
-`Collapsing`: it is what `cosmic-box gas` now does. `cosmic-box gas-flow` keeps the older motion.
+`Collapsing`. `cosmic-box gas-flow` keeps the older motion.
+
+Since 30 December the usual motion is [`Angled`](../angle/README.md), which keeps the masses of the cells even. The runs of this page need the commands `gas-collapsing` and `gas-flow` now.
 
 ## Limits at z = 0
 
@@ -66,8 +68,8 @@ Program: commit `24caf2695`, Rust 1.101.0. There the new motion was called `gas-
 each, side by side on one node with 48 cores, and the 64³ boxes with 48 threads on a node each.
 
 ```sh
-cosmic-box gas      particles.csv 2 1 1.8 collapsing-64
-cosmic-box gas-flow particles.csv 2 1 1.8 flow-64
+cosmic-box gas-collapsing particles.csv 2 1 1.8 collapsing-64
+cosmic-box gas-flow       particles.csv 2 1 1.8 flow-64
 python3 ../judge.py collapsing-64 DARK_FOLDER 1.0000
 ```
 

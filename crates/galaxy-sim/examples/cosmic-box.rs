@@ -1,15 +1,16 @@
 //! A periodic box of gas and dark matter, or of dark matter alone, from a high
 //! redshift to today. See `benchmarks/cosmology/gas-box/PROTOCOL.md`.
 //!
-//! `cosmic-box {gas|gas-refined|gas-angled|gas-flow|dark} START.csv GROUP END HOURS FOLDER`
+//! `cosmic-box {gas|gas-collapsing|gas-refined|gas-flow|dark} START.csv GROUP END HOURS FOLDER`
 //!
-//! `gas` moves the mesh with [`Motion::Collapsing`]. `gas-flow` is [`Motion::Flow`],
-//! which all boxes before 29 December 2026 used. `FOLDER/motion.txt` keeps the word,
+//! `gas` moves the mesh with [`Motion::Angled`], which steers only cells with a wide
+//! face. `gas-angled` is the same. Two older motions remain: `gas-collapsing` is
+//! [`Motion::Collapsing`], which was `gas` on 29 December 2026, and `gas-flow` is
+//! [`Motion::Flow`], which all boxes before used. `FOLDER/motion.txt` keeps the word,
 //! and a run does not go on with another one. Without that file it was `gas-flow`.
-//! `gas-refined` is `gas` with the cells held between half and twice the mean mass:
+//! `gas-refined` is `gas-collapsing` with the cells held between half and twice the mean mass:
 //! lighter ones are joined to their neighbours, heavier ones split. It needs a single
 //! process, and `history.tsv` then ends with the number of cells.
-//! `gas-angled` is `gas` with [`Motion::Angled`]: only cells with a wide face are steered.
 //!
 //! `cosmic-box stars-zero-uv START.csv GROUP END HOURS FOLDER H TARGET SEED [--k08-bh SEED_A DARK_INDEX RADIUS_KPC_H] [--wind-fraction F --wind-loading ETA]`
 //!
@@ -135,7 +136,7 @@ type Vec3Index = [usize; 3];
 
 fn motion(kind: &str) -> Motion {
     match kind {
-        "gas" | "gas-refined" => Motion::Collapsing,
+        "gas-collapsing" | "gas-refined" => Motion::Collapsing,
         "gas-angled" => Motion::Angled,
         _ => Motion::Flow,
     }
@@ -147,7 +148,11 @@ pub(crate) fn keep_motion(folder: &Path, kind: &str, resumed: bool) -> Result<()
     let path = folder.join("motion.txt");
     if resumed {
         let before = fs::read_to_string(path).unwrap_or("gas-flow".into());
-        let before = before.trim();
+        // The word of `Collapsing` while it was the usual motion.
+        let before = match before.trim() {
+            "gas" => "gas-collapsing",
+            word => word,
+        };
         if before != kind {
             return Err(format!("this run began with {before}, not with {kind}").into());
         }
@@ -573,13 +578,17 @@ fn main() -> Result<()> {
 }
 
 pub fn run(args: &[String]) -> Result<()> {
-    const USAGE: &str = "expected {gas|gas-refined|gas-angled|gas-flow|dark} START.csv GROUP END HOURS FOLDER or stars-zero-uv {START.csv GROUP|--dense SIDE} END HOURS FOLDER H TARGET SEED [--k08-bh SEED_A DARK_INDEX RADIUS_KPC_H] [--wind-fraction F --wind-loading ETA]";
+    const USAGE: &str = "expected {gas|gas-collapsing|gas-refined|gas-flow|dark} START.csv GROUP END HOURS FOLDER or stars-zero-uv {START.csv GROUP|--dense SIDE} END HOURS FOLDER H TARGET SEED [--k08-bh SEED_A DARK_INDEX RADIUS_KPC_H] [--wind-fraction F --wind-loading ETA]";
     let [kind, input, group, end, hours, folder, extra @ ..] = args else {
         return Err(USAGE.into());
     };
+    let kind = match kind.as_str() {
+        "gas" => "gas-angled",
+        kind => kind,
+    };
     let mut k08 = None;
-    let stars = match (kind.as_str(), extra) {
-        ("gas" | "gas-refined" | "gas-angled" | "gas-flow" | "dark", []) => None,
+    let stars = match (kind, extra) {
+        ("gas-angled" | "gas-collapsing" | "gas-refined" | "gas-flow" | "dark", []) => None,
         ("stars-zero-uv", [h, target, seed, flags @ ..]) => {
             let mut flags = flags.to_vec();
             if let Some(i) = flags.iter().position(|f| f == "--k08-bh") {
