@@ -448,8 +448,8 @@ impl State {
 fn run(grid: Grid, case: Case) -> Result<()> {
     let (n, pm, steps) = (case.side(), case.pm(), case.steps());
     let tag = grid.header(case);
-    let mesh =
-        ParticleMesh::gaussian_split_tsc(pm, 1., EPS)?.with_octree(0., Multipole::Quadrupole)?;
+    let mesh = ParticleMesh::gaussian_split_tsc(pm, 1., grid.softening())?
+        .with_octree(0., Multipole::Quadrupole)?;
     let mut state = State::initial(case, grid)?;
     let mut field = state.field(&mesh)?;
     let mut out = BufWriter::new(stdout().lock());

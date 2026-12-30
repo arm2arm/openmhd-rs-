@@ -20,7 +20,7 @@ pub(super) fn digest(bytes: &[u8]) -> String {
     s
 }
 
-fn controls(case: Case) -> [f64; 12] {
+fn controls(case: Case, grid: Grid) -> [f64; 12] {
     // H0, Ωm, G, box length, θ, ε, baryon fraction, γ, P*, Bc_y, start and end.
     [
         1.,
@@ -28,7 +28,7 @@ fn controls(case: Case) -> [f64; 12] {
         1.,
         1.,
         0.,
-        EPS,
+        grid.softening(),
         FB,
         GAMMA,
         PRESSURE,
@@ -46,7 +46,7 @@ impl State {
         data.usize(self.case.side());
         data.usize(self.case.pm());
         data.usize(self.case.steps());
-        data.floats(&controls(self.case));
+        data.floats(&controls(self.case, self.grid));
         if self.case.warm() {
             data.float(AMPLITUDE);
         }
@@ -71,7 +71,7 @@ impl State {
             || data.usize()? != case.side()
             || data.usize()? != case.pm()
             || data.usize()? != case.steps()
-            || data.floats()? != controls(case)
+            || data.floats()? != controls(case, grid)
             || (case.warm() && data.float()? != AMPLITUDE)
         {
             return Err("incompatible expanding guide checkpoint".into());

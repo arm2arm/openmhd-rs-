@@ -253,9 +253,51 @@ fn product_motion_and_restart() -> Result<()> {
     moving_restart(Grid::PlanesProduct)
 }
 
+#[test]
+fn half_softening_motion_and_restart() -> Result<()> {
+    moving_restart(Grid::PlanesProductE32)
+}
+
+#[test]
+fn half_softening_catalogue_and_geometry() -> Result<()> {
+    compare_geometry(
+        ["--fixed-product-e32", "--planes-product-e32"],
+        FaceReconstruction3::ProductHlld,
+    )
+}
+
+#[test]
+fn softening_changes_gravity_and_binds_the_checkpoint() -> Result<()> {
+    let case = parse("warm-guide 8 32")?;
+    for (old, half) in [
+        (Grid::FixedProduct, Grid::FixedProductE32),
+        (Grid::PlanesProduct, Grid::PlanesProductE32),
+    ] {
+        assert_eq!((old.softening(), half.softening()), (1. / 16., 1. / 32.));
+        let a = State::initial(case, old)?;
+        let b = State::initial(case, half)?;
+        assert_eq!(a.catalogue()?, b.catalogue()?);
+        assert_eq!(a.gas.field(), b.gas.field());
+        assert!(State::restore(case, old, &b.checkpoint()?).is_err());
+        assert!(State::restore(case, half, &a.checkpoint()?).is_err());
+        let force = |state: &State| -> Result<_> {
+            let mesh = ParticleMesh::gaussian_split_tsc(case.pm(), 1., state.grid.softening())?
+                .with_octree(0., Multipole::Quadrupole)?;
+            Ok(state.field(&mesh)?.acceleration)
+        };
+        assert!(
+            force(&a)?
+                .iter()
+                .zip(force(&b)?)
+                .any(|(x, y)| (x[0] - y[0]).abs() > 1e-12)
+        );
+    }
+    Ok(())
+}
+
 fn moving_restart(grid: Grid) -> Result<()> {
     let case = parse("warm-guide 8 32")?;
-    let mesh = ParticleMesh::gaussian_split_tsc(case.pm(), 1., EPS)?
+    let mesh = ParticleMesh::gaussian_split_tsc(case.pm(), 1., grid.softening())?
         .with_octree(0., Multipole::Quadrupole)?;
     let mut state = State::initial(case, grid)?;
     let initial = state.field(&mesh)?;
@@ -276,6 +318,8 @@ fn moving_restart(grid: Grid) -> Result<()> {
         Grid::PlanesCompact,
         Grid::FixedProduct,
         Grid::PlanesProduct,
+        Grid::FixedProductE32,
+        Grid::PlanesProductE32,
     ] {
         if grid != other {
             assert!(State::restore(case, other, &bytes).is_err());

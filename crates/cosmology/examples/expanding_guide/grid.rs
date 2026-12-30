@@ -12,6 +12,8 @@ pub(super) enum Grid {
     PlanesCompact,
     FixedProduct,
     PlanesProduct,
+    FixedProductE32,
+    PlanesProductE32,
 }
 
 impl Grid {
@@ -23,6 +25,8 @@ impl Grid {
             Some((flag, rest)) if flag == "--planes-compact" => (Self::PlanesCompact, rest),
             Some((flag, rest)) if flag == "--fixed-product" => (Self::FixedProduct, rest),
             Some((flag, rest)) if flag == "--planes-product" => (Self::PlanesProduct, rest),
+            Some((flag, rest)) if flag == "--fixed-product-e32" => (Self::FixedProductE32, rest),
+            Some((flag, rest)) if flag == "--planes-product-e32" => (Self::PlanesProductE32, rest),
             _ => (Self::Original, args),
         };
         Ok((grid, Case::parse(rest)?))
@@ -35,14 +39,24 @@ impl Grid {
             Self::FixedCompact | Self::PlanesCompact => {
                 FaceReconstruction3::CompactCellAveragesHlld
             }
-            Self::FixedProduct | Self::PlanesProduct => FaceReconstruction3::ProductHlld,
+            Self::FixedProduct
+            | Self::PlanesProduct
+            | Self::FixedProductE32
+            | Self::PlanesProductE32 => FaceReconstruction3::ProductHlld,
+        }
+    }
+
+    pub fn softening(self) -> f64 {
+        match self {
+            Self::FixedProductE32 | Self::PlanesProductE32 => EPS / 2.,
+            _ => EPS,
         }
     }
 
     pub fn moving(self) -> bool {
         matches!(
             self,
-            Self::Planes | Self::PlanesCompact | Self::PlanesProduct
+            Self::Planes | Self::PlanesCompact | Self::PlanesProduct | Self::PlanesProductE32
         )
     }
 
@@ -56,6 +70,8 @@ impl Grid {
             Self::PlanesCompact => "EXPANDING_PLANES_COMPACT_V1",
             Self::FixedProduct => "EXPANDING_FIXED_PRODUCT_V1",
             Self::PlanesProduct => "EXPANDING_PLANES_PRODUCT_V1",
+            Self::FixedProductE32 => "EXPANDING_FIXED_PRODUCT_E32_V1",
+            Self::PlanesProductE32 => "EXPANDING_PLANES_PRODUCT_E32_V1",
         }
     }
 
@@ -68,6 +84,8 @@ impl Grid {
             Self::PlanesCompact => "c2-expanding-planes-compact-v1",
             Self::FixedProduct => "c2-expanding-fixed-product-v1",
             Self::PlanesProduct => "c2-expanding-planes-product-v1",
+            Self::FixedProductE32 => "c2-expanding-fixed-product-e32-v1",
+            Self::PlanesProductE32 => "c2-expanding-planes-product-e32-v1",
         }
     }
 
