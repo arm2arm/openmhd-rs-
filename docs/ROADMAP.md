@@ -1409,7 +1409,7 @@ bands. Both shared-step campaigns remain failed. The adaptive histories
   three. The [local budgets](../benchmarks/cosmology/coupled-box/RESULTS.md#local-heat-loss-during-first-crossing)
   identify the main loss in the difference between work on transported
   mass and kinetic energy added by the impulses.
-- [ ] Reconcile the gas momentum and work sources. The
+- [x] Reconcile the gas momentum and work sources. The
   [opt-in face source](../benchmarks/cosmology/coupled-box/RESULTS.md#gravitational-work-and-positivity)
   balances transported work but loses pressure at all three tested
   softening lengths. Preserve those rejections. [First-update bounds](../benchmarks/cosmology/coupled-box/RESULTS.md#can-sharing-work-alone-prevent-the-first-loss)
@@ -1450,6 +1450,11 @@ bands. Both shared-step campaigns remain failed. The adaptive histories
   shock heating and changes the initial velocity representation.
   Check momentum, energy, local entropy, central heating and pressure
   together before extending the short interval to 3D.
+  **Closed on 30 December 2026 with the 3D moving mesh of the gas box.** Mass that moves between
+  cells takes the work of gravity from the heat. Before the fold, momentum, energy, entropy, heat and
+  pressure of the [plane collapse](../benchmarks/cosmology/gas-box/angle/heat/README.md#before-the-fold) hold together at 64³:
+  energy is open by at most 0.034%, the heat is within 0.3% of the exact one and near the plane within 1.3%.
+  In the full box the energy equation closes to 0.09% of the kinetic energy. The failures above stay recorded.
 - [ ] Resolve the gas shock and quantify heating before the fold.
   The [archived profiles](../benchmarks/cosmology/coupled-box/shock-profile/README.md)
   quantify pre-fold heating. At 32³ the two fine-clock runs still
@@ -1688,6 +1693,8 @@ zero-field subset of steps 1 and 2. Register each extension before running.
   state in five of seven registered measures. The mass and temperature of the largest halo differ by 7.7% and 12.9%, above their limits.
   Since 30 December the mesh [steers only cells with a wide face](../benchmarks/cosmology/gas-box/angle/README.md). That keeps the cell masses even
   at all densities and brings the mean temperature within 2.3% of AREPO. The same two measures of the halo still miss, by 7.0% and 10.9%.
+  The [cause](../benchmarks/cosmology/gas-box/angle/heat/README.md) is an energy that AREPO gains from nowhere, a fifth of its heat at 64³. Without the
+  term that prevents this, all seven limits hold at 32³ and 64³ and both programs gain the same energy within 2%.
 
 ### C3 — Galaxy formation in large-scale structure
 

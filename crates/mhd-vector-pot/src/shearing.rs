@@ -267,6 +267,22 @@ impl Mesh {
         });
         (0..state.len()).filter(|&i| failed[i]).collect()
     }
+
+    /// The cells with less than a tenth of the density of their thinnest neighbour.
+    fn holes(&self, state: &[CellState3]) -> Vec<usize> {
+        let mass = |i: usize| state[i].conserved[0];
+        let failed = self.store.map(state.len(), |i| {
+            let mut near = self
+                .contacts_of(i)
+                .filter_map(|(id, _)| match self.contact(id) {
+                    (a, _, other) if a == i => other,
+                    (a, ..) => Some(a),
+                });
+            // The first neighbour ends the search for nearly every cell.
+            near.all(|j| mass(i) < 0.1 * mass(j))
+        });
+        (0..state.len()).filter(|&i| failed[i]).collect()
+    }
 }
 
 impl ShearingBox {
@@ -1171,7 +1187,7 @@ impl Config {
 }
 
 /// How often a step may name more cells for first-order fluxes.
-const REPAIRS: usize = 8;
+const REPAIRS: usize = 32;
 
 fn average<const N: usize>(
     a: [f64; N],
@@ -1200,10 +1216,10 @@ impl ShearingBox {
     }
 
     /// Gas that moves fast through a cold cell can leave it without heat, however short
-    /// the step is. Such a step is done again with first-order fluxes through all faces of
-    /// that cell, as Lemaster & Stone (2009, ApJ 691, 1092) do for a cell that would lose
-    /// all its mass. Both sides of a face still see the same flux, and a step without such
-    /// a cell stays the same bit by bit.
+    /// the step is, and the edge of a dense arm can empty a cell. Such a step is done again
+    /// with first-order fluxes through all faces of that cell, as Lemaster & Stone (2009,
+    /// ApJ 691, 1092) do for a cell that would lose all its mass. Both sides of a face
+    /// still see the same flux, and a step without such a cell stays the same bit by bit.
     fn advance(
         &mut self,
         dt: f64,
@@ -1229,7 +1245,8 @@ impl ShearingBox {
     }
 
     /// One step with first-order fluxes around the `weak` cells. If it fails because it
-    /// takes the density or heat of some cells, `lost` lists them.
+    /// takes the density or heat of some cells, `lost` lists them. It also fails if it
+    /// leaves a hole in the gas at any other cell.
     fn attempt(
         &mut self,
         dt: f64,
@@ -1385,6 +1402,15 @@ impl ShearingBox {
         next.mesh
             .recover(&s.state, c.mean_at(s.time), next.eos)
             .inspect_err(|_| find(&next.mesh, s))?;
+        if averages == AverageFlux::TraceContact {
+            let mut holes = next.mesh.holes(&s.state);
+            holes.retain(|i| weak.binary_search(i).is_err());
+            if let Some(i) = holes.first() {
+                let why = format!("step takes nearly all gas from cell {i}");
+                *lost = holes;
+                return Err(why);
+            }
+        }
         next.check_budget()?;
         let old = std::mem::replace(self, next);
         for snapshot in cooled.into_iter().chain([old.snapshot]) {
