@@ -6,6 +6,7 @@ import math
 from pathlib import Path
 
 from case import CASES, CHAINS, OLD, READS, WRITES, records, require
+from checkpoint import inspect
 
 
 ROOT = Path(__file__).resolve().parent
@@ -64,10 +65,10 @@ def load():
         require(sorted(names) == sorted(row["file"] for row in table), case + " file set")
         require(("previous.bin" in job["inputs"]) == (case in READS), case + " staging")
 
-    sizes = {}
+    checkpoints = {}
     for case in sorted(WRITES):
         checkpoint = lzma.decompress((EVIDENCE / (case + ".bin.xz")).read_bytes())
-        sizes[case] = len(checkpoint)
+        checkpoints[case] = dict(bytes=len(checkpoint), pages=inspect(case, checkpoint, cases[case]))
         info = dict(bytes=len(checkpoint), sha256=digest(checkpoint))
         require(files[case]["next.bin"] == dict(info, file="next.bin"), case + " output file")
         for reader, source in READS.items():
@@ -85,7 +86,7 @@ def load():
     historical = old_records()
     for case in OLD:
         require(cases[case] == historical[case], case + " changed previous control")
-    return cases, sizes
+    return cases, checkpoints
 
 
 def check_model(cases, mode):
@@ -172,8 +173,8 @@ def check_model(cases, mode):
 
 
 def compare():
-    cases, sizes = load()
-    return dict(workflows=len(cases), checkpoint_bytes=sizes,
+    cases, checkpoints = load()
+    return dict(workflows=len(cases), checkpoints=checkpoints,
                 models={k: check_model(cases, k) for k in CHAINS})
 
 

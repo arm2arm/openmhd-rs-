@@ -1,0 +1,67 @@
+{
+  "checkpoints": {
+    "mixed-middle3": {
+      "bytes": 877472,
+      "pages": 43
+    },
+    "mixed-start4": {
+      "bytes": 875808,
+      "pages": 40
+    },
+    "thermal-middle4": {
+      "bytes": 1064000,
+      "pages": 48
+    },
+    "thermal-start1": {
+      "bytes": 877568,
+      "pages": 39
+    }
+  },
+  "models": {
+    "mixed": {
+      "max_relative": {
+        "G3_last": 6.8105727396153365e-15,
+        "G3_sum": 0.0,
+        "G3_total": 0.0,
+        "K08_last": 0.0,
+        "K08_sample": 0.0,
+        "K08_sum": 0.0,
+        "K08_total": 0.0,
+        "energy": 1.7091660304023343e-14,
+        "feedback": 2.457030552941297e-16,
+        "hole_mass": 0.0,
+        "inventory": 4.620440349129559e-16,
+        "mass_drift": 2.2236272330529262e-14,
+        "metal_drift": 7.751620466787791e-14,
+        "momentum": 4.3843216198873085e-14,
+        "momentum_drift": 1.367740524481718e-13
+      },
+      "stars": [
+        0,
+        1646,
+        1660,
+        1672
+      ]
+    },
+    "thermal": {
+      "max_relative": {
+        "G3_last": 2.938767567593009e-14,
+        "G3_sum": 0.0,
+        "G3_total": 2.938767567593009e-14,
+        "energy": 5.324127650649352e-14,
+        "inventory": 2.8268349474261197e-14,
+        "mass_drift": 5.241523014463604e-14,
+        "metal_drift": 5.411719911440958e-14,
+        "momentum": 1.6618162025499677e-13,
+        "momentum_drift": 2.90941680955529e-13
+      },
+      "stars": [
+        0,
+        1662,
+        3324,
+        4983
+      ]
+    }
+  },
+  "workflows": 15
+}
