@@ -6,12 +6,17 @@ use moving_mesh::three_d::fit::FitOrder3;
 use sha2::{Digest, Sha256};
 use std::io::{BufWriter, Write};
 
+mod faces;
 mod weights;
 
 const FLOW: Vec3 = [1., 1., 2.];
 const SCALE: f64 = 1e-3;
 
 fn tube(n: u32) -> Result<PeriodicMhd3> {
+    tube_with(n, FaceReconstruction3::CartesianDriftHlld)
+}
+
+fn tube_with(n: u32, face: FaceReconstruction3) -> Result<PeriodicMhd3> {
     let domain = Domain3 {
         anchor: [0.; 3],
         width: [1., 1., 2.],
@@ -37,7 +42,7 @@ fn tube(n: u32) -> Result<PeriodicMhd3> {
         field_scale: SCALE,
     };
     let methods = CoupledMethods3 {
-        face: FaceReconstruction3::CartesianDriftHlld,
+        face,
         correction: InductionCorrection3::RectangularResidual,
         ..CoupledMethods3::default()
     };
