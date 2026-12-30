@@ -13,6 +13,8 @@ use galaxy_ism::{IsmError, wind::Wind};
 use mhd_parallel::peers::{Part, Peers, agree, current, profile::phase};
 
 #[cfg(test)]
+mod sweep;
+#[cfg(test)]
 mod tests;
 
 const LOST: CosmicError = CosmicError::Setup("lost communication during wind pairing");
@@ -94,16 +96,20 @@ fn orient(gas: &Gas, credits: &[[f64; 1]], i: usize, j: usize) -> [usize; 2] {
     }
 }
 
+// Local indices preserve global ID order (Part). Nonnegative, finite
+// distances sort in the same order as their bit patterns.
+type Edge = (usize, u64, usize);
+
 fn candidates(
     gas: &Gas,
     credits: &[[f64; 1]],
     model: Wind,
     units: Units,
-) -> Result<Vec<Vec<usize>>, CosmicError> {
-    let mut rows = Vec::with_capacity(gas.own().len());
+) -> Result<Vec<Edge>, CosmicError> {
+    let own = gas.own();
+    let mut edges = Vec::new();
     let original = StellarSources::original();
-    for i in gas.own() {
-        let mut order = Vec::new();
+    for i in own.clone() {
         for &face in gas.mesh.faces_of(i) {
             let face = &gas.mesh.faces[face as usize];
             let j = if face.left as usize == i {
@@ -115,6 +121,9 @@ fn candidates(
                 continue;
             }
             let j = j as usize;
+            if j < i && own.contains(&j) {
+                continue;
+            }
             let available = credits[i][0] + credits[j][0];
             if available == 0. {
                 continue;
@@ -122,9 +131,13 @@ fn candidates(
             let [first, second] = orient(gas, credits, i, j);
             let mass =
                 gas.cells[first].mass * units.mass_kg + gas.cells[second].mass * units.mass_kg;
-            let cost = model
-                .event_energy(original, mass)
-                .map_err(CosmicError::Wind)?;
+            let Ok(cost) = model.event_energy(original, mass) else {
+                // The serial scan checks all unused neighbours of a free
+                // initiator. Put a bad cost first in that row. The plan
+                // will reject it unless an earlier pair retired an endpoint.
+                edges.push((first, 0, second));
+                continue;
+            };
             if available < cost {
                 continue;
             }
@@ -135,50 +148,65 @@ fn candidates(
             if !distance.is_finite() {
                 return Err(INVALID);
             }
-            order.push((gas.name(first), distance.to_bits(), gas.name(second), j));
+            edges.push((first, distance.to_bits() + 1, second));
         }
-        // Reverse for constant-time removal from the end. IDs break exact
-        // distance ties and repeated periodic faces give only one edge.
-        order.sort_unstable_by(|a, b| b.cmp(a));
-        order.dedup();
-        rows.push(order.into_iter().map(|(_, _, _, j)| j).collect());
     }
-    Ok(rows)
+    edges.sort_unstable();
+    edges.dedup(); // Multiple periodic faces can represent the same pair.
+    Ok(edges)
 }
 
-// The least remaining edge at BOTH endpoints must also win the serial
-// scan. All such pairs commute. Remove their endpoints and repeat.
-// Every nonempty graph has a global minimum, so stalling is an error.
+// The first unresolved incident edge prevents its endpoints from taking
+// any later edge in this pass. This uncertainty propagates over local
+// edges. Two unblocked local endpoints can commit immediately. For a
+// boundary pair each owner must independently offer it as first choice.
+// Thus every committed edge wins in the serial scan, and the globally
+// earliest live edge guarantees progress even across empty owners.
 fn matching(
     p: &dyn Peers,
     part: &Part,
-    mut rows: Vec<Vec<usize>>,
+    mut edges: Vec<Edge>,
 ) -> Result<Vec<Option<usize>>, CosmicError> {
+    let own = part.own();
     let mut taken = vec![[0.]; part.len()];
     let mut choice = vec![[-1.]; part.len()];
-    let mut matched = vec![None; part.own().len()];
+    let mut blocked = vec![false; part.len()];
+    let mut matched = vec![None; own.len()];
+    let mut offers = Vec::new();
     loop {
-        let mut proposals = 0;
-        for (i, row) in part.own().zip(&mut rows) {
-            if taken[i][0] != 0. {
-                row.clear();
+        choice.fill([-1.]);
+        blocked.fill(false);
+        offers.clear();
+        let mut hits = [0_i64];
+        edges.retain(|&(a, _, b)| {
+            if taken[a][0] != 0. || taken[b][0] != 0. {
+                return false;
             }
-            while row.last().is_some_and(|&j| taken[j][0] != 0.) {
-                row.pop();
+            let (i, j) = if own.contains(&a) { (a, b) } else { (b, a) };
+            if own.contains(&j) {
+                if !blocked[i] && !blocked[j] {
+                    matched[i - own.start] = Some(j);
+                    matched[j - own.start] = Some(i);
+                    taken[i] = [1.];
+                    taken[j] = [1.];
+                    hits[0] += 2;
+                    return false;
+                }
+                blocked[j] = true;
+            } else if !blocked[i] {
+                choice[i] = [part.name(j) as f64];
+                offers.push((i, j));
             }
-            choice[i][0] = row.last().map_or(-1., |&j| part.name(j) as f64);
-            proposals += i64::from(!row.is_empty());
-        }
-        if agree(proposals == 0) {
+            blocked[i] = true;
+            true
+        });
+        if agree(offers.is_empty()) {
             break;
         }
-        phase("wind offers", || part.fill(p, &mut choice)).map_err(|_| LOST)?;
-        let mut hits = [0_i64];
-        for ((i, row), result) in part.own().zip(&rows).zip(&mut matched) {
-            if let Some(&j) = row.last()
-                && choice[j][0] == part.name(i) as f64
-            {
-                *result = Some(j);
+        together(phase("wind offers", || part.fill(p, &mut choice)).map_err(|_| LOST))?;
+        for &(i, j) in &offers {
+            if choice[j][0] == part.name(i) as f64 {
+                matched[i - own.start] = Some(j);
                 taken[i] = [1.];
                 hits[0] += 1;
             }
@@ -187,7 +215,7 @@ fn matching(
         if hits[0] <= 0 || hits[0] % 2 != 0 {
             return Err(INVALID);
         }
-        part.fill(p, &mut taken).map_err(|_| LOST)?;
+        together(part.fill(p, &mut taken).map_err(|_| LOST))?;
     }
     Ok(matched)
 }
@@ -249,9 +277,9 @@ pub(super) fn apply(
     let p = &*peers;
     let part = gas.part().ok_or(INVALID)?;
     let mut funds = together(fund(gas, state, active, units))?;
-    part.fill(p, &mut funds.available).map_err(|_| LOST)?;
-    let rows = together(candidates(gas, &funds.available, state.model, units))?;
-    let matched = matching(p, part, rows)?;
+    together(part.fill(p, &mut funds.available).map_err(|_| LOST))?;
+    let edges = together(candidates(gas, &funds.available, state.model, units))?;
+    let matched = matching(p, part, edges)?;
     let plan = together(plan(gas, &mut funds, matched, state.model, units))?;
     let mut counts = [plan.launches.len() as i64, plan.updates.len() as i64];
     p.sum(&mut counts).map_err(|_| LOST)?;

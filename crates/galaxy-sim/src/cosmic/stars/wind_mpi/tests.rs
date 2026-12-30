@@ -7,13 +7,13 @@ use crate::{
 use mhd_parallel::peers::local;
 
 const N: usize = 2048;
-const UNITS: Units = Units {
+pub(super) const UNITS: Units = Units {
     mass_kg: 1.0e30,
     velocity_m_s: 1.0e5,
     length_m: 1.0e18,
 };
 
-fn mesh() -> Gas {
+pub(super) fn mesh() -> Gas {
     let sites = (0..N)
         .map(|i| [i % 16, i / 16 % 16, i / 256].map(|x| x as f64 + 0.5))
         .collect();
@@ -32,7 +32,7 @@ fn mesh() -> Gas {
     .unwrap()
 }
 
-fn wind(n: usize) -> State {
+pub(super) fn wind(n: usize) -> State {
     State {
         model: Wind::new(0.25, 2.).unwrap(),
         credits_j: vec![0.; n],
