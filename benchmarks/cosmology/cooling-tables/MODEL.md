@@ -58,12 +58,17 @@ No root interpolation is done in a signed net rate. Use the existing
 [Compton function](../../../crates/galaxy-ism/src/cooling.rs) once at
 the interpolated electron density and actual query temperature and
 redshift. If its result M is positive, add M to C. Otherwise add −M to
-H. The source integrator receives both gross transfers.
+H. The optional [cold carbon model](cii/MODEL.md) also interpolates
+a positive coefficient in a separate array. It adds its signed line
+exchange, including CMB pumping, once on the appropriate side of the
+ledger. The source integrator receives both gross transfers.
 
 ## Identity
 
-`CoolingTable::identity` returns the SHA-256 digest of the following
-ordered sequence. The byte strings have no terminators.
+The base SHA-256 digest covers the following ordered sequence. The byte
+strings have no terminators. `CoolingTable::identity` returns this digest
+for all four-field tables. The [cold line extension](cii/MODEL.md#identity-and-use)
+also binds its extra coefficient and the radiative balance convention.
 
 1. ASCII `openmhd-cooling-v1/linear-z-Z-rho-T/optically-thin/SI/u-ne-C-Huv/CMB-Cen-2.72548`.
 2. All 32 bytes of the radiation-history identity. All-zero bytes
@@ -81,8 +86,9 @@ identity. A caller loading a checkpoint must compare all 32 bytes using
 state. All MPI participants must agree on those bytes collectively.
 Neither table hydration nor peer communication is performed by this
 crate. The one-zone controls check the immutable identity and rebinding
-interface. The enclosing source driver still needs checkpoint and
-collective agreement tests.
+interface. The enclosing source driver has [separate checkpoint and
+collective agreement controls](coupled/README.md) for primordial and
+hot tables. The cold line has been exercised only at parcel level.
 
 ## Reproducible model generators
 
@@ -127,6 +133,11 @@ These two inputs serve different controls.
   control omits bound carbon, metal lines, abundance patterns,
   shielding and a metal ionization network. It cannot describe gas
   cooling into a star-forming phase.
+- `CoolingTable::cold_carbon` is a separate [C⁺ line control](cii/MODEL.md)
+  over 100–2,000 K with electrons and neutral H as collision partners.
+  The ion charge is fixed, the H/He UV history is zero and CMB line
+  pumping is distinct from Compton scattering. Never interpolate
+  between the cold and hot experiments.
 
 The [one-zone reference](../../../crates/galaxy-ism/src/cooling_table/tests/zones.rs)
 computes a second hot-gas value at the requested state by solving

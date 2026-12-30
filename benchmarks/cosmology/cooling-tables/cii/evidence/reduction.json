@@ -1,0 +1,12 @@
+{
+  "command": "set -eu\nexport OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1\necho 'be8402ba26db197c5259f502804a5f7bd668cf5514f5ffc0da03510cd7667889  measure.py' | sha256sum -c -\necho 'ac72e81642526c66482bcbfc3f1e0d0463e6df29269ef855b828a880219b1e86  reduce.py' | sha256sum -c -\necho 'a61585e515bc6fae8f30f943d0ac09c5fdc5d7a4e97330ba15d768cea5d87c88  runs.json' | sha256sum -c -\necho 'aa5fa02aec2091a62b18a84ef70a02e71d914d277799e8fb8ea59a050c0793b5  references.json' | sha256sum -c -\nsha256sum measure.py reduce.py runs.json references.json execute.sh > receipt\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max >> receipt\nrc=0\ntimeout 200 python3 -B measure.py runs.json references.json > results.json 2> error || rc=$?\necho status $rc >>receipt\nsha256sum results.json >>receipt\ncat receipt error\nexit $rc\n",
+  "cpu": 1,
+  "digest": "fad255197a929d31d29b0a5db8076551027d2b9c84fecd7d10a115bc6e391051",
+  "end": "2026-12-30T19:31:57",
+  "image": "sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+  "memory": "2Gi",
+  "receipt": "be8402ba26db197c5259f502804a5f7bd668cf5514f5ffc0da03510cd7667889  measure.py\nac72e81642526c66482bcbfc3f1e0d0463e6df29269ef855b828a880219b1e86  reduce.py\na61585e515bc6fae8f30f943d0ac09c5fdc5d7a4e97330ba15d768cea5d87c88  runs.json\naa5fa02aec2091a62b18a84ef70a02e71d914d277799e8fb8ea59a050c0793b5  references.json\na5207294904a40b11249e3f0220bfe8b9a62c9cc9b97a7628afd92a09fa29bc3  execute.sh\nmax 100000\n2147483648\nstatus 0\n8fd83c68bf7b4659158afc994cdb0731fec0687f63476ab2e9ac960f1d41a33e  results.json\n",
+  "start": "2026-12-30T19:31:51",
+  "status": "finished",
+  "workflow": "om26-ct547-0ea06ee245-reduce-be8402.1"
+}
