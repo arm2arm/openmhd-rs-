@@ -479,6 +479,7 @@ fn induction_rates(
                 | FaceReconstruction3::CartesianSlipHlld
                 | FaceReconstruction3::CartesianCenteredHlld
                 | FaceReconstruction3::CartesianDriftHlld
+                | FaceReconstruction3::ProductHlld
                 | FaceReconstruction3::CompactCellAveragesHlld => {
                     return Err("unregistered full-HLLD Alfvén rate profile".into());
                 }
