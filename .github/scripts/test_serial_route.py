@@ -1,3 +1,4 @@
+import json
 import os
 import re
 import subprocess
@@ -11,7 +12,18 @@ import serial_route
 
 REPO = "arm2arm/openmhd-rs-"
 BASE = "1" * 40
-MOVIE = "docs/images/rotating_voronoi_disk/rotating-voronoi-disk.mp4"
+DISK = "docs/images/rotating_voronoi_disk/"
+MOVIE = DISK + "rotating-voronoi-disk.mp4"
+PR_548 = (
+    "README.md", "prompt.md",
+    "docs/images/orszag_tang_vortex/Orszag-Tang-4K.mp4",
+    "docs/images/orszag_tang_vortex/Orszag-Tang-poster.jpg",
+)
+PR_101 = (
+    "README.md", "prompt.md", "docs/galaxy/ROTATING_VORONOI_DISK_MOVIES.md",
+    *(DISK + name + "-voronoi-disk." + ext for name in
+      ("exponential-15k", "exponential", "heated", "pulsing", "rotating") for ext in ("jpg", "mp4")),
+)
 
 
 class RouteTest(unittest.TestCase):
@@ -60,12 +72,22 @@ class RouteTest(unittest.TestCase):
     def docs_only(self):
         return serial_route.select_route("pull_request", self.event, REPO, self.merge_sha)[0]
 
-    def test_movie_pr(self):
-        for path in ("README.md", "prompt.md", "docs/galaxy/ROTATING_VORONOI_DISK_MOVIES.md", MOVIE):
-            self.write(path)
-        self.merge()
-        self.assertTrue(self.docs_only())
-        self.baseline.assert_called_once_with(self.base, REPO)
+    def test_presentation_merges(self):
+        for paths in (
+            PR_548, PR_101,
+            ("docs/ISSUE_BACKLOG.md", "docs/ROADMAP.md", "docs/OVERVIEW.md"),
+            ("docs/guides/getting_started/First-run.md",),
+            ("docs/images/Next_Example/4K/Run_2.mp4", "docs/images/Next_Example/posters/Run_2.jpeg",
+             "docs/images/Next_Example/posters/Run_2-poster.png", "docs/galaxy/NEXT_EXAMPLE_MOVIE.md"),
+        ):
+            with self.subTest(paths=paths):
+                self.git("reset", "--hard", self.base)
+                self.baseline.reset_mock()
+                for path in paths:
+                    self.write(path)
+                self.merge()
+                self.assertTrue(self.docs_only())
+                self.baseline.assert_called_once_with(self.base, REPO)
 
     def test_code_and_unlisted_inputs(self):
         for path in (
@@ -73,7 +95,18 @@ class RouteTest(unittest.TestCase):
             "docs/galaxy/MESH_3D_SPEC.md", "benchmarks/m2/c03/freeze_v1.json",
             ".github/workflows/ci.yml", ".github/scripts/serial_route.py", "Cargo.lock",
             "rust-toolchain.toml", "unknown.md", "README.md\nprompt.md", "docs/CI_SPEEDUP.md ",
-            "docs/images/rotating_voronoi_disk/subdirectory/another.mp4",
+            "Cargo.toml", "scripts/check_m0_spec.py", "tests/reference/README.md",
+            "benchmarks/README.md", "benchmarks/m2/c03/FREEZE.md", "docs/galaxy/M2C_GATE_STATUS.md",
+            "docs/PAPER_IMPLEMENTATION_SPEC.md", "docs/REANA.md", "docs/DEPENDENCIES.md",
+            "docs/NUMERICS.md", "docs/VALIDATION.md", "docs/KNOWLEDGE_GRAPH.md",
+            "docs/galaxy/results/README.md", "docs/galaxy/fixtures/README.md", "docs/paper/README.md",
+            "docs/images/geometry3_actual_20261123/case0048/bridge.py",
+            "docs/images/c03_recovery_20261212/drift/planes.npz", "docs/images/foo/provenance.json",
+            "docs/images/nbody_merger_100/merger.mp4", "docs/images/stellar-winds/flows.mp4",
+            "docs/images/knowledge_graph/knowledge_graph_evolution.mp4",
+            "docs/images/m1_completion/alfven_snapshot.png", "docs/images/movie/.hidden.jpg",
+            "docs/images/movie/fake.py.mp4", "docs/images/movie/unsafe.svg", "docs/images/movie/film.mp4 ",
+            "docs/images/movie/a\nb.jpg", "docs/images/movie/clip.MP4", "docs/guides/run.py.md",
         ):
             with self.subTest(path=path):
                 self.git("reset", "--hard", self.base)
@@ -129,6 +162,30 @@ class RouteTest(unittest.TestCase):
         self.assertFalse(self.docs_only())
         self.assertFalse(serial_route.docs_diff(b":100644 100644 invalid hashes M\0README.md\0"))
 
+    def test_incomplete_or_dubious_raw_records(self):
+        record = b":000000 100644 " + b"0"*40 + b" " + b"1"*40 + b" A\0README.md\0"
+        self.assertTrue(serial_route.docs_diff(record))
+        for bad in (record[:-1], record + record, record + b"truncated\0",
+                    record.replace(b"1"*40, b"0"*40), record.replace(b"A\0", b"M\0"),
+                    record.replace(b"README.md", b"docs/images/../film.mp4"),
+                    record.replace(b"README.md", b"docs/images//film.jpg"),
+                    record.replace(b"README.md", b"docs/images/a/film\xff.jpg"),
+                    record.replace(b"README.md", b"docs/images/a/b\\film.jpg")):
+            with self.subTest(bad=bad):
+                self.assertFalse(serial_route.docs_diff(bad))
+
+    def test_wrong_checkout_or_target(self):
+        self.write(MOVIE)
+        self.merge()
+        pr = self.event["pull_request"]
+        for obj, change in ((pr["base"], dict(ref="feature")), (pr["head"], dict(sha=BASE)),
+                            (pr["base"]["repo"], dict(full_name="another/repo"))):
+            with patch.dict(obj, **change):
+                self.assertFalse(self.docs_only())
+        self.git("checkout", "-q", "--detach", self.base)
+        self.assertFalse(self.docs_only())
+        self.baseline.assert_not_called()
+
     def test_main_and_manual(self):
         for name in ("push", "workflow_dispatch"):
             with self.subTest(event=name):
@@ -143,6 +200,20 @@ class RouteTest(unittest.TestCase):
         self.baseline.side_effect = TimeoutError
         self.assertFalse(self.docs_only())
 
+    def test_unexpected_router_error_writes_full(self):
+        self.write("README.md")
+        self.merge()
+        self.baseline.side_effect = RuntimeError
+        event = self.root / "event"
+        event.write_text(json.dumps(self.event))
+        output = self.root / "output"
+        with patch.dict(os.environ, GITHUB_EVENT_NAME="pull_request", GITHUB_EVENT_PATH=str(event),
+                        GITHUB_REPOSITORY=REPO, GITHUB_SHA=self.merge_sha,
+                        GITHUB_OUTPUT=str(output), GITHUB_STEP_SUMMARY=str(self.root / "summary")), \
+                patch("builtins.print"):
+            serial_route.main()
+        self.assertEqual(output.read_text(), "docs_only=false\n")
+
 
 class BaselineTest(unittest.TestCase):
     def test_trusted_full_attempt(self):
@@ -151,17 +222,29 @@ class BaselineTest(unittest.TestCase):
             "path": ".github/workflows/ci.yml", "head_repository": {"full_name": REPO},
             "id": 7, "run_attempt": 3,
         }
-        jobs = [{"name": name, "conclusion": "success", "steps": [
+        required = {**serial_route.FULL_STEPS, "route": serial_route.GATES}
+        jobs = [{"name": name, "run_id": 7, "run_attempt": 3, "head_sha": BASE,
+                 "conclusion": "success", "steps": [
             {"name": step, "conclusion": "success"} for step in sorted(steps)
-        ]} for name, steps in serial_route.RUST_STEPS.items()]
+        ]} for name, steps in required.items()]
 
-        def baseline(jobs):
-            with patch("serial_route.actions_get", side_effect=[{"workflow_runs": [run]}, {"jobs": jobs}]) as get:
+        def baseline(jobs, extra=0):
+            page = {"jobs": jobs, "total_count": len(jobs) + extra}
+            with patch("serial_route.actions_get", side_effect=[{"workflow_runs": [run]}, page]) as get:
                 result = serial_route.green_baseline(BASE, REPO)
                 self.assertEqual(get.call_args.args, ("runs/7/attempts/3/jobs?per_page=100",))
             return result
 
         self.assertEqual(baseline(jobs), (7, 3))
+        self.assertIsNone(baseline(jobs, extra=1))
+        self.assertIsNone(baseline(jobs + jobs[:1]))
+        for field, value in (("run_id", 8), ("run_attempt", 2), ("head_sha", "2" * 40)):
+            with patch.dict(jobs[0], **{field: value}):
+                self.assertIsNone(baseline(jobs))
+        # The actual #548 base ran the same gates in archives.
+        legacy = [dict(job, steps=job["steps"] + jobs[-1]["steps"]) if job["name"] == "archives"
+                  else job for job in jobs[:-1]]
+        self.assertEqual(baseline(legacy), (7, 3))
         for job in jobs:
             with self.subTest(missing=job["name"]):
                 self.assertIsNone(baseline([other for other in jobs if other is not job]))
@@ -170,7 +253,9 @@ class BaselineTest(unittest.TestCase):
                     with self.subTest(job=job["name"], item=item["name"], result=result), \
                             patch.dict(item, conclusion=result):
                         self.assertIsNone(baseline(jobs))
-        for field, value in (("event", "pull_request"), ("head_branch", "feature"), ("head_sha", "2" * 40)):
+        for field, value in (("event", "pull_request"), ("head_branch", "feature"), ("head_sha", "2" * 40),
+                             ("path", ".github/workflows/other.yml"), ("conclusion", "failure"),
+                             ("head_repository", {"full_name": "other/repo"})):
             with self.subTest(field=field), patch(
                 "serial_route.actions_get", return_value={"workflow_runs": [dict(run, **{field: value})]}
             ) as get:
@@ -181,12 +266,14 @@ class BaselineTest(unittest.TestCase):
 class SerialWorkflowTest(unittest.TestCase):
     """Keep the routed step names in sync with the authenticated baseline."""
 
-    GUARD = "if: steps.route.outputs.docs_only != 'true'"
+    HEAVY = ("archives", "replays", "lint", "tests")
+    GUARD = "!cancelled() && (needs.route.result != 'success' || needs.route.outputs.docs_only != 'true')"
 
     def setUp(self):
         workflow = Path(__file__).resolve().parents[1] / "workflows/ci.yml"
         self.source = workflow.read_text(encoding="utf-8")
         # Match the checked-in block style without a YAML package on the runner.
+        self.source = re.sub(r"^ +#.*\n", "", self.source, flags=re.MULTILINE)
         head, *jobs = re.split(r"\n  (?=[a-z]+:\n    )", self.source.split("\njobs:", 1)[1])
         self.assertEqual(head, "")
         self.jobs = {}
@@ -203,50 +290,90 @@ class SerialWorkflowTest(unittest.TestCase):
         self.assertIn("\npermissions:\n  actions: read\n  contents: read\n", self.source)
         self.assertEqual(self.source.count("permissions:"), 1)
         self.assertNotIn("continue-on-error:", self.source)
-        self.assertEqual(list(self.jobs), ["archives", "replays", "lint", "tests", "check"])
+        self.assertEqual(list(self.jobs), ["route", *self.HEAVY, "check"])
+        self.assertIn("  push:\n    branches: [main]\n  pull_request:\n  workflow_dispatch:", self.source)
+        self.assertNotIn("paths", self.source.split("concurrency:")[0])
         checkout = ("uses: actions/checkout@v4", "with:", "fetch-depth: 2", "persist-credentials: false")
-        for name in ("archives", "replays", "lint", "tests"):
-            self.assertEqual(self.jobs[name][1][0], checkout)
-        header, steps = self.jobs["archives"]
+        header, steps = self.jobs["route"]
         self.assertNotIn("if:", header)
-        self.assertFalse([step for step in steps if any(line.startswith("if:") for line in step)])
-        for gate in ("-m unittest discover -s .github/scripts", "scripts/check_m0_spec.py",
-                     "scripts/check_reference_packet.py", "benchmarks/m2/c03/check_freeze.py"):
+        self.assertIn("docs_only: ${{ steps.route.outputs.docs_only }}", header)
+        self.assertEqual(steps[0][:4], checkout)
+        self.assertIn("sparse-checkout: |", steps[0])
+        self.assertIn(("run: python3 -m unittest discover -s .github/scripts -p test_serial_route.py",), steps)
+        self.assertEqual(steps[-1], (
+            "name: Select serial check route", "id: route", "env:", "GH_TOKEN: ${{ github.token }}",
+            "run: python3 .github/scripts/serial_route.py",
+        ))
+        self.assertEqual(self.source.count("run: python3 .github/scripts/serial_route.py"), 1)
+        for gate in ("scripts/check_m0_spec.py", "scripts/check_reference_packet.py",
+                     "benchmarks/m2/c03/check_freeze.py"):
             self.assertIn((f"run: python3 {gate}",), steps)
+            self.assertIn(f"Run python3 {gate}", serial_route.GATES)
+        for name in self.HEAVY:
+            self.assertEqual(self.jobs[name][1][0], checkout)
+        for name in ("route", *self.HEAVY):
+            self.assertFalse([line for step in self.jobs[name][1] for line in step if line.startswith("if:")])
+        for name in ("archives", "replays"):
+            for label in serial_route.FULL_STEPS[name]:
+                line = "run: " + label[4:] if label.startswith("Run ") else "name: " + label
+                self.assertIn(line, [step[0] for step in self.jobs[name][1]])
+
+    def test_expensive_jobs_guarded_before_checkout(self):
+        for name in self.HEAVY:
+            header, steps = self.jobs[name]
+            self.assertIn("    needs: route\n", header)
+            self.assertIn(f'    if: "{self.GUARD}"\n', header)
+            self.assertGreater(len(steps), 1)
+        heavy = "\n".join(line for name in self.HEAVY for step in self.jobs[name][1] for line in step)
+        for command in ("cargo build", "cargo clippy", "cargo test --locked", "pip install",
+                        "benchmarks/replay_archives.py", "benchmarks/replay_tables.py"):
+            self.assertIn(command, heavy)
+            for name in ("route", "check"):
+                self.assertNotIn(command, str(self.jobs[name]))
 
     def test_required_check_needs_every_job(self):
         header, steps = self.jobs["check"]
         self.assertEqual(header.split("\n"), [
-            "    if: always()", "    needs: [archives, replays, lint, tests]", "    runs-on: ubuntu-latest", "",
+            "    if: always()", "    needs: [route, archives, replays, lint, tests]", "    runs-on: ubuntu-latest", "",
         ])
-        self.assertEqual(steps, [(
-            "name: Require every job", "env:",
+        step, = steps
+        self.assertEqual(step[:6], (
+            "name: Require every job", "env:", "ROUTE: ${{ needs.route.result }}",
+            "DOCS_ONLY: ${{ needs.route.outputs.docs_only }}",
             "RESULTS: ${{ needs.archives.result }} ${{ needs.replays.result }} ${{ needs.lint.result }} ${{ needs.tests.result }}",
-            'run: test "$RESULTS" = "success success success success"',
-        )])
+            "run: |",
+        ))
+        # Execute the actual aggregate with the runner's fail-on-error shell.
+        def passes(route, docs, results):
+            env = dict(os.environ, ROUTE=route, DOCS_ONLY=docs, RESULTS=" ".join(results))
+            return subprocess.run(["bash", "-e", "-c", "\n".join(step[6:])], env=env).returncode == 0
 
-    def rust(self, job):
-        steps = self.jobs[job][1]
-        route = next(i for i, step in enumerate(steps) if "id: route" in step)
-        self.assertEqual(steps[route][-1], "run: python3 .github/scripts/serial_route.py")
-        self.assertEqual(route, 1)
-        self.assertTrue(all(self.GUARD in step for step in steps[route + 1:]))
-        return steps[route + 1:]
+        for docs, expected in (("true", "skipped"), ("false", "success"), ("", "success")):
+            good = [expected] * len(self.HEAVY)
+            self.assertTrue(passes("success", docs, good))
+            for bad in ("cancelled", "failure", "skipped", ""):
+                self.assertFalse(passes(bad, docs, good))
+            for i, job in enumerate(self.HEAVY):
+                for result in ("cancelled", "failure", "skipped", "success"):
+                    with self.subTest(docs=docs, job=job, result=result):
+                        changed = good.copy()
+                        changed[i] = result
+                        self.assertEqual(passes("success", docs, changed), result == expected)
 
     def test_lint_route(self):
-        install, *rest = self.rust("lint")
+        install, *rest = self.jobs["lint"][1][1:]
         self.assertEqual(install, (
-            "name: Install pinned Rust toolchain", self.GUARD,
+            "name: Install pinned Rust toolchain",
             "run: rustup toolchain install 1.101.0 --profile minimal --component rustfmt --component clippy",
         ))
         names = {"Run " + step[-1].removeprefix("run: ") for step in rest}
-        self.assertEqual(names | {serial_route.TOOLCHAIN}, serial_route.RUST_STEPS["lint"])
+        self.assertEqual(names | {serial_route.TOOLCHAIN}, serial_route.FULL_STEPS["lint"])
 
     def test_shards_partition_the_workspace_tests(self):
-        install, select = self.rust("tests")
+        install, select = self.jobs["tests"][1][1:]
         self.assertEqual(install[0], f"name: {serial_route.TOOLCHAIN}")
         self.assertEqual(select, (
-            "name: Run the selected tests", self.GUARD, "env:", "CARGO_PROFILE_TEST_OPT_LEVEL: '1'",
+            "name: Run the selected tests", "env:", "CARGO_PROFILE_TEST_OPT_LEVEL: '1'",
             "CARGO_PROFILE_TEST_DEBUG: 'line-tables-only'", "CARGO_PROFILE_TEST_DEBUG_ASSERTIONS: 'true'",
             "CARGO_PROFILE_TEST_OVERFLOW_CHECKS: 'true'", "CARGO_PROFILE_TEST_INCREMENTAL: 'false'",
             "SELECT: ${{ matrix.select }}", "run: set -f; cargo test --locked $SELECT",
