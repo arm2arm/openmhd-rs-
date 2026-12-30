@@ -21,14 +21,17 @@ aperture has a 245 physical kpc/h radius. This is a manufactured,
 nonmagnetic test of coupling. Its early cloud abundance and stellar
 formation rates have no population interpretation.
 
-| Scale factor | Stars | Stellar mass in aperture | Hole mass | Mass accreted this step | Heat this step |
-|---:|---:|---:|---:|---:|---:|
-| 0.010100 | 1,646 | 21.18999 | 0.00200000000 | 0 | 0 |
-| 0.010101 | 1,660 | 21.35258 | 0.00200006435 | 6.43477 × 10⁻⁸ | 28.91640 |
-| 0.010102 | 1,672 | 21.48806 | 0.00200012870 | 6.43529 × 10⁻⁸ | 28.91876 |
+| Scale factor | Stars | Expected SFR (M☉/yr) | Stellar mass in aperture | Hole mass | Mass accreted this step | Heat this step |
+|---:|---:|---:|---:|---:|---:|---:|
+| 0.010100 | 1,646 | 4,539,574 | 21.18999 | 0.00200000000 | 0 | 0 |
+| 0.010101 | 1,660 | 4,529,806 | 21.35258 | 0.00200006435 | 6.43477 × 10⁻⁸ | 28.91640 |
+| 0.010102 | 1,672 | 4,528,931 | 21.48806 | 0.00200012870 | 6.43529 × 10⁻⁸ | 28.91876 |
 
-These are the mixed-clock values. Masses are in 10¹⁰ M☉/h and heat in
-that mass unit times (km/s)². Assembly at the first endpoint supplied
+These are the mixed-clock values. [Expected SFR](../../../crates/galaxy-sim/src/cosmic/stars.rs)
+measures the expected mass locked into stars across the whole box per
+physical year during that interval. The star count records the actual
+random draws. Masses are in 10¹⁰ M☉/h and heat in that mass unit times
+(km/s)². Assembly at the first endpoint supplied
 2 × 10⁷ M☉/h from gas. New stars inside the aperture already exceeded
 the 1.2 × 10¹⁰ M☉/h threshold. The next two intervals accreted a total
 of 1,287.006 M☉/h at the Eddington limit. Heat agreed with
@@ -82,6 +85,11 @@ force, transfer, clock and published budget repeated. Rounding the serial
 aperture mass once increased its three reported values by 1.56, 1.63 and
 1.71 × 10⁻¹³ in box mass units. The revised serial and MPI sink records
 agree exactly, including the host masses.
+
+After [validating the dark particles returned to each owner](../gravity-guards/README.md#dark-drift-returns),
+we repeated the one-rank, four-rank and four-rank retry cases on the
+source of `75bcbf332`. All 30 state, clock and hole records matched the
+previous runs byte for byte. Both malformed-message controls passed.
 
 The [35 separate test receipts](controls.json) cover 18 regressions at
 `2e7dd9823`, one 4³ active checkpoint and bin-zero control at `32c1cccfe`,

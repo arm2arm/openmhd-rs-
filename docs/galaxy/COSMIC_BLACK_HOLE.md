@@ -1,8 +1,8 @@
 # A central black hole in the expanding gas box
 
-The single-process [G3 box](COSMIC_STARS.md) can evolve one gas-funded
-central black hole with thermal feedback. It is off by default. This is a
-small-box implementation of the accretion model in [Khalatyan et al. 2008,
+The [G3 box](COSMIC_STARS.md) can evolve one gas-funded black hole
+with thermal feedback in a serial or distributed run. It is off by default.
+The small box uses the accretion model in [Khalatyan et al. 2008,
 §2.3, pp. 6–9](https://arxiv.org/pdf/0712.3289#page=6) (K08). For isolated
 galaxies see [the separate model](BLACK_HOLES.md).
 
@@ -30,7 +30,7 @@ document this numerical change. Older runs remain tied to their sources.
 
 ## Run a short control
 
-These are example arguments for separate REANA cases. Use a fresh output
+These single-process examples use separate REANA workflows. Use a fresh output
 directory for each. The 4³ dense fixture and very large stellar aperture
 exercise the code in a few steps. They describe no physical galaxy.
 
@@ -70,9 +70,9 @@ The three required `--k08-bh` values are
 The library calls are `Universe::enable_stars(config)` followed by
 `enable_k08(K08Config { seed_a, anchor, radius_kpc_h })` before stepping.
 Use `k08()` for the model, diagnostics and budgets. `black_hole()` returns
-the particle once assembly has begun. The source path requires an undivided
-periodic box and at least 41 gas cells for K08. Legacy gas and dark runs
-do not enable stellar or BH sources.
+the particle once assembly has begun. This driver uses an undivided
+periodic box. K08 requires at least 41 gas cells in the box. Legacy gas
+and dark runs do not enable stellar or BH sources.
 
 ## Seed, freeze and activation
 
@@ -162,8 +162,9 @@ transfers, already present in `released`. Take these terms from
 `holes.tsv`, `sources.tsv` and, when enabled, `winds.tsv`. Include the
 BH inventory in total mass, metal and momentum comparisons.
 
-`stellar_checkpoint()` selects the SHA-256 checked `C3k08v01` schema
-when enabled. It binds the seed settings and existing stellar and wind
+For a single process with a black hole enabled, `stellar_checkpoint()`
+selects the SHA-256 checked `C3k08v01` schema. The checkpoint binds
+the seed settings and existing stellar and wind
 configuration, stores the particle, latch, sample and both budgets and
 rebuilds gravity with the hole on load. Use `from_source_checkpoint` with
 the original configuration or repeat the driver command with the same
@@ -177,7 +178,7 @@ The standard 50 Mpc/h, 128³ gas input has a mean gas mass of about
 7.97 × 10⁸ solar masses/h, roughly 40 times the seed. K08 had
 1.48 × 10⁶ solar masses/h per gas particle. The box also uses one
 comoving softening for all species. The code has no bound group finder,
-automatic halo seeding, cosmological BH mergers or multi-rank sources.
+automatic halo seeding, cosmological BH mergers or distributed sink restarts.
 The zero-UV gas model, existing metal range and [C1 and C2 validation
 limits](../DEVELOPMENT_STATUS.md) still apply. A calibrated zoom and a
 matched comparison of galaxies with and without AGN remain separate work.

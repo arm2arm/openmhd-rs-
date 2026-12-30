@@ -178,6 +178,7 @@ def report():
                 repeated_vs_original=compare(repeated, cases), host_changes=changes,
                 bins=bins, seed_separation_mpc_h=separation,
                 mixed_seed=a, shared_seed=b, stars=[r["stars"] for r in boxes[1:]],
+                expected_sfr_msun_per_year=[r["budget"][15] for r in boxes[1:]],
                 host=[h["sample"][0] for h in holes], mass=holes[-1]["state"][0],
                 heat=holes[-1]["total"][2], accreted=holes[-1]["total"][1])
 
