@@ -94,11 +94,11 @@ pub struct Case<'a> {
     pub columns: &'a str,
 }
 
-/// Steps and repeated trials.
-pub type Counts = [u64; 2];
+/// Steps, halved trials and steps with first-order fluxes around some cell.
+pub type Counts = [u64; 3];
 
 /// Bytes of the numbers that follow the box in `restart.bin`.
-pub const TAIL: usize = 40;
+pub const TAIL: usize = 48;
 
 /// Begins or continues a run. `enter` may change the box before each step.
 pub fn evolve(
@@ -120,16 +120,16 @@ pub fn evolve(
     let clock = Instant::now();
     let (restart, table) = (folder.join("restart.bin"), folder.join("history.tsv"));
     let resumed = restart.exists();
-    // Steps, halved trials, the longest next step and how long it may not grow.
-    let (mut counts, mut dt, mut held) = ([0, 0], CAP, 0);
+    // The counts, the longest next step and how long it may not grow.
+    let (mut counts, mut dt, mut held) = ([0; 3], CAP, 0);
     let mut sim = if resumed {
         let bytes = fs::read(&restart)?;
         let (state, rest) = bytes.split_at(bytes.len() - TAIL);
         let word = |k: usize| rest[8 * k..8 * (k + 1)].try_into().unwrap();
-        counts = [u64::from_le_bytes(word(0)), u64::from_le_bytes(word(1))];
-        dt = f64::from_le_bytes(word(2));
-        held = u64::from_le_bytes(word(3));
-        if u64::from_le_bytes(word(4)) != u64::from(split) {
+        counts = [0, 1, 2].map(|k| u64::from_le_bytes(word(k)));
+        dt = f64::from_le_bytes(word(3));
+        held = u64::from_le_bytes(word(4));
+        if u64::from_le_bytes(word(5)) != u64::from(split) {
             return Err("this run started with the other conduction of heat".into());
         }
         ShearingBox::restart(state)?
@@ -171,6 +171,7 @@ pub fn evolve(
             counts[1] += 1;
         }
         counts[0] += 1;
+        counts[2] += u64::from(limits.iter().flatten().any(|s| s.repaired > 0));
         let speed = |s: &StageLimit| s.signal + s.transport;
         let limit = SAFE * 0.9 / limits.iter().flatten().map(speed).fold(0.0, f64::max);
         let time = sim.snapshot().time;
@@ -200,9 +201,10 @@ pub fn evolve(
         }
     }
     println!(
-        "COMPLETE t = {end} in {} steps, {} trials halved, {:.0} s",
+        "COMPLETE t = {end} in {} steps, {} trials halved, {} steps repaired, {:.0} s",
         counts[0],
         counts[1],
+        counts[2],
         clock.elapsed().as_secs_f64()
     );
     Ok(())
