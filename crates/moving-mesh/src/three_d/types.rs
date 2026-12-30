@@ -729,6 +729,11 @@ pub struct OwnedGeometryStats3 {
     pub peak_measures: usize,
     pub retained_bytes: usize,
     pub temporary_bytes: usize,
+    pub peak_index_bytes: usize,
+    pub peak_exchange_bytes: usize,
+    pub peak_clip_bytes: usize,
+    pub sent_bytes: usize,
+    pub received_bytes: usize,
     pub site_sent_bytes: usize,
     pub site_received_bytes: usize,
     pub rounds: usize,
@@ -740,6 +745,7 @@ pub struct OwnedGeometryStats3 {
 /// same slot. A fresh generation is required even for a rejected trial.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct OwnedSlot3 {
+    epoch: GeometryEpoch3,
     pub generation: u64,
     pub rank: usize,
     pub index: usize,
@@ -750,6 +756,7 @@ pub struct OwnedSlot3 {
 /// Only owned cells have incidence fans. Face keys use persistent identifiers
 /// and trajectory images, independent of the current rank and local order.
 pub struct OwnedGeometry3 {
+    pub(super) epoch: GeometryEpoch3,
     pub(super) domain: Domain3,
     pub(super) rank: usize,
     pub(super) generation: u64,
@@ -803,6 +810,7 @@ impl OwnedGeometry3 {
             .binary_search_by_key(&id, |c| c.generator.id)
             .ok()?;
         Some(OwnedSlot3 {
+            epoch: self.epoch,
             generation: self.generation,
             rank: self.rank,
             index,
@@ -810,7 +818,8 @@ impl OwnedGeometry3 {
         })
     }
     pub fn cell(&self, slot: OwnedSlot3) -> Result<&CellGeometry3, GeometryError3> {
-        if slot.generation != self.generation || slot.rank != self.rank {
+        if slot.epoch != self.epoch || slot.generation != self.generation || slot.rank != self.rank
+        {
             return Err(GeometryError3::EpochMismatch);
         }
         self.cells
