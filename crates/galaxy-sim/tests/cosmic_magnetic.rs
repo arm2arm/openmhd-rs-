@@ -116,6 +116,50 @@ fn part(points: impl Iterator<Item = (f64, f64, f64)>, wave: fn(f64) -> f64) -> 
     2.0 * sum / all
 }
 
+/// In uniform gas the comoving field stays, so B falls as 1/a² and its energy as 1/a⁴. The heat
+/// of the gas falls as 1/a².
+#[test]
+fn a_field_in_uniform_gas_only_expands() {
+    let mut universe = Wave {
+        cells: 12,
+        first: 0.1,
+        sound: 0.05,
+        softening: 0.1,
+        shift: &|_| 0.0,
+        speed: &|_| [0.0; 2],
+    }
+    .start();
+    let gas = &universe.gas;
+    let start = Carried::new(gas, |[x, y, _]| {
+        [0.0, 1e-9 * (TAU * x).sin(), 1e-9 * (TAU * y).cos()]
+    });
+    let start = start.with_mean(gas, [1e-8, 0.0, 2e-8]).unwrap();
+    // The comoving potential and uniform field, and the physical energies of field and gas for
+    // each comoving volume. The curl is not compared cell by cell: on a lattice, rounding decides
+    // which cells touch at a corner, and with them the fit of the potential changes.
+    let measure = |u: &Universe| {
+        let field = u.carried().unwrap();
+        let unit = 1.0 / u.a.sqrt();
+        let mut all = field.potential.clone();
+        all.push(field.mean);
+        let all: Vec<Vec3> = all.iter().map(|b| b.map(|x| x * unit)).collect();
+        let energies = [field.summary(&u.gas, [0.0; 3]).energy, u.energy().thermal];
+        (all, energies.map(|e| e / u.a.powi(2)))
+    };
+    universe.carry(start).unwrap();
+    let (before, old) = measure(&universe);
+    while universe.a < 0.2 {
+        universe.step(0.2).unwrap();
+    }
+    let (after, new) = measure(&universe);
+    let pairs = before.iter().flatten().zip(after.iter().flatten());
+    let change = pairs.map(|(x, y)| (x - y).abs() / 1e-9).fold(0.0, f64::max);
+    // A comoving volume grows as a³: energies of 1/a⁴ and 1/a² there go as 1/a and a, here over a³.
+    let [magnetic, thermal] = [new[0] / old[0] * 2.0, new[1] / old[1] * 4.0];
+    println!("uniform: potential changes by {change:.1e}, energies {magnetic} {thermal}");
+    assert!(change < 1e-3 && (magnetic - 1.0).abs() < 0.01 && (thermal - 1.0).abs() < 1e-6);
+}
+
 /// Mean error of B along the layers over the compressed field, just before the first shells
 /// meet at a = 1.
 fn frozen(cells: usize, end: f64) -> f64 {
