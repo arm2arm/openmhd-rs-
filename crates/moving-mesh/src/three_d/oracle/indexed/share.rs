@@ -15,6 +15,8 @@ use mhd_io::{Decoder, Encoder};
 use mhd_parallel::peers::{self, Peers, timed};
 use std::ops::Range;
 
+mod owned;
+
 type Wire<T> = std::result::Result<T, String>;
 type Parts = (Vec<CellGeometry3>, Vec<ClosedFace>, GeometryQuality3);
 
@@ -123,8 +125,8 @@ fn read_tensor(input: &mut Decoder<'_>) -> Wire<Tensor3> {
 
 /// The right side of a face for the process of its left cell. Only the terms
 /// that the comparison of both sides reads are sent.
-fn write_side(out: &mut Encoder, left: usize, side: &RawFace) {
-    out.usize(side.owner);
+fn write_side(out: &mut Encoder, owner: usize, left: usize, side: &RawFace) {
+    out.usize(owner);
     out.usize(left);
     write_image(out, side.plane.wrapped_image);
     let integral = &side.integral;
@@ -188,44 +190,9 @@ impl Build<'_, '_> {
     }
 
     fn read_side(&self, input: &mut Decoder<'_>) -> Wire<(FaceKey3, RawFace)> {
-        let (owner, left) = (input.usize()?, input.usize()?);
-        let image = read_image(input)?;
-        let sites = self.work.generators;
-        let [Some(&site), Some(&other)] = [owner, left].map(|i| sites.get(i)) else {
-            return Err("cell of a shared side".into());
-        };
-        let plane = text(bisector(site, other, left, image, self.work.width))?;
-        if plane.sign != -1 || self.process(left) != self.rank {
-            return Err("shared side of another process".into());
-        }
-        let integral = FaceIntegral {
-            plane: 0,
-            polygon: Vec::new(),
-            area: input.float()?,
-            normal: input.floats()?,
-            centroid: input.floats()?,
-            covariance: read_tensor(input)?,
-            local_fan: None,
-            distance: 0.,
-        };
-        let count = input.count(16)?;
-        let point = |input: &mut Decoder<'_>| -> Wire<Point> {
-            let mut value = || read_exact(input);
-            Ok(Point {
-                numerator: [value()?, value()?, value()?],
-                denominator: value()?,
-            })
-        };
-        let side = RawFace {
-            owner,
-            points: (0..count)
-                .map(|_| point(input).map(std::sync::Arc::new))
-                .collect::<Wire<_>>()?,
-            integral,
-            support: Vec::new(),
-            plane,
-        };
-        Ok((side.plane.key, side))
+        read_side(input, self.work, Ok, |_, left| {
+            self.process(left) == self.rank
+        })
     }
 
     /// Clip the own cells. Return them with the sides for other processes.
@@ -250,7 +217,7 @@ impl Build<'_, '_> {
                             return true;
                         };
                         let mut out = Encoder::new();
-                        write_side(&mut out, left, side);
+                        write_side(&mut out, side.owner, left, side);
                         foreign.push((self.process(left), out.finish()));
                         false
                     });
@@ -587,39 +554,92 @@ impl Build<'_, '_> {
     }
 
     fn read_closed(&self, input: &mut Decoder<'_>) -> Wire<ClosedFace> {
-        let (left, right) = (input.usize()?, input.usize()?);
-        let image = read_image(input)?;
-        let sites = self.work.generators;
-        let [Some(&low), Some(&high)] = [left, right].map(|i| sites.get(i)) else {
-            return Err("cell of a shared face".into());
-        };
-        let (key, sign) = text(key(low, high, image))?;
-        if sign != 1 {
-            return Err("reversed shared face".into());
-        }
-        let right_translation = input.floats()?;
-        let area = input.float()?;
-        let normal = input.floats()?;
-        let centroid_offset = input.floats()?;
-        let plane_distance = input.float()?;
-        let covariance = read_tensor(input)?;
-        Ok(ClosedFace {
-            face: SharedFace3 {
-                key,
-                left: left as u32,
-                right: Some(right as u32),
-                right_wrapped_image: image,
-                area,
-                normal,
-                centroid_offset,
-                plane_distance,
-                polygon: Vec::new(),
-                detail: Some(SharedFace3::details(covariance, None)),
-            },
-            right_translation,
-            support: FaceSupport3 { planes: Vec::new() },
-        })
+        read_closed(input, self.work.generators, Ok)
     }
+}
+
+fn read_side(
+    input: &mut Decoder<'_>,
+    work: &OwnerClipping<'_>,
+    slot: impl Fn(usize) -> Wire<usize>,
+    valid: impl Fn(usize, usize) -> bool,
+) -> Wire<(FaceKey3, RawFace)> {
+    let (owner, left) = (slot(input.usize()?)?, slot(input.usize()?)?);
+    let image = read_image(input)?;
+    let sites = work.generators;
+    let [Some(&site), Some(&other)] = [owner, left].map(|i| sites.get(i)) else {
+        return Err("cell of a shared side".into());
+    };
+    let plane = text(bisector(site, other, left, image, work.width))?;
+    if plane.sign != -1 || !valid(owner, left) {
+        return Err("shared side of another process".into());
+    }
+    let integral = FaceIntegral {
+        plane: 0,
+        polygon: Vec::new(),
+        area: input.float()?,
+        normal: input.floats()?,
+        centroid: input.floats()?,
+        covariance: read_tensor(input)?,
+        local_fan: None,
+        distance: 0.,
+    };
+    let count = input.count(16)?;
+    let point = |input: &mut Decoder<'_>| -> Wire<Point> {
+        let mut value = || read_exact(input);
+        Ok(Point {
+            numerator: [value()?, value()?, value()?],
+            denominator: value()?,
+        })
+    };
+    let side = RawFace {
+        owner,
+        points: (0..count)
+            .map(|_| point(input).map(std::sync::Arc::new))
+            .collect::<Wire<_>>()?,
+        integral,
+        support: Vec::new(),
+        plane,
+    };
+    Ok((side.plane.key, side))
+}
+
+fn read_closed(
+    input: &mut Decoder<'_>,
+    sites: &[Generator3],
+    slot: impl Fn(usize) -> Wire<usize>,
+) -> Wire<ClosedFace> {
+    let (left, right) = (slot(input.usize()?)?, slot(input.usize()?)?);
+    let image = read_image(input)?;
+    let [Some(&low), Some(&high)] = [left, right].map(|i| sites.get(i)) else {
+        return Err("cell of a shared face".into());
+    };
+    let (key, sign) = text(key(low, high, image))?;
+    if sign != 1 {
+        return Err("reversed shared face".into());
+    }
+    let right_translation = input.floats()?;
+    let area = input.float()?;
+    let normal = input.floats()?;
+    let centroid_offset = input.floats()?;
+    let plane_distance = input.float()?;
+    let covariance = read_tensor(input)?;
+    Ok(ClosedFace {
+        face: SharedFace3 {
+            key,
+            left: left as u32,
+            right: Some(right as u32),
+            right_wrapped_image: image,
+            area,
+            normal,
+            centroid_offset,
+            plane_distance,
+            polygon: Vec::new(),
+            detail: Some(SharedFace3::details(covariance, None)),
+        },
+        right_translation,
+        support: FaceSupport3 { planes: Vec::new() },
+    })
 }
 
 /// A packet of a message with its length in bytes.
@@ -677,8 +697,11 @@ fn read_polygon(input: &mut Decoder<'_>) -> Wire<Polygon> {
 }
 
 fn write_closed(out: &mut Encoder, closed: &ClosedFace) -> Wire<()> {
+    write_mapped(out, closed, |i| i)
+}
+fn write_mapped(out: &mut Encoder, closed: &ClosedFace, ordinal: impl Fn(u32) -> u32) -> Wire<()> {
     let face = &closed.face;
-    write_ends(out, face);
+    write_ends(out, face, ordinal);
     out.floats(&closed.right_translation);
     out.float(face.area);
     out.floats(&face.normal);
@@ -688,15 +711,18 @@ fn write_closed(out: &mut Encoder, closed: &ClosedFace) -> Wire<()> {
     Ok(())
 }
 
-fn write_ends(out: &mut Encoder, face: &SharedFace3) {
-    out.usize(face.left as usize);
-    out.usize(face.right.expect("periodic face") as usize);
+fn write_ends(out: &mut Encoder, face: &SharedFace3, ordinal: impl Fn(u32) -> u32) {
+    out.usize(ordinal(face.left) as usize);
+    out.usize(ordinal(face.right.expect("periodic face")) as usize);
     write_image(out, face.right_wrapped_image);
 }
 
 fn write_polygon(out: &mut Encoder, closed: &ClosedFace) {
+    write_mapped_polygon(out, closed, |i| i)
+}
+fn write_mapped_polygon(out: &mut Encoder, closed: &ClosedFace, ordinal: impl Fn(u32) -> u32) {
     let face = &closed.face;
-    write_ends(out, face);
+    write_ends(out, face, &ordinal);
     out.usize(face.polygon.len());
     for corner in &face.polygon {
         out.floats(corner);
@@ -715,7 +741,7 @@ fn write_polygon(out: &mut Encoder, closed: &ClosedFace) {
     for corner in &closed.support.planes {
         out.usize(corner.len());
         for plane in corner {
-            out.i32(plane.neighbour as i32);
+            out.i32(ordinal(plane.neighbour) as i32);
             write_image(out, plane.image);
         }
     }
