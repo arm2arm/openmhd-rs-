@@ -3,6 +3,7 @@
 mod geometry;
 pub(in crate::gas::planar) mod live;
 pub(super) mod measure;
+pub(in crate::gas::planar) mod motion;
 pub(in crate::gas::planar) mod timing;
 
 use crate::{

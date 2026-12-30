@@ -262,24 +262,32 @@ fn refined() {
         _ => panic!("unexpected gas treatment"),
     };
     let factor = std::env::var("FACTOR").unwrap().parse().unwrap();
-    evolve(mode, Some(factor), false);
+    evolve(mode, Some(factor), None);
 }
 
 fn run(observer: Option<&str>) {
-    evolve(observer, None, false);
+    evolve(observer, None, None);
 }
 
-fn check_crossings(mode: &str) {
+fn check_crossings(mode: &str, motion: bool) {
     let jump = behind(1., 0.6, 0.);
     let mut original = start(11, true, "original");
     let mut replay = start(11, true, "original");
     {
         let capture = Observer::begin(mode, jump);
-        capture.audit_integration();
+        if motion {
+            capture.audit_crossings();
+        } else {
+            capture.audit_integration();
+        }
         original.step(0.6).unwrap();
     }
     let capture = Observer::begin(mode, jump);
-    capture.audit_crossings();
+    if motion {
+        capture.audit_motion();
+    } else {
+        capture.audit_crossings();
+    }
     replay.step(0.6).unwrap();
     assert_eq!(replay.ledger.repeated, 0);
     assert!(replay.to_bytes() == original.to_bytes());
@@ -289,12 +297,12 @@ fn check_crossings(mode: &str) {
 
 #[test]
 fn area_timing() {
-    check_crossings("live-area");
+    check_crossings("live-area", false);
 }
 
 #[test]
 fn margin_timing() {
-    check_crossings("live-margin");
+    check_crossings("live-margin", false);
 }
 
 #[test]
@@ -302,10 +310,28 @@ fn margin_timing() {
 fn timed() {
     let name = std::env::var("TRACKER").unwrap();
     assert!(matches!(name.as_str(), "live-area" | "live-margin"));
-    evolve(Some(&name), Some(1), true);
+    evolve(Some(&name), Some(1), Some(Observer::audit_crossings));
 }
 
-fn evolve(observer: Option<&str>, refinement: Option<u32>, timing: bool) {
+#[test]
+fn area_motion() {
+    check_crossings("live-area", true);
+}
+
+#[test]
+fn margin_motion() {
+    check_crossings("live-margin", true);
+}
+
+#[test]
+#[ignore = "read-only moving polygon quadrature on a quiet shock history"]
+fn moving() {
+    let name = std::env::var("TRACKER").unwrap();
+    assert!(matches!(name.as_str(), "live-area" | "live-margin"));
+    evolve(Some(&name), Some(1), Some(Observer::audit_motion));
+}
+
+fn evolve(observer: Option<&str>, refinement: Option<u32>, audit: Option<fn(&Observer)>) {
     let exchange = observer.is_some_and(|mode| !mode.starts_with("live-"));
     let seed: u64 = std::env::var("TILE").unwrap().parse().unwrap();
     let mesh = std::env::var("STARTUP").unwrap();
@@ -329,11 +355,7 @@ fn evolve(observer: Option<&str>, refinement: Option<u32>, timing: bool) {
     if let Some(factor) = refinement {
         assert_eq!((mode.as_str(), mesh.as_str()), ("original", "quiet"));
         refine(&mut s, factor);
-        if timing {
-            capture.audit_crossings();
-        } else {
-            capture.audit_integration();
-        }
+        audit.unwrap_or(Observer::audit_integration)(&capture);
         println!(
             "LEVEL {factor} {:.16e} {}",
             s.settings.courant, s.settings.gas_steps
