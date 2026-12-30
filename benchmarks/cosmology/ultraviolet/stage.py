@@ -23,7 +23,9 @@ COUPLED = [
     "serial_restart_requires_original_table",
 ]
 NEGATIVE = ("rank", "missing", "changed", "receipt")
-VOLUMES = ("transfer", "zero", "public", "fine", "prefix", "resume")
+GRIDCHECK = ("gridtransfer", "finetransfer")
+GRIDBOX = ("direct", "grid", "gridfine")
+VOLUMES = ("transfer", "zero", "public", "fine", "prefix", "resume", *GRIDCHECK, *GRIDBOX)
 PARENT = "ad00da80139ff88a8ec16dd4b2630e0c45b5b96e21e17953e176166f99f173f8"
 
 
@@ -106,7 +108,7 @@ def stage(root, case, parent=None, method=None):
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("build_folder", type=Path)
-    cli.add_argument("group", choices=["units", "coupled", "negative", *NEGATIVE, "transfer", "evolve", "resume"])
+    cli.add_argument("group", choices=["units", "coupled", "negative", *NEGATIVE, "transfer", "evolve", "resume", "gridcheck", "gridbox"])
     cli.add_argument("--parent", type=Path)
     args = cli.parse_args()
     base = args.build_folder
@@ -124,5 +126,7 @@ if __name__ == "__main__":
     else:
         if not args.parent:
             cli.error("volume cases require --parent")
-        for name in (("zero", "public", "fine", "prefix") if args.group == "evolve" else (args.group,)):
+        groups = dict(evolve=("zero", "public", "fine", "prefix"),
+                      gridcheck=GRIDCHECK, gridbox=GRIDBOX)
+        for name in groups.get(args.group, (args.group,)):
             stage(base, name, args.parent)

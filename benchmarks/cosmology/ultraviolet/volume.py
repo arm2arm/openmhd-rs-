@@ -12,7 +12,9 @@ from cosmic_formation import read, require
 COUNT = 64**3
 PARENT_DARK = 48+128*COUNT
 END = dict(transfer="0.2", prefix="0.202", zero="0.205", public="0.205",
-           fine="0.205", resume="0.205")
+           fine="0.205", resume="0.205", direct="0.205", grid="0.205", gridfine="0.205",
+           gridtransfer="0.2", finetransfer="0.2")
+GRIDS = dict(grid="z4", gridfine="z4-fine", gridtransfer="z4", finetransfer="z4-fine")
 
 
 def command(case):
@@ -20,6 +22,8 @@ def command(case):
     args = [mode, "--c2-collapsing", "parent.bin", END[case], "0.75", "box", "0.678", "0.1",
             "17", "--k08-bh", "0.202", "126830", "245", "--wind-fraction", "0.25",
             "--wind-loading", "2", "--particle-blocks", "0.001", "8"]
+    if case in GRIDS:
+        return args+["--cooling-grid", GRIDS[case]]
     return args+(["--uv-dex", "0.001"] if case == "fine" else [])
 
 
@@ -54,12 +58,25 @@ def identity(case, folder):
     expected = sha256(b"C3UV1/log10-rates/right-endpoint/unscaled/cmb-once/ionized-zero-z0/"
                       +b"synthetic-v1\x01"+member+pack("<dd", .005, dex)).digest()
     require(len(member) == 32 and expected.hex() == words[6], "radiation identity")
-    return b"C3rad001"+expected
+    header = b"C3rad001"+expected
+    cooling = folder/"cooling.txt"
+    if case not in GRIDS:
+        require(not cooling.exists(), "unexpected cooling table")
+        return header
+    fields = cooling.read_text().split()
+    require(fields[:2] == ["C3tab001", "passive-Z"] and fields[3] == expected.hex()
+            and fields[5:] == ["no-extrapolation", "no-shielding", "ionized-zero-z0"],
+            "cooling receipt")
+    table = bytes.fromhex(fields[2])
+    binding = sha256(b"C3tab001/opening-Z/no-extrapolation/no-shielding/ionized-zero-z0/"
+                     +b"\x01"+table).digest()
+    require(len(table) == 32 and binding.hex() == fields[4], "cooling identity")
+    return b"C3tab001"+binding+header
 
 
 def ledger(data, plan, tag, raw):
     n, case = plan["ranks"], plan["case"]
-    start = case == "transfer"
+    start = case.endswith("transfer")
     key = sha256(data[:2016]).digest()
     require(data[2016:2048] == key, "header digest")
     require(data[:32] == pack("<8sQdd", b"C3part03", 2, .001, 8.), "particle clock")
@@ -102,6 +119,7 @@ def ledger(data, plan, tag, raw):
         hashes[name] = checksum.hexdigest()
 
     heat, masses, volumes, dense, drawn = [], [], [], [], []
+    densities, specific, metals = [], [], []
     vmax = 0.
     factor = config[11]/(a*config[12])**3
     for i, row in enumerate(pages("gas", 120, [COUNT])):
@@ -113,6 +131,9 @@ def ledger(data, plan, tag, raw):
         masses.append(m)
         heat.append(thermal)
         volumes.append(v)
+        densities.append(m/v*factor)
+        specific.append(1e6*thermal/(m*a*a))
+        metals.append(r[10])
         if m/v*factor > threshold:
             dense.append(m)
         if start:
@@ -137,7 +158,13 @@ def ledger(data, plan, tag, raw):
     initial = fsum(unpack_from("<d", raw, 48+128*i+24)[0] for i in range(COUNT))
     inventory = fsum((fsum(masses), fsum(drawn), bh))
     require(abs(inventory/initial-1) <= 1e-9, "final baryons")
+    def quantiles(values):
+        values.sort()
+        return [values[int(p*(len(values)-1))] for p in (0., .1, .5, .9, 1.)]
+
     return dict(a=a, steps=steps, ranks=n, gas_cells=gas, dark_particles=dark, stars=stars,
+                density_kg_m3=quantiles(densities), specific_thermal_j_kg=quantiles(specific),
+                gas_metals=fsum(metals),
                 threshold_kg_m3=threshold, gas=fsum(masses), bh=bh, stellar=fsum(drawn),
                 initial_baryons=initial, gas_fraction=fsum(masses)/initial,
                 stellar_fraction=fsum(drawn)/initial, baryon_error=abs(inventory/initial-1),
@@ -157,7 +184,8 @@ def inspect(plan, folder, log):
     data = (folder/name).read_bytes()
     out = ledger(data, plan, tag, raw)
     out["radiation"] = (folder/"radiation.txt").read_text().strip() if tag else None
-    if case == "transfer":
+    out["cooling"] = (folder/"cooling.txt").read_text().strip() if case in GRIDS else None
+    if case.endswith("transfer"):
         return out
     require((folder/"restart.bin").read_bytes() == data, "restart and endpoint snapshot")
     flow = read(folder, .678, 50., out["initial_baryons"])
@@ -165,9 +193,18 @@ def inspect(plan, folder, log):
             len(flow["history"]) == out["steps"], "integrated inventory")
     for path in folder.glob("*.tsv"):
         with path.open() as stream:
+            if path.name == "history.tsv":
+                for line in stream:
+                    require(all(isfinite(float(value)) for value in line.split()), "history")
+                continue
             for row in DictReader(stream, delimiter="\t"):
-                require(all(value and isfinite(float(value)) for value in row.values()),
-                        "nonfinite source table "+path.name)
+                for key, value in row.items():
+                    if key in ("id", "parent"):
+                        require(re.fullmatch(r"[a-fA-F0-9]{32}", value), "birth identity")
+                        if key == "parent":
+                            require(int(value, 16) < COUNT, "birth parent")
+                    else:
+                        require(key and value and isfinite(float(value)), "table "+path.name)
     with (folder/"sources.tsv").open() as stream:
         table = [{k: float(v) for k, v in row.items()} for row in DictReader(stream, delimiter="\t")]
     with (folder/"holes.tsv").open() as stream:
