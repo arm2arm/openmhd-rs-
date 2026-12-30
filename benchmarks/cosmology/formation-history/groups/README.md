@@ -70,14 +70,14 @@ on the retained particles, all seven bins and all within-group pairs.
 | Local | 129,903 | 299 | 61,336 | 14,243,376 | 42 |
 
 Both catalogues reproduced every checked quantity, including the
-[failed C1 bin](../../../nonlinear-clock/softening/histories/RESULTS.md).
+[failed C1 bin](../../nonlinear-clock/softening/histories/RESULTS.md).
 These dark-only files have no stars. Measuring the stellar mass
 relation still requires resolved cosmological source runs.
 
 ## Reproduce the reductions
 
 The first command uses committed records. For the second, set
-`NATIVE` to the [original C1 Rust packet directory](../../../nonlinear-clock/softening/histories/matched-objects/REPLAY.md#retrieve-the-original-trajectories)
+`NATIVE` to the [original C1 Rust packet directory](../../nonlinear-clock/softening/histories/matched-objects/REPLAY.md#retrieve-the-original-trajectories)
 containing `full/eps020-coarse/particles-0003.csv` and its
 `eps020-local` counterpart. The reader checks the original hashes.
 

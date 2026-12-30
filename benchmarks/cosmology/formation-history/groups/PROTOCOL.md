@@ -5,7 +5,7 @@ second C3 item. Keep the existing [rate history](../README.md)
 and all scientific decisions.
 
 Read one synchronized rank-owned source checkpoint. Group dark
-particles using the [C1 convention](../../../nonlinear-clock/softening/histories/matched-objects/PROTOCOL.md).
+particles using the [C1 convention](../../nonlinear-clock/softening/histories/matched-objects/PROTOCOL.md).
 The link is 0.2 times the initial mean dark particle spacing
 in a periodic cube. Include the boundary, transitively connect
 the pairs, name a group by its smallest zero-based dark row and

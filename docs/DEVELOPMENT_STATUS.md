@@ -3,6 +3,9 @@
 The [30 December progress report](DEVELOPMENT_PROGRESS_20261230.md)
 compares all 142 roadmap items with the measurements, identifies the
 ten outstanding items and records the local revisions used in the review.
+The [follow-up measurements](DEVELOPMENT_UPDATE_20261230.md)
+cover the paired expansion study, direct clock restart, MPI placement,
+stellar inventory, Figure 15 and the gas shock over two cell spacings.
 
 **27 December 2026 UTC · Milestones, disc results and cosmology**
 

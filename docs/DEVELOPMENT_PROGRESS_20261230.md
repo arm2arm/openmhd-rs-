@@ -1,5 +1,9 @@
 # OpenMHD-RS development report
 
+The [later measurements on 30 December](DEVELOPMENT_UPDATE_20261230.md)
+extend this snapshot with the live shock and Figure 15 comparisons,
+gravity and restart checks, MPI placement and gas growth measurements.
+
 **30 December 2026** · [Public main at 5b40cc8b0](https://github.com/arm2arm/openmhd-rs-/commit/5b40cc8b06660a53361daa44698b92848f70f40a) · [Roadmap](ROADMAP.md) · [Validation](VALIDATION.md)
 
 **The code can run gas, dark matter, stars, star formation, paired winds and one accreting black hole together under MPI.** On the local integration branch, a 32³ expanding box activated four levels of short-range gravity and reproduced the physical records after restarting on twice as many ranks. It used manufactured dense gas and two source steps. A physically validated, magnetized galaxy-formation run from cosmological initial conditions remains a development goal.

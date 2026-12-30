@@ -41,6 +41,10 @@ and [rotating collapse](https://github.com/arm2arm/openmhd-rs-/issues/492).
 is tracked separately. An issue may span several checks.
 The [development overview](DEVELOPMENT_STATUS.md) distinguishes the moving
 magnetic solver, the separate gas applications and their remaining validation.
+The [30 December comparison](DEVELOPMENT_UPDATE_20261230.md)
+locates the divergence errors for three operators in Figure 15 and covers
+the [short live shock](../benchmarks/galaxy/stellar-winds/magnetic/shock/subcell/live/clock/timing/motion/feedback/two/README.md)
+on three gas samples. The magnetic shock still needs a resolution study.
 The dated notes that follow describe earlier stages.
 
 <a id="current-progress-13-december-2026"></a>
