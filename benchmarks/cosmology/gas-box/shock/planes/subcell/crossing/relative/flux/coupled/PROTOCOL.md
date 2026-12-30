@@ -64,7 +64,7 @@ update I₁ = I₀ − P(h₁−h₀). Do not install a target heat separately.
 Recover the positive dissipative pressure from P less the reversible
 secant and the original entropy factor. Validate compression-only
 dissipation and the material floor in every cell. Apply all original
-[native limits](../../../../../../../coupled-box/material/collision/balance.py),
+[native limits](../../../../../../../../coupled-box/material/collision/balance.py),
 including local energy error at most 10⁻¹⁴, entropy ratio and its
 prediction within 10⁻¹⁰, drift, inertia, momentum and energy to
 10⁻¹¹ and reflection to 10⁻¹⁰. Additionally check per-layer
