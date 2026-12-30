@@ -1,0 +1,52 @@
+{
+  "a": 0.2,
+  "box_comoving_mpc_h": 50.0,
+  "crosscheck": {
+    "max_sorted_distance_difference": 1.0658141036401503e-14,
+    "method": "27 periodic images, all 32768 dark rows",
+    "two_nearest_rows_equal": true
+  },
+  "high": {
+    "anchor_dark_row": 126830,
+    "original_members": 203,
+    "position_equal": true,
+    "position_mpc_h": [
+      12.024532257079787,
+      25.628674415833363,
+      12.445069517098585
+    ],
+    "r40_mpc_h": 0.11600450839497096,
+    "selection_receipt": "om26-c3h30ed2fafeddense4-test.1",
+    "sha256": "ad00da80139ff88a8ec16dd4b2630e0c45b5b96e21e17953e176166f99f173f8",
+    "side": 64,
+    "step": 446
+  },
+  "interpretation": "Matched comoving location only. No particle or group identity follows.",
+  "low": {
+    "dark_rows": 32768,
+    "nearest": [
+      {
+        "dark_row": 13041,
+        "distance_mpc_h": 0.10272962217052933,
+        "position_mpc_h": [
+          11.971404702600022,
+          25.579782347880837,
+          12.37199144981691
+        ]
+      },
+      {
+        "dark_row": 15884,
+        "distance_mpc_h": 0.12667753300314794,
+        "position_mpc_h": [
+          12.043727645778386,
+          25.6048374492069,
+          12.567994426870861
+        ]
+      }
+    ],
+    "sha256": "af8461883330280c0d6a83cacc11d2906c5fdd6d6c19edf2608dab7f59af98bf",
+    "side": 32,
+    "step": 237
+  },
+  "selection": "minimum periodic distance then lowest zero-based dark row"
+}

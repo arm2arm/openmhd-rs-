@@ -1,4 +1,4 @@
-"""Independent C3part03 reader for the registered aligned 64³ radiation cases."""
+"""Independent C3part03 reader for the registered aligned 32³ and 64³ radiation cases."""
 from csv import DictReader
 from hashlib import sha256
 from math import fsum, isfinite, log10
@@ -9,18 +9,18 @@ import zipfile
 
 from cosmic_formation import read, require
 
-COUNT = 64**3
-PARENT_DARK = 48+128*COUNT
 END = dict(transfer="0.2", prefix="0.202", zero="0.205", public="0.205",
            fine="0.205", resume="0.205", direct="0.205", grid="0.205", gridfine="0.205",
            gridtransfer="0.2", finetransfer="0.2")
 GRIDS = dict(grid="z4", gridfine="z4-fine", gridtransfer="z4", finetransfer="z4-fine")
 
 
-def command(case):
+def command(label):
+    case = label.removeprefix("low-")
+    anchor = 13041 if label.startswith("low-") else 126830
     mode = "stars-zero-uv" if case == "zero" else "stars-test-uv"
     args = [mode, "--c2-collapsing", "parent.bin", END[case], "0.75", "box", "0.678", "0.1",
-            "17", "--k08-bh", "0.202", "126830", "245", "--wind-fraction", "0.25",
+            "17", "--k08-bh", "0.202", str(anchor), "245", "--wind-fraction", "0.25",
             "--wind-loading", "2", "--particle-blocks", "0.001", "8"]
     if case in GRIDS:
         return args+["--cooling-grid", GRIDS[case]]
@@ -75,7 +75,11 @@ def identity(case, folder):
 
 
 def ledger(data, plan, tag, raw):
-    n, case = plan["ranks"], plan["case"]
+    n, case = plan["ranks"], plan["case"].removeprefix("low-")
+    side = 32 if plan["case"].startswith("low-") else 64
+    anchor = 13041 if side == 32 else 126830
+    count = side**3
+    require(len(raw) == 48+184*count, "parent shape")
     start = case.endswith("transfer")
     key = sha256(data[:2016]).digest()
     require(data[2016:2048] == key, "header digest")
@@ -83,13 +87,13 @@ def ledger(data, plan, tag, raw):
     require(data[32:32+len(tag)] == tag, "UV signature")
     settings = data[32+len(tag):2016]
     require(unpack_from("<8sddQ8sdd", settings) ==
-            (b"C3k08v01", .202, 245., 126830, b"C3wind01", .25, 2.), "K08 and wind")
+            (b"C3k08v01", .202, 245., anchor, b"C3wind01", .25, 2.), "K08 and wind")
     config = unpack_from("<13d2Q", settings, 56)
-    require(config[3:5] == (.03125, .3) and config[9:11] == (.678, .1)
-            and config[13:] == (128, 4) and int.from_bytes(settings[176:208], "little") == 17,
+    require(config[3:5] == (2./side, .3) and config[9:11] == (.678, .1)
+            and config[13:] == (2*side, 4) and int.from_bytes(settings[176:208], "little") == 17,
             "accuracy or stochastic seed")
     writers, gas, dark, stars = unpack_from("<4Q", settings, 208)
-    require((writers, gas, dark) == (n, COUNT, COUNT) and COUNT % (1024*n) == 0, "aligned layout")
+    require((writers, gas, dark) == (n, count, count) and count % (1024*n) == 0, "aligned layout")
     state = unpack_from("<11d3Q", settings, 240)
     a, first, threshold = state[:3]
     motion, steps, _ = state[-3:]
@@ -122,7 +126,7 @@ def ledger(data, plan, tag, raw):
     densities, specific, metals = [], [], []
     vmax = 0.
     factor = config[11]/(a*config[12])**3
-    for i, row in enumerate(pages("gas", 120, [COUNT])):
+    for i, row in enumerate(pages("gas", 120, [count])):
         r = unpack_from("<15d", row)
         m, energy, _, v = r[3:7]
         thermal = energy-.5*fsum(t*t for t in r[7:10])/m
@@ -142,20 +146,20 @@ def ledger(data, plan, tag, raw):
                     and row[40:48] == row[112:120] == bytes(8), f"parent gas {i}")
             vmax = max(vmax, abs(v/unpack_from("<d", raw, old+120)[0]-1))
     require(vmax <= 1e-8 and abs(fsum(volumes)/50**3-1) < 1e-9, "gas volumes")
-    for i, row in enumerate(pages("dark", 56, [COUNT])):
+    for i, row in enumerate(pages("dark", 56, [count])):
         require(all(map(isfinite, unpack_from("<7d", row))), "dark row")
         if start:
-            old = PARENT_DARK+56*i
+            old = 48+128*count+56*i
             require(row == raw[old:old+56], f"dark transfer {i}")
     ids = set()
     for row in pages("stars", 112, [1+(stars-1-i)//n for i in range(min(stars, n))]):
         r = unpack_from("<3Q11d", row)
-        require(2*COUNT <= r[0] < 2*COUNT+stars and r[1] < COUNT and 0 < r[2] <= steps
+        require(2*count <= r[0] < 2*count+stars and r[1] < count and 0 < r[2] <= steps
                 and first < r[3] <= a and all(map(isfinite, r)) and r[5] > 0, "birth")
         ids.add(r[0])
         drawn.append(r[5])
     require(len(ids) == stars and len(data) == pos, "stellar catalogue and ending")
-    initial = fsum(unpack_from("<d", raw, 48+128*i+24)[0] for i in range(COUNT))
+    initial = fsum(unpack_from("<d", raw, 48+128*i+24)[0] for i in range(count))
     inventory = fsum((fsum(masses), fsum(drawn), bh))
     require(abs(inventory/initial-1) <= 1e-9, "final baryons")
     def quantiles(values):
@@ -174,7 +178,7 @@ def ledger(data, plan, tag, raw):
 
 
 def inspect(plan, folder, log):
-    case = plan["case"]
+    case = plan["case"].removeprefix("low-")
     raw = Path("parent.bin").read_bytes()
     receipt = (folder/"c2-origin.txt").read_text()
     require(receipt.startswith(f"sha256 {sha256(raw).hexdigest()}\nmotion Collapsing\na 0.2\n"),
@@ -202,7 +206,7 @@ def inspect(plan, folder, log):
                     if key in ("id", "parent"):
                         require(re.fullmatch(r"[a-fA-F0-9]{32}", value), "birth identity")
                         if key == "parent":
-                            require(int(value, 16) < COUNT, "birth parent")
+                            require(int(value, 16) < out["gas_cells"], "birth parent")
                     else:
                         require(key and value and isfinite(float(value)), "table "+path.name)
     with (folder/"sources.tsv").open() as stream:

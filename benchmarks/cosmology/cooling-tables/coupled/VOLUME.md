@@ -38,3 +38,21 @@ minimum BH mass growth or sampled star count.
 This changes the table resolution only. A single fluid resolution,
 short continuation, passive metals and an inactivated sink cannot
 qualify the physical enriched galaxy-formation history.
+
+## Matched lower resolution
+
+Before the 32³ transfer, register the [archived counterpart and its
+two independent checks](parents/PROVENANCE.md). The 32³ initial sites
+coarsen the same 128³ phases. Use identical public UV, source parameters,
+a = 0.2 to 0.205 and grids. The driver scales the TreePM mesh to 64 and
+the comoving softening to 62.5 kpc/h. Use dark row 13041, the nearest
+periodic position to the high-resolution seed anchor, 0.10273 comoving
+Mpc/h away. Halo identity across the two volumes is unknown.
+
+Repeat both transfers before the three low-resolution cases. Retain the
+same accuracy limits as the 64³ experiment. If the direct calculation
+forms no stars, record the absolute integral of the expected locked mass
+instead of dividing by zero. Require exactly zero on both grids in that
+case. Do not prescribe an SFR or an accretion trend across resolutions.
+A difference between two short continuations measures resolution sensitivity
+and cannot establish convergence.

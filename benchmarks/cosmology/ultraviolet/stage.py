@@ -26,12 +26,14 @@ NEGATIVE = ("rank", "missing", "changed", "receipt")
 GRIDCHECK = ("gridtransfer", "finetransfer")
 GRIDBOX = ("direct", "grid", "gridfine")
 VOLUMES = ("transfer", "zero", "public", "fine", "prefix", "resume", *GRIDCHECK, *GRIDBOX)
+LOWER = "af8461883330280c0d6a83cacc11d2906c5fdd6d6c19edf2608dab7f59af98bf"
 PARENT = "ad00da80139ff88a8ec16dd4b2630e0c45b5b96e21e17953e176166f99f173f8"
 
 
 def stage(root, case, parent=None, method=None):
     mpi = method is None
-    large = case in VOLUMES
+    low = case.startswith("low-")
+    large = case.removeprefix("low-") in VOLUMES
     base = root/("mpi" if mpi else "root")
     inputs = json.loads((base/"build-input.json").read_bytes())
     build = json.loads((base/"out/build.json").read_bytes())
@@ -79,7 +81,7 @@ def stage(root, case, parent=None, method=None):
     if large:
         put(HERE/"volume.py")
         put(HERE.parents[2]/"scripts/cosmic_formation.py")
-        split(parent, "parent.bin", PARENT)
+        split(parent, "parent.bin", LOWER if low else PARENT)
         if case == "resume":
             previous = root/"prefix/out"
             receipt = json.loads((previous/"result.json").read_bytes())
@@ -108,7 +110,7 @@ def stage(root, case, parent=None, method=None):
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("build_folder", type=Path)
-    cli.add_argument("group", choices=["units", "coupled", "negative", *NEGATIVE, "transfer", "evolve", "resume", "gridcheck", "gridbox"])
+    cli.add_argument("group", choices=["units", "coupled", "negative", *NEGATIVE, "transfer", "evolve", "resume", "gridcheck", "gridbox", "lowcheck", "lowbox"])
     cli.add_argument("--parent", type=Path)
     args = cli.parse_args()
     base = args.build_folder
@@ -127,6 +129,8 @@ if __name__ == "__main__":
         if not args.parent:
             cli.error("volume cases require --parent")
         groups = dict(evolve=("zero", "public", "fine", "prefix"),
-                      gridcheck=GRIDCHECK, gridbox=GRIDBOX)
+                      gridcheck=GRIDCHECK, gridbox=GRIDBOX,
+                      lowcheck=["low-"+key for key in GRIDCHECK],
+                      lowbox=["low-"+key for key in GRIDBOX])
         for name in groups.get(args.group, (args.group,)):
             stage(base, name, args.parent)

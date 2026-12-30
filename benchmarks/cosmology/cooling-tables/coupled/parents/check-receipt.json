@@ -1,0 +1,38 @@
+{
+  "analysis": "inspect_c2.py",
+  "args": [
+    "timeout",
+    "600",
+    "python3",
+    "-B",
+    "inspect_c2.py"
+  ],
+  "command_sha256": "f9e840e5807e750208dde9ee565c3edd889db96a6c6404b11efca778b30f865b",
+  "cpu": 1,
+  "end": "Wed Dec 30 04:32:31 PM UTC 2026",
+  "history_source": "0cf6c02208f97acc5447153d4789e7dcef1e9e35",
+  "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+  "inputs": {
+    "a-0.2000.bin": "af8461883330280c0d6a83cacc11d2906c5fdd6d6c19edf2608dab7f59af98bf",
+    "collapsing-32-history.tsv": "f46fb3f52562a46ef61116dca99749bc39bed5863e574013f5394af91ddc2e7d",
+    "flow-32-history.tsv": "df5b8bf7e5cf543ceab585bb0b017ae1bab09967309ca92d31f4fb06c38626a0",
+    "initial32.bin": "1df7c08f1a2f6d460eab01c9ff721e1de99fe439d9458d3edec88cc89243a7c6",
+    "initial64.bin": "5eb049544a03564b3bd4d959cde284a9c5eed86f123addd8efbe14461cb25976",
+    "inspect_c2.py": "27df3687c59017a1da1b3be259bda34e27482cc76886ca19e6ecd25c348c326a"
+  },
+  "memory": "2Gi",
+  "name": "om26-c2x24caf2695a54727df36-check.1",
+  "origin": "Retained C2 snapshot archive opus-box-24caf2695. Original execution ID unavailable.",
+  "output_sha256": "d1eedd48edec0e8f990b2395cadc8627aee51380be28937beaadbd5394c4b2b4",
+  "receipt": "Wed Dec 30 04:32:30 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\naf8461883330280c0d6a83cacc11d2906c5fdd6d6c19edf2608dab7f59af98bf  a-0.2000.bin\n1df7c08f1a2f6d460eab01c9ff721e1de99fe439d9458d3edec88cc89243a7c6  initial32.bin\n5eb049544a03564b3bd4d959cde284a9c5eed86f123addd8efbe14461cb25976  initial64.bin\n27df3687c59017a1da1b3be259bda34e27482cc76886ca19e6ecd25c348c326a  inspect_c2.py\ndf5b8bf7e5cf543ceab585bb0b017ae1bab09967309ca92d31f4fb06c38626a0  flow-32-history.tsv\nf46fb3f52562a46ef61116dca99749bc39bed5863e574013f5394af91ddc2e7d  collapsing-32-history.tsv\nWed Dec 30 04:32:31 PM UTC 2026\nstatus 0\nd1eedd48edec0e8f990b2395cadc8627aee51380be28937beaadbd5394c4b2b4  progress\n",
+  "resources": [
+    "x86_64",
+    "1",
+    "max 100000",
+    "2147483648"
+  ],
+  "solver_source": "24caf269595b6f3179abb62ca6d797c65812ba8a",
+  "start": "Wed Dec 30 04:32:30 PM UTC 2026",
+  "threads": 1,
+  "z4_report_source": "247c803860bd9340bfaabba786d48bf2dc498e92"
+}
