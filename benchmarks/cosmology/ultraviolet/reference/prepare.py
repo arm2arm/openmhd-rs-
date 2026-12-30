@@ -11,7 +11,7 @@ sys.path.insert(0, str(ROOT/"scripts"))
 import prepare_linux_build as linux
 
 SOLVER = "798447dc40f4033c042206c1ff606581ae4f1fc2"
-HARNESS = "91d62f136"
+HARNESS = "91d62f136e72bf4517e306c03fed4408bd3d2392"
 EXAMPLE = "crates/galaxy-ism/examples/uv-zone.rs"
 git = linux.git
 

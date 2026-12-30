@@ -80,7 +80,8 @@ fn limiter(test: &Background) -> Result<()> {
             assert!(a < b && b <= target && steps < 5000);
             let next = components(test.rates_at(b)?);
             width = width.max((b / a).log10());
-            for ((x, before), reference) in next.into_iter().zip(previous).zip(expected(-b.log10())) {
+            for ((x, before), reference) in next.into_iter().zip(previous).zip(expected(-b.log10()))
+            {
                 assert!(x.is_finite() && x > 0.);
                 error = error.max((x / reference - 1.).abs());
                 change = change.max((x / before).log10().abs());
@@ -139,7 +140,14 @@ fn write(q: f64, gas: &Primordial, cell: &Cell, channels: [f64; 3]) -> Result<()
     let s = gas.species(rho, t)?;
     let nhe = NH * HELIUM / (4. * HYDROGEN);
     print!("row {q:e} {u:e} {t:e}");
-    for value in [s.electrons / NH, s.hi / NH, s.hii / NH, s.hei / nhe, s.heii / nhe, s.heiii / nhe] {
+    for value in [
+        s.electrons / NH,
+        s.hi / NH,
+        s.hii / NH,
+        s.hei / nhe,
+        s.heii / nhe,
+        s.heiii / nhe,
+    ] {
         print!(" {value:e}");
     }
     for x in channels {
@@ -175,7 +183,10 @@ fn evolve(bg: &Background, n: u32) -> Result<()> {
         max_limit_error = max_limit_error.max((allowed / b).log10().abs());
         assert!(max_limit_error <= 2e-13);
         let uv = physics(bg, b)?;
-        let model = Interstellar { closure, cooling: &uv };
+        let model = Interstellar {
+            closure,
+            cooling: &uv,
+        };
         let dt = clock(b) - clock(a);
         let state = model.advance(&cell, clock(a), dt)?;
         assert!(state.steps == 1 && state.refused == 0 && state.stars.is_empty());
@@ -186,13 +197,20 @@ fn evolve(bg: &Background, n: u32) -> Result<()> {
         let eval = uv.evaluate(cell.density(), t)?;
         let atom: f64 = eval.channels.iter().sum();
         assert!(atom >= 0. && eval.photoheating >= 0. && eval.microwave > 0.);
-        for (total, x) in sum.iter_mut().zip([atom, eval.photoheating, eval.microwave]) {
+        for (total, x) in sum
+            .iter_mut()
+            .zip([atom, eval.photoheating, eval.microwave])
+        {
             *total += x * dt * cell.volume;
         }
         cooled += state.transfers.cooled;
         heated += state.transfers.heated;
         let denom = initial.max(cooled + heated);
-        for diff in [cell.thermal - initial + cooled - heated, cooled - sum[0] - sum[2], heated - sum[1]] {
+        for diff in [
+            cell.thermal - initial + cooled - heated,
+            cooled - sum[0] - sum[2],
+            heated - sum[1],
+        ] {
             residual = residual.max(diff.abs() / denom);
         }
         if k % (n / 8) == 0 {
