@@ -7,7 +7,7 @@ import sys
 from typing import NamedTuple
 
 from cases import CASES, receipts, require
-from report import numbers, profiles as previous, window
+from convergence import numbers, profiles as previous, window
 
 STAGES = ('INPUT', 'FIRST', 'TRANSPORT', 'SECOND', 'HEAT')
 FIELDS = ('flux_per_mass', 'total_pressure', 'entropy', 'gas_pressure', 'Bz')

@@ -8,7 +8,7 @@ import sys
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 from prepare import FLAGS, IMAGE_SHA, PREFIX, prepare, script, sha
-from report import require
+from convergence import require
 
 BINARY = '587f73d44469b6b5bed982220bd4c06773b33ee43dad06c72242e3ff2f597edf'
 CONTROLS = {

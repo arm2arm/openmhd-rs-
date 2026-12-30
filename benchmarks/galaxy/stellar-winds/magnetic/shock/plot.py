@@ -8,7 +8,7 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.ticker import MaxNLocator
 
-from report import SERIES, profiles
+from convergence import SERIES, profiles
 
 STYLE = {
     'force': ('#814f98', '^', '-.', 'Force alone'),

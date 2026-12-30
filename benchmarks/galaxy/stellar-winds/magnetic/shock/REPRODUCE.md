@@ -15,10 +15,10 @@ are needed for the numbers. No job is submitted.
 
 ```sh
 d=benchmarks/galaxy/stellar-winds/magnetic/shock
-python3 -B "$d/report.py" --receipts
-python3 -B "$d/report.py"
-python3 -B "$d/report.py" --csv > /tmp/shock-profiles.csv
-python3 -B "$d/report.py" --check-archive
+python3 -B "$d/convergence.py" --receipts
+python3 -B "$d/convergence.py"
+python3 -B "$d/convergence.py" --csv > /tmp/shock-profiles.csv
+python3 -B "$d/convergence.py" --check-archive
 ```
 
 **The final command exits 1 on the archived measurements.** It checks
@@ -33,7 +33,7 @@ Each [row file](rows/) contains the workflow name with run number, the
 SHA-256 of its submitted script, the exact Rust test output, then the
 remote receipt. The receipt gives the UTC interval, architecture,
 `nproc`, CPU and memory cgroup limits, binary checksum, exit status
-and output checksum. [report.py](report.py) reconstructs the script,
+and output checksum. [convergence.py](convergence.py) reconstructs the script,
 checks each identity and checksum and requires exactly one completed
 test in each log. It checks the reference values, fit failures, time
 sequence, conservation, positivity and the consistency of the means
