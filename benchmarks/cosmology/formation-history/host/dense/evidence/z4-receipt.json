@@ -1,0 +1,33 @@
+{
+  "args": [
+    "python3",
+    "-B",
+    "select_host.py",
+    "4"
+  ],
+  "command_sha256": "f9ef8534e8cea160b99943629912c8040f7eee32a6b6f0bb91d36d62ec7477d6",
+  "cpu": 1,
+  "end": "Wed Dec 30 02:04:06 PM UTC 2026",
+  "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+  "inputs": {
+    "a-0.2000.bin": "ad00da80139ff88a8ec16dd4b2630e0c45b5b96e21e17953e176166f99f173f8",
+    "cosmic_groups.py": "4e37746e80ac82c734930db1a19da6c2953e97c6e32b93bed76d8b4e70384704",
+    "inventory.json": "5aeabc96925e4ebe32697bf867575aee28839ab91aadd9548daefb304e3aa128",
+    "parent.py": "1122284b12b1cf337e098db6c9d4eb5a042b751d5fc5fe91f19983c9441cd2b9",
+    "select_host.py": "fcadaaede3ff09ca32cfaf98c7d6f1428b1242a7f76abdebe998dfd3cd4b787a"
+  },
+  "memory": "6Gi",
+  "name": "om26-c3h30ed2fafeddense4-test.1",
+  "output_sha256": "362e9b7434527e32c46a4df6504f898b6fb8b59733e7a4e7b9177ec988ba909b",
+  "receipt": "Wed Dec 30 02:03:59 PM UTC 2026\nx86_64\n1\nmax 100000\n6442450944\nfcadaaede3ff09ca32cfaf98c7d6f1428b1242a7f76abdebe998dfd3cd4b787a  select_host.py\n5aeabc96925e4ebe32697bf867575aee28839ab91aadd9548daefb304e3aa128  inventory.json\n1122284b12b1cf337e098db6c9d4eb5a042b751d5fc5fe91f19983c9441cd2b9  parent.py\n4e37746e80ac82c734930db1a19da6c2953e97c6e32b93bed76d8b4e70384704  cosmic_groups.py\nad00da80139ff88a8ec16dd4b2630e0c45b5b96e21e17953e176166f99f173f8  a-0.2000.bin\nWed Dec 30 02:04:06 PM UTC 2026\nstatus 0\n362e9b7434527e32c46a4df6504f898b6fb8b59733e7a4e7b9177ec988ba909b  progress\n",
+  "resources": [
+    "x86_64",
+    "1",
+    "max 100000",
+    "6442450944"
+  ],
+  "resumed": false,
+  "source": "ed2fafed269ba9eedb479d3f1a36084146b773e0",
+  "start": "Wed Dec 30 02:03:59 PM UTC 2026",
+  "threads": 1
+}
