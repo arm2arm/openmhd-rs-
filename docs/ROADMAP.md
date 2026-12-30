@@ -1676,6 +1676,11 @@ zero-field subset of steps 1 and 2. Register each extension before running.
   softening, absolute gas growth errors improved in 24 of 32 cases
   and dark matter errors improved in eight. The method requires
   transverse symmetry.
+  At equal finest drift width, [individual dark pair clocks](../benchmarks/cosmology/magnetic-expansion/growth/motion/volume/dark-steps/RESULTS.md)
+  cut scheduled half kicks by 22.95–24.93%. All 42 endpoint errors
+  against a finer reference increased. Tighter clocks reduced them.
+  All 484 checkpoint comparisons matched. Synchronized stepping
+  remains the default.
   The [synchronized moving-volume cases](../benchmarks/cosmology/volume-expansion/magnetic/RESULTS.md)
   passed all 32 intervals and four restart comparisons with 27 live
   gas cells and 27 particles. With a transverse guide field the

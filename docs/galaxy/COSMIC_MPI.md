@@ -143,6 +143,38 @@ For [stationary initial conditions](../../benchmarks/cosmology/resume-audit/stat
 with both total momentum and sum of momentum norms zero, the driver
 records zero drift. Histories with a nonfinite drift remain invalid.
 
+## Start with an evolved halo
+
+Use the MPI example with a fixed-count C2 snapshot of the periodic
+50 comoving Mpc/h box. Each rank reads its gas and particle ranges.
+The snapshot omits the mesh motion. Choose the original motion using
+`--c2-collapsing`, `--c2-angled` or `--c2-flow`. The
+[importer](../../crates/galaxy-sim/examples/cosmic_box/parent.rs)
+checks each gas row, the reconstructed cell volumes and centroids
+and each dark particle. The source clock and budgets start at zero.
+The gravity field is rebuilt. The earlier step, retries and energy
+integral remain in `c2-origin.txt`.
+
+The [redshift-one protocol](../../benchmarks/cosmology/formation-history/host/PROTOCOL.md)
+uses the original collapsing mesh at `a = 0.5`. The dark row 28695
+belongs to that file alone. Start in an empty output directory.
+
+```sh
+export RAYON_NUM_THREADS=1 OMP_NUM_THREADS=1
+mpiexec -n 16 ./cosmic-box-mpi --mpi-profile-single-pass stars-zero-uv \
+  --c2-collapsing a-0.5000.bin 0.501 1 box 0.678 0.1 17 \
+  --k08-bh 0.5005 28695 245 --wind-fraction 0.25 --wind-loading 2 \
+  --particle-blocks 0.001 8
+```
+
+For a split run use eight ranks and end at 0.5005 first. Resume in
+the same directory with the command above. Keep the parent on the
+shared filesystem and immutable. The driver requires its SHA-256,
+motion and provenance to match before appending. The source histories,
+birth shards and synchronized checkpoint must also be present. The
+[denser start](../../benchmarks/cosmology/formation-history/host/dense/CONTINUATION.md)
+uses a different file, anchor, seed time and interval.
+
 ## Paired stellar winds
 
 Append `--wind-fraction 0.25 --wind-loading 2` to **both** MPI
@@ -314,9 +346,9 @@ in a single shared-memory group.
    Test wind pairing on clustered meshes with extended chains of
    competing offers. Distributed cell refinement still needs rules
    for transferring and validating the per-cell wind reserves.
-3. **Close the physical prerequisites.** Complete the [dark matter
-   checks](../ROADMAP.md#c1--periodic-dark-matter-cosmology) and
-   [gas and magnetic checks](../ROADMAP.md#c2--gas-and-magnetic-fields-in-an-expanding-box).
+3. **Close the physical prerequisites.** Retain the [C1 halo count
+   failure](../../benchmarks/cosmology/nonlinear-clock/softening/histories/closure.json)
+   and complete the [gas and magnetic checks](../ROADMAP.md#c2--gas-and-magnetic-fields-in-an-expanding-box).
    The separate moving-mesh MHD path still has [replicated state](../M3_SPARSE_HALOS.md).
    Resolve heating, work, magnetic divergence and clock synchronization
    before adding that path to the source box.

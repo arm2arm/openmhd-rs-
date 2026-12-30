@@ -3,8 +3,9 @@
 The [30 December progress report](DEVELOPMENT_PROGRESS_20261230.md)
 compares all 142 roadmap items with the measurements, identifies the
 ten items outstanding at that review and records the local revisions.
-The [gravity work comparison](../benchmarks/cosmology/gas-box/angle/heat/README.md)
-has since closed one of them.
+Two have since closed. The [gravity work comparison](../benchmarks/cosmology/gas-box/angle/heat/README.md)
+passed. The owner [closed the matched C1 comparison](../benchmarks/cosmology/nonlinear-clock/softening/histories/closure.json)
+with one failed halo count on record.
 The [follow-up measurements](DEVELOPMENT_UPDATE_20261230.md)
 cover the paired expansion study, direct clock restart, MPI placement,
 stellar inventory, Figure 15 and the gas shock over two cell spacings.
@@ -125,7 +126,7 @@ difference fails (26.4% against 10%).
 
 ## Roadmap at a glance
 
-The [roadmap](ROADMAP.md) has **133 of 142 items checked**, including **92 of 92**
+The [roadmap](ROADMAP.md) has **134 of 142 items checked**, including **92 of 92**
 for M0–M5. A checked item may record a scoped decision with failed limits.
 The counts measure neither general scientific validity nor time remaining.
 

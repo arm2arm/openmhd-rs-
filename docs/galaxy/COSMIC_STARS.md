@@ -20,6 +20,18 @@ gas, stars and the sink to periodic dark matter groups and records
 unresolved and unassociated mass. All six early source checkpoints
 had zero groups of 64 dark particles or more.
 
+## Start from a non-radiative gas snapshot
+
+The [MPI driver](COSMIC_MPI.md#start-with-an-evolved-halo) can start
+stellar sources on an evolved C2 gas and dark matter state. The gas
+already carries entropy and an energy correction. The importer keeps
+both and checks the geometry reconstructed from the generator sites.
+The [two selected haloes](../../benchmarks/cosmology/formation-history/host/PROTOCOL.md)
+come from different epochs of the same periodic 64³ parent run.
+This procedure omits all cooling, star formation and feedback before
+the chosen epoch. It cannot provide a cosmic star formation history
+from the initial perturbations.
+
 ## Rank-owned thermal source
 
 The separate [MPI control](../../benchmarks/cosmology/stellar-mpi/README.md)
