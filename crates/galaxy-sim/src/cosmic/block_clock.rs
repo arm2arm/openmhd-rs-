@@ -29,6 +29,11 @@ impl Universe {
         eta: f64,
         maximum_bin: u8,
     ) -> Result<BlockStepReport, CosmicError> {
+        if !self.matching_step(end, Some((eta, maximum_bin))) {
+            return Err(CosmicError::Setup(
+                "different dark block clocks across ranks",
+            ));
+        }
         let peers = current();
         let thermal_only = self
             .sources()
@@ -49,28 +54,6 @@ impl Universe {
         if !peers::agree(supported) {
             return Err(CosmicError::Setup(
                 "dark blocks require gas and dark matter without winds or cell adaptation, divided for multiple ranks",
-            ));
-        }
-        if !peers::alike(&[
-            self.a,
-            end,
-            eta,
-            f64::from(maximum_bin),
-            self.particles() as f64,
-            f64::from(u8::from(self.sources.is_some())),
-            f64::from(self.k08().is_some()),
-            f64::from(self.black_hole().is_some()),
-            self.accuracy.mesh as f64,
-            self.accuracy.softening,
-            self.accuracy.opening,
-            self.accuracy.longest,
-            self.accuracy.fall,
-            self.accuracy.courant,
-            f64::from(self.accuracy.gas_steps),
-            self.accuracy.cool,
-        ]) {
-            return Err(CosmicError::Setup(
-                "different dark block clocks across ranks",
             ));
         }
         if !(end.is_finite() && end > self.a && eta.is_finite() && eta > 0. && maximum_bin <= 16) {

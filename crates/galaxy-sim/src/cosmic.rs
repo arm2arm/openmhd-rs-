@@ -33,6 +33,7 @@ use std::num::NonZeroUsize;
 mod adapt;
 mod block_clock;
 mod order;
+mod returns;
 mod seed;
 pub(crate) use order::hilbert;
 mod stars;
@@ -67,6 +68,41 @@ pub struct Accuracy {
     pub gas_steps: u32,
     /// Physical heat per mass up to which [`Gas::cool`] protects the gas.
     pub cool: f64,
+}
+
+impl Accuracy {
+    // These controls can change the number or order of collectives in the
+    // flow or gravity solves. Compare them before entering either kernel.
+    fn matches(self, background: FlatLambdaCdm, gas: &Gas, clock: &[f64]) -> bool {
+        if current().is_none_or(|p| p.size() == 1) {
+            return true;
+        }
+        let mut controls = vec![
+            self.mesh as f64,
+            self.softening,
+            self.opening,
+            self.longest,
+            self.fall,
+            self.courant,
+            f64::from(self.gas_steps),
+            self.cool,
+            background.hubble(1.0).unwrap_or(f64::NAN),
+            background.mean_density_today(),
+            background.gravitational_constant(),
+            gas.count() as f64,
+            gas.gamma,
+            f64::from(gas.motion as u8),
+            f64::from(gas.part().is_some()),
+            gas.domain.shear.rate,
+            gas.domain.shear.moved,
+            gas.faint,
+        ];
+        controls.extend(gas.domain.width);
+        controls.extend(gas.domain.periodic.map(f64::from));
+        controls.extend(gas.floor);
+        controls.extend_from_slice(clock);
+        peers::alike(&controls)
+    }
 }
 
 /// A particle of dark matter.
@@ -288,6 +324,11 @@ impl Universe {
         if !peers::agree(own && gas.part().is_some()) {
             return Err(CosmicError::Setup("wrong parts of a divided box"));
         }
+        if !accuracy.matches(background, &gas, &[a, count as f64]) {
+            return Err(CosmicError::Setup(
+                "different divided box controls across ranks",
+            ));
+        }
         Self::with(background, accuracy, a, gas, dark, Some(count), None)
     }
 
@@ -367,11 +408,15 @@ impl Universe {
         let count =
             own.len() + self.dark.len() + stars.len() + usize::from(rank == 0 && hole.is_some());
         let matter: Result<Vec<_>, _> = (0..count).into_par_iter().map(matter).collect();
-        if !peers::agree(matter.is_ok()) {
-            return Err(matter.err().unwrap_or("another process failed".into()));
+        let split = self.split();
+        if !peers::agree(matter.is_ok() && split.is_ok()) {
+            return Err(matter
+                .err()
+                .or_else(|| split.err())
+                .unwrap_or_else(|| "another process failed".into()));
         }
         let matter = matter?;
-        let split = self.split()?;
+        let split = split?;
         // TreePM requires the same work mode everywhere. If a rank can
         // own no matter, an empty load vector is valid work on that rank.
         let reuse = if dark < size {
@@ -408,9 +453,12 @@ impl Universe {
         ] {
             peers.record(kernel, seconds);
         }
-        let forces = field.forces()?;
+        // A failed local field still participates in the exchange and the
+        // common acceptance vote. Its missing rows cannot be committed.
+        let forces = field.forces();
+        let local = forces.as_deref().unwrap_or_default();
         let mut out = vec![Vec::new(); size];
-        for ((particle, force), works) in field.particles().zip(&forces).zip(field.works()) {
+        for ((particle, force), works) in field.particles().zip(local).zip(field.works()) {
             let name = particle.id().entity().counter() as usize;
             let owner = match name.checked_sub(cells) {
                 None => part.bounds().partition_point(|&first| first <= name) - 1,
@@ -427,32 +475,13 @@ impl Universe {
         let home = std::mem::take(&mut out[rank]);
         let mut rows = noted("gravity messages", || exchange_sized(&*peers, out))?;
         rows[rank] = home;
-        let mut pull = vec![[f64::NAN; 3]; count];
-        let mut loads = vec![(0, 0.0); count];
-        let mut found = 0;
-        for (source, words) in rows.iter().enumerate() {
-            for row in words.as_chunks::<5>().0 {
-                let name = row[0] as usize;
-                let place = match name.checked_sub(cells) {
-                    None => name.checked_sub(part.bounds()[rank]),
-                    Some(k) if k < dark => mine.contains(&k).then(|| own.len() + k - mine.start),
-                    Some(_) if name == hole_name => {
-                        (rank == 0 && hole.is_some()).then(|| count - 1)
-                    }
-                    Some(k) => ((k - dark) % size == rank)
-                        .then(|| own.len() + self.dark.len() + (k - dark) / size),
-                };
-                let place = place
-                    .filter(|&k| k < count)
-                    .ok_or("row of another process")?;
-                pull[place] = [row[1], row[2], row[3]];
-                loads[place] = (source, row[4]);
-                found += 1;
-            }
+        let returns::Forces { mut pull, loads } = returns::Catalogue {
+            bounds: part.bounds(),
+            dark,
+            stars: hole_name - cells - dark,
+            hole: hole.is_some(),
         }
-        if !peers::agree(found == count) {
-            return Err("the ranks lost particles".into());
-        }
+        .receive(rank, &rows, count, forces.is_ok())?;
         if hole.is_some() {
             if rank != 0 {
                 pull.push([0.0; 3]);
@@ -801,8 +830,38 @@ impl Universe {
         }
     }
 
+    // The first collective is shared by the two public step entry points.
+    // A rank selecting the wrong method must not enter a different solver.
+    fn matching_step(&self, end: f64, blocks: Option<(f64, u8)>) -> bool {
+        let (eta, maximum) = blocks.unwrap_or_default();
+        self.accuracy.matches(
+            self.background,
+            &self.gas,
+            &[
+                self.a,
+                end,
+                f64::from_bits(self.steps),
+                f64::from(blocks.is_some()),
+                eta,
+                f64::from(maximum),
+                self.particles() as f64,
+                f64::from(self.divided.is_some()),
+                f64::from(self.sources.is_some()),
+                f64::from(self.k08().is_some()),
+                f64::from(self.black_hole().is_some()),
+                self.lightest,
+                self.heaviest,
+            ],
+        )
+    }
+
     /// Advances by one step that ends at the scale factor `end` at the latest.
     pub fn step(&mut self, end: f64) -> Result<(), CosmicError> {
+        if !self.matching_step(end, None) {
+            return Err(CosmicError::Setup(
+                "different box clocks or controls across ranks",
+            ));
+        }
         if self.sources.is_some() {
             return self.step_with_sources(end);
         }
