@@ -126,7 +126,7 @@ pub(crate) fn run(args: &[&str]) -> Result<()> {
     let mut initial = String::new();
     run.observe(&mut initial)?;
     print!("{initial}");
-    print!("{}", run.advance_record(&pm, true)?);
+    print!("{}", run.advance_record(&pm, Trace::Short)?);
     println!(
         "END final={} rss={} seconds={:.6}",
         digest(&run.save()?),

@@ -8,6 +8,13 @@ use mhd_vector_pot::operators3::independent_divergences;
 #[path = "short.rs"]
 pub(super) mod short;
 
+#[derive(Clone, Copy, PartialEq)]
+enum Trace {
+    None,
+    Short,
+    Balance,
+}
+
 #[derive(Clone, Copy, Debug)]
 pub(super) struct Case {
     setup: Setup,
@@ -511,11 +518,8 @@ impl Run {
         )
     }
 
-    fn advance(&mut self, pm: &ParticleMesh) -> Result<String> {
-        self.advance_record(pm, false)
-    }
-
-    fn advance_record(&mut self, pm: &ParticleMesh, trace: bool) -> Result<String> {
+    fn advance_record(&mut self, pm: &ParticleMesh, mode: Trace) -> Result<String> {
+        let trace = mode != Trace::None;
         let mut text = String::new();
         let t = self.case.setup.interval(self.step)?;
         let mid = (t.a * t.b).sqrt();
@@ -558,6 +562,9 @@ impl Run {
                 lo.entity().counter() as usize,
                 hi.entity().counter() as usize,
             );
+            if mode == Trace::Balance {
+                row(&mut text, &format!("FACE lo={i} hi={j}"), "mass", &[f[0]])?;
+            }
             for (k, v) in f.iter().enumerate() {
                 before[i][k] -= v;
                 before[j][k] += v;
@@ -612,7 +619,17 @@ impl Run {
     }
 }
 
-pub(super) fn run(case: Case) -> Result<()> {
+fn trace_mode(case: Case, balance: bool) -> Result<Trace> {
+    if balance {
+        check(case.tree && case.nd == 3, "balance requires full TreePM")?;
+        Ok(Trace::Balance)
+    } else {
+        Ok(Trace::None)
+    }
+}
+
+pub(super) fn run(case: Case, balance: bool) -> Result<()> {
+    let mode = trace_mode(case, balance)?;
     let start = Instant::now();
     let pm = ParticleMesh::gaussian_split(case.setup.pm, 1., SOFTENING)?;
     let mut run = Run::new(case)?;
@@ -636,7 +653,7 @@ pub(super) fn run(case: Case) -> Result<()> {
     let mut checkpoint = None;
     let mut tail = Vec::new();
     for i in 1..=case.setup.steps {
-        let text = run.advance(&pm)?;
+        let text = run.advance_record(&pm, mode)?;
         print!("{text}");
         if case.setup.steps == 4 && i == 2 {
             checkpoint = Some(run.save()?);
@@ -649,7 +666,10 @@ pub(super) fn run(case: Case) -> Result<()> {
     if let Some(mid) = checkpoint {
         let mut copy = Run::restore(case, &mid)?;
         for text in tail {
-            check(copy.advance(&pm)? == text, "different resumed trajectory")?;
+            check(
+                copy.advance_record(&pm, mode)? == text,
+                "different resumed trajectory",
+            )?;
         }
         check(copy.save()? == bytes, "different final checkpoint")?;
         println!("RESTART middle={} final={}", digest(&mid), digest(&bytes));
@@ -666,6 +686,18 @@ pub(super) fn run(case: Case) -> Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn balance_scope() -> Result<()> {
+        for law in ["tree", "long", "dense"] {
+            let case = Case::parse(&[law, "guide", "6", "4"])?;
+            assert!(trace_mode(case, false)? == Trace::None);
+            assert_eq!(trace_mode(case, true).is_ok(), law == "tree");
+        }
+        let zero = Case::parse(&["tree", "zero", "3", "4"])?;
+        assert!(trace_mode(zero, true)? == Trace::Balance);
+        Ok(())
+    }
 
     #[test]
     fn particle_inventory() -> Result<()> {

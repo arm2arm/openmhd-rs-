@@ -600,9 +600,9 @@ fn main() -> Result<()> {
     if let ["short-probe", rest @ ..] = fields.as_slice() {
         return mhd_parallel::with_threads(1, || power::short::run(rest))?;
     }
-    if let ["power", rest @ ..] = fields.as_slice() {
+    if let [command @ ("power" | "balance"), rest @ ..] = fields.as_slice() {
         let case = power::Case::parse(rest)?;
-        return mhd_parallel::with_threads(1, || power::run(case))?;
+        return mhd_parallel::with_threads(1, || power::run(case, *command == "balance"))?;
     }
     if let ["magnetic", rest @ ..] = fields.as_slice() {
         let case = magnetic::Case::parse(rest)?;
