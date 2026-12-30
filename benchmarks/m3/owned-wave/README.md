@@ -95,3 +95,30 @@ any larger comparison. The archived 64³ and 128³ four- and eight-node
 layouts imply about 130 and 1160 core-hours respectively for eight launches
 per layout before startup and output. Those are historical planning inputs,
 not measurements of this branch. No performance or full-period claim.
+
+### Read a future owner memory capture
+
+Use the #553 Linux rank wrapper (`capture.py rank`) in a fresh directory
+with the reviewed MPI binary, `wave-profile` feature, the registered reuse
+arguments and both `OPENMHD_WAVE_PROFILE=1` and `OPENMHD_OWNED_WAVE=1`.
+Record the command, both switches, input hash, binary and source fingerprints
+and stderr beside the capture. Leave the owned switch unset for the control.
+The original #553 timing reducer deliberately checks the replicated
+baseline. For one owner directory run
+`python3 -B benchmarks/m3/owned-wave/inventory.py DIRECTORY 16 3`
+from the repository root, substituting the recorded side and rank count.
+It checks rank seals, affinity, owner counts, projection history, endpoint
+producer totals, storage bounds and full output. It does not award timing
+or science acceptance.
+
+The `owned.*`, `trial.*` and `tmp.*` values are per-array capacity maxima
+in bytes per window. Keys ending in `_payload` count map entries times
+key/value width without nodes. `field_ghosts` is the maximum imported field
+row count in one batch. `endpoint_producers` counts corrected-stage Riemann
+calls on this rank. Other face counts can peak at different stages.
+The initial owner conversion is window 2, the eight steps are 3 through
+10, the macro remainder is 11, the full witness and diagnostics are 12
+and the native image is 13. RSS includes initialization and full output.
+The archive replay with `python3 -B reduce.py archive` in the #553
+directory reproduced 129.64 and 1160.31 core-hours of historical MACRO
+time under that plan. No owner memory capture is available yet.

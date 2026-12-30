@@ -5,6 +5,7 @@ use super::super::owned::{
     wire::{Cut, Field},
 };
 use super::*;
+use parallel::profile::{active, capacity, metric};
 use std::collections::BTreeSet;
 
 type Trace = [f64; 17]; // high average, limited primitive, minimum pressure ratio
@@ -223,6 +224,9 @@ impl StageGeometry<'_> {
         traces: Vec<Vec<(usize, bool, Trace)>>,
     ) -> Result<(BTreeMap<FaceKey3, Flux>, [usize; 2])> {
         let g = self.epoch.support.geometry();
+        if active() {
+            metric("tmp.traces", traces.iter().map(capacity).sum());
+        }
         let mut keys = BTreeSet::new();
         let mut left = Vec::new();
         let mut right = BTreeMap::new();
@@ -244,9 +248,21 @@ impl StageGeometry<'_> {
         .into_iter()
         .collect::<Result<BTreeMap<_, _>>>();
         let mut rows = cut.vote(local)?;
+        if cut.stamp.stage == 5 {
+            metric("endpoint_producers", rows.len());
+        }
+        metric("face_producers", rows.len());
+        metric("incident_faces", keys.len());
+        metric(
+            "tmp.solutions_payload",
+            keys.len() * size_of::<(FaceKey3, Flux)>(),
+        );
         let mut counts = [rows.len() as i64, rows.values().map(|f| f[15] as i64).sum()];
         rows.extend(cut.deliver(0x557102, &keys, true, &rows)?);
         cut.peers.sum(&mut counts)?;
+        if cut.stamp.stage == 5 {
+            metric("endpoint_faces", counts[0] as usize);
+        }
         Ok((rows, counts.map(|x| x as usize)))
     }
 
@@ -279,6 +295,9 @@ impl StageGeometry<'_> {
                 })
             })
             .collect();
+        metric("tmp.potential", capacity(&a));
+        metric("tmp.scalar", capacity(&phi));
+        metric("tmp.primitives", capacity(&q_data));
         let ring = cut.vote((|| -> Result<_> {
             let mut cells = BTreeSet::new();
             for i in cut.own.clone() {
@@ -287,7 +306,7 @@ impl StageGeometry<'_> {
             Ok(cells)
         })())?;
         let q = cut.field(0, 0, &q_data, ring.clone())?;
-        let (fluxes, counts) = noted("wave_flux", || {
+        let (fluxes, counts) = noted("face flux", || {
             let traces = self.traces(cut, &q, &averages)?;
             self.fluxes(cut, model, velocity, traces)
         })?;
@@ -313,6 +332,9 @@ impl StageGeometry<'_> {
         let limited = parallel::map(cut.own.len(), |k| {
             limited_on_faces(mesh, cut.own.start + k, &av, &ag, true, None)
         });
+        metric("tmp.gradients", capacity(&grad));
+        metric("tmp.cleaning_gradient", capacity(&scalar));
+        metric("tmp.limited", capacity(&limited));
         let donor = Slopes::new(cut, 7, &limited, &ring)?;
         let mut db = vec![[0.; 3]; state.len()];
         let mut face_flux = BTreeMap::new();
@@ -395,6 +417,10 @@ impl StageGeometry<'_> {
         let chi = rows.iter().map(|r| r.1).collect();
         let geometric = self.derivative(cut, &a)?;
         let curl = self.wave_curl(cut, &raw, 8)?;
+        metric("tmp.induction", capacity(&db));
+        metric("tmp.derivative", capacity(&geometric));
+        metric("tmp.raw_curl", capacity(&curl));
+        metric("tmp.rate_rows", capacity(&rows));
         let defect: Vec<_> = rows
             .iter()
             .enumerate()

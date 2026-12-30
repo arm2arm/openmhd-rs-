@@ -209,6 +209,12 @@ impl OwnedWave3 {
                 .packets(&(0..p.size()).collect::<Vec<_>>(), |_| Ok(packet.clone()))
                 .map_err(Into::into),
         )?;
+        if parallel::profile::active() {
+            parallel::profile::metric(
+                "tmp.full.output_packets",
+                packets.iter().map(parallel::profile::capacity).sum(),
+            );
+        }
         let parse = || -> Result<_> {
             let mut state = Vec::with_capacity(cut.cells.len());
             let mut history: Vec<projection::Parts> = (0..descriptor.depth.unwrap_or(0))
@@ -265,6 +271,10 @@ impl OwnedWave3 {
         full.earlier = descriptor
             .depth
             .map(|_| projection::Earlier(history.into_iter().map(Arc::new).collect()));
+        parallel::profile::metric(
+            "tmp.full.output_state",
+            parallel::profile::capacity(&full.state),
+        );
         let a = &self.accepted.rates;
         let b = &full.staged;
         let match_rows = self.rows().enumerate().all(|(k, i)| {

@@ -88,6 +88,8 @@ impl Cut<'_> {
         }
         local.extend(self.deliver(0x557103, &keys, true, &local)?);
         let mut sums = vec![[Sum::default(); 8]; self.own.len()];
+        parallel::profile::metric("tmp.sums", parallel::profile::capacity(&sums));
+        inventory::payload("tmp.integrated_payload", &local);
         let mut exchanges = BTreeMap::new();
         let mut correction = BTreeMap::new();
         for (key, row) in local {

@@ -11,6 +11,7 @@ use parallel::{
 };
 use std::{collections::BTreeSet, ops::Range};
 use wire::{Cut, Stamp, vote};
+mod inventory;
 mod ledger;
 mod restart;
 #[cfg(test)]
@@ -144,6 +145,7 @@ fn project(
     let history = earlier.as_ref().map(|h| (h, 0..cut.own.len()));
     let (parts, report) = noted("solve", || team.parts(&rates.defect, dt, history))?;
     let sum = projection::sum_of(&parts);
+    parallel::profile::metric("trial.increment", parallel::profile::capacity(&sum));
     if let Some(h) = earlier {
         h.add(Arc::new(parts));
     }
@@ -216,6 +218,7 @@ impl Cut<'_> {
         }) {
             return Err("periodic gas budget exceeded".into());
         }
+        parallel::profile::metric("tmp.samples", parallel::profile::capacity(&samples));
         let lengths = path.base.domain().width;
         let sites: Vec<_> = samples.iter().collect();
         // The reference deposits at most 4³ corners. Carry their running
@@ -418,7 +421,7 @@ impl OwnedWave3 {
         }
         let closure = cut.close(path, &state, b, origin.position)?.closure;
         let rates = stage.wave_rates(&cut, &path.model, &path.velocity, &state, &closure)?;
-        Ok(Accepted {
+        let opened = Accepted {
             epoch,
             state,
             closure,
@@ -428,7 +431,9 @@ impl OwnedWave3 {
             gauge,
             step,
             generation: stamp.generation,
-        })
+        };
+        inventory::accepted(&opened);
+        Ok(opened)
     }
 
     pub fn cells(&self) -> &[CellState3] {
@@ -572,6 +577,9 @@ impl OwnedWave3 {
                 .ok_or_else(|| "stale wave attempt or changed layout".into()),
         )?;
         self.last_trial = trial;
+        inventory::accepted(old);
+        parallel::profile::metric("full.generator_path", size_of_val(self.path.base.sites()));
+        inventory::payload("full.velocity_payload", &self.path.velocity);
         let interval = self.path.clock.interval(self.path.knots[old.step], next)?;
         let dt = interval.step_arg;
         if !dt.is_finite()
@@ -714,6 +722,11 @@ impl OwnedWave3 {
                 self.path.parent,
             )?,
         };
+        inventory::report(&result);
+        parallel::profile::metric(
+            "trial.corrected",
+            parallel::profile::capacity(&corrected.state),
+        );
         cut.vote(accept(&result, &corrected.state))?;
         self.accepted = Accepted {
             epoch: end,
@@ -726,6 +739,7 @@ impl OwnedWave3 {
             step: old.step + 1,
             generation: trial,
         };
+        inventory::accepted(&self.accepted);
         Ok(Some(result))
     }
 }

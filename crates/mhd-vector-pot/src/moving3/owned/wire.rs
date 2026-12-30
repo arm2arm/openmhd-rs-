@@ -146,8 +146,19 @@ impl Cut<'_> {
                 seal(phase, &packet)
             })
             .collect();
+        let _exchange = parallel::profile::stage("field_exchange");
         let layout = PeerLayout::new(self.peers.clone());
         let received = self.vote(layout.peer_messages(&sent).map_err(Into::into))?;
+        if parallel::profile::active() {
+            parallel::profile::metric(
+                "tmp.field_sent",
+                sent.iter().map(parallel::profile::capacity).sum(),
+            );
+            parallel::profile::metric(
+                "tmp.field_received",
+                received.iter().map(parallel::profile::capacity).sum(),
+            );
+        }
         let mut unpack = || -> Result<()> {
             if received.len() != self.peers.size() {
                 return Err("missing wave source".into());
@@ -227,6 +238,8 @@ impl Cut<'_> {
             }
             Ok(())
         })?;
+        parallel::profile::metric("field_ghosts", imported.len());
+        inventory::payload("tmp.field_ghost_payload", &imported);
         Ok(Field {
             own,
             start: self.own.start,
