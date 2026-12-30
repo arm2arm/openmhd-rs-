@@ -51,9 +51,23 @@ def materialize(recipe, target, external, image):
             if not target:
                 continue
             path = external/wanted
+            contents = path.read_bytes()
+        elif name in ("parent", "rows"):
+            matches = []
+            for path in (HERE/"guard/logs").glob("*.txt"):
+                if path.stem in ("conditional", "unconditional"):
+                    continue
+                contents = path.read_bytes()
+                if name == "rows":
+                    contents = json.loads(contents)["history"].encode()
+                if sha(contents) == wanted:
+                    matches.append(contents)
+            if not matches:
+                raise ValueError(f"{name}: missing parent")
+            contents = matches[0]
         else:
             path, = [base/name for base in SOURCES if (base/name).is_file()]
-        contents = path.read_bytes()
+            contents = path.read_bytes()
         if sha(contents) != wanted:
             raise ValueError(f"{path}: input hash")
         if target:
