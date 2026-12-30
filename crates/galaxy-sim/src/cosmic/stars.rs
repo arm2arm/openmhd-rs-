@@ -458,7 +458,10 @@ impl Universe {
                 // The opening abundance is held fixed through the trial and
                 // its adaptive substeps. Returned metals affect the next step.
                 let cooling = epoch.bind(fraction).map_err(fail)?;
-                let model = Interstellar { closure, cooling: &cooling };
+                let model = Interstellar {
+                    closure,
+                    cooling: &cooling,
+                };
                 let parent = CellId::new(EntityId::new(0, name as u64));
                 let out = draws
                     .advance(

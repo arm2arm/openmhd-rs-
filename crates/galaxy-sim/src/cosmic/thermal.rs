@@ -67,21 +67,34 @@ impl ThermalHistory {
 
     fn new(uv: Background, table: CoolingTable, passive: bool) -> Result<Self, CosmicError> {
         if table.provenance().uv_identity != uv.identity() {
-            return Err(CosmicError::Setup("incompatible radiation and cooling table"));
+            return Err(CosmicError::Setup(
+                "incompatible radiation and cooling table",
+            ));
         }
         let z = &table.axes().redshifts;
         let first = (1. + z[z.len() - 1]).recip();
         let last = (1. + z[0]).recip();
-        uv.rates_at(first).map_err(|_| CosmicError::Setup("invalid cooling grid epoch"))?;
-        if uv.dark_through().is_some_and(|onset| first <= onset && onset < last) {
+        uv.rates_at(first)
+            .map_err(|_| CosmicError::Setup("invalid cooling grid epoch"))?;
+        if uv
+            .dark_through()
+            .is_some_and(|onset| first <= onset && onset < last)
+        {
             return Err(CosmicError::Setup("cooling grid straddles the UV switch"));
         }
         let mut hash = Sha256::new();
         hash.update(b"C3tab001/opening-Z/no-extrapolation/no-shielding/ionized-zero-z0/");
         hash.update([u8::from(passive)]);
         hash.update(table.identity());
-        let lookup = Lookup { table, passive, identity: hash.finalize().into() };
-        Ok(Self { uv, lookup: Some(Arc::new(lookup)) })
+        let lookup = Lookup {
+            table,
+            passive,
+            identity: hash.finalize().into(),
+        };
+        Ok(Self {
+            uv,
+            lookup: Some(Arc::new(lookup)),
+        })
     }
 
     /// Unchanged direct histories carry no table prefix in their checkpoints.
@@ -96,14 +109,19 @@ impl ThermalHistory {
         let hex = |v: [u8; 32]| format!("{:x}", <sha2::digest::Output<Sha256>>::from(v));
         Some(format!(
             "C3tab001 {metal} {} {} {} no-extrapolation no-shielding ionized-zero-z0",
-            hex(t.table.identity()), hex(self.uv.identity()), hex(t.identity)
+            hex(t.table.identity()),
+            hex(self.uv.identity()),
+            hex(t.identity)
         ))
     }
 
     pub(super) fn check(&self, a: f64) -> Result<(), CosmicError> {
-        self.uv.rates_at(a).map_err(|_| CosmicError::Setup("invalid starting UV epoch"))?;
+        self.uv
+            .rates_at(a)
+            .map_err(|_| CosmicError::Setup("invalid starting UV epoch"))?;
         if let Some(t) = &self.lookup {
-            t.table.bind(self.uv.identity(), a.recip() - 1., 0.)
+            t.table
+                .bind(self.uv.identity(), a.recip() - 1., 0.)
                 .map_err(|_| CosmicError::Setup("outside cooling table epochs"))?;
         }
         Ok(())
@@ -114,11 +132,18 @@ impl ThermalHistory {
         if let Some(t) = &self.lookup {
             return Ok(Epoch::Table(&t.table, self.uv.identity(), z, t.passive));
         }
-        let rates = self.uv.rates_at(a).map_err(|_| CosmicError::Setup("invalid UV epoch"))?;
+        let rates = self
+            .uv
+            .rates_at(a)
+            .map_err(|_| CosmicError::Setup("invalid UV epoch"))?;
         let direct = Primordial::new(rates, z)
             .map_err(|_| CosmicError::Setup("invalid radiation epoch"))?
             .with_cold_gas();
-        Ok(Epoch::Direct(if hot { direct.with_hot_gas() } else { direct }))
+        Ok(Epoch::Direct(if hot {
+            direct.with_hot_gas()
+        } else {
+            direct
+        }))
     }
 }
 
@@ -131,7 +156,8 @@ impl Epoch<'_> {
     pub(super) fn bind(&self, fraction: f64) -> Result<Model<'_>, IsmError> {
         match self {
             Self::Direct(model) => Ok(Model::Direct(*model)),
-            Self::Table(table, uv, z, passive) => table.bind(*uv, *z, if *passive { 0. } else { fraction })
+            Self::Table(table, uv, z, passive) => table
+                .bind(*uv, *z, if *passive { 0. } else { fraction })
                 .map(Model::Bound)
                 .map_err(|_| IsmError::InvalidInput("unsupported cooling epoch or metallicity")),
         }

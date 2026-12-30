@@ -1,7 +1,8 @@
 //! Source-enabled boxes have their own versioned, checksummed format. The
 //! ordering of the fixed gas and dark catalogues, and of births, is persistent.
 use super::{
-    Background, CosmicError, SourceBudget, Star, StarConfig, StellarSources, ThermalHistory, Universe,
+    Background, CosmicError, SourceBudget, Star, StarConfig, StellarSources, ThermalHistory,
+    Universe,
     k08::{BlackHole, HoleBudget, K08, K08Config, K08Sample},
     single_process,
 };

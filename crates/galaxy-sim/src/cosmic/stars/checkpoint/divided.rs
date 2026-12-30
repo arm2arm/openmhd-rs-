@@ -4,7 +4,10 @@ use super::{
     Accuracy, BAD, Background, Conserved, CosmicError as Error, Dark, Domain, FlatLambdaCdm, GAMMA,
     Gas, Input, K08Config, Motion, Output, Star, StarConfig, StellarSources, Universe, header,
 };
-use crate::{cosmic::{GravityClock, ThermalHistory}, gas::bounds};
+use crate::{
+    cosmic::{GravityClock, ThermalHistory},
+    gas::bounds,
+};
 use mhd_parallel::peers::{self, Peers, current, profile::phase, range};
 use pages::Layout;
 use sha2::{Digest, Sha256};

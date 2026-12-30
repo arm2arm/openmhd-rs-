@@ -116,7 +116,9 @@ impl Background {
     /// Inclusive end of the optional dark prehistory. A continuous cooling
     /// interpolant must not smear an imposed switch across a redshift bin.
     pub fn dark_through(&self) -> Option<f64> {
-        self.0.as_ref().and_then(|h| (h.before == Before::Dark).then_some(h.segments[0].0))
+        self.0
+            .as_ref()
+            .and_then(|h| (h.before == Before::Dark).then_some(h.segments[0].0))
     }
 
     /// All zeros is reserved for the historical checkpoint layout.

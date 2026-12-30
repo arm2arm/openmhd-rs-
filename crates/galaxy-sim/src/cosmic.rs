@@ -40,10 +40,10 @@ mod seed;
 pub(crate) use order::hilbert;
 mod stars;
 mod thermal;
-pub use thermal::ThermalHistory;
 pub use galaxy_ism::radiation::{Background, Before};
 pub use stars::k08::{BlackHole, HoleBudget, K08, K08Config, K08Sample};
 pub use stars::{SourceBudget, Star, StarConfig, StellarSources};
+pub use thermal::ThermalHistory;
 
 /// The only ratio of specific heats for which the expansion drops out.
 pub const GAMMA: f64 = 5.0 / 3.0;

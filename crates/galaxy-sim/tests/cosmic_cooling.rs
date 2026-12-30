@@ -130,12 +130,16 @@ fn step(run: &mut Universe, end: f64) {
 fn local_metal_fraction_drives_hot_energy() {
     let mut plain = serial(true);
     let mut run = serial(true);
-    run.enable_stars_with_radiation(STARS, carbon(false)).unwrap();
+    run.enable_stars_with_radiation(STARS, carbon(false))
+        .unwrap();
     step(&mut plain, FIRST);
     step(&mut run, FIRST);
     let b = run.sources().unwrap().last;
     assert!(b.cooled > 0. && b.seconds > 0.);
-    assert_eq!((b.heated, b.formed, b.drawn, b.supernovae), (0., 0., 0., 0.));
+    assert_eq!(
+        (b.heated, b.formed, b.drawn, b.supernovae),
+        (0., 0., 0., 0.)
+    );
     assert!(run.stars().is_empty());
 
     // Recover the source step independently of the gas transport. In

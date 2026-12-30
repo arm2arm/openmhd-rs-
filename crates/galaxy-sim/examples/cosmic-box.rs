@@ -1088,9 +1088,19 @@ pub fn run(args: &[String]) -> Result<()> {
     }
     if let Some(s) = universe.sources() {
         let receipt = s.radiation().receipt();
-        collectively(bind_receipt(folder, "radiation.txt", receipt.as_deref(), resumed))?;
+        collectively(bind_receipt(
+            folder,
+            "radiation.txt",
+            receipt.as_deref(),
+            resumed,
+        ))?;
         let cooling = s.thermal_history().table_receipt();
-        collectively(bind_receipt(folder, "cooling.txt", cooling.as_deref(), resumed))?;
+        collectively(bind_receipt(
+            folder,
+            "cooling.txt",
+            cooling.as_deref(),
+            resumed,
+        ))?;
     }
     let mut sources = collectively(
         stars
