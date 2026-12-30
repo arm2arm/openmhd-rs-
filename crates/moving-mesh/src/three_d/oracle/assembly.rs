@@ -175,6 +175,11 @@ pub(super) struct PeriodicAssembly {
 const MATCHED_FACES: usize = 1024;
 
 impl PeriodicAssembly {
+    /// Exact side records waiting for a partner or for polygon comparison.
+    pub(super) fn buffered_sides(&self) -> usize {
+        self.pending.len() + 2 * self.matched.len()
+    }
+
     /// Compare the exact polygons of all matched sides.
     fn close_matched(&mut self) -> Result<()> {
         let Some((width, length)) = &self.chart else {
