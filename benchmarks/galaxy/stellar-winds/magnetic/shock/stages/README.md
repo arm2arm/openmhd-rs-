@@ -1,5 +1,8 @@
 # Where the central magnetic shock errors grow
 
+Measured at `1202c2bb6` before damping was added. The [merged interface
+checks](../integration/README.md) cover damping separately at one resolution.
+
 **Heat redistribution increases the entropy and gas-pressure errors,
 while the field-per-mass error also grows with heating disabled.**
 The late change in total pressure occurs mainly during the joint gas

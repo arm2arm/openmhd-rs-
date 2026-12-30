@@ -1,0 +1,19 @@
+om26-msi-a41e5d6f-jump.1
+6bd287bd374d7d69b2e4b588244963f81eb67ecdc14a63db3a58204ddf268335  execute.sh
+
+running 1 test
+test magnetic::carried::heat::tests::convergence::check_perpendicular_jump_in_shock_frame ... JUMP 1.8753435076771594e0 1.9369964088639346e0 1.1424086558357338e0
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 93 filtered out; finished in 0.00s
+
+--- REANA receipt ---
+Wed Dec 30 09:05:49 AM UTC 2026
+x86_64
+1
+max 100000
+4294967296
+54cebe953f3b9ebc2ab0924af2a97ef3411ee1e4bcba2e0df30b4eb64233a9be  solver
+Wed Dec 30 09:05:49 AM UTC 2026
+status 0
+961a8816100ac0605cda68078d291c92b61fc3d9880916a467c538b6b23f3167  progress

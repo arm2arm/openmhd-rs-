@@ -1,0 +1,19 @@
+om26-msi-a41e5d6f-damped.1
+49c04b1e6c4c3b2b5af7f0ccb064755f4c3bb66eda50141cdaee03385cb5b369  execute.sh
+
+running 1 test
+test magnetic::carried::damp::tests::damping_does_not_spoil_a_shock ... shock damped [-0.0290, -0.0402, -0.0210]
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 93 filtered out; finished in 50.04s
+
+--- REANA receipt ---
+Wed Dec 30 09:05:32 AM UTC 2026
+x86_64
+1
+max 100000
+4294967296
+54cebe953f3b9ebc2ab0924af2a97ef3411ee1e4bcba2e0df30b4eb64233a9be  solver
+Wed Dec 30 09:06:22 AM UTC 2026
+status 0
+144a01ff73167bf1d50997ed64eb479c9f795e07ad87ea97362426cf5d08f532  progress

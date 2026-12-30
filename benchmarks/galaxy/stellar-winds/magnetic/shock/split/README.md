@@ -1,5 +1,8 @@
 # How the fitted curl changes during one magnetic shock step
 
+Measured at `69a55f9b5` before damping was added. The [merged interface
+checks](../integration/README.md) cover damping separately at one resolution.
+
 **Changing the geometry of the curl fit made the largest contribution
 to the field change in the sampled shock core.** In the heated case at
 N = 192 and t = 0.45394, its mean absolute contribution to field per

@@ -1,5 +1,8 @@
 # Convergence of the carried magnetic shock
 
+Measured at `9cbae8879` before damping was added. The [merged interface
+checks](integration/README.md) cover damping separately at one resolution.
+
 The [heating option](../HEAT.md) conserves energy in this collision.
 **Downstream pressure and magnetic field still fail to converge.**
 This is the carried-field model in `galaxy-sim`. Its Riemann solver

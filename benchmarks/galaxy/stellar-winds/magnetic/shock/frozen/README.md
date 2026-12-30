@@ -1,5 +1,8 @@
 # What changes the field per mass inside the magnetic shock?
 
+Measured at `c2fc201c9` before damping was added. The [merged interface
+checks](../integration/README.md) cover damping separately at one resolution.
+
 **The field per mass separates from a passive tracer even when we remove
 the opening magnetic impulse.** In one gas step at t = 0.45394 and
 N = 192, the field per mass changed by 0.390% on average across cells.
