@@ -245,6 +245,7 @@ fn run(case: &[String], split: bool, folder: &Path, magnet: Option<&Magnet>) -> 
     // rest, and in these motions it soon empties a cold cell of its heat.
     evolve(
         &case,
+        &mut (),
         || match seed.parse() {
             Ok(seed) => start(gamma, n, seed),
             Err(_) => finer(Path::new(seed), gamma, n),

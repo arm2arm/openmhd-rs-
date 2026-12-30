@@ -97,12 +97,34 @@ pub struct Case<'a> {
 /// Steps, halved trials and steps with first-order fluxes around some cell.
 pub type Counts = [u64; 3];
 
-/// Bytes of the numbers that follow the box in `restart.bin`.
-pub const TAIL: usize = 48;
+/// Bytes of the numbers at the end of `restart.bin`.
+pub const TAIL: usize = 56;
+
+/// What goes along with a box and does not act on it.
+pub trait Guest {
+    /// Before the first step. `saved` is what [`Self::save`] gave, or nothing.
+    fn enter(&mut self, _: &ShearingBox, _saved: &[u8]) -> Result<()> {
+        Ok(())
+    }
+    /// After each step.
+    fn follow(&mut self, _: &ShearingBox) -> Result<()> {
+        Ok(())
+    }
+    /// At each row of the table.
+    fn row(&mut self, _: &ShearingBox) -> Result<()> {
+        Ok(())
+    }
+    fn save(&self) -> Vec<u8> {
+        Vec::new()
+    }
+}
+
+impl Guest for () {}
 
 /// Begins or continues a run. `enter` may change the box before each step.
 pub fn evolve(
     case: &Case,
+    guest: &mut impl Guest,
     start: impl FnOnce() -> Result<ShearingBox>,
     enter: impl Fn(&mut ShearingBox) -> Result<()>,
     row: impl Fn(&ShearingBox, Counts, &Instant) -> Result<String>,
@@ -122,6 +144,7 @@ pub fn evolve(
     let resumed = restart.exists();
     // The counts, the longest next step and how long it may not grow.
     let (mut counts, mut dt, mut held) = ([0; 3], CAP, 0);
+    let mut kept = Vec::new();
     let mut sim = if resumed {
         let bytes = fs::read(&restart)?;
         let (state, rest) = bytes.split_at(bytes.len() - TAIL);
@@ -132,10 +155,14 @@ pub fn evolve(
         if u64::from_le_bytes(word(5)) != u64::from(split) {
             return Err("this run started with the other conduction of heat".into());
         }
+        let (state, guest) = state.split_at(state.len() - u64::from_le_bytes(word(6)) as usize);
+        kept.extend_from_slice(guest);
         ShearingBox::restart(state)?
     } else {
         start()?
     };
+    guest.enter(&sim, &kept)?;
+    drop(kept);
     let mut history = OpenOptions::new().create(true).append(true).open(table)?;
     if !resumed {
         writeln!(history, "{}", columns.replace(' ', "\t"))?;
@@ -171,6 +198,7 @@ pub fn evolve(
             held = HOLD;
             counts[1] += 1;
         }
+        guest.follow(&sim)?;
         counts[0] += 1;
         counts[2] += u64::from(limits.iter().flatten().any(|s| s.repaired > 0));
         let speed = |s: &StageLimit| s.signal + s.transport;
@@ -181,6 +209,7 @@ pub fn evolve(
         dt = most.min(CAP).min(limit);
         if time % ROW == 0.0 {
             writeln!(history, "{}", row(&sim, counts, &clock)?)?;
+            guest.row(&sim)?;
         }
         if time % MAP == 0.0 {
             map(&sim, &folder.join(format!("map-{time:04}.bin")))?;
@@ -188,10 +217,13 @@ pub fn evolve(
         let stop = clock.elapsed().as_secs_f64() > 3600.0 * hours;
         if stop || saved.elapsed().as_secs() > 900 || time >= end {
             let mut bytes = sim.checkpoint()?;
+            let kept = guest.save();
+            bytes.extend(&kept);
             bytes.extend(counts.iter().flat_map(|x| x.to_le_bytes()));
             bytes.extend(dt.to_le_bytes());
             bytes.extend(held.to_le_bytes());
             bytes.extend(u64::from(split).to_le_bytes());
+            bytes.extend((kept.len() as u64).to_le_bytes());
             fs::write(restart.with_extension("part"), bytes)?;
             fs::rename(restart.with_extension("part"), &restart)?;
             saved = Instant::now();

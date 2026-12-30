@@ -201,7 +201,7 @@ impl Mesh {
         &self,
         i: usize,
         way: usize,
-        odd: u8,
+        odd: u16,
         get: impl Fn(usize) -> [f64; N],
     ) -> [f64; N] {
         if self.wall(i, way) {
@@ -368,7 +368,7 @@ impl Mesh {
     pub(super) fn gradient<const N: usize>(
         &self,
         cell: usize,
-        odd: u8,
+        odd: u16,
         get: impl Fn(usize) -> [f64; N],
     ) -> [[f64; N]; 3] {
         let diff = |way| -> [f64; N] {

@@ -7,6 +7,7 @@
 
 mod balanced;
 mod checkpoint;
+mod dust;
 mod dyadic;
 mod floor;
 mod gravity;
@@ -18,6 +19,7 @@ pub mod stress;
 mod transport;
 use crate::gauge::Cleaning;
 use crate::moving3::{CellState3, OrbitalShear3};
+pub use dust::{Air, Grains};
 pub use dyadic::{ContactRejection, ContactRejectionReason, ContactStep};
 pub use floor::Floor;
 pub use gravity::{Disc, Field, Gravity};
@@ -32,9 +34,9 @@ use store::{Kept, Store, in_blocks, sums};
 pub use transport::Transport;
 
 // Odd components under z reflection. A is polar, B is axial, phi is even.
-const POLAR: u8 = 0b100;
-const AXIAL: u8 = 0b011;
-const PRIMITIVE_ODD: u8 = 0b0110_1000; // vz, Bx, By in packed order
+const POLAR: u16 = 0b100;
+const AXIAL: u16 = 0b011;
+const PRIMITIVE_ODD: u16 = 0b0110_1000; // vz, Bx, By in packed order
 
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Config {
