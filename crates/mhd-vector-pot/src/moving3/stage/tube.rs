@@ -2,6 +2,7 @@
 //! See benchmarks/m2/inclined-tube/magnetic-traces/PROTOCOL.md.
 use super::*;
 mod moments;
+pub(in crate::moving3) mod pressure;
 
 #[derive(Clone, Copy, PartialEq)]
 pub(in crate::moving3) enum Part {

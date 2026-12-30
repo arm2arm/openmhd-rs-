@@ -7,6 +7,7 @@ enum Rule {
     Drift,
     Local,
     Rim,
+    Pressure,
 }
 
 // Reconstruct material from this stage, never from the other trajectory.
@@ -16,10 +17,29 @@ fn selected(
     cells: &[CellState3],
     closed: &Closure,
     side: DepartureSide3,
-    mask: &[bool],
+    fixed: Option<&[bool]>,
     dt: f64,
 ) -> Result<Rates> {
     let epoch = &sim.epoch;
+    let dynamic;
+    let mask = if let Some(fixed) = fixed {
+        fixed
+    } else {
+        let mesh = epoch.magnetic.samples().mesh();
+        let owners = mesh
+            .face_endpoints()
+            .map(|f| Ok([f.left, f.right.ok_or("periodic pressure face")?]))
+            .collect::<Result<Vec<_>>>()?;
+        dynamic = stage::tube::pressure::choose(&closed.b, &owners)?;
+        let marked: Vec<_> = dynamic.strong.iter().copied().map(u8::from).collect();
+        println!(
+            "SENSOR {} {:x} {}",
+            marked.iter().filter(|&&b| b != 0).count(),
+            Sha256::digest(&marked),
+            digest(&closed.b)
+        );
+        dynamic.restore.as_slice()
+    };
     let compute = |tube| {
         let mut stage = epoch.stage_geometry(side);
         stage.tube = tube;
@@ -132,16 +152,21 @@ fn audit(
 fn advance_fixed(sim: &mut PeriodicMhd3, dt: f64, rule: Rule) -> Result<()> {
     assert!(sim.earlier.is_none() && sim.dual.is_none());
     assert!(sim.velocity.values().all(|&v| v == [0.; 3]));
-    let mut mask = Selection::new(sim).restore;
-    if rule != Rule::Rim {
-        mask.fill(rule == Rule::Drift);
-    }
+    // Only the archived controls take their original geometric path.
+    // A pressure run stages its own choice from each incoming field.
+    let mask = (rule != Rule::Pressure).then(|| {
+        let mut mask = Selection::new(sim).restore;
+        if rule != Rule::Rim {
+            mask.fill(rule == Rule::Drift);
+        }
+        mask
+    });
     sim.staged = selected(
         sim,
         &sim.state,
         &sim.closure,
         DepartureSide3::Future,
-        &mask,
+        mask.as_deref(),
         dt,
     )?;
     let end = &sim.epoch;
@@ -165,7 +190,7 @@ fn advance_fixed(sim: &mut PeriodicMhd3, dt: f64, rule: Rule) -> Result<()> {
     )?;
     audit(sim, None, dt, &trial, &p.b, &start)?;
     drop((sweep, start));
-    let rates = selected(sim, &trial, &p, DepartureSide3::Past, &mask, dt)?;
+    let rates = selected(sim, &trial, &p, DepartureSide3::Past, mask.as_deref(), dt)?;
     let sweep = SharedSweeps3::for_step(g, motion, g, Some(motion), dt)?;
     let mut y = end.screen.correction(&rates.defect, 0.5 * dt)?;
     for (a, b) in y.0.iter_mut().zip(z.0) {
@@ -237,6 +262,24 @@ fn coupled_mixed() -> Result<()> {
     Ok(())
 }
 
+#[test]
+fn coupled_pressure() -> Result<()> {
+    let mut a = tube(8)?;
+    let mut b = tube(8)?;
+    for _ in 0..2 {
+        advance_fixed(&mut a, 1. / 512., Rule::Pressure)?;
+        b.step(1. / 512.)?;
+    }
+    assert!(
+        a.cells()
+            .iter()
+            .zip(b.cells())
+            .any(|(x, y)| x.conserved != y.conserved)
+    );
+    assert_ne!(a.field(), b.field());
+    Ok(())
+}
+
 fn run(n: u32, rule: Rule, position: Vec3) -> Result<()> {
     let mut out = BufWriter::new(std::fs::File::create_new("coupled.bin")?);
     let start = 11 * (n / 16);
@@ -293,6 +336,7 @@ fn coupled() -> Result<()> {
         "drift" => Rule::Drift,
         "local" => Rule::Local,
         "rim" => Rule::Rim,
+        "pressure" => Rule::Pressure,
         _ => return Err("unknown rule".into()),
     };
     let p = std::env::var("PAIR_ORIGIN")?;
