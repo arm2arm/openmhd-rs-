@@ -122,14 +122,18 @@ pub(super) fn host_mass(
     p: &dyn Peers,
     masses: impl Iterator<Item = f64>,
 ) -> Result<f64, CosmicError> {
-    let mut digits = [0_i64; DIGITS];
+    // Rust sums an empty f64 iterator to -0. Only an explicit +0 can
+    // change the sign when the integer total is zero. Keep one flag per
+    // rank in the same collective so empty apertures also match by bits.
+    let mut words = [0_i64; DIGITS + 1];
     for mass in masses {
         let bits = mass.to_bits();
+        words[DIGITS] |= i64::from(bits == 0);
         let exponent = ((bits >> 52) & 0x7ff) as usize;
         let significand = bits & ((1 << 52) - 1) | (u64::from(exponent > 0) << 52);
         let shift = exponent.saturating_sub(1);
         let mut carry = (significand as u128) << (shift % 32);
-        for digit in &mut digits[shift / 32..] {
+        for digit in &mut words[shift / 32..DIGITS] {
             if carry == 0 {
                 break;
             }
@@ -138,13 +142,14 @@ pub(super) fn host_mass(
             carry >>= 32;
         }
     }
-    p.sum(&mut digits).map_err(|_| LOST)?;
+    p.sum(&mut words).map_err(|_| LOST)?;
+    let digits = &mut words[..DIGITS];
     for i in 1..DIGITS {
         digits[i] += digits[i - 1] >> 32;
         digits[i - 1] &= MASK;
     }
     let Some(i) = digits.iter().rposition(|&n| n != 0) else {
-        return Ok(0.0);
+        return Ok(if words[DIGITS] == 0 { -0.0 } else { 0.0 });
     };
     let top = 32 * i + digits[i].ilog2() as usize;
     let overflow = CosmicError::BlackHole("stellar aperture mass overflow");
@@ -306,6 +311,8 @@ fn exact_host_mass_rounds_once_under_repartition() {
                 |parts: &[f64]| host_mass(&*peers, parts.iter().copied().skip(rank).step_by(size));
             [
                 mass(&[]),
+                mass(&[-0.0, -0.0]),
+                mass(&[-0.0, 0.0]),
                 mass(&[tiny, tiny]),
                 mass(&[1.0, half]),
                 mass(&[1.0, half, tiny]),
@@ -318,6 +325,8 @@ fn exact_host_mass_rounds_once_under_repartition() {
         });
         for answers in answers {
             let expected = [
+                -0.0,
+                -0.0,
                 0.0,
                 2.0 * tiny,
                 1.0,
@@ -328,7 +337,7 @@ fn exact_host_mass_rounds_once_under_repartition() {
                 f64::MAX,
             ];
             for (answer, value) in answers.iter().zip(expected) {
-                assert_eq!(*answer, Ok(value));
+                assert_eq!(answer.as_ref().unwrap().to_bits(), value.to_bits());
             }
             assert!(answers.last().unwrap().is_err());
         }
