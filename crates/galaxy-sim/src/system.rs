@@ -753,6 +753,7 @@ impl System {
             // Equal steps to the end, up to 10% longer than wanted.
             let count = (left / (1.1 * safe)).ceil().max(1.0);
             let dt = left / count;
+            let signs = pushes.map(|pushes| pushes.signs);
             let (mut rest, mut work) = (None, Vec::new());
             if let (Some(field), Some(pushes)) = (&mut self.carried, pushes) {
                 rest = Some((self.gas.cells.clone(), field.work));
@@ -762,8 +763,9 @@ impl System {
             let mut change = Vec::new();
             let before = self.carried.as_ref().zip(known.take());
             let before = before.map(|(field, (fits, pushes))| {
-                let before = field.before_with(&self.gas, fits);
-                if let Some(pushes) = pushes {
+                let mut before = field.before_with(&self.gas, fits);
+                if let Some(mut pushes) = pushes {
+                    before.seep = std::mem::take(&mut pushes.seep);
                     let (now, turns) = ((&before.fits, &pushes), Some(&before.turns[..]));
                     let sites = &prepared.velocities;
                     change = field.exchange(&self.gas, now, turns, (sites, &[]), &work, 0.5 * dt);
@@ -792,6 +794,9 @@ impl System {
                 cell.tracers[OWED] += dot(moved.lags[place], pull[name]);
                 settle(floor, cell);
             });
+            if let (Some(field), Some(signs)) = (&mut self.carried, signs) {
+                field.watch(signs, dt).map_err(SystemError::Field)?;
+            }
             if let (Some(field), Some(before)) = (&mut self.carried, &before) {
                 noted("magnetic field", || field.advance(before, &self.gas, dt))
                     .map_err(SystemError::Field)?;
