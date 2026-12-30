@@ -1,9 +1,59 @@
 """Synthetic checks of the motion reader. Run each method on REANA."""
 import math
 import unittest
+from itertools import product
 
 import motion as m
 from test_growth import fixture, stationary
+
+
+def transverse_reference(centers, widths, n):
+    """Direct weighted normal equations and face fluxes for By = cos(2πx)."""
+    cells = list(product(range(n), repeat=3))
+    center = dict(zip(cells, centers, strict=True))
+    size = dict(zip(cells, widths, strict=True))
+    field = {p: math.cos(math.tau*x[0]) for p, x in center.items()}
+
+    def neighbor(p, d, side):
+        q = list(p)
+        q[d] = (q[d]+side) % n
+        return tuple(q)
+
+    slopes = {}
+    trace = 0.
+    for p in cells:
+        rows = []
+        for d, side in product(range(3), (-1, 1)):
+            q = neighbor(p, d, side)
+            delta = [math.remainder(a-b, 1.) for a, b in zip(center[q], center[p])]
+            area = math.prod(h for k, h in enumerate(size[p]) if k != d)
+            rows.append((area, [1., *delta, field[q]]))
+        mat = [[sum(a*r[i]*r[j] for a, r in rows) for j in range(5)] for i in range(4)]
+        for col in range(4):
+            pivot = max(range(col, 4), key=lambda k: abs(mat[k][col]))
+            mat[col], mat[pivot] = mat[pivot], mat[col]
+            mat[col] = [v/mat[col][col] for v in mat[col]]
+            for k in range(4):
+                if k != col:
+                    mat[k] = [x-mat[k][col]*y for x, y in zip(mat[k], mat[col])]
+        grad = [r[4] for r in mat[1:]]
+        trace = max(trace, abs(grad[1])/n)
+        values = [field[p]]+[r[4] for _, r in rows]
+        alpha = 1.
+        for d, side in product(range(3), (-1, 1)):
+            dv = grad[d]*size[p][d]*side/2
+            if dv:
+                edge = max(values) if dv > 0 else min(values)
+                alpha = min(alpha, (edge-field[p])/dv)
+        slopes[p] = alpha*grad[1]
+
+    def face(p, side):
+        q = neighbor(p, 1, side)
+        return .5*((field[p]+side*size[p][1]*slopes[p]/2)
+                   + (field[q]-side*size[q][1]*slopes[q]/2))
+
+    peak = max(abs(face(p, 1)-face(p, -1))/size[p][1]/n for p in cells)
+    return dict(div_ls=trace, div_face=0., div_limited=peak)
 
 
 def mock(grid="planes"):
@@ -58,9 +108,20 @@ class Motion(unittest.TestCase):
         reference = m.j.divergences(field)
         for key in m.j.DIV:
             self.assertAlmostEqual(actual[key], reference[key], places=13)
-        x, h, _ = m.planes([.98, .23, .42, .69]*3, 4)
+        uneven = [.98, .23, .42, .69]
+        x, h, _ = m.planes(uneven+[(k+.5)/4 for k in range(4)]*2, 4)
         transverse = [(0., math.cos(math.tau*c[0]), 0.) for c in x]
         self.assertLess(max(m.divergences(transverse, h, 4).values()), 1e-14)
+        # With uneven y gaps a curved x profile affects the free intercept
+        # and, through it, the fitted y derivative. Arithmetic faces still cancel.
+        x, h, _ = m.planes(uneven*3, 4)
+        transverse = [(0., math.cos(math.tau*c[0]), 0.) for c in x]
+        actual = m.divergences(transverse, h, 4)
+        reference = transverse_reference(x, h, 4)
+        self.assertGreater(reference["div_ls"], 1e-3)
+        self.assertLess(actual["div_face"], 1e-14)
+        for key in m.j.DIV:
+            self.assertLess(abs(actual[key]-reference[key]), 1e-13)
 
     def test_endpoint_geometry(self):
         row, gas, dm, modes = fixture(m.GUIDE)

@@ -70,3 +70,21 @@ steps. A failed physics gate stops escalation. Do not retune limits
 or change default physics. This is a synchronized, planar-symmetry
 control of expanding MHD with live gravity. It does not qualify
 general moving cells, cosmological structure formation or shocks.
+
+## Reader preflight correction on 30 December
+
+The [first reader attempt](controls/first-attempt.json) passed seven
+of eight checks. The synthetic transverse cosine on three uneven
+axes gave a peak of 0.02120521398516139 against an assumed zero.
+With a free intercept, opposite y neighbors at signed offsets r and
+s with equal field value u give a y slope of
+(u − intercept)(r + s)/(r² + s²). The curved x profile can change
+the intercept, and r + s can be nonzero on this fixture.
+
+Before any physical runs, retain the three-axis fixture, compare
+the three diagnostics against a direct four-parameter weighted
+least-squares solve and face reconstruction to 1e-13, and require
+the arithmetic faces to cancel to 1e-14. Also require all three
+operators to cancel to 1e-14 on a grid uneven in x alone, the
+symmetry of the growing mode. Rerun all eight reader controls.
+The numerical method, reader and physical limits are unchanged.
