@@ -9,7 +9,7 @@ const FIELD: f64 = 0.8;
 const END: f64 = 0.6;
 const SEEDS: [u64; 4] = [11, 104729, 130363, 155921];
 
-fn start(n: usize, seed: u64, quiet: bool) -> System {
+pub(super) fn start(n: usize, seed: u64, quiet: bool) -> System {
     let side = 48. / n as f64;
     let block = seeded_lattice(8, seed);
     let sites = (0..n / 8).flat_map(|k| {

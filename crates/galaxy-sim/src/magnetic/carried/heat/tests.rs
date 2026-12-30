@@ -447,3 +447,5 @@ mod precision;
 mod core;
 
 mod crossing;
+
+mod entropy;

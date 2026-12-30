@@ -811,6 +811,8 @@ impl System {
                 }
                 before
             });
+            #[cfg(test)]
+            let mut flux = crate::gas::shock_entropy::Replay::begin(&self.gas, dt);
             let moved = match self.gas.step(&prepared, dt) {
                 Ok(moved) => moved,
                 Err(error) => {
@@ -826,6 +828,10 @@ impl System {
                     continue;
                 }
             };
+            #[cfg(test)]
+            if let Some(trial) = &mut flux {
+                trial.verify(&self.gas);
+            }
             // The kicks do the work of the momentum. The rest is that of the
             // mass that moved between the cells (Springel 2010 has a similar term).
             let (floor, pull) = (self.gas.floor, &self.pull);
@@ -866,6 +872,10 @@ impl System {
                     let payment = audit
                         .as_ref()
                         .and_then(|a| a.before(&self.gas, fits, field));
+                    #[cfg(test)]
+                    if let Some(trial) = &mut flux {
+                        trial.before_heat(&self.gas);
+                    }
                     field.settle(&mut self.gas, fits);
                     #[cfg(test)]
                     if let Some(a) = audit {
@@ -877,6 +887,10 @@ impl System {
                         row.finish();
                     }
                 }
+            }
+            #[cfg(test)]
+            if let Some(trial) = flux {
+                trial.commit(&self.gas, &self.names, self.time + (whole - left), dt);
             }
             left = if count == 1.0 { 0.0 } else { left - dt };
             part = 1.0;

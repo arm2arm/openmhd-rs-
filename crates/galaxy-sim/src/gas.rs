@@ -15,6 +15,8 @@ use std::{num::NonZeroUsize, ops::Range, sync::Arc};
 
 mod adapt;
 mod divided;
+#[cfg(test)]
+pub(crate) mod shock_entropy;
 pub use divided::bounds;
 use divided::{Course, flat, folded};
 
