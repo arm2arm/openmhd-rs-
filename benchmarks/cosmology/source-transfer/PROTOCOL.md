@@ -109,3 +109,14 @@ sampled birth, and (3) the cumulative excess divided by E₀ from
 injecting the smooth SN energy twice. These are algebraic sensitivities
 at the measured states. No faulty trajectory is evolved and the original
 limits and verdicts are unchanged.
+
+## Execution audit
+
+The original four-CPU workflows logged nproc with OMP_NUM_THREADS=1
+and an unlimited cpu.max. That output alone cannot establish launch
+affinity. Keep those receipts and repeat the four-CPU cases with the
+same commands, binaries and inputs after a separate transport preflight.
+Record sched_getaffinity, effective cpuset and nproc with and without
+the OpenMP setting. Stop before launching a child if fewer than four
+CPUs are visible. Require byte-identical complete output SHA-256 for
+each repeat. No new physics comparison.
