@@ -837,7 +837,7 @@ impl System {
                     }
                     #[cfg(test)]
                     if let Some(a) = &audit {
-                        a.transported(&self.gas, fits);
+                        a.transported(&self.gas, fits, field);
                     }
                     let work = field.push(&mut self.gas, &pushes.forces, 0.5 * dt);
                     #[cfg(test)]

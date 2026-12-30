@@ -73,6 +73,7 @@ fn the_passive_tracer_preserves_a_heated_restart() {
     let mut s = smooth(8);
     let probe = Probe {
         skip: false,
+        split: false,
         shock: None,
     };
     let previous = checkpoint(&mut s, 0.02, 0.2, probe, 0.);
@@ -86,12 +87,16 @@ fn the_passive_tracer_preserves_a_heated_restart() {
 fn trial() {
     let case = std::env::var("FROZEN_CASE").unwrap();
     let branch = std::env::var("FROZEN_BRANCH").unwrap();
-    let skip = match branch.as_str() {
+    profile(&case, &branch, false);
+}
+
+pub(super) fn profile(case: &str, branch: &str, split: bool) {
+    let skip = match branch {
         "full" => false,
         "skip" => true,
         _ => panic!("unregistered impulse"),
     };
-    let mut s = match case.as_str() {
+    let mut s = match case {
         "heat-96" => collision(96, 6., true),
         "heat-192" => collision(192, 6., true),
         "force-192" => collision(192, 6., false),
@@ -113,7 +118,7 @@ fn trial() {
     println!("CASE {case} {branch} {:.16e} {e0:.16e}", initial.mass);
     let mut previous = 0.;
     for target in targets {
-        previous = checkpoint(&mut s, target, end, Probe { skip, shock }, previous);
+        previous = checkpoint(&mut s, target, end, Probe { skip, shock, split }, previous);
         let field = s.carried.as_ref().unwrap();
         let summary = field.summary(&s.gas, middle);
         let now = s.gas.total();

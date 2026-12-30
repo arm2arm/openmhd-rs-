@@ -3,9 +3,12 @@ use super::{Carried, Conserved, Fits, Gas, OWED, RINGS, Vec3, dot, energies, spr
 use crate::gas::checked_gradients;
 use std::cell::Cell;
 
+pub(crate) mod split;
+
 #[derive(Clone, Copy)]
 pub(crate) struct Probe {
     pub skip: bool,
+    pub split: bool,
     pub shock: Option<[f64; 3]>,
 }
 
@@ -39,6 +42,8 @@ pub(crate) struct Audit {
     sample: Vec<Sample>,
     offset: f64,
     total: f64,
+    dt: f64,
+    saved: Option<split::Saved>,
 }
 
 fn field(fits: &Fits, i: usize) -> Vec3 {
@@ -97,6 +102,8 @@ impl Audit {
             sample,
             offset,
             total,
+            dt,
+            saved: None,
         })
     }
 
@@ -121,9 +128,13 @@ impl Audit {
             abs_work += work[c.i].abs();
         }
         println!("OPEN {abs_work:.16e}");
+        if self.probe.split {
+            self.saved = Some(split::Saved::seed(gas, carried, fits, self.dt, self.total));
+            self.total = gas.total().tracers[0];
+        }
     }
 
-    pub(crate) fn transported(&self, gas: &Gas, fits: &Fits) {
+    pub(crate) fn transported(&self, gas: &Gas, fits: &Fits, carried: &Carried) {
         let total = gas.total();
         let drift = (total.tracers[0] - self.total) / total.mass;
         println!("DRIFT {drift:.16e}");
@@ -138,11 +149,14 @@ impl Audit {
                 c.volume, c.initial, c.rate
             );
         }
+        if let Some(saved) = &self.saved {
+            saved.read(gas, carried, fits, &self.sample);
+        }
     }
 
     pub(crate) fn before(&self, gas: &Gas, fits: &Fits, carried: &Carried) -> Option<Payment> {
         let heat = carried.heat.as_ref()?;
-        if self.probe.skip {
+        if self.probe.skip || self.probe.split {
             return None;
         }
         let raw: Vec<_> = heat
