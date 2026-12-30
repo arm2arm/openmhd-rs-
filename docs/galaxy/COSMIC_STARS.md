@@ -1,8 +1,8 @@
 # Star formation in the expanding gas box
 
-Star formation is opt-in and nonmagnetic. The file-based experiment below
-uses a single process and a shared gravity clock. Distributed library
-controls also exercise short dark steps and an optional central sink.
+Star formation is opt-in and nonmagnetic. The file-based driver supports
+a single process or [rank-owned thermal sources](COSMIC_MPI.md), with
+an ordinary gravity clock or short dark steps and an optional central sink.
 Use the existing `gas` and `dark` modes for the source-free controls.
 The [G3 one-cell results](../../benchmarks/g3/one-zone/README.md) and
 [nonradiative boxes](../../benchmarks/cosmology/gas-box/README.md) have separate
@@ -23,13 +23,14 @@ controls add [one central black hole](../../benchmarks/cosmology/live-k08-mpi/RE
 with `enable_divided_k08` and [dark gravitational substeps](../../benchmarks/cosmology/stars-clocks/README.md)
 with `step_dark_blocks`. Stars and sources always advance on synchronized
 outer boundaries. The [active sink test](../../benchmarks/cosmology/active-k08-clocks/README.md)
-combines both options. Divided stellar checkpoints, winds, sorting,
-splitting, merging and magnetic fields remain unsupported in this path.
-The file-based driver and restart instructions below remain single-process.
+combines both options. The [distributed restart](COSMIC_MPI.md#distributed-checkpoint)
+resumes at a common endpoint with a different number of ranks. Distributed
+winds, sorting during evolution, splitting, merging and magnetic fields
+remain unsupported in this path.
 
 ## Running a case
 
-The following example is a short source test for a REANA job. The 4³ gas
+The following single-process example is a short REANA test. The 4³ gas
 cells start with 60% of their mass in clouds, 0.1% passive metals and live,
 offset dark matter at a = 0.01. The mean mass matches the background. The
 prepared clouds at this epoch are artificial.
@@ -49,7 +50,13 @@ masses/h, and an unsigned 64-bit seed. Its little-endian bytes start the
 forces draws when the expected mass exceeds the target. It is not a
 recommended stellar mass resolution.
 
-To enable [kinetic feedback](KINETIC_WINDS.md), append both
+For MPI use [the two-command example](COSMIC_MPI.md#run-and-resume-on-a-different-rank-count).
+The divided driver can [read the cold input by byte range](../../benchmarks/cosmology/source-catalogue/README.md).
+Append `--dark-blocks ETA MAX_BIN` to thermal runs for adaptive
+dark–dark gravity. Leave this option out for a shared gravity clock.
+
+For [kinetic feedback](KINETIC_WINDS.md) use one process, the ordinary
+gravity clock and both options
 `--wind-fraction 0.25 --wind-loading 2` and use a separate output directory.
 These example settings reserve 25% of the smooth supernova energy. G3 uses
 the reduced thermal energy for cooling, pressure and the threshold. Only
@@ -59,7 +66,7 @@ a pair at this step. Both neighbours continue to interact with the gas.
 To include one central black hole, append
 `--k08-bh SEED_A DARK_INDEX RADIUS_KPC_H`. See [the K08 source and
 restart rules](COSMIC_BLACK_HOLE.md) before choosing the dark tracer and
-stellar aperture. The two options can be combined.
+stellar aperture. K08 can accompany serial winds or the thermal MPI mode.
 
 ## Source and clock
 
@@ -105,11 +112,13 @@ and after births make this a small-box implementation.
   thermal + kinetic + deferred work + `released` with its initial value.
   When enabled, also subtract `scaled_wind` from `winds.tsv` and
   `scaled_exchange` from `holes.tsv`.
-- `births.tsv` gives each star's ID, parent, step, activation epoch, elapsed
+- Serial `births.tsv` or divided `births-rank-NNNNNN.tsv` gives each star's
+  ID, parent, step, activation epoch, elapsed
   seconds, mass, metal mass, removed heat, comoving position and velocity u.
   Gas, dark matter and stars occupy consecutive disjoint ranges of namespace
-  zero. Each cell keeps its original index. The file-based driver excludes
-  sorting, adaptation and distributed layouts. The accepted step number and cell ID key each draw.
+  zero. Each cell keeps its original index during evolution. The accepted
+  step number and cell ID key each draw. Combine all writer files in step
+  and ID order, including ranks that no longer participate after a restart.
 - `Universe::sources()` exposes both budgets and `expected_by_cell` in box
   mass units, including cells that drew no particle. This is the mass used
   for per-cell credit.
@@ -120,8 +129,12 @@ and after births make this a small-box implementation.
   changes above. It accumulates a² times each debit divided by MV² at the
   epoch of the kick, even if some energy was reserved at an earlier epoch.
   An event mass is independent of whether the gas ever leaves a galaxy.
-- `restart.bin` and the epoch files use the versioned, SHA-256 checked
-  `C3star01` format for stars alone, `C3wind01` with winds or `C3k08v01`
+- New thermal MPI runs use `C3part01` for `restart.bin` and all epoch files,
+  including a one-rank run. Repeat with the same arguments and directory
+  to continue. Only the end time, wall budget and rank count need vary.
+  One-rank MPI can also resume older undivided files.
+- Serial runs use the SHA-256 checked `C3star01` format for stars alone,
+  `C3wind01` with winds or `C3k08v01`
   with a BH and optional winds. Both wind modes preserve cell reserves and
   cumulative debits. Repeat the command with the same settings and directory
   to resume, optionally increasing the end epoch. The reader checks the

@@ -1206,10 +1206,16 @@ The existing collisionless merger starts from two assembled galaxies in isolated
   With the [physical Gaussian split held fixed](../benchmarks/cosmology/nonlinear-clock/late-force/physical/RESULTS.md),
   the origin and half-cell errors instead fell by about eightfold
   per refinement in all three sets. All 66 force comparisons passed
-  on this snapshot. The [opening-angle comparison](../benchmarks/cosmology/nonlinear-clock/opening/RESULTS.md)
+  on this snapshot. A [short PM trajectory study](../benchmarks/cosmology/nonlinear-clock/late-force/physical/trajectories/RESULTS.md)
+  held this split fixed through a = 1.00030. On both clocks the position
+  and velocity changes from 256³ to 512³ were 8.66 times smaller than
+  from 128³ to 256³. All 216 groups kept the same members. The effect of
+  the clock alone was larger than either mesh change. This comparison
+  does not resolve the full-history halo count below.
+  The [opening-angle comparison](../benchmarks/cosmology/nonlinear-clock/opening/RESULTS.md)
   found decreasing errors for both multipole orders on all three
   evolved catalogues. At z = 63 no group was accepted. The opening
-  and PM force measurements were static. A separate [trajectory
+  and original PM force measurements were static. A separate [trajectory
   comparison](../benchmarks/cosmology/nonlinear-clock/opening/trajectories/PROTOCOL.md)
   varies θ with the time intervals held fixed. [It passed](../benchmarks/cosmology/nonlinear-clock/opening/trajectories/RESULTS.md)
   over a = 1 to 1.0048. The [full histories with three softenings](../benchmarks/cosmology/nonlinear-clock/softening/histories/RESULTS.md)
@@ -1584,4 +1590,15 @@ zero-field subset of steps 1 and 2. Register each extension before running.
   - On 26 December the [expanding source experiment](galaxy/COSMIC_STARS.md) added G3 cooling, stellar gravity, restarts and optional [paired winds](galaxy/KINETIC_WINDS.md) with a single process and zero ultraviolet radiation. The [wind restart control](../benchmarks/galaxy/wind-restart/README.md) tests the isolated solver. The [rotating galaxy experiment](../benchmarks/galaxy/stellar-winds/PROTOCOL.md) measures vertical flow separately from launches. C1 and C2 validation, resolved star formation, and convergence in an expanding volume remain open.
   - The nonmagnetic [expanding box](galaxy/COSMIC_STARS.md) has a single-process zero-UV source with optional paired stellar winds and [one central black hole](galaxy/COSMIC_BLACK_HOLE.md). The [short controls](../benchmarks/cosmology/k08/README.md) use manufactured gas and stars formed in the box. Validation in a resolved halo remains open.
   - On 30 December the [distributed source controls](galaxy/COSMIC_MPI.md) combined rank-owned gas, dark matter, live stellar births, one gas-funded central sink and adaptive short-range dark gravity. In the [active test](../benchmarks/cosmology/active-k08-clocks/README.md), four MPI ranks matched the serial particle and force records through seeding and two heating steps. The two clocks chose seed sites 30.62 comoving Mpc/h apart in an almost exact tie on a repeating lattice. [Displacing one dark particle](../benchmarks/cosmology/seed-gap/asymmetric/README.md) broke the symmetry and both clocks chose the same site. These checks cover source integration only. C2, scientific C3 validation and multi-node scaling of the combined solver remain open.
+  - [Distributed stellar checkpoints](../benchmarks/cosmology/source-restart/README.md)
+    resumed a live black hole on 4 → 3 → 2 ranks and thermal stars on
+    1 → 4 → 1 ranks. The [file-based MPI driver](../benchmarks/cosmology/source-driver-mpi/README.md)
+    also matched the uninterrupted gas, dark matter, 8,192 stars and
+    black-hole histories on a dense test. The [recovery checks](../benchmarks/cosmology/source-restart-guards/README.md)
+    cover corruption, inconsistent settings and failed publication.
+    In a separate [cold start](../benchmarks/cosmology/source-catalogue/README.md)
+    the one- and three-rank readers agreed before and after two steps
+    from the original 128³ catalogue grouped to 16³ gas and 16³ dark
+    elements. No stars formed by a = 0.016. Distributed winds, refinement,
+    general individual clocks and multi-node source scaling remain open.
 - [ ] Demonstrate galaxy formation in a periodic volume with haloes resolved well enough to host the modelled galaxies. Measure cosmic star-formation-rate density, stellar mass versus halo mass, and baryon accounting across resolution. A subsequent zoom-in should reproduce its target halo in the parent dark-matter volume and quantify contamination by coarse particles.

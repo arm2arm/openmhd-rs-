@@ -2,6 +2,14 @@
 
 **27 December 2026 UTC · Milestones, disc results and cosmology**
 
+**30 December update on cosmology.** The [MPI source driver](galaxy/COSMIC_MPI.md)
+now supports synchronized restart across rank counts for thermal stars
+and one black hole. A [dense box](../benchmarks/cosmology/source-driver-mpi/README.md)
+repeated all 8,192 stellar records. A [cold catalogue](../benchmarks/cosmology/source-catalogue/README.md)
+gave identical gas and dark records on one and three ranks through
+a = 0.016 with no stars. These results extend the single-process
+controls described below. C3 still needs resolved hosts and convergence.
+
 OpenMHD-RS evolves a cell-centred vector potential on a moving Voronoi mesh.
 Its strongest results are for periodic ideal MHD. The [2.5D reference](M1_FINAL_OUTPUT_ARCHIVE_REVIEW.md)
 passed 214 cases and 58 checks. In 3D the implementation includes conservative

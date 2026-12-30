@@ -24,8 +24,13 @@ fn main() {
     // One rank alone cannot continue, so stop all of them.
     match result {
         Ok(Ok(())) => {
-            if args.first().is_some_and(|s|s=="stars-zero-uv") {
-                println!("SOURCE rank={} size={} pid={}",world.rank(),world.size(),std::process::id());
+            if args.first().is_some_and(|s| s == "stars-zero-uv") {
+                println!(
+                    "SOURCE rank={} size={} pid={}",
+                    world.rank(),
+                    world.size(),
+                    std::process::id()
+                );
             }
         }
         Ok(Err(error)) => {

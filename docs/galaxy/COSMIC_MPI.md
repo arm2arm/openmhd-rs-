@@ -12,6 +12,8 @@ this combination are open [C1–C3 work](../ROADMAP.md#cosmological-large-scale-
 
 ```mermaid
 flowchart TD
+    R["Restore owned records, rebuild geometry and gravity"] --> A
+    T["Read input ranges, group by ID, sort and distribute"] --> A
     A["Synchronized gas, dark matter, stars and optional central sink"] --> B["Agree on controls and stage a private trial"]
     B --> C["Choose outer endpoint from gravity, gas, seed epoch and growth bounds"]
     C --> D["Opening gravity kick"]
@@ -26,6 +28,8 @@ flowchart TD
     J --> K["Update the stellar aperture, gas donors and sink"]
     K --> L["Refresh gravity after any mass transfer and book binding once"]
     L --> M["Publish the accepted trial and synchronized clock report"]
+    M --> N["Write source histories and local births"]
+    N --> O["At a save boundary, write owned pages and publish one shared file"]
 ```
 
 The branches in the diagram describe numerical dependencies. They
@@ -52,7 +56,72 @@ rank. The default `step` uses the ordinary gravity clock.
 bin populations and pair kicks at synchronization. Gas gravity, the
 mesh force, stars, the central orbit and transfers still synchronize
 on the outer clock. The [MPI example](../../apps/openmhd-mpi/examples/cosmic-stars-mpi.rs)
-is a benchmark driver. The file-based stellar driver remains serial.
+is a benchmark driver. The [file-based driver](../../apps/openmhd-mpi/examples/cosmic-box-mpi.rs)
+accepts the same thermal and K08 controls.
+
+## Run and resume on a different rank count
+
+Use a shared, initially empty directory. Each line below corresponds to
+a separate REANA job with the same executable and one thread per rank.
+Preserve the first job's directory, including its histories, for the
+second. These commands exercise an intentionally dense control.
+
+```sh
+mpiexec -n 2 ./cosmic-box-mpi stars-zero-uv --dense 16 0.0101 1 run 0.678 1e-12 17 \
+  --k08-bh 0.0101 4095 245 --dark-blocks 1 8
+mpiexec -n 3 ./cosmic-box-mpi stars-zero-uv --dense 16 0.010101 1 run 0.678 1e-12 17 \
+  --k08-bh 0.0101 4095 245 --dark-blocks 1 8
+```
+
+The [seven driver jobs](../../benchmarks/cosmology/source-driver-mpi/README.md)
+verified both this continuation and a two-to-one thermal restart. In the
+example, all 8,192 stellar records, gas, dark matter and the sink histories
+matched uninterrupted evolution. The largest relative source difference
+was 2.50 × 10⁻¹⁴. The dark clock stayed in bin zero. Actual half and
+quarter steps appear in the [four-to-three-to-two experiment](../../benchmarks/cosmology/source-restart/README.md).
+
+For a [cold start](../../benchmarks/cosmology/source-catalogue/README.md)
+use `stars-zero-uv particles.csv 8 0.016 1 cold 0.678 0.1 17` in a new
+directory. Multiple ranks read disjoint sets of rows, join each lattice
+group in serial order, sort by Morton key and route results to gas and
+dark owners. In the measured case, each of three ranks parsed about
+one third of the 128³ catalogue. The 16³ grouped box formed no stars
+in its first two steps.
+
+Only rank zero appends global `sources.tsv`, `history.tsv` and optional
+`holes.tsv`. Gas totals exclude ghost copies. Each writer appends local
+births to `births-rank-NNNNNN.tsv`. Read **all** birth files, including
+those of earlier layouts, and sort by step and ID. Histories append
+independently of checkpoint publication. If rolling a job back to an
+earlier boundary, restore the matching histories too.
+
+## Distributed checkpoint
+
+All ranks call `Universe::write_divided_checkpoint(path, dark_clock)` at
+a synchronized endpoint. Restore with
+`Universe::from_divided_checkpoint(path, background, accuracy, config, k08, dark_clock)`.
+Use the same path and settings on every rank. The clock describes
+the **next** interval, either `None` for a shared step or
+`Some((eta, maximum_bin))` for short dark steps. A different key,
+cosmology, force control, K08 model or clock fails the collective
+check. The rank count may change. The restored universe stays divided
+even with a single reader.
+
+The [C3part01 format](../../crates/galaxy-sim/src/cosmic/stars/checkpoint/divided.rs)
+has a 2,048-byte header with a SHA-256 digest. It stores common controls,
+clocks, budgets and the optional K08 state. Every page of at most 256
+records has a digest covering the header digest, page offset and data.
+Gas and dark readers fetch their new ranges. Stars are read in writer
+order and routed to their new cyclic owners. Mesh and forces are rebuilt
+before advancing. No root process collects all particle or gas records.
+
+The root creates an exclusive `.part` file. Each writer synchronizes
+its pages before the collective vote to rename the file onto the
+destination. The [recovery tests](../../benchmarks/cosmology/source-restart-guards/README.md)
+cover bad settings, failed writes and data corruption. The design assumes
+a shared filesystem with consistent reads and rename, and live peers.
+A process failure may leave a `.part` file to inspect before retrying.
+Restarts inside a substep and distributed winds remain unsupported.
 
 ## Evidence for scale
 
@@ -82,11 +151,11 @@ refresh after mass exchange.
    representable binary64 spacings. In a [serial control with one
    displaced particle](../../benchmarks/cosmology/seed-gap/asymmetric/README.md),
    both clocks chose the same seed and delivered the same total heat.
-2. **Make the coupled run restartable and measure it on a cluster.**
-   Persist distributed stellar records, draw keys, clocks, sink state
-   and source budgets. Verify continuation across rank counts. Measure
-   strong and weak scaling, memory, load imbalance and time in exchange,
-   gravity, mesh updates, sources and I/O. Distributed stellar winds
+2. **Measure the restartable source run on a cluster.** Test the shared
+   file on multiple nodes, including interrupted jobs and large uneven
+   writer ranges. Measure strong and weak scaling, memory, load imbalance
+   and time in exchange, gravity, mesh updates, sources and I/O.
+   Distributed stellar winds
    and cell refinement still need ownership and transfer tests.
 3. **Close the physical prerequisites.** Complete the [dark matter
    checks](../ROADMAP.md#c1--periodic-dark-matter-cosmology) and
