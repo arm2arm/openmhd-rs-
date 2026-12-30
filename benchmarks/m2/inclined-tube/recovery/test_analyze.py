@@ -9,7 +9,8 @@ class Reader(unittest.TestCase):
         def row(e, a):
             return dict(t=1/16, energy=e, axial=a)
         cases = dict(drift=row(1., 0.), jump=row(.875, .75), local=row(.75, .125),
-                     global=row(.5, .5), transverse=row(.75, .25), projected=row(1., .5))
+                     transverse=row(.75, .25), projected=row(1., .5))
+        cases["global"] = row(.5, .5)
         printed = dict(energy=dict(estimate=.75, lower=.625, upper=.875),
                        axial=dict(estimate=.25, lower=.125, upper=.375))
         data = compare(cases, printed)

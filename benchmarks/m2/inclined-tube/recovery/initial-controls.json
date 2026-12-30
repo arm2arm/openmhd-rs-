@@ -1,0 +1,98 @@
+{
+  "runs": {
+    "damage": {
+      "args": [
+        "timeout",
+        "600",
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_analyze.Reader.test_damage"
+      ],
+      "command_sha256": "971b26350dddece0f2662ca7543b396dae883b10733047fef2a96366b113d1b4",
+      "cpu": 1,
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "analyze.py": "3cad3a9ebf1bdbfc71ac4c20638eb99666d42a3ea898330401434bcdbd461147",
+        "audit.py": "84a8db422f6fed98fb2dc7b3fff03c0177040eb4205f0de6a30a6810a8b34569",
+        "measure.py": "67654a13eaee845c103e382f7db8f247ad04b449aa35a963fe10bc6e95410c12",
+        "reduce.py": "014dbac260abe2541caa01713ae2b9f46f52d511e78d3cacc51fd12d274ebba5",
+        "test_analyze.py": "ed84a058b231c451b8d9bf391fac70bdbf0096625ab4c2f4362c91b772f5ae91"
+      },
+      "last_lines": [
+        "    global=row(.5, .5), transverse=row(.75, .25), projected=row(1., .5))",
+        "    ^^^^^^",
+        "SyntaxError: invalid syntax"
+      ],
+      "memory": "3Gi",
+      "name": "om26-itrc30-de9f3542-reader-damage.1",
+      "receipt": "Wed Dec 30 10:07:21 AM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\n3cad3a9ebf1bdbfc71ac4c20638eb99666d42a3ea898330401434bcdbd461147  analyze.py\ned84a058b231c451b8d9bf391fac70bdbf0096625ab4c2f4362c91b772f5ae91  test_analyze.py\n67654a13eaee845c103e382f7db8f247ad04b449aa35a963fe10bc6e95410c12  measure.py\n014dbac260abe2541caa01713ae2b9f46f52d511e78d3cacc51fd12d274ebba5  reduce.py\n84a8db422f6fed98fb2dc7b3fff03c0177040eb4205f0de6a30a6810a8b34569  audit.py\nWed Dec 30 10:07:21 AM UTC 2026\nstatus 1\n409c670efede6a755fa34471f032af48a76cf8957846c53ba8a078b78f7318e0  progress\n",
+      "threads": 1
+    },
+    "ledger": {
+      "args": [
+        "timeout",
+        "600",
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_analyze.Reader.test_ledger"
+      ],
+      "command_sha256": "41da4d07fa2ac18e5d212dd8c79b3e17d96423de3f635c192bfa2367febdabfb",
+      "cpu": 1,
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "analyze.py": "3cad3a9ebf1bdbfc71ac4c20638eb99666d42a3ea898330401434bcdbd461147",
+        "audit.py": "84a8db422f6fed98fb2dc7b3fff03c0177040eb4205f0de6a30a6810a8b34569",
+        "measure.py": "67654a13eaee845c103e382f7db8f247ad04b449aa35a963fe10bc6e95410c12",
+        "reduce.py": "014dbac260abe2541caa01713ae2b9f46f52d511e78d3cacc51fd12d274ebba5",
+        "test_analyze.py": "ed84a058b231c451b8d9bf391fac70bdbf0096625ab4c2f4362c91b772f5ae91"
+      },
+      "last_lines": [
+        "    global=row(.5, .5), transverse=row(.75, .25), projected=row(1., .5))",
+        "    ^^^^^^",
+        "SyntaxError: invalid syntax"
+      ],
+      "memory": "3Gi",
+      "name": "om26-itrc30-de9f3542-reader-ledger.1",
+      "receipt": "Wed Dec 30 10:07:19 AM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\n3cad3a9ebf1bdbfc71ac4c20638eb99666d42a3ea898330401434bcdbd461147  analyze.py\ned84a058b231c451b8d9bf391fac70bdbf0096625ab4c2f4362c91b772f5ae91  test_analyze.py\n67654a13eaee845c103e382f7db8f247ad04b449aa35a963fe10bc6e95410c12  measure.py\n014dbac260abe2541caa01713ae2b9f46f52d511e78d3cacc51fd12d274ebba5  reduce.py\n84a8db422f6fed98fb2dc7b3fff03c0177040eb4205f0de6a30a6810a8b34569  audit.py\nWed Dec 30 10:07:19 AM UTC 2026\nstatus 1\nb5efa07880ee3a25684173ce6eaf2ad3885b0279b5cba1023ef5d8b32aaa9bb6  progress\n",
+      "threads": 1
+    },
+    "scoring": {
+      "args": [
+        "timeout",
+        "600",
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_analyze.Reader.test_scoring"
+      ],
+      "command_sha256": "600ef3dc77c5200f6a4b36c9af2382df325cddf5dba062dbc5c4655abc12042d",
+      "cpu": 1,
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "analyze.py": "3cad3a9ebf1bdbfc71ac4c20638eb99666d42a3ea898330401434bcdbd461147",
+        "audit.py": "84a8db422f6fed98fb2dc7b3fff03c0177040eb4205f0de6a30a6810a8b34569",
+        "measure.py": "67654a13eaee845c103e382f7db8f247ad04b449aa35a963fe10bc6e95410c12",
+        "reduce.py": "014dbac260abe2541caa01713ae2b9f46f52d511e78d3cacc51fd12d274ebba5",
+        "test_analyze.py": "ed84a058b231c451b8d9bf391fac70bdbf0096625ab4c2f4362c91b772f5ae91"
+      },
+      "last_lines": [
+        "    global=row(.5, .5), transverse=row(.75, .25), projected=row(1., .5))",
+        "    ^^^^^^",
+        "SyntaxError: invalid syntax"
+      ],
+      "memory": "3Gi",
+      "name": "om26-itrc30-de9f3542-reader-scoring.1",
+      "receipt": "Wed Dec 30 10:07:16 AM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\n3cad3a9ebf1bdbfc71ac4c20638eb99666d42a3ea898330401434bcdbd461147  analyze.py\ned84a058b231c451b8d9bf391fac70bdbf0096625ab4c2f4362c91b772f5ae91  test_analyze.py\n67654a13eaee845c103e382f7db8f247ad04b449aa35a963fe10bc6e95410c12  measure.py\n014dbac260abe2541caa01713ae2b9f46f52d511e78d3cacc51fd12d274ebba5  reduce.py\n84a8db422f6fed98fb2dc7b3fff03c0177040eb4205f0de6a30a6810a8b34569  audit.py\nWed Dec 30 10:07:17 AM UTC 2026\nstatus 1\nac2008889cb7a98aec14189bb6de81863f116fde51e178db114e3579cf245377  progress\n",
+      "threads": 1
+    }
+  },
+  "source": "de9f35422"
+}
