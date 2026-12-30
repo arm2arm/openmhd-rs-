@@ -29,6 +29,10 @@ def main(checksum, tmp):
 
     save()
     unpack(plan, "source.tar", remote.SOURCE)
+    if "delta" in plan:
+        need(remote.sha(Path("changes.tar")) == plan["delta"]["sha256"], "source changes")
+        remote.extract("changes.tar", remote.SOURCE)
+        record["delta"] = plan["delta"]
     unpack(plan, "registry.tar", Path("registry"))
     record["rust"] = remote.install_rust()
     root = remote.SOURCE/"apps/openmhd-mpi" if plan["mpi"] else remote.SOURCE
@@ -39,6 +43,8 @@ def main(checksum, tmp):
     if plan["mpi"]:
         env = mpi_runtime.environment(remote.RUNTIME/"mpi", env, build=True, wheels=WHEELS)
         record["wheels"] = WHEELS
+    if plan.get("identity"):
+        env.update(CARGO_PROFILE_DEV_DEBUG="0", CARGO_PROFILE_TEST_DEBUG="0")
     record.update(profile=profile, status="building", rustc=sp.check_output(
         ["rustc", "-Vv"], text=True, env=env))
     save()
@@ -73,7 +79,14 @@ def main(checksum, tmp):
     packages = [] if plan["mpi"] else ["-p", "galaxy-ism"]
     if not plan["mpi"] and plan["package"] == "galaxy-sim":
         packages.extend(["-p", "galaxy-sim"])
+    if plan.get("identity"):
+        packages = ["--workspace"]
     run("clippy", ["cargo", "clippy", *frozen, *packages, "--all-targets", "--all-features"])
+    if plan.get("identity"):
+        programs = run("workspace", ["cargo", "test", "--workspace", *frozen, "--no-run"])
+        record["test_programs"] = sum(row.lstrip().startswith("Executable ")
+                                      for row in programs.splitlines())
+        need(record["test_programs"] > 0, "test compilation")
     package = [] if plan["mpi"] else ["-p", plan["package"]]
     run("solver", ["cargo", "build", "--release", *frozen, *package, "--example", plan["example"]])
     files = {"solver": root/"target/release/examples"/plan["example"]}
@@ -83,6 +96,8 @@ def main(checksum, tmp):
     else:
         targets = ({"tests": ("onset", 6)} if plan["example"] == "uv-onset" else
                    {"tests": ("cosmic_uv", 5), "cooling": ("cosmic_cooling", 6)})
+        if plan.get("identity"):
+            targets = {"tests": ("cosmic_ids", 7)}
         if plan.get("magnetic"):
             targets.update(blocks=("cosmic_blocks", 6), magnetic=("cosmic_magnetic", 5))
         selection = [arg for test, _ in targets.values() for arg in ("--test", test)]
