@@ -76,7 +76,8 @@ and the two initial intervals. All six decisions are nonempty. The 70
 inward and 30 outward crossings cause 110 particle holds because tied
 fastest members may both retain their bins. Every retained particle
 kept bin 3 after proposing bin 2. No ID was held twice within either
-history, so these runs leave repeated holds of a single ID untested.
+history. The [later repeated-crossing tests](../repeated-crossings/RESULTS.md)
+exercise consecutive holds on a single ID in small deterministic fixtures.
 
 In addition to the six matched particle outputs and six matched
 clock files, both restart input copies agree. The work counters, bins,
