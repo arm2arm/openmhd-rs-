@@ -1,5 +1,74 @@
 # Serial CI speedup
 
+## Current routing, 30 December 2026 UTC
+
+The [serial workflow](../.github/workflows/ci.yml) always reports `check`.
+The shared `route` job uses a depth-two sparse checkout for the routing tests,
+M0 specification, reference packet and C03 freeze. The [router](../.github/scripts/serial_route.py)
+compares complete Git trees, including paths outside the sparse checkout.
+It requires the event's merge commit and ordered main and PR parents, a
+nonempty NUL-delimited raw diff of ordinary non-executable additions or edits,
+and an authenticated successful `ci.yml` push to main at the exact base SHA.
+It checks the attempt, job identities, successful steps, Rust shard names,
+archive and replay steps, the three gates and the final aggregate. Older
+pushes ran the gates in `archives`. No earlier green commit can substitute.
+
+| Route | Work after the shared checks |
+| --- | --- |
+| Verified presentation-only PR | Skip `archives`, `replays`, `lint` and the entire `tests` matrix before runner allocation. Require all four results to be skipped. |
+| Main push, manual run, other change or unverifiable decision | Run all archive checks, scientific replays, Rust 1.101.0 formatting, Clippy, build, doctests and four test shards. Require all four job results to succeed. |
+
+`check` also requires a successful `route`. A routing exception requests
+full work. A failed gate, failed job or cancellation cannot satisfy the
+aggregate. The independent MPI workflow, thresholds and branch rules are
+unchanged.
+
+### Dependency audit
+
+The prose list includes the root README and request log, selected narrative
+pages such as the overview, backlog and roadmap, guide and tutorial trees
+and movie indexes. Under `docs/images/`, ordinary nested MP4, WebM, JPEG and
+`-poster.png` or `_poster.png` paths may use mixed case, digits, underscores
+and hyphens in their names. Extensions must be lowercase. The router excludes
+generated and provenance directories including the knowledge graph and
+the stellar-wind films pinned by [their ledger](../benchmarks/galaxy/stellar-winds/evidence.json).
+Keep new dependencies and generated output outside this list or update the
+exclusions and tests when introducing them.
+
+Rust build inputs and inclusion macros still require full checks, including
+the geometry JSON consumed by two Rust tests. C03 reads `MESH_3D_SPEC.md`,
+`M2C_GATE_STATUS.md`, the qualification record and benchmark scripts. Table
+replay executes commands declared in benchmark Markdown. The release checks
+read notices and the Cargo inventory, and the development tables use archived
+graph data. These inputs, paper evidence, results, figures with provenance,
+scripts, manifests and unlisted paths all require full validation, even in
+a mixed change. The optional graph refresh reads a named historical snapshot.
+No serial replay takes the permitted narrative or movie files as inputs.
+
+### Reproduction
+
+After [#102](https://github.com/arm2arm/openmhd-rs-/pull/102) and
+[#367](https://github.com/arm2arm/openmhd-rs-/pull/367), lint and each shard
+checked out the repository before independently routing Rust steps. Archive
+and NumPy replays ran unconditionally. In [#548's lint log](https://github.com/arm2arm/openmhd-rs-/actions/runs/52803626847/job/163447183096),
+merge `2406bc9c` of head `c4768137` into `e9981893` selected full.
+Replaying that exact tree diff locally showed that `README.md` and
+`prompt.md` passed, but both `Orszag-Tang-4K.mp4` and
+`Orszag-Tang-poster.jpg` under `docs/images/orszag_tang_vortex/` failed the
+single-directory, lowercase-only pattern before the API lookup.
+[Base push 52766794678, attempt 1](https://github.com/arm2arm/openmhd-rs-/actions/runs/52766794678/attempts/1)
+passed the separate baseline check and the revised router selected docs.
+The [#101](https://github.com/arm2arm/openmhd-rs-/pull/101) 13-path diff
+from `41ccb33d` to `c7b292ae` passes both path classifiers.
+
+Local evaluation of the job conditions with `@actions/expressions` 0.3.62
+selected zero heavy steps on the verified route and 168 across seven
+runners on the full route, including the four shards. The [workflow tests](../.github/scripts/test_serial_route.py)
+execute the aggregate shell with failed, cancelled and unexpected skipped
+results. These are local routing checks. They do not measure hosted savings.
+
+## Historical experiments
+
 Plan frozen at 2026-12-11 12:53 UTC, before new test measurements.
 
 ## Baseline
@@ -12,7 +81,7 @@ Plan frozen at 2026-12-11 12:53 UTC, before new test measurements.
 
 PR [#101](https://github.com/arm2arm/openmhd-rs-/pull/101) head `c7b292ae` generated both a [push](https://github.com/arm2arm/openmhd-rs-/actions/runs/48782408088) and a [PR run](https://github.com/arm2arm/openmhd-rs-/actions/runs/48782417447) despite changing presentation files only. Older heads also ran concurrently. The logs attribute about 15–19 minutes to `mhd-vector-pot` unit tests, 5–6 minutes to `m2c_coupled`, and 3–4 minutes to `m2c_shared_motion`. The repository cache API reported zero active entries and neither workflow restores Cargo artifacts. The rules API requires the `check` context from GitHub Actions (integration `15368`). Hybrid MPI has its own existing path filters and workflow.
 
-## Routing and coverage
+## Original routing and coverage, 11 December 2026 UTC
 
 Keep one `check` job. Run it on PRs, pushes to `main`, and manual dispatch. Supersede only earlier runs in the same PR group. Both routes run `python3 scripts/check_m0_spec.py`, `python3 scripts/check_reference_packet.py`, and `python3 benchmarks/m2/c03/check_freeze.py`. The full route also installs Rust 1.85.1 with rustfmt and Clippy, runs `cargo fmt --check`, `cargo clippy --all-targets --all-features -- -D warnings`, `cargo build --workspace --locked`, and `cargo test --workspace --locked`.
 
