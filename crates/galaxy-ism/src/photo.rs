@@ -88,6 +88,10 @@ pub struct UvTable {
 }
 
 impl UvTable {
+    pub(crate) fn knots(&self) -> &[f64] {
+        &self.axis
+    }
+
     /// Reads the registered table of Faucher-Giguère (2020).
     pub fn fg20(bytes: &[u8]) -> Result<Self, UvError> {
         if bytes.len() != FG20_BYTES || Sha256::digest(bytes)[..] != FG20_SHA256 {

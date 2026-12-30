@@ -16,6 +16,7 @@ pub mod cooling;
 pub mod ionization;
 pub mod metals;
 pub mod photo;
+pub mod radiation;
 pub mod rates;
 pub mod root;
 pub mod source;
