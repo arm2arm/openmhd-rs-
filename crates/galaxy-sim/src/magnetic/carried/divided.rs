@@ -198,7 +198,10 @@ pub(super) fn faces<const N: usize>(
 ) -> Vec<[f64; N]> {
     let faces = &gas.mesh.faces;
     let Some(part) = gas.part() else {
-        return (0..faces.len()).into_par_iter().map(evaluate).collect();
+        let values: Vec<_> = (0..faces.len()).into_par_iter().map(evaluate).collect();
+        #[cfg(test)]
+        tests::record(gas, &values);
+        return values;
     };
     let peers = current().expect("missing gas peers");
     let own = gas.own();
@@ -241,5 +244,10 @@ pub(super) fn faces<const N: usize>(
             values[k].copy_from_slice(&item[5..]);
         }
     }
+    #[cfg(test)]
+    tests::record(gas, &values);
     values
 }
+
+#[cfg(test)]
+mod tests;
