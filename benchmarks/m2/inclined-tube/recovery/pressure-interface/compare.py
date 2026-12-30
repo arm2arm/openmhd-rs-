@@ -46,7 +46,9 @@ def scoring(curves, paper):
             values = [curves[rule][i][j] for i in clocks]
             bounds = [paper[key][i] for i in clocks]
             results[key], hits[key], errors[key] = statistics(values, bounds)
-        results["both"] = sum(x and y for x, y in zip(hits["energy"][-33:], hits["axial"]))
+        results["both_ticks"] = [t for t, x, y in zip(VISIBLE["axial"], hits["energy"][-33:],
+                                                     hits["axial"]) if x and y]
+        results["both"] = len(results["both_ticks"])
         methods[rule], residuals[rule] = results, errors
     for rule in RULES[:-1]:
         methods[rule]["interface_worse_ticks"] = {
@@ -59,7 +61,9 @@ def separation(coarse, fine, key):
     j = METRICS.index(key)
     require(len(coarse) == len(fine) == 65, "incomplete comparison")
     values = [b[j]-a[j] for a, b in zip(coarse, fine)]
-    return dict(delta=values, first_negative=next((i for i, v in enumerate(values) if v < 0), None),
+    # The seed is not a time advance. Its energy difference can include
+    # last-bit summation differences between the solver and the reader.
+    return dict(delta=values, first_negative=next((i for i in range(1, 65) if values[i] < 0), None),
                 positive_visible=sum(values[i] > 0 for i in VISIBLE[key]))
 
 

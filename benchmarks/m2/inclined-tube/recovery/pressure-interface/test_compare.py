@@ -12,6 +12,12 @@ class Check(unittest.TestCase):
         self.assertEqual(energy["delta"], list(range(65)))
         self.assertEqual(energy["positive_visible"], 64)
         self.assertIsNone(energy["first_negative"])
+        coarse[0][0] = 1e-14
+        delta = separation(coarse, fine, "energy")
+        self.assertEqual(delta["delta"][0], -1e-14)
+        self.assertIsNone(delta["first_negative"])
+        coarse[1][0] = 3
+        self.assertEqual(separation(coarse, fine, "energy")["first_negative"], 1)
         with self.assertRaises(ValueError):
             matched(dict(curve=fine), 32)
 
@@ -26,6 +32,7 @@ class Check(unittest.TestCase):
         curves["interface"][64] = [0., 1.]
         scores = scoring(curves, paper)
         self.assertEqual(scores["interface"]["both"], 31)
+        self.assertEqual(scores["interface"]["both_ticks"], list(range(33, 64)))
         self.assertEqual(scores["pressure"]["interface_worse_ticks"],
                          dict(energy=[31, 64], axial=[32]))
         with self.assertRaises(ValueError):
