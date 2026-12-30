@@ -5,7 +5,7 @@ use super::{
     K08Config, Motion, Output, Star, StarConfig, StellarSources, Universe, header,
 };
 use crate::{cosmic::GravityClock, gas::bounds};
-use mhd_parallel::peers::{self, Peers, current, range};
+use mhd_parallel::peers::{self, Peers, current, profile::phase, range};
 use pages::Layout;
 use sha2::{Digest, Sha256};
 use std::fs::{self, File, OpenOptions};
@@ -407,8 +407,10 @@ impl Universe {
                 if prefix.as_slice() != meta || file.metadata()?.len() != layout.length {
                     return Err(BAD);
                 }
-                layout.write_rows(&mut file, &meta[END..], self, s, rank, size)?;
-                file.sync_all()?;
+                phase("checkpoint rows", || {
+                    layout.write_rows(&mut file, &meta[END..], self, s, rank, size)
+                })?;
+                phase("checkpoint sync", || file.sync_all())?;
                 Ok(())
             };
             together(write())?;
@@ -479,7 +481,9 @@ impl Universe {
         };
         let (mut file, mut state, layout) = together(open())?;
         consistent(&bytes[END..])?;
-        let mut rows = together(layout.read_rows(&mut file, &bytes[END..], &mut state, &*peers))?;
+        let mut rows = together(phase("checkpoint read", || {
+            layout.read_rows(&mut file, &bytes[END..], &mut state, &*peers)
+        }))?;
         check_reserve(&state.sources, &*peers)?;
         state.sources.stars = rows.distribute_stars(&state, &*peers)?;
         let [cells, dark, _] = state.counts;

@@ -8,6 +8,12 @@ use std::ops::Range;
 
 const ROWS: usize = 256;
 const HASH: usize = 32;
+// A batch never crosses a writer or species boundary. Even at 120 bytes
+// per row the entire buffer, including the 32 digests, fits below 1 MiB.
+const BATCH: usize = 32;
+
+#[cfg(test)]
+mod transfers;
 
 #[derive(Clone, Copy)]
 enum Order {
@@ -92,22 +98,34 @@ impl Table {
         key: &[u8],
         mut record: impl FnMut(&mut Output, usize) -> Result<(), Error>,
     ) -> Result<(), Error> {
-        let mut buffer = Output(Vec::with_capacity(ROWS * self.width));
+        if rank >= self.writers {
+            return Err(BAD);
+        }
+        let n = self.part(rank).len();
+        if n == 0 {
+            return Ok(());
+        }
+        let pages = n.div_ceil(ROWS).min(BATCH);
+        let mut buffer = Output(Vec::with_capacity(pages * (ROWS * self.width + HASH)));
         let mut offset = self.offset(rank);
         file.seek(SeekFrom::Start(offset))?;
-        let n = self.part(rank).len();
-        for start in (0..n).step_by(ROWS) {
+        for first in (0..n).step_by(BATCH * ROWS) {
             buffer.0.clear();
-            let end = n.min(start + ROWS);
-            for j in start..end {
-                record(&mut buffer, j)?;
-            }
-            if buffer.0.len() != (end - start) * self.width {
-                return Err(BAD);
+            let stop = n.min(first + BATCH * ROWS);
+            for start in (first..stop).step_by(ROWS) {
+                let at = buffer.0.len();
+                let end = stop.min(start + ROWS);
+                for j in start..end {
+                    record(&mut buffer, j)?;
+                }
+                if buffer.0.len() != at + (end - start) * self.width {
+                    return Err(BAD);
+                }
+                let checksum = digest(key, offset + at as u64, &buffer.0[at..]);
+                buffer.0.extend_from_slice(&checksum);
             }
             file.write_all(&buffer.0)?;
-            file.write_all(&digest(key, offset, &buffer.0))?;
-            offset += (buffer.0.len() + HASH) as u64;
+            offset += buffer.0.len() as u64;
         }
         if offset != self.offset(rank + 1) {
             return Err(BAD);
@@ -124,28 +142,47 @@ impl Table {
         key: &[u8],
         mut record: impl FnMut(usize, usize, &[u8]) -> Result<(), Error>,
     ) -> Result<(), Error> {
-        let mut buffer = vec![0; ROWS * self.width];
+        if own.start > own.end || own.end > self.count {
+            return Err(BAD);
+        }
+        if own.is_empty() {
+            return Ok(());
+        }
+        let stride = ROWS * self.width + HASH;
+        // An unaligned request may span one more page than its length implies.
+        let mut buffer = vec![0; (own.len().div_ceil(ROWS) + 1).min(BATCH) * stride];
         let mut at = own.start;
+        let mut next = None;
         while at < own.end {
             let writer = self.writer(at);
             let part = self.part(writer);
             let page = (at - part.start) / ROWS;
             let first = part.start + page * ROWS;
-            let end = part.end.min(first + ROWS);
-            let offset = self.offset(writer) + (page * (ROWS * self.width + HASH)) as u64;
-            let data = &mut buffer[..(end - first) * self.width];
-            file.seek(SeekFrom::Start(offset))?;
-            file.read_exact(data)?;
-            let mut checksum = [0; HASH];
-            file.read_exact(&mut checksum)?;
-            if digest(key, offset, data) != checksum {
+            let pages = (own.end.min(part.end) - first).div_ceil(ROWS).min(BATCH);
+            let stop = part.end.min(first + ROWS * pages);
+            let offset = self.offset(writer) + (page * stride) as u64;
+            if next.is_none() {
+                file.seek(SeekFrom::Start(offset))?;
+            } else if next != Some(offset) {
                 return Err(BAD);
             }
-            for i in at..end.min(own.end) {
-                let j = (i - first) * self.width;
-                record(writer, i - part.start, &data[j..j + self.width])?;
+            let bytes = (stop - first) * self.width + pages * HASH;
+            file.read_exact(&mut buffer[..bytes])?;
+            next = Some(offset + bytes as u64);
+            for (p, start) in (first..stop).step_by(ROWS).enumerate() {
+                let end = stop.min(start + ROWS);
+                let pos = p * stride;
+                let split = pos + (end - start) * self.width;
+                let data = &buffer[pos..split];
+                if digest(key, offset + pos as u64, data) != buffer[split..split + HASH] {
+                    return Err(BAD);
+                }
+                for i in at..end.min(own.end) {
+                    let j = (i - start) * self.width;
+                    record(writer, i - part.start, &data[j..j + self.width])?;
+                }
+                at = end;
             }
-            at = end;
         }
         Ok(())
     }
