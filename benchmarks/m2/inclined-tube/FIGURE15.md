@@ -118,3 +118,14 @@ reached t = 1/16 with energy ratio 0.999860 and axial ratio
 Doubling the grid reduced the energy discrepancy but increased
 the absolute axial discrepancy. Neither lies within the sensitivity
 to the printed line width.
+
+## Isolating magnetic reconstruction
+
+The [paired magnetic trace comparison](magnetic-traces/README.md)
+holds Drift gas and face solver settings fixed. At N = 32 and
+t = 1/16, replacing only the magnetic jump gave 98.3622% retained
+energy within the printed stroke. Its axial ratio of 0.001927
+exceeded the published 0.001117. The [separate N = 16 diagnostic](magnetic-traces/axis/README.md)
+used the known tube direction to isolate which part of that jump
+contributes most to the axial excess. Neither experiment establishes
+general agreement with Figure 15.
