@@ -1,7 +1,7 @@
 //! Perturb the opening kick only. Every probe reads the same pre-kick state.
 use super::*;
 
-fn seams(n: usize) -> impl Iterator<Item = (usize, usize, usize)> {
+pub(super) fn seams(n: usize) -> impl Iterator<Item = (usize, usize, usize)> {
     [1, n, n * n]
         .into_iter()
         .enumerate()
@@ -13,7 +13,7 @@ fn seams(n: usize) -> impl Iterator<Item = (usize, usize, usize)> {
 }
 
 // Equal and opposite changes directed along the pair separation.
-fn adjust(n: usize, mass: &[f64], g: &mut [Vec3], t: f64) -> f64 {
+pub(super) fn adjust(n: usize, mass: &[f64], g: &mut [Vec3], t: f64) -> f64 {
     let mut residual = 0.;
     for (i, j, k) in seams(n) {
         let (a, b) = (g[i][k], g[j][k]);

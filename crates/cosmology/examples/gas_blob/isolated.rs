@@ -9,6 +9,8 @@ use mhd_vector_pot::moving3::{
 use moving_mesh::three_d::FaceKey3;
 use std::{collections::BTreeMap, fs::File, num::NonZeroUsize};
 
+#[path = "isolated/live.rs"]
+pub(super) mod live;
 #[path = "isolated/opening.rs"]
 pub(super) mod opening;
 #[path = "isolated/projected.rs"]
@@ -25,6 +27,7 @@ enum Rule {
     Kinetic,
     Face,
     Projected,
+    Live,
 }
 
 struct Options<'a> {
@@ -220,8 +223,22 @@ fn advance(
         return Err("torque requires kinetic kicks".into());
     }
     let mut opening = vec![0.; gas.cells().len()];
-    budget.source(gas, &old.acceleration, None, Some(&mut opening))?;
     let dt = budget.grid.dt();
+    if rule == Rule::Live {
+        let mass = gas
+            .cells()
+            .iter()
+            .map(|x| x.conserved[0])
+            .collect::<Vec<_>>();
+        let mut g = old.acceleration.clone();
+        let err = opening::adjust(budget.grid.side, &mass, &mut g, 0.5);
+        if !err.is_finite() || dt / 2. * err >= live::LIMIT {
+            return Err("unbalanced live opening".into());
+        }
+        budget.source(gas, &g, None, Some(&mut opening))?;
+    } else {
+        budget.source(gas, &old.acceleration, None, Some(&mut opening))?;
+    }
     let (report, predictor, ledger, momentum) = if capture {
         let (report, predictor, ledger, rates) = gas.step_with_momentum_ledger(dt)?;
         (report, predictor, ledger, Some(rates))
@@ -251,8 +268,15 @@ fn advance(
     });
     let mut closing = vec![0.; opening.len()];
     // Keep the true direct field for the next opening kick and the audit.
-    // Only the projected experiment changes the closing impulse.
-    let projected = if rule == Rule::Projected {
+    let projected = if rule == Rule::Live {
+        let target = face.iter().sum::<f64>() - opening.iter().sum::<f64>();
+        Some(live::closing(
+            gas.cells(),
+            &field.acceleration,
+            budget.grid,
+            target,
+        )?)
+    } else if rule == Rule::Projected {
         let target = face.iter().sum::<f64>() - opening.iter().sum::<f64>();
         Some(projected::closing(
             gas.cells(),
@@ -336,7 +360,10 @@ fn evolve_inner(opts: Options<'_>, label: &str, momentum: Option<&str>, save: bo
     let mut trace = momentum
         .map(|path| torque::create(path, label, grid))
         .transpose()?;
-    let header = if opts.rule == Rule::Projected {
+    let mut guard = (opts.rule == Rule::Live).then(|| live::Guard::new(&gas, old.energy));
+    let header = if opts.rule == Rule::Live {
+        "LIVE_SEAM_V1"
+    } else if opts.rule == Rule::Projected {
         "PROJECTED_V1"
     } else {
         "ISOLATED_V1"
@@ -356,6 +383,11 @@ fn evolve_inner(opts: Options<'_>, label: &str, momentum: Option<&str>, save: bo
         }
         let next = advance(&mut gas, &mut budget, &old, opts.rule, trace.is_some())
             .map_err(|e| format!("isolated step {j}: {e}"))?;
+        if let Some(guard) = &mut guard {
+            guard
+                .accept(&gas, &budget, &next)
+                .map_err(|e| format!("live step {j}: {e}"))?;
+        }
         surface.faces(j, &next.report, &next.ledger)?;
         if let Some(writer) = &mut trace {
             torque::faces(
@@ -370,6 +402,10 @@ fn evolve_inner(opts: Options<'_>, label: &str, momentum: Option<&str>, save: bo
             writeln!(out, "SCALE {j} {scale:.17e}")?;
         }
         next.work.write(&mut out, j, gas.time(), &next.field)?;
+        if guard.is_some() {
+            out.flush()?;
+            eprintln!("accepted {j}");
+        }
         old = next.field;
     }
     surface.finish()?;
