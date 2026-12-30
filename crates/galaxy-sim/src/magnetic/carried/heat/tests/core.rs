@@ -9,7 +9,7 @@ use sha2::{Digest, Sha256};
 const END: f64 = 0.6;
 const FIELD: f64 = 0.8;
 
-fn guard(s: System) -> System {
+pub(super) fn guard(s: System) -> System {
     let mut s = damped(s);
     let b = s.carried.as_mut().unwrap();
     b.careful = true;
@@ -37,7 +37,7 @@ fn guarded_damped_replay_preserves_both_restarts() {
     replay(&mut s, 0.02, 0., None);
 }
 
-fn start(n: usize, mode: &str) -> System {
+pub(super) fn start(n: usize, mode: &str) -> System {
     let rotate = |x: Vec3| precision::rotation(x[0] - 3., FIELD);
     if !matches!(mode, "quiet" | "inner" | "outer") {
         let mut s = collision(n, 6., false);
@@ -88,7 +88,7 @@ fn the_two_site_groups_are_complementary() {
     }
 }
 
-fn hash(s: &System, name: &str) {
+pub(super) fn hash(s: &System, name: &str) {
     let (gas, field) = frozen::bytes(s);
     println!(
         "{name} {:.16e} {} {:x} {:x}",

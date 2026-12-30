@@ -12,7 +12,7 @@ pub mod wind;
 #[cfg(test)]
 use crate::magnetic::carried::{
     frozen::Audit,
-    stages::{Stage, Step},
+    stages::{Stage, crossing::Observer},
 };
 
 use crate::{
@@ -766,7 +766,14 @@ impl System {
                 .as_ref()
                 .zip(known.as_ref())
                 .and_then(|(f, (fits, _))| {
-                    Step::begin(&self.gas, fits, f, self.time + (whole - left), dt)
+                    Observer::begin(
+                        &self.gas,
+                        &self.names,
+                        fits,
+                        f,
+                        self.time + (whole - left),
+                        dt,
+                    )
                 });
             #[cfg(test)]
             let mut audit = known.as_ref().and_then(|(fits, _)| {

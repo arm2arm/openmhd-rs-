@@ -87,7 +87,11 @@ const MIDDLE: Vec3 = [0.5; 3];
 
 /// Jittered lattice. The largest move is a fifth of a cell.
 pub(super) fn lattice(n: usize) -> Vec<Vec3> {
-    let mut state = 11_u64;
+    seeded_lattice(n, 11)
+}
+
+/// The same generator with a specified initial state for independent tile controls.
+pub(super) fn seeded_lattice(n: usize, mut state: u64) -> Vec<Vec3> {
     let mut random = || {
         state = state
             .wrapping_mul(6364136223846793005)
