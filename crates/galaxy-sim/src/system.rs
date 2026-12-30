@@ -798,7 +798,14 @@ impl System {
             let first = self.gas.own().start;
             let (mut rest, mut work) = (None, Vec::new());
             if let (Some(field), Some(pushes)) = (&mut self.carried, pushes) {
-                rest = Some((if divided {Vec::new()} else { self.gas.cells.clone() }, field.work));
+                rest = Some((
+                    if divided {
+                        Vec::new()
+                    } else {
+                        self.gas.cells.clone()
+                    },
+                    field.work,
+                ));
                 work = field.push(&mut self.gas, &pushes.forces, 0.5 * dt);
                 #[cfg(test)]
                 if let (Some(a), Some((fits, _))) = (&mut audit, &known) {
@@ -864,11 +871,17 @@ impl System {
             };
             if divided {
                 let own = self.gas.own();
-                change = self.gas.rows(|i| [change[first + (i - own.start)]]).into_flattened();
+                change = self
+                    .gas
+                    .rows(|i| [change[first + (i - own.start)]])
+                    .into_flattened();
                 let begin = own.clone().next().map_or(0, |i| self.gas.name(i));
-                self.gas.cells[own.clone()].par_iter_mut().enumerate().for_each(|(i, cell)| {
-                    settle_cell(i + own.start, begin + i, cell);
-                });
+                self.gas.cells[own.clone()]
+                    .par_iter_mut()
+                    .enumerate()
+                    .for_each(|(i, cell)| {
+                        settle_cell(i + own.start, begin + i, cell);
+                    });
                 self.gas.refresh();
             } else {
                 self.gas.each(settle_cell);
@@ -938,7 +951,9 @@ impl System {
             return Ok(None);
         };
         let fits = noted("field fits", || field.fits(&self.gas)).map_err(SystemError::Field)?;
-        let pushes = field.force.then(|| noted("field forces", || field.pushes(&self.gas, &fits)));
+        let pushes = field
+            .force
+            .then(|| noted("field forces", || field.pushes(&self.gas, &fits)));
         Ok(Some((fits, pushes)))
     }
 
