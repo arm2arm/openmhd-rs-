@@ -28,6 +28,12 @@ No limit changed.
 
 By 11:30 UTC `50-256-2` and `50-256-3` had stopped in the same way at Ωt = 166.7 and 276.3. Three others had halved more than the first step: `10-256-2`, `10-256-3` and `50-256-4`. By the rule above all five start again with the new program. No average had been looked at.
 
+At 12:14 UTC the repeated `50-256-2` had stopped again, at Ωt = 166.89. One cell at the edge of a dense arm had kept 6e-6 of the mean density. That is more than nothing, so the first change did not act, but a viscous step has to be shorter the emptier the thinnest cell is. The program now also repeats a step that leaves a cell with less than a tenth of the density of its thinnest neighbour. With this the run goes on, and up to its first repaired step its table is the same as before.
+
+- `50-256-2` starts again with this program.
+- B uses this program too, after `10-256-1` has been repeated with it.
+- The other runs go on. One that stops, or whose table shows steps shorter than 1e-5, starts again as well.
+
 ## Limits
 
 | Measure | Limit |

@@ -855,3 +855,43 @@ fn first_order_faces_keep_a_cold_cell_warm() {
         assert_eq!(next.snapshot().time, dt);
     }
 }
+
+#[test]
+fn first_order_faces_fill_a_hole_in_the_gas() {
+    // A viscous step has to be shorter the emptier the thinnest cell is, so a run cannot
+    // wait until such a cell has lost everything.
+    let sim = ShearingBox::new_disc(config(), disc(), |[x, y, _]| Initial {
+        peculiar: [1., 0.5, 0.],
+        ..gas(if x as i32 == 1 && y as i32 == 2 {
+            0.05
+        } else {
+            1.
+        })
+    })
+    .unwrap();
+    let thin = |sim: &ShearingBox| sim.mesh().holes(&sim.snapshot().state);
+    let hole = thin(&sim);
+    assert_eq!(hole.len(), 1);
+    let mut lost = Vec::new();
+    let kind = AverageFlux::TraceContact;
+    let failed = sim.clone().attempt(DT, kind, &[], &mut lost, None, None);
+    assert!(failed.unwrap_err().contains("nearly all gas"));
+    assert_eq!(lost, hole);
+
+    // It takes a few steps, and later ones need no help.
+    let (mut next, mut limits) = (sim, [None; 3]);
+    let mut repaired = Vec::new();
+    for _ in 0..24 {
+        next.step_trace_contact_with_limits(DT, &mut limits)
+            .unwrap();
+        repaired.push(limits[0].unwrap().repaired);
+    }
+    assert_eq!(repaired[0], 1);
+    assert!(
+        repaired[12..].iter().all(|&cells| cells == 0),
+        "{repaired:?}"
+    );
+    assert!(thin(&next).is_empty());
+    let budget = next.diagnostics().unwrap().budget;
+    assert!(budget.iter().all(|x| x.abs() < 1e-11), "{budget:?}");
+}

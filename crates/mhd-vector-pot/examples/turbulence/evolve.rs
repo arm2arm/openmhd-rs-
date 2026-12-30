@@ -158,6 +158,7 @@ pub fn evolve(
         while let Err(error) = step(&mut sim, trial, &mut limits) {
             let short = [
                 "positive density",
+                "nearly all gas",
                 "cleaning bound",
                 "face CFL",
                 "transport bound",
