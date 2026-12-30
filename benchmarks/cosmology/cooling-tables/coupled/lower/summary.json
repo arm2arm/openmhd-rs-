@@ -1,0 +1,197 @@
+{
+  "cases": "6ecf90991c52928e3b560caaeb573befef77097c2a121689a5b780110a839b12",
+  "coarse": {
+    "cooled": 0.01246635610468827,
+    "heated": 0.009378453370199269,
+    "thermal": 0.0001295885957013354
+  },
+  "csv": "107e2d34a31390b2c830b29e7d0b25994efb8a9adb2470bea3822790cff695fd",
+  "fine": {
+    "cooled": 0.003042369014404356,
+    "heated": 0.0023292085906316817,
+    "thermal": 2.8958174991489116e-05
+  },
+  "gates": {
+    "cooled": true,
+    "expected": true,
+    "heated": true,
+    "thermal": true
+  },
+  "revision": "9f183e1c26bde9713de1dfcef21ff089ef6c7e16",
+  "section": "lower",
+  "source": "532e0226c0c19893d97359191fe1d80b0173dc40bc2cb982b1799b90fcd1f748",
+  "summaries": {
+    "direct": {
+      "a": 0.205,
+      "adaptive_updates": 9,
+      "baryon_error": 0.0,
+      "black_hole_msun": 29498525.073746312,
+      "checkpoint": "78636b6f68677b2af6d6141c2e679fcf29257fbfb4f041eaa09f68be9e591648",
+      "dense_cells": 0,
+      "density_kg_m3": [
+        1.1771812000154188e-26,
+        2.680883218463067e-26,
+        4.925933903433858e-26,
+        1.2841030452174335e-25,
+        6.65281160092864e-24
+      ],
+      "duration_myr": 57.9303988618228,
+      "gas_fraction": 0.9999999880367572,
+      "gas_metals_msun": 0.0,
+      "mass_msun": {
+        "drawn": 0.0,
+        "expected": 0.0,
+        "formed": 0.0,
+        "returned": 0.0
+      },
+      "max_dex_step": 0.0035023920193729464,
+      "maximum_inventory_error": 8.356228543532648e-15,
+      "mean_msun_yr_cmpc3": {
+        "bh_accreted": 0.0,
+        "expected_locked": 0.0,
+        "formed": 0.0,
+        "returned": 0.0,
+        "sampled_stars": 0.0
+      },
+      "ranks": 8,
+      "source_energy_residual": 3.553207701778448e-16,
+      "sources": {
+        "cooled": 3745383.698482815,
+        "drawn": 0.0,
+        "expected": 0.0,
+        "formed": 0.0,
+        "heated": 5762295.597506091,
+        "returned": 0.0,
+        "scaled_thermal": 81908.61018951044,
+        "stellar_thermal": 0.0,
+        "supernovae": 0.0
+      },
+      "specific_j_kg": [
+        22322266.88108704,
+        35887966.395810165,
+        65942207.27591547,
+        830971062.4513025,
+        82208702804.89163
+      ],
+      "stars": 0,
+      "stellar_fraction": 0.0,
+      "steps": 9,
+      "thermal": 4070149.2113344846
+    },
+    "grid": {
+      "a": 0.205,
+      "adaptive_updates": 9,
+      "baryon_error": 0.0,
+      "black_hole_msun": 29498525.073746312,
+      "checkpoint": "1d5971388bdfd9b307ada659129d2a7c0d25750feb3fbf1ad4a57494492bdbd9",
+      "dense_cells": 0,
+      "density_kg_m3": [
+        1.1771818375724688e-26,
+        2.6808810733390134e-26,
+        4.9259260550443364e-26,
+        1.284103145496152e-25,
+        6.65287523622858e-24
+      ],
+      "duration_myr": 57.93039886182278,
+      "gas_fraction": 0.9999999880367572,
+      "gas_metals_msun": 0.0,
+      "mass_msun": {
+        "drawn": 0.0,
+        "expected": 0.0,
+        "formed": 0.0,
+        "returned": 0.0
+      },
+      "max_dex_step": 0.003502387734846803,
+      "maximum_inventory_error": 1.0967549963386601e-14,
+      "mean_msun_yr_cmpc3": {
+        "bh_accreted": 0.0,
+        "expected_locked": 0.0,
+        "formed": 0.0,
+        "returned": 0.0,
+        "sampled_stars": 0.0
+      },
+      "ranks": 8,
+      "source_energy_residual": 5.310830983131051e-16,
+      "sources": {
+        "cooled": 3792074.9854167965,
+        "drawn": 0.0,
+        "expected": 0.0,
+        "formed": 0.0,
+        "heated": 5816337.018072607,
+        "returned": 0.0,
+        "scaled_thermal": 82201.34631240499,
+        "stellar_thermal": 0.0,
+        "supernovae": 0.0
+      },
+      "specific_j_kg": [
+        22423198.270456396,
+        36163838.53055435,
+        66454827.94739051,
+        830611684.0506727,
+        82206436015.56534
+      ],
+      "stars": 0,
+      "stellar_fraction": 0.0,
+      "steps": 9,
+      "thermal": 4070676.656255076
+    },
+    "gridfine": {
+      "a": 0.205,
+      "adaptive_updates": 9,
+      "baryon_error": 0.0,
+      "black_hole_msun": 29498525.073746312,
+      "checkpoint": "2c0bc0cfe1c7a0ce7a6e43f8f4332064481a41ebb780b3e585c2d24f36d73070",
+      "dense_cells": 0,
+      "density_kg_m3": [
+        1.1771813589787928e-26,
+        2.6808832201361776e-26,
+        4.9259311111418104e-26,
+        1.2841030555284778e-25,
+        6.652835396246788e-24
+      ],
+      "duration_myr": 57.9303988618228,
+      "gas_fraction": 0.9999999880367572,
+      "gas_metals_msun": 0.0,
+      "mass_msun": {
+        "drawn": 0.0,
+        "expected": 0.0,
+        "formed": 0.0,
+        "returned": 0.0
+      },
+      "max_dex_step": 0.0035023905936742324,
+      "maximum_inventory_error": 7.659876164904928e-15,
+      "mean_msun_yr_cmpc3": {
+        "bh_accreted": 0.0,
+        "expected_locked": 0.0,
+        "formed": 0.0,
+        "returned": 0.0,
+        "sampled_stars": 0.0
+      },
+      "ranks": 8,
+      "source_energy_residual": 7.099400287003896e-16,
+      "sources": {
+        "cooled": 3756778.5377941346,
+        "drawn": 0.0,
+        "expected": 0.0,
+        "formed": 0.0,
+        "heated": 5775717.185913561,
+        "returned": 0.0,
+        "scaled_thermal": 81989.54638467409,
+        "stellar_thermal": 0.0,
+        "supernovae": 0.0
+      },
+      "specific_j_kg": [
+        22363271.609330993,
+        35980685.49580016,
+        66026863.71513479,
+        830874047.7763953,
+        82207972829.07692
+      ],
+      "stars": 0,
+      "stellar_fraction": 0.0,
+      "steps": 9,
+      "thermal": 4070267.075427588
+    }
+  },
+  "threshold": 1.080066913079277e-22
+}

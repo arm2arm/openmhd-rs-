@@ -31,7 +31,8 @@ def summarize(v):
         maximum_inventory_error=v["rates"]["max_relative_baryon_error"],
         mass_msun=masses, mean_msun_yr_cmpc3=v["rates"]["mean_rates"],
         density_kg_m3=v.get("density_kg_m3"), specific_j_kg=v.get("specific_thermal_j_kg"),
-        gas_metals_msun=v.get("gas_metals", 0.)*units, black_hole_msun=v["bh"]*units)
+        gas_metals_msun=v["gas_metals"]*units if "gas_metals" in v else None,
+        black_hole_msun=v["bh"]*units)
 
 
 def main(section, expected, source):
@@ -99,6 +100,8 @@ def main(section, expected, source):
         fine = compare(high, direct)
         gates = {k: abs(fine[k]) < .05 and (abs(fine[k]) < abs(coarse[k]) or abs(fine[k]) < .001)
                  for k in ("thermal", "cooled", "heated", "expected") if k in fine}
+        if direct["sources"]["expected"] == 0:
+            gates["expected"] = low["sources"]["expected"] == high["sources"]["expected"] == 0.
         summary.update(coarse=coarse, fine=fine, gates=gates)
     summary["csv"] = digest("evolution.csv")
     Path("summary.json").write_text(json.dumps(summary, indent=2, sort_keys=True, allow_nan=False)+"\n")

@@ -4,8 +4,8 @@ The new [four-axis table](../../../crates/galaxy-ism/src/cooling_table.rs)
 can drive the existing one-cell thermal solver. It recovers every tested
 primordial knot, preserves the sign of the net transfer at equilibrium
 and rejects incompatible UV histories. It is an opt-in component for
-[#547](https://github.com/arm2arm/openmhd-rs-/issues/547). The cosmological
-source driver remains a separate integration task.
+[#547](https://github.com/arm2arm/openmhd-rs-/issues/547). The [expanding source](coupled/README.md)
+uses this interface in serial and divided boxes.
 
 [Registered limits](PROTOCOL.md) · [Units, model and identity](MODEL.md) ·
 [REANA evidence](evidence/runs.json) · [Measured values](results.json) ·
@@ -85,6 +85,5 @@ The threshold was chosen to keep the gas in one phase. The code
 does not yet register an enriched low-temperature table, update the
 star formation threshold or follow metal-dependent phase balance,
 stellar feedback or black-hole fueling through a cosmological history.
-An in-memory table rebind does not exercise a file restart. MPI input
-agreement and checkpoint binding still require driver integration,
-followed by matched expanding volumes at more than one resolution.
+See the separate [source and restart checks](coupled/PROTOCOL.md) and
+[matched expanding volumes](coupled/VOLUME.md) for the driver integration.
