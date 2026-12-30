@@ -28,6 +28,8 @@ def values(v):
     units = 1e10/.678
     flow = v["rates"]
     return dict(thermal=v["thermal"], formed_msun=v["sources"]["formed"]*units,
+                gas_fraction=v["gas_fraction"], gas_metals_msun=v["gas_metals"]*units,
+                stellar_msun=v["stellar"]*units, black_hole_msun=v["bh"]*units,
                 expected_msun=v["sources"]["expected"]*units,
                 sfr_density=flow["mean_rates"]["formed"], stars=v["stars"],
                 dense_cells=v["dense_cells"], heated=v["sources"]["heated"],
@@ -38,7 +40,7 @@ def values(v):
 
 def paired(test, control):
     changes = {key: delta(test[key], control[key])
-               for key in ("thermal", "formed_msun", "sfr_density", "cooled")}
+               for key in ("thermal", "formed_msun", "sfr_density", "cooled", "gas_fraction")}
     changes.update(star_difference=test["stars"]-control["stars"],
                    accreted_difference_msun=test["accreted_msun"]-control["accreted_msun"])
     return changes
@@ -127,8 +129,8 @@ def main(cases, reference, source):
     replay["sources"] = baseline["source_table_sha256"] == fine["source_table_sha256"]
     result["replay"] = replay
     result["matched"] = all(replay.values())
-    result["max_baryon_error"] = max(r["volume"]["rates"]["max_relative_baryon_error"]
-                                     for r in reports.values())
+    result["max_baryon_error"] = max(max(r["volume"]["rates"]["max_relative_baryon_error"],
+                                         r["volume"]["baryon_error"]) for r in reports.values())
     result["max_energy_error"] = max(r["volume"]["source_energy_residual"] for r in reports.values())
     for n in clocks:
         stats = {}
