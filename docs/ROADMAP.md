@@ -4,7 +4,9 @@ Time ranges below are historical estimates. Scientific tests determine acceptanc
 See the [development status and implementation order](DEVELOPMENT_STATUS.md) and
 the [paper-to-code review](SOLVER_REVIEW.md).
 
-## Current progress, 27 December 2026
+## Current progress, 30 December 2026
+
+<a id="current-progress-27-december-2026"></a>
 
 <a id="current-progress-26-december-2026"></a>
 
@@ -23,13 +25,20 @@ the increase. Three disc items and seven cosmology items remain open.
 
 | Active milestone | Checked | Open | Next comparison |
 | --- | ---: | ---: | --- |
-| M6a · magnetic sheet | 8/10 | 2 | Measure saturated stress and mean Q, then compare the magnetised run series. |
+| M6a · magnetic sheet | 8/10 | 2 | Resolve [six failed mean Q checks](../benchmarks/discs/sheet-turbulence/README.md) with longer histories and finer grids, then compare the magnetised series. |
 | M6b · stratified disc | 9/10 | 1 | Compare stratified turbulence and dust scale heights with the published results. |
 | C1 · dark matter | 9/10 | 1 | Decide on the full-history softening comparison, which missed one of 24 halo counts. |
 | C2 · expanding gas and MHD | 14/18 | 4 | Reconcile gravitational work, resolve the shock, test comoving induction and flux freezing, then compare a matched box. |
-| C3 · galaxy formation | 0/2 | 2 | After C2, test cooling, star formation and feedback in an expanding volume. |
+| C3 · galaxy formation | 0/2 | 2 | Measure [MPI source scaling](galaxy/COSMIC_MPI.md) and, after C2, validate star formation and feedback in resolved haloes across mass resolutions. |
 
-The [27 December evidence](../benchmarks/roadmap-20261227/README.md) links the three open issues to measurements and replay commands.
+The [27 December evidence](../benchmarks/roadmap-20261227/README.md) links three issues to measurements and replay commands.
+Five GitHub issues were open on 30 December. The scientific work covers
+[published MHD benchmarks](https://github.com/arm2arm/openmhd-rs-/issues/9),
+[matched dark matter](https://github.com/arm2arm/openmhd-rs-/issues/66),
+[magnetic disc initial conditions](https://github.com/arm2arm/openmhd-rs-/issues/486)
+and [rotating collapse](https://github.com/arm2arm/openmhd-rs-/issues/492).
+[Workflow and branch maintenance](https://github.com/arm2arm/openmhd-rs-/issues/488)
+is tracked separately. An issue may span several checks.
 The [development overview](DEVELOPMENT_STATUS.md) distinguishes the moving
 magnetic solver, the separate gas applications and their remaining validation.
 The dated notes that follow describe earlier stages.
