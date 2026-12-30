@@ -86,10 +86,19 @@ fn start(seed: u64, quiet: bool, mode: &str) -> System {
 
 #[test]
 fn unchanged() {
+    observe("original");
+}
+
+#[test]
+fn exchange_unchanged() {
+    observe("exchange");
+}
+
+fn observe(mode: &str) {
     let mut plain = start(11, false, "original");
     let mut traced = start(11, false, "original");
     plain.step(0.6).unwrap();
-    let _guard = Observer::begin("original", behind(1., 0.6, 0.));
+    let _guard = Observer::begin(mode, behind(1., 0.6, 0.));
     traced.step(0.6).unwrap();
     assert!(plain.to_bytes() == traced.to_bytes());
     hashes(&plain, "PLAIN");
@@ -130,6 +139,16 @@ fn first_shared_pressure() {
 #[test]
 #[ignore = "one short gas-only case, see magnetic/shock/planar/PROTOCOL.md"]
 fn compare() {
+    run(false)
+}
+
+#[test]
+#[ignore = "read-only central mass fluxes on a gas-only trajectory"]
+fn exchange() {
+    run(true)
+}
+
+fn run(exchange: bool) {
     let seed: u64 = std::env::var("TILE").unwrap().parse().unwrap();
     let mesh = std::env::var("STARTUP").unwrap();
     let mode = std::env::var("PLANAR").unwrap();
@@ -143,12 +162,15 @@ fn compare() {
     let [r, p, speed] = jump;
     println!("START {mode} {mesh} {N} {seed} {r:.16e} {p:.16e} {speed:.16e}");
     let mut s = start(seed, mesh == "quiet", &mode);
+    if exchange {
+        assert_eq!(mode, "original");
+    }
     hashes(&s, "INPUT");
     let initial = s.gas.total();
-    let capture = Observer::begin(&mode, jump);
+    let capture = Observer::begin(if exchange { "exchange" } else { &mode }, jump);
     let mut previous = 0.;
     let mut minima = [f64::INFINITY; 2];
-    let target = 2. * H / speed;
+    let target = if exchange { H / speed } else { 2. * H / speed };
     while s.time < target {
         previous = s.time;
         s.step(0.6).unwrap();
@@ -170,5 +192,7 @@ fn compare() {
     );
     assert!(mass.abs() <= 1e-10 && momentum <= 1e-10 && energy.abs() <= 1e-10);
     assert_eq!(s.ledger.repeated, 0);
-    capture.report();
+    if !exchange {
+        capture.report();
+    }
 }

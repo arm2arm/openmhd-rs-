@@ -65,7 +65,7 @@ pub(super) fn accumulate<const M: usize>(out: &mut [f64; M], values: [f64; M], f
 
 /// Exact planar ALE flux at this instant. Normal face velocity is affine
 /// over the face. The first moments of the pieces give its integral.
-fn analytic(face: Face, parts: [Patch; 3], speeds: &[Vec3], reference: RefState) -> Q {
+pub(super) fn analytic(face: Face, parts: [Patch; 3], speeds: &[Vec3], reference: RefState) -> Q {
     let a = speeds[face.left as usize];
     let b = speeds[face.right as usize];
     let mut flux = [0.; 5];

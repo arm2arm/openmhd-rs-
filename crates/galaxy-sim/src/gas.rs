@@ -973,6 +973,8 @@ impl Gas {
                 planar::record(
                     self,
                     planar::Stage {
+                        states,
+                        slopes: slopes_now,
                         sites: &sites,
                         mesh: new_mesh,
                         predicted: &predicted,

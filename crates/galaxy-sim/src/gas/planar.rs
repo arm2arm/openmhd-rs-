@@ -4,6 +4,7 @@ use crate::voronoi::planar::{H, Sections, V};
 use std::cell::RefCell;
 
 mod budget;
+mod exchange;
 use budget::{Sample, Terms, Transfer, accumulate, difference};
 
 #[derive(Clone, Copy)]
@@ -17,6 +18,8 @@ struct RefState {
 pub(crate) struct Stage<'a> {
     pub mesh: &'a Mesh,
     pub sites: &'a [Vec3],
+    pub states: &'a [Primitive],
+    pub slopes: &'a [[Vec3; super::FIELDS]],
     pub predicted: &'a [Primitive],
     pub cells: &'a [Conserved],
     pub speeds: [&'a [Vec3]; 2],
@@ -169,6 +172,9 @@ pub(crate) fn record(gas: &Gas, stage: Stage<'_>) {
             Sections::new(&gas.mesh, &gas.sites, gas.domain, &ids, t * reference.s),
             Sections::new(stage.mesh, stage.sites, gas.domain, &ids, end * reference.s),
         ];
+        if trial.mode == "exchange" {
+            exchange::evaluate(gas, &stage, &sections, trial);
+        }
         let mut worst = [0.0_f64; 6];
         for q in &sections {
             for (w, x) in worst.iter_mut().zip(q.worst) {
