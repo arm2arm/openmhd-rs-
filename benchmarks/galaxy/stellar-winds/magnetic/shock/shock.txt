@@ -334,12 +334,30 @@ PLATEAU time 0.2 steps 41 density -0.0041 pressure -0.0040 field +0.0045 across_
 PLATEAU time 0.4 steps 97 density -0.0089 pressure -0.1197 field -0.0254 across_v 0.17111 plane_b 0.24437
 PLATEAU time 0.6 steps 217 density -0.0224 pressure -0.1978 field -0.0431 across_v 0.44013 plane_b 0.35953
 WORK 8.571085e-2 HEAT Some((0.04234760835019788, 0.13895194065869776))
+RUN side-288-0
+EXACT density 1.87534 pressure 1.93700 field 1.50027 speed 1.14241
+PLATEAU time 0.2 steps 36 density -0.0051 pressure -0.0087 field +0.0044 across_v 0.01936 plane_b 0.01681
+PLATEAU time 0.4 steps 75 density -0.0019 pressure +0.0067 field +0.0010 across_v 0.05996 plane_b 0.05167
+PLATEAU time 0.6 steps 119 density -0.0121 pressure +0.0559 field -0.0172 across_v 0.11755 plane_b 0.10007
+WORK -3.247622e-2 HEAT None
+RUN side-288-1
+EXACT density 1.87534 pressure 1.93700 field 1.50027 speed 1.14241
+PLATEAU time 0.2 steps 35 density -0.0067 pressure -0.0040 field +0.0024 across_v 0.01870 plane_b 0.01666
+PLATEAU time 0.4 steps 73 density -0.0034 pressure -0.0055 field -0.0007 across_v 0.06435 plane_b 0.05421
+PLATEAU time 0.6 steps 118 density -0.0108 pressure -0.0270 field -0.0174 across_v 0.13051 plane_b 0.11077
+WORK -2.795922e-2 HEAT Some((0.060282888303612774, 0.08838405289204626))
 RUN step-288-0
 EXACT density 1.87534 pressure 1.93700 field 1.50027 speed 1.14241
 PLATEAU time 0.2 steps 72 density -0.0052 pressure -0.0086 field +0.0047 across_v 0.01921 plane_b 0.01653
 PLATEAU time 0.4 steps 149 density -0.0021 pressure +0.0072 field +0.0010 across_v 0.06137 plane_b 0.05353
 PLATEAU time 0.6 steps 238 density -0.0121 pressure +0.0531 field -0.0166 across_v 0.11681 plane_b 0.09869
 WORK -8.256666e-3 HEAT None
+RUN step-288-1
+EXACT density 1.87534 pressure 1.93700 field 1.50027 speed 1.14241
+PLATEAU time 0.2 steps 71 density -0.0068 pressure -0.0041 field +0.0025 across_v 0.01890 plane_b 0.01669
+PLATEAU time 0.4 steps 148 density -0.0035 pressure -0.0049 field -0.0009 across_v 0.06047 plane_b 0.05489
+PLATEAU time 0.6 steps 238 density -0.0107 pressure -0.0267 field -0.0165 across_v 0.13090 plane_b 0.11155
+WORK -7.146296e-3 HEAT Some((0.017666396686188458, 0.02453253839535236))
 RUN step-384-0
 EXACT density 1.87534 pressure 1.93700 field 1.50027 speed 1.14241
 PLATEAU time 0.2 steps 97 density -0.0032 pressure -0.0061 field +0.0036 across_v 0.02883 plane_b 0.02423
@@ -376,3 +394,15 @@ PLATEAU time 0.2 steps 48 density -0.0058 pressure -0.0015 field +0.0046 across_
 PLATEAU time 0.4 steps 95 density -0.0030 pressure -0.0010 field +0.0030 across_v 0.00695 plane_b 0.00876
 PLATEAU time 0.6 steps 145 density -0.0035 pressure -0.0035 field +0.0010 across_v 0.01216 plane_b 0.01628
 WORK -2.557395e-3 HEAT Some((0.001345019023800654, 0.0012194918551262498))
+RUN wide-768-0
+EXACT density 1.87534 pressure 1.93700 field 1.50027 speed 1.14241
+PLATEAU time 0.2 steps 48 density -0.0031 pressure -0.0061 field +0.0038 across_v 0.02848 plane_b 0.02599
+PLATEAU time 0.4 steps 103 density -0.0028 pressure +0.0398 field -0.0052 across_v 0.09590 plane_b 0.08383
+PLATEAU time 0.6 steps 171 density -0.0139 pressure +0.1985 field -0.0251 across_v 0.17423 plane_b 0.14376
+WORK 3.572536e-3 HEAT None
+RUN wide-768-1
+EXACT density 1.87534 pressure 1.93700 field 1.50027 speed 1.14241
+PLATEAU time 0.2 steps 47 density -0.0049 pressure -0.0028 field +0.0009 across_v 0.02721 plane_b 0.02457
+PLATEAU time 0.4 steps 101 density -0.0030 pressure -0.0098 field -0.0069 across_v 0.10722 plane_b 0.09343
+PLATEAU time 0.6 steps 169 density -0.0033 pressure -0.0270 field -0.0165 across_v 0.19609 plane_b 0.15516
+WORK 5.763705e-3 HEAT Some((0.013741966055297095, 0.027626390160197523))

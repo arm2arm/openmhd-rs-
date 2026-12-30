@@ -49,13 +49,15 @@ Errors at the end in the inner 60% of the gas behind the shock. The motion acros
 | full field | 192 | -1.2% | -2.3% | 0.060 | 0.063 |
 | full field | 288 | +5.6% | -2.6% | 0.117 | 0.130 |
 | full field | 384 | +18.0% | -3.9% | 0.174 | 0.199 |
-| half of the time step | 288 | +5.3% | not finished | 0.117 | not finished |
+| half of the time step | 288 | +5.3% | -2.7% | 0.117 | 0.131 |
 | half of the time step | 384 | +18.4% | -3.6% | 0.175 | 0.199 |
 | nearly regular first mesh | 288 | +46.2% | -20.6% | 0.234 | 0.369 |
 | nearly regular first mesh | 384 | +119.2% | -19.8% | 0.395 | 0.440 |
+| box twice as long | 768 | +19.9% | -2.7% | 0.174 | 0.196 |
+| box twice as thick | 288 | +5.6% | -2.7% | 0.118 | 0.131 |
 
-The disturbance is strongest where the streams first met, which is the gas that is behind the shock for the longest time. A box twice as long had the
-same errors at two thirds of the time, so the change of sign of the field far away plays no part. A box twice as thick did not finish in time for this table.
+The disturbance is strongest where the streams first met, which is the gas that is behind the shock for the longest time. The size of the box changes
+nothing, so the change of sign of the field far away plays no part.
 
 ## The galaxies
 
