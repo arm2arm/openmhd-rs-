@@ -20,7 +20,8 @@ def audit():
     hashes["mpi_runtime.py"] = sha((HERE.parents[2] / "reana/m3/mpi_runtime.py").read_bytes())
     hashes["mpi4py.whl"] = WHEEL
     jobs = set()
-    for folder in ("preflight", "rows", "mpi"):
+    references = {}
+    for folder in ("preflight", "rows", "mpi", "affinity"):
         directory = HERE / folder
         meta = json.loads((directory / "provenance.json").read_bytes())
         for label, item in meta["runs"].items():
@@ -29,14 +30,22 @@ def audit():
             raw = (directory / (label + ".txt")).read_bytes()
             require(sha(raw) == item["archived_sha256"], label)
             require(sha(raw + b"\n"*item["trailing_lfs_removed"]) == item["output_sha256"], label)
-            cpu = 4 if folder == "mpi" or label.endswith("4") else 1
+            cpu = 4 if folder in ("mpi", "affinity") or label.endswith("4") else 1
             require(item["return_code"] == 0 and item["threads"] == 1 and
                     item["cpu"] == cpu and item["memory"] == "2Gi", label)
             hashes["solver"] = binaries["source-transfer-tests" if item["group"] == "isop1"
                                         else "source-transfer"]
             for name, value in item["inputs"].items():
                 require(hashes[name] == value, name)
-    require(len(jobs) == 18, "campaign size")
+            if folder == "affinity":
+                observation = json.loads(raw)
+                previous = references.pop(label)
+                require(len(set(observation["affinity"])) >= 4, "insufficient CPUs")
+                require(item["args"][3:] == previous["args"] and
+                        observation["output"] == previous["output_sha256"], label)
+            elif cpu == 4:
+                references[label] = item
+    require(len(jobs) == 27 and not references, "campaign size")
     for case in CASES:
         ref = json.loads((HERE / "rows" / (case + "1.txt")).read_bytes())
         state = ref["start"]
