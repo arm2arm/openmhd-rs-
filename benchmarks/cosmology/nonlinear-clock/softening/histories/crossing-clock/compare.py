@@ -115,14 +115,22 @@ def retain(previous,current,records,selection):
             box[tag] = {k:sqrt(float(np.square(v).sum())/SIZE) for k,v in vectors.items()}
             if tag in ("refresh","both"):
                 squared[tag] = {k:np.square(v).sum(axis=1) for k,v in vectors.items()}
+        # Exploratory decomposition after the primary RMS reduction. Include
+        # every crossing participant, even those excluded from the sample.
+        masks = np.zeros(SIZE,dtype=bool)
+        masks[np.array(keep)-1] = True
         individual = {}
         for k,before in squared["refresh"].items():
             after = squared["both"][k]
             change = np.sqrt(after)-np.sqrt(before)
             worst = int(change.argmax())
             best = int(change.argmin())
-            individual[k] = dict(improved=int((after<before).sum()),worse=int((after>before).sum()),
-                                 same=int((after==before).sum()),largest_increase=float(change[worst]),
+            gain = before-after
+            individual[k] = dict(improved=int((change<0).sum()),worse=int((change>0).sum()),
+                                 same=int((change==0).sum()),largest_increase=float(change[worst]),
+                                 median_abs_change=float(np.median(np.abs(change))),
+                                 participants=len(keep),participant_gain=float(gain[masks].sum()),
+                                 rest_gain=float(gain[~masks].sum()),
                                  worst_id=worst+1,largest_decrease=float(-change[best]),best_id=best+1)
         retained[epoch] = dict(endpoints=cut,box=box,individual=individual)
     return retained
