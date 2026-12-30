@@ -1,0 +1,416 @@
+{
+  "codegen_units": 16,
+  "compiler": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+  "lto": "off",
+  "platform": "x86_64-unknown-linux-gnu",
+  "profile": "release",
+  "revision": "c4b5dc17b8b0f3b5a0ac6985494f5f52bdbe666a",
+  "runs": {
+    "angled_checkpoint": {
+      "args": [
+        "./solver",
+        "--exact",
+        "angled_checkpoint",
+        "--nocapture"
+      ],
+      "command_sha256": "ad674cbdac17c2a5a45e25d9e84bc6b562e3a7948e6621b582cb148d2dfaded1",
+      "cpu": 1,
+      "end": "Wed Dec 30 01:56:18 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "d4cb336d23c878e7b8b0c536deb4a49d093608690499fb9c9c9594274ab42c42"
+      },
+      "memory": "2Gi",
+      "name": "om26-c3h30c4b5dc17angled-checkpoint-test.1",
+      "output_sha256": "0173b46e784292062cc9ef8a4c32b11b98bf1cef9589074077c654d082457ba4",
+      "progress": "\nrunning 1 test\ntest angled_checkpoint ... particle-blocks step=1 a=0.50001 dark=[4096] stars=[0] hole=None kicks=[0] drifts=1\nCOMPLETE a = 0.5000 in 1 steps, 0.74 s for each of the last 1\nparticle-blocks step=2 a=0.50002 dark=[4096] stars=[0] hole=None kicks=[0] drifts=1\nCOMPLETE a = 0.5000 in 2 steps, 0.74 s for each of the last 1\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 3.74s\n\n",
+      "receipt": "Wed Dec 30 01:56:15 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\nd4cb336d23c878e7b8b0c536deb4a49d093608690499fb9c9c9594274ab42c42  solver\nWed Dec 30 01:56:18 PM UTC 2026\nstatus 0\n0173b46e784292062cc9ef8a4c32b11b98bf1cef9589074077c654d082457ba4  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "resumed": false,
+      "source": "c4b5dc17b8b0f3b5a0ac6985494f5f52bdbe666a",
+      "start": "Wed Dec 30 01:56:15 PM UTC 2026",
+      "threads": 1
+    },
+    "collapsing_checkpoint": {
+      "args": [
+        "./solver",
+        "--exact",
+        "collapsing_checkpoint",
+        "--nocapture"
+      ],
+      "command_sha256": "40dc42bd56ab4d67b1735837e33327df7c33ff9d73c58bf5cda75708ef8026db",
+      "cpu": 1,
+      "end": "Wed Dec 30 01:56:21 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "d4cb336d23c878e7b8b0c536deb4a49d093608690499fb9c9c9594274ab42c42"
+      },
+      "memory": "2Gi",
+      "name": "om26-c3h30c4b5dc17collapsing-checkpoint-test.1",
+      "output_sha256": "f589b2a8557222d0edce9cccbe72733f1b0f43f8a09816c5cd20a1ef74446226",
+      "progress": "\nrunning 1 test\ntest collapsing_checkpoint ... particle-blocks step=1 a=0.50001 dark=[4096] stars=[0] hole=None kicks=[0] drifts=1\nCOMPLETE a = 0.5000 in 1 steps, 0.73 s for each of the last 1\nparticle-blocks step=2 a=0.50002 dark=[4096] stars=[0] hole=None kicks=[0] drifts=1\nCOMPLETE a = 0.5000 in 2 steps, 0.73 s for each of the last 1\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 3.72s\n\n",
+      "receipt": "Wed Dec 30 01:56:17 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\nd4cb336d23c878e7b8b0c536deb4a49d093608690499fb9c9c9594274ab42c42  solver\nWed Dec 30 01:56:21 PM UTC 2026\nstatus 0\nf589b2a8557222d0edce9cccbe72733f1b0f43f8a09816c5cd20a1ef74446226  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "resumed": false,
+      "source": "c4b5dc17b8b0f3b5a0ac6985494f5f52bdbe666a",
+      "start": "Wed Dec 30 01:56:17 PM UTC 2026",
+      "threads": 1
+    },
+    "flow_checkpoint": {
+      "args": [
+        "./solver",
+        "--exact",
+        "flow_checkpoint",
+        "--nocapture"
+      ],
+      "command_sha256": "f5c0fa8316881bbc18b09116d04357f3d3370570ddf8156e6c529e93ab1644ba",
+      "cpu": 1,
+      "end": "Wed Dec 30 01:55:41 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "d4cb336d23c878e7b8b0c536deb4a49d093608690499fb9c9c9594274ab42c42"
+      },
+      "memory": "2Gi",
+      "name": "om26-c3h30c4b5dc17flow-checkpoint-test.1",
+      "output_sha256": "d97bbfc15238be4ac975269d3f49fb55dcf3848fb9dc14fac0ace9dae07ddeae",
+      "progress": "\nrunning 1 test\ntest flow_checkpoint ... particle-blocks step=1 a=0.50001 dark=[4096] stars=[0] hole=None kicks=[0] drifts=1\nCOMPLETE a = 0.5000 in 1 steps, 0.73 s for each of the last 1\nparticle-blocks step=2 a=0.50002 dark=[4096] stars=[0] hole=None kicks=[0] drifts=1\nCOMPLETE a = 0.5000 in 2 steps, 0.74 s for each of the last 1\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 3.73s\n\n",
+      "receipt": "Wed Dec 30 01:55:37 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\nd4cb336d23c878e7b8b0c536deb4a49d093608690499fb9c9c9594274ab42c42  solver\nWed Dec 30 01:55:41 PM UTC 2026\nstatus 0\nd97bbfc15238be4ac975269d3f49fb55dcf3848fb9dc14fac0ace9dae07ddeae  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "resumed": false,
+      "source": "c4b5dc17b8b0f3b5a0ac6985494f5f52bdbe666a",
+      "start": "Wed Dec 30 01:55:37 PM UTC 2026",
+      "threads": 1
+    },
+    "rejects_changed_cell_geometry": {
+      "args": [
+        "./solver",
+        "--exact",
+        "rejects_changed_cell_geometry",
+        "--nocapture"
+      ],
+      "command_sha256": "bd68d20131d5884ccc480d112ce7c7fe2f5356724fc50532bac0d00c74386762",
+      "cpu": 1,
+      "end": "Wed Dec 30 01:55:44 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "d4cb336d23c878e7b8b0c536deb4a49d093608690499fb9c9c9594274ab42c42"
+      },
+      "memory": "2Gi",
+      "name": "om26-c3h30c4b5dc17rejects-changed-cell-geometry-test.1",
+      "output_sha256": "1d2b4566ab3a230a614830e5f7970cbc4011612bb1800cecf05858dea93142e6",
+      "progress": "\nrunning 1 test\ntest rejects_changed_cell_geometry ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.05s\n\n",
+      "receipt": "Wed Dec 30 01:55:44 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\nd4cb336d23c878e7b8b0c536deb4a49d093608690499fb9c9c9594274ab42c42  solver\nWed Dec 30 01:55:44 PM UTC 2026\nstatus 0\n1d2b4566ab3a230a614830e5f7970cbc4011612bb1800cecf05858dea93142e6  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "resumed": false,
+      "source": "c4b5dc17b8b0f3b5a0ac6985494f5f52bdbe666a",
+      "start": "Wed Dec 30 01:55:44 PM UTC 2026",
+      "threads": 1
+    },
+    "rejects_header_and_trailing_data": {
+      "args": [
+        "./solver",
+        "--exact",
+        "rejects_header_and_trailing_data",
+        "--nocapture"
+      ],
+      "command_sha256": "8317957f5a6664e4fa2d42e20f97d9e5589bd8ece35a50676b39654a26bdb54e",
+      "cpu": 1,
+      "end": "Wed Dec 30 01:55:48 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "d4cb336d23c878e7b8b0c536deb4a49d093608690499fb9c9c9594274ab42c42"
+      },
+      "memory": "2Gi",
+      "name": "om26-c3h30c4b5dc17rejects-header-and-trailing-data-test.1",
+      "output_sha256": "681436870db1e3b4df7f4bbb9cd9621d71edc0320e0ad3d6f704d12511603b35",
+      "progress": "\nrunning 1 test\ntest rejects_header_and_trailing_data ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.06s\n\n",
+      "receipt": "Wed Dec 30 01:55:48 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\nd4cb336d23c878e7b8b0c536deb4a49d093608690499fb9c9c9594274ab42c42  solver\nWed Dec 30 01:55:48 PM UTC 2026\nstatus 0\n681436870db1e3b4df7f4bbb9cd9621d71edc0320e0ad3d6f704d12511603b35  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "resumed": false,
+      "source": "c4b5dc17b8b0f3b5a0ac6985494f5f52bdbe666a",
+      "start": "Wed Dec 30 01:55:48 PM UTC 2026",
+      "threads": 1
+    },
+    "rejects_invalid_gas_and_dark": {
+      "args": [
+        "./solver",
+        "--exact",
+        "rejects_invalid_gas_and_dark",
+        "--nocapture"
+      ],
+      "command_sha256": "a703bccec57c44b8a47fc2bdbbf40182ac10b5f2b07988c8b38e1b5c4b863eed",
+      "cpu": 1,
+      "end": "Wed Dec 30 01:55:41 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "d4cb336d23c878e7b8b0c536deb4a49d093608690499fb9c9c9594274ab42c42"
+      },
+      "memory": "2Gi",
+      "name": "om26-c3h30c4b5dc17rejects-invalid-gas-and-dark-test.1",
+      "output_sha256": "88a45cff9535ee996f4fbc68e3703d6ca4d92596f42ffe24c89ea51092bba11b",
+      "progress": "\nrunning 1 test\ntest rejects_invalid_gas_and_dark ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.12s\n\n",
+      "receipt": "Wed Dec 30 01:55:41 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\nd4cb336d23c878e7b8b0c536deb4a49d093608690499fb9c9c9594274ab42c42  solver\nWed Dec 30 01:55:41 PM UTC 2026\nstatus 0\n88a45cff9535ee996f4fbc68e3703d6ca4d92596f42ffe24c89ea51092bba11b  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "resumed": false,
+      "source": "c4b5dc17b8b0f3b5a0ac6985494f5f52bdbe666a",
+      "start": "Wed Dec 30 01:55:41 PM UTC 2026",
+      "threads": 1
+    },
+    "test_all_pairs": {
+      "args": [
+        "python3",
+        "-B",
+        "test_cosmic_groups.py",
+        "Groups.test_all_pairs",
+        "-v"
+      ],
+      "command_sha256": "4415e2f8b3f8a09f440f5d72100edb5ae2a7ec72784902148191f3639c8d0660",
+      "cpu": 1,
+      "end": "Wed Dec 30 01:55:57 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "cosmic_groups.py": "4e37746e80ac82c734930db1a19da6c2953e97c6e32b93bed76d8b4e70384704",
+        "test_cosmic_groups.py": "af223ba0036426e9eb218ed0eba265d12dd2525b0ea4c386ed9888df7789c176"
+      },
+      "memory": "2Gi",
+      "name": "om26-c3h30c4b5dc17test-all-pairs-test.1",
+      "output_sha256": "35c747a260f4dd1379c2b82c4fd6a460850f10780585709bed9b537dda03aaf4",
+      "progress": "test_all_pairs (__main__.Groups.test_all_pairs) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.024s\n\nOK\n",
+      "receipt": "Wed Dec 30 01:55:57 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\naf223ba0036426e9eb218ed0eba265d12dd2525b0ea4c386ed9888df7789c176  test_cosmic_groups.py\n4e37746e80ac82c734930db1a19da6c2953e97c6e32b93bed76d8b4e70384704  cosmic_groups.py\nWed Dec 30 01:55:57 PM UTC 2026\nstatus 0\n35c747a260f4dd1379c2b82c4fd6a460850f10780585709bed9b537dda03aaf4  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "resumed": false,
+      "source": "c4b5dc17b8b0f3b5a0ac6985494f5f52bdbe666a",
+      "start": "Wed Dec 30 01:55:57 PM UTC 2026",
+      "threads": 1
+    },
+    "test_bad_positions_and_cuts": {
+      "args": [
+        "python3",
+        "-B",
+        "test_cosmic_groups.py",
+        "Groups.test_bad_positions_and_cuts",
+        "-v"
+      ],
+      "command_sha256": "98f0c02339054c6ab23b366ac7be9ca5c179ccff52ca0f5f36575425f1d4869a",
+      "cpu": 1,
+      "end": "Wed Dec 30 01:55:46 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "cosmic_groups.py": "4e37746e80ac82c734930db1a19da6c2953e97c6e32b93bed76d8b4e70384704",
+        "test_cosmic_groups.py": "af223ba0036426e9eb218ed0eba265d12dd2525b0ea4c386ed9888df7789c176"
+      },
+      "memory": "2Gi",
+      "name": "om26-c3h30c4b5dc17test-bad-positions-and-cuts-test.1",
+      "output_sha256": "c3f19e7dbb12c6d742b84a00aed028a16bfd51a01f5b08e71c511604c1a8e98f",
+      "progress": "test_bad_positions_and_cuts (__main__.Groups.test_bad_positions_and_cuts) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+      "receipt": "Wed Dec 30 01:55:46 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\naf223ba0036426e9eb218ed0eba265d12dd2525b0ea4c386ed9888df7789c176  test_cosmic_groups.py\n4e37746e80ac82c734930db1a19da6c2953e97c6e32b93bed76d8b4e70384704  cosmic_groups.py\nWed Dec 30 01:55:46 PM UTC 2026\nstatus 0\nc3f19e7dbb12c6d742b84a00aed028a16bfd51a01f5b08e71c511604c1a8e98f  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "resumed": false,
+      "source": "c4b5dc17b8b0f3b5a0ac6985494f5f52bdbe666a",
+      "start": "Wed Dec 30 01:55:46 PM UTC 2026",
+      "threads": 1
+    },
+    "test_default_cut": {
+      "args": [
+        "python3",
+        "-B",
+        "test_cosmic_groups.py",
+        "Groups.test_default_cut",
+        "-v"
+      ],
+      "command_sha256": "2ac7deb30384cc63087104cf316b49529b99670146d90f3aa8a26fde16f51280",
+      "cpu": 1,
+      "end": "Wed Dec 30 01:56:05 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "cosmic_groups.py": "4e37746e80ac82c734930db1a19da6c2953e97c6e32b93bed76d8b4e70384704",
+        "test_cosmic_groups.py": "af223ba0036426e9eb218ed0eba265d12dd2525b0ea4c386ed9888df7789c176"
+      },
+      "memory": "2Gi",
+      "name": "om26-c3h30c4b5dc17test-default-cut-test.1",
+      "output_sha256": "0f8e84b4c789396061d42a6db8f138f9d2743190bf5f46af3ca8db312937dc09",
+      "progress": "test_default_cut (__main__.Groups.test_default_cut) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.002s\n\nOK\n",
+      "receipt": "Wed Dec 30 01:56:04 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\naf223ba0036426e9eb218ed0eba265d12dd2525b0ea4c386ed9888df7789c176  test_cosmic_groups.py\n4e37746e80ac82c734930db1a19da6c2953e97c6e32b93bed76d8b4e70384704  cosmic_groups.py\nWed Dec 30 01:56:05 PM UTC 2026\nstatus 0\n0f8e84b4c789396061d42a6db8f138f9d2743190bf5f46af3ca8db312937dc09  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "resumed": false,
+      "source": "c4b5dc17b8b0f3b5a0ac6985494f5f52bdbe666a",
+      "start": "Wed Dec 30 01:56:04 PM UTC 2026",
+      "threads": 1
+    },
+    "test_digest_and_extent": {
+      "args": [
+        "python3",
+        "-B",
+        "test_cosmic_groups.py",
+        "Groups.test_digest_and_extent",
+        "-v"
+      ],
+      "command_sha256": "15f5a56a75c6eac0ee3f12f1641c9c135aef2ba4d9f81079cf9955e9483b7ae3",
+      "cpu": 1,
+      "end": "Wed Dec 30 01:56:00 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "cosmic_groups.py": "4e37746e80ac82c734930db1a19da6c2953e97c6e32b93bed76d8b4e70384704",
+        "test_cosmic_groups.py": "af223ba0036426e9eb218ed0eba265d12dd2525b0ea4c386ed9888df7789c176"
+      },
+      "memory": "2Gi",
+      "name": "om26-c3h30c4b5dc17test-digest-and-extent-test.1",
+      "output_sha256": "f8055dc5036453ed0d5201661cae7c1f410c59880f1712ded4898ef91d67953d",
+      "progress": "test_digest_and_extent (__main__.Groups.test_digest_and_extent) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK\n",
+      "receipt": "Wed Dec 30 01:56:00 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\naf223ba0036426e9eb218ed0eba265d12dd2525b0ea4c386ed9888df7789c176  test_cosmic_groups.py\n4e37746e80ac82c734930db1a19da6c2953e97c6e32b93bed76d8b4e70384704  cosmic_groups.py\nWed Dec 30 01:56:00 PM UTC 2026\nstatus 0\nf8055dc5036453ed0d5201661cae7c1f410c59880f1712ded4898ef91d67953d  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "resumed": false,
+      "source": "c4b5dc17b8b0f3b5a0ac6985494f5f52bdbe666a",
+      "start": "Wed Dec 30 01:56:00 PM UTC 2026",
+      "threads": 1
+    },
+    "test_periodic_transitive": {
+      "args": [
+        "python3",
+        "-B",
+        "test_cosmic_groups.py",
+        "Groups.test_periodic_transitive",
+        "-v"
+      ],
+      "command_sha256": "5f657164ac1fcc2b9a49e660c34062a8f49de8cb55c1d2af57972ee1ff460f65",
+      "cpu": 1,
+      "end": "Wed Dec 30 01:56:12 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "cosmic_groups.py": "4e37746e80ac82c734930db1a19da6c2953e97c6e32b93bed76d8b4e70384704",
+        "test_cosmic_groups.py": "af223ba0036426e9eb218ed0eba265d12dd2525b0ea4c386ed9888df7789c176"
+      },
+      "memory": "2Gi",
+      "name": "om26-c3h30c4b5dc17test-periodic-transitive-test.1",
+      "output_sha256": "2d688c60ed67a609a5a2a559551df1d4dee4af6134c506a5cedb79ae6b3883a3",
+      "progress": "test_periodic_transitive (__main__.Groups.test_periodic_transitive) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+      "receipt": "Wed Dec 30 01:56:12 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\naf223ba0036426e9eb218ed0eba265d12dd2525b0ea4c386ed9888df7789c176  test_cosmic_groups.py\n4e37746e80ac82c734930db1a19da6c2953e97c6e32b93bed76d8b4e70384704  cosmic_groups.py\nWed Dec 30 01:56:12 PM UTC 2026\nstatus 0\n2d688c60ed67a609a5a2a559551df1d4dee4af6134c506a5cedb79ae6b3883a3  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "resumed": false,
+      "source": "c4b5dc17b8b0f3b5a0ac6985494f5f52bdbe666a",
+      "start": "Wed Dec 30 01:56:12 PM UTC 2026",
+      "threads": 1
+    },
+    "test_tie_unresolved_and_outside": {
+      "args": [
+        "python3",
+        "-B",
+        "test_cosmic_groups.py",
+        "Groups.test_tie_unresolved_and_outside",
+        "-v"
+      ],
+      "command_sha256": "cd73d28ce392bebd4390e82a4a0f8caa808b86c10cd4a23074578c0104bcf7da",
+      "cpu": 1,
+      "end": "Wed Dec 30 01:55:55 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "cosmic_groups.py": "4e37746e80ac82c734930db1a19da6c2953e97c6e32b93bed76d8b4e70384704",
+        "test_cosmic_groups.py": "af223ba0036426e9eb218ed0eba265d12dd2525b0ea4c386ed9888df7789c176"
+      },
+      "memory": "2Gi",
+      "name": "om26-c3h30c4b5dc17test-tie-unresolved-and-outside-test.1",
+      "output_sha256": "7c859510b945effc87c648c48247b078b24d677de0d7869aa17ba7873ba93494",
+      "progress": "test_tie_unresolved_and_outside (__main__.Groups.test_tie_unresolved_and_outside) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+      "receipt": "Wed Dec 30 01:55:54 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\naf223ba0036426e9eb218ed0eba265d12dd2525b0ea4c386ed9888df7789c176  test_cosmic_groups.py\n4e37746e80ac82c734930db1a19da6c2953e97c6e32b93bed76d8b4e70384704  cosmic_groups.py\nWed Dec 30 01:55:55 PM UTC 2026\nstatus 0\n7c859510b945effc87c648c48247b078b24d677de0d7869aa17ba7873ba93494  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "resumed": false,
+      "source": "c4b5dc17b8b0f3b5a0ac6985494f5f52bdbe666a",
+      "start": "Wed Dec 30 01:55:54 PM UTC 2026",
+      "threads": 1
+    },
+    "test_writer_layouts": {
+      "args": [
+        "python3",
+        "-B",
+        "test_cosmic_groups.py",
+        "Groups.test_writer_layouts",
+        "-v"
+      ],
+      "command_sha256": "cb1e4db9b4ec3ebac7c0dd8aca4c770e5e7b8e6499d69f0b4c0b3c16c35a4b75",
+      "cpu": 1,
+      "end": "Wed Dec 30 01:56:02 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "cosmic_groups.py": "4e37746e80ac82c734930db1a19da6c2953e97c6e32b93bed76d8b4e70384704",
+        "test_cosmic_groups.py": "af223ba0036426e9eb218ed0eba265d12dd2525b0ea4c386ed9888df7789c176"
+      },
+      "memory": "2Gi",
+      "name": "om26-c3h30c4b5dc17test-writer-layouts-test.1",
+      "output_sha256": "32dd98039e207151f436a1d7754ce6204647cee2628c84ac008a7ea7a4794f2d",
+      "progress": "test_writer_layouts (__main__.Groups.test_writer_layouts) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK\n",
+      "receipt": "Wed Dec 30 01:56:02 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\naf223ba0036426e9eb218ed0eba265d12dd2525b0ea4c386ed9888df7789c176  test_cosmic_groups.py\n4e37746e80ac82c734930db1a19da6c2953e97c6e32b93bed76d8b4e70384704  cosmic_groups.py\nWed Dec 30 01:56:02 PM UTC 2026\nstatus 0\n32dd98039e207151f436a1d7754ce6204647cee2628c84ac008a7ea7a4794f2d  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "resumed": false,
+      "source": "c4b5dc17b8b0f3b5a0ac6985494f5f52bdbe666a",
+      "start": "Wed Dec 30 01:56:02 PM UTC 2026",
+      "threads": 1
+    }
+  },
+  "solver": "0c85e4a44a23d2353627b47554cdfc778e5e1f04bca403036f95ca7b698eb240",
+  "units": "d4cb336d23c878e7b8b0c536deb4a49d093608690499fb9c9c9594274ab42c42"
+}
