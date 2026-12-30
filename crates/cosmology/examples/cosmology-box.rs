@@ -1,3 +1,4 @@
+mod block_trace;
 mod box_io;
 use box_io::{SNAPSHOT_COLUMNS, read_epochs};
 use cosmology::{ComovingParticle, ComovingSystem, FlatLambdaCdm, Multipole, ParticleMesh};
@@ -148,6 +149,7 @@ fn run(args: &[String]) -> Result<()> {
         ),
         _ => (Timestep::Logarithmic, args),
     };
+    let (trace_ids, args) = block_trace::options(matches!(timestep, Timestep::Block { .. }), args)?;
     if let Timestep::Acceleration(eta) | Timestep::Block { eta, .. } = timestep {
         if !(eta.is_finite() && eta > 0.0) {
             return Err("timestep accuracy must be positive and finite".into());
@@ -171,7 +173,7 @@ fn run(args: &[String]) -> Result<()> {
     else {
         return Err(concat!(
             "usage: cosmology-box [--threads N] [--planar-pm | --gaussian-split SOFTENING | --gaussian-split-tsc SOFTENING | --treepm-quadrupole SOFTENING THETA [--tree-lanes N]] ",
-            "[--acceleration-step ETA | --block-step ETA MAXIMUM_BIN] ",
+            "[--acceleration-step ETA | --block-step ETA MAXIMUM_BIN [--trace-ids ID,ID,...]] ",
             "INPUT BOX_LENGTH MESH_SIDE OMEGA_M H0 G ",
             "INITIAL_A MAX_LOG_STEP OUTPUT_EPOCHS OUTPUT_DIRECTORY"
         )
@@ -256,6 +258,9 @@ fn run(args: &[String]) -> Result<()> {
             Some(log)
         }
     };
+    let mut trace = (!trace_ids.is_empty())
+        .then(|| block_trace::Files::create(dir))
+        .transpose()?;
     let mut index = BufWriter::new(fs::File::create_new(dir.join("snapshots.csv"))?);
     writeln!(index, "snapshot,scale_factor,redshift,step")?;
     write_snapshot(dir, 0, &system)?;
@@ -278,7 +283,11 @@ fn run(args: &[String]) -> Result<()> {
                     )?;
                 }
                 Timestep::Block { eta, maximum_bin } => {
-                    let report = system.block_step_to(ceiling, eta, maximum_bin)?;
+                    let (report, samples) =
+                        system.block_step_to_traced(ceiling, eta, maximum_bin, &trace_ids)?;
+                    if let Some(files) = &mut trace {
+                        files.record(steps, start, ceiling, &samples)?;
+                    }
                     let log = timestep_log.as_mut().unwrap();
                     for (bin, (particles, pairs)) in report
                         .particles_per_bin
@@ -304,6 +313,9 @@ fn run(args: &[String]) -> Result<()> {
         )?;
     }
     index.flush()?;
+    if let Some(files) = trace {
+        files.finish()?;
+    }
     if let Some(mut log) = timestep_log {
         log.flush()?;
     }

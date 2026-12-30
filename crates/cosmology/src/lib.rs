@@ -10,7 +10,7 @@ mod periodic_reference;
 mod split;
 
 pub use background::FlatLambdaCdm;
-pub use block::BlockStepReport;
+pub use block::{BlockStepReport, BlockStepSample};
 pub use distributed::DistributedPm;
 pub use domain::{DistributedTreePm, TreePmBalance, TreePmLoad, TreePmSeconds};
 pub use galaxy_types::{EntityId, ParticleId};
