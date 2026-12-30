@@ -164,3 +164,8 @@ retuning or change of solver defaults was made.
 
 See the [protocol](PROTOCOL.md), [workflow receipts](runs.json)
 and complete records for [N = 16](n16.json) and [N = 32](n32.json).
+
+The subsequent [pressure contrast experiment](../pressure-contrast/README.md)
+uses only field values and face adjacency to select the jump.
+It delayed the reversal by one tick, but all three divergence
+estimates rose relative to Local on both grids.
