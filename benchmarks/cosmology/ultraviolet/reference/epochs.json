@@ -1,0 +1,318 @@
+{
+  "test": {
+    "later_slopes": {
+      "integral": 0.9998569724597869,
+      "state": 0.999991884599953
+    },
+    "levels": {
+      "512": {
+        "dark": {
+          "integral": {
+            "component": "cmb",
+            "error": 0.0027957755642584775,
+            "index": 1,
+            "q": 1.21875
+          },
+          "state": {
+            "component": "u",
+            "error": 0.00532138317392132,
+            "index": 1,
+            "q": 1.21875
+          }
+        },
+        "later": {
+          "integral": {
+            "component": "cmb",
+            "error": 0.0006341890263256709,
+            "index": 12,
+            "q": 0.875
+          },
+          "state": {
+            "component": "u",
+            "error": 0.003458638285073728,
+            "index": 14,
+            "q": 0.8125
+          }
+        }
+      },
+      "1024": {
+        "dark": {
+          "integral": {
+            "component": "cmb",
+            "error": 0.0014024984540085563,
+            "index": 1,
+            "q": 1.21875
+          },
+          "state": {
+            "component": "u",
+            "error": 0.0026692632632958776,
+            "index": 1,
+            "q": 1.21875
+          }
+        },
+        "later": {
+          "integral": {
+            "component": "cmb",
+            "error": 0.0003172585601563022,
+            "index": 12,
+            "q": 0.875
+          },
+          "state": {
+            "component": "u",
+            "error": 0.0017293649923905588,
+            "index": 14,
+            "q": 0.8125
+          }
+        }
+      },
+      "2048": {
+        "dark": {
+          "integral": {
+            "component": "cmb",
+            "error": 0.0007024079497924004,
+            "index": 1,
+            "q": 1.21875
+          },
+          "state": {
+            "component": "u",
+            "error": 0.001336785377484555,
+            "index": 1,
+            "q": 1.21875
+          }
+        },
+        "later": {
+          "integral": {
+            "component": "cmb",
+            "error": 0.00015867088277927077,
+            "index": 12,
+            "q": 0.875
+          },
+          "state": {
+            "component": "u",
+            "error": 0.0008646949071282217,
+            "index": 14,
+            "q": 0.8125
+          }
+        }
+      },
+      "4096": {
+        "dark": {
+          "integral": {
+            "component": "cmb",
+            "error": 0.00035149441652525113,
+            "index": 1,
+            "q": 1.21875
+          },
+          "state": {
+            "component": "u",
+            "error": 0.0006689324848889534,
+            "index": 1,
+            "q": 1.21875
+          }
+        },
+        "later": {
+          "integral": {
+            "component": "cmb",
+            "error": 7.934591686856606e-05,
+            "index": 12,
+            "q": 0.875
+          },
+          "state": {
+            "component": "u",
+            "error": 0.000432350676197752,
+            "index": 14,
+            "q": 0.8125
+          }
+        }
+      },
+      "8192": {
+        "dark": {
+          "integral": {
+            "component": "cmb",
+            "error": 0.00017581991400714383,
+            "index": 1,
+            "q": 1.21875
+          },
+          "state": {
+            "component": "u",
+            "error": 0.0003346013617652758,
+            "index": 1,
+            "q": 1.21875
+          }
+        },
+        "later": {
+          "integral": {
+            "component": "cmb",
+            "error": 3.9675586721755716e-05,
+            "index": 12,
+            "q": 0.875
+          },
+          "state": {
+            "component": "u",
+            "error": 0.00021617615882221807,
+            "index": 14,
+            "q": 0.8125
+          }
+        }
+      }
+    }
+  },
+  "zero": {
+    "later_slopes": {
+      "integral": 0.9997657347684168,
+      "state": 0.9998830421710092
+    },
+    "levels": {
+      "512": {
+        "dark": {
+          "integral": {
+            "component": "cmb",
+            "error": 0.0027957755642584775,
+            "index": 1,
+            "q": 1.21875
+          },
+          "state": {
+            "component": "u",
+            "error": 0.00532138317392132,
+            "index": 1,
+            "q": 1.21875
+          }
+        },
+        "later": {
+          "integral": {
+            "component": "cmb",
+            "error": 0.00046180280011728556,
+            "index": 9,
+            "q": 0.96875
+          },
+          "state": {
+            "component": "u",
+            "error": 0.0011169483016657245,
+            "index": 9,
+            "q": 0.96875
+          }
+        }
+      },
+      "1024": {
+        "dark": {
+          "integral": {
+            "component": "cmb",
+            "error": 0.0014024984540085563,
+            "index": 1,
+            "q": 1.21875
+          },
+          "state": {
+            "component": "u",
+            "error": 0.0026692632632958776,
+            "index": 1,
+            "q": 1.21875
+          }
+        },
+        "later": {
+          "integral": {
+            "component": "cmb",
+            "error": 0.00023109669434742472,
+            "index": 9,
+            "q": 0.96875
+          },
+          "state": {
+            "component": "u",
+            "error": 0.000558708349476681,
+            "index": 9,
+            "q": 0.96875
+          }
+        }
+      },
+      "2048": {
+        "dark": {
+          "integral": {
+            "component": "cmb",
+            "error": 0.0007024079497924004,
+            "index": 1,
+            "q": 1.21875
+          },
+          "state": {
+            "component": "u",
+            "error": 0.001336785377484555,
+            "index": 1,
+            "q": 1.21875
+          }
+        },
+        "later": {
+          "integral": {
+            "component": "cmb",
+            "error": 0.00011559794990576085,
+            "index": 9,
+            "q": 0.96875
+          },
+          "state": {
+            "component": "u",
+            "error": 0.0002794138931685762,
+            "index": 9,
+            "q": 0.96875
+          }
+        }
+      },
+      "4096": {
+        "dark": {
+          "integral": {
+            "component": "cmb",
+            "error": 0.00035149441652525113,
+            "index": 1,
+            "q": 1.21875
+          },
+          "state": {
+            "component": "u",
+            "error": 0.0006689324848889534,
+            "index": 1,
+            "q": 1.21875
+          }
+        },
+        "later": {
+          "integral": {
+            "component": "cmb",
+            "error": 5.781147430993646e-05,
+            "index": 9,
+            "q": 0.96875
+          },
+          "state": {
+            "component": "u",
+            "error": 0.0001397220241914827,
+            "index": 9,
+            "q": 0.96875
+          }
+        }
+      },
+      "8192": {
+        "dark": {
+          "integral": {
+            "component": "cmb",
+            "error": 0.00017581991400714383,
+            "index": 1,
+            "q": 1.21875
+          },
+          "state": {
+            "component": "u",
+            "error": 0.0003346013617652758,
+            "index": 1,
+            "q": 1.21875
+          }
+        },
+        "later": {
+          "integral": {
+            "component": "cmb",
+            "error": 2.8908874414623962e-05,
+            "index": 9,
+            "q": 0.96875
+          },
+          "state": {
+            "component": "u",
+            "error": 6.986480011134608e-05,
+            "index": 9,
+            "q": 0.96875
+          }
+        }
+      }
+    }
+  }
+}

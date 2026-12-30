@@ -1,0 +1,34 @@
+{
+  "source": "257bdfe1cb97a32968c184ef026845c5772115a4",
+  "job": {
+    "name": "om26-uvr798447dc4e28d22f257bd-history.1",
+    "args": [
+      "timeout",
+      "900",
+      "python3",
+      "-B",
+      "plot.py",
+      "38877629c883053ec07c85e03cfb32c42e4f87b1e00c7511eefe84b63dc623c9"
+    ],
+    "threads": 1,
+    "cpu": 1,
+    "memory": "3Gi",
+    "inputs": {
+      "report.json": "38877629c883053ec07c85e03cfb32c42e4f87b1e00c7511eefe84b63dc623c9",
+      "plot.py": "b65eba533977469a7f6265cecca74b7ef890b9f57b3d0e92baa46033f5a32bfc"
+    },
+    "command_sha256": "96dd393623ecfeb54e8d04fcea18ede2f33acc3782e155451797fec6f3e4d79a",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "output_sha256": "1a4d90669e428d613a45810b6c98fdcb44a36c4ed524e5ac28b4c9f826a39280",
+    "start": "Wed Dec 30 04:20:46 PM UTC 2026",
+    "end": "Wed Dec 30 04:20:56 PM UTC 2026",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "3221225472"
+    ],
+    "receipt": "Wed Dec 30 04:20:46 PM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\n38877629c883053ec07c85e03cfb32c42e4f87b1e00c7511eefe84b63dc623c9  report.json\nb65eba533977469a7f6265cecca74b7ef890b9f57b3d0e92baa46033f5a32bfc  plot.py\nWed Dec 30 04:20:56 PM UTC 2026\nstatus 0\n1a4d90669e428d613a45810b6c98fdcb44a36c4ed524e5ac28b4c9f826a39280  progress\n",
+    "progress": "{\"matplotlib\": \"3.8.0\", \"outputs\": {\"history.csv\": \"bd0a88f41556b0da413d737a69bbb865f33879cc0ce6becf932068d3bb1f3630\", \"history.png\": \"c2d9e89a7f3d13f27016918fcff3aa1ebfe4435a7602924dea3148f1371ee18f\"}}\n"
+  }
+}
