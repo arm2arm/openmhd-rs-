@@ -15,7 +15,7 @@
 //! fits give too much, the gas loses heat, at most half of what it has above its floor.
 //! The rest waits in [`OWED`].
 
-use super::{Carried, Fits, Pushes, force::stress, turn};
+use super::{Carried, Fits, Pushes, turn};
 use crate::{
     gas::{Conserved, ENTROPY, Gas, OWED, face_velocity, least},
     vector::{Vec3, add, dot, scale, shift, sub},
@@ -133,7 +133,7 @@ impl Carried {
                     ),
                 );
                 let past = dot(sub(v, face_velocity(face, sites)), face.normal);
-                let power = dot(stress(b, face.normal), v) + 0.5 * dot(b, b) * past;
+                let power = dot(pushes.stress[index], v) + 0.5 * dot(b, b) * past;
                 time * face.area * power - slip
             })
             .collect();

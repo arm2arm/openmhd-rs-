@@ -13,7 +13,7 @@
 //! This is for weak fields. The Riemann solver of the gas does not know the field, so
 //! there is no dissipation in magnetic shocks beyond that of the gas.
 
-use super::{Carried, Fits};
+use super::{Carried, Fits, turn};
 use crate::{
     gas::Gas,
     vector::{Vec3, add, dot, scale, shift, sub},
@@ -26,21 +26,25 @@ pub(crate) struct Pushes {
     pub forces: Vec<Vec3>,
     /// The field at every face.
     pub field: Vec<Vec3>,
+    /// Momentum through a unit of every face from left to right in a unit of time.
+    pub stress: Vec<Vec3>,
+    /// Change of the potential of every cell in a unit of time by damping, or nothing.
+    pub seep: Vec<Vec3>,
     pub courant: f64,
 }
 
 /// Momentum through a face from left to right for each unit of area and time.
-pub(super) fn stress(b: Vec3, normal: Vec3) -> Vec3 {
+fn stress(b: Vec3, normal: Vec3) -> Vec3 {
     shift(scale(0.5 * dot(b, b), normal), -dot(b, normal), b)
 }
 
-/// The force on every cell from the field at each face, seen from the left cell.
-fn forces(gas: &Gas, field: &[Vec3]) -> Vec<Vec3> {
+/// The force on every cell from the momentum through each face.
+fn forces(gas: &Gas, stress: &[Vec3]) -> Vec<Vec3> {
     let through: Vec<_> = (0..gas.mesh.faces.len())
         .into_par_iter()
         .map(|index| {
             let face = &gas.mesh.faces[index];
-            scale(face.area, stress(field[index], face.normal))
+            scale(face.area, stress[index])
         })
         .collect();
     (0..gas.len())
@@ -72,7 +76,10 @@ impl Carried {
             scale(0.5, add(left.unwrap_or(none), right.unwrap_or(none)))
         };
         let field: Vec<_> = gas.mesh.faces.par_iter().map(field).collect();
-        let forces = forces(gas, &field);
+        let faces = gas.mesh.faces.par_iter().zip(&field);
+        let mut stress: Vec<_> = faces.map(|(face, b)| stress(*b, face.normal)).collect();
+        let seep = self.damp(gas, fits, &field, &mut stress);
+        let forces = forces(gas, &stress);
         let courant = (0..gas.len())
             .into_par_iter()
             .filter_map(|cell| {
@@ -85,8 +92,65 @@ impl Carried {
         Pushes {
             forces,
             field,
+            stress,
+            seep,
             courant,
         }
+    }
+
+    /// Damps what the fits of two cells disagree on at their face, with the speed of
+    /// Alfvén waves there. Adds the momentum to `stress` and returns the change of the potential.
+    fn damp(&self, gas: &Gas, fits: &Fits, field: &[Vec3], stress: &mut [Vec3]) -> Vec<Vec3> {
+        let part = |name: &str| std::env::var(name).map_or(0.0, |x| x.parse::<f64>().unwrap());
+        let (thick, seeping) = (part("DAMP_V"), part("DAMP_A"));
+        if thick == 0.0 && seeping == 0.0 {
+            return Vec::new();
+        }
+        let still = [[0.0; 3]; 3];
+        let turns: Vec<_> = (0..gas.len())
+            .into_par_iter()
+            .map(|i| fits[i].as_ref().map_or(still, |_| turn(gas, i)))
+            .collect();
+        let density = |cell: usize| gas.cells[cell].mass / gas.mesh.shapes[cell].volume;
+        // Velocity and potential at a face, seen from one side.
+        let at = |cell: usize, from_site: Vec3| {
+            let offset = sub(from_site, gas.mesh.shapes[cell].center);
+            let v = gas.cells[cell].velocity();
+            (
+                add(v, turns[cell].map(|row| dot(row, offset))),
+                fits[cell].as_ref().map_or([0.0; 3], |fit| fit.raw(offset)),
+            )
+        };
+        let across: Vec<Vec3> = gas
+            .mesh
+            .faces
+            .par_iter()
+            .zip(field)
+            .zip(stress)
+            .map(|((face, b), stress)| {
+                if *b == [0.0; 3] {
+                    return [0.0; 3];
+                }
+                let (left, right) = (face.left as usize, face.right as usize);
+                let mean = 0.5 * (density(left) + density(right));
+                let speed = 0.5 * (dot(*b, *b) / mean).sqrt();
+                let (v, a) = at(left, face.from_left);
+                let (w, c) = at(right, sub(face.from_left, face.offset));
+                *stress = shift(*stress, thick * speed * mean, sub(v, w));
+                scale(seeping * speed * face.area, sub(a, c))
+            })
+            .collect();
+        (0..gas.len())
+            .into_par_iter()
+            .map(|cell| {
+                let faces = gas.mesh.faces_of(cell).iter();
+                let sum = faces.fold([0.0; 3], |sum, &index| {
+                    let left = gas.mesh.faces[index as usize].left as usize == cell;
+                    shift(sum, if left { -1.0 } else { 1.0 }, across[index as usize])
+                });
+                scale(1.0 / gas.mesh.shapes[cell].volume, sum)
+            })
+            .collect()
     }
 
     /// Lets the forces act for a time. The heat of the gas stays. Returns the work on

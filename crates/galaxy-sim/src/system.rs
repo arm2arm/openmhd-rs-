@@ -762,8 +762,9 @@ impl System {
             let mut change = Vec::new();
             let before = self.carried.as_ref().zip(known.take());
             let before = before.map(|(field, (fits, pushes))| {
-                let before = field.before_with(&self.gas, fits);
-                if let Some(pushes) = pushes {
+                let mut before = field.before_with(&self.gas, fits);
+                if let Some(mut pushes) = pushes {
+                    before.seep = std::mem::take(&mut pushes.seep);
                     let (now, turns) = ((&before.fits, &pushes), Some(&before.turns[..]));
                     let sites = &prepared.velocities;
                     change = field.exchange(&self.gas, now, turns, (sites, &[]), &work, 0.5 * dt);

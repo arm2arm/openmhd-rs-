@@ -101,7 +101,9 @@ fn a_uniform_field_has_no_force_and_no_field_moves_the_whole() {
     let b = [0.3, -0.7, 1.1];
     let size = dot(b, b) / 64.0;
     let most = |forces: &[Vec3]| forces.iter().map(|f| norm(*f)).fold(0.0, f64::max);
-    let uniform = forces(gas, &vec![b; gas.mesh.faces.len()]);
+    let faces = gas.mesh.faces.iter();
+    let uniform: Vec<_> = faces.map(|face| stress(b, face.normal)).collect();
+    let uniform = forces(gas, &uniform);
     assert!(most(&uniform) < 1e-13 * size, "{:e}", most(&uniform));
     let own = field.pushes(gas, &field.fits(gas).unwrap()).forces;
     let all = own.iter().fold([0.0; 3], |sum, f| add(sum, *f));

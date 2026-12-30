@@ -84,6 +84,8 @@ pub struct Before {
     /// Velocity gradients.
     pub(crate) turns: Vec<[Vec3; 3]>,
     pub(crate) fits: Fits,
+    /// Change of the potential by damping in a unit of time, or nothing.
+    pub(crate) seep: Vec<Vec3>,
     least: f64,
 }
 
@@ -192,11 +194,19 @@ impl Fit {
 
     /// A at an offset from the centre.
     fn at(&self, offset: Vec3) -> Vec3 {
+        let raw = self.raw(offset);
+        std::array::from_fn(|k| {
+            let slack = SLACK * (self.high[k] - self.low[k]);
+            raw[k].clamp(self.low[k] - slack, self.high[k] + slack)
+        })
+    }
+
+    /// The same without limits.
+    fn raw(&self, offset: Vec3) -> Vec3 {
         let there = self.slopes(offset);
         std::array::from_fn(|k| {
             let mean = scale(0.5, add(self.slopes[k], there[k]));
-            let slack = SLACK * (self.high[k] - self.low[k]);
-            (self.value[k] + dot(mean, offset)).clamp(self.low[k] - slack, self.high[k] + slack)
+            self.value[k] + dot(mean, offset)
         })
     }
 }
@@ -242,6 +252,7 @@ impl Carried {
             velocities: cells().map(|i| gas.cells[i].velocity()).collect(),
             turns: turns.collect(),
             fits,
+            seep: Vec::new(),
             least: LEAST * self.largest(),
         }
     }
@@ -274,7 +285,10 @@ impl Carried {
                     std::array::from_fn(|k| shift(identity[k], -0.5 * dt, add(late[k], early[k])));
                 let way = sub(origin, moved);
                 let along = left(way, &fit.slopes(origin));
-                let a = sub(fit.at(origin), left(along, &map));
+                let mut a = sub(fit.at(origin), left(along, &map));
+                if let Some(seep) = before.seep.get(i) {
+                    a = shift(a, dt, *seep);
+                }
                 if !a.iter().all(|x| x.is_finite()) {
                     return Err("it is not finite");
                 }
