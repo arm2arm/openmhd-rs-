@@ -1,5 +1,6 @@
 //! Read-only alternatives for mass transfer at the boundary of the two
 //! innermost columns. Every face uses the live motion and stage clock.
+mod front;
 mod riemann;
 
 use super::{RefState, Stage, Trial, budget, column};
@@ -81,6 +82,7 @@ pub(super) fn evaluate(gas: &Gas, stage: &Stage<'_>, sections: &[Sections; 2], t
     let mut integral = 0.;
     for (j, mesh) in [&gas.mesh, stage.mesh].into_iter().enumerate() {
         let states = [stage.states, stage.predicted][j];
+        let mut groups = <[front::Group; 3]>::default();
         let mut totals = [Balance::default(), Balance::default()];
         for (k, face) in mesh.faces.iter().enumerate() {
             let (left, right) = (face.left as usize, face.right as usize);
@@ -114,6 +116,19 @@ pub(super) fn evaluate(gas: &Gas, stage: &Stage<'_>, sections: &[Sections; 2], t
             let factor = side * 0.5 * stage.dt / UNIT;
             let target =
                 budget::analytic(*face, sections[j].faces[k], stage.speeds[j], reference)[0];
+            if trial.mode == "front" {
+                front::Input {
+                    face: *face,
+                    states: [lhs[0], rhs[0]],
+                    parts: sections[j].faces[k],
+                    reference,
+                    speeds: stage.speeds[j],
+                    factor,
+                    direct,
+                    target,
+                }
+                .add(&mut groups);
+            }
             let mut slip = 0.;
             if j == 1 {
                 let gain = stage.slips[k];
@@ -129,6 +144,11 @@ pub(super) fn evaluate(gas: &Gas, stage: &Stage<'_>, sections: &[Sections; 2], t
                 total.error[method] += error;
                 total.absolute[method] += error.abs();
                 total.worst[method] = total.worst[method].min(error);
+            }
+        }
+        if trial.mode == "front" {
+            for (class, group) in groups.iter().enumerate() {
+                group.show(trial.count, j, class);
             }
         }
         for (bin, total) in totals.iter().enumerate() {

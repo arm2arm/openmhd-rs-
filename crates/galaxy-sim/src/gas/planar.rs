@@ -172,7 +172,7 @@ pub(crate) fn record(gas: &Gas, stage: Stage<'_>) {
             Sections::new(&gas.mesh, &gas.sites, gas.domain, &ids, t * reference.s),
             Sections::new(stage.mesh, stage.sites, gas.domain, &ids, end * reference.s),
         ];
-        if trial.mode == "exchange" {
+        if matches!(trial.mode.as_str(), "exchange" | "front") {
             exchange::evaluate(gas, &stage, &sections, trial);
         }
         let mut worst = [0.0_f64; 6];

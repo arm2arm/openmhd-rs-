@@ -94,6 +94,11 @@ fn exchange_unchanged() {
     observe("exchange");
 }
 
+#[test]
+fn front_unchanged() {
+    observe("front");
+}
+
 fn observe(mode: &str) {
     let mut plain = start(11, false, "original");
     let mut traced = start(11, false, "original");
@@ -139,16 +144,23 @@ fn first_shared_pressure() {
 #[test]
 #[ignore = "one short gas-only case, see magnetic/shock/planar/PROTOCOL.md"]
 fn compare() {
-    run(false)
+    run(None)
 }
 
 #[test]
 #[ignore = "read-only central mass fluxes on a gas-only trajectory"]
 fn exchange() {
-    run(true)
+    run(Some("exchange"))
 }
 
-fn run(exchange: bool) {
+#[test]
+#[ignore = "read-only substitutions on resolved upstream, cut and downstream faces"]
+fn front() {
+    run(Some("front"))
+}
+
+fn run(observer: Option<&str>) {
+    let exchange = observer.is_some();
     let seed: u64 = std::env::var("TILE").unwrap().parse().unwrap();
     let mesh = std::env::var("STARTUP").unwrap();
     let mode = std::env::var("PLANAR").unwrap();
@@ -167,7 +179,7 @@ fn run(exchange: bool) {
     }
     hashes(&s, "INPUT");
     let initial = s.gas.total();
-    let capture = Observer::begin(if exchange { "exchange" } else { &mode }, jump);
+    let capture = Observer::begin(observer.unwrap_or(&mode), jump);
     let mut previous = 0.;
     let mut minima = [f64::INFINITY; 2];
     let target = if exchange { H / speed } else { 2. * H / speed };
