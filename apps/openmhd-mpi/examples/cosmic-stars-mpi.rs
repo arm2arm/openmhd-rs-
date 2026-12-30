@@ -1,9 +1,13 @@
 //! Dense G3 replay. See benchmarks/cosmology/stellar-mpi/PROTOCOL.md.
+//! The --live-k08 control is defined in benchmarks/cosmology/live-k08-mpi.
 //! Only summaries and fixed-size fingerprints cross ranks for diagnostics.
 
 use cosmology::FlatLambdaCdm;
 use galaxy_sim::{
-    cosmic::{Accuracy, CosmicError, Dark, GAMMA, K08Config, SourceBudget, StarConfig, Universe},
+    cosmic::{
+        Accuracy, CosmicError, Dark, GAMMA, HoleBudget, K08, K08Config, SourceBudget, StarConfig,
+        Universe,
+    },
     gas::{Gas, Motion, Primitive, bounds, conserved},
     vector::scale,
     voronoi::Domain,
@@ -131,6 +135,59 @@ impl Fingerprint {
     }
 }
 
+// The hole is replicated, including its closing acceleration. Check every
+// copy before counting rank zero's record once in each global fingerprint.
+fn report_hole(run: &Universe, force: &mut Fingerprint) {
+    let model = run.k08().unwrap();
+    let hole = run.black_hole().expect("gas-funded seed");
+    let g = run.pull().last().unwrap();
+    let name = run.gas.count() + run.particles() + run.sources().unwrap().star_count();
+    let sample = model.sample;
+    let sample = [
+        sample.host_stars,
+        sample.radius_kpc_h,
+        sample.density_kg_m3,
+        sample.sound_m_s,
+        sample.bondi_kg_s,
+        sample.eddington_kg_s,
+    ];
+    let row = |b: HoleBudget| [b.seeded, b.accreted, b.heat, b.swallowed, b.scaled_exchange];
+    let (last, total) = (row(model.last), row(model.total));
+    let state = [
+        hole.mass,
+        hole.metals,
+        hole.active_since.unwrap_or_default(),
+        hole.position[0],
+        hole.position[1],
+        hole.position[2],
+        hole.velocity[0],
+        hole.velocity[1],
+        hole.velocity[2],
+        g[0],
+        g[1],
+        g[2],
+    ];
+    let values = [state.as_slice(), &sample, &last, &total].concat();
+    assert!(mhd_parallel::peers::alike(&values));
+    assert!(values.iter().all(|v| v.is_finite()));
+    assert!(hole.mass > 0.0 && hole.metals > 0.0 && model.total.seeded > 0.0);
+    assert!(hole.active_since.is_none() && model.sample.host_stars < K08::HOST_MASS);
+    assert_eq!((model.total.accreted, model.total.heat), (0.0, 0.0));
+    let mut record = Fingerprint::default();
+    let rank = layout().0;
+    if rank == 0 {
+        force.add(b"g", name, &[g]);
+        record.add(b"hole", name, &[&state]);
+    }
+    let digest = record.finish();
+    if rank == 0 {
+        println!(
+            "HOLE {{\"step\":{},\"hash\":\"{digest}\",\"state\":{state:?},\"sample\":{sample:?},\"last\":{last:?},\"total\":{total:?}}}",
+            run.steps
+        );
+    }
+}
+
 fn report(run: &Universe) {
     let (rank, size) = layout();
     let gas = &run.gas;
@@ -142,7 +199,14 @@ fn report(run: &Universe) {
     let mut force = Fingerprint::default();
     let pull = run.pull();
     let own = gas.own();
-    assert_eq!(pull.len(), own.len() + run.dark.len() + run.stars().len());
+    let sink = run.black_hole().is_some();
+    assert_eq!(
+        pull.len(),
+        own.len() + run.dark.len() + run.stars().len() + usize::from(sink)
+    );
+    if sink {
+        report_hole(run, &mut force);
+    }
     for (local, i) in own.clone().enumerate() {
         let q = gas.cells[i];
         let name = gas.name(i);
@@ -240,7 +304,10 @@ fn report(run: &Universe) {
 
 fn rejection(run: &mut Universe) {
     let rank = layout().0;
-    assert!(run.step(A + (rank + 1) as f64 * DA).is_err());
+    let clock = (run.a, run.steps, run.repeated, run.released);
+    let sources = run.sources().unwrap().clone();
+    let sink = run.k08().cloned();
+    assert!(run.step(run.a + (rank + 1) as f64 * DA).is_err());
     let bad = run.gas.own().find(|&i| run.gas.name(i) == N - 1);
     let good = bad.map(|i| run.gas.cells[i]);
     if let Some(i) = bad {
@@ -250,7 +317,7 @@ fn rejection(run: &mut Universe) {
     let sites = run.gas.sites.clone();
     let dark = run.dark.clone();
     let pull = run.pull().to_vec();
-    let err = run.step(A + DA).unwrap_err();
+    let err = run.step(run.a + DA).unwrap_err();
     if let Some(i) = bad {
         assert!(matches!(err,CosmicError::Source{cell,..} if cell == N-1));
         assert_eq!(run.gas.cells[i], before[i]);
@@ -259,12 +326,12 @@ fn rejection(run: &mut Universe) {
     assert_eq!(run.gas.sites, sites);
     assert_eq!(run.dark, dark);
     assert_eq!(run.pull(), pull);
-    assert_eq!(
-        (run.a, run.steps, run.repeated, run.released),
-        (A, 0, 0, 0.0)
-    );
-    assert_eq!(run.sources().unwrap().total, SourceBudget::default());
-    assert!(run.stars().is_empty());
+    assert_eq!((run.a, run.steps, run.repeated, run.released), clock);
+    let now = run.sources().unwrap();
+    assert_eq!((now.total, now.last), (sources.total, sources.last));
+    assert_eq!(now.expected_by_cell, sources.expected_by_cell);
+    assert_eq!(now.stars, sources.stars);
+    assert_eq!(run.k08(), sink.as_ref());
     if let Some(i) = bad {
         run.gas.cells[i] = good.unwrap();
     }
@@ -361,31 +428,71 @@ fn replay(mode: &str) {
             .is_err()
         );
         assert!(run.sort().is_err());
-        if mode == "guard" {
-            rejection(&mut run);
-        }
     } else if mode == "serial" {
         run.enable_stars(config).unwrap();
     } else {
         assert_eq!(mode, "plain");
     }
-    let query = std::env::args().nth(2).as_deref() == Some("--seed-probe");
+    let option = std::env::args().nth(2);
+    let query = option.as_deref() == Some("--seed-probe");
+    let live = option.as_deref() == Some("--live-k08");
+    assert!(option.is_none() || query || live);
+    if live {
+        let config = K08Config {
+            seed_a: A + DA,
+            anchor: N - 1,
+            radius_kpc_h: 2.0,
+        };
+        if divided {
+            if mode == "guard" {
+                assert!(
+                    run.enable_divided_k08(K08Config {
+                        anchor: rank,
+                        ..config
+                    })
+                    .is_err()
+                );
+                assert!(run.k08().is_none());
+            }
+            run.enable_divided_k08(config).unwrap();
+            assert!(run.enable_divided_k08(config).is_err());
+            assert!(run.stellar_checkpoint().is_err());
+        } else {
+            run.enable_k08(config).unwrap();
+        }
+        assert!(run.black_hole().is_none());
+    }
+    if mode == "guard" {
+        rejection(&mut run);
+    }
     if query {
         assert!(matches!(mode, "serial" | "divided"));
         probe(&run);
     }
     report(&run);
-    let steps = if matches!(mode, "plain" | "guard") {
+    let steps = if mode == "plain" || (mode == "guard" && !live) {
         1
     } else {
         3
     };
     for k in 1..=steps {
         let prior = run.stars().first().copied();
+        let old_hole = run.black_hole().copied();
         let count = run.sources().map_or(0, |s| s.star_count());
         let end = A + DA * k as f64;
         run.step(end).unwrap();
         assert_eq!(run.a, end);
+        if live {
+            let hole = run
+                .black_hole()
+                .expect("seed missing at the accepted endpoint");
+            if let Some(old) = old_hole {
+                assert_ne!(hole.position, old.position);
+            }
+            if k == 1 && mode == "guard" {
+                rejection(&mut run);
+            }
+        }
         if query {
             probe(&run);
         }
