@@ -15,23 +15,38 @@ validation records. Neither establishes the accuracy of this coupling.
 | C1 dark matter | No gas. |
 | C2 non-radiative gas and dark matter | Expansion, gravity and hydrodynamics. Radiative source terms are disabled. |
 | C3 `stars-zero-uv` | Primordial hydrogen and helium in ionization equilibrium, direct atomic rate fits and Compton exchange with the evolving microwave background. Stellar and black hole feedback depend on the enabled sources. |
+| C3 `stars-test-uv` | Explicit public synthetic radiation history, dark through a = 0.1. |
+| C3 `stars-fg20` | Registered effective FG20 member supplied privately. Refuses unsupported earlier starts. |
+| C3 `stars-fg20-dark` | Same member with a chosen zero-rate prehistory through the first knot at log₁₀(1 + z) = 0.970. This permits z = 63. |
+| C3 with `--cooling-grid z4` or `--cooling-grid z4-fine` | Public H/He interpolation controls, limited to 3.875 ≤ z ≤ 4. Metals remain passive in both grids. |
 
-The [source step](../../crates/galaxy-sim/src/cosmic/stars.rs)
-sets the six external UV rates to zero at every redshift. The
-[atomic coefficients](../../crates/galaxy-ism/src/rates.rs) are functions
-of temperature. Metals are transported and produced, but their abundance
-does not yet change the cooling rate. The [FG20 reader](../../crates/galaxy-ism/src/photo.rs)
-accepts a separate table of photoionization and photoheating rates.
-The cosmological runs do not load it.
+The [radiation history](../../crates/galaxy-ism/src/radiation.rs) supplies
+three ionization rates per atom per second and three heating rates in
+erg per atom per second, for H I, He I and He II. Interpolate log rates
+linearly in q = log₁₀(1 + z). The step ending at an imposed dark-to-light
+switch is dark. Limit the entire coupled step before gravity, gas transport
+and stochastic draws. Stop at every knot, restrict illuminated intervals
+to Δq ≤ 0.005 and cap every logarithmic rate change with `--uv-dex D`
+(default 0.05, supported interval 0.0001 through 0.25). The
+[matched observations](../../benchmarks/cosmology/ultraviolet/README.md)
+use synthetic rates only. The [FG20 reader](../../crates/galaxy-ism/src/photo.rs)
+requires the same registered member on each rank and restart. Use
+`OPENMHD_FG20_FILE` only with an authorized private capability under the
+[input and retention policy](COOLING_RATES_SPEC.md#6a-private-input-api-and-artifact-boundary).
+There is no network fetch, extra reionization pulse or automatic substitution.
 
-The [UV background issue](https://github.com/arm2arm/openmhd-rs-/issues/546)
-must cover the interval from the initial redshift to the first
-supported table epoch. The [registered table](COOLING_RATES_SPEC.md#6-selected-fg20-history-bytes-interpretation-and-license-audit)
-only covers 0 ≤ log₁₀(1 + z) ≤ 0.970. An initial z = 63 lies outside
-that range. The [cooling table issue](https://github.com/arm2arm/openmhd-rs-/issues/547)
-must state which radiative terms the tables include and test the
-temperature evolution under the same background. These are open
-[C3 tasks](https://github.com/arm2arm/openmhd-rs-/milestone/2).
+The [thermal selection](../../crates/galaxy-sim/src/cosmic/thermal.rs)
+accepts either direct primordial rates, a generated primordial grid with
+passive metals, or `ThermalHistory::tabulated` for composition-dependent
+exchange. The latter binds the opening cell metal mass fraction for
+the entire implicit solve. Returned metals affect the next step. The
+[lookup](../../benchmarks/cosmology/cooling-tables/MODEL.md)
+replaces the direct rates in the phase, cooling and heating calculations.
+It includes gross photoheating and adds signed CMB exchange exactly once.
+Unsupported states reject the trial. A continuous table cannot straddle
+an imposed discontinuous UV switch. The hot carbon experiment covers
+fully stripped C-12 at 2 × 10⁷ to 10⁸ K with zero UV. Metal-line cooling,
+shielding and a physical UV volume remain open [C3 tasks](https://github.com/arm2arm/openmhd-rs-/milestone/2).
 
 ## Measure completed source runs
 
@@ -140,12 +155,14 @@ stellar aperture. K08 can accompany winds in both the serial and MPI modes.
 The first-order split applies [G3's finite source and random star
 law](../../benchmarks/g3/one-zone/PROTOCOL.md#amendment-1-24-december-2026-star-particles-and-cold-gas)
 after the closing gravity kick. The fixed physical threshold uses G3's
-ionized 10⁴ K convention calibrated at z = 0. The primordial H/He rates use
-the endpoint microwave background at z = 1/a − 1 and **zero ultraviolet
-radiation at every redshift**. The cold extension to 0.01 K is enabled.
-Temperatures above 10⁸ K (10¹⁰ K with K08) or out-of-range metal fractions (outside 0–2%)
-can reject the step. There is no molecular or metal cooling, self-shielding,
-delayed return or magnetic field.
+ionized 10⁴ K convention calibrated at z = 0 with zero UV. It provides
+matched eligibility. [All nine synthetic epochs](../../benchmarks/cosmology/ultraviolet/reference/README.md)
+missed the pressure-continuity target at that fixed density. The H/He
+rates use the accepted endpoint z = 1/a − 1. Direct rates include a cold
+extension to 0.01 K. Temperatures above 10⁸ K (10¹⁰ K with K08) or metal
+fractions outside 0–2% can reject the step. Tables impose their own
+density, temperature, abundance and epoch bounds. The source omits
+molecular cooling, delayed return and magnetic fields.
 
 For Mpc/h, 10¹⁰ solar masses/h and km/s, the SI conversion factors are
 L = 1000 × `system::LENGTH` / h, M = `system::MASS` / h and V = 1000.
@@ -168,6 +185,17 @@ solves. Rebuilding the mesh for rollback and measuring binding energy before
 and after births make this a small-box implementation.
 
 ## Records and restart
+
+The original direct zero-UV checkpoint has its historical layout.
+In the source header an enabled UV history adds `C3rad001` followed
+by 32 digest bytes. A table adds `C3tab001` and 32 more digest bytes
+before the UV or legacy header. These fields follow the common gravity
+clock on divided checkpoints. A resumed run must supply the original
+radiation, early-time policy, step bound, table bytes and composition
+policy. The driver also checks `radiation.txt` and `cooling.txt` when
+present. There are no raw rates, private locations or table rows in
+a checkpoint. Use the [aligned volume reader](../../benchmarks/cosmology/ultraviolet/volume.py)
+for the registered tagged particle-block cases.
 
 - `sources.tsv` gives the expected **locked** SFR in solar masses per physical
   year, expected and drawn masses per step and instantaneous gas inventories.

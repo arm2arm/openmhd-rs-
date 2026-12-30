@@ -48,9 +48,19 @@ now repeats every physical table and the final 64³ checkpoint exactly.
 The redshift-four start contained eleven dense cells. All three clocks
 produced one [stellar particle in a different halo from the black hole](../benchmarks/cosmology/formation-history/host/hosts.png).
 The original negative metal mass failure is kept with the completed
-replays. C3 still needs
-a radiation history, cooling tables, convergence of galaxy populations
-and multi-node scaling measurements.
+replays.
+
+The [synthetic UV histories](../benchmarks/cosmology/ultraviolet/README.md)
+on the same parent shift final heat by +7.81% and gross stellar
+formation by −0.55%. The clock change alone shifts gross formation
+by +9.86%. The MPI restart repeats every physical row and the source
+table across eight and sixteen ranks. [Cooling tables](../benchmarks/cosmology/cooling-tables/coupled/README.md)
+now enter the gas update, phase decisions and restart checks.
+The [C2 affine](../benchmarks/cosmology/gas-box/shock/planes/inertia/RESULTS.md)
+and [subcell](../benchmarks/cosmology/gas-box/shock/planes/subcell/RESULTS.md)
+shock corrections failed their registered tests. C3 still needs
+private-input validation, a physical enriched model, convergence of
+galaxy populations and multi-node scaling measurements.
 
 OpenMHD-RS evolves a cell-centred vector potential on a moving Voronoi mesh.
 Its strongest results are for periodic ideal MHD. The [2.5D reference](M1_FINAL_OUTPUT_ARCHIVE_REVIEW.md)

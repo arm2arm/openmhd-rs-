@@ -1466,6 +1466,11 @@ bands. Both shared-step campaigns remain failed. The adaptive histories
   energy is open by at most 0.034%, the heat is within 0.3% of the exact one and near the plane within 1.3%.
   In the full box the energy equation closes to 0.09% of the kinetic energy. The failures above stay recorded.
 - [ ] Resolve the gas shock and quantify heating before the fold.
+  - The [affine inertia control](../benchmarks/cosmology/gas-box/shock/planes/inertia/RESULTS.md)
+    on 30 December missed the 30% front and 10% heat limits with
+    +47.54% and +11.67% at a = 1.20. The [subcell work check](../benchmarks/cosmology/gas-box/shock/planes/subcell/RESULTS.md)
+    preserved impulse balance but increased heat-profile errors at the finer
+    resolutions. Neither candidate advances to live feedback.
   The [archived profiles](../benchmarks/cosmology/coupled-box/shock-profile/README.md)
   quantify pre-fold heating. At 32³ the two fine-clock runs still
   had 11.36% and 16.10% of gas mass below the entropy bound. None
@@ -1722,6 +1727,18 @@ tracks two new physical inputs requested on 30 December. Keep the
 non-radiative C2 box and the direct primordial `stars-zero-uv` model as
 separate controls. The latter already includes the evolving microwave
 background. See [the source model](galaxy/COSMIC_STARS.md#radiation-and-cooling-in-cosmological-runs).
+
+The [matched synthetic UV experiment](../benchmarks/cosmology/ultraviolet/README.md)
+now runs on both source paths. The 8-to-16 rank continuation reproduces
+the physical rows exactly. In this series, changing the UV cap from
+0.05 to 0.001 dex changes the sampled star count from one to two.
+The [one-zone histories](../benchmarks/cosmology/ultraviolet/reference/README.md)
+converge while all nine fixed-threshold pressure comparisons miss.
+The [four-axis interpolation study](../benchmarks/cosmology/cooling-tables/README.md)
+includes a bounded hot carbon control. Its [expanding comparisons](../benchmarks/cosmology/cooling-tables/coupled/README.md)
+use the same primordial composition at two gas resolutions.
+The physical FG20 run, threshold choice under UV, enriched low-temperature
+cooling and converged galaxy population remain open.
 
 - [ ] [#546](https://github.com/arm2arm/openmhd-rs-/issues/546) Couple the evolving ultraviolet background to H I, He I and He II ionization and heating. Specify the treatment before the table begins, resolve the reionization transitions in time and check the thermal history, energy budget and star formation threshold. Verify that serial, MPI and restarted runs use the same rates. Use a matched zero-UV control.
 - [ ] [#547](https://github.com/arm2arm/openmhd-rs-/issues/547) Add cooling and heating tables that depend on physical density, temperature, redshift and metallicity. Record composition, radiation, units, provenance and input hashes. Test interpolation and bounds, recover the matched primordial limit and measure enriched gas cooling times, equilibrium, energy conservation and convergence in a matched expanding volume. Count each UV and microwave term once.

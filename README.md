@@ -11,7 +11,7 @@ raw rule fails in eight families. The [method limits](docs/CORE_SOLVER_LIMITS.md
 include gauge convergence, stronger collapse and replicated magnetic state.
 The star-forming galaxies, expanding gas boxes and dust discs use a separate solver without magnetic fields.
 The [stellar source experiment](docs/galaxy/COSMIC_STARS.md) adds cooling and star formation to
-a single-process expanding box with zero UV. [Kinetic feedback](docs/galaxy/KINETIC_WINDS.md)
+serial and MPI expanding boxes. [Kinetic feedback](docs/galaxy/KINETIC_WINDS.md)
 uses a share of the same supernova budget in isolated galaxies and in that box.
 The [500 Myr disc comparison](benchmarks/galaxy/stellar-winds/README.md)
 shows the bar and spiral arms in mock Hubble colours and measures gas
@@ -53,8 +53,11 @@ Nonlinear saturation and turbulent settling remain open.
 
 The [roadmap](docs/ROADMAP.md) records 134 of 144 items checked, including
 all 92 core and release decisions. The [galaxy formation milestone](https://github.com/arm2arm/openmhd-rs-/milestone/2)
-includes a UV reionization history and tabulated gas cooling. Current
-source runs use primordial rates with zero UV. The [knowledge graph](docs/KNOWLEDGE_GRAPH.md) links the methods
+includes a UV reionization history and tabulated gas cooling.
+[Matched radiation runs](benchmarks/cosmology/ultraviolet/README.md)
+use a public synthetic history. [Tabulated cooling](benchmarks/cosmology/cooling-tables/README.md)
+and direct primordial rates are separate options. Physical reionization and
+enriched galaxy formation remain open. The [knowledge graph](docs/KNOWLEDGE_GRAPH.md) links the methods
 to their citations and records the development history.
 
 ## Implementation
