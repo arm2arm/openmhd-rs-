@@ -2,6 +2,9 @@
 
 30 December 2026 UTC · [Development update](DEVELOPMENT_UPDATE_20261230.md) · [Roadmap](ROADMAP.md)
 
+The [subsequent study](SIMULATION_FOLLOWUP_20261230.md) covers a separate
+set of simulations including the coupled magnetic shock and halo starts.
+
 **All 170 REANA workflows finished.** The status check at 13:40–13:42 UTC
 covered the workflow IDs in the five sets of run records. The count
 includes controls, restarts and archive comparisons. A finished workflow

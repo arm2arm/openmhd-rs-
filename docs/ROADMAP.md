@@ -47,7 +47,12 @@ magnetic solver, the separate gas applications and their remaining validation.
 The [30 December comparison](DEVELOPMENT_UPDATE_20261230.md)
 locates the divergence errors for three operators in Figure 15 and covers
 the [short live shock](../benchmarks/galaxy/stellar-winds/magnetic/shock/subcell/live/clock/timing/motion/feedback/two/README.md)
-on three gas samples. The magnetic shock still needs a resolution study.
+on three gas samples. That carried-field problem still needs a resolution
+study. In a separate [perpendicular magnetic shock](../benchmarks/m2/planar-motion/perpendicular/README.md)
+the coupled moving mesh passed both refinements. The fixed mesh failed
+on the second. The [Figure 15 trajectories](../benchmarks/m2/inclined-tube/recovery/pressure-interface/README.md)
+still reverse the published ordering. The [latest report](SIMULATION_FOLLOWUP_20261230.md)
+also covers the expanding magnetic tests and the two halo continuations.
 The dated notes that follow describe earlier stages.
 
 <a id="current-progress-13-december-2026"></a>

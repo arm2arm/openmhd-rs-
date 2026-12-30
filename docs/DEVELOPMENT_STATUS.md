@@ -1,5 +1,12 @@
 # OpenMHD-RS development review
 
+The [latest simulation report](SIMULATION_FOLLOWUP_20261230.md) covers
+the 64³ halo runs, adaptive clocks, magnetic work and Figure 15.
+The [perpendicular magnetic shock](../benchmarks/m2/planar-motion/perpendicular/README.md)
+passed the registered profile test on the moving mesh. The fixed mesh
+failed the final refinement. This comparison uses a planar jump in
+3D cells and does not qualify the expanding cosmological shock.
+
 The [30 December progress report](DEVELOPMENT_PROGRESS_20261230.md)
 compares the original 142 roadmap items with the measurements, identifies the
 ten items outstanding at that review and records the local revisions.
