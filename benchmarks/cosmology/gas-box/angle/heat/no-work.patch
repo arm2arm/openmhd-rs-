@@ -1,0 +1,11 @@
+--- a/crates/galaxy-sim/src/cosmic.rs
++++ b/crates/galaxy-sim/src/cosmic.rs
+@@ -807,7 +807,7 @@
+                 .zip(&lags[own])
+                 .zip(&self.pull)
+                 .for_each(|((cell, lag), g)| {
+-                    cell.tracers[OWED] += strength * dot(*lag, *g);
++                    cell.tracers[OWED] += 0.0 * strength * dot(*lag, *g);
+                 });
+             left = if count == 1.0 { 0.0 } else { left - ds };
+             part = 1.0;
