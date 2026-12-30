@@ -225,6 +225,16 @@ on every process. For reproducible transfer counts, the separate
 throughout the profiled run. The ordinary driver still considers
 measured walk time when balancing ranks.
 
+The driver checks profiling-mode agreement across ranks before
+opening files. All profiled runs now report shared-memory placement
+after timing. The [profile reader](../../scripts/cosmic_profile.py)
+checks rank coverage, including cyclic and uneven groups. Pass a
+single combined standard output log from all ranks.
+
+```sh
+python3 -B scripts/cosmic_profile.py driver.log > profile.json
+```
+
 The [profile and instructions](../../benchmarks/cosmology/source-profile/README.md)
 cover both switches. With measured balance, four hybrid layouts
 reproduced all physical files at fixed MPI size but missed the exact
@@ -272,6 +282,13 @@ ranks with the same physical records. The first count-based partition
 may be imbalanced in a clustered box. This opt-in policy has no
 multi-node timing result.
 
+The [placement study](../../benchmarks/cosmology/wind-mpi/owners/domains/README.md)
+recorded one shared-memory group on every run. The 32³ driver
+took 22.25 s on four ranks and 13.40 s on eight. Saving a checkpoint
+took 1.29 s and 2.14 s respectively. The four-to-eight restart
+also reproduced its previous records. These individual measurements
+call for separate I/O timing on multiple nodes.
+
 ## Next milestones
 
 1. **Test a resolved host.** Use a matched, asymmetric cosmological
@@ -297,9 +314,11 @@ multi-node timing result.
    Resolve heating, work, magnetic divergence and clock synchronization
    before adding that path to the source box.
 4. **Validate the population.** A single designated aperture cannot
-   represent a black-hole population. Develop halo finding, multiple
-   sinks and mergers with distributed ownership. Measure the cosmic
-   star-formation-rate density, stellar mass versus halo mass and
-   baryon accounting across resolution, followed by a matched zoom.
+   represent a black-hole population. Extend the [offline group
+   reader](../../benchmarks/cosmology/formation-history/groups/README.md)
+   to distributed ownership and develop multiple sinks and mergers.
+   Measure the [formation rates](../../benchmarks/cosmology/formation-history/README.md),
+   stellar mass versus halo mass and baryon accounting at matched
+   resolutions, followed by a matched zoom.
 
 No roadmap box closes on the strength of the manufactured tests alone.

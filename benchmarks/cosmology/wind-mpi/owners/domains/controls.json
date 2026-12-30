@@ -1,0 +1,155 @@
+{
+  "revision": "3daf2d2faae2f336bbac163eb7e0d96f6e2289ee",
+  "runs": {
+    "cyclic_uneven": {
+      "args": [
+        "python3",
+        "-B",
+        "test_cosmic_profile.py",
+        "Placement.test_cyclic_uneven",
+        "-v"
+      ],
+      "command_sha256": "d935102082a593b2e779140df815cb4520a92473f37e807146481f128f75f504",
+      "cpu": 1,
+      "end": "Wed Dec 30 12:45:39 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "cosmic_profile.py": "6094d21265e9e09944b22abdeda052277b9f24c814ead3e9da12466b8f87d0c9",
+        "test_cosmic_profile.py": "58e00a6c0fb7081e4ba323c9957d1151d35b04e10723c5c4f7e3ee474a52247d"
+      },
+      "memory": "1Gi",
+      "name": "om26-c3domtest303daf2d2f-cyclic-uneven.1",
+      "output_sha256": "64a20b729552b88a7f09f92e313406c0ba3c84ffdb43e04ef327e9d6e9a73bb3",
+      "progress": "test_cyclic_uneven (__main__.Placement.test_cyclic_uneven) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+      "receipt": "Wed Dec 30 12:45:39 PM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\n6094d21265e9e09944b22abdeda052277b9f24c814ead3e9da12466b8f87d0c9  cosmic_profile.py\n58e00a6c0fb7081e4ba323c9957d1151d35b04e10723c5c4f7e3ee474a52247d  test_cosmic_profile.py\nWed Dec 30 12:45:39 PM UTC 2026\nstatus 0\n64a20b729552b88a7f09f92e313406c0ba3c84ffdb43e04ef327e9d6e9a73bb3  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "start": "Wed Dec 30 12:45:39 PM UTC 2026",
+      "threads": 1
+    },
+    "false_membership": {
+      "args": [
+        "python3",
+        "-B",
+        "test_cosmic_profile.py",
+        "Placement.test_false_membership",
+        "-v"
+      ],
+      "command_sha256": "240761e14da65e029c845511a764cafc44c9f1fbbe4f19c5b579b0df23fce17f",
+      "cpu": 1,
+      "end": "Wed Dec 30 12:45:43 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "cosmic_profile.py": "6094d21265e9e09944b22abdeda052277b9f24c814ead3e9da12466b8f87d0c9",
+        "test_cosmic_profile.py": "58e00a6c0fb7081e4ba323c9957d1151d35b04e10723c5c4f7e3ee474a52247d"
+      },
+      "memory": "1Gi",
+      "name": "om26-c3domtest303daf2d2f-false-membership.1",
+      "output_sha256": "e0779961f47410ad8cf07962ff41d37a63e74ba60268ce5fe70c8d9d8f62e0b6",
+      "progress": "test_false_membership (__main__.Placement.test_false_membership) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+      "receipt": "Wed Dec 30 12:45:43 PM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\n6094d21265e9e09944b22abdeda052277b9f24c814ead3e9da12466b8f87d0c9  cosmic_profile.py\n58e00a6c0fb7081e4ba323c9957d1151d35b04e10723c5c4f7e3ee474a52247d  test_cosmic_profile.py\nWed Dec 30 12:45:43 PM UTC 2026\nstatus 0\ne0779961f47410ad8cf07962ff41d37a63e74ba60268ce5fe70c8d9d8f62e0b6  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "start": "Wed Dec 30 12:45:43 PM UTC 2026",
+      "threads": 1
+    },
+    "partial_or_duplicate": {
+      "args": [
+        "python3",
+        "-B",
+        "test_cosmic_profile.py",
+        "Placement.test_partial_or_duplicate",
+        "-v"
+      ],
+      "command_sha256": "ec86da7107b58a4290d30f77fec251f30469b65e13fc7e81940f336c8370d14f",
+      "cpu": 1,
+      "end": "Wed Dec 30 12:45:37 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "cosmic_profile.py": "6094d21265e9e09944b22abdeda052277b9f24c814ead3e9da12466b8f87d0c9",
+        "test_cosmic_profile.py": "58e00a6c0fb7081e4ba323c9957d1151d35b04e10723c5c4f7e3ee474a52247d"
+      },
+      "memory": "1Gi",
+      "name": "om26-c3domtest303daf2d2f-partial-or-duplicate.1",
+      "output_sha256": "429d2e806c26535e72ab5770fc99b317ddeb52ad03192d55e0feb6704b06174b",
+      "progress": "test_partial_or_duplicate (__main__.Placement.test_partial_or_duplicate) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+      "receipt": "Wed Dec 30 12:45:37 PM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\n6094d21265e9e09944b22abdeda052277b9f24c814ead3e9da12466b8f87d0c9  cosmic_profile.py\n58e00a6c0fb7081e4ba323c9957d1151d35b04e10723c5c4f7e3ee474a52247d  test_cosmic_profile.py\nWed Dec 30 12:45:37 PM UTC 2026\nstatus 0\n429d2e806c26535e72ab5770fc99b317ddeb52ad03192d55e0feb6704b06174b  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "start": "Wed Dec 30 12:45:37 PM UTC 2026",
+      "threads": 1
+    },
+    "phase_counters": {
+      "args": [
+        "python3",
+        "-B",
+        "test_cosmic_profile.py",
+        "Placement.test_phase_counters",
+        "-v"
+      ],
+      "command_sha256": "cc63f08036d994367e097d61b30923afc8a800b7adf95e0e0a48abf23c376478",
+      "cpu": 1,
+      "end": "Wed Dec 30 12:45:41 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "cosmic_profile.py": "6094d21265e9e09944b22abdeda052277b9f24c814ead3e9da12466b8f87d0c9",
+        "test_cosmic_profile.py": "58e00a6c0fb7081e4ba323c9957d1151d35b04e10723c5c4f7e3ee474a52247d"
+      },
+      "memory": "1Gi",
+      "name": "om26-c3domtest303daf2d2f-phase-counters.1",
+      "output_sha256": "83c218347def7121b594ae923f0315d7be7261cb1f06d207e704c9756ec6cec2",
+      "progress": "test_phase_counters (__main__.Placement.test_phase_counters) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+      "receipt": "Wed Dec 30 12:45:41 PM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\n6094d21265e9e09944b22abdeda052277b9f24c814ead3e9da12466b8f87d0c9  cosmic_profile.py\n58e00a6c0fb7081e4ba323c9957d1151d35b04e10723c5c4f7e3ee474a52247d  test_cosmic_profile.py\nWed Dec 30 12:45:41 PM UTC 2026\nstatus 0\n83c218347def7121b594ae923f0315d7be7261cb1f06d207e704c9756ec6cec2  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "start": "Wed Dec 30 12:45:41 PM UTC 2026",
+      "threads": 1
+    },
+    "unavailable_peak": {
+      "args": [
+        "python3",
+        "-B",
+        "test_cosmic_profile.py",
+        "Placement.test_unavailable_peak",
+        "-v"
+      ],
+      "command_sha256": "48ca498424a71c9f5d2138bfe09e3a823d5c333d11ca638388e491d5392240ff",
+      "cpu": 1,
+      "end": "Wed Dec 30 12:45:45 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "cosmic_profile.py": "6094d21265e9e09944b22abdeda052277b9f24c814ead3e9da12466b8f87d0c9",
+        "test_cosmic_profile.py": "58e00a6c0fb7081e4ba323c9957d1151d35b04e10723c5c4f7e3ee474a52247d"
+      },
+      "memory": "1Gi",
+      "name": "om26-c3domtest303daf2d2f-unavailable-peak.1",
+      "output_sha256": "56a44c2efbc429cc5c679d25553076ba5556c285dabab6fb3dc065313767fbc2",
+      "progress": "test_unavailable_peak (__main__.Placement.test_unavailable_peak) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+      "receipt": "Wed Dec 30 12:45:45 PM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\n6094d21265e9e09944b22abdeda052277b9f24c814ead3e9da12466b8f87d0c9  cosmic_profile.py\n58e00a6c0fb7081e4ba323c9957d1151d35b04e10723c5c4f7e3ee474a52247d  test_cosmic_profile.py\nWed Dec 30 12:45:45 PM UTC 2026\nstatus 0\n56a44c2efbc429cc5c679d25553076ba5556c285dabab6fb3dc065313767fbc2  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "start": "Wed Dec 30 12:45:45 PM UTC 2026",
+      "threads": 1
+    }
+  }
+}
