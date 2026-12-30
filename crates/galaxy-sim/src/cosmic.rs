@@ -747,22 +747,19 @@ impl Universe {
         Ok(s.longest.min(fall).min(flow))
     }
 
-    fn kick_gas(&mut self, factor: f64) {
+    fn kick(&mut self, factor: f64, include_dark: bool) {
         let own = self.gas.own();
-        let cells = &self.pull[..own.len()];
+        let (cells, dark) = self.pull.split_at(own.len());
         self.gas.cells[own]
             .par_iter_mut()
             .zip(cells)
             .for_each(|(cell, g)| cell.kick(scale(factor, *g)));
-    }
-
-    fn kick(&mut self, factor: f64) {
-        self.kick_gas(factor);
-        let dark = &self.pull[self.gas.own().len()..];
-        self.dark
-            .par_iter_mut()
-            .zip(dark)
-            .for_each(|(p, g)| p.velocity = shift(p.velocity, factor, *g));
+        if include_dark {
+            self.dark
+                .par_iter_mut()
+                .zip(dark)
+                .for_each(|(p, g)| p.velocity = shift(p.velocity, factor, *g));
+        }
         if let Some(sources) = &mut self.sources {
             for (p, g) in sources.stars.iter_mut().zip(&dark[self.dark.len()..]) {
                 p.velocity = shift(p.velocity, factor, *g);
@@ -812,11 +809,9 @@ impl Universe {
             .map_err(|error| CosmicError::Gravity(error.to_string()))?;
         let adapting = self.adapts()?;
         self.gas.cool = self.accuracy.cool * self.a * self.a;
-        if drifted.is_some() {
-            self.kick_gas(first);
-        } else {
-            self.kick(first);
-        }
+        // Dark blocks already include their opening kick. The other
+        // species always receive both synchronized endpoint impulses.
+        self.kick(first, drifted.is_none());
         noted("gas", || self.flow(drift, (first + last) / drift))?;
         if adapting {
             noted("adapt", || self.adapt((first + last) / drift))?;
@@ -840,7 +835,7 @@ impl Universe {
         self.a = next;
         let seed_site =
             self.attract(self.sources.is_some() || next >= WEIGHED * self.weighed || next == end)?;
-        self.kick(last);
+        self.kick(last, true);
         self.steps += 1;
         Ok(seed_site)
     }
