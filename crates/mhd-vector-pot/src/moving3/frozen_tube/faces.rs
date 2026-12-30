@@ -377,6 +377,15 @@ fn material_identity() -> Result<()> {
 
 #[test]
 fn magnetic_opening() -> Result<()> {
+    unique_openings([Part::Line, Part::Mean, Part::Jump, Part::Both])
+}
+
+#[test]
+fn tangent_opening() -> Result<()> {
+    unique_openings([Part::Line, Part::Transverse, Part::Projected, Part::Jump])
+}
+
+fn unique_openings(parts: [Part; 4]) -> Result<()> {
     let mut sim = tube(8)?;
     let start = sim.field().to_vec();
     let shadow = potentials(sim.cells());
@@ -386,7 +395,7 @@ fn magnetic_opening() -> Result<()> {
         |_| {},
         |s| {
             let mut targets = Vec::new();
-            for part in [Part::Line, Part::Mean, Part::Jump, Part::Both] {
+            for part in parts {
                 let flux = evaluate(s, &s.old.epoch, Mode::Trace(part), &shadow, &start, false)?;
                 let (field, _) = target(s, &start, &flux, None)?;
                 assert!(!targets.contains(&field));
@@ -544,6 +553,8 @@ fn trajectory() -> Result<()> {
         "mean" if !full => Mode::Trace(Part::Mean),
         "jump" if !full => Mode::Trace(Part::Jump),
         "both" if !full => Mode::Trace(Part::Both),
+        "transverse" if n == 16 && !full => Mode::Trace(Part::Transverse),
+        "projected" if n == 16 && !full => Mode::Trace(Part::Projected),
         _ => return Err("unregistered face inputs".into()),
     };
     parallel::with_threads(4, || run_faces(n, full, mode))?

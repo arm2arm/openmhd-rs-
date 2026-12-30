@@ -1430,7 +1430,7 @@ impl StageGeometry<'_> {
                     (Ok(left), Ok(right)) if trace_weight == 1. => {
                         #[cfg(test)]
                         let [left, right] = match &self.tube {
-                            Some(replay) => replay.replace(j, [left, right], pair),
+                            Some(replay) => replay.replace(j, [left, right], pair, f.normal),
                             None => [left, right],
                         };
                         (left, right, 0)

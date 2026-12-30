@@ -8,15 +8,34 @@ pub(in crate::moving3) enum Part {
     Mean,
     Jump,
     Both,
+    Transverse,
+    Projected,
 }
 
 impl Part {
-    fn select(self, line: [Vec3; 2], compact: [Vec3; 2]) -> [Vec3; 2] {
+    fn select(self, line: [Vec3; 2], compact: [Vec3; 2], normal: Vec3) -> [Vec3; 2] {
         let ([a, b], [c, d]) = match self {
             Self::Line => return line,
             Self::Both => return compact,
             Self::Mean => (compact, line),
             Self::Jump => (line, compact),
+            Self::Transverse | Self::Projected => {
+                // Tube-specific diagnostic. The Riemann fan already removes
+                // the normal jump. Resolve its tangent plane using the known
+                // axis solely to attribute the two measured observables.
+                let axis = [-1., 0., 2.];
+                let direction = if self == Self::Transverse {
+                    cross(normal, axis)
+                } else {
+                    axpy(axis, -dot(axis, normal), normal)
+                };
+                let delta = sub(sub(compact[1], compact[0]), sub(line[1], line[0]));
+                let fraction = 0.5 * dot(delta, direction) / dot(direction, direction);
+                return [
+                    axpy(line[0], -fraction, direction),
+                    axpy(line[1], fraction, direction),
+                ];
+            }
         };
         let mean = add(a, b).map(|x| 0.5 * x);
         let half = sub(d, c).map(|x| 0.5 * x);
@@ -83,10 +102,12 @@ impl Replay {
         face: usize,
         line: [Primitive; 2],
         compact: [[f64; 8]; 2],
+        normal: Vec3,
     ) -> [Primitive; 2] {
         let b = self.part.select(
             line.map(|s| s.magnetic),
             compact.map(|s| [s[5], s[6], s[7]]),
+            normal,
         );
         std::array::from_fn(|i| Primitive {
             magnetic: b[i],
@@ -104,23 +125,24 @@ pub(super) fn check(weights: [f64; 5], fallback: usize) -> Result<()> {
 
 #[test]
 fn trace_parts() {
+    let normal = [1., 0., 0.];
     let line = [[1., 3., 5.], [3., 7., 1.]];
     let compact = [[7., 1., 3.], [1., 3., 5.]];
-    assert_eq!(Part::Line.select(line, compact), line);
-    assert_eq!(Part::Both.select(line, compact), compact);
+    assert_eq!(Part::Line.select(line, compact, normal), line);
+    assert_eq!(Part::Both.select(line, compact, normal), compact);
     assert_eq!(
-        Part::Mean.select(line, compact),
+        Part::Mean.select(line, compact, normal),
         [[3., 0., 6.], [5., 4., 2.]]
     );
     assert_eq!(
-        Part::Jump.select(line, compact),
+        Part::Jump.select(line, compact, normal),
         [[5., 4., 2.], [-1., 6., 4.]]
     );
     let flipped = |[l, r]: [Vec3; 2]| [r, l];
     for part in [Part::Line, Part::Both, Part::Mean, Part::Jump] {
         assert_eq!(
-            flipped(part.select(line, compact)),
-            part.select(flipped(line), flipped(compact))
+            flipped(part.select(line, compact, normal)),
+            part.select(flipped(line), flipped(compact), normal)
         );
     }
 }
@@ -134,5 +156,31 @@ fn changed_weights() {
         let mut bad = target;
         bad[i] = 0.25;
         assert!(check(bad, 0).is_err());
+    }
+}
+
+#[test]
+fn tangent_components() {
+    let line = [[3., 5., 1.], [1., 3., 5.]];
+    let compact = [[7., 1., 3.], [1., 9., 5.]];
+    let axis = [-1., 0., 2.];
+    let jump = |[l, r]: [Vec3; 2]| sub(r, l);
+    let delta = sub(jump(compact), jump(line));
+    for i in 0..3 {
+        for sign in [-1., 1.] {
+            let mut n = [0.; 3];
+            n[i] = sign;
+            let [t, p] = [Part::Transverse, Part::Projected].map(|part| {
+                let [l, r] = part.select(line, compact, n);
+                assert_eq!([l[i], r[i]], [line[0][i], line[1][i]]);
+                let sum_error = sub(add(l, r), add(line[0], line[1]));
+                assert!(dot(sum_error, sum_error) < 1e-27);
+                sub(jump([l, r]), jump(line))
+            });
+            assert!(dot(t, axis).abs() < 1e-14);
+            assert!(dot(t, p).abs() < 1e-13);
+            let error = sub(add(t, p), axpy(delta, -dot(n, delta), n));
+            assert!(dot(error, error) < 1e-27);
+        }
     }
 }
