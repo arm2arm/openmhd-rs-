@@ -13,9 +13,10 @@ The [square radial study](../sheet-onset/balanced/square/README.md)
 ends with a narrow ring at Ωt = 18. The [seeded study](../sheet-turbulence/PROTOCOL.md)
 tests a different problem. It requires ten complete trajectories,
 four samples per unit time and all five pairs across grids.
-[Independent reduction and input hashes](sheet.json) are for an
-immutable 23:38 UTC, 29 December 2026 copy of the active series.
-Times here are Ωt. The only required history complete then was
+[Independent reduction and input hashes](sheet.json) use copies
+of the active series. All rows at the original 23:38 UTC cutoff
+on 29 December 2026 (commit f284eb287) are unchanged in the later
+archive. Times here are Ωt. The first complete required history was
 **γ = 5/3, τ = 50, 256², seed 1**. On 200–600 its mean Q is
 **2.45588872**, 0.09411 below the lower limit of 2.55.
 The production judge gives the same Q and α. Its per-run table
@@ -40,15 +41,40 @@ mean Σ reproduces simultaneous Q to 5.56×10⁻¹⁰ relative. The
 25-unit cadence yields mean 2.45664. This supports a real drift
 in the simulated state. It leaves the source of the drift open.
 
+### Additional histories
+
+These are the ends as of **01:07 UTC on 30 December**. The two
+512² columns are independent histories. All five replacements
+now cover the entire superseded prefix, so lack of overlap can
+no longer affect the replay verdict.
+
 | γ, τ, seed 1 | Original 256² end | Superseded 512² end | Fast 512² end |
 |---|---:|---:|---:|
-| 2, 10 | 429.25 | 116.25 | 15.75 |
-| 2, 20 | 505.25 | 117 | 16.25 |
-| 2, 50 | 575.25 | 129.75 | 15.75 |
-| 5/3, 20 | 534.25 | 138.25 | 19.5 |
-| 5/3, 50 | 600 | 128.5 | 19.25 |
+| 2, 10 | 579.25 | 116.25 | 117.75 |
+| 2, 20 | 600 | 117 | 150.25 |
+| 2, 50 | 600 | 129.75 | 228.25 |
+| 5/3, 20 | 600 | 138.25 | 168.5 |
+| 5/3, 50 | 600 | 128.5 | 240.25 |
 
-The 256² γ = 2, τ = 20 seeds 2 and 3 reached 465 and 423.5.
+The completed original 256² seed-1 histories give the following
+measures over 200–600. Storage and gaps are fractions of cooling.
+The last gap column selects the signed quarter of largest magnitude.
+
+| γ, τ | α | α₀ | Q | Stored | Gap | Worst quarter | Repeated |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 2, 20 | 0.011153 | 0.011111 | 2.566194 | +2.30% | −1.93% | −2.06% | 2.90% |
+| 2, 50 | 0.004561 | 0.004444 | 2.568419 | +4.24% | −1.63% | −2.20% | 2.91% |
+| 5/3, 20 | 0.019403 | 0.020000 | 2.340097 | −0.47% | −2.52% | −2.67% | 2.88% |
+| 5/3, 50 | 0.008350 | 0.008000 | **2.455889** | +6.49% | −2.12% | −3.00% | 2.91% |
+
+All four pass the individual stress, storage, gap, budget and
+repetition limits. The original judge agrees. Q at γ = 2, τ = 50
+clears the lower bound by 0.01842. It exceeds Q at γ = 2, τ = 20
+by just 0.00222. The τ = 20 ordering needs the τ = 10 result.
+Neither grid comparison nor qualification follows from the 256² rows.
+
+The 256² γ = 2, τ = 20 seeds 2 and 3 reached 600 and 574.5.
+Seed 2 gives α = 0.011042 and Q = 3.038798 on 200–600.
 For 300–400 the three Q values are 2.624, 3.501 and 3.147.
 The extra seeds have no limit. The γ = 5/3, τ = 10 comparison
 twice stopped on the primitive-state positivity/finite check at
@@ -65,6 +91,16 @@ combining builds. The [decision probe](guard/PROTOCOL.md) isolates the
 guard on a uniform state. At dt = 1/8 the conditional build accepts
 zero φ and the unconditional guard rejects on the cleaning bound.
 Both accept 1/16 at zero φ and reject 1/8 with φ = 0.001.
+
+In the [four seeded controls](guard/comparison.json) changing just
+this guard is **sufficient to reproduce both historical clock
+splits**. The variants agree in every printed quantity except
+elapsed wall time before the split. At γ = 2 they then take
+5,547 versus 5,580 steps, and at 5/3, 4,949 versus 5,027. The
+[solver note](guard/OWNER.md) includes the later external protocol
+change, individual IDs, residual discrepancies and the original
+three runtime stops. All four targets were verified after the
+[owner's runtime extension](guard/EXTENSION.md).
 
 These are read-only copies of work already running outside this
 thread. External Slurm jobs 613752/613753 covered the first four

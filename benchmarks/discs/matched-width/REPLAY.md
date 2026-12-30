@@ -44,14 +44,18 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREAD
 python3 -B map_q.py "$MAPS" sheet/533b933f/runs/53-50-256-1/history.tsv.gz | diff -u map_q.json -
 ```
 
-To repeat the published judge for this complete case use NumPy 2 and
+To repeat the published judge for the original 256² series use NumPy 2 and
 a fresh scratch directory. The original judge prints pair failures
 separately from single-history checks.
 
 ```sh
-mkdir "$SCRATCH/53-50-256-1"
-gzip -dc sheet/533b933f/runs/53-50-256-1/history.tsv.gz > "$SCRATCH/53-50-256-1/history.tsv"
-python3 -B ../sheet-turbulence/judge.py "$SCRATCH/original.json" "$SCRATCH/53-50-256-1"
+mkdir "$SCRATCH/hydro"
+for case in 2-10-256-1 2-20-256-1 2-50-256-1 53-20-256-1 53-50-256-1 2-20-256-2 2-20-256-3
+do
+  mkdir "$SCRATCH/hydro/$case"
+  gzip -dc "sheet/533b933f/runs/$case/history.tsv.gz" > "$SCRATCH/hydro/$case/history.tsv"
+done
+python3 -B ../sheet-turbulence/judge.py "$SCRATCH/original.json" "$SCRATCH"/hydro/*
 ```
 
 ## Builds
