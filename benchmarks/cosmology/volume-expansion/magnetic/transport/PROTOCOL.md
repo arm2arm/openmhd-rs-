@@ -100,3 +100,15 @@ changes under refinement, heat, mass-weighted and per-owner log entropy,
 reconstructed magnetic field and all three parent divergence operators,
 forces, cost and restart comparisons. Preserve all physical discrepancies.
 No new physical threshold, broader qualification or long run follows.
+
+## Independent reader controls
+
+Before reducing new physical rows, also check the new reader on four
+standard-library fixtures, in separate concurrent one-CPU, one-thread,
+1 GiB REANA workflows. Exercise a closed ledger with two exchanging gas
+owners, mixed geometry and a moving point potential. Reverse a face,
+inject an inconsistent potential, alter the signed disposition between
+owners while preserving the sum, and present malformed owner rows.
+Require the correct ledger and reversed orientation to pass, and the
+altered inputs to be rejected. These additional arithmetic controls do
+not change any numerical limits.
