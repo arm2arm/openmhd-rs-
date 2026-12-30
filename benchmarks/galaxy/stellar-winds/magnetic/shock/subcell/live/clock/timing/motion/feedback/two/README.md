@@ -76,8 +76,9 @@ The small pressure biases reflect cancellation. In percentage points
 of exact central pressure, Area split had −0.59293 from initialization,
 +6.47771 from face terms, +0.00058 from the donor correction and
 −5.89180 from integration. The signed result was −0.00644%. Margin
-split gave −0.00583%. A dedicated time-integrated flux comparison
-would be necessary to claim improved face accuracy.
+split gave −0.00583%. The [time-integrated comparison](integrated/README.md)
+subsequently measured smaller errors in accepted transfers for both
+methods, with increases in the short recovery window.
 
 ## Live evolution versus the earlier projection
 
