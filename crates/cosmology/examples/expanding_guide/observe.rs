@@ -205,6 +205,9 @@ pub(super) fn boundary(out: &mut impl Write, state: &State, field: &Field) -> Re
             line(out, &tag, r, &modes(state, &points, r))?;
         }
     }
+    if state.grid != Grid::Original {
+        grid::planes(out, state)?;
+    }
     if state.j == 0 || state.j == state.case.steps() {
         writeln!(out, "CELLS {cells}")?;
         for (i, p) in points.iter().enumerate() {

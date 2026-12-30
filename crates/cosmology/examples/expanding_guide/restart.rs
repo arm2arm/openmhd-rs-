@@ -4,7 +4,7 @@ use super::*;
 use mhd_io::{Decoder, Encoder};
 use std::fmt::Write as _;
 
-fn tag(case: Case) -> &'static str {
+pub(super) fn tag(case: Case) -> &'static str {
     if case.warm() {
         "c2-expanding-warm-synchronized-v1"
     } else {
@@ -41,7 +41,7 @@ fn controls(case: Case) -> [f64; 12] {
 impl State {
     pub(super) fn checkpoint(&self) -> Result<Vec<u8>> {
         let mut data = Encoder::new();
-        data.string(tag(self.case));
+        data.string(self.grid.restart_tag(self.case));
         data.string(self.case.name());
         data.usize(self.case.side());
         data.usize(self.case.pm());
@@ -63,10 +63,10 @@ impl State {
         self.gas.checkpoint_bytes(&data.finish())
     }
 
-    pub(super) fn restore(case: Case, bytes: &[u8]) -> Result<Self> {
+    pub(super) fn restore(case: Case, grid: Grid, bytes: &[u8]) -> Result<Self> {
         let (gas, metadata) = PeriodicMhd3::from_checkpoint(bytes)?;
         let mut data = Decoder::new(&metadata);
-        if data.string()? != tag(case)
+        if data.string()? != grid.restart_tag(case)
             || data.string()? != case.name()
             || data.usize()? != case.side()
             || data.usize()? != case.pm()
@@ -83,7 +83,7 @@ impl State {
             || !magnetic.is_finite()
             || !gravity.is_finite()
             || gas.cells().len() != case.cells()
-            || gas.face_reconstruction() != FaceReconstruction3::CartesianDriftHlld
+            || gas.face_reconstruction() != grid.face()
             || gas.induction_correction() != InductionCorrection3::MeshScaledResidual
         {
             return Err("invalid saved clock, work, or gas policy".into());
@@ -116,6 +116,7 @@ impl State {
         data.finish()?;
         Ok(Self {
             case,
+            grid,
             gas,
             dm,
             j,

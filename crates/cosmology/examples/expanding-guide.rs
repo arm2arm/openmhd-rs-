@@ -1,4 +1,4 @@
-//! Homogeneous C2 null and warm longitudinal mode on fixed comoving cells
+//! Homogeneous C2 null and warm longitudinal mode on fixed or moving comoving cells
 //! with live dark matter and an optional transverse comoving guide.
 //! The kinetic gravity impulse and magnetic expansion have separate work
 //! ledgers. Neither the measured face work nor the potential defect is applied.
@@ -16,8 +16,11 @@ use std::array::from_fn;
 use std::f64::consts::{PI, TAU};
 use std::io::{BufWriter, Write, stdout};
 
+#[path = "expanding_guide/grid.rs"]
+mod grid;
 #[path = "expanding_guide/observe.rs"]
 mod observe;
+use grid::Grid;
 #[path = "expanding_guide/restart.rs"]
 mod restart;
 #[cfg(test)]
@@ -160,6 +163,7 @@ fn wrap(x: f64) -> f64 {
 
 struct State {
     case: Case,
+    grid: Grid,
     gas: PeriodicMhd3,
     dm: Vec<Point>,
     j: usize,
@@ -190,7 +194,7 @@ struct Source {
 }
 
 impl State {
-    fn initial(case: Case) -> Result<Self> {
+    fn initial(case: Case, grid: Grid) -> Result<Self> {
         let n = case.side();
         let mut sites = Vec::with_capacity(case.cells());
         let mut dm = Vec::with_capacity(case.cells());
@@ -232,7 +236,7 @@ impl State {
                 field_scale: Case::Guide.guide(),
             },
             CoupledMethods3 {
-                face: FaceReconstruction3::CartesianDriftHlld,
+                face: grid.face(),
                 correction: InductionCorrection3::MeshScaledResidual,
                 ..CoupledMethods3::default()
             },
@@ -248,6 +252,7 @@ impl State {
         )?;
         Ok(Self {
             case,
+            grid,
             gas,
             dm,
             j: 0,
@@ -324,7 +329,11 @@ impl State {
         }
         let mut work = Kick::default();
         let old = self.gas.cells().to_vec();
-        self.gas.kick_fixed_mhd(&acceleration[..cells], dt)?;
+        if self.grid == Grid::Planes {
+            self.gas.kick_synchronized_mhd(&acceleration[..cells], dt)?;
+        } else {
+            self.gas.kick_fixed_mhd(&acceleration[..cells], dt)?;
+        }
         // Compare measured total energy increments to force times midpoint velocity.
         for ((u, v), &g) in old.iter().zip(self.gas.cells()).zip(acceleration) {
             if u.conserved[0] != v.conserved[0] || u.potential != v.potential || u.phi != v.phi {
@@ -358,7 +367,11 @@ impl State {
             .zip(&old)
             .map(|(c, u)| 0.5 * c.volume * dot(u.magnetic, u.magnetic) / a)
             .sum();
-        let work = self.gas.expand_fixed_mhd(a, b)?;
+        let work = if self.grid == Grid::Planes {
+            self.gas.expand_synchronized_mhd(a, b)?
+        } else {
+            self.gas.expand_fixed_mhd(a, b)?
+        };
         if time != self.gas.time() {
             return Err("source advanced drift time".into());
         }
@@ -379,7 +392,7 @@ impl State {
         })
     }
 
-    fn advance(&mut self, mesh: &ParticleMesh, old: &Field) -> Result<(Field, [f64; 17])> {
+    fn advance(&mut self, mesh: &ParticleMesh, old: &Field) -> Result<(Field, [f64; 21])> {
         if self.j >= self.case.steps() {
             return Err("end of expanding guide interval".into());
         }
@@ -389,12 +402,8 @@ impl State {
         let (before, dt, after) = self.case.clock(self.j)?;
         let start = self.kick(&old.acceleration, before)?;
         let first = self.expand(a, mid)?;
-        let cfl = dt / self.gas.timestep_limit();
-        if !(cfl > 0. && cfl <= 1.) {
-            return Err("guide CFL".into());
-        }
         let mass: Vec<_> = self.gas.cells().iter().map(|c| c.conserved[0]).collect();
-        let report = self.gas.step(dt)?;
+        let (report, cfl) = self.grid.drift(&mut self.gas, dt)?;
         for p in &mut self.dm {
             let q = p.canonical_momentum();
             let x = plus(p.position(), q.map(|v| dt * v)).map(wrap);
@@ -405,6 +414,7 @@ impl State {
         let end = self.kick(&new.acceleration, after)?;
         let [transported, face_error, faces] =
             observe::transport(&self.gas, &mass, &report, old, &new, a, b)?;
+        let [gcl, residual, volume, speed] = grid::motion(&self.gas, &report)?;
         self.j += 1;
         Ok((
             new,
@@ -426,21 +436,21 @@ impl State {
                 faces,
                 first.pressure_error.max(second.pressure_error),
                 first.flux_error.max(second.flux_error),
+                gcl,
+                residual,
+                volume,
+                speed,
             ],
         ))
     }
 }
 
-fn run(case: Case) -> Result<()> {
+fn run(grid: Grid, case: Case) -> Result<()> {
     let (n, pm, steps) = (case.side(), case.pm(), case.steps());
-    let tag = if case.warm() {
-        "EXPANDING_WARM_V1"
-    } else {
-        "EXPANDING_GUIDE_V1"
-    };
+    let tag = grid.header(case);
     let mesh =
         ParticleMesh::gaussian_split_tsc(pm, 1., EPS)?.with_octree(0., Multipole::Quadrupole)?;
-    let mut state = State::initial(case)?;
+    let mut state = State::initial(case, grid)?;
     let mut field = state.field(&mesh)?;
     let mut out = BufWriter::new(stdout().lock());
     writeln!(
@@ -454,7 +464,10 @@ fn run(case: Case) -> Result<()> {
     for j in 1..=steps {
         let (next, data) = state.advance(&mesh, &field)?;
         field = next;
-        observe::line(&mut out, "STEP", j, &data)?;
+        observe::line(&mut out, "STEP", j, &data[..17])?;
+        if grid != Grid::Original {
+            observe::line(&mut out, "MOTION", j, &data[17..])?;
+        }
         observe::boundary(&mut out, &state, &field)?;
         if let Some((copy, prior)) = &mut restored {
             let (new, repeat) = copy.advance(&mesh, prior)?;
@@ -466,7 +479,7 @@ fn run(case: Case) -> Result<()> {
         if j >= steps / 2 {
             let bytes = state.checkpoint()?;
             if j == steps / 2 {
-                let copy = State::restore(case, &bytes)?;
+                let copy = State::restore(case, grid, &bytes)?;
                 let recomputed = copy.field(&mesh)?;
                 restored = Some((copy, recomputed));
             }
@@ -492,9 +505,9 @@ fn run(case: Case) -> Result<()> {
 }
 
 fn main() -> Result<()> {
-    let case = Case::parse(&std::env::args().skip(1).collect::<Vec<_>>())?;
+    let (grid, case) = Grid::parse(&std::env::args().skip(1).collect::<Vec<_>>())?;
     rayon::ThreadPoolBuilder::new()
         .num_threads(1)
         .build()?
-        .install(|| run(case))
+        .install(|| run(grid, case))
 }
