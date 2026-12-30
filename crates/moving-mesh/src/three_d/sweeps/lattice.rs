@@ -250,12 +250,20 @@ fn largest(v: &[f64]) -> f64 {
 /// to do it. The rounded sum is spread over all cells.
 pub(super) fn solve_edges(defect: &[f64], edges: &[Edge]) -> Result<Option<Vec<f64>>, SweepError3> {
     let n = defect.len();
-    let average = side(n).and_then(|side| Average::new(side, &Offsets::of(side, edges.iter())));
-    let Some(average) = average else {
+    let Some(side) = side(n) else {
+        mhd_parallel::profile::metric("sweep.fallback.no_lattice", 1);
+        return Ok(None);
+    };
+    let Some(average) = Average::new(side, &Offsets::of(side, edges.iter())) else {
+        mhd_parallel::profile::metric("sweep.fallback.no_average", 1);
         return Ok(None);
     };
     let every: Vec<_> = (0..n).map(Some).collect();
-    solve(defect, &GroundedGraph::new(&every, n, edges)?, &average)
+    let result = solve(defect, &GroundedGraph::new(&every, n, edges)?, &average)?;
+    if result.is_none() {
+        mhd_parallel::profile::metric("sweep.fallback.lattice_solve", 1);
+    }
+    Ok(result)
 }
 
 /// As [`solve_edges`] on a finished graph.
