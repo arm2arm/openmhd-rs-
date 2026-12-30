@@ -10,7 +10,10 @@
 pub mod wind;
 
 #[cfg(test)]
-use crate::magnetic::carried::stages::{Stage, Step};
+use crate::magnetic::carried::{
+    frozen::Audit,
+    stages::{Stage, Step},
+};
 
 use crate::{
     gas::{Conserved, ENTROPY, Gas, GasError, OWED, least, sorted},
@@ -764,10 +767,24 @@ impl System {
                 .and_then(|(f, (fits, _))| {
                     Step::begin(&self.gas, fits, f, self.time + (whole - left), dt)
                 });
+            #[cfg(test)]
+            let mut audit = known.as_ref().and_then(|(fits, _)| {
+                Audit::begin(&mut self.gas, fits, self.time + (whole - left), dt)
+            });
             let (mut rest, mut work) = (None, Vec::new());
             if let (Some(field), Some(pushes)) = (&mut self.carried, pushes) {
                 rest = Some((self.gas.cells.clone(), field.work));
                 work = field.push(&mut self.gas, &pushes.forces, 0.5 * dt);
+                #[cfg(test)]
+                if let (Some(a), Some((fits, _))) = (&mut audit, &known) {
+                    a.opened(
+                        &mut self.gas,
+                        fits,
+                        field,
+                        rest.as_ref().unwrap(),
+                        &mut work,
+                    );
+                }
                 #[cfg(test)]
                 if let (Some(row), Some((fits, _))) = (&mut trace, &known) {
                     row.read(Stage::First, &self.gas, fits, field, &work);
@@ -818,6 +835,10 @@ impl System {
                     if let Some(row) = &mut trace {
                         row.read(Stage::Transport, &self.gas, fits, field, &[]);
                     }
+                    #[cfg(test)]
+                    if let Some(a) = &audit {
+                        a.transported(&self.gas, fits);
+                    }
                     let work = field.push(&mut self.gas, &pushes.forces, 0.5 * dt);
                     #[cfg(test)]
                     if let Some(row) = &mut trace {
@@ -829,7 +850,15 @@ impl System {
                     let change =
                         field.exchange(&self.gas, now, None, (sites, slips), &work, 0.5 * dt);
                     field.book(&change);
+                    #[cfg(test)]
+                    let payment = audit
+                        .as_ref()
+                        .and_then(|a| a.before(&self.gas, fits, field));
                     field.settle(&mut self.gas, fits);
+                    #[cfg(test)]
+                    if let Some(a) = audit {
+                        a.finish(&mut self.gas, fits, payment);
+                    }
                     #[cfg(test)]
                     if let Some(mut row) = trace {
                         row.read(Stage::Heat, &self.gas, fits, field, &[]);

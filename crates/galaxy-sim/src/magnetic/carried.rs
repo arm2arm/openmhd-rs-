@@ -487,3 +487,6 @@ mod tests;
 
 #[cfg(test)]
 pub(crate) mod stages;
+
+#[cfg(test)]
+pub(crate) use heat::frozen;

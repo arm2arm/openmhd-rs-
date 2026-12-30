@@ -203,3 +203,6 @@ fn spread(gas: &Gas, all: &[f64]) -> Vec<f64> {
 
 #[cfg(test)]
 mod tests;
+
+#[cfg(test)]
+pub(crate) mod frozen;
