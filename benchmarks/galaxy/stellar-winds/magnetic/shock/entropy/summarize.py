@@ -6,9 +6,48 @@ from pathlib import Path
 from statistics import mean
 
 from matrix import BRANCHES, MODES, SEEDS, require
-from readout import METHODS, PHASES, verify
+from readout import GAMMA, METHODS, PHASES, verify
 
 BANDS=(.5,1.5,2.5,3.5)
+
+
+def margin(point, jump, branch):
+    """Conservative upper pressure from the three exact states, see AVERAGES.md."""
+    r,p,_=jump
+    f=(point["rho"]-1)/(r-1)
+    if not 0 <= f <= 1:
+        return None
+    field=.8 if branch=="field" else 0.
+    variance=f*(1-f)*(field*(r-1))**2
+    ceiling=(1-f)*.6+f*p+(GAMMA-1)/2*(1-f+variance)
+    return point["p"]/ceiling-1
+
+
+def bounds(rows):
+    for branch in BRANCHES:
+        for mode in MODES:
+            for event in PHASES:
+                values=[]
+                absent=outside=0
+                for seed in SEEDS:
+                    row=rows[branch,mode,seed]
+                    for cell in row.cells.values():
+                        if cell["band"]!=.5:
+                            continue
+                        point=cell["points"][event]
+                        if point is None:
+                            absent+=1
+                            continue
+                        v=margin(point,row.jump,branch)
+                        if v is None:
+                            outside+=1
+                        else:
+                            values.append(v)
+                result=dict(branch=branch,mode=mode,phase=event,absent=absent,
+                            outside=outside,within=len(values),above=sum(x>1e-10 for x in values))
+                if values:
+                    result.update(low=min(values),average=mean(values),high=max(values))
+                yield result
 
 
 def group(row,band,phase):
@@ -75,12 +114,16 @@ def report(rows,stats):
         print(branch,mode,event,*(f"{v:+.6f}" for v in vals),
               *(f'{result[k]:+.6f}' for k in ("min_excess","min_gas_margin")),
               result["excess"],result["sufficient"])
+    print("Exact three-state pressure bound. Missing, outside density, within, above, minimum, mean, maximum")
+    for row in bounds(rows):
+        print(*(f"{v:+.6f}" if isinstance(v,float) else v for v in row.values()))
 
 
 def export(rows,stats,folder):
     folder.mkdir(exist_ok=True,parents=True)
     data={name:[] for name in ("groups","outer","steps","cells")}
     data["flags"]=list(flags(stats))
+    data["bounds"]=list(bounds(rows))
     for (branch,mode,seed),row in rows.items():
         ident=dict(branch=branch,mode=mode,seed=seed)
         for name,points in (("outer",row.samples),("steps",row.steps)):
