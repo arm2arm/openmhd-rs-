@@ -99,6 +99,11 @@ fn front_unchanged() {
     observe("front");
 }
 
+#[test]
+fn pressure_unchanged() {
+    observe("pressure");
+}
+
 fn observe(mode: &str) {
     let mut plain = start(11, false, "original");
     let mut traced = start(11, false, "original");
@@ -157,6 +162,12 @@ fn exchange() {
 #[ignore = "read-only substitutions on resolved upstream, cut and downstream faces"]
 fn front() {
     run(Some("front"))
+}
+
+#[test]
+#[ignore = "read-only pressure handoffs and patch sensitivity in a gas collision"]
+fn pressure() {
+    run(Some("pressure"))
 }
 
 fn run(observer: Option<&str>) {

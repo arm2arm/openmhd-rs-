@@ -75,6 +75,7 @@ impl Group {
     }
 }
 
+#[derive(Clone, Copy)]
 pub(super) struct Input<'a> {
     pub face: Face,
     pub states: [Primitive; 2],
@@ -87,7 +88,7 @@ pub(super) struct Input<'a> {
 }
 
 impl Input<'_> {
-    pub(super) fn add(self, totals: &mut [Group; 3]) {
+    pub(super) fn add(self, totals: &mut [Group; 3]) -> (usize, f64) {
         let Self {
             face,
             states,
@@ -157,6 +158,7 @@ impl Input<'_> {
             group.signed[i] += error;
             group.absolute[i] += error.abs();
         }
+        (class, flux[6])
     }
 }
 

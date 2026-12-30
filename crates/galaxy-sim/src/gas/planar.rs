@@ -67,6 +67,7 @@ struct Trial {
     count: usize,
     ids: Vec<(usize, u64)>,
     tracks: Vec<Track>,
+    handoff: exchange::pressure::History,
 }
 
 thread_local! {
@@ -82,6 +83,7 @@ impl Observer {
             time: 0.,
             count: 0,
             ids: Vec::new(),
+            handoff: Default::default(),
             tracks: (0..512).map(|_| Track::default()).collect(),
             reference: RefState {
                 rho,
@@ -172,7 +174,7 @@ pub(crate) fn record(gas: &Gas, stage: Stage<'_>) {
             Sections::new(&gas.mesh, &gas.sites, gas.domain, &ids, t * reference.s),
             Sections::new(stage.mesh, stage.sites, gas.domain, &ids, end * reference.s),
         ];
-        if matches!(trial.mode.as_str(), "exchange" | "front") {
+        if matches!(trial.mode.as_str(), "exchange" | "front" | "pressure") {
             exchange::evaluate(gas, &stage, &sections, trial);
         }
         let mut worst = [0.0_f64; 6];

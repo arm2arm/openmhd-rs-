@@ -1,6 +1,7 @@
 //! Read-only alternatives for mass transfer at the boundary of the two
 //! innermost columns. Every face uses the live motion and stage clock.
 mod front;
+pub(super) mod pressure;
 mod riemann;
 
 use super::{RefState, Stage, Trial, budget, column};
@@ -62,12 +63,14 @@ impl Balance {
     }
 }
 
-pub(super) fn evaluate(gas: &Gas, stage: &Stage<'_>, sections: &[Sections; 2], trial: &Trial) {
+pub(super) fn evaluate(gas: &Gas, stage: &Stage<'_>, sections: &[Sections; 2], trial: &mut Trial) {
     let reference = trial.reference;
     let mut band = vec![usize::MAX; gas.len()];
+    let mut names = vec![0; gas.len()];
     let mut measured = 0.;
     let mut expected = 0.;
     for &(i, name) in &trial.ids {
+        names[i] = name;
         band[i] = (2 * column(name)).abs_diff(95) / 2;
         if band[i] != 0 {
             continue;
@@ -83,6 +86,7 @@ pub(super) fn evaluate(gas: &Gas, stage: &Stage<'_>, sections: &[Sections; 2], t
     for (j, mesh) in [&gas.mesh, stage.mesh].into_iter().enumerate() {
         let states = [stage.states, stage.predicted][j];
         let mut groups = <[front::Group; 3]>::default();
+        let mut pressures = <[pressure::Group; 3]>::default();
         let mut totals = [Balance::default(), Balance::default()];
         for (k, face) in mesh.faces.iter().enumerate() {
             let (left, right) = (face.left as usize, face.right as usize);
@@ -116,8 +120,8 @@ pub(super) fn evaluate(gas: &Gas, stage: &Stage<'_>, sections: &[Sections; 2], t
             let factor = side * 0.5 * stage.dt / UNIT;
             let target =
                 budget::analytic(*face, sections[j].faces[k], stage.speeds[j], reference)[0];
-            if trial.mode == "front" {
-                front::Input {
+            if matches!(trial.mode.as_str(), "front" | "pressure") {
+                let input = front::Input {
                     face: *face,
                     states: [lhs[0], rhs[0]],
                     parts: sections[j].faces[k],
@@ -126,8 +130,35 @@ pub(super) fn evaluate(gas: &Gas, stage: &Stage<'_>, sections: &[Sections; 2], t
                     factor,
                     direct,
                     target,
+                };
+                let (class, exact_pressure_flux) = input.add(&mut groups);
+                if trial.mode == "pressure" {
+                    let (i, inner) = if side < 0. { (left, lhs) } else { (right, rhs) };
+                    let values = pressure::Sample::new(
+                        stage,
+                        i,
+                        j,
+                        inner,
+                        sections[j].volumes[i],
+                        mesh.shapes[i].volume,
+                        reference,
+                    );
+                    let pair = [names[i], names[other]];
+                    let event = pressure::Event {
+                        pair,
+                        class,
+                        time: trial.time + j as f64 * stage.dt,
+                        step: trial.count,
+                        end: j,
+                    };
+                    pressures[class].add(
+                        input,
+                        values,
+                        event,
+                        &mut trial.handoff,
+                        exact_pressure_flux,
+                    );
                 }
-                .add(&mut groups);
             }
             let mut slip = 0.;
             if j == 1 {
@@ -146,8 +177,16 @@ pub(super) fn evaluate(gas: &Gas, stage: &Stage<'_>, sections: &[Sections; 2], t
                 total.worst[method] = total.worst[method].min(error);
             }
         }
-        if trial.mode == "front" {
+        if matches!(trial.mode.as_str(), "front" | "pressure") {
             for (class, group) in groups.iter().enumerate() {
+                group.show(trial.count, j, class);
+            }
+        }
+        if trial.mode == "pressure" {
+            if j == 0 {
+                assert!(trial.handoff.is_empty(), "unmatched endpoint face");
+            }
+            for (class, group) in pressures.iter().enumerate() {
                 group.show(trial.count, j, class);
             }
         }
