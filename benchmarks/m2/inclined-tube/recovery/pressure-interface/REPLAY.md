@@ -5,7 +5,7 @@ The [protocol](PROTOCOL.md) was fixed at `6e95a1b31`. The
 and [stationary Heun observer](../../../../../crates/mhd-vector-pot/src/moving3/frozen_tube/faces/recovery/common/zones/rim/coupled.rs)
 are from `6d3b56bfb`, the [vector decoder](observe.py) from
 `52740623a`, the [stage audit](audit.py) from `03a2c5e4f`
-and the [comparison](compare.py) from `73ed29fb2`.
+and the [comparison](compare.py) from `f9a2fbcc8`.
 The [manifest](runs.json) records the source revisions, small
 checks and comparison receipt. The [compressed measurements](measurements.json.xz)
 contain the 12 trajectory commands, workflow IDs, receipts,
@@ -45,6 +45,19 @@ value at each common tick. Reported `interface_worse_ticks`
 belong to the comparison with the named reference rule. At those
 times the absolute error relative to the center of the printed
 stroke was larger for Interface.
+
+The initial score controls at `73ed29fb2` included the seed
+when finding the first negative separation. The Rust numerator
+uses ordinary sums while the independent seed denominator uses
+accurate sums. Their ratio at the seed differs slightly from
+one. The difference between the two energy ratios at tick zero
+was −6.88 × 10⁻¹⁵. This is a summation artifact before any step.
+The corrected reader reports the first negative **positive-time**
+tick, retains all seed differences and lists each simultaneous
+stroke hit. The two revised controls at `f9a2fbcc8` additionally
+check initial roundoff, reversal on the very first step and the
+joint tick list. Both revisions use the same physical time
+windows, reference values, masks, limits and solver.
 
 The `SENSOR` records contain the number of marked cells, SHA-256
 of one byte per cell (1 marked, 0 otherwise) and the stage field
@@ -125,6 +138,9 @@ four CPUs, four Rayon workers and 16 GiB for each trajectory.
    individual Rust tests. Stage the [original census](../pressure-contrast/census.py)
    and the reader modules above with each of the six Python
    control methods. The manifest lists the exact subsets.
+   The original `score` and updated `score_clock` receipts use
+   the two comparison revisions documented above. For a fresh
+   run use the latter revision.
 2. Recover the two `input.bin` files by following the earlier
    [paired input guide](../rim-coupled/REPLAY.md#recover-the-original-drift-rows-and-inputs)
    in a separate shell. Run the four short combinations using
@@ -166,4 +182,44 @@ overlaid only after selection.
 
 ```sh
 python3 -B "$d/locations.py" "$work" "$work/locations.png"
+```
+
+For the additional illustration of the continuous Interface
+trajectory, use the same command with the recovered track vectors
+and the history option. This descriptive comparison shows the
+opening masks at ticks 0 and 48. It uses no new solver runs.
+
+```sh
+python3 -B "$d/locations.py" "$work" "$work/selection.png" --history
+```
+
+## Supplemental axial sums
+
+The [supplement](REGIONS.md) was specified at `74be32801`
+before computing the group sums. The [regional reader](regions.py)
+at `1f9bfc0cf` uses the unmodified periodic radial bins from
+[frames.py](../reversal/frames.py). Both independent software
+checks and the two separate archival reductions used one CPU,
+one thread, 3 GiB and a 300 s command bound on REANA.
+The [four receipts](region-runs.json) include exact arguments
+and input digests. The input named `measured` is the Interface
+job's original progress stream.
+
+After restoring the vectors above, replay the spatial sums
+without invoking a solver.
+
+```sh
+python3.11 -B - "$work" "$d" <<'PY'
+import json, lzma, subprocess, sys
+from pathlib import Path
+work, d = (Path(arg).resolve() for arg in sys.argv[1:])
+cases = json.loads(lzma.decompress((work/"measurements.json.xz").read_bytes()))
+jobs = json.loads((d/"region-runs.json").read_bytes())["regions"]
+for n in ("16", "32"):
+    folder = work/("track-interface"+n)
+    (folder/"measured").write_text(cases["track"]["interface"+n]["progress"])
+    args = [sys.executable, "-B", str(d/"regions.py"), n]
+    result = subprocess.check_output(args, cwd=folder, text=True)
+    assert result == jobs[n]["progress"]
+PY
 ```
