@@ -2,10 +2,14 @@
 
 import hashlib
 import json
+import math
 from pathlib import Path
 import re
 import struct
 import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from sheet import read  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 
@@ -29,8 +33,15 @@ def check(path, data):
     stopped = re.fullmatch(r"STOPPED at t = ([0-9.e+-]+) after (\d+) steps", text)
     complete = re.fullmatch(r"COMPLETE t = ([0-9.e+-]+) in (\d+) steps, (\d+) trials halved, \d+ s", text)
     status = stopped or complete
+    last = read(data["history"].encode(), True)[-1]
+    same = t == last["t"]
     if (length != 32 or binary.hex() != data["binary"] or cells != (512, 512, 1)
-            or gamma != expected or not (0 < t <= float(data["args"][7])) or dt <= 0
+            or gamma != expected or not (0 < t <= float(data["args"][7]))
+            or not math.isfinite(dt) or not 0 < dt <= 1/64 or held > 31
+            or not last["t"] <= t < last["t"]+0.25
+            or (same and (steps, halved) != (last["steps"], last["halved"]))
+            or (not same and (steps <= last["steps"] or halved < last["halved"]))
+            or halved-last["halved"] > 13*(steps-last["steps"])
             or not status or float(status[1]) != t or int(status[2]) != steps
             or (complete and (t != float(data["args"][7]) or int(complete[3]) != halved))):
         raise ValueError(f"{path}: inconsistent terminal checkpoint at {t} with {steps} steps")

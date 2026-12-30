@@ -77,6 +77,10 @@ def capture(mode, gas, originals):
         raise ValueError(f"{key}: receipt mismatch")
     terminal = json.loads((HERE/"checkpoints.json").read_bytes())[key]
     workflow = receipt["name"]
+    second, = [v for v in json.loads((HERE/"retrievals.json").read_bytes()) if v["workflow"] == workflow]
+    if (terminal != second["second"] or second["original"] != sha(raw)
+            or second["history"] != sha(data["history"].encode())):
+        raise ValueError(f"{key}: independent retrieval mismatch")
     stages = [dict(workflow=workflow, stage="original", log=data["log"].strip(),
                    sha256=sha(raw), state=terminal["sha256"])]
     n = 0

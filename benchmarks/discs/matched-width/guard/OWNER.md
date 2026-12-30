@@ -31,3 +31,11 @@ dt at 0.15 √(Δx Δy/π)/cs. The driver retries a rejection at half dt
 and holds the reduced step for up to 32 steps. A single skipped test
 can thus change many later accepted steps. The [isolation protocol](PROTOCOL.md)
 tests this hypothesis without touching the continuing calculations.
+
+The later external revision a716cbd0d7605d6f4c554f9259e48d88adc31470
+(30 December, 00:10 UTC) attributes the split to the guard and
+removes the requirement that the histories repeat. It describes a
+256² speed comparison through 14. The 512² replay verdicts here
+retain the earlier requirement from 52e2d1600. Neither that change
+nor the [runtime amendment](EXTENSION.md) changes the original
+hydrodynamic measurements or the criteria of the guard study.
