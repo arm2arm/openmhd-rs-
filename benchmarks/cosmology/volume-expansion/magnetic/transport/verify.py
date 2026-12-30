@@ -35,7 +35,8 @@ def verify():
     jobs = [r for g in controls["controls"].values() for r in g.values()]
     jobs.extend(check_controls("reader.json", 4, "test_measure.py", "Work"))
     jobs.extend(check_controls("point-controls.json", 2, "test_points.py", "Points"))
-    require(len(jobs) == 35, "preflight count")
+    jobs.extend(check_controls("source-controls.json", 2, "test_sources.py", "Sources"))
+    require(len(jobs) == 37, "control count")
     old = json.loads((HERE/"historical.json").read_bytes())
     parent = json.loads((HERE.parent/"through-d.json").read_bytes())
     require(set(old) == set(parent["cases"]), "archived inventory")
@@ -50,11 +51,11 @@ def verify():
                 require(archive["numerical_sha256"] == numerical_digest(raw) and
                         archive["fresh_sha256"] == sha256(raw).hexdigest(),
                         "historical physical output")
-    require(len(jobs) == len({j["name"] for j in jobs}) == 55, "independent workflows")
+    require(len(jobs) == len({j["name"] for j in jobs}) == 57, "independent workflows")
     prefix = "om26-c2mw"+controls["source"][:8]
     require(all(re.fullmatch(prefix+r"[a-z0-9-]+\.1", j["name"]) for j in jobs),
             "registered job names")
-    print("Verified 35 controls and 20 histories in 55 independent workflows.")
+    print("Verified 37 controls and 20 histories in 57 independent workflows.")
 
 
 if __name__ == "__main__":
