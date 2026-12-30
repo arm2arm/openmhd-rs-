@@ -16,7 +16,23 @@
 mod cosmic_box;
 use cosmology::TreePmBalance;
 use mhd_parallel::peers::{current, profile};
-use mpi::{Threading, traits::*};
+use mpi::{Threading, collective::SystemOperation, traits::*};
+
+/// All ranks reach this collective after the timed driver. The smallest
+/// world rank names the domain even under cyclic placement. Shared-memory
+/// support alone gives no information about the physical host name.
+fn domain_report(world: &impl Communicator) {
+    let rank = world.rank();
+    let local = world.split_shared(rank);
+    let mut leader = rank;
+    local.process_at_rank(0).broadcast_into(&mut leader);
+    println!(
+        "MPI_DOMAIN {rank} {} {leader} {} {}",
+        world.size(),
+        local.rank(),
+        local.size()
+    );
+}
 
 fn profile_report(rank: i32, report: profile::Report) {
     // Linux VmHWM covers this whole process including initialization.
@@ -63,6 +79,20 @@ fn main() {
         }
         _ => (None, args.as_slice()),
     };
+    // A mixed command line would strand some ranks in split_shared.
+    // Vote once before any rank can open or append an output file.
+    let flag = match measure {
+        None => 1_i32,
+        Some(TreePmBalance::Measured) => 2,
+        Some(TreePmBalance::Counted) => 4,
+        Some(TreePmBalance::CountedSinglePass) => 8,
+    };
+    let mut flags = 0_i32;
+    world.all_reduce_into(&flag, &mut flags, SystemOperation::bitwise_or());
+    if flags != flag {
+        eprintln!("MPI ranks requested different profiling modes");
+        world.abort(2);
+    }
     let result = openmhd_mpi::peers::run_here(&world, || {
         let run = || cosmic_box::run(args).map_err(|e| e.to_string());
         std::panic::catch_unwind(|| {
@@ -80,6 +110,9 @@ fn main() {
     // One rank alone cannot continue, so stop all of them.
     match result {
         Ok(Ok(())) => {
+            if measure.is_some() {
+                domain_report(&world);
+            }
             if args.first().is_some_and(|s| s == "stars-zero-uv") {
                 println!(
                     "SOURCE rank={} size={} pid={}",
