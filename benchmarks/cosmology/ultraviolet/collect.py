@@ -39,7 +39,12 @@ def collect(base, label):
         assert report["passed"] and report["plan"] == read(path/"plan.json")
         assert report["plan_sha256"] == digest(path/"plan.json")
         assert report["progress"] == digest(path/"out/progress")
-        assert report["plan"]["case"] == label
+        case = report["plan"]["case"]
+        pair = report["plan"].get("pair")
+        if pair:
+            assert label == f"pair-{case}-{len(pair['epochs'])}-{pair['seed']}"
+        else:
+            assert case == label
         if report["plan"]["test"]:
             report["measurement"] = [s for s in (path/"out/progress").read_text().splitlines()
                                       if "HOT_CELLS " in s or "PRIMORDIAL " in s]
