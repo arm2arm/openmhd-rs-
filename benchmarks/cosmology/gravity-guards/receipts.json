@@ -1,0 +1,330 @@
+{
+  "source": "1ed0ba47fae0fa3208a60340837f1eaf2e79cc52",
+  "workflows": [
+    {
+      "args": [
+        "timeout",
+        "420",
+        "./solver",
+        "--exact",
+        "bin_zero_is_a_shared_step",
+        "--nocapture"
+      ],
+      "command_sha256": "bbf721d8e7b2374c5106b13fd6d78d44b5da6607cb532e1f0f41bcc31c82eeec",
+      "cpu": 1,
+      "end": "Wed Dec 30 09:12:25 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "65e52b0c71b50f750e1f314b64c27c548f474ccf910e89629574d64f67c02bb1"
+      },
+      "memory": "3Gi",
+      "name": "om26-g3gv1ed0ba47blocks-case0.1",
+      "output_sha256": "f1dcfb294d1df77a4016f685e055a873aaeefa858a4b58d88b839979ef063849",
+      "progress": "\nrunning 1 test\ntest bin_zero_is_a_shared_step ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.04s\n\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "3221225472"
+      ],
+      "start": "Wed Dec 30 09:12:25 AM UTC 2026",
+      "threads": 1
+    },
+    {
+      "args": [
+        "timeout",
+        "420",
+        "./solver",
+        "--exact",
+        "rejection_leaves_the_synchronized_state_untouched",
+        "--nocapture"
+      ],
+      "command_sha256": "3be97519b6b64d53f319a6572129c6d105cab01e2e3b8f2a68f08a31bc307cfe",
+      "cpu": 1,
+      "end": "Wed Dec 30 09:12:29 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "65e52b0c71b50f750e1f314b64c27c548f474ccf910e89629574d64f67c02bb1"
+      },
+      "memory": "3Gi",
+      "name": "om26-g3gv1ed0ba47blocks-case1.1",
+      "output_sha256": "0da0278b8228dd4c36828fcca174a317502b217c51e5a47140f195400d7fbe6e",
+      "progress": "\nrunning 1 test\ntest rejection_leaves_the_synchronized_state_untouched ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.02s\n\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "3221225472"
+      ],
+      "start": "Wed Dec 30 09:12:29 AM UTC 2026",
+      "threads": 1
+    },
+    {
+      "args": [
+        "timeout",
+        "420",
+        "./solver",
+        "--exact",
+        "fine_pairs_move_and_synchronize",
+        "--nocapture"
+      ],
+      "command_sha256": "606be49930892278e8a23ca579778739e350e87c498b5289280fd4542daaa469",
+      "cpu": 1,
+      "end": "Wed Dec 30 09:12:33 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "65e52b0c71b50f750e1f314b64c27c548f474ccf910e89629574d64f67c02bb1"
+      },
+      "memory": "3Gi",
+      "name": "om26-g3gv1ed0ba47blocks-case2.1",
+      "output_sha256": "1ba72adf6d0e24075b334edb1d61a71fc02d42b3d8fddc72bf2c05adb0aa4052",
+      "progress": "\nrunning 1 test\ntest fine_pairs_move_and_synchronize ... BlockStepReport { particles_per_bin: [62, 0, 0, 2], pair_kicks_per_bin: [0, 0, 0, 144], finest_intervals: 8, mesh_evaluations: 1 }, total momentum [2.4426643488690907e-21, -6.154223757394526e-22, 5.227781471335135e-22], absolute sum 3.882727642729242e-5\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.03s\n\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "3221225472"
+      ],
+      "start": "Wed Dec 30 09:12:33 AM UTC 2026",
+      "threads": 1
+    },
+    {
+      "args": [
+        "timeout",
+        "420",
+        "./solver",
+        "--exact",
+        "a_divided_box_has_the_bits_of_a_whole_one",
+        "--nocapture"
+      ],
+      "command_sha256": "3a56a6c5fe6338f41dbc06520ab49ecfcc928f37fda857847ab643a3dc210fd0",
+      "cpu": 1,
+      "end": "Wed Dec 30 09:12:51 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "dd220a4c5bc46a7538b469ff67f16a1a5d184ca6cc7fbdf63d6b4e0ebb6916c1"
+      },
+      "memory": "3Gi",
+      "name": "om26-g3gv1ed0ba47box-case0.1",
+      "output_sha256": "d8658c2e4fe134cac9ce1ea626e1d5f02d0c22eaef9074cff00449672283284d",
+      "progress": "\nrunning 1 test\ntest a_divided_box_has_the_bits_of_a_whole_one ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 23.74s\n\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "3221225472"
+      ],
+      "start": "Wed Dec 30 09:12:27 AM UTC 2026",
+      "threads": 1
+    },
+    {
+      "args": [
+        "timeout",
+        "420",
+        "./solver",
+        "--exact",
+        "construction_rejects_different_gravity_mesh_sizes",
+        "--nocapture"
+      ],
+      "command_sha256": "f94aac245f4a123ec3c96b2f8b344e1cc088c8936ba991e47a287592136f44c5",
+      "cpu": 1,
+      "end": "Wed Dec 30 09:12:36 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "9cae52fec464a64248d172e3db63cf40645fe212376020405496cbf0483a40a5"
+      },
+      "memory": "3Gi",
+      "name": "om26-g3gv1ed0ba47collective-case0.1",
+      "output_sha256": "1beecc7995ff3dcce208b6a2d5abf3adf2d0e7a9df92b1e26660f336cf164e63",
+      "progress": "\nrunning 1 test\ntest construction_rejects_different_gravity_mesh_sizes ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s\n\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "3221225472"
+      ],
+      "start": "Wed Dec 30 09:12:36 AM UTC 2026",
+      "threads": 1
+    },
+    {
+      "args": [
+        "timeout",
+        "420",
+        "./solver",
+        "--exact",
+        "common_retry_after_ordinary_and_block_clock_mismatches",
+        "--nocapture"
+      ],
+      "command_sha256": "334182ed751fe6c27b9af2a857c20dcf8be39fac675c7c92dfcb4c5a3334eff5",
+      "cpu": 1,
+      "end": "Wed Dec 30 09:12:32 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "9cae52fec464a64248d172e3db63cf40645fe212376020405496cbf0483a40a5"
+      },
+      "memory": "3Gi",
+      "name": "om26-g3gv1ed0ba47collective-case1.1",
+      "output_sha256": "ac79ee0b91c358eb6bb37cbe23410c8bdbbe6a70f76f993c6bf7d0b3b2fc18ed",
+      "progress": "\nrunning 1 test\ntest common_retry_after_ordinary_and_block_clock_mismatches ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.08s\n\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "3221225472"
+      ],
+      "start": "Wed Dec 30 09:12:31 AM UTC 2026",
+      "threads": 1
+    },
+    {
+      "args": [
+        "timeout",
+        "900",
+        "python3",
+        "-B",
+        "case.py",
+        "4",
+        "divided"
+      ],
+      "command_sha256": "aa80fcd8452fae4aa01375de643a566091f60ef59927ca9edcbd678b734b04de",
+      "cpu": 4,
+      "end": "Wed Dec 30 09:12:50 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "case.py": "90b85c27dd40145a485ce3f9474782efb876d09f535835fb19aa5405729f8dba",
+        "mpi.tar": "8a311d773305e02e310380531e8c11b4a420df5952b31dca7cfad22ee4933095",
+        "solver": "14005e13de82f0ba5e1b0375fa66c7b75ec704619ea9a3d2fc2970c251bcc8bd"
+      },
+      "memory": "4Gi",
+      "name": "om26-g3gv1ed0ba47divided4-box.1",
+      "output_sha256": "b021e8d3d2684b5b4ba06e3f6da9e27dfb946a1a21eeb5e4bf70b48338cdcdd7",
+      "progress": "BOX {\"step\":0,\"a\":0.01,\"stars\":0,\"hash\":[\"3868eab46127bfb7936b2bc7033ccdb93eb73d2138cf236cb245d46fc4740b4c\", \"fc89c67be56182a95ab536d9e279ebfdb530bc3d45f1a0c095831fdc0d8ba7b4\", \"0000000000000000000000000000000000000000000000000000000000000000\", \"0000000000000000000000000000000000000000000000000000000000000000\", \"7dc003f3e21e61691f68e995c4d2c1f9690aec61f4e7fd9cbc8cb1b9ba54ff30\"],\"inventory\":[4.439601721089584, 0.004439601721089843, 0.0, 0.0],\"momentum\":[1.9423257529765283, -0.8324253227043268, 0.5549502151362572],\"energy\":[0.07482430777185411, 0.086017283346107, 0.0, -330.07313333503214, 0.0],\"budget\":[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]}\nHOLE {\"step\":1,\"hash\":\"bbc3fdcc07e22ba0bc1b4032dff6eaa6d6944cf52dc50c1cb30efc8a9eac3ec7\",\"state\":[0.002, 2.0000032556050093e-6, 0.0, 0.8906250699996373, 0.015624970000225, 0.01562501999985, 0.07000050994282998, -0.029999999999999978, 0.02, 106.94366961692619, 3.2769685627921306e-7, -3.358708675565959e-7],\"sample\":[1.2356313383892448e-8, 1.3975564613610545, 1.381161884758207e-21, 8113.716622414652, 0.0, 0.0],\"last\":[0.002, 0.0, 0.0, 0.32916198714959866, -3.2916857042225784e-5],\"total\":[0.002, 0.0, 0.0, 0.32916198714959866, -3.2916857042225784e-5]}\nBOX {\"step\":1,\"a\":0.0100001,\"stars\":1662,\"hash\":[\"beec3e990b000f78f031591fc1478e8eb1b5fc0834fce2a218ef2e32e4667503\", \"3f3132abd3cac8346ff2fee2ddaa8ce05f8eba59e9ba37c71f3617a977dc3174\", \"69f7fb5839ade25ade866cc3fad26aceda4884dd7972799a528964f8748719e3\", \"2dda418a52cb3c472b8aff85dd3083bc1bb5dad63794e64c754a7ef41b01a956\", \"86cb8ba3b326c0bc13e46cd4ea4e78676a949b8f59f77ca0f78c6870446ddb8e\"],\"inventory\":[4.4376013608056235, 0.00443760858434413, 3.602840849829594e-7, 3.602846714543121e-10],\"momentum\":[1.942325752976914, -0.8324253227043239, 0.5549502151362459],\"energy\":[0.0730359448007428, 0.08601728336617778, -4.951779022072758e-13, -330.08157979318867, -8.44654262615082e-5],\"budget\":[4551158253.177195, 3.6133974011760437e-7, 4.0148860013066837e-7, 4.014886001306661e-8, 3.6028408498296997e-7, 7.226794802352043e-9, 3.602846714543072e-10, 17.63855896957779, 0.0, 0.08450820866860284, 5.929591267464937e-5, 1.1168556855263686e-5, -0.001755446114077841, -8.44755105919362e-5, 0.0, 36.95456240723983, 2.5219596027375712e-6, -1.0808414465344472e-6, 7.205609643562914e-7]}\nHOLE {\"step\":2,\"hash\":\"a9f93ae623404fd6f162fd1b8f92c10d96c7c92a2a57cc428e9a419230419044\",\"state\":[0.002, 2.0000032556050093e-6, 0.0, 0.890625139999107, 0.015624940000899987, 0.015625039999400007, 0.07000157937146555, -0.029999999999996703, 0.01999999999999664, 106.94366163313254, 3.271745734548971e-7, -3.3640078541693525e-7],\"sample\":[2.5579736478935242e-8, 0.0, 0.0, 0.0, 0.0, 0.0],\"last\":[0.0, 0.0, 0.0, 0.0, 0.0],\"total\":[0.002, 0.0, 0.0, 0.32916198714959866, -3.2916857042225784e-5]}\nBOX {\"step\":2,\"a\":0.0100002,\"stars\":3324,\"hash\":[\"1ad489fd0f0ffad5b83e0ce428177fc8b558c712385a3743e6ce398254fdff7f\", \"364828236762a3bbe5973f6ef55dfae0ff49649c5270afb8d5c3ed997097d6be\", \"89b7003e6ad383f6032e14561c5fb201361f82a1ef47d42a3a84bac491c2dc97\", \"2556b98098b486194fee21a336711c6979428955455ef9e7d05066f614df4fa7\", \"76c0c171895ca7627d3df37e8dde28156741c3606823c59c8fd82d3f65ce656e\"],\"inventory\":[4.437601000521649, 0.004437615446086944, 7.205681699659724e-7, 7.205699292956648e-10],\"momentum\":[1.9423257529767104, -0.8324253227043267, 0.5549502151362025],\"energy\":[0.07125622937683733, 0.08601728342635824, 8.423293986358042e-12, -330.08158043082983, -8.447180285040882e-5],\"budget\":[4551181008.876745, 3.611013948380179e-7, 4.012237720422421e-7, 4.012237720422418e-8, 3.602840849829699e-7, 7.2220278967603636e-9, 3.602852578413578e-10, 17.880836985300913, 0.0, 0.08445246574750553, 5.784972014681418e-5, 1.1168318266495854e-5, -0.0017797154234086903, -1.6321701683261836e-8, 0.0, 36.93000195722208, 2.5219322076025657e-6, -1.08083063885274e-6, 7.205537611195371e-7]}\nHOLE {\"step\":3,\"hash\":\"c4027dd0c487eab7c81cc1d463ceb56da83799ce769fe981644cf141029f5a56\",\"state\":[0.002, 2.0000032556050093e-6, 0.0, 0.8906252099985961, 0.01562491000202495, 0.01562505999865003, 0.07000264879467302, -0.02999999999999343, 0.019999999999993273, 106.94365339422826, 3.271040775464545e-7, -3.3652201262717553e-7],\"sample\":[3.8152827290615276e-8, 0.0, 0.0, 0.0, 0.0, 0.0],\"last\":[0.0, 0.0, 0.0, 0.0, 0.0],\"total\":[0.002, 0.0, 0.0, 0.32916198714959866, -3.2916857042225784e-5]}\nBOX {\"step\":3,\"a\":0.0100003,\"stars\":4981,\"hash\":[\"aae248e1838a74fbb17fc037ae29058c5d942303e9a90feab0dc73b10dd080fa\", \"3fe06f391da3cbc60de131b6010674f9f01d1aef7f08fbe25cb849e7a33435e3\", \"745220f57f1090441babf3774ab7e67ae46ff838d09efca2f3c003dbe58b6329\", \"878bc5c0d09594dc99762fee7f2f183d366eb6ee176cb6cc48f58f6cc28e0f52\", \"7de70ed5712452ba0c7213574b620bacef98e068bb674a47467a47a5b545e856\"],\"inventory\":[4.4376006413214135, 0.004437622308808726, 1.0797683678100758e-6, 1.0797718809313427e-9],\"momentum\":[1.9423257529769742, -0.8324253227043371, 0.5549502151361819],\"energy\":[0.06945686264985172, 0.08601728352666832, 7.178072328994061e-12, -330.08158106677973, -8.447816258976447e-5],\"budget\":[4551203764.30462, 3.6109618690599666e-7, 4.0121798545110723e-7, 4.0121798545110755e-8, 3.5920019784403203e-7, 7.22192373811993e-9, 3.5920195163567104e-10, 18.07698281185387, 0.0, 0.08445124774417763, 5.621851546523255e-5, 1.1134476832192165e-5, -0.0017993667354085446, -1.6269089315289876e-8, 0.0, 36.929284697121794, 2.5143172107867985e-6, -1.0775682601064368e-6, 7.183788447670938e-7]}\nCOMPLETE mode=divided rank=0 size=4 pid=31\nCOMPLETE mode=divided rank=1 size=4 pid=32\nCOMPLETE mode=divided rank=2 size=4 pid=33\nCOMPLETE mode=divided rank=3 size=4 pid=34\nTIME 0 0.002 54 copies\nTIME 0 0.013 4 first waits\nTIME 0 1.156 4 first walks\nMEMORY 0 0.028 first walks\nTIME 0 0.032 3 gas\nMEMORY 0 0.027 gas\nTIME 0 0.020 3 gas mesh\nTIME 2 0.003 54 copies\nTIME 2 0.015 4 first waits\nTIME 2 1.155 4 first walks\nMEMORY 2 0.028 first walks\nTIME 2 0.032 3 gas\nMEMORY 2 0.027 gas\nTIME 2 0.019 3 gas mesh\nTIME 2 0.001 3 gas slips\nTIME 2 1.652 7 gravity\nMEMORY 2 0.028 gravity\nTIME 2 0.198 7 gravity energy\nMEMORY 2 0.028 gravity energy\nTIME 2 0.030 7 gravity mesh\nTIME 2 0.001 7 gravity messages\nTIME 2 0.032 7 mesh cells\nTIME 2 0.003 3 mesh copies\nTIME 2 0.013 7 mesh deposit\nTIME 2 0.000 7 mesh faces\nTIME 2 0.007 7 mesh fields\nTIME 2 0.009 7 mesh gather\nTIME 2 0.002 7 mesh import\nTIME 2 0.011 80 mesh messages\nTIME 2 0.001 14 mesh search\nTIME 2 0.008 7 mesh wait\nTIME 2 0.015 7 tree build\nTIME 2 0.011 11 tree import\nTIME 2 0.002 11 tree moments\nTIME 3 0.002 54 copies\nTIME 3 0.006 4 first waits\nTIME 3 1.163 4 first walks\nMEMORY 3 0.028 first walks\nTIME 3 0.032 3 gas\nMEMORY 3 0.027 gas\nTIME 3 0.019 3 gas mesh\nTIME 3 0.001 3 gas slips\nTIME 3 1.652 7 gravity\nMEMORY 3 0.028 gravity\nTIME 3 0.198 7 gravity energy\nMEMORY 3 0.029 gravity energy\nTIME 3 0.029 7 gravity mesh\nTIME 3 0.000 7 gravity messages\nTIME 3 0.040 7 mesh cells\nTIME 3 0.003 3 mesh copies\nTIME 3 0.013 7 mesh deposit\nTIME 3 0.000 7 mesh faces\nTIME 3 0.007 7 mesh fields\nTIME 3 0.009 7 mesh gather\nTIME 3 0.002 7 mesh import\nTIME 3 0.011 80 mesh messages\nTIME 3 0.001 14 mesh search\nTIME 3 0.001 7 mesh wait\nTIME 3 0.015 7 tree build\nTIME 3 0.011 11 tree import\nTIME 3 0.002 11 tree moments\nTIME 3 0.005 7 tree order\nTIME 3 0.001 3 tree wait\nTIME 3 0.426 3 tree walk\nMEMORY 3 0.027 tree walk\nTIME 3 0.000 6 volume sums\nTIME 0 0.001 3 gas slips\nTIME 0 1.652 7 gravity\nMEMORY 0 0.028 gravity\nTIME 0 0.198 7 gravity energy\nMEMORY 0 0.028 gravity energy\nTIME 0 0.029 7 gravity mesh\nTIME 0 0.000 7 gravity messages\nTIME 0 0.040 7 mesh cells\nTIME 0 0.003 3 mesh copies\nTIME 0 0.013 7 mesh deposit\nTIME 0 0.000 7 mesh faces\nTIME 0 0.007 7 mesh fields\nTIME 0 0.009 7 mesh gather\nTIME 0 0.002 7 mesh import\nTIME 0 0.011 80 mesh messages\nTIME 0 0.001 14 mesh search\nTIME 0 0.001 7 mesh wait\nTIME 0 0.015 7 tree build\nTIME 0 0.011 11 tree import\nTIME 0 0.002 11 tree moments\nTIME 0 0.005 7 tree order\nTIME 0 0.000 3 tree wait\nTIME 0 0.427 3 tree walk\nMEMORY 0 0.027 tree walk\nTIME 0 0.000 6 volume sums\nTIME 2 0.005 7 tree order\nTIME 2 0.008 3 tree wait\nTIME 2 0.419 3 tree walk\nMEMORY 2 0.027 tree walk\nTIME 2 0.000 6 volume sums\nTIME 1 0.003 54 copies\nTIME 1 0.008 4 first waits\nTIME 1 1.161 4 first walks\nMEMORY 1 0.028 first walks\nTIME 1 0.032 3 gas\nMEMORY 1 0.027 gas\nTIME 1 0.019 3 gas mesh\nTIME 1 0.001 3 gas slips\nTIME 1 1.652 7 gravity\nMEMORY 1 0.028 gravity\nTIME 1 0.198 7 gravity energy\nMEMORY 1 0.028 gravity energy\nTIME 1 0.030 7 gravity mesh\nTIME 1 0.001 7 gravity messages\nTIME 1 0.032 7 mesh cells\nTIME 1 0.003 3 mesh copies\nTIME 1 0.013 7 mesh deposit\nTIME 1 0.000 7 mesh faces\nTIME 1 0.007 7 mesh fields\nTIME 1 0.009 7 mesh gather\nTIME 1 0.002 7 mesh import\nTIME 1 0.011 80 mesh messages\nTIME 1 0.001 14 mesh search\nTIME 1 0.008 7 mesh wait\nTIME 1 0.015 7 tree build\nTIME 1 0.011 11 tree import\nTIME 1 0.002 11 tree moments\nTIME 1 0.005 7 tree order\nTIME 1 0.005 3 tree wait\nTIME 1 0.422 3 tree walk\nMEMORY 1 0.027 tree walk\nTIME 1 0.001 6 volume sums\nverified divided 4\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ],
+      "start": "Wed Dec 30 09:12:46 AM UTC 2026",
+      "threads": 1
+    },
+    {
+      "args": [
+        "timeout",
+        "900",
+        "python3",
+        "-B",
+        "case.py",
+        "4",
+        "guard"
+      ],
+      "command_sha256": "eebec06a8076a286f9427733a4942424d5c210451ab4a2275cc50a8506d2692f",
+      "cpu": 4,
+      "end": "Wed Dec 30 09:12:48 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "case.py": "90b85c27dd40145a485ce3f9474782efb876d09f535835fb19aa5405729f8dba",
+        "mpi.tar": "8a311d773305e02e310380531e8c11b4a420df5952b31dca7cfad22ee4933095",
+        "solver": "14005e13de82f0ba5e1b0375fa66c7b75ec704619ea9a3d2fc2970c251bcc8bd"
+      },
+      "memory": "4Gi",
+      "name": "om26-g3gv1ed0ba47guard4-box.1",
+      "output_sha256": "b31c5161a1c8afe78c55a724115b5bc0037c8e14758851fab511be3e0190a9d0",
+      "progress": "BOX {\"step\":0,\"a\":0.01,\"stars\":0,\"hash\":[\"3868eab46127bfb7936b2bc7033ccdb93eb73d2138cf236cb245d46fc4740b4c\", \"fc89c67be56182a95ab536d9e279ebfdb530bc3d45f1a0c095831fdc0d8ba7b4\", \"0000000000000000000000000000000000000000000000000000000000000000\", \"0000000000000000000000000000000000000000000000000000000000000000\", \"7dc003f3e21e61691f68e995c4d2c1f9690aec61f4e7fd9cbc8cb1b9ba54ff30\"],\"inventory\":[4.439601721089584, 0.004439601721089843, 0.0, 0.0],\"momentum\":[1.9423257529765283, -0.8324253227043268, 0.5549502151362572],\"energy\":[0.07482430777185411, 0.086017283346107, 0.0, -330.07313333503214, 0.0],\"budget\":[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]}\nHOLE {\"step\":1,\"hash\":\"bbc3fdcc07e22ba0bc1b4032dff6eaa6d6944cf52dc50c1cb30efc8a9eac3ec7\",\"state\":[0.002, 2.0000032556050093e-6, 0.0, 0.8906250699996373, 0.015624970000225, 0.01562501999985, 0.07000050994282998, -0.029999999999999978, 0.02, 106.94366961692619, 3.2769685627921306e-7, -3.358708675565959e-7],\"sample\":[1.2356313383892448e-8, 1.3975564613610545, 1.381161884758207e-21, 8113.716622414652, 0.0, 0.0],\"last\":[0.002, 0.0, 0.0, 0.32916198714959866, -3.2916857042225784e-5],\"total\":[0.002, 0.0, 0.0, 0.32916198714959866, -3.2916857042225784e-5]}\nBOX {\"step\":1,\"a\":0.0100001,\"stars\":1662,\"hash\":[\"beec3e990b000f78f031591fc1478e8eb1b5fc0834fce2a218ef2e32e4667503\", \"3f3132abd3cac8346ff2fee2ddaa8ce05f8eba59e9ba37c71f3617a977dc3174\", \"69f7fb5839ade25ade866cc3fad26aceda4884dd7972799a528964f8748719e3\", \"2dda418a52cb3c472b8aff85dd3083bc1bb5dad63794e64c754a7ef41b01a956\", \"86cb8ba3b326c0bc13e46cd4ea4e78676a949b8f59f77ca0f78c6870446ddb8e\"],\"inventory\":[4.4376013608056235, 0.00443760858434413, 3.602840849829594e-7, 3.602846714543121e-10],\"momentum\":[1.942325752976914, -0.8324253227043239, 0.5549502151362459],\"energy\":[0.0730359448007428, 0.08601728336617778, -4.951779022072758e-13, -330.08157979318867, -8.44654262615082e-5],\"budget\":[4551158253.177195, 3.6133974011760437e-7, 4.0148860013066837e-7, 4.014886001306661e-8, 3.6028408498296997e-7, 7.226794802352043e-9, 3.602846714543072e-10, 17.63855896957779, 0.0, 0.08450820866860284, 5.929591267464937e-5, 1.1168556855263686e-5, -0.001755446114077841, -8.44755105919362e-5, 0.0, 36.95456240723983, 2.5219596027375712e-6, -1.0808414465344472e-6, 7.205609643562914e-7]}\nHOLE {\"step\":2,\"hash\":\"a9f93ae623404fd6f162fd1b8f92c10d96c7c92a2a57cc428e9a419230419044\",\"state\":[0.002, 2.0000032556050093e-6, 0.0, 0.890625139999107, 0.015624940000899987, 0.015625039999400007, 0.07000157937146555, -0.029999999999996703, 0.01999999999999664, 106.94366163313254, 3.271745734548971e-7, -3.3640078541693525e-7],\"sample\":[2.5579736478935242e-8, 0.0, 0.0, 0.0, 0.0, 0.0],\"last\":[0.0, 0.0, 0.0, 0.0, 0.0],\"total\":[0.002, 0.0, 0.0, 0.32916198714959866, -3.2916857042225784e-5]}\nBOX {\"step\":2,\"a\":0.0100002,\"stars\":3324,\"hash\":[\"1ad489fd0f0ffad5b83e0ce428177fc8b558c712385a3743e6ce398254fdff7f\", \"364828236762a3bbe5973f6ef55dfae0ff49649c5270afb8d5c3ed997097d6be\", \"89b7003e6ad383f6032e14561c5fb201361f82a1ef47d42a3a84bac491c2dc97\", \"2556b98098b486194fee21a336711c6979428955455ef9e7d05066f614df4fa7\", \"76c0c171895ca7627d3df37e8dde28156741c3606823c59c8fd82d3f65ce656e\"],\"inventory\":[4.437601000521649, 0.004437615446086944, 7.205681699659724e-7, 7.205699292956648e-10],\"momentum\":[1.9423257529767104, -0.8324253227043267, 0.5549502151362025],\"energy\":[0.07125622937683733, 0.08601728342635824, 8.423293986358042e-12, -330.08158043082983, -8.447180285040882e-5],\"budget\":[4551181008.876745, 3.611013948380179e-7, 4.012237720422421e-7, 4.012237720422418e-8, 3.602840849829699e-7, 7.2220278967603636e-9, 3.602852578413578e-10, 17.880836985300913, 0.0, 0.08445246574750553, 5.784972014681418e-5, 1.1168318266495854e-5, -0.0017797154234086903, -1.6321701683261836e-8, 0.0, 36.93000195722208, 2.5219322076025657e-6, -1.08083063885274e-6, 7.205537611195371e-7]}\nHOLE {\"step\":3,\"hash\":\"c4027dd0c487eab7c81cc1d463ceb56da83799ce769fe981644cf141029f5a56\",\"state\":[0.002, 2.0000032556050093e-6, 0.0, 0.8906252099985961, 0.01562491000202495, 0.01562505999865003, 0.07000264879467302, -0.02999999999999343, 0.019999999999993273, 106.94365339422826, 3.271040775464545e-7, -3.3652201262717553e-7],\"sample\":[3.8152827290615276e-8, 0.0, 0.0, 0.0, 0.0, 0.0],\"last\":[0.0, 0.0, 0.0, 0.0, 0.0],\"total\":[0.002, 0.0, 0.0, 0.32916198714959866, -3.2916857042225784e-5]}\nBOX {\"step\":3,\"a\":0.0100003,\"stars\":4981,\"hash\":[\"aae248e1838a74fbb17fc037ae29058c5d942303e9a90feab0dc73b10dd080fa\", \"3fe06f391da3cbc60de131b6010674f9f01d1aef7f08fbe25cb849e7a33435e3\", \"745220f57f1090441babf3774ab7e67ae46ff838d09efca2f3c003dbe58b6329\", \"878bc5c0d09594dc99762fee7f2f183d366eb6ee176cb6cc48f58f6cc28e0f52\", \"7de70ed5712452ba0c7213574b620bacef98e068bb674a47467a47a5b545e856\"],\"inventory\":[4.4376006413214135, 0.004437622308808726, 1.0797683678100758e-6, 1.0797718809313427e-9],\"momentum\":[1.9423257529769742, -0.8324253227043371, 0.5549502151361819],\"energy\":[0.06945686264985172, 0.08601728352666832, 7.178072328994061e-12, -330.08158106677973, -8.447816258976447e-5],\"budget\":[4551203764.30462, 3.6109618690599666e-7, 4.0121798545110723e-7, 4.0121798545110755e-8, 3.5920019784403203e-7, 7.22192373811993e-9, 3.5920195163567104e-10, 18.07698281185387, 0.0, 0.08445124774417763, 5.621851546523255e-5, 1.1134476832192165e-5, -0.0017993667354085446, -1.6269089315289876e-8, 0.0, 36.929284697121794, 2.5143172107867985e-6, -1.0775682601064368e-6, 7.183788447670938e-7]}\nCOMPLETE mode=guard rank=0 size=4 pid=31\nCOMPLETE mode=guard rank=1 size=4 pid=32\nCOMPLETE mode=guard rank=2 size=4 pid=33\nCOMPLETE mode=guard rank=3 size=4 pid=34\nTIME 1 0.005 78 copies\nTIME 1 0.061 4 first waits\nMEMORY 1 0.028 first waits\nTIME 1 1.205 4 first walks\nMEMORY 1 0.028 first walks\nTIME 1 0.060 5 gas\nMEMORY 1 0.027 gas\nTIME 1 0.037 5 gas mesh\nTIME 1 0.002 5 gas slips\nTIME 1 2.141 9 gravity\nMEMORY 1 0.028 gravity\nTIME 1 0.268 9 gravity energy\nMEMORY 1 0.028 gravity energy\nTIME 1 0.043 9 gravity mesh\nTIME 1 0.001 9 gravity messages\nTIME 1 0.058 11 mesh cells\nTIME 1 0.005 5 mesh copies\nTIME 1 0.019 9 mesh deposit\nTIME 1 0.001 11 mesh faces\nTIME 1 0.011 9 mesh fields\nTIME 1 0.013 9 mesh gather\nTIME 1 0.003 11 mesh import\nTIME 1 0.015 105 mesh messages\nTIME 1 0.002 22 mesh search\nTIME 1 0.012 11 mesh wait\nTIME 1 0.025 9 tree build\nTIME 1 0.019 13 tree import\nTIME 2 0.006 78 copies\nTIME 2 0.066 4 first waits\nMEMORY 2 0.028 first waits\nTIME 2 1.202 4 first walks\nMEMORY 2 0.028 first walks\nTIME 2 0.060 5 gas\nMEMORY 2 0.027 gas\nTIME 2 0.037 5 gas mesh\nTIME 2 0.002 5 gas slips\nTIME 2 2.141 9 gravity\nMEMORY 2 0.028 gravity\nTIME 2 0.268 9 gravity energy\nMEMORY 2 0.028 gravity energy\nTIME 2 0.043 9 gravity mesh\nTIME 2 0.000 9 gravity messages\nTIME 2 0.052 11 mesh cells\nTIME 2 0.005 5 mesh copies\nTIME 2 0.019 9 mesh deposit\nTIME 2 0.001 11 mesh faces\nTIME 2 0.011 9 mesh fields\nTIME 2 0.013 9 mesh gather\nTIME 2 0.003 11 mesh import\nTIME 2 0.017 105 mesh messages\nTIME 2 0.002 22 mesh search\nTIME 2 0.018 11 mesh wait\nTIME 2 0.025 9 tree build\nTIME 2 0.019 13 tree import\nTIME 2 0.002 13 tree moments\nTIME 2 0.009 9 tree order\nTIME 2 0.075 5 tree wait\nMEMORY 2 0.027 tree wait\nTIME 1 0.002 13 tree moments\nTIME 1 0.012 9 tree order\nTIME 1 0.056 5 tree wait\nMEMORY 1 0.026 tree wait\nTIME 1 0.731 5 tree walk\nMEMORY 1 0.027 tree walk\nTIME 1 0.001 10 volume sums\nTIME 2 0.712 5 tree walk\nMEMORY 2 0.027 tree walk\nTIME 2 0.001 10 volume sums\nTIME 0 0.005 78 copies\nTIME 0 0.056 4 first waits\nMEMORY 0 0.031 first waits\nTIME 0 1.210 4 first walks\nMEMORY 0 0.031 first walks\nTIME 0 0.060 5 gas\nMEMORY 0 0.031 gas\nTIME 0 0.037 5 gas mesh\nTIME 0 0.001 5 gas slips\nTIME 0 2.141 9 gravity\nMEMORY 0 0.031 gravity\nTIME 0 0.268 9 gravity energy\nMEMORY 0 0.031 gravity energy\nTIME 0 0.043 9 gravity mesh\nTIME 0 0.000 9 gravity messages\nTIME 0 0.066 11 mesh cells\nTIME 0 0.005 5 mesh copies\nTIME 0 0.019 9 mesh deposit\nTIME 0 0.001 11 mesh faces\nTIME 0 0.011 9 mesh fields\nTIME 0 0.013 9 mesh gather\nTIME 0 0.003 11 mesh import\nTIME 0 0.017 105 mesh messages\nTIME 0 0.002 22 mesh search\nTIME 0 0.005 11 mesh wait\nTIME 0 0.025 9 tree build\nTIME 0 0.019 13 tree import\nTIME 0 0.002 13 tree moments\nTIME 0 0.013 9 tree order\nTIME 0 0.116 5 tree wait\nMEMORY 0 0.029 tree wait\nTIME 0 0.671 5 tree walk\nMEMORY 0 0.031 tree walk\nTIME 0 0.000 10 volume sums\nTIME 3 0.004 78 copies\nTIME 3 0.051 4 first waits\nMEMORY 3 0.029 first waits\nTIME 3 1.215 4 first walks\nMEMORY 3 0.029 first walks\nTIME 3 0.060 5 gas\nMEMORY 3 0.028 gas\nTIME 3 0.037 5 gas mesh\nTIME 3 0.002 5 gas slips\nTIME 3 2.141 9 gravity\nMEMORY 3 0.029 gravity\nTIME 3 0.268 9 gravity energy\nMEMORY 3 0.029 gravity energy\nTIME 3 0.043 9 gravity mesh\nTIME 3 0.000 9 gravity messages\nTIME 3 0.066 11 mesh cells\nTIME 3 0.006 5 mesh copies\nTIME 3 0.019 9 mesh deposit\nTIME 3 0.001 11 mesh faces\nTIME 3 0.011 9 mesh fields\nTIME 3 0.013 9 mesh gather\nTIME 3 0.003 11 mesh import\nTIME 3 0.016 105 mesh messages\nTIME 3 0.002 22 mesh search\nTIME 3 0.004 11 mesh wait\nTIME 3 0.025 9 tree build\nTIME 3 0.019 13 tree import\nTIME 3 0.002 13 tree moments\nTIME 3 0.010 9 tree order\nTIME 3 0.059 5 tree wait\nMEMORY 3 0.028 tree wait\nTIME 3 0.728 5 tree walk\nMEMORY 3 0.028 tree walk\nTIME 3 0.001 10 volume sums\nverified guard 4\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ],
+      "start": "Wed Dec 30 09:12:44 AM UTC 2026",
+      "threads": 1
+    },
+    {
+      "args": [
+        "timeout",
+        "420",
+        "./solver",
+        "--exact",
+        "bin_zero_repeats_active_k08_and_refused_depth_preserves_the_sink",
+        "--nocapture"
+      ],
+      "command_sha256": "0236c247f54b5f7b7c528ce27027d64fd7eaf7229d1a1c0103f35d83516a6315",
+      "cpu": 1,
+      "end": "Wed Dec 30 09:12:42 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "8e86d7c498719d19b32afa6ec924699d02227f3c3aa46bf56f7a5acc84defa73"
+      },
+      "memory": "3Gi",
+      "name": "om26-g3gv1ed0ba47holes-case0.1",
+      "output_sha256": "4032202fa230f0171860e60b2c701c820883ee9860e2b5348e155cbd82023220",
+      "progress": "\nrunning 1 test\ntest bin_zero_repeats_active_k08_and_refused_depth_preserves_the_sink ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.26s\n\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "3221225472"
+      ],
+      "start": "Wed Dec 30 09:12:42 AM UTC 2026",
+      "threads": 1
+    },
+    {
+      "args": [
+        "timeout",
+        "420",
+        "./solver",
+        "--exact",
+        "cosmic::returns::tests::one_bad_return_rejects_all_owners_before_the_sink_broadcast",
+        "--nocapture"
+      ],
+      "command_sha256": "2ced6b890e05fd3c36040e228e2e482b19af56b3e9e4c5f5912e8c5fdf1e9d01",
+      "cpu": 1,
+      "end": "Wed Dec 30 09:12:37 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "acc109077d338de36c7d9dfc490158d8c5d5b7c3cd7a7ee67b2f32edd5964ae5"
+      },
+      "memory": "3Gi",
+      "name": "om26-g3gv1ed0ba47unit-case0.1",
+      "output_sha256": "c6b81ffb604a24be00d4e1b9500631b0bd6831212f4f697c6edc9843c1222bab",
+      "progress": "\nrunning 1 test\ntest cosmic::returns::tests::one_bad_return_rejects_all_owners_before_the_sink_broadcast ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 93 filtered out; finished in 0.00s\n\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "3221225472"
+      ],
+      "start": "Wed Dec 30 09:12:37 AM UTC 2026",
+      "threads": 1
+    },
+    {
+      "args": [
+        "timeout",
+        "420",
+        "./solver",
+        "--exact",
+        "cosmic::returns::tests::empty_owner_accepts_only_empty_force_rows",
+        "--nocapture"
+      ],
+      "command_sha256": "9f70a5efbd2cbe44df5ee9c75839b35c6deefa94c2a8c87962e8f5894098ce2c",
+      "cpu": 1,
+      "end": "Wed Dec 30 09:12:40 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "acc109077d338de36c7d9dfc490158d8c5d5b7c3cd7a7ee67b2f32edd5964ae5"
+      },
+      "memory": "3Gi",
+      "name": "om26-g3gv1ed0ba47unit-case1.1",
+      "output_sha256": "c7f6e35f6bc59ab688e41a0d53bdf9d14748f097f67ce4e150d19afbd90ef418",
+      "progress": "\nrunning 1 test\ntest cosmic::returns::tests::empty_owner_accepts_only_empty_force_rows ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 93 filtered out; finished in 0.00s\n\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "3221225472"
+      ],
+      "start": "Wed Dec 30 09:12:39 AM UTC 2026",
+      "threads": 1
+    }
+  ]
+}
