@@ -26,18 +26,29 @@ pub(super) fn record<const N: usize>(gas: &Gas, packets: &[[f64; N]]) {
         assert_eq!(packets.len(), gas.mesh.faces.len());
         for (face, row) in gas.mesh.faces.iter().zip(packets) {
             let (left, right) = (face.left as usize, face.right as usize);
-            let key = (gas.name(left), gas.name(right), face.offset.map(f64::to_bits), N);
+            let key = (
+                gas.name(left),
+                gas.name(right),
+                face.offset.map(f64::to_bits),
+                N,
+            );
             // The first three entries of a stress packet are B, not fluxes.
             // Stress is per area. Seepage and energy include area already.
             let flux: Vec<_> = match N {
-                9 => row[3..6].iter().map(|x| x * face.area)
-                    .chain(row[6..].iter().copied()).collect(),
+                9 => row[3..6]
+                    .iter()
+                    .map(|x| x * face.area)
+                    .chain(row[6..].iter().copied())
+                    .collect(),
                 1 => row.to_vec(),
                 _ => panic!("unrecognised face packet"),
             };
             for (cell, minus) in [(left, true), (right, false)] {
                 if gas.own().contains(&cell) {
-                    let signed = flux.iter().map(|&x| if minus { -x } else { x }.to_bits()).collect();
+                    let signed = flux
+                        .iter()
+                        .map(|&x| if minus { -x } else { x }.to_bits())
+                        .collect();
                     assert!(legs.insert((key, minus), signed).is_none());
                 }
             }
@@ -58,9 +69,17 @@ fn capture(mut gas: Gas) -> Legs {
         assert_eq!(count.into_inner(), usize::from(gas.own().contains(&left)));
         assert_eq!(out, [gas.name(left) as f64]);
     }
-    let mut field = Carried::new(&gas, |[x,y,z]| {
-        [0.001*(TAU*z).cos(),0.002*(TAU*x).sin(),0.003*(TAU*y).cos()]
-    }).with_mean(&gas, [0.,0.,0.001]).unwrap().damped(&gas).unwrap();
+    let mut field = Carried::new(&gas, |[x, y, z]| {
+        [
+            0.001 * (TAU * z).cos(),
+            0.002 * (TAU * x).sin(),
+            0.003 * (TAU * y).cos(),
+        ]
+    })
+    .with_mean(&gas, [0., 0., 0.001])
+    .unwrap()
+    .damped(&gas)
+    .unwrap();
     let fits = field.fits(&gas).unwrap();
     AUDIT.set(Some(BTreeMap::new()));
     let pushes = field.pushes(&gas, &fits);
@@ -74,15 +93,26 @@ fn capture(mut gas: Gas) -> Legs {
 
 #[test]
 fn shared_stress_seepage_and_energy_are_one_pair_per_face() {
-    let sites = (0..4096).map(|i| {
-        [i%16, i/16%16, i/256].map(|j| (j as f64 + 0.25)/16.)
-    }).collect();
-    let gas = Gas::new(Domain::cube(1.,true), 5./3., Motion::Angled, sites,
-        |[x,y,z]| Primitive {
-            density: 0.16, pressure: 0.02,
-            velocity: [0.02*(TAU*y).sin(),0.012*(TAU*z).cos(),0.01*(TAU*x).sin()],
-            tracers: [0.;TRACERS],
-        }).unwrap();
+    let sites = (0..4096)
+        .map(|i| [i % 16, i / 16 % 16, i / 256].map(|j| (j as f64 + 0.25) / 16.))
+        .collect();
+    let gas = Gas::new(
+        Domain::cube(1., true),
+        5. / 3.,
+        Motion::Angled,
+        sites,
+        |[x, y, z]| Primitive {
+            density: 0.16,
+            pressure: 0.02,
+            velocity: [
+                0.02 * (TAU * y).sin(),
+                0.012 * (TAU * z).cos(),
+                0.01 * (TAU * x).sin(),
+            ],
+            tracers: [0.; TRACERS],
+        },
+    )
+    .unwrap();
     let expected = capture(gas.clone());
     assert_eq!(expected.len(), 4 * gas.mesh.faces.len());
     for ranks in 1..=3 {
@@ -98,14 +128,18 @@ fn shared_stress_seepage_and_energy_are_one_pair_per_face() {
         let mut shared = [0; 2];
         let mut active = [0; 3];
         for (&(key, minus), row) in &expected {
-            if !minus { continue; }
+            if !minus {
+                continue;
+            }
             let other = &expected[&(key, false)];
             for (&left, &right) in row.iter().zip(other) {
                 let x = f64::from_bits(left);
                 assert!(x.is_finite());
                 assert_eq!((-x).to_bits(), right);
             }
-            if owners[&(key, true)] == owners[&(key, false)] { continue; }
+            if owners[&(key, true)] == owners[&(key, false)] {
+                continue;
+            }
             shared[usize::from(key.3 == 1)] += 1;
             for (index, group) in row.chunks(3).enumerate() {
                 if group.iter().any(|&x| f64::from_bits(x) != 0.) {
@@ -115,7 +149,13 @@ fn shared_stress_seepage_and_energy_are_one_pair_per_face() {
         }
         assert_eq!(shared[0], shared[1]);
         assert_eq!(shared[0] == 0, ranks == 1);
-        if ranks > 1 { assert!(active.iter().all(|&count| count > 0)); }
-        println!("FACES ranks={ranks} total={} shared={} active={active:?}", gas.mesh.faces.len(), shared[0]);
+        if ranks > 1 {
+            assert!(active.iter().all(|&count| count > 0));
+        }
+        println!(
+            "FACES ranks={ranks} total={} shared={} active={active:?}",
+            gas.mesh.faces.len(),
+            shared[0]
+        );
     }
 }
