@@ -46,6 +46,7 @@ impl Universe {
             && self.gas.count() > 0
             && self.gas.domain.shear == Default::default()
             && self.steps == 0
+            && self.carried.is_none()
             && self.sources.is_none()
             && self.adapts().is_ok_and(|adapts| !adapts);
         if !agree(ready) {

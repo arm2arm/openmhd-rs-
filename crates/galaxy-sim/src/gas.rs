@@ -213,7 +213,7 @@ impl Columns {
 }
 
 /// The gas and its mesh.
-#[cfg_attr(test, derive(Clone))]
+#[derive(Clone)]
 pub struct Gas {
     pub domain: Domain,
     pub gamma: f64,

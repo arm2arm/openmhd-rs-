@@ -9,10 +9,11 @@
 //! potential, with the Alfvén speed s there. In a smooth field the fits agree nearly, and little
 //! happens. The energy goes the way of [`super::heat`] and warms the gas.
 
-use super::{Carried, Fits, turn};
+use super::{Carried, Fits};
 use crate::{
     gas::Gas,
     vector::{Vec3, add, dot, scale, shift, sub},
+    voronoi::Face,
 };
 use rayon::prelude::*;
 
@@ -52,7 +53,8 @@ impl Carried {
             growth: 0.0,
             ratio: 0.0,
         };
-        (0..gas.len())
+        let mut signs = gas
+            .own()
             .into_par_iter()
             .filter_map(|cell| {
                 let b = fits[cell].as_ref()?.field([0.0; 3]);
@@ -66,7 +68,10 @@ impl Carried {
             .reduce(none, |a, b| Signs {
                 growth: a.growth.max(b.growth),
                 ratio: a.ratio.max(b.ratio),
-            })
+            });
+        signs.ratio = gas.most(signs.ratio);
+        signs.growth = gas.most(signs.growth);
+        signs
     }
 
     /// Adds the growth during a step. A careful run stops before it can matter.
@@ -85,22 +90,19 @@ impl Carried {
         Ok(())
     }
 
-    /// Adds the momentum that damping moves through each face to `stress`. Returns the change of
-    /// the potential of every cell in a unit of time.
-    pub(super) fn damp(
-        &self,
+    /// Apply the original face damping to an oriented stress. Return the flux
+    /// of potential from the left cell to the right cell.
+    pub(super) fn damp_face(
         gas: &Gas,
         fits: &Fits,
-        field: &[Vec3],
-        stress: &mut [Vec3],
-    ) -> Vec<Vec3> {
-        if !self.damped {
-            return Vec::new();
+        turns: &[[Vec3; 3]],
+        face: &Face,
+        b: Vec3,
+        stress: &mut Vec3,
+    ) -> Vec3 {
+        if b == [0.0; 3] {
+            return [0.0; 3];
         }
-        let cells = || (0..gas.len()).into_par_iter();
-        let still = [[0.0; 3]; 3];
-        let turns = cells().map(|i| fits[i].as_ref().map_or(still, |_| turn(gas, i)));
-        let turns: Vec<_> = turns.collect();
         let density = |cell: usize| gas.cells[cell].mass / gas.mesh.shapes[cell].volume;
         // Velocity and potential at a face, seen from one side.
         let at = |cell: usize, from_site: Vec3| {
@@ -109,32 +111,13 @@ impl Carried {
             let a = fits[cell].as_ref().map_or([0.0; 3], |fit| fit.raw(offset));
             (add(gas.cells[cell].velocity(), turned), a)
         };
-        let faces = gas.mesh.faces.par_iter().zip(field).zip(stress);
-        let across: Vec<Vec3> = faces
-            .map(|((face, b), stress)| {
-                // There is no field at a wall.
-                if *b == [0.0; 3] {
-                    return [0.0; 3];
-                }
-                let (left, right) = (face.left as usize, face.right as usize);
-                let density = 0.5 * (density(left) + density(right));
-                let half = 0.5 * (dot(*b, *b) / density).sqrt();
-                let (v, a) = at(left, face.from_left);
-                let (w, c) = at(right, sub(face.from_left, face.offset));
-                *stress = shift(*stress, half * density, sub(v, w));
-                scale(SEEP * half * face.area, sub(a, c))
-            })
-            .collect();
-        cells()
-            .map(|cell| {
-                let faces = gas.mesh.faces_of(cell).iter();
-                let sum = faces.fold([0.0; 3], |sum, &index| {
-                    let left = gas.mesh.faces[index as usize].left as usize == cell;
-                    shift(sum, if left { -1.0 } else { 1.0 }, across[index as usize])
-                });
-                scale(1.0 / gas.mesh.shapes[cell].volume, sum)
-            })
-            .collect()
+        let (left, right) = (face.left as usize, face.right as usize);
+        let density = 0.5 * (density(left) + density(right));
+        let half = 0.5 * (dot(b, b) / density).sqrt();
+        let (v, a) = at(left, face.from_left);
+        let (w, c) = at(right, sub(face.from_left, face.offset));
+        *stress = shift(*stress, half * density, sub(v, w));
+        scale(SEEP * half * face.area, sub(a, c))
     }
 }
 

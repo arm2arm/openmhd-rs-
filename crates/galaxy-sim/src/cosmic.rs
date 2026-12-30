@@ -37,6 +37,7 @@ use std::num::NonZeroUsize;
 
 mod adapt;
 mod block_clock;
+mod field;
 mod order;
 mod particle_clock;
 pub use particle_clock::{GravityClock, ParticleStepReport};
@@ -193,6 +194,7 @@ pub struct Energy {
 }
 
 /// All matter of the box.
+#[derive(Clone)]
 pub struct Universe {
     pub background: FlatLambdaCdm,
     pub accuracy: Accuracy,
@@ -201,6 +203,8 @@ pub struct Universe {
     sources: Option<Box<StellarSources>>,
     /// A magnetic field in the units of this module, see [`Universe::carry`].
     carried: Option<Carried>,
+    /// Persistent labels of the owned magnetic gas rows, in the current curve order.
+    field_ids: Option<Vec<u32>>,
     /// Scale factor.
     pub a: f64,
     pub steps: u64,
@@ -321,6 +325,7 @@ impl Universe {
             dark,
             sources,
             carried: None,
+            field_ids: None,
             a,
             steps: 0,
             repeated: 0,
@@ -887,6 +892,7 @@ impl Universe {
                 f64::from(self.black_hole().is_some()),
                 self.lightest,
                 self.heaviest,
+                f64::from(self.field_ids.is_some()),
             ],
         )
     }
@@ -900,6 +906,18 @@ impl Universe {
         }
         if self.sources.is_some() {
             return self.step_with_sources(end);
+        }
+        if self.field_ids.is_some() {
+            if !(end > self.a && end <= 1.0) || self.steps == u64::MAX || self.adapts()? {
+                return Err(CosmicError::Setup("unsupported divided magnetic step"));
+            }
+            // Only the local rows and their neighbours are private to the trial.
+            // A stability rejection or failed closing gravity solve discards them all.
+            let mut trial = self.clone();
+            trial.advance(end)?;
+            trial.gas.refresh();
+            *self = trial;
+            return Ok(());
         }
         self.advance(end).map(|_| ())
     }
@@ -1000,8 +1018,10 @@ impl Universe {
     /// The fits of the magnetic field and, if it acts on the gas, its force.
     fn magnetic(&self) -> Result<(Fits, Option<Pushes>), CosmicError> {
         let field = self.carried.as_ref().ok_or(CosmicError::Field("none"))?;
-        let fits = field.fits(&self.gas).map_err(CosmicError::Field)?;
-        let pushes = field.force.then(|| field.pushes(&self.gas, &fits));
+        let fits = noted("field fits", || field.fits(&self.gas)).map_err(CosmicError::Field)?;
+        let pushes = field
+            .force
+            .then(|| noted("field forces", || field.pushes(&self.gas, &fits)));
         Ok((fits, pushes))
     }
 
@@ -1014,6 +1034,7 @@ impl Universe {
         let scale_at = |left: f64| (ends[1] + left / whole * (ends[0] - ends[1])).powi(-2);
         let mut known = None;
         while left > 0.0 {
+            self.gas.refresh();
             let mut prepared = self.gas.prepare();
             let (fits, pushes) = match known.take() {
                 Some(known) => known,
@@ -1029,8 +1050,14 @@ impl Universe {
             let field = self.carried.as_mut().ok_or(CosmicError::Field("none"))?;
             let gas = &mut self.gas;
             let (mut rest, mut work) = (None, Vec::new());
+            let old_start = gas.own().start;
+            // A failed moving trial may have already widened the halo.
+            let saved = gas.part().is_some().then(|| gas.clone());
+            let old_work = field.work;
             if let Some(pushes) = &pushes {
-                rest = Some((gas.cells.clone(), field.work));
+                if saved.is_none() {
+                    rest = Some(gas.cells.clone());
+                }
                 work = field.push(gas, &pushes.forces, 0.5 * ds);
                 prepared = gas.prepare();
             }
@@ -1046,10 +1073,12 @@ impl Universe {
             let moved = match gas.step(&prepared, ds) {
                 Ok(moved) => moved,
                 Err(error) => {
-                    if let Some((cells, work)) = rest {
+                    if let Some(saved) = saved {
+                        *gas = saved;
+                    } else if let Some(cells) = rest {
                         gas.cells = cells;
-                        field.work = work;
                     }
+                    field.work = old_work;
                     self.repeated += 1;
                     part *= 0.5;
                     if part < 1e-6 {
@@ -1058,9 +1087,15 @@ impl Universe {
                     continue;
                 }
             };
-            gas.cells
+            let own = gas.own();
+            if gas.part().is_some() && field.heat.is_some() {
+                change = gas
+                    .rows(|i| [change[old_start + (i - own.start)]])
+                    .into_flattened();
+            }
+            gas.cells[own.clone()]
                 .par_iter_mut()
-                .zip(&moved.lags)
+                .zip(&moved.lags[own])
                 .zip(&self.pull)
                 .for_each(|((cell, lag), g)| {
                     cell.tracers[OWED] += strength * dot(*lag, *g);
