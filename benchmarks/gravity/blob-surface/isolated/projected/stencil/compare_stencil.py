@@ -15,7 +15,10 @@ LIVE = PROJECTED / "opening/live"
 BASE = PROJECTED.parent.parent
 SOURCE = "24ceab22a93a8c8a77576167753e3526eeda0090"
 DRIVER = "0d3f2a76eade9fc35a7e1c8ec48635a27f5aa771"
-MANIFEST = {8: "0ce2e5f94e2e58ed0df70c6e8be91a4655844509d6e2939074095604137f024c"}
+MANIFEST = {
+    8: "0ce2e5f94e2e58ed0df70c6e8be91a4655844509d6e2939074095604137f024c",
+    16: "30f2a4493f57a65bb70d008d65b3d346ad03988089bd527f1153f8684d1197f2",
+}
 
 
 def inputs():
@@ -170,8 +173,12 @@ def review(last):
                 a, b = [cases[f"{mode}-{s}-{spin}-{n}"] for s in contrast.FIELDS]
                 fields[f"{mode}-{spin}-{n}"] = contrast.paired(a, b)
         passed = all(r["passed"] for r in reflection.values())
+        report = dict(passed=passed, cases=cases, reflection=reflection, guide_minus_zero=fields)
         if not passed or n == last:
-            return dict(passed=passed, cases=cases, reflection=reflection, guide_minus_zero=fields)
+            return report
+        coarse = gzip.decompress((HERE / "coarse.json.gz").read_bytes())
+        packet(read(HERE / "coarse.json"), coarse, "1Gi")
+        require(json.loads(coarse) == report, "coarse gate")
 
 
 if __name__ == "__main__":
