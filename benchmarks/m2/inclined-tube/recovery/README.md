@@ -94,11 +94,11 @@ The diagnostic fields never fed back into a subsequent step.
 
 Energy changed mostly at the faces. For Local the targets accounted
 for −2.577281 percentage points and recovery for −0.000374. The
-corresponding Global changes were −2.577297 and −0.000374. A useful
-next check is to repeat Local at N = 32 against the existing Drift
-and Jump controls, keeping the translation error visible. This
-short experiment covers one grid, one orientation and prescribed
-gas histories. Production methods and limits are unchanged.
+corresponding Global changes were −2.577297 and −0.000374. The
+[N = 32 follow-up](local-32/README.md) reached the printed energy
+stroke and missed the axial stroke. Its translation error was
+3.78 times Drift’s. Both experiments cover one orientation and
+prescribed gas histories. Production methods and limits are unchanged.
 
 ## Independent checks
 

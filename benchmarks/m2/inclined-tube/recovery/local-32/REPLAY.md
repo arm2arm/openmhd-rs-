@@ -63,3 +63,13 @@ CPUs and Rayon threads with 16 GiB for the trajectory, one CPU
 and 3 GiB per control or reduction. Set test harness, BLAS, OpenMP
 and MKL threads to one. The outputs are diagnostics only. A
 failed evolution requires a fresh run from the initial state.
+
+## Regenerate the plot
+
+The [plot script](plot.py) reads the stored N = 16 and N = 32 JSON
+reports. Use Python 3 and Matplotlib 3.9.4 from the repository root.
+
+```sh
+mkdir -p results
+python3 -B benchmarks/m2/inclined-tube/recovery/local-32/plot.py results/local.png
+```

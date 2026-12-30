@@ -136,3 +136,10 @@ directions from the field alone. Each reduced the energy and axial
 discrepancies against Drift and reached the printed axial stroke.
 Energy retention of 97.4223% exceeded the printed 96.7453%. The
 mean vector error against the translated seed rose by a factor of 3.2.
+
+The [N = 32 Local check](recovery/local-32/README.md) reduced both
+absolute gaps relative to Drift and Jump. Retained magnetic energy
+of 98.3988% entered the printed stroke. The axial ratio of 0.000695
+fell below the printed 0.001117. On refinement Local's axial ratio
+fell and the published estimate rose. Translation error was 3.78
+times Drift's. Neither grid matched both printed strokes.
