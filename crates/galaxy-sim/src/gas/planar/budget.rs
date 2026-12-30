@@ -15,7 +15,7 @@ pub(super) mod clock;
 type Q = [f64; 5];
 pub(super) type Terms = [f64; 7];
 
-fn row(q: Conserved) -> Q {
+pub(super) fn row(q: Conserved) -> Q {
     [
         q.mass,
         q.momentum[0],
@@ -25,7 +25,7 @@ fn row(q: Conserved) -> Q {
     ]
 }
 
-fn composition(up: [f64; 3], r: RefState) -> Q {
+pub(super) fn composition(up: [f64; 3], r: RefState) -> Q {
     let [l, d, b] = up;
     [
         l + r.rho * d + b,

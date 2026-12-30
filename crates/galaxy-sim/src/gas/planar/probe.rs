@@ -58,7 +58,7 @@ pub(super) fn check(gas: &Gas, stage: &Stage<'_>, sections: &[Sections; 2], tria
         trial.count
     );
     assert!(mass.abs() <= 1e-10 && impulse <= 1e-10 && energy.abs() <= 1e-10);
-    if trial.count == 0 && !trial.feed && trial.tracker.is_some() {
+    if trial.count == 0 && !trial.integrals && !trial.feed && trial.tracker.is_some() {
         // Read-only prediction for comparison with the first live update.
         let delta = motion::corrections(gas, stage, sections, trial);
         for &(i, label) in &trial.ids {
