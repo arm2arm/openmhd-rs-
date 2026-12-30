@@ -10,6 +10,8 @@ pub(super) enum Grid {
     Planes,
     FixedCompact,
     PlanesCompact,
+    FixedProduct,
+    PlanesProduct,
 }
 
 impl Grid {
@@ -19,6 +21,8 @@ impl Grid {
             Some((flag, rest)) if flag == "--planes" => (Self::Planes, rest),
             Some((flag, rest)) if flag == "--fixed-compact" => (Self::FixedCompact, rest),
             Some((flag, rest)) if flag == "--planes-compact" => (Self::PlanesCompact, rest),
+            Some((flag, rest)) if flag == "--fixed-product" => (Self::FixedProduct, rest),
+            Some((flag, rest)) if flag == "--planes-product" => (Self::PlanesProduct, rest),
             _ => (Self::Original, args),
         };
         Ok((grid, Case::parse(rest)?))
@@ -31,11 +35,15 @@ impl Grid {
             Self::FixedCompact | Self::PlanesCompact => {
                 FaceReconstruction3::CompactCellAveragesHlld
             }
+            Self::FixedProduct | Self::PlanesProduct => FaceReconstruction3::ProductHlld,
         }
     }
 
     pub fn moving(self) -> bool {
-        matches!(self, Self::Planes | Self::PlanesCompact)
+        matches!(
+            self,
+            Self::Planes | Self::PlanesCompact | Self::PlanesProduct
+        )
     }
 
     pub fn header(self, case: Case) -> &'static str {
@@ -46,6 +54,8 @@ impl Grid {
             Self::Planes => "EXPANDING_PLANES_V1",
             Self::FixedCompact => "EXPANDING_FIXED_COMPACT_V1",
             Self::PlanesCompact => "EXPANDING_PLANES_COMPACT_V1",
+            Self::FixedProduct => "EXPANDING_FIXED_PRODUCT_V1",
+            Self::PlanesProduct => "EXPANDING_PLANES_PRODUCT_V1",
         }
     }
 
@@ -56,6 +66,8 @@ impl Grid {
             Self::Planes => "c2-expanding-planes-v1",
             Self::FixedCompact => "c2-expanding-fixed-compact-v1",
             Self::PlanesCompact => "c2-expanding-planes-compact-v1",
+            Self::FixedProduct => "c2-expanding-fixed-product-v1",
+            Self::PlanesProduct => "c2-expanding-planes-product-v1",
         }
     }
 

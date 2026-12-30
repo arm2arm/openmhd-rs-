@@ -248,6 +248,11 @@ fn compact_motion_and_restart() -> Result<()> {
     moving_restart(Grid::PlanesCompact)
 }
 
+#[test]
+fn product_motion_and_restart() -> Result<()> {
+    moving_restart(Grid::PlanesProduct)
+}
+
 fn moving_restart(grid: Grid) -> Result<()> {
     let case = parse("warm-guide 8 32")?;
     let mesh = ParticleMesh::gaussian_split_tsc(case.pm(), 1., EPS)?
@@ -269,6 +274,8 @@ fn moving_restart(grid: Grid) -> Result<()> {
         Grid::FixedCompact,
         Grid::Planes,
         Grid::PlanesCompact,
+        Grid::FixedProduct,
+        Grid::PlanesProduct,
     ] {
         if grid != other {
             assert!(State::restore(case, other, &bytes).is_err());
@@ -284,14 +291,29 @@ fn moving_restart(grid: Grid) -> Result<()> {
 
 #[test]
 fn compact_catalogue_and_geometry() -> Result<()> {
+    compare_geometry(
+        ["--fixed-compact", "--planes-compact"],
+        FaceReconstruction3::CompactCellAveragesHlld,
+    )
+}
+
+#[test]
+fn product_catalogue_and_geometry() -> Result<()> {
+    compare_geometry(
+        ["--fixed-product", "--planes-product"],
+        FaceReconstruction3::ProductHlld,
+    )
+}
+
+fn compare_geometry(flags: [&str; 2], face: FaceReconstruction3) -> Result<()> {
     let case = parse("warm-zero 8 32")?;
     let linear = State::initial(case, Grid::FixedLinear)?;
-    for (flag, moving) in [("--fixed-compact", false), ("--planes-compact", true)] {
+    for (flag, moving) in flags.into_iter().zip([false, true]) {
         let args = [flag, "warm-zero", "8", "32"].map(str::to_string);
         let (grid, parsed) = Grid::parse(&args)?;
         assert_eq!(parsed, case);
         assert_eq!(grid.moving(), moving);
-        assert_eq!(grid.face(), FaceReconstruction3::CompactCellAveragesHlld);
+        assert_eq!(grid.face(), face);
         let mut state = State::initial(case, grid)?;
         assert_eq!(linear.catalogue()?, state.catalogue()?);
         assert_eq!(linear.gas.field(), state.gas.field());
