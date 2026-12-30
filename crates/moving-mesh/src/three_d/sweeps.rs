@@ -4,6 +4,7 @@ mod distributed;
 mod exact;
 mod lattice;
 mod local;
+mod owned;
 mod rows;
 mod sparse;
 use super::moments::Sum;
@@ -17,6 +18,7 @@ use mhd_parallel::{
     partition::Partition,
     peers::{self, Peers},
 };
+pub use owned::SweepStats3;
 use std::collections::BTreeMap;
 use std::ops::Range;
 
@@ -97,6 +99,9 @@ pub struct ComponentSweep3 {
 
 #[derive(Clone, Debug)]
 pub struct SharedSweeps3 {
+    /// Present only on the opt-in owner-row solve. The legacy state
+    /// catalogue and output scatter are still replicated.
+    pub owned_stats: Option<SweepStats3>,
     pub start_epoch: GeometryEpoch3,
     pub end_epoch: GeometryEpoch3,
     predictor: bool,
@@ -870,6 +875,24 @@ impl SharedSweeps3 {
             }
             Ok(())
         });
+        if !condition && let (Some(own), Some(peers)) = (&own, &peers) {
+            let enabled = std::env::var_os("OPENMHD_OWNED_SWEEPS").is_some_and(|s| s == "1");
+            let mut modes = [f64::from(enabled), f64::from(!enabled)];
+            peers.most(&mut modes).map_err(SweepError3::Distribution)?;
+            if modes == [1., 1.] {
+                return Err(SweepError3::Distribution("inconsistent sweep modes".into()));
+            }
+            if enabled {
+                return owned::near::balance(
+                    peers.clone(),
+                    own.clone(),
+                    start,
+                    end,
+                    new.is_none(),
+                    union,
+                );
+            }
+        }
         let cells = Cells::new(start, end);
         let index: BTreeMap<_, _> = cells
             .owners
@@ -936,6 +959,7 @@ impl SharedSweeps3 {
         let endpoint_faces = faces.iter().map(|f| f.sources).collect();
         let faces = faces.into_iter().map(|f| (f.key, f.sweep)).collect();
         Ok(Self {
+            owned_stats: None,
             start_epoch: start.epoch(),
             end_epoch: end.epoch(),
             predictor: new.is_none(),
