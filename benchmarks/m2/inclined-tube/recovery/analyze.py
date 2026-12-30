@@ -46,11 +46,12 @@ def compare(states, printed):
     return table
 
 
-def read_log(log, stages):
+def read_log(log, stages, side=16):
     lines = log.splitlines()
     require(len(lines) == len(stages)+1, "recovery count")
     tag, n, null, cutoff, screen = lines[0].split()
-    require(tag == "FROZEN_CURL_1" and int(n) == 16 and 0 < int(null) < 8192 and
+    require(tag == "FROZEN_CURL_1" and int(n) == side and side in (16, 32) and
+            0 < int(null) < 2*side**3 and
             all(0 < float(x) < math.inf for x in (cutoff, screen)), "symbol header")
     info = dict(null_modes=int(null), cutoff=float(cutoff), screen_over_volume=float(screen))
     fields, errors, digests = [], [], []
@@ -96,15 +97,15 @@ def ledger(frames, seed, fields):
     return result
 
 
-def audit(folder, seed, frames):
+def audit(folder, seed, frames, side=16):
     def data(name):
         return lzma.decompress((folder/name).read_bytes())
-    cells = frozen.stage_records(data("stages.txt.xz").decode(), 64)
-    faces = flux_rows(data("flux.txt.xz").decode(), 128)
+    cells = frozen.stage_records(data("stages.txt.xz").decode(), 4*side)
+    faces = flux_rows(data("flux.txt.xz").decode(), 8*side)
     accepted = [(v[3:6], v[6:9], x[6:9]) for (_, j, x), (_, v) in zip(cells, faces) if j == 1]
     packed = (folder/"recovery.txt.xz").read_bytes()
-    record, fields = read_log(lzma.decompress(packed).decode(), accepted)
-    buf = data("pairs.bin.xz")[-208*8192:]
+    record, fields = read_log(lzma.decompress(packed).decode(), accepted, side)
+    buf = data("pairs.bin.xz")[-208*2*side**3:]
     field = b"".join(v for v, in struct.iter_unpack("<160x24s24x", buf))
     require(sha(field) == record["last"][2], "accepted field archive")
     record["changes"] = ledger(frames, seed, fields)
