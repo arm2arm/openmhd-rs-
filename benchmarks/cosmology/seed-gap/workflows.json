@@ -1,0 +1,100 @@
+{
+  "protocol": "27fec35fa1c9822280d577897f2fe992760609e5",
+  "source": "3b82cb88c1fc29a8b950a43761cd403c3e493454",
+  "observer": "02a2035fbe6e6a7fd1f1a17493161f603edbca5e",
+  "build": {
+    "rustc": "1.101.0 (4fe83d837 2026-12-22)",
+    "target": "x86_64-unknown-linux-gnu",
+    "linker": "zig cc 0.14.1 -target x86_64-linux-gnu.2.28",
+    "profile": "release",
+    "lto": "off",
+    "codegen_units": 16,
+    "locked": true,
+    "offline": true
+  },
+  "artifacts": {
+    "mpich-5.0.3-py3-none-manylinux_2_28_x86_64.whl": "6d92a4fc3783b23b661edb0237da274bf7818287c81cde6a24184113d6278b1c",
+    "mpi.tar": "8a311d773305e02e310380531e8c11b4a420df5952b31dca7cfad22ee4933095",
+    "cosmic-stars-mpi": "13615542213deae3d92625ac2fab00d91372f3ad5aaaf5ff89d929706541db84",
+    "case.py": "a8811f91477d8dace34067d352a53427726e84ce8af2e8fb1f2eaeb78a6c922d",
+    "audit.py": "727c4af1fe0360574013d24861eabccc882f157c311968ba117a079bf5dde59c",
+    "stage.py": "ef7f40574c3e53d80037ad3391f5b0863b216840a5bad80fe5b7c8d54c8a8cf9",
+    "PROTOCOL.md": "137fb543c167597faf7a867682f6e2dac47071cb3e19f237c2c976c715dbbbe0",
+    "probe.rs": "68c8343d49b9b7e6090cadd8021e9254fd9b2585f180e85ad7ddf2c32a852122",
+    "Cargo.lock": "b2a6b6733605fb8fa117a41949cd397f9d27bdb8976ec2dc502b88f927d663fe",
+    "apps/openmhd-mpi/Cargo.lock": "efbe6fc9a2af2478c53d46d8594967bb26447bb95805fc87798f807a3391fd93",
+    "crates/galaxy-sim/src/cosmic.rs": "58f9c3e300bf137adc7d55eaf8d625014f30f5f866f724748ff017e009ed8aeb",
+    "crates/galaxy-sim/src/cosmic/stars/k08.rs": "d3bc96678fb38da2af256e91f371672bef94de31febb09d20d6673dc446c9b96"
+  },
+  "workflows": [
+    {
+      "name": "om26-gap30-02a203-mixed1.1",
+      "args": [
+        "timeout",
+        "600",
+        "python3",
+        "-B",
+        "audit.py",
+        "mixed1"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "8Gi",
+      "inputs": {
+        "solver": "13615542213deae3d92625ac2fab00d91372f3ad5aaaf5ff89d929706541db84",
+        "audit.py": "727c4af1fe0360574013d24861eabccc882f157c311968ba117a079bf5dde59c",
+        "case.py": "a8811f91477d8dace34067d352a53427726e84ce8af2e8fb1f2eaeb78a6c922d",
+        "mpi.tar": "8a311d773305e02e310380531e8c11b4a420df5952b31dca7cfad22ee4933095"
+      },
+      "command_sha256": "b741b83b7df13d24cce41323f26f324271a017fadecba5fb8b9537af36f3338d",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "a208d99bb5457274a1bce50b214303706d9383922679eb9e5f1af4ff5d1593ec",
+      "start": "Wed Dec 30 09:14:41 AM UTC 2026",
+      "end": "Wed Dec 30 09:14:54 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "8589934592"
+      ]
+    },
+    {
+      "name": "om26-gap30-02a203-shared1.1",
+      "args": [
+        "timeout",
+        "600",
+        "python3",
+        "-B",
+        "audit.py",
+        "shared1"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "8Gi",
+      "inputs": {
+        "solver": "13615542213deae3d92625ac2fab00d91372f3ad5aaaf5ff89d929706541db84",
+        "audit.py": "727c4af1fe0360574013d24861eabccc882f157c311968ba117a079bf5dde59c",
+        "case.py": "a8811f91477d8dace34067d352a53427726e84ce8af2e8fb1f2eaeb78a6c922d",
+        "mpi.tar": "8a311d773305e02e310380531e8c11b4a420df5952b31dca7cfad22ee4933095"
+      },
+      "command_sha256": "0b50ab6210e13e1c6996b6915df96c7c6164a8f076626a77f53926cbf2e4043d",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "7601a5f72f23f4e3485f232b0fc2cc3cabfa5786448044b6cd9b2ab6c83b33ab",
+      "start": "Wed Dec 30 09:14:39 AM UTC 2026",
+      "end": "Wed Dec 30 09:14:50 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "8589934592"
+      ]
+    }
+  ],
+  "archive_and_staged_files": {
+    "archive": "6923b8542167e48bdb78698b1e5c7f336f164486abb8d900112ab1dfc90e5e90",
+    "crates/galaxy-sim/src/cosmic.rs": "d114a4e31b00b1d3f1f03b626c2394a36e78ee762c0e221ea0ed2d92d37fdc36",
+    "crates/galaxy-sim/src/cosmic/seed_gap.rs": "68c8343d49b9b7e6090cadd8021e9254fd9b2585f180e85ad7ddf2c32a852122",
+    "apps/openmhd-mpi/examples/cosmic-stars-mpi.rs": "e2c01a9ad748caec917e22464699771ee85961f13748df4f14eeaffaf3f2b181",
+    "apps/openmhd-mpi/examples/cosmic_stars/active.rs": "c8733e5352e98ecf2e2deb3c58168aad1c80db2b5d2f81c97a18392e2e27d960"
+  }
+}
