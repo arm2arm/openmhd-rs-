@@ -77,6 +77,7 @@ def range_report(rows, method):
                 for q in range(4)]
     return dict(failure_counts=status, passes=sum(not v["failures"] for v in scored),
                 changes=changes, corrected=limits([v["corrected"] for v in scored]),
+                offsets=sum((Counter(v["offsets"]) for v in scored), Counter()),
                 reasons=sum((Counter(v["reasons"]) for v in scored), Counter()), quarters=quarters)
 
 
@@ -129,13 +130,22 @@ def main():
                                         losses=sum(v["losses"] for v in values),
                                         min_ds=min(v["min_ds"] for v in values),
                                         max_ds=max(v["max_ds"] for v in values))
-    physics = dict(transfers=strips,
+    pressures = [c["unfiltered"] for c in component if c["unfiltered"]["count"]]
+    raw_range = ([min(p["min_pressure"] for p in pressures),
+                  max(p["max_pressure"] for p in pressures)] if pressures else None)
+    physics = dict(transfers=strips, raw_pressure_range=raw_range,
+                   observed_transitions=sum(2*a["matched_steps"] for a in ledger.values()),
                    mixed_losses=sum(c["mixed_losses"] for c in component),
                    material_losses=sum(c["material_losses"] for c in component),
                    supported=sum(c["supported"] for c in component),
                    midpoint_variance_ratio=limits([(p["after"]["between"]+p["after"]["within"])/
                                                   p["exact_variance"] for c in component
                                                   for p in c["landmarks"] if p["phase"] == .5]))
+    for tag in tags:
+        sample = [v for k, v in results.items() if k.startswith(tag+"-")]
+        stat = range_report(sample, "material")
+        print(tag, "material", stat["corrected"], "changes in %",
+              {k: [round(x, 4) for x in bounds] for k, bounds in stat["changes"].items()})
     print("advance", advance, comparison)
     print("ranges", statistics)
     print("components", physics)

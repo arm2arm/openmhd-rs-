@@ -1,0 +1,1610 @@
+{
+  "audit": {
+    "archive": "b0b8a94d02ee9e8ebdc8334d9b19927feed55787a2978637e34173d4c5c2ecfe",
+    "change": {
+      "energy": 1.3322676295501878e-15,
+      "entropy": 0.011683200672920835,
+      "internal": 0.05213554598326087,
+      "kinetic": -0.0521355459832597
+    },
+    "common_frames": 9,
+    "end": 640,
+    "frame_count": 129,
+    "matched_steps": 128,
+    "max_energy": 8.43769498715119e-15,
+    "max_entropy_error": 2.0416882160617655e-16,
+    "max_exchange": 3.3306690738754696e-16,
+    "max_impulse": 4.783228934462924e-16,
+    "max_momentum": 2.414043899674756e-16,
+    "max_ratio_error": 1.0778704317981891e-14,
+    "max_reflection": 1.0698109065288008e-12,
+    "max_work": 2.320734750205222e-16,
+    "observed_sha256": "f1004e6dbd42a27c668d3aa4a78f73c7b0594bd9a408e2670edd942a34c4c47c",
+    "original_pairs": 33,
+    "start": 512,
+    "workflow": "om26-svc29r-collision-64-16.1"
+  },
+  "scores": {
+    "minus": [
+      {
+        "all_reasons": {
+          "material": {
+            "bracket": 15,
+            "corrected": 61,
+            "reversible": 62,
+            "unsupported": 1142
+          },
+          "midpoint": {
+            "corrected": 82,
+            "inner boundary": 64,
+            "pressure": 1078,
+            "reversible": 56
+          }
+        },
+        "component": {
+          "landmarks": [
+            {
+              "after": {
+                "between": 0.0211307486439302,
+                "bulk": 0.2481344782778643,
+                "closure": 1.1102230246251565e-16,
+                "heat": 1.1187243003609246,
+                "material": -0.025227603353990796,
+                "mixed": 0.07091724532655405,
+                "within": 3.469446951953614e-18
+              },
+              "exact_material": 0.045086749018109155,
+              "exact_mixed": 0.137614472432041,
+              "exact_variance": 0.11865234375,
+              "phase": 0.25,
+              "pressure": 1.4337985679786973,
+              "raw": 1.5155380573502866,
+              "reason": {
+                "material": "corrected",
+                "midpoint": "corrected"
+              }
+            },
+            {
+              "after": {
+                "between": 0.02375025144718785,
+                "bulk": 0.15011481673432966,
+                "closure": 2.220446049250313e-16,
+                "heat": 1.2603797109153512,
+                "material": -0.0005494173681202669,
+                "mixed": 0.1088266770479913,
+                "within": 0.0
+              },
+              "exact_material": 0.09017349803621831,
+              "exact_mixed": 0.2110123402379868,
+              "exact_variance": 0.158203125,
+              "phase": 0.5,
+              "pressure": 1.6338718944415578,
+              "raw": 1.4819370749116816,
+              "reason": {
+                "material": "corrected",
+                "midpoint": "corrected"
+              }
+            },
+            {
+              "after": {
+                "between": 0.019256491515565043,
+                "bulk": 0.07873146457497754,
+                "closure": 2.220446049250313e-16,
+                "heat": 1.433908882570164,
+                "material": 0.051445283968090894,
+                "mixed": 0.1454983763372051,
+                "within": 0.0
+              },
+              "exact_material": 0.13526024705432746,
+              "exact_mixed": 0.22723949579637334,
+              "exact_variance": 0.11865234375,
+              "phase": 0.75,
+              "pressure": 2.1352690822570373,
+              "raw": 1.4704785857390354,
+              "reason": {
+                "material": "reversible",
+                "midpoint": "corrected"
+              }
+            },
+            {
+              "after": {
+                "between": 0.010724796441319654,
+                "bulk": 0.03633980128896185,
+                "closure": 2.220446049250313e-16,
+                "heat": 1.6037285682588853,
+                "material": 0.11069328203441751,
+                "mixed": 0.17210761995507423,
+                "within": 0.0
+              },
+              "exact_material": 0.18034699607243662,
+              "exact_mixed": 0.18034699607243662,
+              "exact_variance": 0.0,
+              "phase": 1.0,
+              "pressure": 2.4064302804454365,
+              "raw": 1.5374238656071666,
+              "reason": {
+                "material": "reversible",
+                "midpoint": "reversible"
+              }
+            }
+          ],
+          "material_losses": 3,
+          "measured": {
+            "dd": {
+              "count": 64,
+              "heat": 0.16367555498696676,
+              "integrated": 0.03948506287193733,
+              "kinetic": -0.06585762537583514,
+              "losses": 20,
+              "max_ds": 0.002316590759204498,
+              "min_ds": -0.0008658534826882641
+            },
+            "ud": {
+              "count": 64,
+              "heat": 0.38908839042191834,
+              "integrated": 0.08577721887902266,
+              "kinetic": -0.11653438166427643,
+              "losses": 0,
+              "max_ds": 0.18325715353880878,
+              "min_ds": 0.15456725095411336
+            },
+            "uu": {
+              "count": 64,
+              "heat": 0.04546451189882413,
+              "integrated": 0.01687950784602985,
+              "kinetic": -0.14886020732978433,
+              "losses": 23,
+              "max_ds": 0.004102314689233984,
+              "min_ds": -0.001978619115095337
+            }
+          },
+          "mixed_losses": 0,
+          "predicted": {
+            "dd": {
+              "count": 64,
+              "heat": 0.09479200384719322,
+              "integrated": 5.126109769025504e-16,
+              "kinetic": -0.06585762537583514,
+              "losses": 0,
+              "max_ds": 4.0245584642661925e-16,
+              "min_ds": -4.0245584642661925e-16
+            },
+            "ud": {
+              "count": 64,
+              "heat": 0.38826448189104046,
+              "integrated": 0.08531452556953513,
+              "kinetic": -0.11653438166427643,
+              "losses": 0,
+              "max_ds": 0.1826921612369816,
+              "min_ds": 0.15158384562034605
+            },
+            "uu": {
+              "count": 64,
+              "heat": 0.029563846217365623,
+              "integrated": 1.1410723598923944e-15,
+              "kinetic": -0.14886020732978433,
+              "losses": 0,
+              "max_ds": 4.85722573273506e-16,
+              "min_ds": -4.85722573273506e-16
+            }
+          },
+          "supported": 64,
+          "unfiltered": {
+            "count": 64,
+            "max_pressure": 1.5374238656071666,
+            "min_pressure": 1.4663464472777001
+          },
+          "variance": {
+            "exact_peak": 0.158203125,
+            "peak": 0.023918192150105395,
+            "peak_between": 0.02391819215010539,
+            "peak_within": 3.469446951953614e-18
+          }
+        },
+        "index": 8,
+        "peak": 4.85722573273506e-16,
+        "profile": {
+          "material": {
+            "density": 0.5274110797982918,
+            "heat": 0.49095700440459095,
+            "pressure": 0.8386715499573495,
+            "velocity": 0.5955818133411462
+          },
+          "midpoint": {
+            "density": 0.5274110797982918,
+            "heat": 0.4909590884048799,
+            "pressure": 0.8383269648586047,
+            "velocity": 0.5955818133411462
+          },
+          "native": {
+            "density": 0.8841131709603238,
+            "heat": 0.6262914085290356,
+            "pressure": 1.3817990635460877,
+            "velocity": 0.7178336216314662
+          }
+        },
+        "quarters": [
+          {
+            "changed": {
+              "material": 16,
+              "midpoint": 16
+            },
+            "crossing": {
+              "material": 0.0017872745102571852,
+              "midpoint": 0.0021432511260402708,
+              "native": 0.002021155243597682
+            },
+            "offsets": {
+              "material": {
+                "0": 16
+              },
+              "midpoint": {
+                "0": 16
+              }
+            },
+            "outside": {
+              "material": 0.0030404255962836017,
+              "midpoint": 0.0030404255962836017,
+              "native": 0.0030404255962836017
+            },
+            "reasons": {
+              "material": {
+                "corrected": 16
+              },
+              "midpoint": {
+                "corrected": 16
+              }
+            },
+            "total": {
+              "material": 0.004827700106540787,
+              "midpoint": 0.0051836767223238725,
+              "native": 0.005061580839881284
+            }
+          },
+          {
+            "changed": {
+              "material": 16,
+              "midpoint": 16
+            },
+            "crossing": {
+              "material": 0.0016320100848874332,
+              "midpoint": 0.001767662220266112,
+              "native": 0.001576917413212085
+            },
+            "offsets": {
+              "material": {
+                "0": 16
+              },
+              "midpoint": {
+                "0": 16
+              }
+            },
+            "outside": {
+              "material": 0.0020345626590096786,
+              "midpoint": 0.0020345626590096786,
+              "native": 0.0020345626590096786
+            },
+            "reasons": {
+              "material": {
+                "corrected": 16
+              },
+              "midpoint": {
+                "corrected": 16
+              }
+            },
+            "total": {
+              "material": 0.0036665727438971118,
+              "midpoint": 0.0038022248792757905,
+              "native": 0.0036114800722217635
+            }
+          },
+          {
+            "changed": {
+              "material": 13,
+              "midpoint": 16
+            },
+            "crossing": {
+              "material": 0.0015167750846885031,
+              "midpoint": 0.0015919333327074593,
+              "native": 0.0010788898960185488
+            },
+            "offsets": {
+              "material": {
+                "0": 13
+              },
+              "midpoint": {
+                "0": 16,
+                "1": 15
+              }
+            },
+            "outside": {
+              "material": 0.0016380314807079369,
+              "midpoint": 0.0017652083847000193,
+              "native": 0.0016380314807079369
+            },
+            "reasons": {
+              "material": {
+                "corrected": 13,
+                "reversible": 3
+              },
+              "midpoint": {
+                "corrected": 16
+              }
+            },
+            "total": {
+              "material": 0.00315480656539644,
+              "midpoint": 0.0033571417174074786,
+              "native": 0.0027169213767264857
+            }
+          },
+          {
+            "changed": {
+              "material": 0,
+              "midpoint": 3
+            },
+            "crossing": {
+              "material": 0.0011368506142387293,
+              "midpoint": 0.0012764651478190286,
+              "native": 0.0011368506142387293
+            },
+            "offsets": {
+              "material": {
+                "1": 16
+              },
+              "midpoint": {
+                "0": 3,
+                "1": 16
+              }
+            },
+            "outside": {
+              "material": 0.002628112875543557,
+              "midpoint": 0.002176528079808714,
+              "native": 0.0021277716573598043
+            },
+            "reasons": {
+              "material": {
+                "reversible": 16
+              },
+              "midpoint": {
+                "corrected": 3,
+                "reversible": 13
+              }
+            },
+            "total": {
+              "material": 0.0037649634897822864,
+              "midpoint": 0.0034529932276277423,
+              "native": 0.0032646222715985336
+            }
+          }
+        ],
+        "samples": 64,
+        "work": {
+          "changed": {
+            "material": 45,
+            "midpoint": 51
+          },
+          "crossing": {
+            "material": 0.006072910294071851,
+            "midpoint": 0.00677931182683287,
+            "native": 0.005813813167067045
+          },
+          "offsets": {
+            "material": {
+              "0": 45,
+              "1": 16
+            },
+            "midpoint": {
+              "0": 51,
+              "1": 31
+            }
+          },
+          "outside": {
+            "material": 0.009341132611544773,
+            "midpoint": 0.009016724719802013,
+            "native": 0.008840791393361021
+          },
+          "reasons": {
+            "material": {
+              "corrected": 45,
+              "reversible": 19
+            },
+            "midpoint": {
+              "corrected": 51,
+              "reversible": 13
+            }
+          },
+          "total": {
+            "material": 0.015414042905616624,
+            "midpoint": 0.015796036546634883,
+            "native": 0.014654604560428067
+          }
+        }
+      },
+      {
+        "all_reasons": {
+          "material": {
+            "bracket": 16,
+            "corrected": 60,
+            "reversible": 62,
+            "unsupported": 1142
+          },
+          "midpoint": {
+            "corrected": 82,
+            "inner boundary": 64,
+            "pressure": 1077,
+            "reversible": 57
+          }
+        },
+        "component": {
+          "landmarks": [
+            {
+              "after": {
+                "between": 0.02136599038462244,
+                "bulk": 0.24254674991153002,
+                "closure": 2.220446049250313e-16,
+                "heat": 1.1258372533888514,
+                "material": -0.022291129487373308,
+                "mixed": 0.07422834434916865,
+                "within": 3.469446951953614e-18
+              },
+              "exact_material": 0.045086749018109155,
+              "exact_mixed": 0.137614472432041,
+              "exact_variance": 0.11865234375,
+              "phase": 0.25,
+              "pressure": 1.4435660788110358,
+              "raw": 1.509552079392882,
+              "reason": {
+                "material": "corrected",
+                "midpoint": "corrected"
+              }
+            },
+            {
+              "after": {
+                "between": 0.023412080584687175,
+                "bulk": 0.14740143926136165,
+                "closure": 2.7755575615628914e-17,
+                "heat": 1.2675814495045152,
+                "material": 0.0037213727125107524,
+                "mixed": 0.1111982426637475,
+                "within": 0.0
+              },
+              "exact_material": 0.09017349803621831,
+              "exact_mixed": 0.2110123402379868,
+              "exact_variance": 0.158203125,
+              "phase": 0.5,
+              "pressure": 1.631192429844723,
+              "raw": 1.4742315970893558,
+              "reason": {
+                "material": "corrected",
+                "midpoint": "corrected"
+              }
+            },
+            {
+              "after": {
+                "between": 0.01839763146755788,
+                "bulk": 0.07858741305321636,
+                "closure": 2.220446049250313e-16,
+                "heat": 1.4383326334381912,
+                "material": 0.05547221303360975,
+                "mixed": 0.1463912048166644,
+                "within": 0.0
+              },
+              "exact_material": 0.13526024705432746,
+              "exact_mixed": 0.22723949579637334,
+              "exact_variance": 0.11865234375,
+              "phase": 0.75,
+              "pressure": 2.1142470323770497,
+              "raw": 1.4724041516288016,
+              "reason": {
+                "material": "reversible",
+                "midpoint": "corrected"
+              }
+            },
+            {
+              "after": {
+                "between": 0.010434469211745241,
+                "bulk": 0.03744112019507981,
+                "closure": 2.220446049250313e-16,
+                "heat": 1.602275999194422,
+                "material": 0.11131247615436007,
+                "mixed": 0.17052189460816283,
+                "within": 0.0
+              },
+              "exact_material": 0.18034699607243662,
+              "exact_mixed": 0.18034699607243662,
+              "exact_variance": 0.0,
+              "phase": 1.0,
+              "pressure": 2.3642200484671,
+              "raw": 1.5624798028988456,
+              "reason": {
+                "material": "reversible",
+                "midpoint": "reversible"
+              }
+            }
+          ],
+          "material_losses": 1,
+          "measured": {
+            "dd": {
+              "count": 64,
+              "heat": 0.15958989112769087,
+              "integrated": 0.038068751584761966,
+              "kinetic": -0.06423625604130734,
+              "losses": 19,
+              "max_ds": 0.002154116423125893,
+              "min_ds": -0.0008067447078588946
+            },
+            "ud": {
+              "count": 64,
+              "heat": 0.3865826835661884,
+              "integrated": 0.08650651271373955,
+              "kinetic": -0.11594445500919767,
+              "losses": 0,
+              "max_ds": 0.18510781215970895,
+              "min_ds": 0.15532644613960578
+            },
+            "uu": {
+              "count": 64,
+              "heat": 0.04627651207783243,
+              "integrated": 0.017484835151494005,
+              "kinetic": -0.14449807590081812,
+              "losses": 22,
+              "max_ds": 0.003875636827923549,
+              "min_ds": -0.0018846303343027365
+            }
+          },
+          "mixed_losses": 0,
+          "predicted": {
+            "dd": {
+              "count": 64,
+              "heat": 0.09352534478417773,
+              "integrated": -8.431699520588308e-16,
+              "kinetic": -0.06423625604130734,
+              "losses": 0,
+              "max_ds": 3.885780586188048e-16,
+              "min_ds": -4.163336342344337e-16
+            },
+            "ud": {
+              "count": 64,
+              "heat": 0.38579042661085944,
+              "integrated": 0.08605827627286909,
+              "kinetic": -0.11594445500919767,
+              "losses": 0,
+              "max_ds": 0.18462237910956852,
+              "min_ds": 0.1525477260918263
+            },
+            "uu": {
+              "count": 64,
+              "heat": 0.029940225170185745,
+              "integrated": 1.1825283054102012e-15,
+              "kinetic": -0.14449807590081812,
+              "losses": 0,
+              "max_ds": 4.85722573273506e-16,
+              "min_ds": -4.510281037539698e-16
+            }
+          },
+          "supported": 64,
+          "unfiltered": {
+            "count": 64,
+            "max_pressure": 1.5624798028988456,
+            "min_pressure": 1.4633673593994558
+          },
+          "variance": {
+            "exact_peak": 0.158203125,
+            "peak": 0.023473631256418565,
+            "peak_between": 0.023473631256418562,
+            "peak_within": 3.469446951953614e-18
+          }
+        },
+        "index": 9,
+        "peak": 6.661338147750939e-16,
+        "profile": {
+          "material": {
+            "density": 0.5520948708025324,
+            "heat": 0.5103721277635093,
+            "pressure": 0.9246587238232679,
+            "velocity": 0.5999529337096855
+          },
+          "midpoint": {
+            "density": 0.5520948708025324,
+            "heat": 0.5103721983767787,
+            "pressure": 0.9243409699053227,
+            "velocity": 0.5999529337096854
+          },
+          "native": {
+            "density": 0.8986673636162423,
+            "heat": 0.6442857652182048,
+            "pressure": 1.453451827286728,
+            "velocity": 0.720743069331729
+          }
+        },
+        "quarters": [
+          {
+            "changed": {
+              "material": 16,
+              "midpoint": 16
+            },
+            "crossing": {
+              "material": 0.001766415798828695,
+              "midpoint": 0.0021213610697113135,
+              "native": 0.001977621625529046
+            },
+            "offsets": {
+              "material": {
+                "0": 16
+              },
+              "midpoint": {
+                "0": 16
+              }
+            },
+            "outside": {
+              "material": 0.0025214745039402256,
+              "midpoint": 0.0025214745039402256,
+              "native": 0.0025214745039402256
+            },
+            "reasons": {
+              "material": {
+                "corrected": 16
+              },
+              "midpoint": {
+                "corrected": 16
+              }
+            },
+            "total": {
+              "material": 0.00428789030276892,
+              "midpoint": 0.004642835573651539,
+              "native": 0.004499096129469271
+            }
+          },
+          {
+            "changed": {
+              "material": 16,
+              "midpoint": 16
+            },
+            "crossing": {
+              "material": 0.0016454578341698668,
+              "midpoint": 0.0017772237590259587,
+              "native": 0.0015755301388177528
+            },
+            "offsets": {
+              "material": {
+                "0": 16
+              },
+              "midpoint": {
+                "0": 16
+              }
+            },
+            "outside": {
+              "material": 0.0021142361836170853,
+              "midpoint": 0.0021142361836170853,
+              "native": 0.0021142361836170853
+            },
+            "reasons": {
+              "material": {
+                "corrected": 16
+              },
+              "midpoint": {
+                "corrected": 16
+              }
+            },
+            "total": {
+              "material": 0.003759694017786952,
+              "midpoint": 0.003891459942643044,
+              "native": 0.003689766322434838
+            }
+          },
+          {
+            "changed": {
+              "material": 12,
+              "midpoint": 16
+            },
+            "crossing": {
+              "material": 0.001515489688246011,
+              "midpoint": 0.0016437558854064142,
+              "native": 0.001122295954161313
+            },
+            "offsets": {
+              "material": {
+                "0": 12
+              },
+              "midpoint": {
+                "0": 16,
+                "1": 16
+              }
+            },
+            "outside": {
+              "material": 0.0020153536729540476,
+              "midpoint": 0.0021496102342333226,
+              "native": 0.0020153536729540476
+            },
+            "reasons": {
+              "material": {
+                "corrected": 12,
+                "reversible": 4
+              },
+              "midpoint": {
+                "corrected": 16
+              }
+            },
+            "total": {
+              "material": 0.0035308433612000587,
+              "midpoint": 0.0037933661196397368,
+              "native": 0.0031376496271153607
+            }
+          },
+          {
+            "changed": {
+              "material": 0,
+              "midpoint": 2
+            },
+            "crossing": {
+              "material": 0.0012286681131838933,
+              "midpoint": 0.0013174303708270254,
+              "native": 0.0012286681131838933
+            },
+            "offsets": {
+              "material": {
+                "1": 16
+              },
+              "midpoint": {
+                "0": 2,
+                "1": 16
+              }
+            },
+            "outside": {
+              "material": 0.00244745228915052,
+              "midpoint": 0.002001375833957344,
+              "native": 0.001957260628203797
+            },
+            "reasons": {
+              "material": {
+                "reversible": 16
+              },
+              "midpoint": {
+                "corrected": 2,
+                "reversible": 14
+              }
+            },
+            "total": {
+              "material": 0.0036761204023344133,
+              "midpoint": 0.0033188062047843692,
+              "native": 0.00318592874138769
+            }
+          }
+        ],
+        "samples": 64,
+        "work": {
+          "changed": {
+            "material": 44,
+            "midpoint": 50
+          },
+          "crossing": {
+            "material": 0.006156031434428466,
+            "midpoint": 0.006859771084970712,
+            "native": 0.005904115831692005
+          },
+          "offsets": {
+            "material": {
+              "0": 44,
+              "1": 16
+            },
+            "midpoint": {
+              "0": 50,
+              "1": 32
+            }
+          },
+          "outside": {
+            "material": 0.009098516649661879,
+            "midpoint": 0.008786696755747978,
+            "native": 0.008608324988715155
+          },
+          "reasons": {
+            "material": {
+              "corrected": 44,
+              "reversible": 20
+            },
+            "midpoint": {
+              "corrected": 50,
+              "reversible": 14
+            }
+          },
+          "total": {
+            "material": 0.015254548084090346,
+            "midpoint": 0.01564646784071869,
+            "native": 0.01451244082040716
+          }
+        }
+      }
+    ],
+    "plus": [
+      {
+        "all_reasons": {
+          "material": {
+            "bracket": 15,
+            "corrected": 61,
+            "reversible": 62,
+            "unsupported": 1142
+          },
+          "midpoint": {
+            "corrected": 82,
+            "inner boundary": 64,
+            "pressure": 1078,
+            "reversible": 56
+          }
+        },
+        "component": {
+          "landmarks": [
+            {
+              "after": {
+                "between": 0.021130748643921102,
+                "bulk": 0.24813447827792828,
+                "closure": 2.220446049250313e-16,
+                "heat": 1.1187243003609773,
+                "material": -0.02522760335399256,
+                "mixed": 0.07091724532655094,
+                "within": 0.0
+              },
+              "exact_material": 0.045086749018109155,
+              "exact_mixed": 0.137614472432041,
+              "exact_variance": 0.11865234375,
+              "phase": 0.25,
+              "pressure": 1.4337985679786698,
+              "raw": 1.5155380573499564,
+              "reason": {
+                "material": "corrected",
+                "midpoint": "corrected"
+              }
+            },
+            {
+              "after": {
+                "between": 0.023750251447178516,
+                "bulk": 0.1501148167343856,
+                "closure": 2.7755575615628914e-17,
+                "heat": 1.2603797109153365,
+                "material": -0.0005494173681443726,
+                "mixed": 0.10882667704795963,
+                "within": 0.0
+              },
+              "exact_material": 0.09017349803621831,
+              "exact_mixed": 0.2110123402379868,
+              "exact_variance": 0.158203125,
+              "phase": 0.5,
+              "pressure": 1.6338718944414419,
+              "raw": 1.481937074912182,
+              "reason": {
+                "material": "corrected",
+                "midpoint": "corrected"
+              }
+            },
+            {
+              "after": {
+                "between": 0.019256491515565716,
+                "bulk": 0.07873146457501241,
+                "closure": 1.3877787807814457e-17,
+                "heat": 1.4339088825700947,
+                "material": 0.05144528396802703,
+                "mixed": 0.14549837633714885,
+                "within": 0.0
+              },
+              "exact_material": 0.13526024705432746,
+              "exact_mixed": 0.22723949579637334,
+              "exact_variance": 0.11865234375,
+              "phase": 0.75,
+              "pressure": 2.1352690822569427,
+              "raw": 1.4704785857388083,
+              "reason": {
+                "material": "reversible",
+                "midpoint": "corrected"
+              }
+            },
+            {
+              "after": {
+                "between": 0.010724796441319484,
+                "bulk": 0.03633980128897526,
+                "closure": 4.440892098500626e-16,
+                "heat": 1.6037285682588114,
+                "material": 0.11069328203435108,
+                "mixed": 0.17210761995502377,
+                "within": 0.0
+              },
+              "exact_material": 0.18034699607243662,
+              "exact_mixed": 0.18034699607243662,
+              "exact_variance": 0.0,
+              "phase": 1.0,
+              "pressure": 2.4064302804455453,
+              "raw": 1.5374238656066899,
+              "reason": {
+                "material": "reversible",
+                "midpoint": "reversible"
+              }
+            }
+          ],
+          "material_losses": 3,
+          "measured": {
+            "dd": {
+              "count": 64,
+              "heat": 0.16367555498702382,
+              "integrated": 0.03948506287192642,
+              "kinetic": -0.06585762537589926,
+              "losses": 20,
+              "max_ds": 0.002316590759204845,
+              "min_ds": -0.0008658534826893188
+            },
+            "ud": {
+              "count": 64,
+              "heat": 0.3890883904217534,
+              "integrated": 0.08577721887898633,
+              "kinetic": -0.11653438166424253,
+              "losses": 0,
+              "max_ds": 0.18325715353879318,
+              "min_ds": 0.15456725095411913
+            },
+            "uu": {
+              "count": 64,
+              "heat": 0.04546451189882323,
+              "integrated": 0.01687950784602671,
+              "kinetic": -0.14886020732978839,
+              "losses": 23,
+              "max_ds": 0.0041023146892365985,
+              "min_ds": -0.001978619115094199
+            }
+          },
+          "mixed_losses": 0,
+          "predicted": {
+            "dd": {
+              "count": 64,
+              "heat": 0.09479200384727018,
+              "integrated": -1.5010573705033838e-16,
+              "kinetic": -0.06585762537589926,
+              "losses": 0,
+              "max_ds": 5.828670879282072e-16,
+              "min_ds": -4.163336342344337e-16
+            },
+            "ud": {
+              "count": 64,
+              "heat": 0.3882644818908762,
+              "integrated": 0.08531452556949921,
+              "kinetic": -0.11653438166424253,
+              "losses": 0,
+              "max_ds": 0.18269216123696463,
+              "min_ds": 0.15158384562034877
+            },
+            "uu": {
+              "count": 64,
+              "heat": 0.02956384621736828,
+              "integrated": 9.768185919082327e-16,
+              "kinetic": -0.14886020732978839,
+              "losses": 0,
+              "max_ds": 6.106226635438361e-16,
+              "min_ds": -4.85722573273506e-16
+            }
+          },
+          "supported": 64,
+          "unfiltered": {
+            "count": 64,
+            "max_pressure": 1.5374238656066899,
+            "min_pressure": 1.4663464472777752
+          },
+          "variance": {
+            "exact_peak": 0.158203125,
+            "peak": 0.023918192150097925,
+            "peak_between": 0.023918192150097925,
+            "peak_within": 3.469446951953614e-18
+          }
+        },
+        "index": 8,
+        "peak": 6.106226635438361e-16,
+        "profile": {
+          "material": {
+            "density": 0.5274110797990702,
+            "heat": 0.49095700440483364,
+            "pressure": 0.8386715499576998,
+            "velocity": 0.5955818133412165
+          },
+          "midpoint": {
+            "density": 0.5274110797990702,
+            "heat": 0.49095908840512287,
+            "pressure": 0.8383269648589555,
+            "velocity": 0.5955818133412165
+          },
+          "native": {
+            "density": 0.8841131709609962,
+            "heat": 0.6262914085291795,
+            "pressure": 1.381799063546267,
+            "velocity": 0.7178336216315074
+          }
+        },
+        "quarters": [
+          {
+            "changed": {
+              "material": 16,
+              "midpoint": 16
+            },
+            "crossing": {
+              "material": 0.0017872745102570664,
+              "midpoint": 0.0021432511260401463,
+              "native": 0.0020211552435973976
+            },
+            "offsets": {
+              "material": {
+                "0": 16
+              },
+              "midpoint": {
+                "0": 16
+              }
+            },
+            "outside": {
+              "material": 0.003040425596285652,
+              "midpoint": 0.003040425596285652,
+              "native": 0.003040425596285652
+            },
+            "reasons": {
+              "material": {
+                "corrected": 16
+              },
+              "midpoint": {
+                "corrected": 16
+              }
+            },
+            "total": {
+              "material": 0.004827700106542718,
+              "midpoint": 0.005183676722325799,
+              "native": 0.00506158083988305
+            }
+          },
+          {
+            "changed": {
+              "material": 16,
+              "midpoint": 16
+            },
+            "crossing": {
+              "material": 0.001632010084888527,
+              "midpoint": 0.0017676622202671504,
+              "native": 0.0015769174132131362
+            },
+            "offsets": {
+              "material": {
+                "0": 16
+              },
+              "midpoint": {
+                "0": 16
+              }
+            },
+            "outside": {
+              "material": 0.0020345626590065943,
+              "midpoint": 0.0020345626590065943,
+              "native": 0.0020345626590065943
+            },
+            "reasons": {
+              "material": {
+                "corrected": 16
+              },
+              "midpoint": {
+                "corrected": 16
+              }
+            },
+            "total": {
+              "material": 0.003666572743895121,
+              "midpoint": 0.0038022248792737444,
+              "native": 0.0036114800722197304
+            }
+          },
+          {
+            "changed": {
+              "material": 13,
+              "midpoint": 16
+            },
+            "crossing": {
+              "material": 0.0015167750846887993,
+              "midpoint": 0.0015919333327078717,
+              "native": 0.0010788898960194023
+            },
+            "offsets": {
+              "material": {
+                "0": 13
+              },
+              "midpoint": {
+                "0": 16,
+                "1": 15
+              }
+            },
+            "outside": {
+              "material": 0.0016380314807087886,
+              "midpoint": 0.0017652083847009012,
+              "native": 0.0016380314807087886
+            },
+            "reasons": {
+              "material": {
+                "corrected": 13,
+                "reversible": 3
+              },
+              "midpoint": {
+                "corrected": 16
+              }
+            },
+            "total": {
+              "material": 0.003154806565397588,
+              "midpoint": 0.003357141717408773,
+              "native": 0.002716921376728191
+            }
+          },
+          {
+            "changed": {
+              "material": 0,
+              "midpoint": 3
+            },
+            "crossing": {
+              "material": 0.0011368506142388022,
+              "midpoint": 0.0012764651478190572,
+              "native": 0.0011368506142388022
+            },
+            "offsets": {
+              "material": {
+                "1": 16
+              },
+              "midpoint": {
+                "0": 3,
+                "1": 16
+              }
+            },
+            "outside": {
+              "material": 0.002628112875538604,
+              "midpoint": 0.0021765280798040167,
+              "native": 0.0021277716573550234
+            },
+            "reasons": {
+              "material": {
+                "reversible": 16
+              },
+              "midpoint": {
+                "corrected": 3,
+                "reversible": 13
+              }
+            },
+            "total": {
+              "material": 0.003764963489777406,
+              "midpoint": 0.0034529932276230737,
+              "native": 0.0032646222715938256
+            }
+          }
+        ],
+        "samples": 64,
+        "work": {
+          "changed": {
+            "material": 45,
+            "midpoint": 51
+          },
+          "crossing": {
+            "material": 0.0060729102940731946,
+            "midpoint": 0.006779311826834226,
+            "native": 0.005813813167068738
+          },
+          "offsets": {
+            "material": {
+              "0": 45,
+              "1": 16
+            },
+            "midpoint": {
+              "0": 51,
+              "1": 31
+            }
+          },
+          "outside": {
+            "material": 0.009341132611539639,
+            "midpoint": 0.009016724719797165,
+            "native": 0.008840791393356058
+          },
+          "reasons": {
+            "material": {
+              "corrected": 45,
+              "reversible": 19
+            },
+            "midpoint": {
+              "corrected": 51,
+              "reversible": 13
+            }
+          },
+          "total": {
+            "material": 0.015414042905612834,
+            "midpoint": 0.01579603654663139,
+            "native": 0.014654604560424797
+          }
+        }
+      },
+      {
+        "all_reasons": {
+          "material": {
+            "bracket": 16,
+            "corrected": 60,
+            "reversible": 62,
+            "unsupported": 1142
+          },
+          "midpoint": {
+            "corrected": 82,
+            "inner boundary": 64,
+            "pressure": 1077,
+            "reversible": 57
+          }
+        },
+        "component": {
+          "landmarks": [
+            {
+              "after": {
+                "between": 0.021365990384621794,
+                "bulk": 0.24254674991153302,
+                "closure": 2.220446049250313e-16,
+                "heat": 1.125837253388807,
+                "material": -0.022291129487401008,
+                "mixed": 0.07422834434913815,
+                "within": 0.0
+              },
+              "exact_material": 0.045086749018109155,
+              "exact_mixed": 0.137614472432041,
+              "exact_variance": 0.11865234375,
+              "phase": 0.25,
+              "pressure": 1.4435660788108526,
+              "raw": 1.5095520793926311,
+              "reason": {
+                "material": "corrected",
+                "midpoint": "corrected"
+              }
+            },
+            {
+              "after": {
+                "between": 0.02341208058468592,
+                "bulk": 0.14740143926138094,
+                "closure": 2.220446049250313e-16,
+                "heat": 1.2675814495044624,
+                "material": 0.0037213727124907336,
+                "mixed": 0.11119824266371214,
+                "within": 3.469446951953614e-18
+              },
+              "exact_material": 0.09017349803621831,
+              "exact_mixed": 0.2110123402379868,
+              "exact_variance": 0.158203125,
+              "phase": 0.5,
+              "pressure": 1.631192429844588,
+              "raw": 1.4742315970885815,
+              "reason": {
+                "material": "corrected",
+                "midpoint": "corrected"
+              }
+            },
+            {
+              "after": {
+                "between": 0.01839763146755758,
+                "bulk": 0.07858741305324585,
+                "closure": 4.440892098500626e-16,
+                "heat": 1.4383326334381255,
+                "material": 0.055472213033581685,
+                "mixed": 0.14639120481662257,
+                "within": 3.469446951953614e-18
+              },
+              "exact_material": 0.13526024705432746,
+              "exact_mixed": 0.22723949579637334,
+              "exact_variance": 0.11865234375,
+              "phase": 0.75,
+              "pressure": 2.114247032376646,
+              "raw": 1.4724041516283533,
+              "reason": {
+                "material": "reversible",
+                "midpoint": "corrected"
+              }
+            },
+            {
+              "after": {
+                "between": 0.01043446921174951,
+                "bulk": 0.037441120195106516,
+                "closure": 2.220446049250313e-16,
+                "heat": 1.6022759991943725,
+                "material": 0.11131247615431769,
+                "mixed": 0.1705218946081104,
+                "within": 0.0
+              },
+              "exact_material": 0.18034699607243662,
+              "exact_mixed": 0.18034699607243662,
+              "exact_variance": 0.0,
+              "phase": 1.0,
+              "pressure": 2.36422004846671,
+              "raw": 1.5624798028995204,
+              "reason": {
+                "material": "reversible",
+                "midpoint": "reversible"
+              }
+            }
+          ],
+          "material_losses": 1,
+          "measured": {
+            "dd": {
+              "count": 64,
+              "heat": 0.15958989112769187,
+              "integrated": 0.038068751584764575,
+              "kinetic": -0.06423625604131689,
+              "losses": 19,
+              "max_ds": 0.0021541164231279747,
+              "min_ds": -0.0008067447078573403
+            },
+            "ud": {
+              "count": 64,
+              "heat": 0.38658268356612974,
+              "integrated": 0.0865065127137086,
+              "kinetic": -0.1159444550091854,
+              "losses": 0,
+              "max_ds": 0.18510781215965622,
+              "min_ds": 0.15532644613955895
+            },
+            "uu": {
+              "count": 64,
+              "heat": 0.04627651207786015,
+              "integrated": 0.01748483515150914,
+              "kinetic": -0.14449807590078775,
+              "losses": 22,
+              "max_ds": 0.0038756368279224815,
+              "min_ds": -0.0018846303343032778
+            }
+          },
+          "mixed_losses": 0,
+          "predicted": {
+            "dd": {
+              "count": 64,
+              "heat": 0.09352534478418106,
+              "integrated": 6.233981107755008e-16,
+              "kinetic": -0.06423625604131689,
+              "losses": 0,
+              "max_ds": 4.0245584642661925e-16,
+              "min_ds": -4.0245584642661925e-16
+            },
+            "ud": {
+              "count": 64,
+              "heat": 0.38579042661080026,
+              "integrated": 0.08605827627283781,
+              "kinetic": -0.1159444550091854,
+              "losses": 0,
+              "max_ds": 0.18462237910951507,
+              "min_ds": 0.1525477260917793
+            },
+            "uu": {
+              "count": 64,
+              "heat": 0.029940225170201232,
+              "integrated": 2.2147462430834977e-16,
+              "kinetic": -0.14449807590078775,
+              "losses": 0,
+              "max_ds": 4.85722573273506e-16,
+              "min_ds": -4.85722573273506e-16
+            }
+          },
+          "supported": 64,
+          "unfiltered": {
+            "count": 64,
+            "max_pressure": 1.5624798028995204,
+            "min_pressure": 1.4633673593993386
+          },
+          "variance": {
+            "exact_peak": 0.158203125,
+            "peak": 0.023473631256416976,
+            "peak_between": 0.023473631256416973,
+            "peak_within": 3.469446951953614e-18
+          }
+        },
+        "index": 9,
+        "peak": 6.661338147750939e-16,
+        "profile": {
+          "material": {
+            "density": 0.5520948708025742,
+            "heat": 0.5103721277638554,
+            "pressure": 0.9246587238232972,
+            "velocity": 0.5999529337097254
+          },
+          "midpoint": {
+            "density": 0.5520948708025742,
+            "heat": 0.5103721983771246,
+            "pressure": 0.9243409699053518,
+            "velocity": 0.5999529337097254
+          },
+          "native": {
+            "density": 0.898667363616267,
+            "heat": 0.6442857652185245,
+            "pressure": 1.4534518272867056,
+            "velocity": 0.7207430693317677
+          }
+        },
+        "quarters": [
+          {
+            "changed": {
+              "material": 16,
+              "midpoint": 16
+            },
+            "crossing": {
+              "material": 0.0017664157988293914,
+              "midpoint": 0.0021213610697115607,
+              "native": 0.001977621625529431
+            },
+            "offsets": {
+              "material": {
+                "0": 16
+              },
+              "midpoint": {
+                "0": 16
+              }
+            },
+            "outside": {
+              "material": 0.002521474503937436,
+              "midpoint": 0.002521474503937436,
+              "native": 0.002521474503937436
+            },
+            "reasons": {
+              "material": {
+                "corrected": 16
+              },
+              "midpoint": {
+                "corrected": 16
+              }
+            },
+            "total": {
+              "material": 0.004287890302766827,
+              "midpoint": 0.004642835573648997,
+              "native": 0.004499096129466867
+            }
+          },
+          {
+            "changed": {
+              "material": 16,
+              "midpoint": 16
+            },
+            "crossing": {
+              "material": 0.0016454578341702985,
+              "midpoint": 0.0017772237590259888,
+              "native": 0.0015755301388178846
+            },
+            "offsets": {
+              "material": {
+                "0": 16
+              },
+              "midpoint": {
+                "0": 16
+              }
+            },
+            "outside": {
+              "material": 0.0021142361836162075,
+              "midpoint": 0.0021142361836162075,
+              "native": 0.0021142361836162075
+            },
+            "reasons": {
+              "material": {
+                "corrected": 16
+              },
+              "midpoint": {
+                "corrected": 16
+              }
+            },
+            "total": {
+              "material": 0.003759694017786506,
+              "midpoint": 0.0038914599426421964,
+              "native": 0.003689766322434092
+            }
+          },
+          {
+            "changed": {
+              "material": 12,
+              "midpoint": 16
+            },
+            "crossing": {
+              "material": 0.0015154896882461476,
+              "midpoint": 0.0016437558854064693,
+              "native": 0.0011222959541615143
+            },
+            "offsets": {
+              "material": {
+                "0": 12
+              },
+              "midpoint": {
+                "0": 16,
+                "1": 16
+              }
+            },
+            "outside": {
+              "material": 0.0020153536729518497,
+              "midpoint": 0.00214961023423106,
+              "native": 0.0020153536729518497
+            },
+            "reasons": {
+              "material": {
+                "corrected": 12,
+                "reversible": 4
+              },
+              "midpoint": {
+                "corrected": 16
+              }
+            },
+            "total": {
+              "material": 0.0035308433611979974,
+              "midpoint": 0.003793366119637529,
+              "native": 0.003137649627113364
+            }
+          },
+          {
+            "changed": {
+              "material": 0,
+              "midpoint": 2
+            },
+            "crossing": {
+              "material": 0.00122866811318364,
+              "midpoint": 0.001317430370826724,
+              "native": 0.00122866811318364
+            },
+            "offsets": {
+              "material": {
+                "1": 16
+              },
+              "midpoint": {
+                "0": 2,
+                "1": 16
+              }
+            },
+            "outside": {
+              "material": 0.002447452289156365,
+              "midpoint": 0.002001375833963111,
+              "native": 0.0019572606282094816
+            },
+            "reasons": {
+              "material": {
+                "reversible": 16
+              },
+              "midpoint": {
+                "corrected": 2,
+                "reversible": 14
+              }
+            },
+            "total": {
+              "material": 0.003676120402340005,
+              "midpoint": 0.003318806204789835,
+              "native": 0.0031859287413931216
+            }
+          }
+        ],
+        "samples": 64,
+        "work": {
+          "changed": {
+            "material": 44,
+            "midpoint": 50
+          },
+          "crossing": {
+            "material": 0.006156031434429478,
+            "midpoint": 0.006859771084970743,
+            "native": 0.00590411583169247
+          },
+          "offsets": {
+            "material": {
+              "0": 44,
+              "1": 16
+            },
+            "midpoint": {
+              "0": 50,
+              "1": 32
+            }
+          },
+          "outside": {
+            "material": 0.009098516649661858,
+            "midpoint": 0.008786696755747815,
+            "native": 0.008608324988714975
+          },
+          "reasons": {
+            "material": {
+              "corrected": 44,
+              "reversible": 20
+            },
+            "midpoint": {
+              "corrected": 50,
+              "reversible": 14
+            }
+          },
+          "total": {
+            "material": 0.015254548084091336,
+            "midpoint": 0.015646467840718558,
+            "native": 0.014512440820407445
+          }
+        }
+      }
+    ]
+  },
+  "tag": "collision-64-16"
+}

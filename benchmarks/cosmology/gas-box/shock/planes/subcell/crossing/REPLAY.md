@@ -77,3 +77,13 @@ The workflow still had status `created`. Uploading that one file again
 and starting the same workflow succeeded. For the larger concurrent
 case wave the same compressed executable is transferred in 2 MB pieces.
 The worker checks both its joined and uncompressed SHA-256 values.
+
+Both full input-transfer attempts for the six case workflows exceeded
+the local client's 250 s command timeout. All six workflows remained
+in the created state. Recovery used `reana-client ls --json -w NAME.1`
+to compare filenames and byte counts with the staged inputs and
+`reana-client upload -w NAME.1 FILE...` to retry incomplete files in
+groups of at most three. Each verified inventory was released with
+`reana-client start -w NAME.1 -o CACHE=off`. The workers independently
+verify the complete input digests before any physics. The decision stage
+uses a single uncompressed tar packet of summary records and scripts.
