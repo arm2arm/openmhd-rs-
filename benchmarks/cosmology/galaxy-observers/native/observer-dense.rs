@@ -14,7 +14,7 @@ type Result<T> = std::result::Result<T, Box<dyn Error>>;
 
 fn export(case: &str, path: &str) -> Result<()> {
     let k08 = match case {
-        "dense" => None,
+        "dense" | "launch" => None,
         "seed" | "active" => Some(K08Config {
             seed_a: if case == "seed" { 0.0100001 } else { 0.0101 },
             radius_kpc_h: if case == "seed" { 1.0 } else { 245.0 },
@@ -28,7 +28,11 @@ fn export(case: &str, path: &str) -> Result<()> {
         h: 0.678,
         target_mass: 1e-12,
         seed,
-        wind: k08.map(|_| Wind::new(0.1, 2.0)).transpose()?,
+        wind: match case {
+            "launch" => Some(Wind::new(0.25, 1e8)?),
+            "dense" => None,
+            _ => Some(Wind::new(0.1, 2.0)?),
+        },
     };
     let background = FlatLambdaCdm::new(100., 0.308, 43.018_708_368_144_7)?;
     let accuracy = Accuracy {
