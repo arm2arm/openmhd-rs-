@@ -23,11 +23,19 @@ fn layout() -> (usize, usize) {
 }
 
 fn dense(divided: bool) -> (Universe, StarConfig) {
+    lattice_box(divided, false)
+}
+
+fn lattice_box(divided: bool, no_dark: bool) -> (Universe, StarConfig) {
+    let side = if no_dark { 4 } else { SIDE };
+    let count = side.pow(3);
+    let particles = if no_dark { 0 } else { count };
+    let fraction = if no_dark { 1.0 } else { 0.16 };
     let (rank, size) = layout();
     let background = FlatLambdaCdm::new(100.0, 1.0, 43.018_708_368_144_7).unwrap();
     let density = background.mean_density_today();
     let lattice = |i: usize, offset: f64| {
-        [i % SIDE, i / SIDE % SIDE, i / (SIDE * SIDE)].map(|k| (k as f64 + offset) / SIDE as f64)
+        [i % side, i / side % side, i / (side * side)].map(|k| (k as f64 + offset) / side as f64)
     };
     let velocity = scale(A, [7.0, -3.0, 2.0]);
     // Neutral specific energy in SI, as in galaxy_ism::closure::neutral_energy.
@@ -35,22 +43,22 @@ fn dense(divided: bool) -> (Universe, StarConfig) {
     let heat =
         1.380_649e-23 * temperature * (0.76 + 0.24 / 4.0) / ((GAMMA - 1.0) * 1.672_621_925_95e-27);
     let initial = Primitive {
-        density: 0.16 * density,
+        density: fraction * density,
         velocity,
-        pressure: (GAMMA - 1.0) * 0.16 * density * (A.powi(2) * heat / 1e6),
+        pressure: (GAMMA - 1.0) * fraction * density * (A.powi(2) * heat / 1e6),
         tracers: [0.001, 0.6, 0.0, 0.0],
     };
-    let limits = bounds(N, size);
+    let limits = bounds(count, size);
     let own = limits[rank]..limits[rank + 1];
     let sites = own.clone().map(|i| lattice(i, 0.25)).collect();
-    let volume = 1.0 / N as f64;
+    let volume = 1.0 / count as f64;
     let gas = if divided {
         let cells = vec![conserved(&initial, volume, GAMMA); own.len()];
         Gas::divided(
             BOX,
             GAMMA,
             Motion::Flow,
-            N,
+            count,
             (sites, cells),
             &vec![volume; own.len()],
         )
@@ -58,7 +66,7 @@ fn dense(divided: bool) -> (Universe, StarConfig) {
         Gas::new(BOX, GAMMA, Motion::Flow, sites, |_| initial)
     }
     .unwrap();
-    let dark = range(rank, size, N)
+    let dark = range(rank, size, particles)
         .map(|i| {
             let mut position = lattice(i, 0.75);
             if i % 4 == 1 {
@@ -82,14 +90,14 @@ fn dense(divided: bool) -> (Universe, StarConfig) {
         cool: 100.0,
     };
     let run = if divided {
-        Universe::divided(background, accuracy, A, gas, dark, N)
+        Universe::divided(background, accuracy, A, gas, dark, particles)
     } else {
         Universe::new(background, accuracy, A, gas, dark)
     }
     .unwrap();
     let config = StarConfig {
         h: 0.678,
-        target_mass: 2e-7 * initial.density * volume,
+        target_mass: if no_dark { 5e-7 } else { 2e-7 } * initial.density * volume,
         seed: [17; 32],
         wind: None,
     };
@@ -152,14 +160,14 @@ fn report(run: &Universe) {
         force.add(b"g", name, &[&pull[local]]);
     }
     for (local, p) in run.dark.iter().enumerate() {
-        let name = N + range(rank, size, N).start + local;
+        let name = gas.count() + range(rank, size, run.particles()).start + local;
         dark.add(b"dark", name, &[&[p.mass], &p.position, &p.velocity]);
         force.add(b"g", name, &[&pull[own.len() + local]]);
     }
     for (local, p) in run.stars().iter().enumerate() {
         let name = p.id.entity().counter() as usize;
-        assert_eq!(name, 2 * N + size * local + rank);
-        assert!(p.parent.entity().counter() < N as u64);
+        assert_eq!(name, gas.count() + run.particles() + size * local + rank);
+        assert!(p.parent.entity().counter() < gas.count() as u64);
         let key = [
             p.parent.entity().counter() as f64,
             p.step as f64,
@@ -262,7 +270,39 @@ fn rejection(run: &mut Universe) {
     }
 }
 
+fn empty_owners(mode: &str) {
+    let (rank, size) = layout();
+    let divided = mode == "empty";
+    let (mut run, config) = lattice_box(divided, true);
+    if divided {
+        assert_eq!(size, 4);
+        assert_eq!(run.pull().is_empty(), rank < size - 1);
+        run.enable_divided_stars(config).unwrap();
+    } else {
+        run.enable_stars(config).unwrap();
+    }
+    report(&run);
+    for step in 1..=3 {
+        let count = run.sources().unwrap().star_count();
+        let end = A + DA * step as f64;
+        run.step(end).unwrap();
+        assert_eq!(run.a, end);
+        let s = run.sources().unwrap();
+        assert!((1..run.gas.count()).contains(&(s.star_count() - count)));
+        assert!(s.last.cooled > 0.0 && s.last.supernovae > 0.0);
+        assert!(!run.stars().is_empty());
+        report(&run);
+    }
+    println!(
+        "COMPLETE mode={mode} rank={rank} size={size} pid={}",
+        std::process::id()
+    );
+}
+
 fn replay(mode: &str) {
+    if matches!(mode, "empty" | "emptyref") {
+        return empty_owners(mode);
+    }
     let divided = matches!(mode, "divided" | "guard");
     let (rank, size) = layout();
     let (mut run, config) = dense(divided);
@@ -329,7 +369,7 @@ fn main() {
     if support < Threading::Funneled {
         world.abort(2);
     }
-    let result = if matches!(mode.as_str(), "plain" | "serial") {
+    let result = if matches!(mode.as_str(), "plain" | "serial" | "emptyref") {
         assert_eq!(world.size(), 1);
         std::panic::catch_unwind(|| replay(&mode))
     } else {
