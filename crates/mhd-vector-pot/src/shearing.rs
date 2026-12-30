@@ -8,6 +8,7 @@
 mod balanced;
 mod checkpoint;
 mod dyadic;
+mod floor;
 mod gravity;
 mod heat;
 mod mesh;
@@ -18,6 +19,7 @@ mod transport;
 use crate::gauge::Cleaning;
 use crate::moving3::{CellState3, OrbitalShear3};
 pub use dyadic::{ContactRejection, ContactRejectionReason, ContactStep};
+pub use floor::Floor;
 pub use gravity::{Disc, Field, Gravity};
 use mesh::BACK;
 pub use mesh::Mesh;
@@ -87,6 +89,13 @@ pub struct Exchange {
     /// conservative energy exchange, not additional box energy sources.
     pub ohmic_heat: f64,
     pub viscous_heat: f64,
+    /// What the [`Floor`] has added. The energy leaves out the energy of gravity, which
+    /// then appears in [`Diagnostics::gravity_balance`].
+    pub lifted: Conservative,
+    /// The same energy without the flow of the orbits.
+    pub lift_energy: f64,
+    /// Mass that the [`Floor`] has moved to thin cells.
+    pub moved: f64,
 }
 
 #[derive(Clone, Copy, Debug)]
@@ -111,6 +120,7 @@ pub struct Snapshot {
     pub config: Config,
     pub disc: Disc,
     pub transport: Transport,
+    pub floor: Option<Floor>,
     pub initial_potential: f64,
     pub time: f64,
     pub state: Vec<CellState3>,
@@ -308,6 +318,7 @@ impl ShearingBox {
             config,
             disc,
             transport,
+            floor: None,
             initial_potential: mesh.pull(disc, &state)?.map_or(0., |p| p.energy),
             time: 0.,
             initial: totals(&state),
@@ -336,6 +347,9 @@ impl ShearingBox {
         mean: Vec3,
         potential: impl Fn(Vec3) -> Vec3 + Sync,
     ) -> Result<(), String> {
+        if self.snapshot.floor.is_some() {
+            return Err("a disc with a floor takes no field".into());
+        }
         let gas = self.primitives()?;
         let mut next = self.snapshot.copy(&self.mesh.store);
         // The uniform field winds up in the shear since t = 0.
@@ -433,6 +447,7 @@ impl ShearingBox {
         let s = &self.snapshot;
         let mut expected = plus(plus(s.initial, 1., s.exchange.seam), 1., s.exchange.orbit);
         expected = plus(expected, 1., s.exchange.gravity);
+        expected = plus(expected, 1., s.exchange.lifted);
         expected[3] += s.exchange.wall;
         expected[4] -= s.exchange.cooled;
         let budget = plus(totals(&s.state), -1., expected);
@@ -446,6 +461,7 @@ impl ShearingBox {
                             + s.exchange.gravity[i].abs()
                             + if i == 3 { s.exchange.wall.abs() } else { 0. }
                             + if i == 4 { s.exchange.cooled } else { 0. }
+                            + s.exchange.lifted[i].abs()
                             + s.exchange.seam[i].abs())
         }) {
             return Err("unbalanced shearing box update".into());
@@ -621,6 +637,16 @@ fn pressure_slope(i: usize, plane: usize, dz: f64, q: &[Primitive], field: &Fiel
     source(i) + slope
 }
 
+/// The centred difference, but at most twice the smaller one-sided difference, and
+/// zero at an extremum.
+fn monotone(below: f64, above: f64) -> f64 {
+    if below * above <= 0. {
+        return 0.;
+    }
+    let most = 2. * below.abs().min(above.abs());
+    (0.5 * (below + above)).clamp(-most, most)
+}
+
 /// Low-order side of the regularized blend, selected afresh for each step.
 #[derive(Clone, Copy, PartialEq)]
 enum AverageFlux {
@@ -709,6 +735,14 @@ impl Config {
                     if i < plane || i >= n - plane {
                         let lo = if i < plane { i } else { i - plane };
                         grad[2][0] = (values[lo + plane][0] - values[lo][0]) / mesh.spacing[2];
+                    } else if averages == AverageFlux::TraceContact {
+                        // Across the surface of the disc the density falls by orders of
+                        // magnitude. A centred slope would let a thin cell lose the
+                        // density of the thick one below it.
+                        for (k, slope) in grad[2].iter_mut().enumerate().take(4) {
+                            let [a, b, c] = [i - plane, i, i + plane].map(|j| values[j][k]);
+                            *slope = monotone(b - a, c - b) / mesh.spacing[2];
+                        }
                     }
                 }
                 grad
@@ -982,7 +1016,9 @@ impl Config {
             }
         }
         if mesh.walls {
-            for id in 0..faces.len() {
+            // The contacts of the top layer and the extra ones of the lowest layer.
+            let plane = self.cells[0] * self.cells[1];
+            for id in (n - plane) * count..faces.len() {
                 let (_, f, neighbour) = mesh.contact(id);
                 if neighbour.is_none() {
                     exchange.wall += -f.area * received(id)[0][3];
@@ -1069,20 +1105,23 @@ impl ShearingBox {
     ) -> Result<(), String> {
         let s = &self.snapshot;
         let c = s.config;
+        let supported = match s.disc.gravity {
+            Gravity::Sheet(_) => true,
+            Gravity::Stratified { .. } => averages == AverageFlux::TraceContact,
+            _ => false,
+        };
         if averages != AverageFlux::Rusanov
-            && (!s.disc.regularize
-                || !matches!(s.disc.gravity, Gravity::Sheet(_))
-                || c.vertical_speed != 0.)
+            && (!s.disc.regularize || !supported || c.vertical_speed != 0.)
         {
             return Err(
                 "contact blend requires a regularized gravity sheet with zero vertical boost"
                     .into(),
             );
         }
-        // Only the trace sensor has been tested with a field, and the power
-        // accounting leaves the magnetic terms out.
+        // Only the trace sensor in a sheet has been tested with a field, and the
+        // power accounting leaves the magnetic terms out.
         let nonmagnetic = averages != AverageFlux::Rusanov
-            && (averages != AverageFlux::TraceContact || work.is_some());
+            && (averages != AverageFlux::TraceContact || work.is_some() || c.cells[2] > 1);
         if nonmagnetic
             && (c.mean != [0.; 3]
                 || !parallel::all(s.state.len(), |i| {
@@ -1145,6 +1184,13 @@ impl ShearingBox {
                 dt,
                 weight,
             );
+            trial.exchange.lifted = average(
+                s.exchange.lifted,
+                trial.exchange.lifted,
+                [0.; 5],
+                dt,
+                weight,
+            );
             let work = |e: Exchange| {
                 [
                     e.background_work,
@@ -1152,6 +1198,8 @@ impl ShearingBox {
                     e.wall,
                     e.ohmic_heat,
                     e.viscous_heat,
+                    e.lift_energy,
+                    e.moved,
                 ]
             };
             [
@@ -1160,6 +1208,8 @@ impl ShearingBox {
                 trial.exchange.wall,
                 trial.exchange.ohmic_heat,
                 trial.exchange.viscous_heat,
+                trial.exchange.lift_energy,
+                trial.exchange.moved,
             ] = average(
                 work(s.exchange),
                 work(trial.exchange),
@@ -1169,6 +1219,7 @@ impl ShearingBox {
             );
             trial.time = time;
             mesh = mesh.at(time)?;
+            trial.lift(&mesh);
         }
         Self::cool(&mut trial, &mesh, self.eos, 0.5 * dt)?;
         let next = Self {
