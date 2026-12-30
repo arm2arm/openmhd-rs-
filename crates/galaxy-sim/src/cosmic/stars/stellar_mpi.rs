@@ -1,4 +1,4 @@
-//! Thermal G3 on rank-owned cells. Communicate one summary per rank and
+//! G3 on rank-owned cells. Communicate one summary per rank and
 //! send each new particle once to its permanent owner. No global cell table.
 
 use super::{CellTransfers, CosmicError, SourceBudget, Star, StarConfig, StellarSources, Universe};
@@ -16,10 +16,10 @@ const LOST: CosmicError = CosmicError::Setup("lost communication in divided stel
 const MAX_COUNT: usize = 1 << 53;
 
 impl Universe {
-    /// Enable thermal-only G3 on an initial [`Universe::divided`] box. Call
+    /// Enable G3 with optional paired kinetic feedback on an initial [`Universe::divided`] box. Call
     /// collectively with the same configuration. Advance with [`Universe::step`].
-    /// [`Universe::enable_divided_k08`] adds one sink. The ordinary checkpoint
-    /// and winds remain serial.
+    /// [`Universe::enable_divided_k08`] adds one sink. Use the divided
+    /// checkpoint to preserve rank-owned gas and wind reserves.
     ///
     /// Stars receive consecutive IDs after all gas and dark matter, in order
     /// of step then global parent ID. For P ranks the nth star (from zero)
@@ -36,15 +36,17 @@ impl Universe {
             && self.gas.domain.shear == Default::default()
             && self.steps == 0
             && self.sources.is_none()
-            && self.adapts().is_ok_and(|adapts| !adapts)
-            && config.wind.is_none();
+            && self.adapts().is_ok_and(|adapts| !adapts);
         if !agree(ready) {
             return Err(CosmicError::Setup(
-                "divided stars need an initial unsheared fixed catalogue without winds",
+                "divided stars need an initial unsheared fixed catalogue",
             ));
         }
         let mut profile = vec![self.a, config.h, config.target_mass];
         profile.extend(config.seed.map(f64::from));
+        if let Some(model) = config.wind {
+            profile.extend([model.fraction(), model.loading()]);
+        }
         if !alike(&profile) {
             return Err(INCONSISTENT);
         }
@@ -72,7 +74,7 @@ impl Universe {
             && model.is_ok()
             && self
                 .sources()
-                .is_some_and(|s| s.divided_stars == Some(0) && s.k08.is_none() && s.wind.is_none());
+                .is_some_and(|s| s.divided_stars == Some(0) && s.k08.is_none());
         if !agree(ready)
             || !alike(&[
                 self.a,
@@ -107,7 +109,11 @@ impl Universe {
         let ready = same_partition
             && self.gas.domain.shear == Default::default()
             && self.adapts().is_ok_and(|adapts| !adapts)
-            && sources.wind.is_none()
+            && sources.wind.as_ref().map(|w| w.model) == sources.config.wind
+            && sources
+                .wind
+                .as_ref()
+                .is_none_or(|w| w.credits_j.len() == self.gas.own().len())
             && sources.divided_stars.is_some()
             && self
                 .particles()
@@ -115,7 +121,7 @@ impl Universe {
                 .saturating_add(2 * self.gas.count())
                 .saturating_add(usize::from(sources.k08.is_some()))
                 <= MAX_COUNT;
-        let clock = [
+        let mut clock = vec![
             self.a,
             end,
             f64::from_bits(self.steps),
@@ -124,6 +130,17 @@ impl Universe {
             f64::from(sources.k08.is_some()),
             f64::from(self.black_hole().is_some()),
         ];
+        if let Some(w) = &sources.wind {
+            clock.extend([
+                w.model.fraction(),
+                w.model.loading(),
+                w.credited_j,
+                sources.divided_pending,
+                w.launched.spent_j,
+                w.launched.launched_kg,
+                f64::from_bits(w.launched.events),
+            ]);
+        }
         if !agree(ready) || !alike(&clock) {
             return Err(INCONSISTENT);
         }

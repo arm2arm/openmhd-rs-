@@ -35,10 +35,11 @@ impl Universe {
             ));
         }
         let peers = current();
-        let thermal_only = self
-            .sources()
-            .is_none_or(|s| s.config.wind.is_none() && s.wind_credits_j().is_none());
-        let supported = thermal_only
+        let supported_sources = self.divided.is_some()
+            || self
+                .sources()
+                .is_none_or(|s| s.config.wind.is_none() && s.wind_credits_j().is_none());
+        let supported = supported_sources
             && self.lightest == 0.
             && self.heaviest == 0.
             && self.gas.domain.shear == Default::default()
@@ -53,7 +54,7 @@ impl Universe {
             && (self.divided.is_some() || peers.as_ref().is_none_or(|p| p.size() == 1));
         if !peers::agree(supported) {
             return Err(CosmicError::Setup(
-                "dark blocks require gas and dark matter without winds or cell adaptation, divided for multiple ranks",
+                "dark blocks require gas and dark matter without adaptation, divided for winds or multiple ranks",
             ));
         }
         if !(end.is_finite() && end > self.a && eta.is_finite() && eta > 0. && maximum_bin <= 16) {

@@ -22,6 +22,8 @@ use rayon::prelude::*;
 mod checkpoint;
 pub(super) mod k08;
 mod stellar_mpi;
+mod sum;
+mod wind_mpi;
 
 /// Explicit choices for the zero-UV, evolving-CMB profile. Box units are Mpc/h,
 /// 10^10 solar masses/h and km/s. The profile uses the ionized G3 threshold
@@ -144,6 +146,9 @@ pub struct StellarSources {
     pub expected_by_cell: Vec<f64>,
     pub(super) k08: Option<k08::K08>,
     wind: Option<wind::State>,
+    // Global pending joules for divided winds. Reading a budget, e.g.
+    // for the root's history, must never start a collective.
+    divided_pending: f64,
     closure: Closure,
     draws: RandomStars,
 }
@@ -167,9 +172,19 @@ impl StellarSources {
 
     /// Physical joules and kilograms. Launched mass includes repeated kicks.
     pub fn wind_budget(&self) -> Option<wind::Budget> {
-        self.wind.as_ref().map(wind::State::budget)
+        let state = self.wind.as_ref()?;
+        Some(if self.divided_stars.is_some() {
+            wind::Budget {
+                credited_j: state.credited_j,
+                pending_j: self.divided_pending,
+                launched: state.launched,
+            }
+        } else {
+            state.budget()
+        })
     }
 
+    /// Per-cell unspent energy in joules, in local [Gas::own] order.
     pub fn wind_credits_j(&self) -> Option<&[f64]> {
         Some(&self.wind.as_ref()?.credits_j)
     }
@@ -220,6 +235,7 @@ impl StellarSources {
             start_a: a,
             stars: Vec::new(),
             divided_stars: None,
+            divided_pending: 0.,
             last: SourceBudget::default(),
             total: SourceBudget::default(),
             expected_by_cell: vec![0.0; cells],
@@ -528,21 +544,29 @@ impl Universe {
         if let Some(reserve) = &mut sources.wind {
             // Birth takes the pre-kick velocity. The remaining gas alone
             // receives the impulses. In this fixed catalogue IDs are indices.
-            let names: Vec<_> = (0..self.gas.len() as u64).collect();
             let units = wind::Units {
                 mass_kg: mass,
                 velocity_m_s: 1000.0 / a,
                 length_m: a * length,
             };
-            let launched = reserve
-                .apply_at(
-                    &mut self.gas,
-                    &names,
-                    &active,
-                    StellarSources::original(),
-                    units,
-                )
-                .map_err(CosmicError::Wind)?;
+            let launched = if self.divided.is_some() {
+                let (launch, pending) = phase("wind pairs", || {
+                    wind_mpi::apply(&mut self.gas, reserve, &active, units)
+                })?;
+                sources.divided_pending = pending;
+                launch
+            } else {
+                let names: Vec<_> = (0..self.gas.len() as u64).collect();
+                reserve
+                    .apply_at(
+                        &mut self.gas,
+                        &names,
+                        &active,
+                        StellarSources::original(),
+                        units,
+                    )
+                    .map_err(CosmicError::Wind)?
+            };
             budget.scaled_wind = a * a * launched.spent_j / energy;
         }
         let mut changed = false;

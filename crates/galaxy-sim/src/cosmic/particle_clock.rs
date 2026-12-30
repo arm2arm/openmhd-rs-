@@ -45,15 +45,15 @@ pub struct ParticleStepReport {
 }
 
 impl Universe {
-    /// Advance thermal G3 with block gravity for all dark matter, existing
+    /// Advance G3 with block gravity for all dark matter, existing
     /// stars and an optional K08 sink. Cross-species short pairs follow
     /// the faster partner. The starting particle-only TreePM field sets
     /// the bins. Gas retains its Courant schedule. Births, seed assembly
     /// and feedback occur after the synchronized closing kick.
     ///
     /// Call collectively with the same arguments on all ranks. Failed
-    /// trials leave the live box unchanged. Requires dark matter, thermal
-    /// sources and a fixed gas catalogue. See also [Self::step_dark_blocks].
+    /// trials leave the live box unchanged. Requires dark matter, stellar
+    /// sources and a fixed gas catalogue. Winds require a divided box. See also [Self::step_dark_blocks].
     pub fn step_particle_blocks(
         &mut self,
         end: f64,
@@ -65,10 +65,9 @@ impl Universe {
                 "different particle block clocks across ranks",
             ));
         }
-        let ready = self
-            .sources()
-            .is_some_and(|s| s.config.wind.is_none() && s.wind_credits_j().is_none())
-            && self.particles() > 0
+        let ready = self.sources().is_some_and(|s| {
+            self.divided.is_some() || (s.config.wind.is_none() && s.wind_credits_j().is_none())
+        }) && self.particles() > 0
             && self.lightest == 0.
             && self.heaviest == 0.
             && self.gas.domain.shear == Default::default()
@@ -81,7 +80,7 @@ impl Universe {
                     + usize::from(self.black_hole().is_some());
         if !peers::agree(ready) {
             return Err(CosmicError::Setup(
-                "particle blocks require a thermal G3 box with dark matter and no winds or adaptation",
+                "particle blocks require G3, dark matter, fixed cells and a divided box for winds",
             ));
         }
         if !(eta.is_finite() && eta > 0. && maximum_bin <= 16) {
