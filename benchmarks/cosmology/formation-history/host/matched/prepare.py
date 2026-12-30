@@ -40,7 +40,7 @@ def sources(key, boxes):
     return rows
 
 
-def stage(job, files, dest):
+def stage(job, files, dest, outputs=None):
     driver = (ROOT/"reana/remote.py").read_text()
     image = re.search("^IMAGE = '([^']+)'", driver, re.MULTILINE).group(1)
     if not image.endswith("@sha256:"+job["image_sha256"]) or set(files) != set(job["inputs"]):
@@ -61,7 +61,10 @@ def stage(job, files, dest):
         if digest.hexdigest() != job["inputs"][name]:
             raise ValueError(f"changed input {path}")
         cmd += f"cat {name}.part* > {name}\necho '{digest.hexdigest()}  {name}' | sha256sum -c -\n"
-    cmd += ("export RAYON_NUM_THREADS=1 OMP_NUM_THREADS=1 RUST_TEST_THREADS=1 "
+    threads = job.get("threads", 1)
+    if type(threads) is not int or not 1 <= threads <= job["cpu"]:
+        raise ValueError("invalid Rayon thread count")
+    cmd += (f"export RAYON_NUM_THREADS={threads} OMP_NUM_THREADS=1 RUST_TEST_THREADS=1 "
             "OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1\n"
             "(date -u; uname -m; nproc; cat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max "
             "2>/dev/null || true; sha256sum "+" ".join(files)+") > receipt\n"
@@ -74,7 +77,7 @@ def stage(job, files, dest):
     step = dict(name="control", environment=image, compute_backend="kubernetes",
                 kubernetes_memory_limit=job["memory"], kubernetes_cpu_request=str(job["cpu"]),
                 kubernetes_cpu_limit=str(job["cpu"]), commands=["bash execute.sh"])
-    extra = ["hosts.png"] if "plot.py" in files else []
+    extra = (["hosts.png"] if "plot.py" in files else []) if outputs is None else outputs
     spec = dict(version="0.9.0", inputs=dict(files=parts+["execute.sh"]),
                 workflow=dict(type="serial", specification=dict(steps=[step])),
                 outputs=dict(files=["progress", "receipt", *extra]))
