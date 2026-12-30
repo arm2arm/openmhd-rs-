@@ -39,3 +39,53 @@ removes the requirement that the histories repeat. It describes a
 retain the earlier requirement from 52e2d1600. Neither that change
 nor the [runtime amendment](EXTENSION.md) changes the original
 hydrodynamic measurements or the criteria of the guard study.
+
+## Result of the isolation
+
+**Changing only that guard reproduces both clock splits.** See the
+[original cutoffs](originals.json), [all output differences and
+workflow chains](comparison.json) and [input and output hashes](logs).
+The conditional executable is the 1705bdaec build with SHA-256
+`7fed3e9da69658b143211f55b7a676d59de83767231c3b0fac033071efa19ff3`.
+With the [single change](unconditional.patch) it becomes
+`9c4b3557854ab098dce2739bd3a9dbb3b8ed05b0f1f97ae308402f7399218eba`.
+
+| γ, guard | Original REANA workflow | Final workflow if resumed | Ωt | Steps | Halved |
+|---|---|---|---:|---:|---:|
+| 2, conditional | dct29r1-gr1c2-conditional2.1 | dct29r1-extg1rc2-cont1conditional2.1 | 8.25 | 5547 | 2 |
+| 2, restored | dct29r1-gr1u2-unconditional2.1 | dct29r1-extg1ru2-cont1unconditional2.1 | 8.25 | 5580 | 4 |
+| 5/3, conditional | dct29r1-gr1c53-conditional53.1 | — | 8.50 | 4949 | 2 |
+| 5/3, restored | dct29r1-gr1u53-unconditional53.1 | dct29r1-extg1ru53-cont1unconditional53.1 | 8.50 | 5027 | 7 |
+
+For γ = 2 every non-timekeeping column between new builds agrees
+through 8.0 (33 rows). For γ = 5/3 they agree through 8.25 (34
+rows). This includes both energy ledgers and all integer counters.
+At the target each conditional pair of counters agrees with 1705bdaec
+alone, and each restored pair agrees with 533b933fe alone. The table
+at the top gives the observed Q and density changes exactly, from
+restored to conditional. Against the corresponding archival history,
+only the following differences remain, excluding elapsed wall time.
+
+* The largest difference of the open budget is 3.62×10⁻¹⁴ per area.
+* In the restored γ = 2 case the potential at 1.75 differs by
+  10⁻¹⁰ in the last printed digit. The optimized reductions were
+  present in both new executables.
+
+The three stopped parents reached 4.471796099682567 (3469 steps),
+4.476289418250339 (3472) and 5.748512305664455 (3455) respectively
+in the order of resumed rows above. Each had two halvings. Their
+last output times were 4.25, 4.25 and 5.5. Independent downloads
+agreed, including the four driver words after the checksummed
+state. The zero-step preflights and continuations retained the
+parent histories exactly. All six restart workflows observed
+16 CPUs in the inherited affinity mask and cpuset 0–15. They
+requested 48 CPUs with one 48-thread Rayon pool, 16 GiB and
+single-threaded BLAS and OpenMP. The receipt's nproc value of 1
+was collected with OMP_NUM_THREADS=1. The actual affinity of the
+original four runs was not recorded. No throughput inference.
+
+This identifies a sufficient cause for the first clock split.
+It does not identify a unique cause of the later nonlinear drift
+or establish which schedule is more accurate. Keep each trajectory
+under its own build and clock. Do not repair a replay by combining
+rows from the two builds.

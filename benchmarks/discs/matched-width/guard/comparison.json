@@ -1,0 +1,1519 @@
+{
+  "2": {
+    "builds": {
+      "conditional": {
+        "clock_matches": true,
+        "complete": true,
+        "differences": {
+          "1705bdae": {
+            "open": {
+              "count": 14,
+              "first": [
+                0.75,
+                1.818989404e-14,
+                6.543160111e-19
+              ],
+              "maximum": 3.5065284009e-14
+            }
+          },
+          "533b933f": {
+            "cooled": {
+              "count": 1,
+              "first": [
+                8.25,
+                9.706395187e-09,
+                9.706395192e-09
+              ],
+              "maximum": 5.000000746056408e-18
+            },
+            "gravity": {
+              "count": 1,
+              "first": [
+                8.25,
+                0.03308606205,
+                0.03308606234
+              ],
+              "maximum": 2.900000031780259e-10
+            },
+            "halved": {
+              "count": 1,
+              "first": [
+                8.25,
+                4.0,
+                2.0
+              ],
+              "maximum": 2.0
+            },
+            "kinetic": {
+              "count": 1,
+              "first": [
+                8.25,
+                0.2272149991,
+                0.2272150173
+              ],
+              "maximum": 1.8199999979318093e-08
+            },
+            "open": {
+              "count": 14,
+              "first": [
+                0.75,
+                1.818989404e-14,
+                6.543160111e-19
+              ],
+              "maximum": 3.5029756872e-14
+            },
+            "p_min": {
+              "count": 1,
+              "first": [
+                8.25,
+                0.1436908822,
+                0.1436909119
+              ],
+              "maximum": 2.969999998714279e-08
+            },
+            "potential": {
+              "count": 2,
+              "first": [
+                1.75,
+                -0.1256496085,
+                -0.1256496086
+              ],
+              "maximum": 1.500000013088254e-09
+            },
+            "pressure": {
+              "count": 1,
+              "first": [
+                8.25,
+                1.661115999,
+                1.661115978
+              ],
+              "maximum": 2.099999996119095e-08
+            },
+            "q": {
+              "count": 1,
+              "first": [
+                8.25,
+                2.715169188,
+                2.715169134
+              ],
+              "maximum": 5.4000000027087935e-08
+            },
+            "reynolds": {
+              "count": 1,
+              "first": [
+                8.25,
+                0.06184295721,
+                0.06184296472
+              ],
+              "maximum": 7.509999996879735e-09
+            },
+            "rho_max": {
+              "count": 1,
+              "first": [
+                8.25,
+                3.274887145,
+                3.274873758
+              ],
+              "maximum": 1.3387000000086857e-05
+            },
+            "rho_min": {
+              "count": 1,
+              "first": [
+                8.25,
+                0.2198176475,
+                0.2198176281
+              ],
+              "maximum": 1.9399999995339812e-08
+            },
+            "steps": {
+              "count": 1,
+              "first": [
+                8.25,
+                5580.0,
+                5547.0
+              ],
+              "maximum": 33.0
+            },
+            "viscous": {
+              "count": 1,
+              "first": [
+                8.25,
+                0.001482919628,
+                0.001482919697
+              ],
+              "maximum": 6.899999994113004e-11
+            }
+          }
+        },
+        "end": 8.25,
+        "final_matches": {
+          "1705bdae": true,
+          "533b933f": false
+        },
+        "last": [
+          5547,
+          2
+        ],
+        "observed_differences": {
+          "1705bdae": {},
+          "533b933f": {
+            "cooled": {
+              "count": 1,
+              "first": [
+                8.25,
+                9.706395187e-09,
+                9.706395192e-09
+              ],
+              "maximum": 5.000000746056408e-18
+            },
+            "gravity": {
+              "count": 1,
+              "first": [
+                8.25,
+                0.03308606205,
+                0.03308606234
+              ],
+              "maximum": 2.900000031780259e-10
+            },
+            "halved": {
+              "count": 1,
+              "first": [
+                8.25,
+                4.0,
+                2.0
+              ],
+              "maximum": 2.0
+            },
+            "kinetic": {
+              "count": 1,
+              "first": [
+                8.25,
+                0.2272149991,
+                0.2272150173
+              ],
+              "maximum": 1.8199999979318093e-08
+            },
+            "open": {
+              "count": 1,
+              "first": [
+                8.25,
+                1.225686219e-15,
+                1.818989404e-14
+              ],
+              "maximum": 1.6964207821e-14
+            },
+            "p_min": {
+              "count": 1,
+              "first": [
+                8.25,
+                0.1436908822,
+                0.1436909119
+              ],
+              "maximum": 2.969999998714279e-08
+            },
+            "potential": {
+              "count": 1,
+              "first": [
+                8.25,
+                -0.1572788284,
+                -0.1572788299
+              ],
+              "maximum": 1.500000013088254e-09
+            },
+            "pressure": {
+              "count": 1,
+              "first": [
+                8.25,
+                1.661115999,
+                1.661115978
+              ],
+              "maximum": 2.099999996119095e-08
+            },
+            "q": {
+              "count": 1,
+              "first": [
+                8.25,
+                2.715169188,
+                2.715169134
+              ],
+              "maximum": 5.4000000027087935e-08
+            },
+            "reynolds": {
+              "count": 1,
+              "first": [
+                8.25,
+                0.06184295721,
+                0.06184296472
+              ],
+              "maximum": 7.509999996879735e-09
+            },
+            "rho_max": {
+              "count": 1,
+              "first": [
+                8.25,
+                3.274887145,
+                3.274873758
+              ],
+              "maximum": 1.3387000000086857e-05
+            },
+            "rho_min": {
+              "count": 1,
+              "first": [
+                8.25,
+                0.2198176475,
+                0.2198176281
+              ],
+              "maximum": 1.9399999995339812e-08
+            },
+            "steps": {
+              "count": 1,
+              "first": [
+                8.25,
+                5580.0,
+                5547.0
+              ],
+              "maximum": 33.0
+            },
+            "viscous": {
+              "count": 1,
+              "first": [
+                8.25,
+                0.001482919628,
+                0.001482919697
+              ],
+              "maximum": 6.899999994113004e-11
+            }
+          }
+        },
+        "observed_matches": {
+          "1705bdae": true,
+          "533b933f": false
+        },
+        "rc": 0,
+        "stages": [
+          {
+            "log": "STOPPED at t = 4.471796099682567 after 3469 steps",
+            "sha256": "7469afd509e975069d55d3df12a4ab904c90cca1008e9b0589b6cbc594c394ec",
+            "stage": "original",
+            "state": "1104ca6df335630932014ecb68f410f820002caf09347eac178769fbd587565d",
+            "workflow": "dct29r1-gr1c2-conditional2.1"
+          },
+          {
+            "log": "COMPLETE t = 4.471796099682567 in 3469 steps, 2 trials halved, 2 s",
+            "sha256": "cf4b2a6b1d784dc5f72315836fbd4f9b7327313f91aa36f5ec14b39e144aa959",
+            "stage": "check",
+            "state": "1104ca6df335630932014ecb68f410f820002caf09347eac178769fbd587565d",
+            "visibility": {
+              "affinity_count": 16,
+              "cpuset_effective": "0-15"
+            },
+            "workflow": "dct29r1-extg1pc2-pre1conditional2.1"
+          },
+          {
+            "log": "COMPLETE t = 8.25 in 5547 steps, 2 trials halved, 1475 s",
+            "sha256": "f9d948c7b1e78b4b9f070c108eab507dec9138375bbf4ac909db4710a88edf95",
+            "stage": "resume",
+            "state": "0de3fdfe0585c9279f2d40061441ad5705cfdd32b13e24b94668407805969aaa",
+            "visibility": {
+              "affinity_count": 16,
+              "cpuset_effective": "0-15"
+            },
+            "workflow": "dct29r1-extg1rc2-cont1conditional2.1"
+          }
+        ],
+        "terminal": {
+          "halved": 2,
+          "steps": 5547,
+          "time": 8.25
+        },
+        "workflow": "dct29r1-extg1rc2-cont1conditional2.1"
+      },
+      "unconditional": {
+        "clock_matches": true,
+        "complete": true,
+        "differences": {
+          "1705bdae": {
+            "cooled": {
+              "count": 1,
+              "first": [
+                8.25,
+                9.706395192e-09,
+                9.706395187e-09
+              ],
+              "maximum": 5.000000746056408e-18
+            },
+            "gravity": {
+              "count": 1,
+              "first": [
+                8.25,
+                0.03308606234,
+                0.03308606205
+              ],
+              "maximum": 2.900000031780259e-10
+            },
+            "halved": {
+              "count": 1,
+              "first": [
+                8.25,
+                2.0,
+                4.0
+              ],
+              "maximum": 2.0
+            },
+            "kinetic": {
+              "count": 1,
+              "first": [
+                8.25,
+                0.2272150173,
+                0.2272149991
+              ],
+              "maximum": 1.8199999979318093e-08
+            },
+            "open": {
+              "count": 14,
+              "first": [
+                0.75,
+                1.818989404e-14,
+                6.543160111e-19
+              ],
+              "maximum": 3.5065284009e-14
+            },
+            "p_min": {
+              "count": 1,
+              "first": [
+                8.25,
+                0.1436909119,
+                0.1436908822
+              ],
+              "maximum": 2.969999998714279e-08
+            },
+            "potential": {
+              "count": 1,
+              "first": [
+                8.25,
+                -0.1572788299,
+                -0.1572788284
+              ],
+              "maximum": 1.500000013088254e-09
+            },
+            "pressure": {
+              "count": 1,
+              "first": [
+                8.25,
+                1.661115978,
+                1.661115999
+              ],
+              "maximum": 2.099999996119095e-08
+            },
+            "q": {
+              "count": 1,
+              "first": [
+                8.25,
+                2.715169134,
+                2.715169188
+              ],
+              "maximum": 5.4000000027087935e-08
+            },
+            "reynolds": {
+              "count": 1,
+              "first": [
+                8.25,
+                0.06184296472,
+                0.06184295721
+              ],
+              "maximum": 7.509999996879735e-09
+            },
+            "rho_max": {
+              "count": 1,
+              "first": [
+                8.25,
+                3.274873758,
+                3.274887145
+              ],
+              "maximum": 1.3387000000086857e-05
+            },
+            "rho_min": {
+              "count": 1,
+              "first": [
+                8.25,
+                0.2198176281,
+                0.2198176475
+              ],
+              "maximum": 1.9399999995339812e-08
+            },
+            "steps": {
+              "count": 1,
+              "first": [
+                8.25,
+                5547.0,
+                5580.0
+              ],
+              "maximum": 33.0
+            },
+            "viscous": {
+              "count": 1,
+              "first": [
+                8.25,
+                0.001482919697,
+                0.001482919628
+              ],
+              "maximum": 6.899999994113004e-11
+            }
+          },
+          "533b933f": {
+            "open": {
+              "count": 14,
+              "first": [
+                0.75,
+                1.818989404e-14,
+                6.543160111e-19
+              ],
+              "maximum": 3.5029756872e-14
+            },
+            "potential": {
+              "count": 1,
+              "first": [
+                1.75,
+                -0.1256496085,
+                -0.1256496086
+              ],
+              "maximum": 9.999998051846148e-11
+            }
+          }
+        },
+        "end": 8.25,
+        "final_matches": {
+          "1705bdae": false,
+          "533b933f": true
+        },
+        "last": [
+          5580,
+          4
+        ],
+        "observed_differences": {
+          "1705bdae": {
+            "cooled": {
+              "count": 1,
+              "first": [
+                8.25,
+                9.706395192e-09,
+                9.706395187e-09
+              ],
+              "maximum": 5.000000746056408e-18
+            },
+            "gravity": {
+              "count": 1,
+              "first": [
+                8.25,
+                0.03308606234,
+                0.03308606205
+              ],
+              "maximum": 2.900000031780259e-10
+            },
+            "halved": {
+              "count": 1,
+              "first": [
+                8.25,
+                2.0,
+                4.0
+              ],
+              "maximum": 2.0
+            },
+            "kinetic": {
+              "count": 1,
+              "first": [
+                8.25,
+                0.2272150173,
+                0.2272149991
+              ],
+              "maximum": 1.8199999979318093e-08
+            },
+            "p_min": {
+              "count": 1,
+              "first": [
+                8.25,
+                0.1436909119,
+                0.1436908822
+              ],
+              "maximum": 2.969999998714279e-08
+            },
+            "potential": {
+              "count": 1,
+              "first": [
+                8.25,
+                -0.1572788299,
+                -0.1572788284
+              ],
+              "maximum": 1.500000013088254e-09
+            },
+            "pressure": {
+              "count": 1,
+              "first": [
+                8.25,
+                1.661115978,
+                1.661115999
+              ],
+              "maximum": 2.099999996119095e-08
+            },
+            "q": {
+              "count": 1,
+              "first": [
+                8.25,
+                2.715169134,
+                2.715169188
+              ],
+              "maximum": 5.4000000027087935e-08
+            },
+            "reynolds": {
+              "count": 1,
+              "first": [
+                8.25,
+                0.06184296472,
+                0.06184295721
+              ],
+              "maximum": 7.509999996879735e-09
+            },
+            "rho_max": {
+              "count": 1,
+              "first": [
+                8.25,
+                3.274873758,
+                3.274887145
+              ],
+              "maximum": 1.3387000000086857e-05
+            },
+            "rho_min": {
+              "count": 1,
+              "first": [
+                8.25,
+                0.2198176281,
+                0.2198176475
+              ],
+              "maximum": 1.9399999995339812e-08
+            },
+            "steps": {
+              "count": 1,
+              "first": [
+                8.25,
+                5547.0,
+                5580.0
+              ],
+              "maximum": 33.0
+            },
+            "viscous": {
+              "count": 1,
+              "first": [
+                8.25,
+                0.001482919697,
+                0.001482919628
+              ],
+              "maximum": 6.899999994113004e-11
+            }
+          },
+          "533b933f": {
+            "open": {
+              "count": 1,
+              "first": [
+                8.25,
+                1.225686219e-15,
+                1.818989404e-14
+              ],
+              "maximum": 1.6964207821e-14
+            }
+          }
+        },
+        "observed_matches": {
+          "1705bdae": false,
+          "533b933f": true
+        },
+        "rc": 0,
+        "stages": [
+          {
+            "log": "STOPPED at t = 4.476289418250339 after 3472 steps",
+            "sha256": "2896ecd7d1c3e13a35c33118f3bb4ca6bbd0504ff3f28c8342a61dadc3aab44f",
+            "stage": "original",
+            "state": "5b92f7b011af00c265b7fdb73422ee618609372e238cf826e1f92eccacd06528",
+            "workflow": "dct29r1-gr1u2-unconditional2.1"
+          },
+          {
+            "log": "COMPLETE t = 4.476289418250339 in 3472 steps, 2 trials halved, 2 s",
+            "sha256": "839202f3c92f378350b49da6a23d3547569818446de9a917e953b7b8d5064ff8",
+            "stage": "check",
+            "state": "5b92f7b011af00c265b7fdb73422ee618609372e238cf826e1f92eccacd06528",
+            "visibility": {
+              "affinity_count": 16,
+              "cpuset_effective": "0-15"
+            },
+            "workflow": "dct29r1-extg1pu2-pre1unconditional2.1"
+          },
+          {
+            "log": "COMPLETE t = 8.25 in 5580 steps, 4 trials halved, 1485 s",
+            "sha256": "84c4371bcbe6586b12982d1be589f388dbe3e07a01c200efa84c59c1c088b80f",
+            "stage": "resume",
+            "state": "c671e27beee6413ce1f04feca8931ea066ad1f8566ddd210c52bfacad048fa5e",
+            "visibility": {
+              "affinity_count": 16,
+              "cpuset_effective": "0-15"
+            },
+            "workflow": "dct29r1-extg1ru2-cont1unconditional2.1"
+          }
+        ],
+        "terminal": {
+          "halved": 4,
+          "steps": 5580,
+          "time": 8.25
+        },
+        "workflow": "dct29r1-extg1ru2-cont1unconditional2.1"
+      }
+    },
+    "common_prior_end": 8.0,
+    "common_prior_rows": 33,
+    "final_differences": {
+      "cooled": {
+        "count": 1,
+        "first": [
+          8.25,
+          9.706395192e-09,
+          9.706395187e-09
+        ],
+        "maximum": 5.000000746056408e-18
+      },
+      "gravity": {
+        "count": 1,
+        "first": [
+          8.25,
+          0.03308606234,
+          0.03308606205
+        ],
+        "maximum": 2.900000031780259e-10
+      },
+      "halved": {
+        "count": 1,
+        "first": [
+          8.25,
+          2.0,
+          4.0
+        ],
+        "maximum": 2.0
+      },
+      "kinetic": {
+        "count": 1,
+        "first": [
+          8.25,
+          0.2272150173,
+          0.2272149991
+        ],
+        "maximum": 1.8199999979318093e-08
+      },
+      "p_min": {
+        "count": 1,
+        "first": [
+          8.25,
+          0.1436909119,
+          0.1436908822
+        ],
+        "maximum": 2.969999998714279e-08
+      },
+      "potential": {
+        "count": 1,
+        "first": [
+          8.25,
+          -0.1572788299,
+          -0.1572788284
+        ],
+        "maximum": 1.500000013088254e-09
+      },
+      "pressure": {
+        "count": 1,
+        "first": [
+          8.25,
+          1.661115978,
+          1.661115999
+        ],
+        "maximum": 2.099999996119095e-08
+      },
+      "q": {
+        "count": 1,
+        "first": [
+          8.25,
+          2.715169134,
+          2.715169188
+        ],
+        "maximum": 5.4000000027087935e-08
+      },
+      "reynolds": {
+        "count": 1,
+        "first": [
+          8.25,
+          0.06184296472,
+          0.06184295721
+        ],
+        "maximum": 7.509999996879735e-09
+      },
+      "rho_max": {
+        "count": 1,
+        "first": [
+          8.25,
+          3.274873758,
+          3.274887145
+        ],
+        "maximum": 1.3387000000086857e-05
+      },
+      "rho_min": {
+        "count": 1,
+        "first": [
+          8.25,
+          0.2198176281,
+          0.2198176475
+        ],
+        "maximum": 1.9399999995339812e-08
+      },
+      "steps": {
+        "count": 1,
+        "first": [
+          8.25,
+          5547.0,
+          5580.0
+        ],
+        "maximum": 33.0
+      },
+      "viscous": {
+        "count": 1,
+        "first": [
+          8.25,
+          0.001482919697,
+          0.001482919628
+        ],
+        "maximum": 6.899999994113004e-11
+      }
+    },
+    "prior_disagreements": {},
+    "sufficient": true,
+    "target_end": 8.25
+  },
+  "53": {
+    "builds": {
+      "conditional": {
+        "clock_matches": true,
+        "complete": true,
+        "differences": {
+          "1705bdae": {
+            "open": {
+              "count": 29,
+              "first": [
+                0.25,
+                8.881784197e-18,
+                2.664535259e-17
+              ],
+              "maximum": 1.8181012255803e-14
+            }
+          },
+          "533b933f": {
+            "gravity": {
+              "count": 1,
+              "first": [
+                8.5,
+                0.03123167675,
+                0.03123168116
+              ],
+              "maximum": 4.410000000593106e-09
+            },
+            "halved": {
+              "count": 1,
+              "first": [
+                8.5,
+                7.0,
+                2.0
+              ],
+              "maximum": 5.0
+            },
+            "kinetic": {
+              "count": 1,
+              "first": [
+                8.5,
+                0.292008771,
+                0.292009001
+              ],
+              "maximum": 2.2999999998996046e-07
+            },
+            "open": {
+              "count": 30,
+              "first": [
+                0.25,
+                8.881784197e-18,
+                2.664535259e-17
+              ],
+              "maximum": 3.61932706019e-14
+            },
+            "p_min": {
+              "count": 1,
+              "first": [
+                8.5,
+                0.1496453182,
+                0.1496451576
+              ],
+              "maximum": 1.6059999999318286e-07
+            },
+            "potential": {
+              "count": 1,
+              "first": [
+                8.5,
+                -0.1617187217,
+                -0.1617187438
+              ],
+              "maximum": 2.209999999669421e-08
+            },
+            "pressure": {
+              "count": 1,
+              "first": [
+                8.5,
+                1.60999623,
+                1.609996076
+              ],
+              "maximum": 1.5399999986343005e-07
+            },
+            "q": {
+              "count": 1,
+              "first": [
+                8.5,
+                2.454378364,
+                2.45437805
+              ],
+              "maximum": 3.140000002233023e-07
+            },
+            "reynolds": {
+              "count": 1,
+              "first": [
+                8.5,
+                0.07989631625,
+                0.07989639573
+              ],
+              "maximum": 7.947999999813327e-08
+            },
+            "rho_max": {
+              "count": 1,
+              "first": [
+                8.5,
+                4.407772343,
+                4.40777624
+              ],
+              "maximum": 3.896999999142281e-06
+            },
+            "rho_min": {
+              "count": 1,
+              "first": [
+                8.5,
+                0.2482079778,
+                0.2482068485
+              ],
+              "maximum": 1.1293000000134334e-06
+            },
+            "steps": {
+              "count": 1,
+              "first": [
+                8.5,
+                5027.0,
+                4949.0
+              ],
+              "maximum": 78.0
+            },
+            "viscous": {
+              "count": 1,
+              "first": [
+                8.5,
+                0.001467630695,
+                0.001467630936
+              ],
+              "maximum": 2.410000001212137e-10
+            }
+          }
+        },
+        "end": 8.5,
+        "final_matches": {
+          "1705bdae": true,
+          "533b933f": false
+        },
+        "last": [
+          4949,
+          2
+        ],
+        "observed_differences": {
+          "1705bdae": {
+            "open": {
+              "count": 1,
+              "first": [
+                8.5,
+                1.818989404e-14,
+                1.687538997e-16
+              ],
+              "maximum": 1.80211401403e-14
+            }
+          },
+          "533b933f": {
+            "gravity": {
+              "count": 1,
+              "first": [
+                8.5,
+                0.03123167675,
+                0.03123168116
+              ],
+              "maximum": 4.410000000593106e-09
+            },
+            "halved": {
+              "count": 1,
+              "first": [
+                8.5,
+                7.0,
+                2.0
+              ],
+              "maximum": 5.0
+            },
+            "kinetic": {
+              "count": 1,
+              "first": [
+                8.5,
+                0.292008771,
+                0.292009001
+              ],
+              "maximum": 2.2999999998996046e-07
+            },
+            "open": {
+              "count": 1,
+              "first": [
+                8.5,
+                1.818989404e-14,
+                1.687538997e-16
+              ],
+              "maximum": 1.80211401403e-14
+            },
+            "p_min": {
+              "count": 1,
+              "first": [
+                8.5,
+                0.1496453182,
+                0.1496451576
+              ],
+              "maximum": 1.6059999999318286e-07
+            },
+            "potential": {
+              "count": 1,
+              "first": [
+                8.5,
+                -0.1617187217,
+                -0.1617187438
+              ],
+              "maximum": 2.209999999669421e-08
+            },
+            "pressure": {
+              "count": 1,
+              "first": [
+                8.5,
+                1.60999623,
+                1.609996076
+              ],
+              "maximum": 1.5399999986343005e-07
+            },
+            "q": {
+              "count": 1,
+              "first": [
+                8.5,
+                2.454378364,
+                2.45437805
+              ],
+              "maximum": 3.140000002233023e-07
+            },
+            "reynolds": {
+              "count": 1,
+              "first": [
+                8.5,
+                0.07989631625,
+                0.07989639573
+              ],
+              "maximum": 7.947999999813327e-08
+            },
+            "rho_max": {
+              "count": 1,
+              "first": [
+                8.5,
+                4.407772343,
+                4.40777624
+              ],
+              "maximum": 3.896999999142281e-06
+            },
+            "rho_min": {
+              "count": 1,
+              "first": [
+                8.5,
+                0.2482079778,
+                0.2482068485
+              ],
+              "maximum": 1.1293000000134334e-06
+            },
+            "steps": {
+              "count": 1,
+              "first": [
+                8.5,
+                5027.0,
+                4949.0
+              ],
+              "maximum": 78.0
+            },
+            "viscous": {
+              "count": 1,
+              "first": [
+                8.5,
+                0.001467630695,
+                0.001467630936
+              ],
+              "maximum": 2.410000001212137e-10
+            }
+          }
+        },
+        "observed_matches": {
+          "1705bdae": true,
+          "533b933f": false
+        },
+        "rc": 0,
+        "stages": [
+          {
+            "log": "COMPLETE t = 8.5 in 4949 steps, 2 trials halved, 2225 s",
+            "sha256": "63a14512d26296bf33972c535f2b2c1ed1de353718dec2873aa120bd71244a9f",
+            "stage": "original",
+            "state": "9101f869133245e3acbe74c1cd3cb64043b4ea2de80febbfa1520df6ddf9636d",
+            "workflow": "dct29r1-gr1c53-conditional53.1"
+          }
+        ],
+        "terminal": {
+          "halved": 2,
+          "steps": 4949,
+          "time": 8.5
+        },
+        "workflow": "dct29r1-gr1c53-conditional53.1"
+      },
+      "unconditional": {
+        "clock_matches": true,
+        "complete": true,
+        "differences": {
+          "1705bdae": {
+            "gravity": {
+              "count": 1,
+              "first": [
+                8.5,
+                0.03123168116,
+                0.03123167675
+              ],
+              "maximum": 4.410000000593106e-09
+            },
+            "halved": {
+              "count": 1,
+              "first": [
+                8.5,
+                2.0,
+                7.0
+              ],
+              "maximum": 5.0
+            },
+            "kinetic": {
+              "count": 1,
+              "first": [
+                8.5,
+                0.292009001,
+                0.292008771
+              ],
+              "maximum": 2.2999999998996046e-07
+            },
+            "open": {
+              "count": 28,
+              "first": [
+                0.25,
+                8.881784197e-18,
+                2.664535259e-17
+              ],
+              "maximum": 1.8181012255803e-14
+            },
+            "p_min": {
+              "count": 1,
+              "first": [
+                8.5,
+                0.1496451576,
+                0.1496453182
+              ],
+              "maximum": 1.6059999999318286e-07
+            },
+            "potential": {
+              "count": 1,
+              "first": [
+                8.5,
+                -0.1617187438,
+                -0.1617187217
+              ],
+              "maximum": 2.209999999669421e-08
+            },
+            "pressure": {
+              "count": 1,
+              "first": [
+                8.5,
+                1.609996076,
+                1.60999623
+              ],
+              "maximum": 1.5399999986343005e-07
+            },
+            "q": {
+              "count": 1,
+              "first": [
+                8.5,
+                2.45437805,
+                2.454378364
+              ],
+              "maximum": 3.140000002233023e-07
+            },
+            "reynolds": {
+              "count": 1,
+              "first": [
+                8.5,
+                0.07989639573,
+                0.07989631625
+              ],
+              "maximum": 7.947999999813327e-08
+            },
+            "rho_max": {
+              "count": 1,
+              "first": [
+                8.5,
+                4.40777624,
+                4.407772343
+              ],
+              "maximum": 3.896999999142281e-06
+            },
+            "rho_min": {
+              "count": 1,
+              "first": [
+                8.5,
+                0.2482068485,
+                0.2482079778
+              ],
+              "maximum": 1.1293000000134334e-06
+            },
+            "steps": {
+              "count": 1,
+              "first": [
+                8.5,
+                4949.0,
+                5027.0
+              ],
+              "maximum": 78.0
+            },
+            "viscous": {
+              "count": 1,
+              "first": [
+                8.5,
+                0.001467630936,
+                0.001467630695
+              ],
+              "maximum": 2.410000001212137e-10
+            }
+          },
+          "533b933f": {
+            "open": {
+              "count": 29,
+              "first": [
+                0.25,
+                8.881784197e-18,
+                2.664535259e-17
+              ],
+              "maximum": 3.61932706019e-14
+            }
+          }
+        },
+        "end": 8.5,
+        "final_matches": {
+          "1705bdae": false,
+          "533b933f": true
+        },
+        "last": [
+          5027,
+          7
+        ],
+        "observed_differences": {
+          "1705bdae": {
+            "gravity": {
+              "count": 1,
+              "first": [
+                8.5,
+                0.03123168116,
+                0.03123167675
+              ],
+              "maximum": 4.410000000593106e-09
+            },
+            "halved": {
+              "count": 1,
+              "first": [
+                8.5,
+                2.0,
+                7.0
+              ],
+              "maximum": 5.0
+            },
+            "kinetic": {
+              "count": 1,
+              "first": [
+                8.5,
+                0.292009001,
+                0.292008771
+              ],
+              "maximum": 2.2999999998996046e-07
+            },
+            "p_min": {
+              "count": 1,
+              "first": [
+                8.5,
+                0.1496451576,
+                0.1496453182
+              ],
+              "maximum": 1.6059999999318286e-07
+            },
+            "potential": {
+              "count": 1,
+              "first": [
+                8.5,
+                -0.1617187438,
+                -0.1617187217
+              ],
+              "maximum": 2.209999999669421e-08
+            },
+            "pressure": {
+              "count": 1,
+              "first": [
+                8.5,
+                1.609996076,
+                1.60999623
+              ],
+              "maximum": 1.5399999986343005e-07
+            },
+            "q": {
+              "count": 1,
+              "first": [
+                8.5,
+                2.45437805,
+                2.454378364
+              ],
+              "maximum": 3.140000002233023e-07
+            },
+            "reynolds": {
+              "count": 1,
+              "first": [
+                8.5,
+                0.07989639573,
+                0.07989631625
+              ],
+              "maximum": 7.947999999813327e-08
+            },
+            "rho_max": {
+              "count": 1,
+              "first": [
+                8.5,
+                4.40777624,
+                4.407772343
+              ],
+              "maximum": 3.896999999142281e-06
+            },
+            "rho_min": {
+              "count": 1,
+              "first": [
+                8.5,
+                0.2482068485,
+                0.2482079778
+              ],
+              "maximum": 1.1293000000134334e-06
+            },
+            "steps": {
+              "count": 1,
+              "first": [
+                8.5,
+                4949.0,
+                5027.0
+              ],
+              "maximum": 78.0
+            },
+            "viscous": {
+              "count": 1,
+              "first": [
+                8.5,
+                0.001467630936,
+                0.001467630695
+              ],
+              "maximum": 2.410000001212137e-10
+            }
+          },
+          "533b933f": {}
+        },
+        "observed_matches": {
+          "1705bdae": false,
+          "533b933f": true
+        },
+        "rc": 0,
+        "stages": [
+          {
+            "log": "STOPPED at t = 5.748512305664455 after 3455 steps",
+            "sha256": "012d7a7b0b7e34a9d33cd228043994da36ddcfe75f05394498841ed8546fe675",
+            "stage": "original",
+            "state": "749fab74a8f76bc7076089abe677311b9e613f228f0ad7e586124323180b3ba3",
+            "workflow": "dct29r1-gr1u53-unconditional53.1"
+          },
+          {
+            "log": "COMPLETE t = 5.748512305664455 in 3455 steps, 2 trials halved, 2 s",
+            "sha256": "252468ceea3eafc022cb2e33d52bb1dac7a9d19b9a701ea7f2c5ed0684a3ea94",
+            "stage": "check",
+            "state": "749fab74a8f76bc7076089abe677311b9e613f228f0ad7e586124323180b3ba3",
+            "visibility": {
+              "affinity_count": 16,
+              "cpuset_effective": "0-15"
+            },
+            "workflow": "dct29r1-extg1pu53-pre1unconditional53.1"
+          },
+          {
+            "log": "COMPLETE t = 8.5 in 5027 steps, 7 trials halved, 806 s",
+            "sha256": "397cab2f9cddebfe82c706ff30b27e058cbbacd4f5c3e97ad1db25dfb3d32cc5",
+            "stage": "resume",
+            "state": "bc23f938bfa33816384e722d46e95f29b5a52953ce20370d74792851a1b3ad7d",
+            "visibility": {
+              "affinity_count": 16,
+              "cpuset_effective": "0-15"
+            },
+            "workflow": "dct29r1-extg1ru53-cont1unconditional53.1"
+          }
+        ],
+        "terminal": {
+          "halved": 7,
+          "steps": 5027,
+          "time": 8.5
+        },
+        "workflow": "dct29r1-extg1ru53-cont1unconditional53.1"
+      }
+    },
+    "common_prior_end": 8.25,
+    "common_prior_rows": 34,
+    "final_differences": {
+      "gravity": {
+        "count": 1,
+        "first": [
+          8.5,
+          0.03123168116,
+          0.03123167675
+        ],
+        "maximum": 4.410000000593106e-09
+      },
+      "halved": {
+        "count": 1,
+        "first": [
+          8.5,
+          2.0,
+          7.0
+        ],
+        "maximum": 5.0
+      },
+      "kinetic": {
+        "count": 1,
+        "first": [
+          8.5,
+          0.292009001,
+          0.292008771
+        ],
+        "maximum": 2.2999999998996046e-07
+      },
+      "open": {
+        "count": 1,
+        "first": [
+          8.5,
+          1.687538997e-16,
+          1.818989404e-14
+        ],
+        "maximum": 1.80211401403e-14
+      },
+      "p_min": {
+        "count": 1,
+        "first": [
+          8.5,
+          0.1496451576,
+          0.1496453182
+        ],
+        "maximum": 1.6059999999318286e-07
+      },
+      "potential": {
+        "count": 1,
+        "first": [
+          8.5,
+          -0.1617187438,
+          -0.1617187217
+        ],
+        "maximum": 2.209999999669421e-08
+      },
+      "pressure": {
+        "count": 1,
+        "first": [
+          8.5,
+          1.609996076,
+          1.60999623
+        ],
+        "maximum": 1.5399999986343005e-07
+      },
+      "q": {
+        "count": 1,
+        "first": [
+          8.5,
+          2.45437805,
+          2.454378364
+        ],
+        "maximum": 3.140000002233023e-07
+      },
+      "reynolds": {
+        "count": 1,
+        "first": [
+          8.5,
+          0.07989639573,
+          0.07989631625
+        ],
+        "maximum": 7.947999999813327e-08
+      },
+      "rho_max": {
+        "count": 1,
+        "first": [
+          8.5,
+          4.40777624,
+          4.407772343
+        ],
+        "maximum": 3.896999999142281e-06
+      },
+      "rho_min": {
+        "count": 1,
+        "first": [
+          8.5,
+          0.2482068485,
+          0.2482079778
+        ],
+        "maximum": 1.1293000000134334e-06
+      },
+      "steps": {
+        "count": 1,
+        "first": [
+          8.5,
+          4949.0,
+          5027.0
+        ],
+        "maximum": 78.0
+      },
+      "viscous": {
+        "count": 1,
+        "first": [
+          8.5,
+          0.001467630936,
+          0.001467630695
+        ],
+        "maximum": 2.410000001212137e-10
+      }
+    },
+    "prior_disagreements": {},
+    "sufficient": true,
+    "target_end": 8.5
+  }
+}
