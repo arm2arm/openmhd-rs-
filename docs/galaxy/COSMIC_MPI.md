@@ -242,9 +242,9 @@ across four nodes. Its reported speedup was 147.5 and peak memory
 0.34 GB per process at 256. The 1,024-process run oversubscribed the
 nodes and checked output identity only.
 
-The new source tests launched real MPICH processes inside individual
-REANA jobs. Distinct layouts agreed on the measured state. Their
-containers reported one processor. In the 16³ [rank study](../../benchmarks/cosmology/source-profile/README.md#one-worker-per-rank),
+The source tests launched real MPICH processes inside individual
+REANA jobs. Distinct layouts agreed on the measured state. In the
+16³ [rank study](../../benchmarks/cosmology/source-profile/README.md#one-worker-per-rank),
 four ranks each owned 1,024 gas cells. At eight ranks the same four
 groups left half the ranks with no cells to cool. Increasing rank
 count from four to eight raised application payload from 75.67 MB to
@@ -253,6 +253,14 @@ active configuration. Potential costs include
 the additional particle mesh solve for bin selection, the extra potential
 transform at seeding, the private trial, rank summaries, and gravity
 refresh after mass exchange.
+
+The [32³ profiles with winds](../../benchmarks/cosmology/wind-mpi/owners/repeat/PROFILE.md)
+used one Rayon worker per MPI process with 16 CPUs in the affinity mask.
+From four to eight ranks the median driver time fell from 27.96 to
+16.71 seconds and peak memory per process from 131.04 to 89.76 MB.
+The gravity refresh after mass exchange accounted for 91.53% and
+84.96% of the respective source payloads. All six jobs used a single
+node each. Timing includes time waiting for other ranks.
 
 ## Next milestones
 

@@ -70,6 +70,11 @@ phase counts, calls, sends, receives and reduction counts exactly.
 Timings varied, especially on eight ranks. Multi-node strong and weak
 scaling remain unmeasured.
 
+The [six per-rank profiles](repeat/PROFILE.md) put 92.65% to 99.42% of
+each slowest source rank's time in cell solves and the gravity refresh.
+The median full driver time fell from 27.96 s to 16.71 s. The median
+time for three checkpoint saves grew from 1.18 s to 1.82 s.
+
 ## Empty owners and changed layouts
 
 In the [16³ jobs](evidence/small.json) four of the eight ranks had

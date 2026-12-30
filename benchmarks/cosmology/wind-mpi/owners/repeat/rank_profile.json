@@ -1,0 +1,340 @@
+{
+  "4": {
+    "medians": {
+      "cells_and_routing_spread_ns": 368133,
+      "cells_spread_ns": 222415484,
+      "high_water_bytes": 131035136,
+      "peer_fraction": {
+        "all": 0.05651016052208856,
+        "mass refresh": 0.041605807937082934,
+        "orbit and gas": 0.08477990892901355,
+        "route births": 0.991756795420147,
+        "save checkpoint": 0.23209100887716133,
+        "sink transfer": 0.12716421157688076,
+        "source cells": 0.0,
+        "source step": 0.028592560635268296,
+        "wind pairs": 0.275850638307622
+      },
+      "phase_max_ns": {
+        "all": 27957136368,
+        "mass refresh": 9566022268,
+        "orbit and gas": 6190760449,
+        "route births": 234988451,
+        "save checkpoint": 1184529953,
+        "sink transfer": 1525957,
+        "source cells": 8626457352,
+        "source step": 18168023025,
+        "wind pairs": 19584923
+      }
+    },
+    "trials": [
+      {
+        "cell_refresh_fraction": 0.9942371128187185,
+        "cells_and_routing_spread_ns": 368133,
+        "cells_spread_ns": 84177617,
+        "high_water_bytes": 132415488,
+        "job": "om26-wo306d7d74aelarge4-box.1",
+        "peer_fraction": {
+          "all": 0.050842848139223684,
+          "mass refresh": 0.03883718816622858,
+          "orbit and gas": 0.07822376438127372,
+          "route births": 0.977453627603562,
+          "save checkpoint": 0.2588966084965478,
+          "sink transfer": 0.12716421157688076,
+          "source cells": 0.0,
+          "source step": 0.02375100809751824,
+          "wind pairs": 0.275850638307622
+        },
+        "phase_max_ns": {
+          "all": 27514913678,
+          "mass refresh": 9566022268,
+          "orbit and gas": 6027493320,
+          "route births": 87024167,
+          "save checkpoint": 937232126,
+          "sink transfer": 1458020,
+          "source cells": 8545704934,
+          "source step": 18168023025,
+          "wind pairs": 19506404
+        },
+        "refresh_bytes": 189896152,
+        "refresh_peer_rank_ns": 371504689.5,
+        "sent_bytes": 207466808,
+        "source_parts_ns": {
+          "mass refresh": 9566022268,
+          "other": 32363898,
+          "route births": 51417675,
+          "sink transfer": 1453320,
+          "source cells": 8497300490,
+          "wind pairs": 19465374
+        },
+        "source_peer_ns": [
+          295213847,
+          522072887
+        ],
+        "source_rank": 1,
+        "wind_bytes": 4587520
+      },
+      {
+        "cell_refresh_fraction": 0.9880992192008172,
+        "cells_and_routing_spread_ns": 297974,
+        "cells_spread_ns": 222415484,
+        "high_water_bytes": 130318336,
+        "job": "om26-wrep306d7d74aesecond4-box.1",
+        "peer_fraction": {
+          "all": 0.05651016052208856,
+          "mass refresh": 0.041605807937082934,
+          "orbit and gas": 0.08477990892901355,
+          "route births": 0.991756795420147,
+          "save checkpoint": 0.23064423655069852,
+          "sink transfer": 0.1254959682580315,
+          "source cells": 0.0,
+          "source step": 0.028592560635268296,
+          "wind pairs": 0.25584605433567403
+        },
+        "phase_max_ns": {
+          "all": 27957136368,
+          "mass refresh": 9362062973,
+          "orbit and gas": 6190760449,
+          "route births": 234988451,
+          "save checkpoint": 1215874565,
+          "sink transfer": 1525957,
+          "source cells": 8626457352,
+          "source step": 18042376851,
+          "wind pairs": 19584923
+        },
+        "refresh_bytes": 189896152,
+        "refresh_peer_rank_ns": 389509280.25,
+        "sent_bytes": 207466808,
+        "source_parts_ns": {
+          "mass refresh": 9362062973,
+          "other": 20160939,
+          "route births": 173648996,
+          "sink transfer": 1436706,
+          "source cells": 8465595506,
+          "wind pairs": 19471731
+        },
+        "source_peer_ns": [
+          102981681,
+          763947596
+        ],
+        "source_rank": 2,
+        "wind_bytes": 4587520
+      },
+      {
+        "cell_refresh_fraction": 0.9614499203049632,
+        "cells_and_routing_spread_ns": 613465,
+        "cells_spread_ns": 961864859,
+        "high_water_bytes": 131035136,
+        "job": "om26-wrep306d7d74aethird4-box.1",
+        "peer_fraction": {
+          "all": 0.17494259553274705,
+          "mass refresh": 0.19060415819908968,
+          "orbit and gas": 0.26424810162514145,
+          "route births": 0.9986921916258287,
+          "save checkpoint": 0.23209100887716133,
+          "sink transfer": 0.48127831930106724,
+          "source cells": 0.0,
+          "source step": 0.14132927265258896,
+          "wind pairs": 0.4146902484562047
+        },
+        "phase_max_ns": {
+          "all": 34152269551,
+          "mass refresh": 11961732433,
+          "orbit and gas": 8595106900,
+          "route births": 1234238172,
+          "save checkpoint": 1184529953,
+          "sink transfer": 3363866,
+          "source cells": 9509336257,
+          "source step": 21800845696,
+          "wind pairs": 25585587
+        },
+        "refresh_bytes": 189896152,
+        "refresh_peer_rank_ns": 2279902257.0,
+        "sent_bytes": 207466808,
+        "source_parts_ns": {
+          "mass refresh": 11961668862,
+          "other": 28448960,
+          "route births": 783070656,
+          "sink transfer": 3351806,
+          "source cells": 8998752495,
+          "wind pairs": 25552917
+        },
+        "source_peer_ns": [
+          1797622663,
+          3935828420
+        ],
+        "source_rank": 2,
+        "wind_bytes": 4587520
+      }
+    ]
+  },
+  "8": {
+    "medians": {
+      "cells_and_routing_spread_ns": 551775,
+      "cells_spread_ns": 448343988,
+      "high_water_bytes": 89755648,
+      "peer_fraction": {
+        "all": 0.15014386130266175,
+        "mass refresh": 0.08859872867636744,
+        "orbit and gas": 0.18199816273318853,
+        "route births": 0.9978196026243917,
+        "save checkpoint": 0.31496438813747196,
+        "sink transfer": 0.21542487710061894,
+        "source cells": 0.0,
+        "source step": 0.07987264607775178,
+        "wind pairs": 0.4543123546596382
+      },
+      "phase_max_ns": {
+        "all": 16714824975,
+        "mass refresh": 5027112570,
+        "orbit and gas": 3462950189,
+        "route births": 449596401,
+        "save checkpoint": 1820423335,
+        "sink transfer": 840958,
+        "source cells": 4609360644,
+        "source step": 9678887447,
+        "wind pairs": 23052131
+      }
+    },
+    "trials": [
+      {
+        "cell_refresh_fraction": 0.9622425147661148,
+        "cells_and_routing_spread_ns": 551775,
+        "cells_spread_ns": 231838110,
+        "high_water_bytes": 89231360,
+        "job": "om26-wo306d7d74aelarge8-box.1",
+        "peer_fraction": {
+          "all": 0.14075704979213458,
+          "mass refresh": 0.08239412743184585,
+          "orbit and gas": 0.14234376189947712,
+          "route births": 0.9965389614599071,
+          "save checkpoint": 0.38625456196108304,
+          "sink transfer": 0.1946083526511341,
+          "source cells": 0.0,
+          "source step": 0.06893087124233258,
+          "wind pairs": 0.3820297490209446
+        },
+        "phase_max_ns": {
+          "all": 16305638193,
+          "mass refresh": 5027112570,
+          "orbit and gas": 3273109274,
+          "route births": 318428153,
+          "save checkpoint": 1820423335,
+          "sink transfer": 838857,
+          "source cells": 4422887787,
+          "source step": 9575664448,
+          "wind pairs": 21634319
+        },
+        "refresh_bytes": 250840128,
+        "refresh_peer_rank_ns": 413961852.875,
+        "sent_bytes": 295231520,
+        "source_parts_ns": {
+          "mass refresh": 5023061762,
+          "other": 20765021,
+          "route births": 318428153,
+          "sink transfer": 731766,
+          "source cells": 4191049677,
+          "wind pairs": 21628069
+        },
+        "source_peer_ns": [
+          514573025,
+          769327232
+        ],
+        "source_rank": 6,
+        "wind_bytes": 22020096
+      },
+      {
+        "cell_refresh_fraction": 0.9552431367373457,
+        "cells_and_routing_spread_ns": 331434,
+        "cells_spread_ns": 448343988,
+        "high_water_bytes": 90009600,
+        "job": "om26-wrep306d7d74aesecond8-box.1",
+        "peer_fraction": {
+          "all": 0.15014386130266175,
+          "mass refresh": 0.08859872867636744,
+          "orbit and gas": 0.18199816273318853,
+          "route births": 0.9978196026243917,
+          "save checkpoint": 0.23600424940432957,
+          "sink transfer": 0.21542487710061894,
+          "source cells": 0.0,
+          "source step": 0.07987264607775178,
+          "wind pairs": 0.4543123546596382
+        },
+        "phase_max_ns": {
+          "all": 16714824975,
+          "mass refresh": 5026442217,
+          "orbit and gas": 3462950189,
+          "route births": 449596401,
+          "save checkpoint": 1636786970,
+          "sink transfer": 840958,
+          "source cells": 4609360644,
+          "source step": 9678887447,
+          "wind pairs": 23052131
+        },
+        "refresh_bytes": 250840128,
+        "refresh_peer_rank_ns": 445326318.0,
+        "sent_bytes": 295231520,
+        "source_parts_ns": {
+          "mass refresh": 5026275895,
+          "other": 17872875,
+          "route births": 391519260,
+          "sink transfer": 752376,
+          "source cells": 4219414910,
+          "wind pairs": 23052131
+        },
+        "source_peer_ns": [
+          560454343,
+          1089486778
+        ],
+        "source_rank": 7,
+        "wind_bytes": 22020096
+      },
+      {
+        "cell_refresh_fraction": 0.9265197249150138,
+        "cells_and_routing_spread_ns": 4256232,
+        "cells_spread_ns": 1148409458,
+        "high_water_bytes": 89755648,
+        "job": "om26-wrep306d7d74aethird8-box.1",
+        "peer_fraction": {
+          "all": 0.3768707147926547,
+          "mass refresh": 0.4887771544907833,
+          "orbit and gas": 0.39500030378177897,
+          "route births": 0.9991008045955969,
+          "save checkpoint": 0.31496438813747196,
+          "sink transfer": 0.22836336597264825,
+          "source cells": 0.0,
+          "source step": 0.3792070059247101,
+          "wind pairs": 0.6450751827417821
+        },
+        "phase_max_ns": {
+          "all": 26232003061,
+          "mass refresh": 11338984647,
+          "orbit and gas": 4946555761,
+          "route births": 1157110784,
+          "save checkpoint": 2301685848,
+          "sink transfer": 908327,
+          "source cells": 5288602551,
+          "source step": 16699579657,
+          "wind pairs": 42861845
+        },
+        "refresh_bytes": 250840128,
+        "refresh_peer_rank_ns": 5539476601.5,
+        "sent_bytes": 295231520,
+        "source_parts_ns": {
+          "mass refresh": 11332296857,
+          "other": 26308242,
+          "route births": 1157110784,
+          "sink transfer": 826076,
+          "source cells": 4140193093,
+          "wind pairs": 42844605
+        },
+        "source_peer_ns": [
+          3055408559,
+          7538716747
+        ],
+        "source_rank": 5,
+        "wind_bytes": 22020096
+      }
+    ]
+  }
+}
