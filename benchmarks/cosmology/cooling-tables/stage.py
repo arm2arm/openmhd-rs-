@@ -13,7 +13,8 @@ from prepare_linux_build import git, prepare, sha
 
 def stage(directory):
     source = ROOT / "crates/galaxy-ism/src"
-    files = [source / "lib.rs", source / "cooling_table.rs", *(source / "cooling_table").rglob("*.rs")]
+    files = [source / "lib.rs", source / "cooling.rs", source / "cooling_table.rs",
+             *(source / "cooling_table").rglob("*.rs")]
     driver = (HERE / "build.py").read_bytes()
     if driver != git("show", "HEAD:" + (HERE / "build.py").relative_to(ROOT).as_posix()):
         raise ValueError("Commit the build driver before staging")
@@ -23,7 +24,7 @@ def stage(directory):
     plan["files"] = {p.relative_to(ROOT).as_posix(): sha(p.read_bytes()) for p in files}
     tests = []
     for path in files:
-        module = "cooling_table::tests::" + ("zones::" if path.name == "zones.rs" else "")
+        module = "cooling_table::tests::" + (path.stem + "::" if path.parent.name == "tests" else "")
         tests.extend(module + name for name in re.findall(r"#\[test\]\s+fn (\w+)\(", path.read_text()))
     plan["tests"] = sorted(tests)
     plan["format_first"] = False

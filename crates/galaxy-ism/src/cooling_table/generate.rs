@@ -9,7 +9,7 @@ use crate::{
     rates::cooling_coefficients,
 };
 
-fn hydrogen_helium(state: &Evaluation) -> Sample {
+pub(super) fn hydrogen_helium(state: &Evaluation) -> Sample {
     Sample {
         energy: state.energy,
         electrons: state.species.electrons * 1.0e6,
@@ -126,7 +126,7 @@ impl CoolingTable {
     }
 }
 
-fn storage(count: usize) -> Result<Vec<Sample>, TableError> {
+pub(super) fn storage<T>(count: usize) -> Result<Vec<T>, TableError> {
     let mut samples = Vec::new();
     samples
         .try_reserve_exact(count)
