@@ -500,6 +500,22 @@ fn divide(gas: Gas, dark: Vec<Dark>) -> Result<(Gas, Vec<Dark>)> {
     Ok((part, dark[own_particles(dark.len())].to_vec()))
 }
 
+/// Maximum net component relative to the sum of momentum norms. When all
+/// material is at rest the numerator and denominator both vanish.
+pub(crate) fn momentum_drift(sum: Vec3, size: f64) -> Result<f64> {
+    if size == 0.0 && sum == [0.0; 3] {
+        return Ok(0.0);
+    }
+    if !(size > 0.0 && size.is_finite() && sum.iter().all(|v| v.is_finite())) {
+        return Err("invalid box momentum or norm".into());
+    }
+    let drift = sum.iter().map(|p| p.abs()).fold(0.0, f64::max) / size;
+    if !drift.is_finite() {
+        return Err("nonfinite box momentum drift".into());
+    }
+    Ok(drift)
+}
+
 /// The first process writes what is not divided.
 fn writes() -> bool {
     peers::current().is_none_or(|peers| peers.rank() == 0)
@@ -977,7 +993,7 @@ pub fn run(args: &[String]) -> Result<()> {
         u.weigh()?;
         let (e, (sum, size)) = (u.energy(), u.momentum());
         let [least, most, mass] = u.cell_masses();
-        let drift = sum.iter().map(|p| p.abs()).fold(0.0, f64::max) / size;
+        let drift = momentum_drift(sum, size)?;
         write!(
             history,
             "{:.6}\t{}\t{}\t{:.10e}\t{:.10e}\t{:.10e}\t{:.10e}\t{:.10e}\t{:.12e}\t{drift:.3e}\t{least:.4e}\t{most:.4e}\t{:.1}",
