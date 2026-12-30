@@ -938,6 +938,14 @@ impl SharedSweeps3 {
         };
         mhd_parallel::profile::metric(reason, 1);
         let cells = Cells::new(start, end);
+        if mhd_parallel::profile::active() {
+            use mhd_parallel::profile::{capacity, metric};
+            metric("tmp.full.sweep_ids", capacity(&cells.owners));
+            metric("tmp.full.sweep_change", capacity(&cells.change));
+            metric("tmp.full.sweep_cell_scales", capacity(&cells.scales));
+            metric("tmp.full.sweep_largest", capacity(&cells.largest));
+            metric("tmp.full.sweep_smallest", capacity(&cells.smallest));
+        }
         let index: BTreeMap<_, _> = cells
             .owners
             .iter()
@@ -989,6 +997,26 @@ impl SharedSweeps3 {
             _ => None,
         };
         let (mut faces, rows, edges, positions) = local?;
+        if mhd_parallel::profile::active() {
+            use mhd_parallel::profile::{capacity, metric};
+            let full = own.is_none();
+            metric(
+                if full {
+                    "tmp.full.edges"
+                } else {
+                    "tmp.local.edges"
+                },
+                capacity(&edges),
+            );
+            metric(
+                if full {
+                    "tmp.full.union_faces"
+                } else {
+                    "tmp.local.union_faces"
+                },
+                capacity(&faces),
+            );
+        }
         let balance = match shared {
             Some(found) => found?,
             None => balance_alone(&cells, &edges, execution, refine_above, condition)?,

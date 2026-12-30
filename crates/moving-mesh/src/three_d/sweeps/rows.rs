@@ -159,6 +159,18 @@ pub(super) fn balance(
     }
     let edges = edges.ok_or_else(failed)?;
     let whole = Whole::read(&messages, n).ok_or_else(failed)?;
+    if mhd_parallel::profile::active() {
+        use mhd_parallel::profile::{capacity, metric};
+        metric(
+            "tmp.full.sweep_messages",
+            messages.iter().map(capacity).sum(),
+        );
+        metric("tmp.full.sweep_entries", capacity(&whole.entries));
+        metric("tmp.full.sweep_ends", capacity(&whole.ends));
+        metric("tmp.full.sweep_defect", capacity(&whole.defect));
+        metric("tmp.full.sweep_scales", capacity(&whole.scales));
+        metric("sweep_entries", whole.entries.len());
+    }
     drop(messages);
     let Some(average) = Average::new(side, &whole.offsets) else {
         mhd_parallel::profile::metric("sweep.fallback.no_average", 1);
