@@ -4847,6 +4847,10 @@ This approved merging PR #514 into the branch for #513, keeping both prompt hist
 
 > yes, open the findings PR and build the damping and warning
 
+**00:28 UTC · Codex in Orca (user)**
+
+> Verify the dark ID sidecars with real MPI ranks on REANA and check compatibility with the steering branch.
+
 **00:32 UTC · Claude in Orca (user)**
 
 > show me the damping scan results once they finish

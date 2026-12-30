@@ -56,6 +56,14 @@
 //! goes on from `FOLDER/restart.bin` if that exists, and stops after `HOURS`.
 //! `FOLDER/history.tsv` gets a row and `FOLDER/a-N.NNNN.bin` the state at each
 //! of the epochs. Units: Mpc/h, 10^10 solar masses/h and km/s.
+//!
+//! Add `--dark-ids` after FOLDER for shared-step `gas`, `gas-angled`
+//! or `gas-collapsing`. Block clocks alone never request a label file.
+//! Keep the initial snapshot and the .bin.ids companions when moving a run.
+
+#[path = "cosmic_box/dark_ids.rs"]
+pub(crate) mod dark_ids;
+use dark_ids::DarkIds;
 
 #[path = "cosmic_box/parent.rs"]
 mod parent;
@@ -353,7 +361,20 @@ const PARTICLE: usize = 7;
 /// site, contents, centre and volume; then mass, place and velocity of the dark matter.
 ///
 /// Processes that divide the box write their own parts.
-fn save(universe: &Universe, path: &Path, clock: GravityClock) -> Result<()> {
+pub(crate) fn save(
+    universe: &Universe,
+    path: &Path,
+    clock: GravityClock,
+    ids: &mut Option<DarkIds>,
+) -> Result<()> {
+    save_native(universe, path, clock)?;
+    if let Some(labels) = ids {
+        labels.write(universe, path)?;
+    }
+    Ok(())
+}
+
+fn save_native(universe: &Universe, path: &Path, clock: GravityClock) -> Result<()> {
     if universe.sources().is_some() && universe.gas.part().is_some() {
         return Ok(peers::profile::phase("save checkpoint", || {
             universe.write_divided_checkpoint_with_clock(path, clock)
@@ -597,7 +618,7 @@ fn write_at(file: &File, first: usize, values: impl Iterator<Item = f64>) -> std
     file.flush()
 }
 
-fn read_at(file: &File, first: usize, count: usize) -> Result<Vec<f64>> {
+fn read_at(file: &File, first: usize, count: usize) -> std::io::Result<Vec<f64>> {
     let mut place = file;
     place.seek(SeekFrom::Start(8 * first as u64))?;
     let mut bytes = vec![0; 8 * count];
@@ -612,7 +633,7 @@ fn own_particles(count: usize) -> Range<usize> {
 }
 
 /// The numbers at the start of a file, the gas and the own dark matter.
-fn load(path: &Path, motion: Motion) -> Result<([f64; HEAD], Gas, Vec<Dark>)> {
+pub(crate) fn load(path: &Path, motion: Motion) -> Result<([f64; HEAD], Gas, Vec<Dark>)> {
     let file = File::open(path)?;
     let head: [f64; HEAD] = read_at(&file, 0, HEAD)?
         .try_into()
@@ -667,7 +688,7 @@ fn load(path: &Path, motion: Motion) -> Result<([f64; HEAD], Gas, Vec<Dark>)> {
 }
 
 /// Leaves each process its own part of a box that all have found.
-fn divide(gas: Gas, dark: Vec<Dark>) -> Result<(Gas, Vec<Dark>)> {
+pub(crate) fn divide(gas: Gas, dark: Vec<Dark>) -> Result<(Gas, Vec<Dark>)> {
     let Some(peers) = peers::current().filter(|peers| peers.size() > 1) else {
         return Ok((gas, dark));
     };
@@ -902,6 +923,17 @@ impl SourceHistory {
     }
 }
 
+// Match the resolved motion name. Some driver revisions name an older
+// default explicitly on restart. Unknown modes fall back to Flow in
+// motion(), so their names alone must never enable a new mode.
+fn supports_dark_ids(kind: &str) -> bool {
+    matches!(kind, "gas" | "gas-collapsing" | "gas-angled") && motion(kind) != Motion::Flow
+}
+
+pub(crate) fn tracks_dark_ids(kind: &str, extra: &[String]) -> bool {
+    supports_dark_ids(kind) && matches!(extra, [flag] if flag == "--dark-ids")
+}
+
 fn main() -> Result<()> {
     run(&std::env::args().skip(1).collect::<Vec<_>>())
 }
@@ -943,7 +975,7 @@ pub fn run(args: &[String]) -> Result<()> {
             return Err("different cosmic-box arguments across ranks".into());
         }
     }
-    const USAGE: &str = "expected {gas|gas-collapsing|gas-refined|gas-flow|dark} START.csv GROUP END HOURS FOLDER [--dark-blocks ETA MAX_BIN], gas-magnetic START.csv GROUP END HOURS FOLDER SEED [--dark-blocks ETA MAX_BIN] or {stars-zero-uv|stars-test-uv|stars-fg20|stars-fg20-dark} {START.csv GROUP|--dense SIDE|--c2-{flow,collapsing,angled} SNAPSHOT} END HOURS FOLDER H TARGET SEED [--uv-dex D] [--source-stops A1,A2,...] [--cooling-grid z4|z4-fine] [--k08-bh SEED_A DARK_INDEX RADIUS_KPC_H] [--wind-fraction F --wind-loading ETA] [--dark-blocks ETA MAX_BIN | --particle-blocks ETA MAX_BIN]";
+    const USAGE: &str = "expected {gas|gas-collapsing|gas-refined|gas-flow|dark} START.csv GROUP END HOURS FOLDER [--dark-blocks ETA MAX_BIN | --dark-ids], gas-magnetic START.csv GROUP END HOURS FOLDER SEED [--dark-blocks ETA MAX_BIN] or {stars-zero-uv|stars-test-uv|stars-fg20|stars-fg20-dark} {START.csv GROUP|--dense SIDE|--c2-{flow,collapsing,angled} SNAPSHOT} END HOURS FOLDER H TARGET SEED [--uv-dex D] [--source-stops A1,A2,...] [--cooling-grid z4|z4-fine] [--k08-bh SEED_A DARK_INDEX RADIUS_KPC_H] [--wind-fraction F --wind-loading ETA] [--dark-blocks ETA MAX_BIN | --particle-blocks ETA MAX_BIN]";
     let [kind, input, group, end, hours, folder, extra @ ..] = args else {
         return Err(USAGE.into());
     };
@@ -1043,6 +1075,7 @@ pub fn run(args: &[String]) -> Result<()> {
                 wind: options.wind,
             })
         }
+        (mode, flags) if tracks_dark_ids(mode, flags) => None,
         _ => return Err(USAGE.into()),
     };
     let parent = if stars.is_some() {
@@ -1052,6 +1085,10 @@ pub fn run(args: &[String]) -> Result<()> {
     };
     let (end, hours): (f64, f64) = (end.parse()?, hours.parse()?);
     let group: usize = if parent.is_some() { 0 } else { group.parse()? };
+    let tracked = tracks_dark_ids(kind, extra);
+    if tracked && end > FIRST && format!("{end:.4}") == "0.0156" {
+        return Err("end would overwrite the dark ID origin snapshot".into());
+    }
     let dense = stars.is_some() && input == "--dense";
     let first = parent
         .as_ref()
@@ -1127,6 +1164,11 @@ pub fn run(args: &[String]) -> Result<()> {
         };
         keep_motion(folder, word.as_deref().unwrap_or(kind), resumed)?;
     }
+    let mut ids = if supports_dark_ids(kind) {
+        DarkIds::begin(&restart, side.pow(3), resumed, tracked)?
+    } else {
+        None
+    };
     let mut universe = if let Some(config) = stars {
         if resumed {
             let run = if divided {
@@ -1303,7 +1345,7 @@ pub fn run(args: &[String]) -> Result<()> {
     };
     if !resumed {
         collectively(write(&mut universe))?;
-        save(&universe, &snapshot(first), gravity)?;
+        save(&universe, &snapshot(first), gravity, &mut ids)?;
         Seen::cells(&universe, folder)?;
     }
     let mut row = universe.a * WEIGHED;
@@ -1351,7 +1393,11 @@ pub fn run(args: &[String]) -> Result<()> {
             if let Some(history) = &mut sources {
                 collectively(history.record(&universe))?;
             } else if universe.steps % SORTED == 0 {
-                universe.sort()?;
+                if let Some(labels) = &mut ids {
+                    labels.sort(&mut universe)?;
+                } else {
+                    universe.sort()?;
+                }
             }
             spent += begun.elapsed().as_secs_f64();
             if universe.a >= row || universe.a >= boundary {
@@ -1361,7 +1407,7 @@ pub fn run(args: &[String]) -> Result<()> {
             // The clocks of the processes differ.
             let stop = !peers::agree(clock.elapsed().as_secs_f64() <= 3600.0 * hours);
             if stop || !peers::agree(saved.elapsed().as_secs() <= 900) {
-                save(&universe, &restart, gravity)?;
+                save(&universe, &restart, gravity, &mut ids)?;
                 saved = Instant::now();
                 if stop {
                     println!(
@@ -1372,9 +1418,9 @@ pub fn run(args: &[String]) -> Result<()> {
                 }
             }
             if universe.a == epoch {
-                save(&universe, &snapshot(epoch), gravity)?;
+                save(&universe, &snapshot(epoch), gravity, &mut ids)?;
                 Seen::cells(&universe, folder)?;
-                save(&universe, &restart, gravity)?;
+                save(&universe, &restart, gravity, &mut ids)?;
             }
         }
     }
