@@ -61,7 +61,7 @@ fn compare(domain: Domain, motion: Motion, floor: [f64; 2], faint: f64) {
     let count = 6000;
     let begin = || {
         let sites = match motion {
-            Motion::Collapsing => layers(count, domain),
+            Motion::Collapsing | Motion::Angled => layers(count, domain),
             _ => sites(count, domain),
         };
         let mut gas = Gas::new(domain, 5.0 / 3.0, motion, sites, blast(domain));
@@ -166,7 +166,9 @@ fn cells_at_rest_and_entropy() {
 
 #[test]
 fn flat_cells() {
-    compare(Domain::cube(1.0, true), Motion::Collapsing, [0.0; 2], 0.1);
+    for motion in [Motion::Collapsing, Motion::Angled] {
+        compare(Domain::cube(1.0, true), motion, [0.0; 2], 0.1);
+    }
 }
 
 #[test]

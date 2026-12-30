@@ -225,6 +225,23 @@ fn smooth_magnetic_waves_do_not_feel_the_choice_of_the_step() {
     assert!(a.checkpoint().unwrap() == b.checkpoint().unwrap());
 }
 
+/// Rounding must not tilt it, or the cleaning would limit the step.
+#[test]
+fn a_field_in_the_plane_stays_there_exactly() {
+    let mut sim = stirred();
+    let wave = |[x, ..]: [f64; 3]| [0.0, 0.0, 0.1 * (TAU * x / 6.0).cos()];
+    sim.add_field([0.0, 0.1, 0.0], wave).unwrap();
+    sim.set_resistivity(0.02).unwrap();
+    for _ in 0..64 {
+        step(&mut sim, DT);
+    }
+    for cell in &sim.snapshot().state {
+        assert_eq!(cell.potential[..2], [0.0; 2]);
+        assert_eq!((cell.conserved[3], cell.phi), (0.0, 0.0));
+        assert_ne!(cell.potential[2], 0.0);
+    }
+}
+
 /// The limit of the cleaning is about a third of that of the waves. A sheet whose field
 /// lies in its plane has nothing to clean, unlike one with a potential in the plane.
 #[test]

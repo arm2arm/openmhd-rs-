@@ -63,8 +63,8 @@ with the [version for several nodes](../gas-box-nodes/README.md) at `96ef92f2`, 
 64³ to 128³. The median still doubles, because smaller halos heat more of the thin gas. The mass of the largest halo
 changes by 4% in the last step, and its temperature by 6%.
 
-All these boxes moved their mesh with `Flow`. New ones use `Collapsing`, which passed [the same limits](motion/README.md) at
-32³ and 64³ on 29 December 2026.
+All these boxes moved their mesh with `Flow`. New ones use [`Angled`](angle/README.md), which passed the same
+limits at 32³ and 64³ on 30 December 2026 and keeps the masses of the cells even.
 
 Cells do not split or merge yet, so their masses spread widely. There is no cooling, star formation or ultraviolet
 background, so the temperature of thin, cool gas means little.

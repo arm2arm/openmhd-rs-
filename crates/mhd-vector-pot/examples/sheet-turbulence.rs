@@ -1,7 +1,10 @@
 //! Turbulence of a razor-thin gas disc under its own gravity, as in Riols & Latter
 //! (2016). See `benchmarks/discs/sheet-turbulence/PROTOCOL.md`.
 //!
-//! `sheet-turbulence GAMMA BETA N SEED END HOURS THREADS FOLDER [KIND BY RM AT]`
+//! `sheet-turbulence [split-heat] GAMMA BETA N SEED END HOURS THREADS FOLDER [KIND BY RM AT]`
+//!
+//! With `split-heat` the gas conducts its heat in steps of its own, which do not limit
+//! the others. A run goes on with the choice it started with.
 //!
 //! The last four words let a magnetic field enter the turbulent gas at the time `AT`. For
 //! the `KIND` `uniform` it has the strength `BY` along the orbit everywhere. For
@@ -35,7 +38,8 @@ use std::{
 
 type Result<T> = std::result::Result<T, Box<dyn Error>>;
 
-const USAGE: &str = "expected GAMMA BETA N SEED END HOURS THREADS FOLDER [KIND BY RM AT]";
+const USAGE: &str =
+    "expected [split-heat] GAMMA BETA N SEED END HOURS THREADS FOLDER [KIND BY RM AT]";
 const L: f64 = 40.0;
 const HEATED: f64 = 10.0;
 /// Longest step.
@@ -260,7 +264,11 @@ fn next_step(time: f64, longest: f64) -> f64 {
 }
 
 fn main() -> Result<()> {
-    let args: Vec<_> = std::env::args().skip(1).collect();
+    let mut args: Vec<_> = std::env::args().skip(1).collect();
+    let split = args.first().is_some_and(|word| word == "split-heat");
+    if split {
+        args.remove(0);
+    }
     let Some((words, field)) = args.split_at_checked(8) else {
         return Err(USAGE.into());
     };
@@ -268,11 +276,11 @@ fn main() -> Result<()> {
     let [case @ .., threads, folder] = words else {
         unreachable!()
     };
-    let work = || run(case, Path::new(folder), magnet.as_ref()).map_err(|e| e.to_string());
+    let work = || run(case, split, Path::new(folder), magnet.as_ref()).map_err(|e| e.to_string());
     Ok(parallel::with_threads(threads.parse()?, work)??)
 }
 
-fn run(case: &[String], folder: &Path, magnet: Option<&Magnet>) -> Result<()> {
+fn run(case: &[String], split: bool, folder: &Path, magnet: Option<&Magnet>) -> Result<()> {
     let [gamma, beta, n, seed, end, hours] = case else {
         return Err(USAGE.into());
     };
@@ -292,11 +300,14 @@ fn run(case: &[String], folder: &Path, magnet: Option<&Magnet>) -> Result<()> {
     let (mut counts, mut dt, mut held) = ([0, 0], CAP, 0);
     if resumed {
         let bytes = fs::read(&restart)?;
-        let (state, rest) = bytes.split_at(bytes.len() - 32);
+        let (state, rest) = bytes.split_at(bytes.len() - 40);
         let word = |k: usize| rest[8 * k..8 * (k + 1)].try_into().unwrap();
         counts = [u64::from_le_bytes(word(0)), u64::from_le_bytes(word(1))];
         dt = f64::from_le_bytes(word(2));
         held = u64::from_le_bytes(word(3));
+        if u64::from_le_bytes(word(4)) != u64::from(split) {
+            return Err("this run started with the other conduction of heat".into());
+        }
         sim = ShearingBox::restart(state)?;
     }
     let mut history = OpenOptions::new().create(true).append(true).open(table)?;
@@ -319,7 +330,12 @@ fn run(case: &[String], folder: &Path, magnet: Option<&Magnet>) -> Result<()> {
         // rest, and in these motions it soon empties a cold cell of its heat.
         // A failed step leaves the box as it was and is tried again with half the time.
         let mut limits = [None; 3];
-        while let Err(error) = sim.step_trace_contact_with_limits(trial, &mut limits) {
+        let step = if split {
+            ShearingBox::step_split_heat
+        } else {
+            ShearingBox::step_trace_contact_with_limits
+        };
+        while let Err(error) = step(&mut sim, trial, &mut limits) {
             let short = [
                 "positive density",
                 "cleaning bound",
@@ -353,6 +369,7 @@ fn run(case: &[String], folder: &Path, magnet: Option<&Magnet>) -> Result<()> {
             bytes.extend(counts.iter().flat_map(|x| x.to_le_bytes()));
             bytes.extend(dt.to_le_bytes());
             bytes.extend(held.to_le_bytes());
+            bytes.extend(u64::from(split).to_le_bytes());
             fs::write(restart.with_extension("part"), bytes)?;
             fs::rename(restart.with_extension("part"), &restart)?;
             saved = Instant::now();
