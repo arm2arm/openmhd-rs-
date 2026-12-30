@@ -184,8 +184,20 @@ fn displaced_sites_expand_the_first_certificate() {
         g.position[0] += if i % 2 == 0 { 1. / 64. } else { -1. / 64. };
         g.position[1] += ((i * 37 % 31) as f64 - 15.) / 16384.;
     }
-    let parts = build(&sites, &[0, 128, 256, 384, 512]);
+    let parents = build(&all_sites(), &[0, 128, 256, 384, 512]);
+    let parts = peers::local::run(4, |r| {
+        let parent = &parents[r];
+        let v: Vec<_> = parent
+            .owned_cells()
+            .zip(&sites[r * 128..(r + 1) * 128])
+            .map(|((_, c), end)| std::array::from_fn(|k| end.position[k] - c.generator.position[k]))
+            .collect();
+        parent.drift(2, &v, 1., peers::current().unwrap()).unwrap()
+    });
     assert!(parts.iter().all(|p| p.stats().rounds > 1));
+    for (before, after) in parents.iter().zip(&parts) {
+        assert!(after.stats().ghosts > before.stats().ghosts);
+    }
     compare(&parts, &sites);
 }
 
@@ -277,7 +289,8 @@ fn topology_change_lost_and_stale_packets_rollback_and_retry() {
     }
     let mut sites = all_sites();
     let before = compare(&start, &sites);
-    assert_eq!(compare(&restored, &sites), before);
+    let returned = compare(&restored, &sites);
+    assert_eq!(returned, before);
     for g in &mut sites {
         let v = velocity(g);
         g.position[0] += v[0];
@@ -288,8 +301,24 @@ fn topology_change_lost_and_stale_packets_rollback_and_retry() {
         }
     }
     let after = compare(&next, &sites);
-    assert!(after.difference(&before).count() > 0);
-    assert!(before.symmetric_difference(&after).count() > 0);
+    // On a fixed cut, decide each birth and death on the producer alone.
+    let changes = |old: &[OwnedGeometry3], new: &[OwnedGeometry3]| {
+        let mut keys = BTreeSet::new();
+        for (a, b) in old.iter().zip(new) {
+            for f in b.produced_faces() {
+                if a.faces().binary_search_by_key(&f.key, |f| f.key).is_err() {
+                    assert!(keys.insert(f.key));
+                }
+            }
+        }
+        keys
+    };
+    let born = changes(&start, &next);
+    let retired = changes(&restored, &next);
+    assert!(!born.is_empty());
+    assert_eq!(born, after.difference(&before).copied().collect());
+    assert_eq!(retired, after.difference(&returned).copied().collect());
+    assert_eq!(born, retired);
 }
 
 #[test]
@@ -312,36 +341,25 @@ fn full_halo_and_nonunique_ids_reject_collectively() {
     }
 }
 
-/// Common #553 initial positions. See moving-wave-ladder::displaced for
-/// the exact integer scaling and sticky bit. No driver dependency.
+#[cfg(feature = "large-geometry-budget")]
+#[path = "data/c02_owned.rs"]
+mod c02;
+
 #[cfg(feature = "large-geometry-budget")]
 #[test]
 #[ignore = "16 cubed C02 parity, release build"]
 fn c02_jitter() {
-    use galaxy_types::{CellId, EntityId};
-    use sha2::{Digest, Sha256};
-    let n = 16usize;
-    let sites: Vec<_> = (0..n.pow(3))
-        .map(|ordinal| {
-            let index = [ordinal / n / n, ordinal / n % n, ordinal % n];
-            let [i, j, k] = index;
-            let position = std::array::from_fn(|axis| {
-                let key = format!("openmhd-m2a-jitter-sha256-v1/20261122/{n}/{i}/{j}/{k}/{axis}");
-                let digest = Sha256::digest(key.as_bytes());
-                let word = u64::from_be_bytes(digest[..8].try_into().unwrap());
-                let scaled = ((20 * index[axis] as u128 + 7) << 63) + 3 * u128::from(word);
-                let sticky = u128::from((scaled << 48) % 5 != 0);
-                (((scaled << 48) / 5) | sticky) as f64 * 2_f64.powi(-113) / n as f64
-            });
-            Generator3 {
-                id: CellId::new(EntityId::new(73, ordinal as u64)),
-                position,
-                winding: Image3::ZERO,
-            }
-        })
-        .collect();
+    let mut reference = Vec::new();
+    c02::reference(&mut reference).unwrap();
+    let sites = c02::sites(0..c02::COUNT);
     for size in [2, 3] {
-        let bounds: Vec<_> = (0..=size).map(|r| r * sites.len() / size).collect();
-        compare(&build(&sites, &bounds), &sites);
+        let parts = peers::local::run(size, |_| {
+            c02::verify(
+                peers::current().unwrap(),
+                &mut std::io::Cursor::new(&reference),
+            )
+            .unwrap()
+        });
+        compare(&parts, &sites);
     }
 }
