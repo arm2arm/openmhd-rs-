@@ -11,6 +11,18 @@ import time
 from compile_linux import remote, need, unpack, vendor, WHEELS, mpi_runtime
 from locked_dependencies import sha
 
+# The ID integration fixture imports the driver, including its options test.
+IDENTITY_TESTS = {
+    "clock_flags_do_not_request_labels",
+    "driver::options::tests::wind_flags_are_required_together_and_preserve_positional_arguments",
+    "invalid_label_count_preserves_carried_field",
+    "prepare_before_scheduled_sort",
+    "reject_bad_mapping",
+    "reject_incompatible_modes",
+    "three_ranks_match_serial",
+    "two_serial_permutations",
+}
+
 
 def main(checksum, tmp):
     raw = Path("build-input.json").read_bytes()
@@ -97,7 +109,7 @@ def main(checksum, tmp):
         targets = ({"tests": ("onset", 6)} if plan["example"] == "uv-onset" else
                    {"tests": ("cosmic_uv", 5), "cooling": ("cosmic_cooling", 6)})
         if plan.get("identity"):
-            targets = {"tests": ("cosmic_ids", 7)}
+            targets = {"tests": ("cosmic_ids", len(IDENTITY_TESTS))}
         if plan.get("magnetic"):
             targets.update(blocks=("cosmic_blocks", 6), magnetic=("cosmic_magnetic", 5))
         selection = [arg for test, _ in targets.values() for arg in ("--test", test)]
@@ -112,7 +124,9 @@ def main(checksum, tmp):
             names = sp.check_output([str(binary), "--list", "--format", "terse"],
                                     cwd=root, env=env, text=True)
             selected = sorted(row[:-6] for row in names.splitlines() if row.endswith(": test"))
-            need(len(selected) == expected, "incomplete "+test+" suite")
+            if test == "cosmic_ids":
+                need(set(selected) == IDENTITY_TESTS, f"unexpected {test} methods: {selected}")
+            need(len(selected) == expected, f"unexpected {test} suite: {selected}")
             record["methods"][label] = selected
     for key, path in files.items():
         data = path.read_bytes()
