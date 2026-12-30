@@ -58,7 +58,7 @@ impl Window {
     }
 }
 
-fn measure(system: &System, middle: f64, before: &crate::gas::Conserved, energy0: f64) {
+pub(super) fn measure(system: &System, middle: f64, before: &crate::gas::Conserved, energy0: f64) {
     let gas = &system.gas;
     let field = system.carried.as_ref().unwrap();
     let (magnetic, missed) = field.field(gas);

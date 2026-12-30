@@ -227,3 +227,5 @@ fn finer_heat() {
 }
 
 mod convergence;
+
+mod stages;

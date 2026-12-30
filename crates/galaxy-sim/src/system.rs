@@ -9,6 +9,9 @@
 
 pub mod wind;
 
+#[cfg(test)]
+use crate::magnetic::carried::stages::{Stage, Step};
+
 use crate::{
     gas::{Conserved, ENTROPY, Gas, GasError, OWED, least, sorted},
     holes::{Holes, Meal},
@@ -753,10 +756,22 @@ impl System {
             // Equal steps to the end, up to 10% longer than wanted.
             let count = (left / (1.1 * safe)).ceil().max(1.0);
             let dt = left / count;
+            #[cfg(test)]
+            let mut trace = self
+                .carried
+                .as_ref()
+                .zip(known.as_ref())
+                .and_then(|(f, (fits, _))| {
+                    Step::begin(&self.gas, fits, f, self.time + (whole - left), dt)
+                });
             let (mut rest, mut work) = (None, Vec::new());
             if let (Some(field), Some(pushes)) = (&mut self.carried, pushes) {
                 rest = Some((self.gas.cells.clone(), field.work));
                 work = field.push(&mut self.gas, &pushes.forces, 0.5 * dt);
+                #[cfg(test)]
+                if let (Some(row), Some((fits, _))) = (&mut trace, &known) {
+                    row.read(Stage::First, &self.gas, fits, field, &work);
+                }
                 prepared = self.gas.prepare();
             }
             let mut change = Vec::new();
@@ -799,7 +814,15 @@ impl System {
             if self.carried.as_ref().is_some_and(|field| field.force) {
                 known = self.magnetic()?;
                 if let (Some(field), Some((fits, Some(pushes)))) = (&mut self.carried, &known) {
+                    #[cfg(test)]
+                    if let Some(row) = &mut trace {
+                        row.read(Stage::Transport, &self.gas, fits, field, &[]);
+                    }
                     let work = field.push(&mut self.gas, &pushes.forces, 0.5 * dt);
+                    #[cfg(test)]
+                    if let Some(row) = &mut trace {
+                        row.read(Stage::Second, &self.gas, fits, field, &work);
+                    }
                     field.book(&change);
                     let (now, sites) = ((fits, pushes), &moved.velocities[1]);
                     let slips = &moved.slips;
@@ -807,6 +830,11 @@ impl System {
                         field.exchange(&self.gas, now, None, (sites, slips), &work, 0.5 * dt);
                     field.book(&change);
                     field.settle(&mut self.gas, fits);
+                    #[cfg(test)]
+                    if let Some(mut row) = trace {
+                        row.read(Stage::Heat, &self.gas, fits, field, &[]);
+                        row.finish();
+                    }
                 }
             }
             left = if count == 1.0 { 0.0 } else { left - dt };
