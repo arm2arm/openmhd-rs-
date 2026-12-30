@@ -118,6 +118,8 @@ pub struct Dark {
 #[derive(Clone, Debug, PartialEq)]
 pub enum CosmicError {
     Gas(GasError),
+    /// A shared checkpoint could not be opened, read, written or published.
+    Checkpoint(std::io::ErrorKind),
     Gravity(String),
     Source {
         cell: usize,
@@ -133,6 +135,7 @@ impl std::fmt::Display for CosmicError {
     fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             Self::Gas(error) => error.fmt(formatter),
+            Self::Checkpoint(kind) => write!(formatter, "checkpoint I/O: {kind}"),
             Self::Gravity(error) => write!(formatter, "gravity: {error}"),
             Self::Source { cell, error } => write!(formatter, "source in cell {cell}: {error}"),
             Self::Wind(error) => write!(formatter, "stellar wind: {error}"),
@@ -143,6 +146,12 @@ impl std::fmt::Display for CosmicError {
 }
 
 impl std::error::Error for CosmicError {}
+
+impl From<std::io::Error> for CosmicError {
+    fn from(error: std::io::Error) -> Self {
+        Self::Checkpoint(error.kind())
+    }
+}
 
 impl From<GasError> for CosmicError {
     fn from(error: GasError) -> Self {
