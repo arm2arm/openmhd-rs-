@@ -12,7 +12,9 @@ import sys
 from reduce import digest, measure, records, require
 
 
-getcontext().prec = 70
+# At the lowest density the radiative transitions nearly cancel. Retain
+# guard digits beyond the 60-digit collisional versus radiative check.
+getcontext().prec = 90
 KB = D("1.380649e-23")
 MP = D("1.67262192595e-27")
 PI = D("3.1415926535897932384626433832795028841971693993751058209749445923078164")
