@@ -3,6 +3,10 @@
 //!
 //! `sheet-turbulence [split-heat] GAMMA BETA N SEED END HOURS THREADS FOLDER [KIND BY RM AT]`
 //!
+//! `SEED` may also be the folder of a run with half the cells along each axis. Then the gas
+//! starts at t = 0 as that run ended, and goes on cooling. The end has to be a time at
+//! which the box is a whole number of widths past its image, or a multiple of 2/3.
+//!
 //! With `split-heat` the gas conducts its heat in steps of its own, which do not limit
 //! the others. A run goes on with the choice it started with.
 //!
@@ -19,90 +23,29 @@
 //! with a field also both of its components.
 //! The run goes on from `FOLDER/restart.bin` if that exists, and stops after `HOURS`.
 
+#[path = "turbulence/evolve.rs"]
+mod evolve;
+
+use evolve::{Case, Counts, Result, evolve, motions};
 use mhd_core::Primitive;
 use mhd_vector_pot::{
     moving3::OrbitalShear3,
-    shearing::{
-        Config, Disc, Gravity, Initial, ShearingBox, StageLimit, Transport, stress::Sample,
-    },
+    shearing::{Config, Disc, Gravity, Initial, ShearingBox, Transport, stress::Sample},
 };
 use moving_mesh::parallel;
 use std::{
-    error::Error,
     f64::consts::TAU,
-    fs::{self, File, OpenOptions},
+    fs::File,
     io::{BufWriter, Write},
     path::Path,
     time::Instant,
 };
 
-type Result<T> = std::result::Result<T, Box<dyn Error>>;
-
 const USAGE: &str =
     "expected [split-heat] GAMMA BETA N SEED END HOURS THREADS FOLDER [KIND BY RM AT]";
 const L: f64 = 40.0;
-const HEATED: f64 = 10.0;
-/// Longest step.
-const CAP: f64 = 1.0 / 64.0;
-/// Part of the largest stable step.
-const SAFE: f64 = 0.9;
-/// Steps without a longer one after a failure.
-const HOLD: u64 = 32;
-const ROW: f64 = 0.25;
-const MAP: f64 = 25.0;
-/// The first motions have waves of at least `L / WAVES`.
-const WAVES: i32 = 16;
-/// Root mean square of each component of the first velocity.
-const STIRRED: f64 = 0.5;
 /// Before the cooling starts the decay time is this long.
 const SLOW: f64 = 1e9;
-
-/// Numbers in [0, 1) that depend on the seed alone.
-struct Dice(u64);
-
-impl Dice {
-    fn roll(&mut self) -> f64 {
-        // SplitMix64
-        self.0 = self.0.wrapping_add(0x9e37_79b9_7f4a_7c15);
-        let mut z = self.0;
-        z = (z ^ (z >> 30)).wrapping_mul(0xbf58_476d_1ce4_e5b9);
-        z = (z ^ (z >> 27)).wrapping_mul(0x94d0_49bb_1331_11eb);
-        ((z ^ (z >> 31)) >> 11) as f64 / (1_u64 << 53) as f64
-    }
-}
-
-/// Wave numbers and, for both components, the amplitudes of cosine and sine.
-type Wave = ([i32; 2], [[f64; 2]; 2]);
-
-/// The same random motions for every grid, in all waves up to `WAVES` along each axis.
-fn motions(seed: u64) -> Vec<Wave> {
-    let mut dice = Dice(seed);
-    let mut waves = Vec::new();
-    for ky in 0..=WAVES {
-        for kx in -WAVES..=WAVES {
-            // The other half of the waves is the same again.
-            if ky == 0 && kx <= 0 {
-                continue;
-            }
-            let part = [(); 2].map(|()| {
-                let (size, angle) = (dice.roll(), TAU * dice.roll());
-                [size * angle.cos(), size * angle.sin()]
-            });
-            waves.push(([kx, ky], part));
-        }
-    }
-    let power = |k: usize| {
-        let sum = |w: &Wave| 0.5 * (w.1[k][0].powi(2) + w.1[k][1].powi(2));
-        waves.iter().map(sum).sum::<f64>().sqrt()
-    };
-    let scale = [STIRRED / power(0), STIRRED / power(1)];
-    for (_, part) in &mut waves {
-        for k in 0..2 {
-            part[k] = part[k].map(|x| x * scale[k]);
-        }
-    }
-    waves
-}
 
 fn start(gamma: f64, n: usize, seed: u64) -> Result<ShearingBox> {
     let config = Config {
@@ -150,6 +93,17 @@ fn start(gamma: f64, n: usize, seed: u64) -> Result<ShearingBox> {
             }
         },
     )?)
+}
+
+/// The end of a run with half the cells along each axis.
+fn finer(folder: &Path, gamma: f64, n: usize) -> Result<ShearingBox> {
+    let bytes = std::fs::read(folder.join("restart.bin"))?;
+    let sim = ShearingBox::restart(&bytes[..bytes.len() - evolve::TAIL])?.finer()?;
+    let config = sim.snapshot().config;
+    if config.cells[0] != n || config.gamma != gamma {
+        return Err("the coarser run has other cells or another gas".into());
+    }
+    Ok(sim)
 }
 
 /// A magnetic field that enters at a time.
@@ -200,7 +154,7 @@ impl Magnet {
 
 const COLUMNS: &str = "t steps halved pressure q reynolds gravity viscous maxwell kinetic magnetic potential cooled ohmic rho_min rho_max p_min open divergence seconds";
 
-fn row(sim: &ShearingBox, counts: [u64; 2], clock: &Instant) -> Result<String> {
+fn row(sim: &ShearingBox, counts: Counts, clock: &Instant) -> Result<String> {
     let a = Sample::measure(sim)?;
     let b = sim.diagnostics()?;
     let densest = sim
@@ -252,17 +206,6 @@ fn map(sim: &ShearingBox, path: &Path) -> Result<()> {
     Ok(out.flush()?)
 }
 
-/// A step of at most `longest` that does not leave a much shorter one before the
-/// next row. Close to the row the difference of the times is exact.
-fn next_step(time: f64, longest: f64) -> f64 {
-    let left = (time / ROW).floor() * ROW + ROW - time;
-    if left <= longest {
-        left
-    } else {
-        longest.min(0.5 * left)
-    }
-}
-
 fn main() -> Result<()> {
     let mut args: Vec<_> = std::env::args().skip(1).collect();
     let split = args.first().is_some_and(|word| word == "split-heat");
@@ -289,101 +232,28 @@ fn run(case: &[String], split: bool, folder: &Path, magnet: Option<&Magnet>) -> 
     } else {
         gamma.parse()?
     };
-    let (beta, n, seed): (f64, usize, u64) = (beta.parse()?, n.parse()?, seed.parse()?);
-    let (end, hours): (f64, f64) = (end.parse()?, hours.parse()?);
-    fs::create_dir_all(folder)?;
-    let clock = Instant::now();
-    let (restart, table) = (folder.join("restart.bin"), folder.join("history.tsv"));
-    let resumed = restart.exists();
-    let mut sim = start(gamma, n, seed)?;
-    // Steps, halved trials, the longest next step and how long it may not grow.
-    let (mut counts, mut dt, mut held) = ([0, 0], CAP, 0);
-    if resumed {
-        let bytes = fs::read(&restart)?;
-        let (state, rest) = bytes.split_at(bytes.len() - 40);
-        let word = |k: usize| rest[8 * k..8 * (k + 1)].try_into().unwrap();
-        counts = [u64::from_le_bytes(word(0)), u64::from_le_bytes(word(1))];
-        dt = f64::from_le_bytes(word(2));
-        held = u64::from_le_bytes(word(3));
-        if u64::from_le_bytes(word(4)) != u64::from(split) {
-            return Err("this run started with the other conduction of heat".into());
-        }
-        sim = ShearingBox::restart(state)?;
-    }
-    let mut history = OpenOptions::new().create(true).append(true).open(table)?;
-    if !resumed {
-        writeln!(history, "{}", COLUMNS.replace(' ', "\t"))?;
-        writeln!(history, "{}", row(&sim, counts, &clock)?)?;
-    }
-    let mut saved = Instant::now();
-    while sim.snapshot().time < end {
-        let mut trial = next_step(sim.snapshot().time, dt);
-        if sim.snapshot().time == HEATED {
-            sim.set_cooling(Some(beta))?;
-        }
-        if let Some(magnet) = magnet
-            && sim.snapshot().time == magnet.at
-        {
-            magnet.enter(&mut sim)?;
-        }
-        // The faces have no radial pressure support: it assumes a gas close to
-        // rest, and in these motions it soon empties a cold cell of its heat.
-        // A failed step leaves the box as it was and is tried again with half the time.
-        let mut limits = [None; 3];
-        let step = if split {
-            ShearingBox::step_split_heat
-        } else {
-            ShearingBox::step_trace_contact_with_limits
-        };
-        while let Err(error) = step(&mut sim, trial, &mut limits) {
-            let short = [
-                "positive density",
-                "cleaning bound",
-                "face CFL",
-                "transport bound",
-            ];
-            if trial < CAP / 4096.0 || !short.iter().any(|x| error.contains(x)) {
-                return Err(format!("t = {}: {error}", sim.snapshot().time).into());
-            }
-            trial *= 0.5;
-            dt = trial;
-            held = HOLD;
-            counts[1] += 1;
-        }
-        counts[0] += 1;
-        let speed = |s: &StageLimit| s.signal + s.transport;
-        let limit = SAFE * 0.9 / limits.iter().flatten().map(speed).fold(0.0, f64::max);
-        let time = sim.snapshot().time;
-        held = held.saturating_sub(1);
-        let most = if held > 0 { dt } else { 1.25 * dt };
-        dt = most.min(CAP).min(limit);
-        if time % ROW == 0.0 {
-            writeln!(history, "{}", row(&sim, counts, &clock)?)?;
-        }
-        if time % MAP == 0.0 {
-            map(&sim, &folder.join(format!("map-{time:04}.bin")))?;
-        }
-        let stop = clock.elapsed().as_secs_f64() > 3600.0 * hours;
-        if stop || saved.elapsed().as_secs() > 900 || time >= end {
-            let mut bytes = sim.checkpoint()?;
-            bytes.extend(counts.iter().flat_map(|x| x.to_le_bytes()));
-            bytes.extend(dt.to_le_bytes());
-            bytes.extend(held.to_le_bytes());
-            bytes.extend(u64::from(split).to_le_bytes());
-            fs::write(restart.with_extension("part"), bytes)?;
-            fs::rename(restart.with_extension("part"), &restart)?;
-            saved = Instant::now();
-        }
-        if stop {
-            println!("STOPPED at t = {time} after {} steps", counts[0]);
-            return Ok(());
-        }
-    }
-    println!(
-        "COMPLETE t = {end} in {} steps, {} trials halved, {:.0} s",
-        counts[0],
-        counts[1],
-        clock.elapsed().as_secs_f64()
-    );
-    Ok(())
+    let n: usize = n.parse()?;
+    let case = Case {
+        beta: beta.parse()?,
+        end: end.parse()?,
+        hours: hours.parse()?,
+        split,
+        folder,
+        columns: COLUMNS,
+    };
+    // The faces have no radial pressure support: it assumes a gas close to
+    // rest, and in these motions it soon empties a cold cell of its heat.
+    evolve(
+        &case,
+        || match seed.parse() {
+            Ok(seed) => start(gamma, n, seed),
+            Err(_) => finer(Path::new(seed), gamma, n),
+        },
+        |sim| match magnet {
+            Some(magnet) if sim.snapshot().time == magnet.at => magnet.enter(sim),
+            _ => Ok(()),
+        },
+        row,
+        map,
+    )
 }
