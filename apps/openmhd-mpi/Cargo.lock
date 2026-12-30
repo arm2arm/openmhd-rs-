@@ -809,6 +809,7 @@ name = "openmhd-mpi"
 version = "0.1.0"
 dependencies = [
  "cosmology",
+ "galaxy-ism",
  "galaxy-sim",
  "galaxy-types",
  "gravity",

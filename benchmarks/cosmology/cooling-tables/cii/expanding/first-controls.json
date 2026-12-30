@@ -1,0 +1,396 @@
+{
+  "build": {
+    "archives": {
+      "registry.tar": "acff18fbeae699952046aa635a71965b0fe3d2ef40bf905a81bb90b04e725814",
+      "source.tar": "974b71b571c5f0be7c820dff5aa0f707cf20f9fe0cfd5e560876b28e34ef0c3c"
+    },
+    "base_plan": "0ea06ee2455bd71c5daedd65e4d65f8aac2868b883de21a35512995d6533a02f",
+    "base_revision": "86c1cfd4927ba6ed38fffc5d011016779d811a07",
+    "commands": [
+      {
+        "argv": [
+          "cargo",
+          "fmt",
+          "--all",
+          "--",
+          "--check"
+        ],
+        "status": 0,
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "argv": [
+          "cargo",
+          "clippy",
+          "--locked",
+          "--offline",
+          "-p",
+          "galaxy-sim",
+          "--test",
+          "cosmic_carbon",
+          "--test",
+          "cosmic_cooling",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "status": 0,
+        "stderr": "58d833da3e5eaa34d117cfc60490b855bea898a24c87d6f7b57eb0cd57ad795d",
+        "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "argv": [
+          "cargo",
+          "test",
+          "--release",
+          "--locked",
+          "--offline",
+          "-p",
+          "galaxy-sim",
+          "--test",
+          "cosmic_carbon",
+          "--test",
+          "cosmic_cooling",
+          "--no-run",
+          "--message-format=json"
+        ],
+        "status": 0,
+        "stderr": "8fd84cc166d99d223ca029fa7f032195a11009a5903e86fd6922271d984a17d7",
+        "stdout": "7b0c669e841eec289641264e4cd5bdf7c43b91c024810747e955ee80b0ae2de5"
+      },
+      {
+        "argv": [
+          "/tmp/atomic-box-i5tgoyg1/source/target/release/build/galaxy-sim/be34c0fb909e1d6d/out/cosmic_carbon-be34c0fb909e1d6d",
+          "--list",
+          "--format",
+          "terse"
+        ],
+        "status": 0,
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout": "25617c0d5bf62e261defe3029d478af4e240ee44b91b17ef4194f1f22d5b0822"
+      },
+      {
+        "argv": [
+          "/tmp/atomic-box-i5tgoyg1/source/target/release/build/galaxy-sim/ef465b5f93278ddd/out/cosmic_cooling-ef465b5f93278ddd",
+          "--list",
+          "--format",
+          "terse"
+        ],
+        "status": 0,
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout": "0d29bace218f5740baa6a8bbc6aa57eeaab1a0851e32546849564568b49ad116"
+      }
+    ],
+    "cpu.max": "max 100000",
+    "crates": 85,
+    "driver": "cf4ea1d25b4147ab7c4f845b53db4aa2a227e9310d786004425a57b6aae113fd",
+    "files": {
+      "crates/galaxy-sim/src/cosmic.rs": "2aa0b7a65fe3fd05b8d5e4cc9a85d0b2328e3fcd168cbc91078a92dd66309d3b",
+      "crates/galaxy-sim/src/cosmic/stars.rs": "dffc973e5327321af0e872c5b83d008d6e90be1c10739e6e4af9f3ca7e0bef94",
+      "crates/galaxy-sim/src/cosmic/stars/stellar_mpi.rs": "ab28e81469585f058797f757c678f09ebe5440907ec621a0523367c3918f196f",
+      "crates/galaxy-sim/src/cosmic/thermal.rs": "2701eb15bd1d2f84d6392bf174eddd866e45c23f300bc64a7cb65dacb8aade29",
+      "crates/galaxy-sim/tests/cosmic_carbon.rs": "3e857498bfe64e781484449ae94583a6d84c7c436e1ecb4af557938fbbf5adfc"
+    },
+    "memory.max": "17179869184",
+    "nproc": 16,
+    "plan": "df3ebc930dd8e7f4ca9e03186c27d05445ba23d072a39b788bbefbf81d492bf7",
+    "profile": {
+      "CARGO_PROFILE_RELEASE_CODEGEN_UNITS": "16",
+      "CARGO_PROFILE_RELEASE_LTO": "off",
+      "CARGO_PROFILE_RELEASE_STRIP": "symbols"
+    },
+    "programs": {
+      "cosmic_carbon": {
+        "bytes": 1498616,
+        "executable": "8516ec000ae825725ca9bcde4021571e7282983d9ba08032d03890a0eb52a9dd",
+        "packed": "b1b7ce890c548328703e515701da4f722cfb698e55a5d7f68c65b395d1d410e9",
+        "tests": [
+          "box_cool_4_16",
+          "box_cool_4_4",
+          "box_cool_4_8",
+          "box_cool_8_16",
+          "box_heat_4_16",
+          "box_heat_4_4",
+          "box_heat_4_8",
+          "box_heat_8_16",
+          "carbon_restart_policy",
+          "collective_carbon_rejection",
+          "collective_carbon_restart",
+          "cooling_boundary_rollback",
+          "mixed_source",
+          "pristine_direct",
+          "reject_unsupported_carbon"
+        ]
+      },
+      "cosmic_cooling": {
+        "bytes": 1492808,
+        "executable": "100ed0b19e9884eef3506f882e93893a346ff83b262957e24eddd992f8ab085a",
+        "packed": "db4d78518797f8a0cc1b652a99bc4f076d62dc4d414d73a642d1d95b8a80b938",
+        "tests": [
+          "divided_restart_requires_all_readers",
+          "failed_lookup_rolls_back_trial",
+          "local_metal_fraction_drives_hot_energy",
+          "peers_require_identical_table_and_uv",
+          "primordial_zero_uv_matches_direct",
+          "serial_restart_requires_original_table"
+        ]
+      }
+    },
+    "revision": "8562e1d6dfdb0d9c6b5e533a9fc7168fbac0e0bc",
+    "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)\nbinary: rustc\ncommit-hash: 4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25\ncommit-date: 2026-12-22\nhost: x86_64-unknown-linux-gnu\nrelease: 1.101.0\nLLVM version: 23.1.8\n",
+    "status": "finished",
+    "threads": 4,
+    "toolchain": {
+      "cargo": {
+        "sha256": "3e345d27736d3fd84da125f6d9023c493bceaa3a8a6d5007cb3988a28fbca20e",
+        "url": "https://static.rust-lang.org/dist/2026-12-24/cargo-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+      },
+      "clippy-preview": {
+        "sha256": "f5c4516c2e69d95a10ee2103d723470654b9b8ab17c499827736df52299ea40f",
+        "url": "https://static.rust-lang.org/dist/2026-12-24/clippy-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+      },
+      "rust-std": {
+        "sha256": "6114df92459b012144a6cdefd7779549344a115cb145d55541a51cba7719b3b4",
+        "url": "https://static.rust-lang.org/dist/2026-12-24/rust-std-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+      },
+      "rustc": {
+        "sha256": "e4b015cbd2cc8abd44ab79e97f813e9f6053069ef1cb3093829d2f25e1a6baed",
+        "url": "https://static.rust-lang.org/dist/2026-12-24/rustc-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+      },
+      "rustfmt-preview": {
+        "sha256": "e7e9e6336f64abfb6931ebf86fe53f0f5a335d9f839b7e0f8e0a50ad2ea98e05",
+        "url": "https://static.rust-lang.org/dist/2026-12-24/rustfmt-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+      }
+    }
+  },
+  "end": "2026-12-30T20:31:51",
+  "image": "sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+  "report_sha256": "ba184625741d0360f2488f1c1addecb3545a3a39a7b0fdc6467631bdb3ac5d15",
+  "spec_sha256": "732e3c07a039116bfebbc52ac809846b48da574032aa42a1eb383c3520eaa0e0",
+  "start": "2026-12-30T20:30:45",
+  "tests": [
+    {
+      "command": "set -eu\nexport RAYON_NUM_THREADS=1 RUST_TEST_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1\necho 'b1b7ce890c548328703e515701da4f722cfb698e55a5d7f68c65b395d1d410e9  unit.xz' | sha256sum -c -\nsha256sum unit.xz execute.sh > receipt\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max >> receipt\npython3 -B -c 'from pathlib import Path; import lzma; Path(\"unit\").write_bytes(lzma.decompress(Path(\"unit.xz\").read_bytes()))'\nchmod +x unit\nsha256sum unit >> receipt\necho '8516ec000ae825725ca9bcde4021571e7282983d9ba08032d03890a0eb52a9dd  unit' | sha256sum -c -\nrc=0\ntimeout 360 ./unit --exact carbon_restart_policy --nocapture > progress 2> error || rc=$?\necho status $rc >>receipt\nsha256sum progress error >>receipt\ncat receipt error\nexit $rc\n",
+      "digest": "cd68f5eba2fc606ed0dceda3a5e0f9bb5560454d7f4ed780b0baa5ba1eac0c4e",
+      "end": "2026-12-30T20:32:58",
+      "error": "",
+      "program": "cosmic_carbon",
+      "progress": "\nrunning 1 test\ntest carbon_restart_policy ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.53s\n\n",
+      "receipt": "b1b7ce890c548328703e515701da4f722cfb698e55a5d7f68c65b395d1d410e9  unit.xz\ne2bdb9b5c1e9a930f133c78c0473930310cb99cc44d1b6cf6abfcd57457444bd  execute.sh\nmax 100000\n2147483648\n8516ec000ae825725ca9bcde4021571e7282983d9ba08032d03890a0eb52a9dd  unit\nstatus 0\nc8b4d7b3ef5216c81c894829a429caed93eb9832a3c27828a278a3074eaa620c  progress\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  error\n",
+      "start": "2026-12-30T20:32:49",
+      "status": "finished",
+      "test": "carbon_restart_policy",
+      "workflow": "om26-ciib-df3ebc930d-carbon-restart-policy.1"
+    },
+    {
+      "command": "set -eu\nexport RAYON_NUM_THREADS=1 RUST_TEST_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1\necho 'b1b7ce890c548328703e515701da4f722cfb698e55a5d7f68c65b395d1d410e9  unit.xz' | sha256sum -c -\nsha256sum unit.xz execute.sh > receipt\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max >> receipt\npython3 -B -c 'from pathlib import Path; import lzma; Path(\"unit\").write_bytes(lzma.decompress(Path(\"unit.xz\").read_bytes()))'\nchmod +x unit\nsha256sum unit >> receipt\necho '8516ec000ae825725ca9bcde4021571e7282983d9ba08032d03890a0eb52a9dd  unit' | sha256sum -c -\nrc=0\ntimeout 360 ./unit --exact collective_carbon_rejection --nocapture > progress 2> error || rc=$?\necho status $rc >>receipt\nsha256sum progress error >>receipt\ncat receipt error\nexit $rc\n",
+      "digest": "cd68f5eba2fc606ed0dceda3a5e0f9bb5560454d7f4ed780b0baa5ba1eac0c4e",
+      "end": "2026-12-30T20:33:01",
+      "error": "",
+      "program": "cosmic_carbon",
+      "progress": "\nrunning 1 test\ntest collective_carbon_rejection ... PEERS [(false, true), (false, true), (true, true)]\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.14s\n\n",
+      "receipt": "b1b7ce890c548328703e515701da4f722cfb698e55a5d7f68c65b395d1d410e9  unit.xz\na826bba2061147dd8b46623f52b5bfda5c8ce6ede81dd3113d393de0360c39f2  execute.sh\nmax 100000\n2147483648\n8516ec000ae825725ca9bcde4021571e7282983d9ba08032d03890a0eb52a9dd  unit\nstatus 0\n3a72e620954ac4321e1b73f36b5dc504518e42243ad37268e4fb3107247a4ff5  progress\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  error\n",
+      "start": "2026-12-30T20:32:55",
+      "status": "finished",
+      "test": "collective_carbon_rejection",
+      "workflow": "om26-ciib-df3ebc930d-collective-carbon-rejection.1"
+    },
+    {
+      "command": "set -eu\nexport RAYON_NUM_THREADS=1 RUST_TEST_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1\necho 'b1b7ce890c548328703e515701da4f722cfb698e55a5d7f68c65b395d1d410e9  unit.xz' | sha256sum -c -\nsha256sum unit.xz execute.sh > receipt\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max >> receipt\npython3 -B -c 'from pathlib import Path; import lzma; Path(\"unit\").write_bytes(lzma.decompress(Path(\"unit.xz\").read_bytes()))'\nchmod +x unit\nsha256sum unit >> receipt\necho '8516ec000ae825725ca9bcde4021571e7282983d9ba08032d03890a0eb52a9dd  unit' | sha256sum -c -\nrc=0\ntimeout 360 ./unit --exact collective_carbon_restart --nocapture > progress 2> error || rc=$?\necho status $rc >>receipt\nsha256sum progress error >>receipt\ncat receipt error\nexit $rc\n",
+      "digest": "cd68f5eba2fc606ed0dceda3a5e0f9bb5560454d7f4ed780b0baa5ba1eac0c4e",
+      "end": "2026-12-30T20:32:45",
+      "error": "",
+      "program": "cosmic_carbon",
+      "progress": "\nrunning 1 test\ntest collective_carbon_restart ... RESTART 0.0000000001840516888449171 0.00000000036759535083199017\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.32s\n\n",
+      "receipt": "b1b7ce890c548328703e515701da4f722cfb698e55a5d7f68c65b395d1d410e9  unit.xz\ncfe0e14fe8f98da282caa3d7bc9cdbae8425d804bff046c749072985a69fc69c  execute.sh\nmax 100000\n2147483648\n8516ec000ae825725ca9bcde4021571e7282983d9ba08032d03890a0eb52a9dd  unit\nstatus 0\nf4f40ca0afae3f5e088151dfe514b7f2c2aa92d7ca778f7567cd051c1980ddd9  progress\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  error\n",
+      "start": "2026-12-30T20:32:39",
+      "status": "finished",
+      "test": "collective_carbon_restart",
+      "workflow": "om26-ciib-df3ebc930d-collective-carbon-restart.1"
+    },
+    {
+      "command": "set -eu\nexport RAYON_NUM_THREADS=1 RUST_TEST_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1\necho 'b1b7ce890c548328703e515701da4f722cfb698e55a5d7f68c65b395d1d410e9  unit.xz' | sha256sum -c -\nsha256sum unit.xz execute.sh > receipt\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max >> receipt\npython3 -B -c 'from pathlib import Path; import lzma; Path(\"unit\").write_bytes(lzma.decompress(Path(\"unit.xz\").read_bytes()))'\nchmod +x unit\nsha256sum unit >> receipt\necho '8516ec000ae825725ca9bcde4021571e7282983d9ba08032d03890a0eb52a9dd  unit' | sha256sum -c -\nrc=0\ntimeout 360 ./unit --exact cooling_boundary_rollback --nocapture > progress 2> error || rc=$?\necho status $rc >>receipt\nsha256sum progress error >>receipt\ncat receipt error\nexit $rc\n",
+      "digest": "cd68f5eba2fc606ed0dceda3a5e0f9bb5560454d7f4ed780b0baa5ba1eac0c4e",
+      "end": "2026-12-30T20:32:45",
+      "error": "",
+      "program": "cosmic_carbon",
+      "progress": "\nrunning 1 test\ntest cooling_boundary_rollback ... BOUNDARY source in cell 0: gas of density 9.07625633131317e-25 kg/m^3 and energy 1.0126606457095275e6 J/kg is outside 1e3-1e8 K\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.15s\n\n",
+      "receipt": "b1b7ce890c548328703e515701da4f722cfb698e55a5d7f68c65b395d1d410e9  unit.xz\n1a81de4f587128fd822c013d2ccc7dcedc1c9041bd4fb78926c355fc56f5ac31  execute.sh\nmax 100000\n2147483648\n8516ec000ae825725ca9bcde4021571e7282983d9ba08032d03890a0eb52a9dd  unit\nstatus 0\n22a52eeca917b57fb90f23b6e6e0f881c16f4fffa7dbcddec4ca4cab38abeed0  progress\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  error\n",
+      "start": "2026-12-30T20:32:36",
+      "status": "finished",
+      "test": "cooling_boundary_rollback",
+      "workflow": "om26-ciib-df3ebc930d-cooling-boundary-rollback.1"
+    },
+    {
+      "command": "set -eu\nexport RAYON_NUM_THREADS=1 RUST_TEST_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1\necho 'b1b7ce890c548328703e515701da4f722cfb698e55a5d7f68c65b395d1d410e9  unit.xz' | sha256sum -c -\nsha256sum unit.xz execute.sh > receipt\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max >> receipt\npython3 -B -c 'from pathlib import Path; import lzma; Path(\"unit\").write_bytes(lzma.decompress(Path(\"unit.xz\").read_bytes()))'\nchmod +x unit\nsha256sum unit >> receipt\necho '8516ec000ae825725ca9bcde4021571e7282983d9ba08032d03890a0eb52a9dd  unit' | sha256sum -c -\nrc=0\ntimeout 360 ./unit --exact mixed_source --nocapture > progress 2> error || rc=$?\necho status $rc >>receipt\nsha256sum progress error >>receipt\ncat receipt error\nexit $rc\n",
+      "digest": "cd68f5eba2fc606ed0dceda3a5e0f9bb5560454d7f4ed780b0baa5ba1eac0c4e",
+      "end": "2026-12-30T20:33:02",
+      "error": "",
+      "program": "cosmic_carbon",
+      "progress": "\nrunning 1 test\ntest mixed_source ... MIXED 0e0 6.653089842869154e-5 3.4444139174680195e-4 5.335731856348502e-13 2.220446049250313e-16\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.28s\n\n",
+      "receipt": "b1b7ce890c548328703e515701da4f722cfb698e55a5d7f68c65b395d1d410e9  unit.xz\nf3ebf7647ae7010b5e29e5c112af2b8dad43409a33c2bab6235f1b82a66654b1  execute.sh\nmax 100000\n2147483648\n8516ec000ae825725ca9bcde4021571e7282983d9ba08032d03890a0eb52a9dd  unit\nstatus 0\n338fae64911fe1cd965778180b7c88b4baaae0342f0c7b4a4181009cbbde85f7  progress\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  error\n",
+      "start": "2026-12-30T20:32:53",
+      "status": "finished",
+      "test": "mixed_source",
+      "workflow": "om26-ciib-df3ebc930d-mixed-source.1"
+    },
+    {
+      "command": "set -eu\nexport RAYON_NUM_THREADS=1 RUST_TEST_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1\necho 'b1b7ce890c548328703e515701da4f722cfb698e55a5d7f68c65b395d1d410e9  unit.xz' | sha256sum -c -\nsha256sum unit.xz execute.sh > receipt\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max >> receipt\npython3 -B -c 'from pathlib import Path; import lzma; Path(\"unit\").write_bytes(lzma.decompress(Path(\"unit.xz\").read_bytes()))'\nchmod +x unit\nsha256sum unit >> receipt\necho '8516ec000ae825725ca9bcde4021571e7282983d9ba08032d03890a0eb52a9dd  unit' | sha256sum -c -\nrc=0\ntimeout 360 ./unit --exact pristine_direct --nocapture > progress 2> error || rc=$?\necho status $rc >>receipt\nsha256sum progress error >>receipt\ncat receipt error\nexit $rc\n",
+      "digest": "cd68f5eba2fc606ed0dceda3a5e0f9bb5560454d7f4ed780b0baa5ba1eac0c4e",
+      "end": "2026-12-30T20:32:58",
+      "error": "",
+      "program": "cosmic_carbon",
+      "progress": "\nrunning 1 test\ntest pristine_direct ... PRISTINE 0.00000000000000000000028673598055104375 0.0000008149572232519747 35453655462716.516\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.19s\n\n",
+      "receipt": "b1b7ce890c548328703e515701da4f722cfb698e55a5d7f68c65b395d1d410e9  unit.xz\n84af2c19d51f327dd9e526118844d0e6a1b604ca9d259789488167ee79c6ffa2  execute.sh\nmax 100000\n2147483648\n8516ec000ae825725ca9bcde4021571e7282983d9ba08032d03890a0eb52a9dd  unit\nstatus 0\n200c305661ead62108d3da43906a0c6541d43ee6d8f5e30e054bdf3df2a92ef9  progress\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  error\n",
+      "start": "2026-12-30T20:32:48",
+      "status": "finished",
+      "test": "pristine_direct",
+      "workflow": "om26-ciib-df3ebc930d-pristine-direct.1"
+    },
+    {
+      "command": "set -eu\nexport RAYON_NUM_THREADS=1 RUST_TEST_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1\necho 'b1b7ce890c548328703e515701da4f722cfb698e55a5d7f68c65b395d1d410e9  unit.xz' | sha256sum -c -\nsha256sum unit.xz execute.sh > receipt\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max >> receipt\npython3 -B -c 'from pathlib import Path; import lzma; Path(\"unit\").write_bytes(lzma.decompress(Path(\"unit.xz\").read_bytes()))'\nchmod +x unit\nsha256sum unit >> receipt\necho '8516ec000ae825725ca9bcde4021571e7282983d9ba08032d03890a0eb52a9dd  unit' | sha256sum -c -\nrc=0\ntimeout 360 ./unit --exact reject_unsupported_carbon --nocapture > progress 2> error || rc=$?\necho status $rc >>receipt\nsha256sum progress error >>receipt\ncat receipt error\nexit $rc\n",
+      "digest": "cd68f5eba2fc606ed0dceda3a5e0f9bb5560454d7f4ed780b0baa5ba1eac0c4e",
+      "end": "2026-12-30T20:32:47",
+      "error": "\nthread 'reject_unsupported_carbon' (18) panicked at crates/galaxy-sim/tests/cosmic_carbon.rs:209:14:\ncalled `Result::unwrap_err()` on an `Ok` value: ()\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n",
+      "program": "cosmic_carbon",
+      "progress": "\nrunning 1 test\ntest reject_unsupported_carbon ... REJECT 7.692307692307693e-2 4e2 3.1e-3 0e0 source in cell 0: invalid unsupported carbon abundance\nREJECT 7.692307692307693e-2 2.5e3 1e-20 0e0 source in cell 0: gas of density 9.103512338152351e-25 kg/m^3 and energy 2.538227921763422e7 J/kg is outside 1e3-1e8 K\nREJECT 7.692307692307693e-2 9.5e1 2e-3 0e0 source in cell 0: gas of density 9.103512338152351e-25 kg/m^3 and energy 9.629896410374746e5 J/kg is outside 1e3-1e8 K\nFAILED\n\nfailures:\n\nfailures:\n    reject_unsupported_carbon\n\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.16s\n\n",
+      "receipt": "b1b7ce890c548328703e515701da4f722cfb698e55a5d7f68c65b395d1d410e9  unit.xz\n6b4dc80bf645e28c86693788dc4f03410c6d465c2541f9ad946e0ce95a95cc0c  execute.sh\nmax 100000\n2147483648\n8516ec000ae825725ca9bcde4021571e7282983d9ba08032d03890a0eb52a9dd  unit\nstatus 101\n93872210483079454089e4f1f5b39f813f18bbeec62f6a8c055a9335b4df6f9b  progress\n5716099197761b7fe18d5faf89dec0505ef531e8528d16135908df1c1f439f32  error\n",
+      "start": "2026-12-30T20:32:41",
+      "status": "failed",
+      "test": "reject_unsupported_carbon",
+      "workflow": "om26-ciib-df3ebc930d-reject-unsupported-carbon.1"
+    },
+    {
+      "command": "set -eu\nexport RAYON_NUM_THREADS=1 RUST_TEST_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1\necho 'db4d78518797f8a0cc1b652a99bc4f076d62dc4d414d73a642d1d95b8a80b938  unit.xz' | sha256sum -c -\nsha256sum unit.xz execute.sh > receipt\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max >> receipt\npython3 -B -c 'from pathlib import Path; import lzma; Path(\"unit\").write_bytes(lzma.decompress(Path(\"unit.xz\").read_bytes()))'\nchmod +x unit\nsha256sum unit >> receipt\necho '100ed0b19e9884eef3506f882e93893a346ff83b262957e24eddd992f8ab085a  unit' | sha256sum -c -\nrc=0\ntimeout 360 ./unit --exact divided_restart_requires_all_readers --nocapture > progress 2> error || rc=$?\necho status $rc >>receipt\nsha256sum progress error >>receipt\ncat receipt error\nexit $rc\n",
+      "digest": "cd68f5eba2fc606ed0dceda3a5e0f9bb5560454d7f4ed780b0baa5ba1eac0c4e",
+      "end": "2026-12-30T20:32:34",
+      "error": "",
+      "program": "cosmic_cooling",
+      "progress": "\nrunning 1 test\ntest divided_restart_requires_all_readers ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.07s\n\n",
+      "receipt": "db4d78518797f8a0cc1b652a99bc4f076d62dc4d414d73a642d1d95b8a80b938  unit.xz\n83e4223fa9b2a516bb4777d502162d22160b767193087ec9d4c618d3fb0b8889  execute.sh\nmax 100000\n2147483648\n100ed0b19e9884eef3506f882e93893a346ff83b262957e24eddd992f8ab085a  unit\nstatus 0\n07ce0df4bcc34dc1ab36cf96a0d5d7a723d1f8b618e0866e17676d835fb3dd00  progress\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  error\n",
+      "start": "2026-12-30T20:32:27",
+      "status": "finished",
+      "test": "divided_restart_requires_all_readers",
+      "workflow": "om26-ciib-df3ebc930d-divided-restart-requires-all-readers.1"
+    },
+    {
+      "command": "set -eu\nexport RAYON_NUM_THREADS=1 RUST_TEST_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1\necho 'db4d78518797f8a0cc1b652a99bc4f076d62dc4d414d73a642d1d95b8a80b938  unit.xz' | sha256sum -c -\nsha256sum unit.xz execute.sh > receipt\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max >> receipt\npython3 -B -c 'from pathlib import Path; import lzma; Path(\"unit\").write_bytes(lzma.decompress(Path(\"unit.xz\").read_bytes()))'\nchmod +x unit\nsha256sum unit >> receipt\necho '100ed0b19e9884eef3506f882e93893a346ff83b262957e24eddd992f8ab085a  unit' | sha256sum -c -\nrc=0\ntimeout 360 ./unit --exact failed_lookup_rolls_back_trial --nocapture > progress 2> error || rc=$?\necho status $rc >>receipt\nsha256sum progress error >>receipt\ncat receipt error\nexit $rc\n",
+      "digest": "cd68f5eba2fc606ed0dceda3a5e0f9bb5560454d7f4ed780b0baa5ba1eac0c4e",
+      "end": "2026-12-30T20:32:57",
+      "error": "",
+      "program": "cosmic_cooling",
+      "progress": "\nrunning 1 test\ntest failed_lookup_rolls_back_trial ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.03s\n\n",
+      "receipt": "db4d78518797f8a0cc1b652a99bc4f076d62dc4d414d73a642d1d95b8a80b938  unit.xz\n2e16d1be788cb6756520240241482b9b5e32ec91e220a61e9e4f42a9c09a0c73  execute.sh\nmax 100000\n2147483648\n100ed0b19e9884eef3506f882e93893a346ff83b262957e24eddd992f8ab085a  unit\nstatus 0\n707801243f0fd946dd1887d4d2eae7dde43831913e14f685bacbf58ca4225010  progress\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  error\n",
+      "start": "2026-12-30T20:32:51",
+      "status": "finished",
+      "test": "failed_lookup_rolls_back_trial",
+      "workflow": "om26-ciib-df3ebc930d-failed-lookup-rolls-back-trial.1"
+    },
+    {
+      "command": "set -eu\nexport RAYON_NUM_THREADS=1 RUST_TEST_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1\necho 'db4d78518797f8a0cc1b652a99bc4f076d62dc4d414d73a642d1d95b8a80b938  unit.xz' | sha256sum -c -\nsha256sum unit.xz execute.sh > receipt\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max >> receipt\npython3 -B -c 'from pathlib import Path; import lzma; Path(\"unit\").write_bytes(lzma.decompress(Path(\"unit.xz\").read_bytes()))'\nchmod +x unit\nsha256sum unit >> receipt\necho '100ed0b19e9884eef3506f882e93893a346ff83b262957e24eddd992f8ab085a  unit' | sha256sum -c -\nrc=0\ntimeout 360 ./unit --exact local_metal_fraction_drives_hot_energy --nocapture > progress 2> error || rc=$?\necho status $rc >>receipt\nsha256sum progress error >>receipt\ncat receipt error\nexit $rc\n",
+      "digest": "cd68f5eba2fc606ed0dceda3a5e0f9bb5560454d7f4ed780b0baa5ba1eac0c4e",
+      "end": "2026-12-30T20:32:35",
+      "error": "",
+      "program": "cosmic_cooling",
+      "progress": "\nrunning 1 test\ntest local_metal_fraction_drives_hot_energy ... HOT_CELLS 1.9523271888033378e-12 2.220446049250313e-16 3.4730374518761042e-3\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.03s\n\n",
+      "receipt": "db4d78518797f8a0cc1b652a99bc4f076d62dc4d414d73a642d1d95b8a80b938  unit.xz\nad13a10b9c227461473788207dc1152c486b78bc304109b16bd19b08946979dd  execute.sh\nmax 100000\n2147483648\n100ed0b19e9884eef3506f882e93893a346ff83b262957e24eddd992f8ab085a  unit\nstatus 0\na7c41164bb72c6c5042ac1a0190a169466ad32b9c6f15d954b96113b9b3b581e  progress\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  error\n",
+      "start": "2026-12-30T20:32:26",
+      "status": "finished",
+      "test": "local_metal_fraction_drives_hot_energy",
+      "workflow": "om26-ciib-df3ebc930d-local-metal-fraction-drives-hot-energy.1"
+    },
+    {
+      "command": "set -eu\nexport RAYON_NUM_THREADS=1 RUST_TEST_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1\necho 'db4d78518797f8a0cc1b652a99bc4f076d62dc4d414d73a642d1d95b8a80b938  unit.xz' | sha256sum -c -\nsha256sum unit.xz execute.sh > receipt\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max >> receipt\npython3 -B -c 'from pathlib import Path; import lzma; Path(\"unit\").write_bytes(lzma.decompress(Path(\"unit.xz\").read_bytes()))'\nchmod +x unit\nsha256sum unit >> receipt\necho '100ed0b19e9884eef3506f882e93893a346ff83b262957e24eddd992f8ab085a  unit' | sha256sum -c -\nrc=0\ntimeout 360 ./unit --exact peers_require_identical_table_and_uv --nocapture > progress 2> error || rc=$?\necho status $rc >>receipt\nsha256sum progress error >>receipt\ncat receipt error\nexit $rc\n",
+      "digest": "cd68f5eba2fc606ed0dceda3a5e0f9bb5560454d7f4ed780b0baa5ba1eac0c4e",
+      "end": "2026-12-30T20:32:47",
+      "error": "",
+      "program": "cosmic_cooling",
+      "progress": "\nrunning 1 test\ntest peers_require_identical_table_and_uv ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.02s\n\n",
+      "receipt": "db4d78518797f8a0cc1b652a99bc4f076d62dc4d414d73a642d1d95b8a80b938  unit.xz\n049230cfb41eab258834fa8c1f76d93a40b0b593aec5407a13789b92f57b2ec6  execute.sh\nmax 100000\n2147483648\n100ed0b19e9884eef3506f882e93893a346ff83b262957e24eddd992f8ab085a  unit\nstatus 0\n83108aaee12b325732b4b02ea1e8f97d28a96cafcf19a6d23a8f5340ca079cb3  progress\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  error\n",
+      "start": "2026-12-30T20:32:37",
+      "status": "finished",
+      "test": "peers_require_identical_table_and_uv",
+      "workflow": "om26-ciib-df3ebc930d-peers-require-identical-table-and-uv.1"
+    },
+    {
+      "command": "set -eu\nexport RAYON_NUM_THREADS=1 RUST_TEST_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1\necho 'db4d78518797f8a0cc1b652a99bc4f076d62dc4d414d73a642d1d95b8a80b938  unit.xz' | sha256sum -c -\nsha256sum unit.xz execute.sh > receipt\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max >> receipt\npython3 -B -c 'from pathlib import Path; import lzma; Path(\"unit\").write_bytes(lzma.decompress(Path(\"unit.xz\").read_bytes()))'\nchmod +x unit\nsha256sum unit >> receipt\necho '100ed0b19e9884eef3506f882e93893a346ff83b262957e24eddd992f8ab085a  unit' | sha256sum -c -\nrc=0\ntimeout 360 ./unit --exact primordial_zero_uv_matches_direct --nocapture > progress 2> error || rc=$?\necho status $rc >>receipt\nsha256sum progress error >>receipt\ncat receipt error\nexit $rc\n",
+      "digest": "cd68f5eba2fc606ed0dceda3a5e0f9bb5560454d7f4ed780b0baa5ba1eac0c4e",
+      "end": "2026-12-30T20:32:49",
+      "error": "",
+      "program": "cosmic_cooling",
+      "progress": "\nrunning 1 test\ntest primordial_zero_uv_matches_direct ... PRIMORDIAL false 7.887352992952401e-10 1.1657341758564144e-14\nPRIMORDIAL true 7.887352992952401e-10 1.1657341758564144e-14\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.07s\n\n",
+      "receipt": "db4d78518797f8a0cc1b652a99bc4f076d62dc4d414d73a642d1d95b8a80b938  unit.xz\n7044b2802915fda0d37785719b97026ef9b1eda072926cb55292f2f38681b795  execute.sh\nmax 100000\n2147483648\n100ed0b19e9884eef3506f882e93893a346ff83b262957e24eddd992f8ab085a  unit\nstatus 0\n7b7db040a2c9bb45a2aabe5e41ca2c76f14c1a79886a6eddb33ac23b8a19dc71  progress\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  error\n",
+      "start": "2026-12-30T20:32:43",
+      "status": "finished",
+      "test": "primordial_zero_uv_matches_direct",
+      "workflow": "om26-ciib-df3ebc930d-primordial-zero-uv-matches-direct.1"
+    },
+    {
+      "command": "set -eu\nexport RAYON_NUM_THREADS=1 RUST_TEST_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1\necho 'db4d78518797f8a0cc1b652a99bc4f076d62dc4d414d73a642d1d95b8a80b938  unit.xz' | sha256sum -c -\nsha256sum unit.xz execute.sh > receipt\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max >> receipt\npython3 -B -c 'from pathlib import Path; import lzma; Path(\"unit\").write_bytes(lzma.decompress(Path(\"unit.xz\").read_bytes()))'\nchmod +x unit\nsha256sum unit >> receipt\necho '100ed0b19e9884eef3506f882e93893a346ff83b262957e24eddd992f8ab085a  unit' | sha256sum -c -\nrc=0\ntimeout 360 ./unit --exact serial_restart_requires_original_table --nocapture > progress 2> error || rc=$?\necho status $rc >>receipt\nsha256sum progress error >>receipt\ncat receipt error\nexit $rc\n",
+      "digest": "cd68f5eba2fc606ed0dceda3a5e0f9bb5560454d7f4ed780b0baa5ba1eac0c4e",
+      "end": "2026-12-30T20:32:44",
+      "error": "",
+      "program": "cosmic_cooling",
+      "progress": "\nrunning 1 test\ntest serial_restart_requires_original_table ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.05s\n\n",
+      "receipt": "db4d78518797f8a0cc1b652a99bc4f076d62dc4d414d73a642d1d95b8a80b938  unit.xz\na600f9afa4e98475904a082a8cc31c9e80aabb713c8327bef7e48a9daeaed777  execute.sh\nmax 100000\n2147483648\n100ed0b19e9884eef3506f882e93893a346ff83b262957e24eddd992f8ab085a  unit\nstatus 0\n528a48a5ec882ffa2087b626e1640ef94639259a29b9717c88e9bd0d05c3919d  progress\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  error\n",
+      "start": "2026-12-30T20:32:35",
+      "status": "finished",
+      "test": "serial_restart_requires_original_table",
+      "workflow": "om26-ciib-df3ebc930d-serial-restart-requires-original-table.1"
+    },
+    {
+      "command": "set -eu\nexport RAYON_NUM_THREADS=1 RUST_TEST_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1\necho '5455a2b321a3e17765faa4a5b3cb9c7214f31c271dd8bf7093cdc09f8cc1427a  reference.py' | sha256sum -c -\necho 'be8402ba26db197c5259f502804a5f7bd668cf5514f5ffc0da03510cd7667889  measure.py' | sha256sum -c -\necho 'ac72e81642526c66482bcbfc3f1e0d0463e6df29269ef855b828a880219b1e86  reduce.py' | sha256sum -c -\nsha256sum reference.py measure.py reduce.py execute.sh > receipt\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max >> receipt\nrc=0\ntimeout 360 python3 -B reference.py cool 128 > progress 2> error || rc=$?\necho status $rc >>receipt\nsha256sum progress error >>receipt\ncat receipt error\nexit $rc\n",
+      "digest": "fe294562dfd7dfa3fd08bb3dc5279d3e4faa1872b49fcef7f624922bb02d8128",
+      "end": "2026-12-30T20:32:25",
+      "error": "",
+      "program": "reference",
+      "progress": "{\n  \"a\": \"0.0784615384615384615384615384615384615384615384615384615384615384615384615384615384615384616\",\n  \"a0\": \"0.0769230769230769230769230769230769230769230769230769230769230769230769230769230769230769231\",\n  \"case\": \"cool\",\n  \"density\": \"8.57844299906554923060722604557577784005129136401062013527616131457807987217757498301738918E-25\",\n  \"seconds\": \"356120183892687.263822963313588052225526894594973741606134636985873713452133446518688096451\",\n  \"steps\": 128,\n  \"temperature\": \"382.380861506581530783250678711371346359619765310128641068145066280862666360909171031989346\",\n  \"transfer\": \"21575.9698126779820429888300720465676402501100520482191406688670327033210124029650522142093\",\n  \"u\": \"3876092.72170340268660421773662092884203970912602832827103044230883663506643130792217718254\",\n  \"u0\": \"4054693.22542094588162839095419189162758206876535893469942946732301264438055120426481098288\"\n}\n",
+      "receipt": "5455a2b321a3e17765faa4a5b3cb9c7214f31c271dd8bf7093cdc09f8cc1427a  reference.py\nbe8402ba26db197c5259f502804a5f7bd668cf5514f5ffc0da03510cd7667889  measure.py\nac72e81642526c66482bcbfc3f1e0d0463e6df29269ef855b828a880219b1e86  reduce.py\n17b7b519a496b3441c33047c1216ae5c2841a29ee76ca550986a88840e127e97  execute.sh\nmax 100000\n2147483648\nstatus 0\n9003dc8f266d9d1bc825d5aac21a969f0dc82c06e31faa469ee6bd7686a40149  progress\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  error\n",
+      "start": "2026-12-30T20:32:19",
+      "status": "finished",
+      "test": "cool-128",
+      "workflow": "om26-ciib-df3ebc930d-rk4-cool-128.1"
+    },
+    {
+      "command": "set -eu\nexport RAYON_NUM_THREADS=1 RUST_TEST_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1\necho '5455a2b321a3e17765faa4a5b3cb9c7214f31c271dd8bf7093cdc09f8cc1427a  reference.py' | sha256sum -c -\necho 'be8402ba26db197c5259f502804a5f7bd668cf5514f5ffc0da03510cd7667889  measure.py' | sha256sum -c -\necho 'ac72e81642526c66482bcbfc3f1e0d0463e6df29269ef855b828a880219b1e86  reduce.py' | sha256sum -c -\nsha256sum reference.py measure.py reduce.py execute.sh > receipt\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max >> receipt\nrc=0\ntimeout 360 python3 -B reference.py heat 128 > progress 2> error || rc=$?\necho status $rc >>receipt\nsha256sum progress error >>receipt\ncat receipt error\nexit $rc\n",
+      "digest": "fe294562dfd7dfa3fd08bb3dc5279d3e4faa1872b49fcef7f624922bb02d8128",
+      "end": "2026-12-30T20:32:41",
+      "error": "",
+      "program": "reference",
+      "progress": "{\n  \"a\": \"0.0208163265306122448979591836734693877551020408163265306122448979591836734693877551020408164\",\n  \"a0\": \"0.0204081632653061224489795918367346938775510204081632653061224489795918367346938775510204082\",\n  \"case\": \"heat\",\n  \"density\": \"4.59374255984097770337601063739619793857166307548696153070143423986707564352216440226223401E-23\",\n  \"seconds\": \"48691210860306.9001197189020125443913145057861372153602920667602165686364130523454677406366\",\n  \"steps\": 128,\n  \"temperature\": \"106.506966095301939368024480612098437668956593020283762637059167831020531057246776813126317\",\n  \"transfer\": \"-8046.66825371372260729151370562404134745694077469572960301704496156905262065630578259629467\",\n  \"u\": \"1079632.68471689786656860415513252818035152262891926076975869248568716292495004393975499830\",\n  \"u0\": \"1115040.63699076011744780751240277019758506891047370704234310351382847720465158117282302029\"\n}\n",
+      "receipt": "5455a2b321a3e17765faa4a5b3cb9c7214f31c271dd8bf7093cdc09f8cc1427a  reference.py\nbe8402ba26db197c5259f502804a5f7bd668cf5514f5ffc0da03510cd7667889  measure.py\nac72e81642526c66482bcbfc3f1e0d0463e6df29269ef855b828a880219b1e86  reduce.py\nb1b812576d521fce28e2890a312882303e58cbcc0526758db34ebc50a6adbf52  execute.sh\nmax 100000\n2147483648\nstatus 0\n4e0b182558de05854f574c6670c8520aa5cf234a393c680a35ddb709f91ea432  progress\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  error\n",
+      "start": "2026-12-30T20:32:32",
+      "status": "finished",
+      "test": "heat-128",
+      "workflow": "om26-ciib-df3ebc930d-rk4-heat-128.1"
+    },
+    {
+      "command": "set -eu\nexport RAYON_NUM_THREADS=1 RUST_TEST_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1\necho '5455a2b321a3e17765faa4a5b3cb9c7214f31c271dd8bf7093cdc09f8cc1427a  reference.py' | sha256sum -c -\necho 'be8402ba26db197c5259f502804a5f7bd668cf5514f5ffc0da03510cd7667889  measure.py' | sha256sum -c -\necho 'ac72e81642526c66482bcbfc3f1e0d0463e6df29269ef855b828a880219b1e86  reduce.py' | sha256sum -c -\nsha256sum reference.py measure.py reduce.py execute.sh > receipt\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max >> receipt\nrc=0\ntimeout 360 python3 -B reference.py cool 256 > progress 2> error || rc=$?\necho status $rc >>receipt\nsha256sum progress error >>receipt\ncat receipt error\nexit $rc\n",
+      "digest": "fe294562dfd7dfa3fd08bb3dc5279d3e4faa1872b49fcef7f624922bb02d8128",
+      "end": "2026-12-30T20:32:30",
+      "error": "",
+      "program": "reference",
+      "progress": "{\n  \"a\": \"0.0784615384615384615384615384615384615384615384615384615384615384615384615384615384615384616\",\n  \"a0\": \"0.0769230769230769230769230769230769230769230769230769230769230769230769230769230769230769231\",\n  \"case\": \"cool\",\n  \"density\": \"8.57844299906554923060722604557577784005129136401062013527616131457807987217757498301738918E-25\",\n  \"seconds\": \"356120183892687.263885485776078347511867229995303875086165093502240635254729938323655355744\",\n  \"steps\": 256,\n  \"temperature\": \"382.380861506581529092524372100647864852993692808720269080123067291231469257419918492633609\",\n  \"transfer\": \"21575.9698126779848567214587710474276900244931222349888584933680553848804871729970633680402\",\n  \"u\": \"3876092.72170340266946577648298223512068497471143218200545471862202636592937090851151866312\",\n  \"u0\": \"4054693.22542094588162839095419189162758206876535893469942946732301264438055120426481098288\"\n}\n",
+      "receipt": "5455a2b321a3e17765faa4a5b3cb9c7214f31c271dd8bf7093cdc09f8cc1427a  reference.py\nbe8402ba26db197c5259f502804a5f7bd668cf5514f5ffc0da03510cd7667889  measure.py\nac72e81642526c66482bcbfc3f1e0d0463e6df29269ef855b828a880219b1e86  reduce.py\nb59559aa1982a765bcee54d39896333656b1ce24e416d551b1fc809442b136b3  execute.sh\nmax 100000\n2147483648\nstatus 0\nca1134b660d9d6af8ff5dd68b66a4339ee4b5181d05b161d54d09f5ea4336e78  progress\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  error\n",
+      "start": "2026-12-30T20:32:21",
+      "status": "finished",
+      "test": "cool-256",
+      "workflow": "om26-ciib-df3ebc930d-rk4-cool-256.1"
+    },
+    {
+      "command": "set -eu\nexport RAYON_NUM_THREADS=1 RUST_TEST_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1\necho '5455a2b321a3e17765faa4a5b3cb9c7214f31c271dd8bf7093cdc09f8cc1427a  reference.py' | sha256sum -c -\necho 'be8402ba26db197c5259f502804a5f7bd668cf5514f5ffc0da03510cd7667889  measure.py' | sha256sum -c -\necho 'ac72e81642526c66482bcbfc3f1e0d0463e6df29269ef855b828a880219b1e86  reduce.py' | sha256sum -c -\nsha256sum reference.py measure.py reduce.py execute.sh > receipt\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max >> receipt\nrc=0\ntimeout 360 python3 -B reference.py heat 256 > progress 2> error || rc=$?\necho status $rc >>receipt\nsha256sum progress error >>receipt\ncat receipt error\nexit $rc\n",
+      "digest": "fe294562dfd7dfa3fd08bb3dc5279d3e4faa1872b49fcef7f624922bb02d8128",
+      "end": "2026-12-30T20:32:33",
+      "error": "",
+      "program": "reference",
+      "progress": "{\n  \"a\": \"0.0208163265306122448979591836734693877551020408163265306122448979591836734693877551020408164\",\n  \"a0\": \"0.0204081632653061224489795918367346938775510204081632653061224489795918367346938775510204082\",\n  \"case\": \"heat\",\n  \"density\": \"4.59374255984097770337601063739619793857166307548696153070143423986707564352216440226223401E-23\",\n  \"seconds\": \"48691210860306.9001282331094558634509431080811821704236897214958380372551482813361023865016\",\n  \"steps\": 256,\n  \"temperature\": \"106.506966095301936609713616411282597624344792136266541451013656541907196663139485594393212\",\n  \"transfer\": \"-8046.66825371370612230247168554208674254965083511593328448458746887378379257972710090461595\",\n  \"u\": \"1079632.68471689783860834321843242161875714126037221150534557592381425379772164730748070883\",\n  \"u0\": \"1115040.63699076011744780751240277019758506891047370704234310351382847720465158117282302029\"\n}\n",
+      "receipt": "5455a2b321a3e17765faa4a5b3cb9c7214f31c271dd8bf7093cdc09f8cc1427a  reference.py\nbe8402ba26db197c5259f502804a5f7bd668cf5514f5ffc0da03510cd7667889  measure.py\nac72e81642526c66482bcbfc3f1e0d0463e6df29269ef855b828a880219b1e86  reduce.py\n3a30301c515ba4df5087d29844257c050c898a3367e22ac80bd62e757fbf7afa  execute.sh\nmax 100000\n2147483648\nstatus 0\n41145ed554853cb72b46f042283ba658e3b585cfc3e1722b346a83e15b4e5af9  progress\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  error\n",
+      "start": "2026-12-30T20:32:23",
+      "status": "finished",
+      "test": "heat-256",
+      "workflow": "om26-ciib-df3ebc930d-rk4-heat-256.1"
+    }
+  ],
+  "workflow": "om26-ct547-0ea06ee245-build.1.3"
+}

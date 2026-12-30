@@ -1,0 +1,477 @@
+{
+  "build": {
+    "archives": {
+      "registry.tar": "acff18fbeae699952046aa635a71965b0fe3d2ef40bf905a81bb90b04e725814",
+      "source.tar": "974b71b571c5f0be7c820dff5aa0f707cf20f9fe0cfd5e560876b28e34ef0c3c"
+    },
+    "base_plan": "0ea06ee2455bd71c5daedd65e4d65f8aac2868b883de21a35512995d6533a02f",
+    "base_revision": "86c1cfd4927ba6ed38fffc5d011016779d811a07",
+    "commands": [
+      {
+        "argv": [
+          "cargo",
+          "fmt",
+          "--all",
+          "--",
+          "--check"
+        ],
+        "status": 0,
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "argv": [
+          "cargo",
+          "clippy",
+          "--locked",
+          "--offline",
+          "-p",
+          "galaxy-sim",
+          "--test",
+          "cosmic_carbon",
+          "--test",
+          "cosmic_cooling",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "status": 0,
+        "stderr": "d5e725b6edc8df0d96d511f0444632fc3e4a95b55d08337044159d003e4942ec",
+        "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "argv": [
+          "cargo",
+          "test",
+          "--release",
+          "--locked",
+          "--offline",
+          "-p",
+          "galaxy-sim",
+          "--test",
+          "cosmic_carbon",
+          "--test",
+          "cosmic_cooling",
+          "--no-run",
+          "--message-format=json"
+        ],
+        "status": 0,
+        "stderr": "59c9967e35bac3af85aebcbf39ad86b462877f8216cc6bbda8c40c68196af498",
+        "stdout": "c9ff914ed43c9ce4994a1ef762224f767be8217e89f86292496b665e7e5d30ed"
+      },
+      {
+        "argv": [
+          "/tmp/atomic-box-j85fncc_/source/target/release/build/galaxy-sim/be34c0fb909e1d6d/out/cosmic_carbon-be34c0fb909e1d6d",
+          "--list",
+          "--format",
+          "terse"
+        ],
+        "status": 0,
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout": "dd3520183113c3f90ad914b8309ce15cc9f74ba03d52e622213993c3cec219b1"
+      },
+      {
+        "argv": [
+          "/tmp/atomic-box-j85fncc_/source/target/release/build/galaxy-sim/ef465b5f93278ddd/out/cosmic_cooling-ef465b5f93278ddd",
+          "--list",
+          "--format",
+          "terse"
+        ],
+        "status": 0,
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout": "0d29bace218f5740baa6a8bbc6aa57eeaab1a0851e32546849564568b49ad116"
+      }
+    ],
+    "cpu.max": "max 100000",
+    "crates": 85,
+    "driver": "f9b4cf1e1e4e70cd88899310741729e28e9b568693a2a59e3c23571970bd4991",
+    "files": {
+      "crates/galaxy-ism/src/lib.rs": "c8c017c0757bd34130062589003177755ad4099dae220669e5879c3ceab28f59",
+      "crates/galaxy-sim/src/cosmic.rs": "2aa0b7a65fe3fd05b8d5e4cc9a85d0b2328e3fcd168cbc91078a92dd66309d3b",
+      "crates/galaxy-sim/src/cosmic/stars.rs": "dffc973e5327321af0e872c5b83d008d6e90be1c10739e6e4af9f3ca7e0bef94",
+      "crates/galaxy-sim/src/cosmic/stars/stellar_mpi.rs": "ab28e81469585f058797f757c678f09ebe5440907ec621a0523367c3918f196f",
+      "crates/galaxy-sim/src/cosmic/thermal.rs": "474f81db54a3c83ea67b7fc9e8c35c21fe588e1bf58c07fb5e61ba855d95bee8",
+      "crates/galaxy-sim/tests/cosmic_carbon.rs": "3daf3af817cf88ee075087b2bb5ff46cda2d5d008dc091b6e0f60f1c211c44bc"
+    },
+    "memory.max": "17179869184",
+    "nproc": 16,
+    "plan": "99425fb9144581b4902872aa6cbda05e8be91ecc83db4ad5c0b8ab0b184afc2b",
+    "profile": {
+      "CARGO_PROFILE_RELEASE_CODEGEN_UNITS": "16",
+      "CARGO_PROFILE_RELEASE_LTO": "off",
+      "CARGO_PROFILE_RELEASE_STRIP": "symbols"
+    },
+    "programs": {
+      "cosmic_carbon": {
+        "bytes": 1503092,
+        "executable": "bb10e2c56d1803f4b0618b8041bc0adea5ac5c03ed67baef8fa7226b4f7cc0b6",
+        "packed": "9a16966dc74a42ea165bd02577f2d12cd28ae6670446b427afcfae132922e7a3",
+        "tests": [
+          "box_cool_4_16",
+          "box_cool_4_4",
+          "box_cool_4_8",
+          "box_cool_8_16",
+          "box_heat_4_16",
+          "box_heat_4_4",
+          "box_heat_4_8",
+          "box_heat_8_16",
+          "carbon_restart_policy",
+          "collective_carbon_rejection",
+          "collective_carbon_restart",
+          "configured_g3_threshold",
+          "cooling_boundary_rollback",
+          "mixed_source",
+          "pristine_direct",
+          "reject_fresh_dense_enrichment",
+          "reject_unsupported_carbon"
+        ]
+      },
+      "cosmic_cooling": {
+        "bytes": 1493640,
+        "executable": "3ce1ef4703f342ea9929e2949a83f13c97154605d817834f25244a0454f36865",
+        "packed": "45939e74b55b3d24d78be0d239f2407d6cce20b9a179faf7ac09b4251489cde9",
+        "tests": [
+          "divided_restart_requires_all_readers",
+          "failed_lookup_rolls_back_trial",
+          "local_metal_fraction_drives_hot_energy",
+          "peers_require_identical_table_and_uv",
+          "primordial_zero_uv_matches_direct",
+          "serial_restart_requires_original_table"
+        ]
+      }
+    },
+    "revision": "c3775603b109a057dc1c946ef55e1d228e5d1d37",
+    "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)\nbinary: rustc\ncommit-hash: 4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25\ncommit-date: 2026-12-22\nhost: x86_64-unknown-linux-gnu\nrelease: 1.101.0\nLLVM version: 23.1.8\n",
+    "status": "finished",
+    "threads": 4,
+    "toolchain": {
+      "cargo": {
+        "sha256": "3e345d27736d3fd84da125f6d9023c493bceaa3a8a6d5007cb3988a28fbca20e",
+        "url": "https://static.rust-lang.org/dist/2026-12-24/cargo-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+      },
+      "clippy-preview": {
+        "sha256": "f5c4516c2e69d95a10ee2103d723470654b9b8ab17c499827736df52299ea40f",
+        "url": "https://static.rust-lang.org/dist/2026-12-24/clippy-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+      },
+      "rust-std": {
+        "sha256": "6114df92459b012144a6cdefd7779549344a115cb145d55541a51cba7719b3b4",
+        "url": "https://static.rust-lang.org/dist/2026-12-24/rust-std-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+      },
+      "rustc": {
+        "sha256": "e4b015cbd2cc8abd44ab79e97f813e9f6053069ef1cb3093829d2f25e1a6baed",
+        "url": "https://static.rust-lang.org/dist/2026-12-24/rustc-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+      },
+      "rustfmt-preview": {
+        "sha256": "e7e9e6336f64abfb6931ebf86fe53f0f5a335d9f839b7e0f8e0a50ad2ea98e05",
+        "url": "https://static.rust-lang.org/dist/2026-12-24/rustfmt-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+      }
+    }
+  },
+  "end": "2026-12-30T20:37:27",
+  "image": "sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+  "report_sha256": "2acd75c23e5389413333444d5d77caf2cae418f710be7fe9d69fe11bbb9323f7",
+  "spec_sha256": "f00289e3b20c849e89a07f168a2aeb91443a525a8973b37f236c1278ce183f35",
+  "start": "2026-12-30T20:36:21",
+  "tests": [
+    {
+      "command": "set -eu\nexport RAYON_NUM_THREADS=1 RUST_TEST_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1\necho '9a16966dc74a42ea165bd02577f2d12cd28ae6670446b427afcfae132922e7a3  unit.xz' | sha256sum -c -\nsha256sum unit.xz execute.sh > receipt\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max >> receipt\npython3 -B -c 'from pathlib import Path; import lzma; Path(\"unit\").write_bytes(lzma.decompress(Path(\"unit.xz\").read_bytes()))'\nchmod +x unit\nsha256sum unit >> receipt\necho 'bb10e2c56d1803f4b0618b8041bc0adea5ac5c03ed67baef8fa7226b4f7cc0b6  unit' | sha256sum -c -\nrc=0\ntimeout 360 ./unit --exact carbon_restart_policy --nocapture > progress 2> error || rc=$?\necho status $rc >>receipt\nsha256sum progress error >>receipt\ncat receipt error\nexit $rc\n",
+      "digest": "cd68f5eba2fc606ed0dceda3a5e0f9bb5560454d7f4ed780b0baa5ba1eac0c4e",
+      "end": "2026-12-30T20:38:27",
+      "error": "",
+      "program": "cosmic_carbon",
+      "progress": "\nrunning 1 test\ntest carbon_restart_policy ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.54s\n\n",
+      "receipt": "9a16966dc74a42ea165bd02577f2d12cd28ae6670446b427afcfae132922e7a3  unit.xz\nb6869195da507bfd8f0ce4e44d20975f5e49d52746e688e4fb2106a33d8706f6  execute.sh\nmax 100000\n2147483648\nbb10e2c56d1803f4b0618b8041bc0adea5ac5c03ed67baef8fa7226b4f7cc0b6  unit\nstatus 0\nf466537ef6dbe2baafb5c99e5dd56b735b9337b2e78944ec37c06aa2df874881  progress\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  error\n",
+      "start": "2026-12-30T20:38:21",
+      "status": "finished",
+      "test": "carbon_restart_policy",
+      "workflow": "om26-ciib-99425fb914-carbon-restart-policy.1"
+    },
+    {
+      "command": "set -eu\nexport RAYON_NUM_THREADS=1 RUST_TEST_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1\necho '9a16966dc74a42ea165bd02577f2d12cd28ae6670446b427afcfae132922e7a3  unit.xz' | sha256sum -c -\nsha256sum unit.xz execute.sh > receipt\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max >> receipt\npython3 -B -c 'from pathlib import Path; import lzma; Path(\"unit\").write_bytes(lzma.decompress(Path(\"unit.xz\").read_bytes()))'\nchmod +x unit\nsha256sum unit >> receipt\necho 'bb10e2c56d1803f4b0618b8041bc0adea5ac5c03ed67baef8fa7226b4f7cc0b6  unit' | sha256sum -c -\nrc=0\ntimeout 360 ./unit --exact collective_carbon_rejection --nocapture > progress 2> error || rc=$?\necho status $rc >>receipt\nsha256sum progress error >>receipt\ncat receipt error\nexit $rc\n",
+      "digest": "cd68f5eba2fc606ed0dceda3a5e0f9bb5560454d7f4ed780b0baa5ba1eac0c4e",
+      "end": "2026-12-30T20:38:38",
+      "error": "",
+      "program": "cosmic_carbon",
+      "progress": "\nrunning 1 test\ntest collective_carbon_rejection ... PEERS [(false, true), (false, true), (true, true)]\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.14s\n\n",
+      "receipt": "9a16966dc74a42ea165bd02577f2d12cd28ae6670446b427afcfae132922e7a3  unit.xz\n92bc093a6dc9f078ac6665d917a742cc81ae650de2020a8996c1191513e87d16  execute.sh\nmax 100000\n2147483648\nbb10e2c56d1803f4b0618b8041bc0adea5ac5c03ed67baef8fa7226b4f7cc0b6  unit\nstatus 0\n68aee9217283faf4b9c7bbc5162e37b81a78d14ad25805114c41d85af2951a1f  progress\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  error\n",
+      "start": "2026-12-30T20:38:29",
+      "status": "finished",
+      "test": "collective_carbon_rejection",
+      "workflow": "om26-ciib-99425fb914-collective-carbon-rejection.1"
+    },
+    {
+      "command": "set -eu\nexport RAYON_NUM_THREADS=1 RUST_TEST_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1\necho '9a16966dc74a42ea165bd02577f2d12cd28ae6670446b427afcfae132922e7a3  unit.xz' | sha256sum -c -\nsha256sum unit.xz execute.sh > receipt\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max >> receipt\npython3 -B -c 'from pathlib import Path; import lzma; Path(\"unit\").write_bytes(lzma.decompress(Path(\"unit.xz\").read_bytes()))'\nchmod +x unit\nsha256sum unit >> receipt\necho 'bb10e2c56d1803f4b0618b8041bc0adea5ac5c03ed67baef8fa7226b4f7cc0b6  unit' | sha256sum -c -\nrc=0\ntimeout 360 ./unit --exact collective_carbon_restart --nocapture > progress 2> error || rc=$?\necho status $rc >>receipt\nsha256sum progress error >>receipt\ncat receipt error\nexit $rc\n",
+      "digest": "cd68f5eba2fc606ed0dceda3a5e0f9bb5560454d7f4ed780b0baa5ba1eac0c4e",
+      "end": "2026-12-30T20:38:40",
+      "error": "",
+      "program": "cosmic_carbon",
+      "progress": "\nrunning 1 test\ntest collective_carbon_restart ... RESTART 0.0000000001840516888449171 0.00000000036759535083199017\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.33s\n\n",
+      "receipt": "9a16966dc74a42ea165bd02577f2d12cd28ae6670446b427afcfae132922e7a3  unit.xz\n5b038fb223ce2b277155537d0c872a88b9f7e6982513e7ee93301c5768dcced3  execute.sh\nmax 100000\n2147483648\nbb10e2c56d1803f4b0618b8041bc0adea5ac5c03ed67baef8fa7226b4f7cc0b6  unit\nstatus 0\n1a8cdb3671eb74fa0b9fe8350aee8e5230f9ae63cbc37da33a717094196b721f  progress\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  error\n",
+      "start": "2026-12-30T20:38:31",
+      "status": "finished",
+      "test": "collective_carbon_restart",
+      "workflow": "om26-ciib-99425fb914-collective-carbon-restart.1"
+    },
+    {
+      "command": "set -eu\nexport RAYON_NUM_THREADS=1 RUST_TEST_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1\necho '9a16966dc74a42ea165bd02577f2d12cd28ae6670446b427afcfae132922e7a3  unit.xz' | sha256sum -c -\nsha256sum unit.xz execute.sh > receipt\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max >> receipt\npython3 -B -c 'from pathlib import Path; import lzma; Path(\"unit\").write_bytes(lzma.decompress(Path(\"unit.xz\").read_bytes()))'\nchmod +x unit\nsha256sum unit >> receipt\necho 'bb10e2c56d1803f4b0618b8041bc0adea5ac5c03ed67baef8fa7226b4f7cc0b6  unit' | sha256sum -c -\nrc=0\ntimeout 360 ./unit --exact configured_g3_threshold --nocapture > progress 2> error || rc=$?\necho status $rc >>receipt\nsha256sum progress error >>receipt\ncat receipt error\nexit $rc\n",
+      "digest": "cd68f5eba2fc606ed0dceda3a5e0f9bb5560454d7f4ed780b0baa5ba1eac0c4e",
+      "end": "2026-12-30T20:38:25",
+      "error": "",
+      "program": "cosmic_carbon",
+      "progress": "\nrunning 1 test\ntest configured_g3_threshold ... G3 1.086222639222854e-22 2.8673598055104375e-22 1.080066913079277e-22\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.18s\n\n",
+      "receipt": "9a16966dc74a42ea165bd02577f2d12cd28ae6670446b427afcfae132922e7a3  unit.xz\nfd7898b12f8e91eedeadf37b93cfe239b8257e5e5ac2e5905840b7b12a47e985  execute.sh\nmax 100000\n2147483648\nbb10e2c56d1803f4b0618b8041bc0adea5ac5c03ed67baef8fa7226b4f7cc0b6  unit\nstatus 0\ne4400f155b325a013d9963d6ad2231917630814d4d66195d2e91ba126a29e9b1  progress\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  error\n",
+      "start": "2026-12-30T20:38:19",
+      "status": "finished",
+      "test": "configured_g3_threshold",
+      "workflow": "om26-ciib-99425fb914-configured-g3-threshold.1"
+    },
+    {
+      "command": "set -eu\nexport RAYON_NUM_THREADS=1 RUST_TEST_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1\necho '9a16966dc74a42ea165bd02577f2d12cd28ae6670446b427afcfae132922e7a3  unit.xz' | sha256sum -c -\nsha256sum unit.xz execute.sh > receipt\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max >> receipt\npython3 -B -c 'from pathlib import Path; import lzma; Path(\"unit\").write_bytes(lzma.decompress(Path(\"unit.xz\").read_bytes()))'\nchmod +x unit\nsha256sum unit >> receipt\necho 'bb10e2c56d1803f4b0618b8041bc0adea5ac5c03ed67baef8fa7226b4f7cc0b6  unit' | sha256sum -c -\nrc=0\ntimeout 360 ./unit --exact cooling_boundary_rollback --nocapture > progress 2> error || rc=$?\necho status $rc >>receipt\nsha256sum progress error >>receipt\ncat receipt error\nexit $rc\n",
+      "digest": "cd68f5eba2fc606ed0dceda3a5e0f9bb5560454d7f4ed780b0baa5ba1eac0c4e",
+      "end": "2026-12-30T20:38:42",
+      "error": "",
+      "program": "cosmic_carbon",
+      "progress": "\nrunning 1 test\ntest cooling_boundary_rollback ... BOUNDARY source in cell 0: gas of density 9.07625633131317e-25 kg/m^3 and energy 1.0126606457095275e6 J/kg is outside the selected cooling model's domain\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.15s\n\n",
+      "receipt": "9a16966dc74a42ea165bd02577f2d12cd28ae6670446b427afcfae132922e7a3  unit.xz\n25c65ca7e33c26338d085bf2e27c564d65c0213999a371c8c38ed0e656a6dbee  execute.sh\nmax 100000\n2147483648\nbb10e2c56d1803f4b0618b8041bc0adea5ac5c03ed67baef8fa7226b4f7cc0b6  unit\nstatus 0\n73a34455e1f1b4433e1540290bf2a4f825c9717aa54b445383249066fdbbc160  progress\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  error\n",
+      "start": "2026-12-30T20:38:36",
+      "status": "finished",
+      "test": "cooling_boundary_rollback",
+      "workflow": "om26-ciib-99425fb914-cooling-boundary-rollback.1"
+    },
+    {
+      "command": "set -eu\nexport RAYON_NUM_THREADS=1 RUST_TEST_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1\necho '9a16966dc74a42ea165bd02577f2d12cd28ae6670446b427afcfae132922e7a3  unit.xz' | sha256sum -c -\nsha256sum unit.xz execute.sh > receipt\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max >> receipt\npython3 -B -c 'from pathlib import Path; import lzma; Path(\"unit\").write_bytes(lzma.decompress(Path(\"unit.xz\").read_bytes()))'\nchmod +x unit\nsha256sum unit >> receipt\necho 'bb10e2c56d1803f4b0618b8041bc0adea5ac5c03ed67baef8fa7226b4f7cc0b6  unit' | sha256sum -c -\nrc=0\ntimeout 360 ./unit --exact mixed_source --nocapture > progress 2> error || rc=$?\necho status $rc >>receipt\nsha256sum progress error >>receipt\ncat receipt error\nexit $rc\n",
+      "digest": "cd68f5eba2fc606ed0dceda3a5e0f9bb5560454d7f4ed780b0baa5ba1eac0c4e",
+      "end": "2026-12-30T20:38:26",
+      "error": "",
+      "program": "cosmic_carbon",
+      "progress": "\nrunning 1 test\ntest mixed_source ... MIXED 0e0 6.653089842869154e-5 3.4444139174680195e-4 5.335731856348502e-13 2.220446049250313e-16\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.27s\n\n",
+      "receipt": "9a16966dc74a42ea165bd02577f2d12cd28ae6670446b427afcfae132922e7a3  unit.xz\nbb2403bf29e861c9b1604ca10837b5cb43c961ef6675dbf47f6c1e9aeb77148e  execute.sh\nmax 100000\n2147483648\nbb10e2c56d1803f4b0618b8041bc0adea5ac5c03ed67baef8fa7226b4f7cc0b6  unit\nstatus 0\na9d85c8a648862e45448743f6a344136c3c342deffe30309c04aa93d4dfeb254  progress\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  error\n",
+      "start": "2026-12-30T20:38:17",
+      "status": "finished",
+      "test": "mixed_source",
+      "workflow": "om26-ciib-99425fb914-mixed-source.1"
+    },
+    {
+      "command": "set -eu\nexport RAYON_NUM_THREADS=1 RUST_TEST_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1\necho '9a16966dc74a42ea165bd02577f2d12cd28ae6670446b427afcfae132922e7a3  unit.xz' | sha256sum -c -\nsha256sum unit.xz execute.sh > receipt\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max >> receipt\npython3 -B -c 'from pathlib import Path; import lzma; Path(\"unit\").write_bytes(lzma.decompress(Path(\"unit.xz\").read_bytes()))'\nchmod +x unit\nsha256sum unit >> receipt\necho 'bb10e2c56d1803f4b0618b8041bc0adea5ac5c03ed67baef8fa7226b4f7cc0b6  unit' | sha256sum -c -\nrc=0\ntimeout 360 ./unit --exact pristine_direct --nocapture > progress 2> error || rc=$?\necho status $rc >>receipt\nsha256sum progress error >>receipt\ncat receipt error\nexit $rc\n",
+      "digest": "cd68f5eba2fc606ed0dceda3a5e0f9bb5560454d7f4ed780b0baa5ba1eac0c4e",
+      "end": "2026-12-30T20:38:20",
+      "error": "",
+      "program": "cosmic_carbon",
+      "progress": "\nrunning 1 test\ntest pristine_direct ... PRISTINE 0.00000000000000000000028673598055104375 0.0000008149572232519747 35453655462716.516\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.19s\n\n",
+      "receipt": "9a16966dc74a42ea165bd02577f2d12cd28ae6670446b427afcfae132922e7a3  unit.xz\ne8bbaf1ed29ecc453e9c059e127b6d09e0ad2fb82dcbfb70384b366b8c425a4f  execute.sh\nmax 100000\n2147483648\nbb10e2c56d1803f4b0618b8041bc0adea5ac5c03ed67baef8fa7226b4f7cc0b6  unit\nstatus 0\nff97f8000423ba516adeb0e44b7f774a350d0395abc411a1bf5a700671a2bfb1  progress\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  error\n",
+      "start": "2026-12-30T20:38:10",
+      "status": "finished",
+      "test": "pristine_direct",
+      "workflow": "om26-ciib-99425fb914-pristine-direct.1"
+    },
+    {
+      "command": "set -eu\nexport RAYON_NUM_THREADS=1 RUST_TEST_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1\necho '9a16966dc74a42ea165bd02577f2d12cd28ae6670446b427afcfae132922e7a3  unit.xz' | sha256sum -c -\nsha256sum unit.xz execute.sh > receipt\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max >> receipt\npython3 -B -c 'from pathlib import Path; import lzma; Path(\"unit\").write_bytes(lzma.decompress(Path(\"unit.xz\").read_bytes()))'\nchmod +x unit\nsha256sum unit >> receipt\necho 'bb10e2c56d1803f4b0618b8041bc0adea5ac5c03ed67baef8fa7226b4f7cc0b6  unit' | sha256sum -c -\nrc=0\ntimeout 360 ./unit --exact reject_fresh_dense_enrichment --nocapture > progress 2> error || rc=$?\necho status $rc >>receipt\nsha256sum progress error >>receipt\ncat receipt error\nexit $rc\n",
+      "digest": "cd68f5eba2fc606ed0dceda3a5e0f9bb5560454d7f4ed780b0baa5ba1eac0c4e",
+      "end": "2026-12-30T20:38:30",
+      "error": "",
+      "program": "cosmic_carbon",
+      "progress": "\nrunning 1 test\ntest reject_fresh_dense_enrichment ... ENRICH 1.093305835003581e-13 1.9679505030064466e-15 2.301268768602943e-8 64\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.18s\n\n",
+      "receipt": "9a16966dc74a42ea165bd02577f2d12cd28ae6670446b427afcfae132922e7a3  unit.xz\n80f5242b5dec976926b23488bb807b71bd8f6ca82d3cfb887bfd0ee3d07c5f85  execute.sh\nmax 100000\n2147483648\nbb10e2c56d1803f4b0618b8041bc0adea5ac5c03ed67baef8fa7226b4f7cc0b6  unit\nstatus 0\nc465062c8b1116fc39d11e9f0c6ff7e71dd766d579e063c6fac02a8374aaca91  progress\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  error\n",
+      "start": "2026-12-30T20:38:23",
+      "status": "finished",
+      "test": "reject_fresh_dense_enrichment",
+      "workflow": "om26-ciib-99425fb914-reject-fresh-dense-enrichment.1"
+    },
+    {
+      "command": "set -eu\nexport RAYON_NUM_THREADS=1 RUST_TEST_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1\necho '9a16966dc74a42ea165bd02577f2d12cd28ae6670446b427afcfae132922e7a3  unit.xz' | sha256sum -c -\nsha256sum unit.xz execute.sh > receipt\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max >> receipt\npython3 -B -c 'from pathlib import Path; import lzma; Path(\"unit\").write_bytes(lzma.decompress(Path(\"unit.xz\").read_bytes()))'\nchmod +x unit\nsha256sum unit >> receipt\necho 'bb10e2c56d1803f4b0618b8041bc0adea5ac5c03ed67baef8fa7226b4f7cc0b6  unit' | sha256sum -c -\nrc=0\ntimeout 360 ./unit --exact reject_unsupported_carbon --nocapture > progress 2> error || rc=$?\necho status $rc >>receipt\nsha256sum progress error >>receipt\ncat receipt error\nexit $rc\n",
+      "digest": "cd68f5eba2fc606ed0dceda3a5e0f9bb5560454d7f4ed780b0baa5ba1eac0c4e",
+      "end": "2026-12-30T20:38:44",
+      "error": "",
+      "program": "cosmic_carbon",
+      "progress": "\nrunning 1 test\ntest reject_unsupported_carbon ... REJECT 7.692307692307693e-2 4e2 3.1e-3 0e0 source in cell 0: invalid unsupported carbon abundance\nREJECT 7.692307692307693e-2 2.5e3 1e-20 0e0 source in cell 0: gas of density 9.103512338152351e-25 kg/m^3 and energy 2.538227921763422e7 J/kg is outside the selected cooling model's domain\nREJECT 7.692307692307693e-2 9.5e1 2e-3 0e0 source in cell 0: gas of density 9.103512338152351e-25 kg/m^3 and energy 9.629896410374746e5 J/kg is outside the selected cooling model's domain\nREJECT 7.692307692307693e-2 4e2 2e-3 1e-2 source in cell 0: invalid carbon requires ordinary gas below the G3 threshold\nREJECT 1e0 4e2 2e-3 0e0 source in cell 0: invalid tabulated gas exchange\nREJECT 1.5384615384615385e-2 4e2 0e0 0e0 setup: outside cooling table epochs\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.19s\n\n",
+      "receipt": "9a16966dc74a42ea165bd02577f2d12cd28ae6670446b427afcfae132922e7a3  unit.xz\n2f788c8e287c3015a48a56bf4a1a38527b1c1f71056d5b51c384bf54cdd2fcd5  execute.sh\nmax 100000\n2147483648\nbb10e2c56d1803f4b0618b8041bc0adea5ac5c03ed67baef8fa7226b4f7cc0b6  unit\nstatus 0\n60a2aa4c371a561d40527eba5e8289ddacf45d63f9c1891c1b3182a63d0948d2  progress\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  error\n",
+      "start": "2026-12-30T20:38:38",
+      "status": "finished",
+      "test": "reject_unsupported_carbon",
+      "workflow": "om26-ciib-99425fb914-reject-unsupported-carbon.1"
+    },
+    {
+      "command": "set -eu\nexport RAYON_NUM_THREADS=1 RUST_TEST_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1\necho '45939e74b55b3d24d78be0d239f2407d6cce20b9a179faf7ac09b4251489cde9  unit.xz' | sha256sum -c -\nsha256sum unit.xz execute.sh > receipt\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max >> receipt\npython3 -B -c 'from pathlib import Path; import lzma; Path(\"unit\").write_bytes(lzma.decompress(Path(\"unit.xz\").read_bytes()))'\nchmod +x unit\nsha256sum unit >> receipt\necho '3ce1ef4703f342ea9929e2949a83f13c97154605d817834f25244a0454f36865  unit' | sha256sum -c -\nrc=0\ntimeout 360 ./unit --exact divided_restart_requires_all_readers --nocapture > progress 2> error || rc=$?\necho status $rc >>receipt\nsha256sum progress error >>receipt\ncat receipt error\nexit $rc\n",
+      "digest": "cd68f5eba2fc606ed0dceda3a5e0f9bb5560454d7f4ed780b0baa5ba1eac0c4e",
+      "end": "2026-12-30T20:38:34",
+      "error": "",
+      "program": "cosmic_cooling",
+      "progress": "\nrunning 1 test\ntest divided_restart_requires_all_readers ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.08s\n\n",
+      "receipt": "45939e74b55b3d24d78be0d239f2407d6cce20b9a179faf7ac09b4251489cde9  unit.xz\nc804f83a34d75a45c355968be7c2cfc80e97b70046b94cfa93898fc72944a354  execute.sh\nmax 100000\n2147483648\n3ce1ef4703f342ea9929e2949a83f13c97154605d817834f25244a0454f36865  unit\nstatus 0\nc1d634b1248f01b57dd3872ee5cb1483ea3077ce84ff41b11d9de8203c4e0a08  progress\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  error\n",
+      "start": "2026-12-30T20:38:25",
+      "status": "finished",
+      "test": "divided_restart_requires_all_readers",
+      "workflow": "om26-ciib-99425fb914-divided-restart-requires-all-readers.1"
+    },
+    {
+      "command": "set -eu\nexport RAYON_NUM_THREADS=1 RUST_TEST_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1\necho '45939e74b55b3d24d78be0d239f2407d6cce20b9a179faf7ac09b4251489cde9  unit.xz' | sha256sum -c -\nsha256sum unit.xz execute.sh > receipt\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max >> receipt\npython3 -B -c 'from pathlib import Path; import lzma; Path(\"unit\").write_bytes(lzma.decompress(Path(\"unit.xz\").read_bytes()))'\nchmod +x unit\nsha256sum unit >> receipt\necho '3ce1ef4703f342ea9929e2949a83f13c97154605d817834f25244a0454f36865  unit' | sha256sum -c -\nrc=0\ntimeout 360 ./unit --exact failed_lookup_rolls_back_trial --nocapture > progress 2> error || rc=$?\necho status $rc >>receipt\nsha256sum progress error >>receipt\ncat receipt error\nexit $rc\n",
+      "digest": "cd68f5eba2fc606ed0dceda3a5e0f9bb5560454d7f4ed780b0baa5ba1eac0c4e",
+      "end": "2026-12-30T20:38:19",
+      "error": "",
+      "program": "cosmic_cooling",
+      "progress": "\nrunning 1 test\ntest failed_lookup_rolls_back_trial ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.03s\n\n",
+      "receipt": "45939e74b55b3d24d78be0d239f2407d6cce20b9a179faf7ac09b4251489cde9  unit.xz\n7bfaaf704cc2d5731a69c63fa752815ca70a9040c34ceb9097ec28fbef613f36  execute.sh\nmax 100000\n2147483648\n3ce1ef4703f342ea9929e2949a83f13c97154605d817834f25244a0454f36865  unit\nstatus 0\n707801243f0fd946dd1887d4d2eae7dde43831913e14f685bacbf58ca4225010  progress\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  error\n",
+      "start": "2026-12-30T20:38:12",
+      "status": "finished",
+      "test": "failed_lookup_rolls_back_trial",
+      "workflow": "om26-ciib-99425fb914-failed-lookup-rolls-back-trial.1"
+    },
+    {
+      "command": "set -eu\nexport RAYON_NUM_THREADS=1 RUST_TEST_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1\necho '45939e74b55b3d24d78be0d239f2407d6cce20b9a179faf7ac09b4251489cde9  unit.xz' | sha256sum -c -\nsha256sum unit.xz execute.sh > receipt\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max >> receipt\npython3 -B -c 'from pathlib import Path; import lzma; Path(\"unit\").write_bytes(lzma.decompress(Path(\"unit.xz\").read_bytes()))'\nchmod +x unit\nsha256sum unit >> receipt\necho '3ce1ef4703f342ea9929e2949a83f13c97154605d817834f25244a0454f36865  unit' | sha256sum -c -\nrc=0\ntimeout 360 ./unit --exact local_metal_fraction_drives_hot_energy --nocapture > progress 2> error || rc=$?\necho status $rc >>receipt\nsha256sum progress error >>receipt\ncat receipt error\nexit $rc\n",
+      "digest": "cd68f5eba2fc606ed0dceda3a5e0f9bb5560454d7f4ed780b0baa5ba1eac0c4e",
+      "end": "2026-12-30T20:38:21",
+      "error": "",
+      "program": "cosmic_cooling",
+      "progress": "\nrunning 1 test\ntest local_metal_fraction_drives_hot_energy ... HOT_CELLS 1.9523271888033378e-12 2.220446049250313e-16 3.4730374518761042e-3\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.03s\n\n",
+      "receipt": "45939e74b55b3d24d78be0d239f2407d6cce20b9a179faf7ac09b4251489cde9  unit.xz\n3e755467b8092abe2e632b9718a70f8c739cf562780e916d67593b41eaebe1c8  execute.sh\nmax 100000\n2147483648\n3ce1ef4703f342ea9929e2949a83f13c97154605d817834f25244a0454f36865  unit\nstatus 0\na7c41164bb72c6c5042ac1a0190a169466ad32b9c6f15d954b96113b9b3b581e  progress\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  error\n",
+      "start": "2026-12-30T20:38:15",
+      "status": "finished",
+      "test": "local_metal_fraction_drives_hot_energy",
+      "workflow": "om26-ciib-99425fb914-local-metal-fraction-drives-hot-energy.1"
+    },
+    {
+      "command": "set -eu\nexport RAYON_NUM_THREADS=1 RUST_TEST_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1\necho '45939e74b55b3d24d78be0d239f2407d6cce20b9a179faf7ac09b4251489cde9  unit.xz' | sha256sum -c -\nsha256sum unit.xz execute.sh > receipt\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max >> receipt\npython3 -B -c 'from pathlib import Path; import lzma; Path(\"unit\").write_bytes(lzma.decompress(Path(\"unit.xz\").read_bytes()))'\nchmod +x unit\nsha256sum unit >> receipt\necho '3ce1ef4703f342ea9929e2949a83f13c97154605d817834f25244a0454f36865  unit' | sha256sum -c -\nrc=0\ntimeout 360 ./unit --exact peers_require_identical_table_and_uv --nocapture > progress 2> error || rc=$?\necho status $rc >>receipt\nsha256sum progress error >>receipt\ncat receipt error\nexit $rc\n",
+      "digest": "cd68f5eba2fc606ed0dceda3a5e0f9bb5560454d7f4ed780b0baa5ba1eac0c4e",
+      "end": "2026-12-30T20:38:33",
+      "error": "",
+      "program": "cosmic_cooling",
+      "progress": "\nrunning 1 test\ntest peers_require_identical_table_and_uv ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.02s\n\n",
+      "receipt": "45939e74b55b3d24d78be0d239f2407d6cce20b9a179faf7ac09b4251489cde9  unit.xz\n52b5b3c0e2cfd87a5bf9678e0f94e6502466676f155da33886b442dbfd63f708  execute.sh\nmax 100000\n2147483648\n3ce1ef4703f342ea9929e2949a83f13c97154605d817834f25244a0454f36865  unit\nstatus 0\n83108aaee12b325732b4b02ea1e8f97d28a96cafcf19a6d23a8f5340ca079cb3  progress\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  error\n",
+      "start": "2026-12-30T20:38:27",
+      "status": "finished",
+      "test": "peers_require_identical_table_and_uv",
+      "workflow": "om26-ciib-99425fb914-peers-require-identical-table-and-uv.1"
+    },
+    {
+      "command": "set -eu\nexport RAYON_NUM_THREADS=1 RUST_TEST_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1\necho '45939e74b55b3d24d78be0d239f2407d6cce20b9a179faf7ac09b4251489cde9  unit.xz' | sha256sum -c -\nsha256sum unit.xz execute.sh > receipt\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max >> receipt\npython3 -B -c 'from pathlib import Path; import lzma; Path(\"unit\").write_bytes(lzma.decompress(Path(\"unit.xz\").read_bytes()))'\nchmod +x unit\nsha256sum unit >> receipt\necho '3ce1ef4703f342ea9929e2949a83f13c97154605d817834f25244a0454f36865  unit' | sha256sum -c -\nrc=0\ntimeout 360 ./unit --exact primordial_zero_uv_matches_direct --nocapture > progress 2> error || rc=$?\necho status $rc >>receipt\nsha256sum progress error >>receipt\ncat receipt error\nexit $rc\n",
+      "digest": "cd68f5eba2fc606ed0dceda3a5e0f9bb5560454d7f4ed780b0baa5ba1eac0c4e",
+      "end": "2026-12-30T20:38:17",
+      "error": "",
+      "program": "cosmic_cooling",
+      "progress": "\nrunning 1 test\ntest primordial_zero_uv_matches_direct ... PRIMORDIAL false 7.887352992952401e-10 1.1657341758564144e-14\nPRIMORDIAL true 7.887352992952401e-10 1.1657341758564144e-14\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.08s\n\n",
+      "receipt": "45939e74b55b3d24d78be0d239f2407d6cce20b9a179faf7ac09b4251489cde9  unit.xz\n9db7c8c69671849a33c36957208d26194b9eb958ad60c442eb6920d3c1f56484  execute.sh\nmax 100000\n2147483648\n3ce1ef4703f342ea9929e2949a83f13c97154605d817834f25244a0454f36865  unit\nstatus 0\n1ce843b7d0b990a4b1500ba8492570d95d3385cb12b64d398acd2547419f3d2f  progress\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  error\n",
+      "start": "2026-12-30T20:38:08",
+      "status": "finished",
+      "test": "primordial_zero_uv_matches_direct",
+      "workflow": "om26-ciib-99425fb914-primordial-zero-uv-matches-direct.1"
+    },
+    {
+      "command": "set -eu\nexport RAYON_NUM_THREADS=1 RUST_TEST_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1\necho '45939e74b55b3d24d78be0d239f2407d6cce20b9a179faf7ac09b4251489cde9  unit.xz' | sha256sum -c -\nsha256sum unit.xz execute.sh > receipt\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max >> receipt\npython3 -B -c 'from pathlib import Path; import lzma; Path(\"unit\").write_bytes(lzma.decompress(Path(\"unit.xz\").read_bytes()))'\nchmod +x unit\nsha256sum unit >> receipt\necho '3ce1ef4703f342ea9929e2949a83f13c97154605d817834f25244a0454f36865  unit' | sha256sum -c -\nrc=0\ntimeout 360 ./unit --exact serial_restart_requires_original_table --nocapture > progress 2> error || rc=$?\necho status $rc >>receipt\nsha256sum progress error >>receipt\ncat receipt error\nexit $rc\n",
+      "digest": "cd68f5eba2fc606ed0dceda3a5e0f9bb5560454d7f4ed780b0baa5ba1eac0c4e",
+      "end": "2026-12-30T20:38:40",
+      "error": "",
+      "program": "cosmic_cooling",
+      "progress": "\nrunning 1 test\ntest serial_restart_requires_original_table ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.04s\n\n",
+      "receipt": "45939e74b55b3d24d78be0d239f2407d6cce20b9a179faf7ac09b4251489cde9  unit.xz\n4ce7eb09e4b213f45a38e8f7637c2bd795f07573de735f5b028ac042a1c18697  execute.sh\nmax 100000\n2147483648\n3ce1ef4703f342ea9929e2949a83f13c97154605d817834f25244a0454f36865  unit\nstatus 0\n3c7312ea65f43b4a79520a59870c62c4b7ba808ed9e3bc2300e091f6bd84bdba  progress\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  error\n",
+      "start": "2026-12-30T20:38:33",
+      "status": "finished",
+      "test": "serial_restart_requires_original_table",
+      "workflow": "om26-ciib-99425fb914-serial-restart-requires-original-table.1"
+    },
+    {
+      "command": "set -eu\nexport RAYON_NUM_THREADS=1 RUST_TEST_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1\necho '9a16966dc74a42ea165bd02577f2d12cd28ae6670446b427afcfae132922e7a3  unit.xz' | sha256sum -c -\nsha256sum unit.xz execute.sh > receipt\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max >> receipt\npython3 -B -c 'from pathlib import Path; import lzma; Path(\"unit\").write_bytes(lzma.decompress(Path(\"unit.xz\").read_bytes()))'\nchmod +x unit\nsha256sum unit >> receipt\necho 'bb10e2c56d1803f4b0618b8041bc0adea5ac5c03ed67baef8fa7226b4f7cc0b6  unit' | sha256sum -c -\nrc=0\ntimeout 360 ./unit --exact box_cool_4_16 --nocapture > progress 2> error || rc=$?\necho status $rc >>receipt\nsha256sum progress error >>receipt\ncat receipt error\nexit $rc\n",
+      "digest": "cd68f5eba2fc606ed0dceda3a5e0f9bb5560454d7f4ed780b0baa5ba1eac0c4e",
+      "end": "2026-12-30T20:39:20",
+      "error": "",
+      "program": "cosmic_carbon",
+      "progress": "\nrunning 1 test\ntest box_cool_4_16 ... TABLE C3tab002 pristine-direct-positive-Cplus-ordinary-only 042cba67ab7251bfc25340e2e50f224fd92b9f18d0f3a924897d3558eced309f 0000000000000000000000000000000000000000000000000000000000000000 e3214675018ad866c22f5386e3e46c5e976454b2ce8e4685113655599120153b no-extrapolation no-shielding ionized-zero-z0\nSTART 4 16 12 400 7.692307692307693e-2 1.6648506454086634e-7 3.3297012908173315e-10 3.994354220873495e-9\nBOX 1 7.701923076923077e-2 2.215439751515575e13 1.6648506454086634e-7 3.3297012908173315e-10 4.043194614416304e6 1.3808526877178465e3 4.770190550646631e-16 3.988656492251937e2 3.9886564922519403e2 3.9886564922519386e2 9.069459334842273e-25 9.069459334842258e-25 9.069459334842275e-25 2.2989134883613443e-10 0e0 -1.3637067243399842e-12 0e0 0e0 0e0 0\nBOX 2 7.711538461538461e-2 4.432258435405008e13 1.6648506454086634e-7 3.3297012908173315e-10 4.0317420298540974e6 2.7569436850420907e3 5.466380522903166e-16 3.9773583901016605e2 3.977358390101667e2 3.977358390101662e2 9.035575960220568e-25 9.035575960220555e-25 9.035575960220572e-25 4.5898994733976633e-10 0e0 -2.726106270863006e-12 0e0 0e0 0e0 0\nBOX 3 7.721153846153846e-2 6.650455172419959e13 1.6648506454086634e-7 3.3297012908173315e-10 4.0203352351055574e6 4.128292343474458e3 2.216482816537873e-16 3.9661054601122595e2 3.9661054601122663e2 3.966105460112263e2 9.001861159384097e-25 9.001861159384086e-25 9.001861159384099e-25 6.872990172469094e-10 0e0 -4.087198569843729e-12 0e0 0e0 0e0 0\nBOX 4 7.73076923076923e-2 8.87002908489508e13 1.6648506454086634e-7 3.3297012908173315e-10 4.008973995038996e6 5.494917915940897e3 3.5128016900787274e-16 3.954897470323704e2 3.95489747032371e2 3.9548974703237064e2 8.968313885292336e-25 8.968313885292325e-25 8.968313885292337e-25 9.14821763882183e-10 0e0 -5.446983553099896e-12 0e0 0e0 0e0 0\nBOX 5 7.740384615384617e-2 1.1090979296743616e14 1.6648506454086634e-7 3.3297012908173315e-10 3.997658079088594e6 6.856836477324652e3 3.15889248123372e-16 3.9437341932802445e2 3.9437341932802514e2 3.9437341932802485e2 8.934933098699084e-25 8.934933098699067e-25 8.934933098699086e-25 1.1415608634735614e-9 0e0 -6.805458081693673e-12 0e0 0e0 0e0 0\nBOX 6 7.750000000000001e-2 1.3313304933449836e14 1.6648506454086634e-7 3.3297012908173315e-10 3.986387266484259e6 8.214055676412085e3 4.837433300327182e-16 3.9326154111897307e2 3.9326154111897375e2 3.9326154111897324e2 8.901717768084888e-25 8.901717768084872e-25 8.90171776808489e-25 1.3675175894297353e-9 0e0 -8.162610666967943e-12 0e0 0e0 0e0 0\nBOX 7 7.759615384615386e-2 1.553700512206788e14 1.6648506454086634e-7 3.3297012908173315e-10 3.975161326333947e6 9.56659462251686e3 5.52907301132714e-16 3.9215408962745886e2 3.921540896274596e2 3.9215408962745914e2 8.868666869590062e-25 8.868666869590044e-25 8.868666869590064e-25 1.5926951231660244e-9 0e0 -9.518441322184515e-12 0e0 0e0 0e0 0\nBOX 8 7.76923076923077e-2 1.776207899121424e14 1.6648506454086634e-7 3.3297012908173315e-10 3.9639800291999844e6 1.0914472327580375e4 7.227837213783173e-16 3.9105104221920004e2 3.910510422192008e2 3.9105104221920044e2 8.835779386948425e-25 8.83577938694841e-25 8.835779386948429e-25 1.8170966298867184e-9 0e0 -1.0872950061863687e-11 0e0 0e0 0e0 0\nBOX 9 7.778846153846154e-2 1.998852567106343e14 1.6648506454086634e-7 3.3297012908173315e-10 3.9528431470881444e6 1.2257707706793495e4 4.432965633075746e-16 3.8995237640231244e2 3.899523764023131e2 3.899523764023128e2 8.803054311421685e-25 8.803054311421672e-25 8.803054311421687e-25 2.0407252586885897e-9 0e0 -1.2226136901794137e-11 0e0 0e0 0e0 0\nBOX 10 7.788461538461539e-2 2.2216344293343088e14 1.6648506454086634e-7 3.3297012908173315e-10 3.941750453436822e6 1.359631957921314e4 4.679690910099122e-16 3.888580698262418e2 3.8885806982624206e2 3.888580698262421e2 8.770490641734462e-25 8.770490641734449e-25 8.770490641734463e-25 2.263584142663544e-9 0e0 -1.3578001859042357e-11 0e0 0e0 0e0 0\nBOX 11 7.798076923076923e-2 2.4445533991329044e14 1.6648506454086634e-7 3.3297012908173315e-10 3.9307017231063205e6 1.4930326668374111e4 7.207613830420601e-16 3.8776810028070514e2 3.877681002807059e2 3.8776810028070554e2 8.738087384009942e-25 8.738087384009925e-25 8.738087384009944e-25 2.485676399000482e-9 0e0 -1.4928544951961987e-11 0e0 0e0 0e0 0\nBOX 12 7.807692307692307e-2 2.6676093899840453e14 1.6648506454086634e-7 3.3297012908173315e-10 3.9196967323681726e6 1.625974760289626e4 7.911387571438101e-16 3.866824456946417e2 3.866824456946423e2 3.8668244569464196e2 8.705843551706186e-25 8.705843551706172e-25 8.705843551706188e-25 2.707005129086381e-9 0e0 -1.6277766200203083e-11 0e0 0e0 0e0 0\nBOX 13 7.817307692307693e-2 2.890802315523525e14 1.6648506454086634e-7 3.3297012908173315e-10 3.9087352588946437e6 1.7584600917087166e4 1.2101672604162985e-15 3.856010841351719e2 3.856010841351728e2 3.856010841351723e2 8.673758165553049e-25 8.673758165553034e-25 8.673758165553053e-25 2.9275734186066345e-9 0e0 -1.7625665624721508e-11 0e0 0e0 0e0 0\nBOX 14 7.826923076923079e-2 3.1141320895404344e14 1.6648506454086634e-7 3.3297012908173315e-10 3.8978170817482467e6 1.890490505153945e4 1.353348814623307e-15 3.8452399380656755e2 3.845239938065684e2 3.8452399380656794e2 8.64183025348973e-25 8.64183025348971e-25 8.641830253489731e-25 3.147384337644495e-9 0e0 -1.8972243247787432e-11 0e0 0e0 0e0 0\nBOX 15 7.836538461538463e-2 3.337598625976743e14 1.6648506454086634e-7 3.3297012908173315e-10 3.886941981371395e6 2.0220678353724477e4 1.666406789075919e-16 3.8345115304922837e2 3.834511530492287e2 3.834511530492287e2 8.610058850602914e-25 8.610058850602899e-25 8.610058850602916e-25 3.3664409407799183e-9 0e0 -2.0317499092994777e-11 0e0 0e0 0e0 0\nBOX 16 7.846153846153847e-2 3.561201838926885e14 1.6648506454086634e-7 3.3297012908173315e-10 3.876109739576136e6 2.153193907858154e4 1.1834723943777038e-15 3.823825403386686e2 3.823825403386694e2 3.82382540338669e2 8.578442999065545e-25 8.578442999065532e-25 8.578442999065547e-25 3.58474626718765e-9 0e0 -2.166143318527054e-11 0e0 0e0 0e0 0\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.29s\n\n",
+      "receipt": "9a16966dc74a42ea165bd02577f2d12cd28ae6670446b427afcfae132922e7a3  unit.xz\n95a792501ed78abc0cfd2ab439b7074ff4942260597f3b753a5414da5b9ccf72  execute.sh\nmax 100000\n2147483648\nbb10e2c56d1803f4b0618b8041bc0adea5ac5c03ed67baef8fa7226b4f7cc0b6  unit\nstatus 0\n3749ebdcc3bd47e5e5196d52a146149e7dc1c9da47c0a88c8330b4e83e09d6ae  progress\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  error\n",
+      "start": "2026-12-30T20:39:10",
+      "status": "finished",
+      "test": "box_cool_4_16",
+      "workflow": "om26-ciib-99425fb914-box-cool-4-16.1"
+    },
+    {
+      "command": "set -eu\nexport RAYON_NUM_THREADS=1 RUST_TEST_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1\necho '9a16966dc74a42ea165bd02577f2d12cd28ae6670446b427afcfae132922e7a3  unit.xz' | sha256sum -c -\nsha256sum unit.xz execute.sh > receipt\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max >> receipt\npython3 -B -c 'from pathlib import Path; import lzma; Path(\"unit\").write_bytes(lzma.decompress(Path(\"unit.xz\").read_bytes()))'\nchmod +x unit\nsha256sum unit >> receipt\necho 'bb10e2c56d1803f4b0618b8041bc0adea5ac5c03ed67baef8fa7226b4f7cc0b6  unit' | sha256sum -c -\nrc=0\ntimeout 360 ./unit --exact box_cool_4_4 --nocapture > progress 2> error || rc=$?\necho status $rc >>receipt\nsha256sum progress error >>receipt\ncat receipt error\nexit $rc\n",
+      "digest": "cd68f5eba2fc606ed0dceda3a5e0f9bb5560454d7f4ed780b0baa5ba1eac0c4e",
+      "end": "2026-12-30T20:39:23",
+      "error": "",
+      "program": "cosmic_carbon",
+      "progress": "\nrunning 1 test\ntest box_cool_4_4 ... TABLE C3tab002 pristine-direct-positive-Cplus-ordinary-only 042cba67ab7251bfc25340e2e50f224fd92b9f18d0f3a924897d3558eced309f 0000000000000000000000000000000000000000000000000000000000000000 e3214675018ad866c22f5386e3e46c5e976454b2ce8e4685113655599120153b no-extrapolation no-shielding ionized-zero-z0\nSTART 4 4 12 400 7.692307692307693e-2 1.6648506454086634e-7 3.3297012908173315e-10 3.994354220873495e-9\nBOX 1 7.73076923076923e-2 8.870029084895083e13 1.6648506454086634e-7 3.3297012908173315e-10 4.0089869612342394e6 5.461419173131379e3 6.012411873692606e-16 3.954910261619638e2 3.9549102616196456e2 3.95491026161964e2 8.968313885292336e-25 8.968313885292325e-25 8.968313885292337e-25 9.092447235235025e-10 0e0 -5.434082259626186e-12 0e0 0e0 0e0 0\nBOX 2 7.76923076923077e-2 1.7762078991214244e14 1.6648506454086634e-7 3.3297012908173315e-10 3.9640057414580854e6 1.0847948591049353e4 6.552376209473274e-16 3.910535787620823e2 3.9105357876208296e2 3.910535787620825e2 8.835779386948425e-25 8.83577938694841e-25 8.835779386948429e-25 1.8060214213168515e-9 0e0 -1.0847111309442729e-11 0e0 0e0 0e0 0\nBOX 3 7.807692307692307e-2 2.6676093899840456e14 1.6648506454086634e-7 3.3297012908173315e-10 3.9197348885963783e6 1.616075041316582e4 5.986121475321262e-16 3.866862098490261e2 3.866862098490268e2 3.8668620984902634e2 8.705843551706186e-25 8.705843551706172e-25 8.705843551706188e-25 2.690523575564744e-9 0e0 -1.6239041675478437e-11 0e0 0e0 0e0 0\nBOX 4 7.846153846153847e-2 3.561201838926886e14 1.6648506454086634e-7 3.3297012908173315e-10 3.8761600450257217e6 2.140100873635244e4 8.542357132350342e-16 3.823875030272656e2 3.823875030272664e2 3.8238750302726595e2 8.578442999065545e-25 8.578442999065532e-25 8.578442999065547e-25 3.5629483207112806e-9 0e0 -2.1609874248558063e-11 0e0 0e0 0e0 0\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.17s\n\n",
+      "receipt": "9a16966dc74a42ea165bd02577f2d12cd28ae6670446b427afcfae132922e7a3  unit.xz\n9ef5b61fc5d893526d49797593cc80aff7d217e9ea8acfb3c21a7cceb4ff61b7  execute.sh\nmax 100000\n2147483648\nbb10e2c56d1803f4b0618b8041bc0adea5ac5c03ed67baef8fa7226b4f7cc0b6  unit\nstatus 0\n34baefe60f594b42fea7a818b8a0e75810b44dbbf239374677e81fae1b7561f7  progress\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  error\n",
+      "start": "2026-12-30T20:39:17",
+      "status": "finished",
+      "test": "box_cool_4_4",
+      "workflow": "om26-ciib-99425fb914-box-cool-4-4.1"
+    },
+    {
+      "command": "set -eu\nexport RAYON_NUM_THREADS=1 RUST_TEST_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1\necho '9a16966dc74a42ea165bd02577f2d12cd28ae6670446b427afcfae132922e7a3  unit.xz' | sha256sum -c -\nsha256sum unit.xz execute.sh > receipt\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max >> receipt\npython3 -B -c 'from pathlib import Path; import lzma; Path(\"unit\").write_bytes(lzma.decompress(Path(\"unit.xz\").read_bytes()))'\nchmod +x unit\nsha256sum unit >> receipt\necho 'bb10e2c56d1803f4b0618b8041bc0adea5ac5c03ed67baef8fa7226b4f7cc0b6  unit' | sha256sum -c -\nrc=0\ntimeout 360 ./unit --exact box_cool_4_8 --nocapture > progress 2> error || rc=$?\necho status $rc >>receipt\nsha256sum progress error >>receipt\ncat receipt error\nexit $rc\n",
+      "digest": "cd68f5eba2fc606ed0dceda3a5e0f9bb5560454d7f4ed780b0baa5ba1eac0c4e",
+      "end": "2026-12-30T20:39:31",
+      "error": "",
+      "program": "cosmic_carbon",
+      "progress": "\nrunning 1 test\ntest box_cool_4_8 ... TABLE C3tab002 pristine-direct-positive-Cplus-ordinary-only 042cba67ab7251bfc25340e2e50f224fd92b9f18d0f3a924897d3558eced309f 0000000000000000000000000000000000000000000000000000000000000000 e3214675018ad866c22f5386e3e46c5e976454b2ce8e4685113655599120153b no-extrapolation no-shielding ionized-zero-z0\nSTART 4 8 12 400 7.692307692307693e-2 1.6648506454086634e-7 3.3297012908173315e-10 3.994354220873495e-9\nBOX 1 7.711538461538461e-2 4.43225843540501e13 1.6648506454086634e-7 3.3297012908173315e-10 4.031744205576136e6 2.7513265869203274e3 1.0903437139930605e-15 3.9773605364756753e2 3.977360536475676e2 3.977360536475677e2 9.035575960220568e-25 9.035575960220555e-25 9.035575960220572e-25 4.580547843964322e-10 0e0 -2.723952196217851e-12 0e0 0e0 0e0 0\nBOX 2 7.73076923076923e-2 8.870029084895083e13 1.6648506454086634e-7 3.3297012908173315e-10 4.008978320666451e6 5.48373090777881e3 5.302571117666335e-16 3.954901737603337e2 3.9549017376033436e2 3.9549017376033396e2 8.968313885292336e-25 8.968313885292325e-25 8.968313885292337e-25 9.129592941062988e-10 0e0 -5.442679577399555e-12 0e0 0e0 0e0 0\nBOX 3 7.750000000000001e-2 1.331330493344984e14 1.6648506454086634e-7 3.3297012908173315e-10 3.9863937309821346e6 8.1973310032346e3 3.154847804561206e-16 3.932621788488845e2 3.9326217884888484e2 3.932621788488848e2 8.901717768084888e-25 8.901717768084872e-25 8.90171776808489e-25 1.3647331811363572e-9 0e0 -8.156146486373843e-12 0e0 0e0 0e0 0\nBOX 4 7.76923076923077e-2 1.7762078991214247e14 1.6648506454086634e-7 3.3297012908173315e-10 3.963988607057467e6 1.089225653496238e4 5.626145251467484e-16 3.910518884343889e2 3.910518884343895e2 3.910518884343892e2 8.835779386948425e-25 8.83577938694841e-25 8.835779386948429e-25 1.813398032218885e-9 0e0 -1.0864330004653646e-11 0e0 0e0 0e0 0\nBOX 5 7.788461538461539e-2 2.2216344293343094e14 1.6648506454086634e-7 3.3297012908173315e-10 3.941761119456206e6 1.356865873394052e4 2.758469490654798e-16 3.888591220409261e2 3.888591220409267e2 3.8885912204092637e2 8.770490641734462e-25 8.770490641734449e-25 8.770490641734463e-25 2.258979025053077e-9 0e0 -1.356723023947718e-11 0e0 0e0 0e0 0\nBOX 6 7.807692307692307e-2 2.667609389984046e14 1.6648506454086634e-7 3.3297012908173315e-10 3.9197094616603144e6 1.622668729908278e4 1.135745209642034e-15 3.866837014534811e2 3.866837014534812e2 3.866837014534815e2 8.705843551706186e-25 8.705843551706172e-25 8.705843551706188e-25 2.701501082272253e-9 0e0 -1.626484731875899e-11 0e0 0e0 0e0 0\nBOX 7 7.826923076923079e-2 3.1141320895404356e14 1.6648506454086634e-7 3.3297012908173315e-10 3.8978318497281456e6 1.886649041664969e4 6.89212904996448e-16 3.845254506842237e2 3.845254506842238e2 3.84525450684224e2 8.64183025348973e-25 8.64183025348971e-25 8.641830253489731e-25 3.14098887467556e-9 0e0 -1.89571813913853e-11 0e0 0e0 0e0 0\nBOX 8 7.846153846153847e-2 3.561201838926886e14 1.6648506454086634e-7 3.3297012908173315e-10 3.876126521958528e6 2.1488214779361562e4 7.328954130596032e-16 3.8238419593937215e2 3.82384195939373e2 3.8238419593937266e2 8.578442999065545e-25 8.578442999065532e-25 8.578442999065547e-25 3.577466824410008e-9 0e0 -2.1644232627501988e-11 0e0 0e0 0e0 0\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.20s\n\n",
+      "receipt": "9a16966dc74a42ea165bd02577f2d12cd28ae6670446b427afcfae132922e7a3  unit.xz\n075a17f7bee5c7618b39a8a2192845cb70fc4d99027a19d951306a92ccebf7f1  execute.sh\nmax 100000\n2147483648\nbb10e2c56d1803f4b0618b8041bc0adea5ac5c03ed67baef8fa7226b4f7cc0b6  unit\nstatus 0\nb520baf81d061b72b43f0b56e13d62a5429a6e68813a869b89af07a5be8babb5  progress\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  error\n",
+      "start": "2026-12-30T20:39:21",
+      "status": "finished",
+      "test": "box_cool_4_8",
+      "workflow": "om26-ciib-99425fb914-box-cool-4-8.1"
+    },
+    {
+      "command": "set -eu\nexport RAYON_NUM_THREADS=1 RUST_TEST_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1\necho '9a16966dc74a42ea165bd02577f2d12cd28ae6670446b427afcfae132922e7a3  unit.xz' | sha256sum -c -\nsha256sum unit.xz execute.sh > receipt\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max >> receipt\npython3 -B -c 'from pathlib import Path; import lzma; Path(\"unit\").write_bytes(lzma.decompress(Path(\"unit.xz\").read_bytes()))'\nchmod +x unit\nsha256sum unit >> receipt\necho 'bb10e2c56d1803f4b0618b8041bc0adea5ac5c03ed67baef8fa7226b4f7cc0b6  unit' | sha256sum -c -\nrc=0\ntimeout 360 ./unit --exact box_cool_8_16 --nocapture > progress 2> error || rc=$?\necho status $rc >>receipt\nsha256sum progress error >>receipt\ncat receipt error\nexit $rc\n",
+      "digest": "cd68f5eba2fc606ed0dceda3a5e0f9bb5560454d7f4ed780b0baa5ba1eac0c4e",
+      "end": "2026-12-30T20:39:28",
+      "error": "",
+      "program": "cosmic_carbon",
+      "progress": "\nrunning 1 test\ntest box_cool_8_16 ... TABLE C3tab002 pristine-direct-positive-Cplus-ordinary-only 042cba67ab7251bfc25340e2e50f224fd92b9f18d0f3a924897d3558eced309f 0000000000000000000000000000000000000000000000000000000000000000 e3214675018ad866c22f5386e3e46c5e976454b2ce8e4685113655599120153b no-extrapolation no-shielding ionized-zero-z0\nSTART 8 16 12 400 7.692307692307693e-2 1.6648506454086814e-7 3.3297012908173543e-10 3.994354220873515e-9\nBOX 1 7.701923076923077e-2 2.215439751515575e13 1.6648506454086814e-7 3.3297012908173543e-10 4.043194614416225e6 1.3808526877178251e3 1.456058322875961e-14 3.988656492251937e2 3.9886564922518625e2 3.988656492251938e2 9.069459334842273e-25 9.069459334842357e-25 9.069459334842275e-25 2.2989134883613334e-10 0e0 -1.3637067243399777e-12 0e0 0e0 0e0 0\nBOX 2 7.711538461538461e-2 4.432258435405008e13 1.6648506454086814e-7 3.3297012908173543e-10 4.031742029854092e6 2.756943685042043e3 4.891126383154785e-15 3.97735839010166e2 3.9773583901016616e2 3.977358390101662e2 9.03557596022057e-25 9.035575960220653e-25 9.035575960220572e-25 4.589899473397634e-10 0e0 -2.7261062708629885e-12 0e0 0e0 0e0 0\nBOX 3 7.721153846153846e-2 6.650455172419959e13 1.6648506454086814e-7 3.3297012908173543e-10 4.0203352351055266e6 4.128292343474386e3 1.8556976573495818e-15 3.9661054601122606e2 3.9661054601122356e2 3.966105460112263e2 9.001861159384097e-25 9.001861159384183e-25 9.001861159384099e-25 6.87299017246905e-10 0e0 -4.087198569843703e-12 0e0 0e0 0e0 0\nBOX 4 7.73076923076923e-2 8.87002908489508e13 1.6648506454086814e-7 3.3297012908173543e-10 4.0089739950389545e6 5.494917915940818e3 4.4165846925520396e-15 3.954897470323704e2 3.954897470323669e2 3.954897470323707e2 8.968313885292336e-25 8.968313885292422e-25 8.968313885292337e-25 9.148217638821796e-10 0e0 -5.446983553099876e-12 0e0 0e0 0e0 0\nBOX 5 7.740384615384617e-2 1.1090979296743616e14 1.6648506454086814e-7 3.3297012908173543e-10 3.9976580790885203e6 6.856836477324567e3 1.2319073975310568e-14 3.943734193280245e2 3.943734193280179e2 3.9437341932802474e2 8.934933098699084e-25 8.934933098699165e-25 8.934933098699086e-25 1.1415608634735593e-9 0e0 -6.805458081693662e-12 0e0 0e0 0e0 0\nBOX 6 7.750000000000001e-2 1.3313304933449836e14 1.6648506454086814e-7 3.3297012908173543e-10 3.98638726648425e6 8.21405567641197e3 3.7914799128149474e-15 3.932615411189731e2 3.9326154111897284e2 3.932615411189733e2 8.901717768084888e-25 8.901717768084967e-25 8.90171776808489e-25 1.3675175894297314e-9 0e0 -8.162610666967921e-12 0e0 0e0 0e0 0\nBOX 7 7.759615384615386e-2 1.553700512206788e14 1.6648506454086814e-7 3.3297012908173543e-10 3.975161326333913e6 9.566594622516734e3 2.558662463032575e-15 3.921540896274589e2 3.9215408962745624e2 3.921540896274592e2 8.868666869590062e-25 8.868666869590141e-25 8.868666869590064e-25 1.5926951231660204e-9 0e0 -9.518441322184494e-12 0e0 0e0 0e0 0\nBOX 8 7.76923076923077e-2 1.776207899121424e14 1.6648506454086814e-7 3.3297012908173543e-10 3.9639800291999653e6 1.091447232758023e4 1.54506648890048e-15 3.910510422192001e2 3.910510422191989e2 3.9105104221920044e2 8.835779386948425e-25 8.835779386948508e-25 8.835779386948429e-25 1.8170966298867138e-9 0e0 -1.0872950061863662e-11 0e0 0e0 0e0 0\nBOX 9 7.778846153846154e-2 1.998852567106343e14 1.6648506454086814e-7 3.3297012908173543e-10 3.952843147088121e6 1.2257707706793342e4 4.3925188663505794e-16 3.8995237640231244e2 3.8995237640231085e2 3.899523764023127e2 8.803054311421685e-25 8.803054311421768e-25 8.803054311421687e-25 2.0407252586885864e-9 0e0 -1.2226136901794121e-11 0e0 0e0 0e0 0\nBOX 10 7.788461538461539e-2 2.2216344293343088e14 1.6648506454086814e-7 3.3297012908173543e-10 3.941750453436743e6 1.3596319579212975e4 1.475983411333935e-14 3.888580698262418e2 3.8885806982623427e2 3.888580698262421e2 8.770490641734462e-25 8.770490641734544e-25 8.770490641734463e-25 2.2635841426635414e-9 0e0 -1.3578001859042346e-11 0e0 0e0 0e0 0\nBOX 11 7.798076923076923e-2 2.4445533991329044e14 1.6648506454086814e-7 3.3297012908173543e-10 3.9307017231063056e6 1.4930326668373924e4 2.578885846395147e-15 3.877681002807052e2 3.877681002807044e2 3.8776810028070554e2 8.738087384009942e-25 8.73808738401002e-25 8.738087384009944e-25 2.4856763990004777e-9 0e0 -1.4928544951961965e-11 0e0 0e0 0e0 0\nBOX 12 7.807692307692307e-2 2.6676093899840453e14 1.6648506454086814e-7 3.3297012908173543e-10 3.9196967323681177e6 1.6259747602896057e4 7.705917996474332e-15 3.866824456946417e2 3.866824456946369e2 3.8668244569464196e2 8.705843551706186e-25 8.705843551706265e-25 8.705843551706188e-25 2.7070051290863763e-9 0e0 -1.6277766200203057e-11 0e0 0e0 0e0 0\nBOX 13 7.817307692307693e-2 2.890802315523525e14 1.6648506454086814e-7 3.3297012908173543e-10 3.9087352588945674e6 1.758460091708694e4 1.2674398820990954e-14 3.8560108413517196e2 3.856010841351653e2 3.856010841351723e2 8.67375816555305e-25 8.67375816555313e-25 8.67375816555305e-25 2.9275734186066283e-9 0e0 -1.762566562472147e-11 0e0 0e0 0e0 0\nBOX 14 7.826923076923079e-2 3.1141320895404344e14 1.6648506454086814e-7 3.3297012908173543e-10 3.897817081748228e6 1.8904905051539215e4 1.967330733510978e-15 3.8452399380656766e2 3.845239938065666e2 3.845239938065679e2 8.64183025348973e-25 8.641830253489805e-25 8.641830253489731e-25 3.1473843376444905e-9 0e0 -1.8972243247787403e-11 0e0 0e0 0e0 0\nBOX 15 7.836538461538463e-2 3.337598625976743e14 1.6648506454086814e-7 3.3297012908173543e-10 3.88694198137133e6 2.022067835372423e4 1.0942468269820311e-14 3.8345115304922837e2 3.8345115304922234e2 3.8345115304922865e2 8.610058850602914e-25 8.610058850602993e-25 8.610058850602916e-25 3.3664409407799137e-9 0e0 -2.0317499092994748e-11 0e0 0e0 0e0 0\nBOX 16 7.846153846153847e-2 3.561201838926885e14 1.6648506454086814e-7 3.3297012908173543e-10 3.876109739576105e6 2.153193907858129e4 1.0985341842548964e-15 3.8238254033866866e2 3.8238254033866633e2 3.82382540338669e2 8.578442999065545e-25 8.578442999065624e-25 8.578442999065547e-25 3.5847462671876473e-9 0e0 -2.1661433185270524e-11 0e0 0e0 0e0 0\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 16 filtered out; finished in 1.19s\n\n",
+      "receipt": "9a16966dc74a42ea165bd02577f2d12cd28ae6670446b427afcfae132922e7a3  unit.xz\n4d5559be92f98b35bd82e631608789e3d356de80bcde368574412611a7f61ca0  execute.sh\nmax 100000\n2147483648\nbb10e2c56d1803f4b0618b8041bc0adea5ac5c03ed67baef8fa7226b4f7cc0b6  unit\nstatus 0\n50882ec0ab8501bd51d3eb6dea78073c05161d148cf49357bacb04cbd62ff293  progress\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  error\n",
+      "start": "2026-12-30T20:39:19",
+      "status": "finished",
+      "test": "box_cool_8_16",
+      "workflow": "om26-ciib-99425fb914-box-cool-8-16.1"
+    },
+    {
+      "command": "set -eu\nexport RAYON_NUM_THREADS=1 RUST_TEST_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1\necho '9a16966dc74a42ea165bd02577f2d12cd28ae6670446b427afcfae132922e7a3  unit.xz' | sha256sum -c -\nsha256sum unit.xz execute.sh > receipt\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max >> receipt\npython3 -B -c 'from pathlib import Path; import lzma; Path(\"unit\").write_bytes(lzma.decompress(Path(\"unit.xz\").read_bytes()))'\nchmod +x unit\nsha256sum unit >> receipt\necho 'bb10e2c56d1803f4b0618b8041bc0adea5ac5c03ed67baef8fa7226b4f7cc0b6  unit' | sha256sum -c -\nrc=0\ntimeout 360 ./unit --exact box_heat_4_16 --nocapture > progress 2> error || rc=$?\necho status $rc >>receipt\nsha256sum progress error >>receipt\ncat receipt error\nexit $rc\n",
+      "digest": "cd68f5eba2fc606ed0dceda3a5e0f9bb5560454d7f4ed780b0baa5ba1eac0c4e",
+      "end": "2026-12-30T20:39:21",
+      "error": "",
+      "program": "cosmic_carbon",
+      "progress": "\nrunning 1 test\ntest box_heat_4_16 ... TABLE C3tab002 pristine-direct-positive-Cplus-ordinary-only 042cba67ab7251bfc25340e2e50f224fd92b9f18d0f3a924897d3558eced309f 0000000000000000000000000000000000000000000000000000000000000000 e3214675018ad866c22f5386e3e46c5e976454b2ce8e4685113655599120153b no-extrapolation no-shielding ionized-zero-z0\nSTART 4 16 48 110 2.040816326530612e-2 1.6648506454086634e-7 3.3297012908173315e-10 7.731678984385484e-11\nBOX 1 2.0433673469387754e-2 3.02905716711838e12 1.6648506454086634e-7 3.3297012908173315e-10 1.1127564871419522e6 -4.9823368834528196e2 1.0295205083032498e-15 1.0977466607490902e2 1.0977466607490919e2 1.0977466607490906e2 4.8566810254203864e-23 4.856681025420378e-23 4.8566810254203876e-23 0e0 8.294846776059815e-11 3.463388943647668e-14 0e0 0e0 0e0 0\nBOX 2 2.0459183673469387e-2 6.060005609106268e12 1.6648506454086634e-7 3.3297012908173315e-10 1.1104822046581646e6 -9.971750167379384e2 1.539424148624379e-16 1.0955030557636108e2 1.0955030557636111e2 1.0955030557636111e2 4.838536532289441e-23 4.838536532289429e-23 4.838536532289442e-23 0e0 1.6601474702015514e-10 6.94036228059478e-14 0e0 0e0 0e0 0\nBOX 3 2.0484693877551016e-2 9.092844146002107e12 1.6648506454086634e-7 3.3297012908173315e-10 1.108217727751592e6 -1.4968095578578525e3 1.2116231210063775e-15 1.0932691240891977e2 1.0932691240891992e2 1.0932691240891981e2 4.820482310151936e-23 4.8204823101519267e-23 4.8204823101519367e-23 0e0 2.4919643584535017e-10 1.0430854626862297e-13 0e0 0e0 0e0 0\nBOX 4 2.051020408163265e-2 1.2127571600048889e13 1.6648506454086634e-7 3.3297012908173315e-10 1.105962995099282e6 -1.9971230190357003e3 1.7522989195476229e-15 1.0910448052300794e2 1.0910448052300816e2 1.09104480523008e2 4.802517798319339e-23 4.8025177983193294e-23 4.8025177983193394e-23 0e0 3.324911547202084e-10 1.3934800833925132e-13 0e0 0e0 0e0 0\nBOX 5 2.0535714285714286e-2 1.516418679568523e13 1.6648506454086634e-7 3.3297012908173315e-10 1.1037179458392332e6 -2.4981012411295314e3 1.38662446642794e-15 1.088830039145215e2 1.0888300391452165e2 1.0888300391452154e2 4.784642440276964e-23 4.784642440276958e-23 4.784642440276965e-23 0e0 4.1589654635906834e-10 1.745213598833815e-13 0e0 0e0 0e0 0\nBOX 6 2.056122448979592e-2 1.8202688559538555e13 1.6648506454086634e-7 3.3297012908173315e-10 1.1014825195665127e6 -2.9997301974107545e3 5.2892197683382686e-17 1.0866247662444646e2 1.0866247662444648e2 1.0866247662444654e2 4.766855683647791e-23 4.766855683647784e-23 4.766855683647792e-23 0e0 4.994102755211152e-10 2.0982795411359514e-13 0e0 0e0 0e0 0\nBOX 7 2.058673469387755e-2 2.124307572042035e13 1.6648506454086634e-7 3.3297012908173315e-10 1.099256656329409e6 -3.5019959924594805e3 9.32469855455191e-16 1.0844289273847949e2 1.0844289273847961e2 1.0844289273847957e2 4.749156980156584e-23 4.749156980156575e-23 4.749156980156585e-23 0e0 5.83030028826472e-10 2.452671465857163e-13 0e0 0e0 0e0 0\nBOX 8 2.061224489795918e-2 2.4285347109317344e13 1.6648506454086634e-7 3.3297012908173315e-10 1.0970402966256167e6 -4.0048848610681002e3 7.156771439628077e-16 1.082242463866523e2 1.0822424638665238e2 1.0822424638665238e2 4.7315457855944275e-23 4.7315457855944216e-23 4.7315457855944286e-23 0e0 6.667535145736612e-10 2.8083829519492405e-13 0e0 0e0 0e0 0\nBOX 9 2.0637755102040814e-2 2.7329501559386832e13 1.6648506454086634e-7 3.3297012908173315e-10 1.0948333825079459e6 -4.508384276628409e3 1.9406865619137452e-15 1.0800653185240975e2 1.0800653185240998e2 1.0800653185240984e2 4.7140215597835705e-23 4.7140215597835647e-23 4.714021559783571e-23 0e0 7.505786472695076e-10 3.165408388433454e-13 0e0 0e0 0e0 0\nBOX 10 2.0663265306122447e-2 3.0375537905947484e13 1.6648506454086634e-7 3.3297012908173315e-10 1.092635855537265e6 -5.012480909485941e3 5.354518777823927e-16 1.0778974337066701e2 1.0778974337066705e2 1.0778974337066708e2 4.6965837665426405e-23 4.696583766542632e-23 4.696583766542642e-23 0e0 8.345032077256274e-10 3.5237415316241833e-13 0e0 0e0 0e0 0\nBOX 11 2.068877551020408e-2 3.342345498647432e13 1.6648506454086634e-7 3.3297012908173315e-10 1.0904476575315082e6 -5.517161376251399e3 7.52244589274776e-16 1.07573875201698e2 1.0757387520169803e2 1.0757387520169807e2 4.6792318736521874e-23 4.679231873652181e-23 4.6792318736521886e-23 0e0 9.185249678075892e-10 3.883376033282789e-13 0e0 0e0 0e0 0\nBOX 12 2.071428571428571e-2 3.6473251640591234e13 1.6648506454086634e-7 3.3297012908173315e-10 1.0882687307430587e6 -6.0224124193636435e3 8.195025690450033e-16 1.0735892164863621e2 1.0735892164863624e2 1.0735892164863627e2 4.6619653528205813e-23 4.6619653528205713e-23 4.661965352820582e-23 0e0 1.0026417203294712e-9 4.244305568338415e-13 0e0 0e0 0e0 0\nBOX 13 2.0739795918367346e-2 3.9524926710066445e13 1.6648506454086634e-7 3.3297012908173315e-10 1.08609901785512e6 -6.528220906039289e3 9.977688649408487e-16 1.0714487705711583e2 1.0714487705711589e2 1.071448770571159e2 4.6447836796502104e-23 4.6447836796502004e-23 4.644783679650211e-23 0e0 1.0868512788789839e-9 4.606523834847896e-13 0e0 0e0 0e0 0\nBOX 14 2.076530612244898e-2 4.257847903880176e13 1.6648506454086634e-7 3.3297012908173315e-10 1.083938461978115e6 -7.034573827229722e3 2.828753090918689e-15 1.0693173581491668e2 1.0693173581491692e2 1.0693173581491678e2 4.6276863336040677e-23 4.627686333604059e-23 4.627686333604069e-23 0e0 1.1711514776438294e-9 4.970024553954463e-13 0e0 0e0 0e0 0\nBOX 15 2.0790816326530612e-2 4.5633907472830125e13 1.6648506454086634e-7 3.3297012908173315e-10 1.0817870066461058e6 -7.541458296587896e3 1.666430722073983e-15 1.0671949235161158e2 1.0671949235161168e2 1.0671949235161166e2 4.610672797972612e-23 4.6106727979726045e-23 4.610672797972613e-23 0e0 1.2555401712396879e-9 5.334801469846988e-13 0e0 0e0 0e0 0\nBOX 16 2.0816326530612245e-2 4.869121086030708e13 1.6648506454086634e-7 3.3297012908173315e-10 1.0796445958132737e6 -8.048861549442407e3 2.657669686066266e-15 1.0650814113821752e2 1.0650814113821775e2 1.0650814113821765e2 4.593742559840977e-23 4.5937425598409674e-23 4.593742559840978e-23 0e0 1.3400152345394164e-9 5.700848349718032e-13 0e0 0e0 0e0 0\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.27s\n\n",
+      "receipt": "9a16966dc74a42ea165bd02577f2d12cd28ae6670446b427afcfae132922e7a3  unit.xz\n70cc064a382bfe68a57d9f96409c6743f4cdeef26537dc97a4b84f9a480cbb68  execute.sh\nmax 100000\n2147483648\nbb10e2c56d1803f4b0618b8041bc0adea5ac5c03ed67baef8fa7226b4f7cc0b6  unit\nstatus 0\n1eabf0dad14f8665fa23d46d27dc8c78bddf01cd72505996f69720cab5b50251  progress\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  error\n",
+      "start": "2026-12-30T20:39:15",
+      "status": "finished",
+      "test": "box_heat_4_16",
+      "workflow": "om26-ciib-99425fb914-box-heat-4-16.1"
+    },
+    {
+      "command": "set -eu\nexport RAYON_NUM_THREADS=1 RUST_TEST_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1\necho '9a16966dc74a42ea165bd02577f2d12cd28ae6670446b427afcfae132922e7a3  unit.xz' | sha256sum -c -\nsha256sum unit.xz execute.sh > receipt\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max >> receipt\npython3 -B -c 'from pathlib import Path; import lzma; Path(\"unit\").write_bytes(lzma.decompress(Path(\"unit.xz\").read_bytes()))'\nchmod +x unit\nsha256sum unit >> receipt\necho 'bb10e2c56d1803f4b0618b8041bc0adea5ac5c03ed67baef8fa7226b4f7cc0b6  unit' | sha256sum -c -\nrc=0\ntimeout 360 ./unit --exact box_heat_4_4 --nocapture > progress 2> error || rc=$?\necho status $rc >>receipt\nsha256sum progress error >>receipt\ncat receipt error\nexit $rc\n",
+      "digest": "cd68f5eba2fc606ed0dceda3a5e0f9bb5560454d7f4ed780b0baa5ba1eac0c4e",
+      "end": "2026-12-30T20:39:19",
+      "error": "",
+      "program": "cosmic_carbon",
+      "progress": "\nrunning 1 test\ntest box_heat_4_4 ... TABLE C3tab002 pristine-direct-positive-Cplus-ordinary-only 042cba67ab7251bfc25340e2e50f224fd92b9f18d0f3a924897d3558eced309f 0000000000000000000000000000000000000000000000000000000000000000 e3214675018ad866c22f5386e3e46c5e976454b2ce8e4685113655599120153b no-extrapolation no-shielding ionized-zero-z0\nSTART 4 4 48 110 2.040816326530612e-2 1.6648506454086634e-7 3.3297012908173315e-10 7.731678984385484e-11\nBOX 1 2.051020408163265e-2 1.2127571600048889e13 1.6648506454086634e-7 3.3297012908173315e-10 1.1059726014431503e6 -1.9992968311249795e3 1.3092451401874358e-16 1.0910542819952363e2 1.0910542819952369e2 1.0910542819952369e2 4.802517798319339e-23 4.8025177983193294e-23 4.8025177983193394e-23 0e0 3.3285306196619175e-10 1.400207888015005e-13 0e0 0e0 0e0 0\nBOX 2 2.061224489795918e-2 2.4285347109317344e13 1.6648506454086634e-7 3.3297012908173315e-10 1.0970589977468355e6 -4.0088123971764594e3 1.5671762276557833e-17 1.0822609127307695e2 1.0822609127307697e2 1.08226091273077e2 4.7315457855944275e-23 4.7315457855944216e-23 4.7315457855944286e-23 0e0 6.67407390676148e-10 2.821610931401204e-13 0e0 0e0 0e0 0\nBOX 3 2.071428571428571e-2 3.6473251640591234e13 1.6648506454086634e-7 3.3297012908173315e-10 1.0882960437377654e6 -6.02769958996635e3 6.725797977022736e-17 1.0736161610596632e2 1.0736161610596638e2 1.0736161610596635e2 4.6619653528205813e-23 4.6619653528205713e-23 4.661965352820582e-23 0e0 1.0035219552685014e-9 4.263816792738801e-13 0e0 0e0 0e0 0\nBOX 4 2.0816326530612245e-2 4.869121086030708e13 1.6648506454086634e-7 3.3297012908173315e-10 1.0796800499611625e6 -8.055123965065297e3 1.6821024843505409e-15 1.0651163872937109e2 1.0651163872937128e2 1.0651163872937116e2 4.593742559840977e-23 4.5937425598409674e-23 4.593742559840978e-23 0e0 1.3410578332085752e-9 5.726425403354597e-13 0e0 0e0 0e0 0\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.18s\n\n",
+      "receipt": "9a16966dc74a42ea165bd02577f2d12cd28ae6670446b427afcfae132922e7a3  unit.xz\n054c4ed3490b7207d7fe9b0e2db72398e2a9c047e649e95f9695096e6347775a  execute.sh\nmax 100000\n2147483648\nbb10e2c56d1803f4b0618b8041bc0adea5ac5c03ed67baef8fa7226b4f7cc0b6  unit\nstatus 0\n9061c215c936d850d6a041f73c21e31fc7104bf3d530a43574f09f178e6ca53b  progress\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  error\n",
+      "start": "2026-12-30T20:39:13",
+      "status": "finished",
+      "test": "box_heat_4_4",
+      "workflow": "om26-ciib-99425fb914-box-heat-4-4.1"
+    },
+    {
+      "command": "set -eu\nexport RAYON_NUM_THREADS=1 RUST_TEST_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1\necho '9a16966dc74a42ea165bd02577f2d12cd28ae6670446b427afcfae132922e7a3  unit.xz' | sha256sum -c -\nsha256sum unit.xz execute.sh > receipt\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max >> receipt\npython3 -B -c 'from pathlib import Path; import lzma; Path(\"unit\").write_bytes(lzma.decompress(Path(\"unit.xz\").read_bytes()))'\nchmod +x unit\nsha256sum unit >> receipt\necho 'bb10e2c56d1803f4b0618b8041bc0adea5ac5c03ed67baef8fa7226b4f7cc0b6  unit' | sha256sum -c -\nrc=0\ntimeout 360 ./unit --exact box_heat_4_8 --nocapture > progress 2> error || rc=$?\necho status $rc >>receipt\nsha256sum progress error >>receipt\ncat receipt error\nexit $rc\n",
+      "digest": "cd68f5eba2fc606ed0dceda3a5e0f9bb5560454d7f4ed780b0baa5ba1eac0c4e",
+      "end": "2026-12-30T20:39:16",
+      "error": "",
+      "program": "cosmic_carbon",
+      "progress": "\nrunning 1 test\ntest box_heat_4_8 ... TABLE C3tab002 pristine-direct-positive-Cplus-ordinary-only 042cba67ab7251bfc25340e2e50f224fd92b9f18d0f3a924897d3558eced309f 0000000000000000000000000000000000000000000000000000000000000000 e3214675018ad866c22f5386e3e46c5e976454b2ce8e4685113655599120153b no-extrapolation no-shielding ionized-zero-z0\nSTART 4 8 48 110 2.040816326530612e-2 1.6648506454086634e-7 3.3297012908173315e-10 7.731678984385484e-11\nBOX 1 2.0459183673469387e-2 6.060005609106269e12 1.6648506454086634e-7 3.3297012908173315e-10 1.1104838352044518e6 -9.975638596103304e2 9.342655782160468e-16 1.0955046643156714e2 1.0955046643156732e2 1.0955046643156719e2 4.838536532289441e-23 4.838536532289429e-23 4.838536532289442e-23 0e0 1.660794835508616e-10 6.951725071444735e-14 0e0 0e0 0e0 0\nBOX 2 2.051020408163265e-2 1.2127571600048889e13 1.6648506454086634e-7 3.3297012908173315e-10 1.1059662124444048e6 -1.997864663765696e3 2.7294985965004893e-16 1.0910479791768579e2 1.091047979176858e2 1.0910479791768584e2 4.802517798319339e-23 4.8025177983193294e-23 4.8025177983193394e-23 0e0 3.326146274909481e-10 1.3957333516179668e-13 0e0 0e0 0e0 0\nBOX 3 2.056122448979592e-2 1.8202688559538555e13 1.6648506454086634e-7 3.3297012908173315e-10 1.1014872808628678e6 -3.000789389560929e3 1.4055611791787807e-15 1.0866294633163157e2 1.0866294633163176e2 1.0866294633163163e2 4.766855683647791e-23 4.766855683647784e-23 4.766855683647792e-23 0e0 4.995866151945982e-10 2.1016307264347645e-13 0e0 0e0 0e0 0\nBOX 4 2.061224489795918e-2 2.4285347109317344e13 1.6648506454086634e-7 3.3297012908173315e-10 1.097046559908371e6 -4.006227118381775e3 7.052293024451025e-16 1.0822486426646768e2 1.0822486426646779e2 1.0822486426646775e2 4.7315457855944275e-23 4.7315457855944216e-23 4.7315457855944286e-23 0e0 6.669769803691588e-10 2.812813198382158e-13 0e0 0e0 0e0 0\nBOX 5 2.0663265306122447e-2 3.037553790594748e13 1.6648506454086634e-7 3.3297012908173315e-10 1.0926435810113018e6 -5.014073808667446e3 9.683843106723027e-16 1.0779050549727997e2 1.0779050549728007e2 1.0779050549728004e2 4.6965837665426405e-23 4.696583766542632e-23 4.696583766542642e-23 0e0 8.347684016486674e-10 3.529233124334142e-13 0e0 0e0 0e0 0\nBOX 6 2.071428571428571e-2 3.6473251640591234e13 1.6648506454086634e-7 3.3297012908173315e-10 1.088277878150536e6 -6.024222971731224e3 1.5097130993084047e-15 1.0735982405056575e2 1.0735982405056592e2 1.0735982405056582e2 4.6619653528205813e-23 4.6619653528205713e-23 4.661965352820582e-23 0e0 1.0029431502572424e-9 4.250840081373997e-13 0e0 0e0 0e0 0\nBOX 7 2.076530612244898e-2 4.257847903880176e13 1.6648506454086634e-7 3.3297012908173315e-10 1.0839489918942428e6 -7.036569774113728e3 8.671708459695334e-16 1.0693277460286376e2 1.0693277460286387e2 1.0693277460286384e2 4.6276863336040677e-23 4.627686333604059e-23 4.627686333604069e-23 0e0 1.1714837729896334e-9 4.977583771893516e-13 0e0 0e0 0e0 0\nBOX 8 2.0816326530612245e-2 4.869121086030708e13 1.6648506454086634e-7 3.3297012908173315e-10 1.0796564696304915e6 -8.051011348753233e3 4.662349277275955e-16 1.0650931250350307e2 1.0650931250350312e2 1.0650931250350314e2 4.593742559840977e-23 4.5937425598409674e-23 4.593742559840978e-23 0e0 1.3403731440164294e-9 5.709414265922164e-13 0e0 0e0 0e0 0\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.19s\n\n",
+      "receipt": "9a16966dc74a42ea165bd02577f2d12cd28ae6670446b427afcfae132922e7a3  unit.xz\n247b6f97c580dfdbb0dd39476ee7f33be5e2ac9ade9318aaf3bc50272635189e  execute.sh\nmax 100000\n2147483648\nbb10e2c56d1803f4b0618b8041bc0adea5ac5c03ed67baef8fa7226b4f7cc0b6  unit\nstatus 0\n15a9b0df9c22f07bdec441a0ec412c98c3146ffa57937c9637a30fe7b7db3ba0  progress\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  error\n",
+      "start": "2026-12-30T20:39:06",
+      "status": "finished",
+      "test": "box_heat_4_8",
+      "workflow": "om26-ciib-99425fb914-box-heat-4-8.1"
+    },
+    {
+      "command": "set -eu\nexport RAYON_NUM_THREADS=1 RUST_TEST_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1\necho '9a16966dc74a42ea165bd02577f2d12cd28ae6670446b427afcfae132922e7a3  unit.xz' | sha256sum -c -\nsha256sum unit.xz execute.sh > receipt\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max >> receipt\npython3 -B -c 'from pathlib import Path; import lzma; Path(\"unit\").write_bytes(lzma.decompress(Path(\"unit.xz\").read_bytes()))'\nchmod +x unit\nsha256sum unit >> receipt\necho 'bb10e2c56d1803f4b0618b8041bc0adea5ac5c03ed67baef8fa7226b4f7cc0b6  unit' | sha256sum -c -\nrc=0\ntimeout 360 ./unit --exact box_heat_8_16 --nocapture > progress 2> error || rc=$?\necho status $rc >>receipt\nsha256sum progress error >>receipt\ncat receipt error\nexit $rc\n",
+      "digest": "cd68f5eba2fc606ed0dceda3a5e0f9bb5560454d7f4ed780b0baa5ba1eac0c4e",
+      "end": "2026-12-30T20:39:18",
+      "error": "",
+      "program": "cosmic_carbon",
+      "progress": "\nrunning 1 test\ntest box_heat_8_16 ... TABLE C3tab002 pristine-direct-positive-Cplus-ordinary-only 042cba67ab7251bfc25340e2e50f224fd92b9f18d0f3a924897d3558eced309f 0000000000000000000000000000000000000000000000000000000000000000 e3214675018ad866c22f5386e3e46c5e976454b2ce8e4685113655599120153b no-extrapolation no-shielding ionized-zero-z0\nSTART 8 16 48 110 2.040816326530612e-2 1.6648506454086814e-7 3.3297012908173543e-10 7.731678984385489e-11\nBOX 1 2.0433673469387754e-2 3.02905716711838e12 1.6648506454086814e-7 3.3297012908173543e-10 1.1127564871419426e6 -4.982336883452741e2 2.5362951521847983e-15 1.09774666074909e2 1.0977466607490825e2 1.0977466607490906e2 4.8566810254203864e-23 4.856681025420431e-23 4.8566810254203876e-23 0e0 8.294846776059774e-11 3.4633889436476506e-14 0e0 0e0 0e0 0\nBOX 2 2.0459183673469387e-2 6.060005609106268e12 1.6648506454086814e-7 3.3297012908173543e-10 1.1104822046581493e6 -9.971750167379263e2 3.8304398964286744e-15 1.0955030557636107e2 1.0955030557635959e2 1.0955030557636111e2 4.838536532289441e-23 4.8385365322894816e-23 4.838536532289442e-23 0e0 1.6601474702015494e-10 6.940362280594771e-14 0e0 0e0 0e0 0\nBOX 3 2.0484693877551016e-2 9.092844146002107e12 1.6648506454086814e-7 3.3297012908173543e-10 1.108217727751575e6 -1.4968095578578352e3 4.136529003392695e-15 1.0932691240891977e2 1.0932691240891825e2 1.0932691240891981e2 4.820482310151936e-23 4.820482310151979e-23 4.8204823101519367e-23 0e0 2.4919643584535e-10 1.0430854626862289e-13 0e0 0e0 0e0 0\nBOX 4 2.051020408163265e-2 1.2127571600048889e13 1.6648506454086814e-7 3.3297012908173543e-10 1.105962995099262e6 -1.9971230190356837e3 5.941556873099984e-15 1.0910448052300795e2 1.0910448052300622e2 1.09104480523008e2 4.802517798319339e-23 4.802517798319382e-23 4.8025177983193394e-23 0e0 3.3249115472020924e-10 1.3934800833925165e-13 0e0 0e0 0e0 0\nBOX 5 2.0535714285714286e-2 1.516418679568523e13 1.6648506454086814e-7 3.3297012908173543e-10 1.103717945839225e6 -2.49810124112951e3 3.889209004965767e-15 1.0888300391452151e2 1.0888300391452086e2 1.0888300391452155e2 4.784642440276964e-23 4.7846424402770097e-23 4.784642440276965e-23 0e0 4.1589654635906927e-10 1.7452135988338188e-13 0e0 0e0 0e0 0\nBOX 6 2.056122448979592e-2 1.8202688559538555e13 1.6648506454086814e-7 3.3297012908173543e-10 1.1014825195665096e6 -2.9997301974107286e3 7.402295715294145e-15 1.0866247662444647e2 1.0866247662444619e2 1.0866247662444654e2 4.766855683647791e-23 4.766855683647836e-23 4.766855683647792e-23 0e0 4.994102755211163e-10 2.098279541135956e-13 0e0 0e0 0e0 0\nBOX 7 2.058673469387755e-2 2.124307572042035e13 1.6648506454086814e-7 3.3297012908173543e-10 1.0992566563294034e6 -3.5019959924594455e3 6.1119872878575514e-15 1.084428927384795e2 1.0844289273847906e2 1.0844289273847957e2 4.749156980156584e-23 4.749156980156627e-23 4.749156980156585e-23 0e0 5.830300288264724e-10 2.452671465857165e-13 0e0 0e0 0e0 0\nBOX 8 2.061224489795918e-2 2.4285347109317344e13 1.6648506454086814e-7 3.3297012908173543e-10 1.0970402966256049e6 -4.0048848610680584e3 4.636229673481689e-17 1.0822424638665233e2 1.082242463866512e2 1.0822424638665238e2 4.7315457855944275e-23 4.7315457855944733e-23 4.7315457855944286e-23 0e0 6.667535145736614e-10 2.808382951949241e-13 0e0 0e0 0e0 0\nBOX 9 2.0637755102040814e-2 2.7329501559386832e13 1.6648506454086814e-7 3.3297012908173543e-10 1.0948333825079312e6 -4.508384276628364e3 1.2393752000377812e-15 1.0800653185240978e2 1.0800653185240853e2 1.0800653185240984e2 4.7140215597835705e-23 4.714021559783616e-23 4.714021559783571e-23 0e0 7.505786472695084e-10 3.165408388433457e-13 0e0 0e0 0e0 0\nBOX 10 2.0663265306122447e-2 3.0375537905947484e13 1.6648506454086814e-7 3.3297012908173543e-10 1.092635855537258e6 -5.012480909485897e3 4.37111569496992e-15 1.0778974337066701e2 1.0778974337066637e2 1.0778974337066708e2 4.696583766542641e-23 4.696583766542683e-23 4.696583766542642e-23 0e0 8.345032077256292e-10 3.5237415316241903e-13 0e0 0e0 0e0 0\nBOX 11 2.068877551020408e-2 3.342345498647432e13 1.6648506454086814e-7 3.3297012908173543e-10 1.0904476575314903e6 -5.5171613762513525e3 5.6111438851025574e-15 1.0757387520169802e2 1.0757387520169627e2 1.0757387520169807e2 4.679231873652188e-23 4.6792318736522315e-23 4.6792318736521886e-23 0e0 9.185249678075913e-10 3.8833760332827976e-13 0e0 0e0 0e0 0\nBOX 12 2.071428571428571e-2 3.6473251640591234e13 1.6648506454086814e-7 3.3297012908173543e-10 1.0882687307430455e6 -6.0224124193635935e3 1.2001957943463866e-15 1.0735892164863623e2 1.0735892164863493e2 1.0735892164863628e2 4.6619653528205813e-23 4.6619653528206225e-23 4.661965352820582e-23 0e0 1.0026417203294737e-9 4.2443055683384255e-13 0e0 0e0 0e0 0\nBOX 13 2.0739795918367346e-2 3.9524926710066445e13 1.6648506454086814e-7 3.3297012908173543e-10 1.086099017855107e6 -6.528220906039233e3 5.210860956955476e-16 1.0714487705711586e2 1.0714487705711463e2 1.071448770571159e2 4.6447836796502104e-23 4.644783679650251e-23 4.644783679650211e-23 0e0 1.0868512788789866e-9 4.606523834847907e-13 0e0 0e0 0e0 0\nBOX 14 2.076530612244898e-2 4.257847903880176e13 1.6648506454086814e-7 3.3297012908173543e-10 1.083938461978102e6 -7.034573827229659e3 1.144038646188721e-15 1.0693173581491673e2 1.0693173581491565e2 1.0693173581491679e2 4.6276863336040677e-23 4.6276863336041094e-23 4.627686333604069e-23 0e0 1.1711514776438317e-9 4.970024553954473e-13 0e0 0e0 0e0 0\nBOX 15 2.0790816326530612e-2 4.5633907472830125e13 1.6648506454086814e-7 3.3297012908173543e-10 1.0817870066460941e6 -7.541458296587831e3 9.820971026642902e-16 1.0671949235161162e2 1.0671949235161053e2 1.0671949235161166e2 4.610672797972612e-23 4.6106727979726545e-23 4.610672797972613e-23 0e0 1.2555401712396905e-9 5.334801469847e-13 0e0 0e0 0e0 0\nBOX 16 2.0816326530612245e-2 4.869121086030708e13 1.6648506454086814e-7 3.3297012908173543e-10 1.0796445958132588e6 -8.0488615494423375e3 8.697828063489591e-16 1.0650814113821758e2 1.0650814113821627e2 1.0650814113821765e2 4.593742559840977e-23 4.5937425598410174e-23 4.593742559840978e-23 0e0 1.3400152345394195e-9 5.700848349718045e-13 0e0 0e0 0e0 0\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 16 filtered out; finished in 1.20s\n\n",
+      "receipt": "9a16966dc74a42ea165bd02577f2d12cd28ae6670446b427afcfae132922e7a3  unit.xz\naef8f4539324010981d0683c794dee0a4df3a6413b05e3f2cd74edf7fbc0a948  execute.sh\nmax 100000\n2147483648\nbb10e2c56d1803f4b0618b8041bc0adea5ac5c03ed67baef8fa7226b4f7cc0b6  unit\nstatus 0\n10b37a7c2b27b15b7aea61556727612eeb012bddde8de012e635950908abd7d2  progress\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  error\n",
+      "start": "2026-12-30T20:39:08",
+      "status": "finished",
+      "test": "box_heat_8_16",
+      "workflow": "om26-ciib-99425fb914-box-heat-8-16.1"
+    }
+  ],
+  "workflow": "om26-ct547-0ea06ee245-build.1.5"
+}

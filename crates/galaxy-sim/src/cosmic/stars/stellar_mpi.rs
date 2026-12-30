@@ -66,6 +66,7 @@ impl Universe {
         }
         let mut sources = StellarSources::local(config, self.a, self.gas.own().len(), thermal)?;
         sources.divided_stars = Some(0);
+        sources.check_enriched(&self.gas, self.a)?;
         self.sources = Some(Box::new(sources));
         Ok(())
     }

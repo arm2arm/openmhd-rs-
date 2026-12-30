@@ -1,0 +1,10 @@
+{
+  "command": "set -eu\nexport RAYON_NUM_THREADS=1 RUST_TEST_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1\necho '3e20bc63b1bdb547acad3b741484ba82d45a52cb77add71b06224cfb4d7dff39  compare.py' | sha256sum -c -\necho '9179229e3b0084734f834be88268d9aa16ed6e708a623e5df58744f220858bf2  serial.json' | sha256sum -c -\necho '46b8763825ab95f1c478666530aae3e80da6d1d0b968cec44aa2eaa95afba084  runs.json' | sha256sum -c -\nsha256sum compare.py serial.json runs.json execute.sh > receipt\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max >> receipt\nrc=0\ntimeout 420 python3 -B compare.py full > progress 2> error || rc=$?\necho status $rc >>receipt\nsha256sum progress error >>receipt\ncat receipt error\nexit $rc\n",
+  "digest": "7019f3b3e0e688dec7fb4c4864ed722624c56e736ef345dd6aa3230f145d27d8",
+  "end": "2026-12-30T20:55:09",
+  "error": "",
+  "receipt": "3e20bc63b1bdb547acad3b741484ba82d45a52cb77add71b06224cfb4d7dff39  compare.py\n9179229e3b0084734f834be88268d9aa16ed6e708a623e5df58744f220858bf2  serial.json\n46b8763825ab95f1c478666530aae3e80da6d1d0b968cec44aa2eaa95afba084  runs.json\nf54d17411de445e35746bc1dbaa5bc0721b498faf42ebb0561ca2a563fc0f3f3  execute.sh\nmax 100000\n2147483648\nstatus 0\n65dfa30c48144836cc6ee36f4bd5957de4eb068ded9a09cccaf435888f0f1e4e  progress\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  error\n",
+  "start": "2026-12-30T20:55:03",
+  "status": "finished",
+  "workflow": "om26-ciimp-f077663835-full-3e20bc.1"
+}

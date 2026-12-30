@@ -58,7 +58,7 @@ impl std::fmt::Display for IsmError {
             Self::InvalidInput(name) => write!(formatter, "invalid {name}"),
             Self::OutsideRateDomain { density, energy } => write!(
                 formatter,
-                "gas of density {density:e} kg/m^3 and energy {energy:e} J/kg is outside 1e3-1e8 K"
+                "gas of density {density:e} kg/m^3 and energy {energy:e} J/kg is outside the selected cooling model's domain"
             ),
             Self::UvOutOfRange => formatter.write_str("redshift outside the ultraviolet table"),
             Self::NotConverged(name) => write!(formatter, "{name} did not converge"),
