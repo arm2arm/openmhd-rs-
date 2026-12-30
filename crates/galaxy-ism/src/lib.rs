@@ -13,6 +13,7 @@
 pub mod closure;
 pub mod constants;
 pub mod cooling;
+pub mod cooling_table;
 pub mod ionization;
 pub mod metals;
 pub mod photo;
