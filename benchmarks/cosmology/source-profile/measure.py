@@ -76,7 +76,7 @@ def files(key, r, *, folder=RECORDS, source="2e17f6fb4", group="rp302e17f6fb", t
     return data
 
 
-def profile(key, out):
+def profile(key, out, *, all_phases=False):
     if key == "plain3":
         require("MPI_PHASE" not in out and "MPI_PEAK" not in out, "unexpected profiling")
         return {}
@@ -108,15 +108,18 @@ def profile(key, out):
         compare["load checkpoint"] = 1
     else:
         require("load checkpoint" not in phases, "unexpected reader")
+    require(compare.keys() <= phases.keys(), key + " required phases")
     table = {}
-    for label, reps in compare.items():
-        rows = phases[label]
+    for label, rows in phases.items():
+        reps = compare.get(label, rows.get(0, {}).get("invocations"))
         require(set(rows) == expected and all(v["invocations"] == reps for v in rows.values()),
                 key + " " + label + " missing phases")
         def column(field):
             return [r[field] for r in rows.values()]
         sent, received = sum(column("sent")), sum(column("received"))
         require(sent == received, key + " " + label + " unbalanced payload")
+        if not all_phases and label not in compare:
+            continue
         table[label] = dict(invocations=reps, sent_bytes=sent * 8, max_sent_bytes=max(column("sent")) * 8,
                             reduction_input_bytes=sum(column("reduced")) * 8,
                             max_ns=max(column("ns")), min_ns=min(column("ns")),
