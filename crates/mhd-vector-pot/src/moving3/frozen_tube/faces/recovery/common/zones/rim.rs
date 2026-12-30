@@ -1,6 +1,7 @@
 //! Two matched windows, comparing a reset and carried Local-on-rim state.
 //! See benchmarks/m2/inclined-tube/recovery/rim-history/PROTOCOL.md.
 use super::*;
+mod coupled;
 
 struct Selection {
     cells: Vec<usize>,
