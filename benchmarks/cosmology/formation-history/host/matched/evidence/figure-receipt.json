@@ -1,0 +1,40 @@
+{
+  "jobs": {
+    "figure": {
+      "args": [
+        "timeout",
+        "900",
+        "python3",
+        "-B",
+        "plot.py",
+        "050c53353fabd8c56df7cb17cfc9d616061257dd1d5e8b2c2142f0e2625f80cb"
+      ],
+      "command_sha256": "7cbfe9e677b07bc13e626602485425ccd0e2605df86d0f7934a8e729cfb121da",
+      "cpu": 1,
+      "end": "Wed Dec 30 07:33:54 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "comparison.json": "050c53353fabd8c56df7cb17cfc9d616061257dd1d5e8b2c2142f0e2625f80cb",
+        "end-32.json": "9c4c4dff59fea3fe707d0b46974daac942bb9333d2e1a12d3f356476859e9f4e",
+        "end-64.json": "6f203ce119560721a6c45f32c4cba813d5e205aafc03604b9e652f85aa0e8010",
+        "plot.py": "aeb24af06ff172578aca207b92d941d630c7461e2bdd4fed46a024954ca5bead",
+        "start-32.json": "b87eeadc3676454ede0d6e08139eae6b54a20bbd0423c30ca2373af729b92b7f",
+        "start-64.json": "30ea30cd3068777e018a5339c985131d9848931b50df7cd3dbea721f6e6ee5df"
+      },
+      "memory": "2Gi",
+      "name": "om26-c3m3078b00f5df46dfa-figure.1",
+      "output_sha256": "b15af135a3e658d8848733936d78dc2f74ac37acf74d82d799fbfad7e10dc10e",
+      "progress": "{\"matplotlib\": \"3.8.0\", \"output\": \"40e1f4e59981616a0d41d15d7c3bc56522959b19e31da12184b4e3299f77d123\"}\n",
+      "receipt": "Wed Dec 30 07:33:53 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\naeb24af06ff172578aca207b92d941d630c7461e2bdd4fed46a024954ca5bead  plot.py\n050c53353fabd8c56df7cb17cfc9d616061257dd1d5e8b2c2142f0e2625f80cb  comparison.json\n9c4c4dff59fea3fe707d0b46974daac942bb9333d2e1a12d3f356476859e9f4e  end-32.json\n6f203ce119560721a6c45f32c4cba813d5e205aafc03604b9e652f85aa0e8010  end-64.json\nb87eeadc3676454ede0d6e08139eae6b54a20bbd0423c30ca2373af729b92b7f  start-32.json\n30ea30cd3068777e018a5339c985131d9848931b50df7cd3dbea721f6e6ee5df  start-64.json\nWed Dec 30 07:33:54 PM UTC 2026\nstatus 0\nb15af135a3e658d8848733936d78dc2f74ac37acf74d82d799fbfad7e10dc10e  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "start": "Wed Dec 30 07:33:53 PM UTC 2026",
+      "threads": 1
+    }
+  },
+  "source": "46dfa20bc7d071d70fd7b7f429544c793d318621"
+}
