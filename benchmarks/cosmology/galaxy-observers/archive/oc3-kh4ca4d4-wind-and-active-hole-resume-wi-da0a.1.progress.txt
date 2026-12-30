@@ -1,0 +1,9 @@
+
+running 1 test
+test wind_and_active_hole_resume_with_identical_growth_and_forces ... a 0.0101 local stars 7.018153553785828 mass 0.002 accreted 0 heat 0
+a 0.010100999999999999 local stars 7.0881831803407715 mass 0.0020001159463029685 accreted 0.00000011594630296860665 heat 52.10367012421164
+a 0.010102 local stars 7.158198911232725 mass 0.0020002319050674926 accreted 0.00000011595876452405197 heat 52.10927006795743
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.28s
+
