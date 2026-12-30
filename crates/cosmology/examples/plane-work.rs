@@ -226,10 +226,7 @@ impl Sheet {
             velocity[j] += d * pressure / self.mass[j];
             heat.push(s.heat[i] - pressure * dh);
         }
-        let gas_rhs = self
-            .inertia
-            .as_ref()
-            .map(|m| m.apply(&s.v, &mut velocity));
+        let gas_rhs = self.inertia.as_ref().map(|m| m.apply(&s.v, &mut velocity));
         Path {
             x,
             gas_rhs,
