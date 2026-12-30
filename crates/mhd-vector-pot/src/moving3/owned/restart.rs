@@ -174,3 +174,114 @@ impl OwnedWave3 {
         })
     }
 }
+
+impl OwnedWave3 {
+    /// Explicit full-output bridge for the native writer and diagnostic
+    /// control. Never called by advance or resume. Rebuild the reference
+    /// witness independently and check the stored owner rates against it.
+    pub fn reference_for_output(&self) -> Result<PeriodicMhd3> {
+        let p = peers::current().ok_or("wave output outside peer scope")?;
+        let (_, cut) = self.diagnostic_cut(&p)?;
+        let descriptor = self.restart();
+        let signature = descriptor.stamp();
+        let layout = PeerLayout::new(p.clone());
+        layout.agree(&signature)?;
+        let mut w = Encoder::new();
+        w.bytes(&signature);
+        w.usize(p.rank());
+        for (k, i) in self.rows().enumerate() {
+            wire::put_id(&mut w, cut.id(i));
+            let s = self.cells()[k];
+            w.floats(&s.conserved);
+            w.floats(&s.potential);
+            w.float(s.phi);
+            if let Some(h) = &self.accepted.earlier {
+                for parts in &h.0 {
+                    for part in parts.iter() {
+                        w.floats(&part[k]);
+                    }
+                }
+            }
+        }
+        let packet = seal(ROW + 1, &w.finish());
+        let packets = cut.vote(
+            layout
+                .packets(&(0..p.size()).collect::<Vec<_>>(), |_| Ok(packet.clone()))
+                .map_err(Into::into),
+        )?;
+        let parse = || -> Result<_> {
+            let mut state = Vec::with_capacity(cut.cells.len());
+            let mut history: Vec<projection::Parts> = (0..descriptor.depth.unwrap_or(0))
+                .map(|_| std::array::from_fn(|_| Vec::with_capacity(cut.cells.len())))
+                .collect();
+            for (r, packet) in packets.iter().enumerate() {
+                let mut d = Decoder::new(unseal(packet, ROW + 1)?);
+                if d.bytes()? != signature || d.usize()? != r {
+                    return Err("stale wave output".into());
+                }
+                for i in self.bounds[r]..self.bounds[r + 1] {
+                    wire::check_id(&mut d, cut.id(i))?;
+                    state.push(CellState3 {
+                        conserved: d.floats()?,
+                        potential: d.floats()?,
+                        phi: d.float()?,
+                    });
+                    for part in history.iter_mut().flatten() {
+                        part.push(d.floats()?);
+                    }
+                }
+                d.finish()?;
+            }
+            if state.len() != cut.cells.len() {
+                return Err("missing wave output".into());
+            }
+            Ok((state, history))
+        };
+        let (state, history) = cut.vote(parse())?;
+        drop(packets);
+        let saved = Continuation {
+            time: self.time(),
+            origin: self.origin(),
+            gauge_offset: self.gauge_offset(),
+            initial_totals: self.path.initial,
+            injected_energy: 0.,
+        };
+        let sites: Vec<_> = cut.cells.iter().map(|c| c.generator).collect();
+        let mut full = PeriodicMhd3::assemble_catalog(
+            self.path.base.domain(),
+            &sites,
+            (self.path.velocity.clone(), None),
+            self.path.model,
+            METHODS,
+            Some(saved),
+            |epoch| {
+                let field = epoch.magnetic_field(
+                    self.path.model.mean_field,
+                    state.iter().map(|s| s.potential),
+                )?;
+                Ok((state, field))
+            },
+        )?;
+        full.earlier = descriptor
+            .depth
+            .map(|_| projection::Earlier(history.into_iter().map(Arc::new).collect()));
+        let a = &self.accepted.rates;
+        let b = &full.staged;
+        let match_rows = self.rows().enumerate().all(|(k, i)| {
+            self.field()[k].map(f64::to_bits) == full.field()[i].map(f64::to_bits)
+                && a.raw[k].map(f64::to_bits) == b.raw[i].map(f64::to_bits)
+                && a.chi[k].to_bits() == b.chi[i].to_bits()
+                && a.defect[k].map(f64::to_bits) == b.defect[i].map(f64::to_bits)
+        });
+        let match_faces = a.face_flux.iter().all(|(key, f)| {
+            b.face_flux
+                .get(key)
+                .is_some_and(|r| f.map(f64::to_bits) == r.map(f64::to_bits))
+        });
+        cut.vote(
+            (match_rows && match_faces && a.limit.to_bits() == b.timestep_limit.to_bits())
+                .then_some(full)
+                .ok_or_else(|| "owned output differs from rebuilt witness".into()),
+        )
+    }
+}

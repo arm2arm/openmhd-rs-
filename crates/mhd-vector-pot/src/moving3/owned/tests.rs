@@ -330,10 +330,13 @@ fn sampled_stages_retry_and_restart_on_new_planes() {
             let mut local = restart.resume(11, rows)?;
             let step = local.advance(12, |_, _| Ok(()))?.unwrap();
             let div = local.divergences(local.field())?;
-            Ok((local, step, div))
+            let bytes = local.reference_for_output()?.checkpoint_bytes(b"557")?;
+            Ok((local, step, div, bytes))
         });
+        let expected = full.state().checkpoint_bytes(b"557").unwrap();
         for part in results {
-            let (local, step, div) = part.unwrap();
+            let (local, step, div, bytes) = part.unwrap();
+            assert!(bytes == expected, "native output differs after migration");
             compare(&local, &step, &div, full.state(), &second);
         }
     }
