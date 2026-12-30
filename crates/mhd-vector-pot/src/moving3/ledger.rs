@@ -212,6 +212,26 @@ impl HeunFaceLedger3 {
         })
     }
 
+    /// The synchronized owner has only the union incident on its cells.
+    /// Keep the native exposure and roundoff accounting on these rows.
+    pub(super) fn incident(
+        epochs: [GeometryEpoch3; 2],
+        faces: BTreeMap<FaceKey3, HeunFaceExchange3>,
+        clock: moving_mesh::three_d::kinetic::clock::DyadicClock3,
+        interval: moving_mesh::three_d::kinetic::clock::HeunInterval3,
+        parent: GeometryEpoch3,
+    ) -> Result<Self> {
+        Self {
+            start: interval.begin.time_arg,
+            end: interval.end.time_arg,
+            dt: interval.step_arg,
+            epochs,
+            event: None,
+            faces,
+        }
+        .on_clock(clock, interval, parent)
+    }
+
     pub fn interval(&self) -> [f64; 2] {
         [self.start, self.end]
     }

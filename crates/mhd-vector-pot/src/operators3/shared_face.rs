@@ -371,6 +371,15 @@ impl SharedFaceCurl3 {
         slots: &[usize],
         rows: &[Vec3],
     ) -> Result<Vec<Vec3>, FitError3> {
+        self.incident_samples(ids, |p| slots.get(p).and_then(|&k| rows.get(k)).copied())
+    }
+
+    /// The same face evaluation on a sparse owner/ghost field.
+    pub(crate) fn incident_samples(
+        &self,
+        ids: &[usize],
+        sample: impl Fn(usize) -> Option<Vec3>,
+    ) -> Result<Vec<Vec3>, FitError3> {
         let mut jets = BTreeMap::new();
         let mut out = Vec::with_capacity(ids.len());
         for &i in ids {
@@ -383,15 +392,10 @@ impl SharedFaceCurl3 {
                 }
                 for end in [f.left, r] {
                     if let std::collections::btree_map::Entry::Vacant(slot) = jets.entry(end) {
-                        if self
-                            .fit(end)?
-                            .owners
-                            .iter()
-                            .any(|&p| slots.get(p).is_none_or(|&k| k >= rows.len()))
-                        {
+                        if self.fit(end)?.owners.iter().any(|&p| sample(p).is_none()) {
                             return Err(FitError3::InvalidSample);
                         }
-                        slot.insert(self.jet(end, |p| rows[slots[p]])?);
+                        slot.insert(self.jet(end, |p| sample(p).expect("checked curl sample"))?);
                     }
                 }
                 let flux = cross(
