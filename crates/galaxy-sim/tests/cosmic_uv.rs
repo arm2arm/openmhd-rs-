@@ -28,8 +28,14 @@ fn knots_midpoints_and_pre_history() {
     assert_eq!(sample(&uv, 0.1), [0.; 6]);
     let base = [1e-13, 6e-14, 2e-15, 4e-25, 5e-25, 4e-26];
     for (q, factor) in [
-        (0., 0.1), (0.125, 0.1_f64.sqrt()), (0.25, 1.), (0.375, 2.),
-        (0.5, 4.), (0.625, 2.), (0.75, 1.), (0.875, 1e-5_f64.sqrt()),
+        (0., 0.1),
+        (0.125, 0.1_f64.sqrt()),
+        (0.25, 1.),
+        (0.375, 2.),
+        (0.5, 4.),
+        (0.625, 2.),
+        (0.75, 1.),
+        (0.875, 1e-5_f64.sqrt()),
     ] {
         for (rate, b) in sample(&uv, libm::exp10(q).recip()).into_iter().zip(base) {
             assert!((rate / (b * factor) - 1.).abs() < 5e-14);
@@ -78,7 +84,10 @@ fn malformed_inputs_are_rejected() {
         assert!(UvTable::synthetic(bytes, 2, 1.).is_err());
     }
     let uv = Background::synthetic(0.05).unwrap();
-    assert_ne!(uv.identity(), Background::synthetic(0.025).unwrap().identity());
+    assert_ne!(
+        uv.identity(),
+        Background::synthetic(0.025).unwrap().identity()
+    );
     assert_eq!(Background::zero().identity(), [0; 32]);
     assert!(Background::zero().receipt().is_none());
     for x in [0., -1., f64::NAN, f64::INFINITY, 1.1] {
@@ -94,11 +103,11 @@ fn malformed_inputs_are_rejected() {
 fn lattice(a: f64) -> Universe {
     let bg = FlatLambdaCdm::new(100., 0.3, 43.018_708_368_144_7).unwrap();
     let rho = bg.mean_density_today();
-    let xyz = |i: usize, delta: f64| {
-        [i % 4, i / 4 % 4, i / 16].map(|j| (j as f64 + delta) / 4.)
-    };
+    let xyz = |i: usize, delta: f64| [i % 4, i / 4 % 4, i / 16].map(|j| (j as f64 + delta) / 4.);
     let gas = Gas::new(
-        Domain::cube(1.0, true), GAMMA, Motion::Flow,
+        Domain::cube(1.0, true),
+        GAMMA,
+        Motion::Flow,
         (0..64).map(|i| xyz(i, 0.25)).collect(),
         |_| Primitive {
             density: 0.16 * rho,
@@ -106,15 +115,24 @@ fn lattice(a: f64) -> Universe {
             pressure: (GAMMA - 1.) * 0.16 * rho * a.powi(2) * neutral_energy(2000.) / 1e6,
             tracers: [0.; 4],
         },
-    ).unwrap();
-    let dark = (0..64).map(|i| Dark {
-        position: xyz(i, 0.75),
-        velocity: [0.; 3],
-        mass: 0.84 * rho / 64.,
-    }).collect();
+    )
+    .unwrap();
+    let dark = (0..64)
+        .map(|i| Dark {
+            position: xyz(i, 0.75),
+            velocity: [0.; 3],
+            mass: 0.84 * rho / 64.,
+        })
+        .collect();
     let accuracy = Accuracy {
-        mesh: 32, softening: 0.01, opening: 0.3, longest: 0.02,
-        fall: 0.01, courant: 0.3, gas_steps: 4, cool: 100.,
+        mesh: 32,
+        softening: 0.01,
+        opening: 0.3,
+        longest: 0.02,
+        fall: 0.01,
+        courant: 0.3,
+        gas_steps: 4,
+        cool: 100.,
     };
     Universe::new(bg, accuracy, a, gas, dark).unwrap()
 }
@@ -123,7 +141,8 @@ fn lattice(a: f64) -> Universe {
 fn onset_stops_particle_clock_before_heat() {
     let mut uv = lattice(0.09999);
     let mut zero = lattice(0.09999);
-    uv.enable_stars_with_radiation(CONFIG, Background::synthetic(0.005).unwrap()).unwrap();
+    uv.enable_stars_with_radiation(CONFIG, Background::synthetic(0.005).unwrap())
+        .unwrap();
     zero.enable_stars(CONFIG).unwrap();
     uv.step_particle_blocks(0.102, 0.001, 8).unwrap();
     zero.step_particle_blocks(0.1, 0.001, 8).unwrap();
@@ -142,7 +161,10 @@ fn thermal_response_and_serial_restart() {
     let uv = Background::synthetic(0.05).unwrap();
     zero.enable_stars(CONFIG).unwrap();
     lit.enable_stars_with_radiation(CONFIG, uv.clone()).unwrap();
-    assert_eq!(zero.sources().unwrap().threshold(), lit.sources().unwrap().threshold());
+    assert_eq!(
+        zero.sources().unwrap().threshold(),
+        lit.sources().unwrap().threshold()
+    );
     for run in [&mut zero, &mut lit] {
         run.step(0.20001).unwrap();
         assert_eq!(run.a, 0.20001);
@@ -156,9 +178,9 @@ fn thermal_response_and_serial_restart() {
     assert_eq!(bytes[..8], Universe::RADIATION_MAGIC);
     assert_eq!(bytes[8..40], uv.identity());
     let (bg, ac) = (lit.background, lit.accuracy);
-    let restore = |data: &[u8], history| Universe::from_source_checkpoint_with_radiation(
-        data, bg, ac, CONFIG, None, history,
-    );
+    let restore = |data: &[u8], history| {
+        Universe::from_source_checkpoint_with_radiation(data, bg, ac, CONFIG, None, history)
+    };
     assert!(Universe::from_stellar_checkpoint(&bytes, bg, ac, CONFIG).is_err());
     assert!(restore(&bytes, Background::synthetic(0.025).unwrap()).is_err());
     assert!(restore(&legacy, uv.clone()).is_err());
@@ -168,5 +190,8 @@ fn thermal_response_and_serial_restart() {
     for run in [&mut lit, &mut next] {
         run.step(0.20002).unwrap();
     }
-    assert_eq!(lit.stellar_checkpoint().unwrap(), next.stellar_checkpoint().unwrap());
+    assert_eq!(
+        lit.stellar_checkpoint().unwrap(),
+        next.stellar_checkpoint().unwrap()
+    );
 }

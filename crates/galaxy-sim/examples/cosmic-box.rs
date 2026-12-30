@@ -56,7 +56,8 @@ mod options;
 use cosmology::FlatLambdaCdm;
 use galaxy_sim::{
     cosmic::{
-        Accuracy, Background, Before, Dark, FAINT, GAMMA, GravityClock, K08Config, StarConfig, Universe, WEIGHED,
+        Accuracy, Background, Before, Dark, FAINT, GAMMA, GravityClock, K08Config, StarConfig,
+        Universe, WEIGHED,
     },
     gas::{Conserved, Gas, Motion, Primitive, TRACERS, bounds, conserved},
     vector::{Vec3, add, scale, shift, sub},
@@ -445,7 +446,7 @@ fn bind_uv(folder: &Path, receipt: Option<&str>, resumed: bool) -> Result<()> {
     let path = folder.join("radiation.txt");
     if resumed {
         match receipt {
-            Some(expected) if fs::read_to_string(path)? == format!("{expected}\n") => Ok(()),
+            Some(expected) if fs::read_to_string(&path)? == format!("{expected}\n") => Ok(()),
             None if !path.try_exists()? => Ok(()),
             _ => Err("radiation receipt mismatch".into()),
         }
@@ -513,7 +514,9 @@ fn load(path: &Path, motion: Motion) -> Result<([f64; HEAD], Gas, Vec<Dark>)> {
             | Universe::PARTICLE_BLOCK_MAGIC
             | Universe::DIVIDED_WIND_MAGIC
     ) {
-        return Err("stellar checkpoint requires its original radiation and source settings".into());
+        return Err(
+            "stellar checkpoint requires its original radiation and source settings".into(),
+        );
     }
     let (cells, particles) = (head[4] as usize, head[5] as usize);
     let shared = peers::current().filter(|peers| peers.size() > 1);
@@ -845,7 +848,10 @@ pub fn run(args: &[String]) -> Result<()> {
             gravity = Some(block_clock(eta, maximum)?).into();
             None
         }
-        ("stars-zero-uv" | "stars-test-uv" | "stars-fg20" | "stars-fg20-dark", [h, target, seed, flags @ ..]) => {
+        (
+            "stars-zero-uv" | "stars-test-uv" | "stars-fg20" | "stars-fg20-dark",
+            [h, target, seed, flags @ ..],
+        ) => {
             let mut flags = flags.to_vec();
             radiation = collectively(select_uv(kind, &mut flags))?;
             if !peers::alike(&radiation.identity().map(f64::from)) {

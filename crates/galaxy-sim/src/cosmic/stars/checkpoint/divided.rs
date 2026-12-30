@@ -1,8 +1,8 @@
 //! Synchronized, rank-owned stellar source checkpoint. No process assembles
 //! a global particle or mesh table. Only metadata and one K08 orbit are common.
 use super::{
-    Accuracy, BAD, Background, Conserved, CosmicError as Error, Dark, Domain, FlatLambdaCdm, GAMMA, Gas, Input,
-    K08Config, Motion, Output, Star, StarConfig, StellarSources, Universe, header,
+    Accuracy, BAD, Background, Conserved, CosmicError as Error, Dark, Domain, FlatLambdaCdm, GAMMA,
+    Gas, Input, K08Config, Motion, Output, Star, StarConfig, StellarSources, Universe, header,
 };
 use crate::{cosmic::GravityClock, gas::bounds};
 use mhd_parallel::peers::{self, Peers, current, profile::phase, range};
@@ -80,8 +80,16 @@ impl Settings<'_> {
             return Err(BAD);
         }
         out.put(&[eta, f64::from(depth)]);
-        out.0
-            .extend(header(self.background, self.accuracy, self.config, self.k08, self.radiation)?.0);
+        out.0.extend(
+            header(
+                self.background,
+                self.accuracy,
+                self.config,
+                self.k08,
+                self.radiation,
+            )?
+            .0,
+        );
         Ok(out)
     }
 }
@@ -236,7 +244,12 @@ impl State {
         let steps = input.number()?;
         let repeated = input.number()?;
         // Never allocate the global gas count on a reader.
-        let mut sources = Box::new(StellarSources::local(settings.config, start, 0, settings.radiation.clone())?);
+        let mut sources = Box::new(StellarSources::local(
+            settings.config,
+            start,
+            0,
+            settings.radiation.clone(),
+        )?);
         sources.divided_stars = Some(stars);
         sources.last = input.budget()?;
         sources.total = input.budget()?;
@@ -472,7 +485,13 @@ impl Universe {
         clock: GravityClock,
     ) -> Result<Self, Error> {
         Self::from_divided_checkpoint_with_radiation(
-            path, background, accuracy, config, k08, clock, Background::zero(),
+            path,
+            background,
+            accuracy,
+            config,
+            k08,
+            clock,
+            Background::zero(),
         )
     }
 

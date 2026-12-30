@@ -383,7 +383,12 @@ impl Universe {
         k08: Option<K08Config>,
     ) -> Result<Self, CosmicError> {
         Self::from_source_checkpoint_with_radiation(
-            bytes, background, accuracy, config, k08, Background::zero(),
+            bytes,
+            background,
+            accuracy,
+            config,
+            k08,
+            Background::zero(),
         )
     }
 

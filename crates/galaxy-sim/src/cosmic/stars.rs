@@ -200,7 +200,12 @@ impl StellarSources {
         &self.radiation
     }
 
-    fn new(config: StarConfig, a: f64, cells: usize, radiation: Background) -> Result<Self, CosmicError> {
+    fn new(
+        config: StarConfig,
+        a: f64,
+        cells: usize,
+        radiation: Background,
+    ) -> Result<Self, CosmicError> {
         single_process()?;
         if cells == 0 {
             return Err(CosmicError::Setup(
@@ -211,7 +216,12 @@ impl StellarSources {
     }
 
     // Some ranks can own no cells, even when the box contains gas.
-    fn local(config: StarConfig, a: f64, cells: usize, radiation: Background) -> Result<Self, CosmicError> {
+    fn local(
+        config: StarConfig,
+        a: f64,
+        cells: usize,
+        radiation: Background,
+    ) -> Result<Self, CosmicError> {
         if !(a > 0.0 && a <= 1.0) {
             return Err(CosmicError::Setup(
                 "star formation needs gas and 0 < a <= 1",
@@ -230,7 +240,9 @@ impl StellarSources {
             Some(w) => w.thermal(Self::original()).map_err(CosmicError::Wind)?,
             None => Self::original(),
         };
-        radiation.rates_at(a).map_err(|_| CosmicError::Setup("invalid starting UV epoch"))?;
+        radiation
+            .rates_at(a)
+            .map_err(|_| CosmicError::Setup("invalid starting UV epoch"))?;
         // Keep the original ionized G3 threshold fixed between matched runs.
         let calibration = Primordial::new(PhotoRates::ZERO, 0.0)
             .map_err(|_| CosmicError::Setup("invalid calibration background"))?;
@@ -337,8 +349,11 @@ impl Universe {
                 "star formation needs an advancing step through a <= 1",
             ));
         }
-        let end = self.sources().expect("enabled stellar sources")
-            .radiation.limit(self.a, end)
+        let end = self
+            .sources()
+            .expect("enabled stellar sources")
+            .radiation
+            .limit(self.a, end)
             .map_err(|_| CosmicError::Setup("invalid UV interval"))?;
         let old = &self.gas;
         let mut gas = if self.divided.is_some() {
@@ -394,7 +409,9 @@ impl Universe {
         let a = self.a;
         let seconds = physical_interval(self.background, start_a, a)? * config.seconds();
         let start = sources.total.seconds;
-        let rates = sources.radiation.rates_at(a)
+        let rates = sources
+            .radiation
+            .rates_at(a)
             .map_err(|_| CosmicError::Setup("invalid UV epoch"))?;
         let cooling = Primordial::new(rates, a.recip() - 1.0)
             .map_err(|_| CosmicError::Setup("invalid radiation epoch"))?
