@@ -7,6 +7,7 @@ mod distributed;
 mod domain;
 mod mesh;
 mod periodic_reference;
+mod plane_gravity;
 mod split;
 
 pub use background::FlatLambdaCdm;
@@ -22,6 +23,7 @@ pub use mesh::{
 };
 pub use mhd_core::Vec3;
 pub use periodic_reference::periodic_point_pair;
+pub use plane_gravity::{PlaneField, PlaneGravity, periodic_plane_gravity};
 pub use split::tree::{
     Matter, Multipole, OwnPull, Pull, ShortForces, isolated_own_pull, isolated_pull,
     isolated_share, isolated_share_with_lanes,
