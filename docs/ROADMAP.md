@@ -725,7 +725,13 @@ At N = 32 and t = 1/16, λ = 8 retained 98.370% inside the printed
 stroke, while its axial ratio fell 87% below the printed estimate.
 The [increment comparison](../benchmarks/m2/inclined-tube/weights/passes/README.md)
 also found a strong dependence of the second increment's effect on
-the weight. Agreement with Figure 15 remains open.
+the weight. A [paired face comparison](../benchmarks/m2/inclined-tube/face-replay/README.md)
+at N = 16 retained 97.645% after one crossing when Compact sampled
+Drift's magnetic field, and 76.497% when it sampled its own curl on
+the same gas history. Evolving the gas with Compact changed that
+fraction by less than 9 × 10⁻⁸. At N = 32 and t = 1/16 Compact's
+energy entered the printed stroke while its axial ratio was 78%
+high. Agreement with Figure 15 remains open.
 
 The [gas-driven blast](../benchmarks/m2/c03/live-blast/RESULTS.md)
 passed all six runs through t = 0.02, including boosts and exact
