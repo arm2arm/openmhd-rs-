@@ -331,7 +331,24 @@ fn moving() {
     evolve(Some(&name), Some(1), Some(Observer::audit_motion));
 }
 
+#[test]
+#[ignore = "one feedback trajectory through two spacings on the quiet mesh"]
+fn two_spacings() {
+    let model = std::env::var("TRACKER").unwrap();
+    assert!(matches!(model.as_str(), "live-area" | "live-margin"));
+    trajectory(Some(&model), None, None, true);
+}
+
 fn evolve(observer: Option<&str>, refinement: Option<u32>, audit: Option<fn(&Observer)>) {
+    trajectory(observer, refinement, audit, false);
+}
+
+fn trajectory(
+    observer: Option<&str>,
+    refinement: Option<u32>,
+    audit: Option<fn(&Observer)>,
+    feedback: bool,
+) {
     let exchange = observer.is_some_and(|mode| !mode.starts_with("live-"));
     let seed: u64 = std::env::var("TILE").unwrap().parse().unwrap();
     let mesh = std::env::var("STARTUP").unwrap();
@@ -352,6 +369,13 @@ fn evolve(observer: Option<&str>, refinement: Option<u32>, audit: Option<fn(&Obs
     hashes(&s, "INPUT");
     let initial = s.gas.total();
     let capture = Observer::begin(observer.unwrap_or(&mode), jump);
+    if feedback {
+        assert_eq!((mode.as_str(), mesh.as_str()), ("original", "quiet"));
+        assert_eq!((s.settings.courant, s.settings.gas_steps), (0.3, 4));
+        assert_eq!(s.gas.floor, [0.; 2]);
+        assert_eq!(s.gas.faint, 0.);
+        capture.interval(true);
+    }
     if let Some(factor) = refinement {
         assert_eq!((mode.as_str(), mesh.as_str()), ("original", "quiet"));
         refine(&mut s, factor);
@@ -367,9 +391,24 @@ fn evolve(observer: Option<&str>, refinement: Option<u32>, audit: Option<fn(&Obs
     while s.time < target {
         previous = s.time;
         s.step(0.6).unwrap();
+        if feedback {
+            assert_eq!(s.gas.added, 0.);
+            assert_eq!(s.ledger.repeated, 0);
+            let q = s.gas.total();
+            let mass = q.mass / initial.mass - 1.;
+            let impulse = norm(sub(q.momentum, initial.momentum)) / initial.mass;
+            let energy = (q.energy + q.tracers[OWED]) / initial.energy - 1.;
+            assert!(mass.abs() <= 1e-10 && impulse <= 1e-10 && energy.abs() <= 1e-10);
+            hashes(&s, "OUTER");
+            println!("DRIFT {mass:.16e} {impulse:.16e} {energy:.16e}");
+        }
         for i in 0..s.gas.len() {
             let q = s.gas.primitive(i);
             assert!(q.density > 0. && q.pressure > 0.);
+            if feedback {
+                assert!(q.density.is_finite() && q.pressure.is_finite());
+                assert!(q.tracers.iter().all(|v| *v == 0.));
+            }
             minima[0] = minima[0].min(q.density);
             minima[1] = minima[1].min(q.pressure);
         }
