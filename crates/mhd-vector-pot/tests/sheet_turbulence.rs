@@ -158,3 +158,49 @@ fn a_finer_grid_takes_over_the_gas() {
     fine.step_trace_contact_with_limits(1.0 / 384.0, &mut [None; 3])
         .unwrap();
 }
+
+#[test]
+fn a_finer_grid_takes_over_the_field() {
+    let mut sim = stirred(None);
+    for _ in 0..128 {
+        sim.step_trace_contact_with_limits(1.0 / 192.0, &mut [None; 3])
+            .unwrap();
+    }
+    // The columns of the lattice do not line up now: each is 5/3 cells past the last.
+    let k = TAU / 6.0;
+    let wave = |x: f64, y: f64| (k * (x + y)).sin() + 0.5 * (k * (2.0 * x - y)).cos();
+    sim.add_field([0.0, 0.3, 0.0], |[x, y, _]| {
+        [0.0, 0.0, 0.4 / k * wave(x, y)]
+    })
+    .unwrap();
+    let error = |sim: &ShearingBox| {
+        let gas = sim.primitives().unwrap();
+        let sum: f64 = (0..gas.len())
+            .map(|i| {
+                let [x, y, _] = sim.mesh().position(i);
+                let (a, b) = (k * (x + y), k * (2.0 * x - y));
+                let expected = [
+                    0.4 * (a.cos() + 0.5 * b.sin()),
+                    0.3 - 0.4 * (a.cos() - b.sin()),
+                ];
+                let [bx, by, _] = gas[i].magnetic;
+                (bx - expected[0]).powi(2) + (by - expected[1]).powi(2)
+            })
+            .sum();
+        (sum / gas.len() as f64).sqrt()
+    };
+    let mut fine = sim.finer().unwrap();
+    let errors = [&sim, &fine].map(error);
+    println!("{errors:?}");
+    assert!(errors[1] < 0.3 * errors[0] && errors[1] < 0.004);
+    let heat = |sim: &ShearingBox| {
+        let gas = sim.primitives().unwrap();
+        gas.iter().map(|q| q.pressure).sum::<f64>() / gas.len() as f64
+    };
+    assert!((heat(&sim) - heat(&fine)).abs() < 1e-12);
+    for _ in 0..8 {
+        fine.step_trace_contact_with_limits(1.0 / 384.0, &mut [None; 3])
+            .unwrap();
+    }
+    fine.diagnostics().unwrap();
+}
