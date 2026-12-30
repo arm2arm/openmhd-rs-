@@ -1,0 +1,422 @@
+{
+  "coarse": {
+    "args": [
+      "python3",
+      "-B",
+      "spatial.py"
+    ],
+    "command_sha256": "a3717f2be96da15f22c0e2fdb6caa617248aa1b8bd48a58f9d3711e6133de3b8",
+    "cpu": 1,
+    "end": "Wed Dec 30 10:11:36 AM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "anchors.json": "816610461a03a107e7551ff1983edf97acd8c98bc4d73ba0eba2e9d7d6049cad",
+      "ordered.bin": "95af010a25382efe95fcd7fcc0a6abb0a022c137e02c0614c5e1a82e51f95ea9",
+      "spatial.py": "3ef8303f926e1fad3ce08b3fc74c63c9f5c2db0a5d7718d71a79185f8555175b"
+    },
+    "memory": "2Gi",
+    "name": "om26-obj66f18eeab89coarse-spheres.1",
+    "output_sha256": "fa7c7391d2a33d7e6fe88f7845e5f17745d49a041b2589c0d4f44539bfeb471e",
+    "receipt": "Wed Dec 30 10:11:36 AM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n95af010a25382efe95fcd7fcc0a6abb0a022c137e02c0614c5e1a82e51f95ea9  ordered.bin\n816610461a03a107e7551ff1983edf97acd8c98bc4d73ba0eba2e9d7d6049cad  anchors.json\n3ef8303f926e1fad3ce08b3fc74c63c9f5c2db0a5d7718d71a79185f8555175b  spatial.py\nWed Dec 30 10:11:36 AM UTC 2026\nstatus 0\nfa7c7391d2a33d7e6fe88f7845e5f17745d49a041b2589c0d4f44539bfeb471e  progress\n",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "2147483648"
+    ],
+    "start": "Wed Dec 30 10:11:36 AM UTC 2026",
+    "threads": 1
+  },
+  "eps005-coarse": {
+    "args": [
+      "python3",
+      "-B",
+      "spatial.py"
+    ],
+    "command_sha256": "331f26d5dc55730ab7dd1e4c941c3e6636ff88ba00afe55b80ec87f880ceef86",
+    "cpu": 1,
+    "end": "Wed Dec 30 10:11:33 AM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "anchors.json": "816610461a03a107e7551ff1983edf97acd8c98bc4d73ba0eba2e9d7d6049cad",
+      "ordered.bin": "edf12565962d46c11947df03b23a941854e96ba16d616c6902d2e83ab99a0771",
+      "spatial.py": "3ef8303f926e1fad3ce08b3fc74c63c9f5c2db0a5d7718d71a79185f8555175b"
+    },
+    "memory": "2Gi",
+    "name": "om26-obj66f18eeab89eps005coarse-spheres.1",
+    "output_sha256": "bc343dc001af2fa385bae60b2da7e830e362847e97e9ea7003a5ac1d9accf629",
+    "receipt": "Wed Dec 30 10:11:33 AM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\nedf12565962d46c11947df03b23a941854e96ba16d616c6902d2e83ab99a0771  ordered.bin\n816610461a03a107e7551ff1983edf97acd8c98bc4d73ba0eba2e9d7d6049cad  anchors.json\n3ef8303f926e1fad3ce08b3fc74c63c9f5c2db0a5d7718d71a79185f8555175b  spatial.py\nWed Dec 30 10:11:33 AM UTC 2026\nstatus 0\nbc343dc001af2fa385bae60b2da7e830e362847e97e9ea7003a5ac1d9accf629  progress\n",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "2147483648"
+    ],
+    "start": "Wed Dec 30 10:11:33 AM UTC 2026",
+    "threads": 1
+  },
+  "eps005-fine": {
+    "args": [
+      "python3",
+      "-B",
+      "spatial.py"
+    ],
+    "command_sha256": "883b22391a126986bcfa25ea40cd1402dd95dccf0de2bf6f81ddc20d782d748c",
+    "cpu": 1,
+    "end": "Wed Dec 30 10:11:13 AM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "anchors.json": "816610461a03a107e7551ff1983edf97acd8c98bc4d73ba0eba2e9d7d6049cad",
+      "ordered.bin": "1f04eec277e0c45986eefd416e9a9780ebd0c962d54d37214fd0fb2fb6c0608d",
+      "spatial.py": "3ef8303f926e1fad3ce08b3fc74c63c9f5c2db0a5d7718d71a79185f8555175b"
+    },
+    "memory": "2Gi",
+    "name": "om26-obj66f18eeab89eps005fine-spheres.1",
+    "output_sha256": "24c7963aaef2e03902261587d2b58f80205b2324412f47fd4b59b5a2237b2f8a",
+    "receipt": "Wed Dec 30 10:11:12 AM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n1f04eec277e0c45986eefd416e9a9780ebd0c962d54d37214fd0fb2fb6c0608d  ordered.bin\n816610461a03a107e7551ff1983edf97acd8c98bc4d73ba0eba2e9d7d6049cad  anchors.json\n3ef8303f926e1fad3ce08b3fc74c63c9f5c2db0a5d7718d71a79185f8555175b  spatial.py\nWed Dec 30 10:11:13 AM UTC 2026\nstatus 0\n24c7963aaef2e03902261587d2b58f80205b2324412f47fd4b59b5a2237b2f8a  progress\n",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "2147483648"
+    ],
+    "start": "Wed Dec 30 10:11:12 AM UTC 2026",
+    "threads": 1
+  },
+  "eps005-joint": {
+    "args": [
+      "python3",
+      "-B",
+      "spatial.py"
+    ],
+    "command_sha256": "e631ecc95e6c7d642cf699b31132ac1601fcfac03ed3fe2d21dd4da281cde1bc",
+    "cpu": 1,
+    "end": "Wed Dec 30 10:12:48 AM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "anchors.json": "816610461a03a107e7551ff1983edf97acd8c98bc4d73ba0eba2e9d7d6049cad",
+      "ordered.bin": "10c877851e2f1cad206f21a80893d7a0b6c6132be6acd00130325095729b0679",
+      "spatial.py": "3ef8303f926e1fad3ce08b3fc74c63c9f5c2db0a5d7718d71a79185f8555175b"
+    },
+    "memory": "2Gi",
+    "name": "om26-obj66f18eeab89eps005joint-spheres.1",
+    "output_sha256": "514912944205026f4c0a0a916608ab4b942531b410ae85ad92d4d1056608d660",
+    "receipt": "Wed Dec 30 10:12:48 AM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n10c877851e2f1cad206f21a80893d7a0b6c6132be6acd00130325095729b0679  ordered.bin\n816610461a03a107e7551ff1983edf97acd8c98bc4d73ba0eba2e9d7d6049cad  anchors.json\n3ef8303f926e1fad3ce08b3fc74c63c9f5c2db0a5d7718d71a79185f8555175b  spatial.py\nWed Dec 30 10:12:48 AM UTC 2026\nstatus 0\n514912944205026f4c0a0a916608ab4b942531b410ae85ad92d4d1056608d660  progress\n",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "2147483648"
+    ],
+    "start": "Wed Dec 30 10:12:48 AM UTC 2026",
+    "threads": 1
+  },
+  "eps005-local": {
+    "args": [
+      "python3",
+      "-B",
+      "spatial.py"
+    ],
+    "command_sha256": "0272318094cd601c62409ed81be0f07265a5d240451eca454d9ced58cecbdb1a",
+    "cpu": 1,
+    "end": "Wed Dec 30 10:12:47 AM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "anchors.json": "816610461a03a107e7551ff1983edf97acd8c98bc4d73ba0eba2e9d7d6049cad",
+      "ordered.bin": "1e960f3f3d6df011d1eec85914b4b30c13bb4bb81bd80db431d8153a145f79b6",
+      "spatial.py": "3ef8303f926e1fad3ce08b3fc74c63c9f5c2db0a5d7718d71a79185f8555175b"
+    },
+    "memory": "2Gi",
+    "name": "om26-obj66f18eeab89eps005local-spheres.1",
+    "output_sha256": "0ecb66997f51cba7d5b1315bfbb8e6c6668695121695c48a428920205fe35f31",
+    "receipt": "Wed Dec 30 10:12:46 AM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n1e960f3f3d6df011d1eec85914b4b30c13bb4bb81bd80db431d8153a145f79b6  ordered.bin\n816610461a03a107e7551ff1983edf97acd8c98bc4d73ba0eba2e9d7d6049cad  anchors.json\n3ef8303f926e1fad3ce08b3fc74c63c9f5c2db0a5d7718d71a79185f8555175b  spatial.py\nWed Dec 30 10:12:47 AM UTC 2026\nstatus 0\n0ecb66997f51cba7d5b1315bfbb8e6c6668695121695c48a428920205fe35f31  progress\n",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "2147483648"
+    ],
+    "start": "Wed Dec 30 10:12:46 AM UTC 2026",
+    "threads": 1
+  },
+  "eps020-coarse": {
+    "args": [
+      "python3",
+      "-B",
+      "spatial.py"
+    ],
+    "command_sha256": "5d0f10ceb6a6953d7f1e3e3ddfdf2e24a0426fffd9e00419a5d441122f0041ca",
+    "cpu": 1,
+    "end": "Wed Dec 30 10:11:26 AM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "anchors.json": "816610461a03a107e7551ff1983edf97acd8c98bc4d73ba0eba2e9d7d6049cad",
+      "ordered.bin": "03f150ffa77c6df784fe56831de1a577d130bbf2cc67a8013b98a6077b98b5b8",
+      "spatial.py": "3ef8303f926e1fad3ce08b3fc74c63c9f5c2db0a5d7718d71a79185f8555175b"
+    },
+    "memory": "2Gi",
+    "name": "om26-obj66f18eeab89eps020coarse-spheres.1",
+    "output_sha256": "091eb19575a4a0a20cdea7f998c4f026dd4466f645082a48d3440587cca72264",
+    "receipt": "Wed Dec 30 10:11:26 AM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n03f150ffa77c6df784fe56831de1a577d130bbf2cc67a8013b98a6077b98b5b8  ordered.bin\n816610461a03a107e7551ff1983edf97acd8c98bc4d73ba0eba2e9d7d6049cad  anchors.json\n3ef8303f926e1fad3ce08b3fc74c63c9f5c2db0a5d7718d71a79185f8555175b  spatial.py\nWed Dec 30 10:11:26 AM UTC 2026\nstatus 0\n091eb19575a4a0a20cdea7f998c4f026dd4466f645082a48d3440587cca72264  progress\n",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "2147483648"
+    ],
+    "start": "Wed Dec 30 10:11:26 AM UTC 2026",
+    "threads": 1
+  },
+  "eps020-fine": {
+    "args": [
+      "python3",
+      "-B",
+      "spatial.py"
+    ],
+    "command_sha256": "707b23e6c855e264f39664ed29a3c0e90cd5191b25bf212ce932b32801687f93",
+    "cpu": 1,
+    "end": "Wed Dec 30 10:13:11 AM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "anchors.json": "816610461a03a107e7551ff1983edf97acd8c98bc4d73ba0eba2e9d7d6049cad",
+      "ordered.bin": "b3d4fb26c98bea9273c60fa8701287e2c5f5261258964870d08f90fc43e91a6b",
+      "spatial.py": "3ef8303f926e1fad3ce08b3fc74c63c9f5c2db0a5d7718d71a79185f8555175b"
+    },
+    "memory": "2Gi",
+    "name": "om26-obj66f18eeab89eps020fine-spheres.1",
+    "output_sha256": "fbcd0dd76b84e788e052a1b4862bf2d0829a9a2bbc4e1fe2fc3a12e87a2a0531",
+    "receipt": "Wed Dec 30 10:13:11 AM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\nb3d4fb26c98bea9273c60fa8701287e2c5f5261258964870d08f90fc43e91a6b  ordered.bin\n816610461a03a107e7551ff1983edf97acd8c98bc4d73ba0eba2e9d7d6049cad  anchors.json\n3ef8303f926e1fad3ce08b3fc74c63c9f5c2db0a5d7718d71a79185f8555175b  spatial.py\nWed Dec 30 10:13:11 AM UTC 2026\nstatus 0\nfbcd0dd76b84e788e052a1b4862bf2d0829a9a2bbc4e1fe2fc3a12e87a2a0531  progress\n",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "2147483648"
+    ],
+    "start": "Wed Dec 30 10:13:11 AM UTC 2026",
+    "threads": 1
+  },
+  "eps020-joint": {
+    "args": [
+      "python3",
+      "-B",
+      "spatial.py"
+    ],
+    "command_sha256": "8e367dffeb1dc5c8f8f820bc5591243a40525d7b45c9f56efda99efd1b493ec3",
+    "cpu": 1,
+    "end": "Wed Dec 30 10:11:38 AM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "anchors.json": "816610461a03a107e7551ff1983edf97acd8c98bc4d73ba0eba2e9d7d6049cad",
+      "ordered.bin": "d72cd5d0b68c50f3fa83c4ed3fb527c0d77b450ef5a49fe363b74c7cefca00a4",
+      "spatial.py": "3ef8303f926e1fad3ce08b3fc74c63c9f5c2db0a5d7718d71a79185f8555175b"
+    },
+    "memory": "2Gi",
+    "name": "om26-obj66f18eeab89eps020joint-spheres.1",
+    "output_sha256": "adccf6a13c3ce36960acb19f7055b56298f4721854712325abae623e4ff332dc",
+    "receipt": "Wed Dec 30 10:11:38 AM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\nd72cd5d0b68c50f3fa83c4ed3fb527c0d77b450ef5a49fe363b74c7cefca00a4  ordered.bin\n816610461a03a107e7551ff1983edf97acd8c98bc4d73ba0eba2e9d7d6049cad  anchors.json\n3ef8303f926e1fad3ce08b3fc74c63c9f5c2db0a5d7718d71a79185f8555175b  spatial.py\nWed Dec 30 10:11:38 AM UTC 2026\nstatus 0\nadccf6a13c3ce36960acb19f7055b56298f4721854712325abae623e4ff332dc  progress\n",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "2147483648"
+    ],
+    "start": "Wed Dec 30 10:11:38 AM UTC 2026",
+    "threads": 1
+  },
+  "eps020-local": {
+    "args": [
+      "python3",
+      "-B",
+      "spatial.py"
+    ],
+    "command_sha256": "13dae1bed6db9f72b7b48ce08562868a6a253e521dfc7eb8074f8b951be37717",
+    "cpu": 1,
+    "end": "Wed Dec 30 10:11:16 AM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "anchors.json": "816610461a03a107e7551ff1983edf97acd8c98bc4d73ba0eba2e9d7d6049cad",
+      "ordered.bin": "34533b597bcc6d76ca18cf51e60f2fb0e3bd33e710330683f1604f0e8a062abb",
+      "spatial.py": "3ef8303f926e1fad3ce08b3fc74c63c9f5c2db0a5d7718d71a79185f8555175b"
+    },
+    "memory": "2Gi",
+    "name": "om26-obj66f18eeab89eps020local-spheres.1",
+    "output_sha256": "c80a2db9f1c65882c391814fb92d0b82ef5fcc02940f141142d04e22752923b5",
+    "receipt": "Wed Dec 30 10:11:15 AM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n34533b597bcc6d76ca18cf51e60f2fb0e3bd33e710330683f1604f0e8a062abb  ordered.bin\n816610461a03a107e7551ff1983edf97acd8c98bc4d73ba0eba2e9d7d6049cad  anchors.json\n3ef8303f926e1fad3ce08b3fc74c63c9f5c2db0a5d7718d71a79185f8555175b  spatial.py\nWed Dec 30 10:11:16 AM UTC 2026\nstatus 0\nc80a2db9f1c65882c391814fb92d0b82ef5fcc02940f141142d04e22752923b5  progress\n",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "2147483648"
+    ],
+    "start": "Wed Dec 30 10:11:15 AM UTC 2026",
+    "threads": 1
+  },
+  "fine": {
+    "args": [
+      "python3",
+      "-B",
+      "spatial.py"
+    ],
+    "command_sha256": "126bd4dc885981b8944295b13edf6256eab8e515e09f6711186cd3f075205732",
+    "cpu": 1,
+    "end": "Wed Dec 30 10:12:45 AM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "anchors.json": "816610461a03a107e7551ff1983edf97acd8c98bc4d73ba0eba2e9d7d6049cad",
+      "ordered.bin": "cded7ed043725558b7e74888a7828b6291608324afe598fea0a71edfe3250743",
+      "spatial.py": "3ef8303f926e1fad3ce08b3fc74c63c9f5c2db0a5d7718d71a79185f8555175b"
+    },
+    "memory": "2Gi",
+    "name": "om26-obj66f18eeab89fine-spheres.1",
+    "output_sha256": "51d0970370ca2771b21bb9e4cbf87f8c75635c9c1d30b38afa5704c365e3235a",
+    "receipt": "Wed Dec 30 10:12:44 AM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\ncded7ed043725558b7e74888a7828b6291608324afe598fea0a71edfe3250743  ordered.bin\n816610461a03a107e7551ff1983edf97acd8c98bc4d73ba0eba2e9d7d6049cad  anchors.json\n3ef8303f926e1fad3ce08b3fc74c63c9f5c2db0a5d7718d71a79185f8555175b  spatial.py\nWed Dec 30 10:12:45 AM UTC 2026\nstatus 0\n51d0970370ca2771b21bb9e4cbf87f8c75635c9c1d30b38afa5704c365e3235a  progress\n",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "2147483648"
+    ],
+    "start": "Wed Dec 30 10:12:44 AM UTC 2026",
+    "threads": 1
+  },
+  "gadget-base": {
+    "args": [
+      "python3",
+      "-B",
+      "spatial.py"
+    ],
+    "command_sha256": "1daf3f30a8b940ad791a9b8b8307817df3df4d81eabfa309536e0496fb16c5c7",
+    "cpu": 1,
+    "end": "Wed Dec 30 10:12:53 AM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "anchors.json": "816610461a03a107e7551ff1983edf97acd8c98bc4d73ba0eba2e9d7d6049cad",
+      "ordered.bin": "57a7f84611c8d2a035be4cba3002fdc1c975273f4b5484bc6e12c089ce603ce7",
+      "spatial.py": "3ef8303f926e1fad3ce08b3fc74c63c9f5c2db0a5d7718d71a79185f8555175b"
+    },
+    "memory": "2Gi",
+    "name": "om26-obj66f18eeab89gadgetbase-spheres.1",
+    "output_sha256": "042169544d3d84e336b2aef182da080ffe14633ad1a8f5d9fe8b4b13a0bf39ec",
+    "receipt": "Wed Dec 30 10:12:53 AM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n57a7f84611c8d2a035be4cba3002fdc1c975273f4b5484bc6e12c089ce603ce7  ordered.bin\n816610461a03a107e7551ff1983edf97acd8c98bc4d73ba0eba2e9d7d6049cad  anchors.json\n3ef8303f926e1fad3ce08b3fc74c63c9f5c2db0a5d7718d71a79185f8555175b  spatial.py\nWed Dec 30 10:12:53 AM UTC 2026\nstatus 0\n042169544d3d84e336b2aef182da080ffe14633ad1a8f5d9fe8b4b13a0bf39ec  progress\n",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "2147483648"
+    ],
+    "start": "Wed Dec 30 10:12:53 AM UTC 2026",
+    "threads": 1
+  },
+  "gadget-force": {
+    "args": [
+      "python3",
+      "-B",
+      "spatial.py"
+    ],
+    "command_sha256": "2cf622d4912f8574dd9195bf3613ec6a79a826861197266d0b1524cb7b78d066",
+    "cpu": 1,
+    "end": "Wed Dec 30 10:11:29 AM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "anchors.json": "816610461a03a107e7551ff1983edf97acd8c98bc4d73ba0eba2e9d7d6049cad",
+      "ordered.bin": "50ad282e7a1818f87f81eeec95cfc6b8f080760932da83167000345af22f150b",
+      "spatial.py": "3ef8303f926e1fad3ce08b3fc74c63c9f5c2db0a5d7718d71a79185f8555175b"
+    },
+    "memory": "2Gi",
+    "name": "om26-obj66f18eeab89gadgetforce-spheres.1",
+    "output_sha256": "a4e1fdb12847f5e4c42e3c3f7880865c430128ea6985428e76208ae1da85ddcb",
+    "receipt": "Wed Dec 30 10:11:28 AM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n50ad282e7a1818f87f81eeec95cfc6b8f080760932da83167000345af22f150b  ordered.bin\n816610461a03a107e7551ff1983edf97acd8c98bc4d73ba0eba2e9d7d6049cad  anchors.json\n3ef8303f926e1fad3ce08b3fc74c63c9f5c2db0a5d7718d71a79185f8555175b  spatial.py\nWed Dec 30 10:11:29 AM UTC 2026\nstatus 0\na4e1fdb12847f5e4c42e3c3f7880865c430128ea6985428e76208ae1da85ddcb  progress\n",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "2147483648"
+    ],
+    "start": "Wed Dec 30 10:11:28 AM UTC 2026",
+    "threads": 1
+  },
+  "gadget-time": {
+    "args": [
+      "python3",
+      "-B",
+      "spatial.py"
+    ],
+    "command_sha256": "5dedcfbed878a494cd6aae38c7f377ab824b501ab748034e97ce613769982cae",
+    "cpu": 1,
+    "end": "Wed Dec 30 10:12:42 AM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "anchors.json": "816610461a03a107e7551ff1983edf97acd8c98bc4d73ba0eba2e9d7d6049cad",
+      "ordered.bin": "991912722e1d56fba43ddedbcc561ed8e8a691d7037ca1e4dae318c309c10671",
+      "spatial.py": "3ef8303f926e1fad3ce08b3fc74c63c9f5c2db0a5d7718d71a79185f8555175b"
+    },
+    "memory": "2Gi",
+    "name": "om26-obj66f18eeab89gadgettime-spheres.1",
+    "output_sha256": "2f09562a6857b9fb9df0a14e389635324677c5322ff68d076a6d9fa5243bb4d2",
+    "receipt": "Wed Dec 30 10:12:42 AM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n991912722e1d56fba43ddedbcc561ed8e8a691d7037ca1e4dae318c309c10671  ordered.bin\n816610461a03a107e7551ff1983edf97acd8c98bc4d73ba0eba2e9d7d6049cad  anchors.json\n3ef8303f926e1fad3ce08b3fc74c63c9f5c2db0a5d7718d71a79185f8555175b  spatial.py\nWed Dec 30 10:12:42 AM UTC 2026\nstatus 0\n2f09562a6857b9fb9df0a14e389635324677c5322ff68d076a6d9fa5243bb4d2  progress\n",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "2147483648"
+    ],
+    "start": "Wed Dec 30 10:12:42 AM UTC 2026",
+    "threads": 1
+  },
+  "joint": {
+    "args": [
+      "python3",
+      "-B",
+      "spatial.py"
+    ],
+    "command_sha256": "a244c73ae6786ec024ec6f7f52c37500e6b892675c64301603c978dbb0985e6d",
+    "cpu": 1,
+    "end": "Wed Dec 30 10:11:24 AM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "anchors.json": "816610461a03a107e7551ff1983edf97acd8c98bc4d73ba0eba2e9d7d6049cad",
+      "ordered.bin": "45601b38df375bf948f3e0a1c395623fffc4c6c2196f0022eada5c10c6226dbb",
+      "spatial.py": "3ef8303f926e1fad3ce08b3fc74c63c9f5c2db0a5d7718d71a79185f8555175b"
+    },
+    "memory": "2Gi",
+    "name": "om26-obj66f18eeab89joint-spheres.1",
+    "output_sha256": "f5f3fa7762289effc5bd46f3cc6d4c82a4bc22eb9372502482b07c4f63b76171",
+    "receipt": "Wed Dec 30 10:11:24 AM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n45601b38df375bf948f3e0a1c395623fffc4c6c2196f0022eada5c10c6226dbb  ordered.bin\n816610461a03a107e7551ff1983edf97acd8c98bc4d73ba0eba2e9d7d6049cad  anchors.json\n3ef8303f926e1fad3ce08b3fc74c63c9f5c2db0a5d7718d71a79185f8555175b  spatial.py\nWed Dec 30 10:11:24 AM UTC 2026\nstatus 0\nf5f3fa7762289effc5bd46f3cc6d4c82a4bc22eb9372502482b07c4f63b76171  progress\n",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "2147483648"
+    ],
+    "start": "Wed Dec 30 10:11:24 AM UTC 2026",
+    "threads": 1
+  },
+  "local": {
+    "args": [
+      "python3",
+      "-B",
+      "spatial.py"
+    ],
+    "command_sha256": "69753332d498416dcfd78c081700dacf913d6c45b25c922d2c31c71d266c9421",
+    "cpu": 1,
+    "end": "Wed Dec 30 10:11:15 AM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "anchors.json": "816610461a03a107e7551ff1983edf97acd8c98bc4d73ba0eba2e9d7d6049cad",
+      "ordered.bin": "9e40a63c0c148df63d66b690918b4172eb7333338072471133ebe18fee4f1a8f",
+      "spatial.py": "3ef8303f926e1fad3ce08b3fc74c63c9f5c2db0a5d7718d71a79185f8555175b"
+    },
+    "memory": "2Gi",
+    "name": "om26-obj66f18eeab89local-spheres.1",
+    "output_sha256": "53a80bed7f2004bfe40e9c26aaf19b558850e96fd0fb804c512e8568b397022f",
+    "receipt": "Wed Dec 30 10:11:14 AM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n9e40a63c0c148df63d66b690918b4172eb7333338072471133ebe18fee4f1a8f  ordered.bin\n816610461a03a107e7551ff1983edf97acd8c98bc4d73ba0eba2e9d7d6049cad  anchors.json\n3ef8303f926e1fad3ce08b3fc74c63c9f5c2db0a5d7718d71a79185f8555175b  spatial.py\nWed Dec 30 10:11:15 AM UTC 2026\nstatus 0\n53a80bed7f2004bfe40e9c26aaf19b558850e96fd0fb804c512e8568b397022f  progress\n",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "2147483648"
+    ],
+    "start": "Wed Dec 30 10:11:14 AM UTC 2026",
+    "threads": 1
+  }
+}
