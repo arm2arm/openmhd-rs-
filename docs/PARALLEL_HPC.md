@@ -346,6 +346,20 @@ Time per step on a node with two 24-core Intel Xeon processors, from `sheet-turb
 
 The gas and the field keep the same bits as before in six small setups, each with one and four threads: sheets with and without a field, a box and a disc between walls, with the plain, trace and balanced contact steps. The histories of the runs in the table agree in every printed digit for all numbers of threads. The totals of heat and work are now summed in blocks, so their last bits can differ from those of older runs.
 
+### Conduction in steps of its own
+
+With `sheet-turbulence split-heat …` the gas conducts its heat in a few cheap stages before and after each step ([step_split_heat](../crates/mhd-vector-pot/src/shearing/heat.rs), scheme RKL2 of Meyer, Balsara & Aslam 2014). The conduction then no longer limits the step of the gas. γ = 2, Ωτ = 20, seed 1, the same node and 48 threads:
+
+| Cells | Field | Up to Ωt | Steps, joint | Steps, split | Time, joint (s) | Time, split (s) | Mean pressure, joint and split |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| 512² | none | 3 | 2535 | 722 | 238 | 73 | 1.0380692, 1.0380684 |
+| 256² | By = 0.1 from Ωt = 2 | 6 | 1356 | 627 | 42 | 21 | 1.4261114, 1.4261076 |
+| 1024² | none | 1 | | 462 | | 169 | |
+
+Shorter steps bring both methods together with second order ([tests](../crates/mhd-vector-pot/tests/sheet_split_heat.rs)). The choice belongs to a run and cannot change at a restart.
+
+Before 30 December 2026 the gravity of a single layer left a vertical pull of 1e-20 from rounding. It tilted a field in the plane by as little, and the cleaning of the potential then limited the step of the magnetised run above: 1682 steps instead of 1356. The pull is now exactly zero.
+
 ## Scope and performance
 
 The 3D shared-face curl, ALE flux and conservative swept-mesh update route numerical rows to their consumer ranks by default. Use `--halo full` after the thread count for the complete-row comparison. The geometry catalogue, grounded mesh solve and several other operators still use replicated data. The REANA measurements use distinct MPICH processes in one Kubernetes pod. Inter-node scaling, distributed geometry and parallel HDF5 remain open. [Sparse exchange and timings](M3_SPARSE_HALOS.md) · [M2 and M3 roadmap](ROADMAP.md#m3--hybrid-mpi--rayon-36-weeks).

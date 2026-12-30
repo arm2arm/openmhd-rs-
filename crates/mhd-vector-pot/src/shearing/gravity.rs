@@ -193,7 +193,10 @@ impl Mesh {
         transform(store, &mut zp, c.cells, true);
         let [sheared] = sums(n, |i| [modes[i].2]);
         let [energy] = sums(n, |i| [0.5 * mass[i] * zp[i].im]);
-        let acceleration = store.map(n, |i| [xy[i].re, xy[i].im, zp[i].re]);
+        // A single layer pulls exactly along itself. The rounding of the transform would
+        // tilt a field in this plane, and the cleaning would then limit the step.
+        let up = |i: usize| if nz == 1 { 0. } else { zp[i].re };
+        let acceleration = store.map(n, |i| [xy[i].re, xy[i].im, up(i)]);
         let field = Field {
             potential: store.map(n, |i| zp[i].im).into_vec(),
             acceleration: acceleration.into_vec(),
