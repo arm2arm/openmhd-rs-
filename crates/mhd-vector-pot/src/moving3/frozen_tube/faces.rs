@@ -12,6 +12,32 @@ enum Mode {
     Coupled,
 }
 
+// Independently validated meshes carry distinct epoch handles even when
+// the sites match. Build both sets of fits on the actual reference mesh.
+fn compact_on(sim: &PeriodicMhd3) -> Result<Arc<Epoch>> {
+    let methods = CoupledMethods3 {
+        face: COMPACT,
+        ..sim.methods
+    };
+    let other = Epoch::from_shared_support(
+        Arc::clone(&sim.epoch.support),
+        &sim.velocity,
+        methods,
+        None,
+        None,
+        None,
+    )?;
+    if !Arc::ptr_eq(&sim.epoch.support, &other.support)
+        || other.magnetic_field(
+            sim.model.mean_field,
+            sim.cells().iter().map(|c| c.potential),
+        )? != sim.field()
+    {
+        return Err("unmatched compact operator on shared geometry".into());
+    }
+    Ok(Arc::new(other))
+}
+
 struct Flux {
     rates: Rates,
     physical: Vec<Vec3>,
@@ -76,8 +102,10 @@ fn evaluate(
         None,
         |_, rate| physical.push(rate),
     )?;
+    if rates.epoch != reference.epoch {
+        return Err("face rates do not share the reference epoch".into());
+    }
     if pressure_error > 1e-12
-        || rates.epoch != reference.epoch
         || physical.len() != b.len()
         || rates.timestep_limit < s.dt
         || !rates.timestep_limit.is_finite()
@@ -326,7 +354,7 @@ fn identity_steps(method: FaceReconstruction3) -> Result<()> {
 fn first_face() -> Result<()> {
     let mut drift = tube(8)?;
     let mut compact = tube_with(8, COMPACT)?;
-    let other = Arc::clone(&compact.epoch);
+    let other = compact_on(&drift)?;
     let start = drift.field().to_vec();
     let shadow = potentials(drift.cells());
     let (_, (shared, field)) = drift.step_observing::<false, _>(
@@ -344,7 +372,7 @@ fn first_face() -> Result<()> {
         1. / 512.,
         None,
         |_| {},
-        |s| replay_faces(s, &other, Mode::Coupled, &shadow, &start),
+        |s| replay_faces(s, &s.old.epoch, Mode::Coupled, &shadow, &start),
     )?;
     assert_ne!(shared.pair.faces[0], shared.stage[0].faces);
     for trial in [shared, field] {
@@ -358,7 +386,7 @@ fn first_face() -> Result<()> {
 #[test]
 fn altered_exchange() -> Result<()> {
     let mut sim = tube(8)?;
-    let other = tube_with(8, COMPACT)?.epoch;
+    let other = compact_on(&sim)?;
     let start = sim.field().to_vec();
     let shadow = potentials(sim.cells());
     sim.step_observing::<false, _>(
@@ -388,14 +416,7 @@ fn run_faces(n: u32, full: bool, mode: Mode) -> Result<()> {
     let other = if mode == Mode::Coupled {
         Arc::clone(&sim.epoch)
     } else {
-        let compact = tube_with(n, COMPACT)?;
-        if compact.field() != sim.field()
-            || potentials(compact.cells()) != potentials(sim.cells())
-            || compact.induction_screen_scales() != sim.induction_screen_scales()
-        {
-            return Err("different initialization".into());
-        }
-        compact.epoch
+        compact_on(&sim)?
     };
     let mut shadow = potentials(sim.cells());
     let mut b = sim.field().to_vec();
