@@ -92,6 +92,11 @@ def read(job, pair, n, j, b2, ref, digest, archive):
             and job["inputs"]["pairs.bin.xz"] == archive, "wrong pairing")
     data = parse_case(job, n, j*4*n, b2, ref[KIND[pair[0]]][j], KIND[pair[1]])
     require(data["field_digest"] == digest[pair[0]], "wrong incoming field")
+    return add_emf(data, text)
+
+
+def add_emf(data, text):
+    b2 = data["initial_b2"]
     emf = rows(text, "EMF ")
     require(tuple(s[0] for s in emf) == RULES, "EMF inventory")
     for name, *tokens in emf:

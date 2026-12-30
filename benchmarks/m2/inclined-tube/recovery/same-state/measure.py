@@ -84,18 +84,29 @@ def rows(text, prefix):
 
 def parse_case(job, n, step, b2, expected, anchor):
     """Validate the common predictor and each rule before checking archive-specific hashes."""
-    require(anchor in ("drift", "local"), "predictor rule")
     text = job["progress"]
     require(sha256(text.encode()).hexdigest() == job["output_sha256"]
             and "1 passed; 0 failed" in text and "status 0" in job["receipt"]
             and f"PAIR_N={n} PAIR_STEP={step} " in job["args"][-1], "job status")
+    require("translation" in expected, "saved translation")
+    return parse_interval(text, n, step, b2, expected, anchor)
+
+
+def parse_interval(text, n, step, b2, expected, anchor):
+    """Parse one native interval after the enclosing workflow has been authenticated."""
+    require(anchor in ("drift", "local"), "predictor rule")
     state, = rows(text, "STATE ")
     require(len(state) == 8 and int(state[0]) == n and re.fullmatch("[a-f0-9]{64}", state[3]),
             "input row")
     t, dt = numbers(state[1:3], 2)
     require(dt == 1/(64*n) and t == expected["t"] == step*dt, "wrong clock")
     old = scaled(numbers(state[4:], 4), b2)
-    discrepancy = max(abs(v-expected[k]) for k, v in old.items())
+    # Intermediate frames archive no shifted-seed error. Adjacent steps
+    # can instead check it against the preceding native endpoint.
+    keys = ("energy", "axial", "mean_over_scale")
+    if "translation" in expected:
+        keys += ("translation",)
+    discrepancy = max(abs(old[k]-expected[k]) for k in keys)
     require(discrepancy <= TOL, "prior state")
     gas = [numbers(s, 3) for s in rows(text, "GAS ")]
     require(len(gas) == 2 and all(min(x[:2]) > 0 and x[2] <= 1e-9 for x in gas), "gas stages")
