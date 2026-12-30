@@ -1,0 +1,558 @@
+{
+  "2": {
+    "first": {
+      "area": {
+        "end": 0.13805994420360898,
+        "face": 1,
+        "image": "0x1.4d83158c1065dp-6",
+        "pinned": "0x1.4d83158c1065cp-6",
+        "stage": 3,
+        "step": 35
+      },
+      "cells": {
+        "image": "3278463819f27338c6b6025a3b2ba2dbf70492dc8116ca5c0385d8b2d9df2d85",
+        "pinned": "cfc1b2f8ff781529a46b99755bf5e9d6dd535158a1db3fc2f8eeb4e5edd2d21a",
+        "step": 35
+      },
+      "cooling": {
+        "image": "0x1.2d3f6fb4aed91p-39",
+        "pinned": "0x1.2d3f6fb4aed8cp-39",
+        "step": 37
+      },
+      "driver": {
+        "image": "0313802fe796000819918c27b194f8951b4e2cc71381e6daefc40a51072b8219",
+        "pinned": "3e4013b4e3cf1623488ea13da708f987a9cba7c5423211be0bee45526bfd8c11",
+        "step": 36
+      },
+      "dt": {
+        "image": 0.004280988694140637,
+        "pinned": 0.004280988694140633,
+        "step": 36
+      },
+      "end": {
+        "image": 0.14664824041941518,
+        "pinned": 0.14664824041941515,
+        "step": 37
+      },
+      "hypot": {
+        "end": 0.0390625,
+        "face": 1,
+        "image": "0x1.b8221d391561ep-4",
+        "pinned": "0x1.b8221d391561dp-4",
+        "stage": 3,
+        "step": 10
+      },
+      "stages": {
+        "image": [
+          [
+            [
+              "0x1.2f20000000000p-4",
+              "0x1.b8c7075979cc6p-4",
+              "0x1.73e7ee337ec47p-8"
+            ],
+            [
+              "-0x1.0e00000000000p-8",
+              "0x1.4071d3c159a90p-4",
+              "0x1.2f8bd316a76eap-4"
+            ]
+          ],
+          [
+            [
+              "0x1.2d40000000000p-4",
+              "0x1.b77d78465cf26p-4",
+              "0x1.9c05a0c1f7233p-8"
+            ],
+            [
+              "-0x1.2c00000000000p-8",
+              "0x1.408c812764b3ap-4",
+              "0x1.2dc4459615cd2p-4"
+            ]
+          ],
+          [
+            [
+              "0x1.2e30000000000p-4",
+              "0x1.b8221d391561ep-4",
+              "0x1.87fe6206d70b2p-8"
+            ],
+            [
+              "-0x1.1d00000000000p-8",
+              "0x1.407ed0df1730cp-4",
+              "0x1.2ea7c1beac265p-4"
+            ]
+          ]
+        ],
+        "pinned": [
+          [
+            [
+              "0x1.2f20000000000p-4",
+              "0x1.b8c7075979cc6p-4",
+              "0x1.73e7ee337ec47p-8"
+            ],
+            [
+              "-0x1.0e00000000000p-8",
+              "0x1.4071d3c159a90p-4",
+              "0x1.2f8bd316a76eap-4"
+            ]
+          ],
+          [
+            [
+              "0x1.2d40000000000p-4",
+              "0x1.b77d78465cf26p-4",
+              "0x1.9c05a0c1f7233p-8"
+            ],
+            [
+              "-0x1.2c00000000000p-8",
+              "0x1.408c812764b3ap-4",
+              "0x1.2dc4459615cd2p-4"
+            ]
+          ],
+          [
+            [
+              "0x1.2e30000000000p-4",
+              "0x1.b8221d391561dp-4",
+              "0x1.87fe6206d70b2p-8"
+            ],
+            [
+              "-0x1.1d00000000000p-8",
+              "0x1.407ed0df1730cp-4",
+              "0x1.2ea7c1beac265p-4"
+            ]
+          ]
+        ],
+        "step": 10
+      },
+      "y": {
+        "end": 0.14664824041941518,
+        "face": 1,
+        "image": "0x1.f337ba7aaf5c1p-5",
+        "pinned": "0x1.f337ba7aaf5c2p-5",
+        "stage": 2,
+        "step": 37
+      }
+    },
+    "probes": {
+      "image": {
+        "receipt": {
+          "args": [
+            "timeout",
+            "900",
+            "python3",
+            "-B",
+            "finish.py",
+            "image",
+            "2"
+          ],
+          "command_sha256": "97d5f41e6b2b0e91a4b3ee1a41983b47b5b22cf2f38b04af98cdecab1a3cf25e",
+          "cpu": 16,
+          "end": "Wed Dec 30 09:14:34 AM UTC 2026",
+          "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+          "inputs": {
+            "faces.py": "93e685a775dd205bc253ed198829944ea0ee4202bb2d8e7362234f0497b73ff4",
+            "finish.py": "8df6557246a514dc8c30c71f8d2b32bad5bded5a866c0f41a61fc4eb52a83735",
+            "libm.so.6": "eaf47111e848a75348fff6a2232a1fbac70e262fb342beedcea4b914822ad937",
+            "probe.py": "84e1d2f2dd3006dbaca62f9d9604d5f467439af253c1420fe12ad7d4be801fcc",
+            "solver": "db89652d614a0250c282c6575c42662562fe3391c7079a1b39d87b6d8a61eb6e"
+          },
+          "memory": "16Gi",
+          "name": "sh30exact1-adapt-2image.1",
+          "output_sha256": "0b317154d6c8a2565d61ff06268e374c703f3b1aa0992cffbee3a5c53814ee4a",
+          "resources": [
+            "x86_64",
+            "1",
+            "max 100000",
+            "17179869184"
+          ],
+          "start": "Wed Dec 30 09:11:04 AM UTC 2026",
+          "threads": 16
+        },
+        "runtime": {
+          "args": [
+            "./solver",
+            "2",
+            "20",
+            "512",
+            "1",
+            "0.25",
+            "0",
+            "16",
+            "run"
+          ],
+          "cpu": "AMD EPYC 9335 32-Core Processor",
+          "cpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "libc": "glibc 2.35",
+          "math": "ec93672ba45de8a12ff774c9bcd993fa5c00155f0a64dfe1c4e984282eaf236e",
+          "solver": "db89652d614a0250c282c6575c42662562fe3391c7079a1b39d87b6d8a61eb6e"
+        }
+      },
+      "pinned": {
+        "receipt": {
+          "args": [
+            "timeout",
+            "900",
+            "python3",
+            "-B",
+            "finish.py",
+            "pinned",
+            "2"
+          ],
+          "command_sha256": "5b449b9445438153abcf80aa3ad232fe8dc1c9e7e9023c9fcbf660535d9e51d3",
+          "cpu": 16,
+          "end": "Wed Dec 30 09:13:53 AM UTC 2026",
+          "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+          "inputs": {
+            "faces.py": "93e685a775dd205bc253ed198829944ea0ee4202bb2d8e7362234f0497b73ff4",
+            "finish.py": "8df6557246a514dc8c30c71f8d2b32bad5bded5a866c0f41a61fc4eb52a83735",
+            "libm.so.6": "eaf47111e848a75348fff6a2232a1fbac70e262fb342beedcea4b914822ad937",
+            "probe.py": "84e1d2f2dd3006dbaca62f9d9604d5f467439af253c1420fe12ad7d4be801fcc",
+            "solver": "db89652d614a0250c282c6575c42662562fe3391c7079a1b39d87b6d8a61eb6e"
+          },
+          "memory": "16Gi",
+          "name": "sh30exact1-adapt-2pinned.1",
+          "output_sha256": "82f935dc15e8d0724879b43859786ff4450fea0d11bd8d4ba309fbb93e8a64a5",
+          "resources": [
+            "x86_64",
+            "1",
+            "max 100000",
+            "17179869184"
+          ],
+          "start": "Wed Dec 30 09:10:16 AM UTC 2026",
+          "threads": 16
+        },
+        "runtime": {
+          "args": [
+            "./solver",
+            "2",
+            "20",
+            "512",
+            "1",
+            "0.25",
+            "0",
+            "16",
+            "run"
+          ],
+          "cpu": "AMD EPYC 9335 32-Core Processor",
+          "cpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "libc": "glibc 2.35",
+          "math": "eaf47111e848a75348fff6a2232a1fbac70e262fb342beedcea4b914822ad937",
+          "solver": "db89652d614a0250c282c6575c42662562fe3391c7079a1b39d87b6d8a61eb6e"
+        }
+      }
+    },
+    "steps": [
+      64,
+      64
+    ]
+  },
+  "53": {
+    "first": {
+      "area": {
+        "end": 0.13966272509117336,
+        "face": 2,
+        "image": "0x1.02740884fd8e4p-4",
+        "pinned": "0x1.02740884fd8e3p-4",
+        "stage": 2,
+        "step": 35
+      },
+      "cells": {
+        "image": "6466d7bbc4a29d806b1a527cbcf1c76fe4f2f4c3e02aee9cc56b3b7bb6e45a49",
+        "pinned": "497eb5f9fa2f1cd24f25fc35c55c35e548a341417414fecdf6983d2317ef245c",
+        "step": 35
+      },
+      "cooling": {
+        "image": "0x1.55a7ed00f2f47p-39",
+        "pinned": "0x1.55a7ed00f2f48p-39",
+        "step": 36
+      },
+      "driver": {
+        "image": "20d2eb26da7b90d9cd21c7e2eed0916e111b2dd03cb092612eec1e5d27e13a3b",
+        "pinned": "3518a6a92f494e859162190fbb5301453a1bf509af2084edef63107a150c3609",
+        "step": 35
+      },
+      "dt": {
+        "image": 0.004855223212132243,
+        "pinned": 0.004855223212132244,
+        "step": 35
+      },
+      "end": {
+        "image": 0.1493511393557102,
+        "pinned": 0.14935113935571026,
+        "step": 37
+      },
+      "hypot": {
+        "end": 0.0390625,
+        "face": 1,
+        "image": "0x1.b8221d391561ep-4",
+        "pinned": "0x1.b8221d391561dp-4",
+        "stage": 3,
+        "step": 10
+      },
+      "stages": {
+        "image": [
+          [
+            [
+              "0x1.2f20000000000p-4",
+              "0x1.b8c7075979cc6p-4",
+              "0x1.73e7ee337ec47p-8"
+            ],
+            [
+              "-0x1.0e00000000000p-8",
+              "0x1.4071d3c159a90p-4",
+              "0x1.2f8bd316a76eap-4"
+            ]
+          ],
+          [
+            [
+              "0x1.2d40000000000p-4",
+              "0x1.b77d78465cf26p-4",
+              "0x1.9c05a0c1f7233p-8"
+            ],
+            [
+              "-0x1.2c00000000000p-8",
+              "0x1.408c812764b3ap-4",
+              "0x1.2dc4459615cd2p-4"
+            ]
+          ],
+          [
+            [
+              "0x1.2e30000000000p-4",
+              "0x1.b8221d391561ep-4",
+              "0x1.87fe6206d70b2p-8"
+            ],
+            [
+              "-0x1.1d00000000000p-8",
+              "0x1.407ed0df1730cp-4",
+              "0x1.2ea7c1beac265p-4"
+            ]
+          ]
+        ],
+        "pinned": [
+          [
+            [
+              "0x1.2f20000000000p-4",
+              "0x1.b8c7075979cc6p-4",
+              "0x1.73e7ee337ec47p-8"
+            ],
+            [
+              "-0x1.0e00000000000p-8",
+              "0x1.4071d3c159a90p-4",
+              "0x1.2f8bd316a76eap-4"
+            ]
+          ],
+          [
+            [
+              "0x1.2d40000000000p-4",
+              "0x1.b77d78465cf26p-4",
+              "0x1.9c05a0c1f7233p-8"
+            ],
+            [
+              "-0x1.2c00000000000p-8",
+              "0x1.408c812764b3ap-4",
+              "0x1.2dc4459615cd2p-4"
+            ]
+          ],
+          [
+            [
+              "0x1.2e30000000000p-4",
+              "0x1.b8221d391561dp-4",
+              "0x1.87fe6206d70b2p-8"
+            ],
+            [
+              "-0x1.1d00000000000p-8",
+              "0x1.407ed0df1730cp-4",
+              "0x1.2ea7c1beac265p-4"
+            ]
+          ]
+        ],
+        "step": 10
+      },
+      "y": {
+        "end": 0.1493511393557102,
+        "face": 1,
+        "image": "0x1.f09f76c82d02cp-5",
+        "pinned": "0x1.f09f76c82d02bp-5",
+        "stage": 2,
+        "step": 37
+      }
+    },
+    "probes": {
+      "image": {
+        "receipt": {
+          "args": [
+            "timeout",
+            "900",
+            "python3",
+            "-B",
+            "finish.py",
+            "image",
+            "5/3"
+          ],
+          "command_sha256": "bd1145206a6e731a63bc80d11acb62b37aa31088396546a694388d63c9814632",
+          "cpu": 16,
+          "end": "Wed Dec 30 09:13:33 AM UTC 2026",
+          "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+          "inputs": {
+            "faces.py": "93e685a775dd205bc253ed198829944ea0ee4202bb2d8e7362234f0497b73ff4",
+            "finish.py": "8df6557246a514dc8c30c71f8d2b32bad5bded5a866c0f41a61fc4eb52a83735",
+            "libm.so.6": "eaf47111e848a75348fff6a2232a1fbac70e262fb342beedcea4b914822ad937",
+            "probe.py": "84e1d2f2dd3006dbaca62f9d9604d5f467439af253c1420fe12ad7d4be801fcc",
+            "solver": "db89652d614a0250c282c6575c42662562fe3391c7079a1b39d87b6d8a61eb6e"
+          },
+          "memory": "16Gi",
+          "name": "sh30exact1-adapt-53image.1",
+          "output_sha256": "b17ae6aeed08ce925bdf03fb7ced672788688d9c5972bc760a380f0839420ea0",
+          "resources": [
+            "x86_64",
+            "1",
+            "max 100000",
+            "17179869184"
+          ],
+          "start": "Wed Dec 30 09:10:12 AM UTC 2026",
+          "threads": 16
+        },
+        "runtime": {
+          "args": [
+            "./solver",
+            "5/3",
+            "20",
+            "512",
+            "1",
+            "0.25",
+            "0",
+            "16",
+            "run"
+          ],
+          "cpu": "AMD EPYC 9335 32-Core Processor",
+          "cpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "libc": "glibc 2.35",
+          "math": "ec93672ba45de8a12ff774c9bcd993fa5c00155f0a64dfe1c4e984282eaf236e",
+          "solver": "db89652d614a0250c282c6575c42662562fe3391c7079a1b39d87b6d8a61eb6e"
+        }
+      },
+      "pinned": {
+        "receipt": {
+          "args": [
+            "timeout",
+            "900",
+            "python3",
+            "-B",
+            "finish.py",
+            "pinned",
+            "5/3"
+          ],
+          "command_sha256": "8f309567b43b84f3b0806e0335ed15dac9103481ec53ac0ad58cc6a16b98ec07",
+          "cpu": 16,
+          "end": "Wed Dec 30 09:13:33 AM UTC 2026",
+          "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+          "inputs": {
+            "faces.py": "93e685a775dd205bc253ed198829944ea0ee4202bb2d8e7362234f0497b73ff4",
+            "finish.py": "8df6557246a514dc8c30c71f8d2b32bad5bded5a866c0f41a61fc4eb52a83735",
+            "libm.so.6": "eaf47111e848a75348fff6a2232a1fbac70e262fb342beedcea4b914822ad937",
+            "probe.py": "84e1d2f2dd3006dbaca62f9d9604d5f467439af253c1420fe12ad7d4be801fcc",
+            "solver": "db89652d614a0250c282c6575c42662562fe3391c7079a1b39d87b6d8a61eb6e"
+          },
+          "memory": "16Gi",
+          "name": "sh30exact1-adapt-53pinned.1",
+          "output_sha256": "8f98a9cb1681de7c71b22040c8dbb591532a68f70c008bdc8460284383036f70",
+          "resources": [
+            "x86_64",
+            "1",
+            "max 100000",
+            "17179869184"
+          ],
+          "start": "Wed Dec 30 09:10:14 AM UTC 2026",
+          "threads": 16
+        },
+        "runtime": {
+          "args": [
+            "./solver",
+            "5/3",
+            "20",
+            "512",
+            "1",
+            "0.25",
+            "0",
+            "16",
+            "run"
+          ],
+          "cpu": "AMD EPYC 9335 32-Core Processor",
+          "cpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "libc": "glibc 2.35",
+          "math": "eaf47111e848a75348fff6a2232a1fbac70e262fb342beedcea4b914822ad937",
+          "solver": "db89652d614a0250c282c6575c42662562fe3391c7079a1b39d87b6d8a61eb6e"
+        }
+      }
+    },
+    "steps": [
+      60,
+      60
+    ]
+  }
+}

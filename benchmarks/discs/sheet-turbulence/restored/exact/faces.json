@@ -1,0 +1,472 @@
+{
+  "2": {
+    "first": {
+      "hypot": {
+        "end": 0.0390625,
+        "face": 1,
+        "image": "0x1.b8221d391561ep-4",
+        "pinned": "0x1.b8221d391561dp-4",
+        "stage": 3,
+        "step": 10
+      },
+      "stages": {
+        "image": [
+          [
+            [
+              "0x1.2f20000000000p-4",
+              "0x1.b8c7075979cc6p-4",
+              "0x1.73e7ee337ec47p-8"
+            ],
+            [
+              "-0x1.0e00000000000p-8",
+              "0x1.4071d3c159a90p-4",
+              "0x1.2f8bd316a76eap-4"
+            ]
+          ],
+          [
+            [
+              "0x1.2d40000000000p-4",
+              "0x1.b77d78465cf26p-4",
+              "0x1.9c05a0c1f7233p-8"
+            ],
+            [
+              "-0x1.2c00000000000p-8",
+              "0x1.408c812764b3ap-4",
+              "0x1.2dc4459615cd2p-4"
+            ]
+          ],
+          [
+            [
+              "0x1.2e30000000000p-4",
+              "0x1.b8221d391561ep-4",
+              "0x1.87fe6206d70b2p-8"
+            ],
+            [
+              "-0x1.1d00000000000p-8",
+              "0x1.407ed0df1730cp-4",
+              "0x1.2ea7c1beac265p-4"
+            ]
+          ]
+        ],
+        "pinned": [
+          [
+            [
+              "0x1.2f20000000000p-4",
+              "0x1.b8c7075979cc6p-4",
+              "0x1.73e7ee337ec47p-8"
+            ],
+            [
+              "-0x1.0e00000000000p-8",
+              "0x1.4071d3c159a90p-4",
+              "0x1.2f8bd316a76eap-4"
+            ]
+          ],
+          [
+            [
+              "0x1.2d40000000000p-4",
+              "0x1.b77d78465cf26p-4",
+              "0x1.9c05a0c1f7233p-8"
+            ],
+            [
+              "-0x1.2c00000000000p-8",
+              "0x1.408c812764b3ap-4",
+              "0x1.2dc4459615cd2p-4"
+            ]
+          ],
+          [
+            [
+              "0x1.2e30000000000p-4",
+              "0x1.b8221d391561dp-4",
+              "0x1.87fe6206d70b2p-8"
+            ],
+            [
+              "-0x1.1d00000000000p-8",
+              "0x1.407ed0df1730cp-4",
+              "0x1.2ea7c1beac265p-4"
+            ]
+          ]
+        ],
+        "step": 10
+      }
+    },
+    "probes": {
+      "image": {
+        "receipt": {
+          "args": [
+            "timeout",
+            "900",
+            "python3",
+            "-B",
+            "faces.py",
+            "image",
+            "2"
+          ],
+          "command_sha256": "bb1ded986ba3d1776a4a1bd921ead58412e72e58ced0a5132c96455d63e7b50a",
+          "cpu": 16,
+          "end": "Wed Dec 30 09:09:08 AM UTC 2026",
+          "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+          "inputs": {
+            "faces.py": "93e685a775dd205bc253ed198829944ea0ee4202bb2d8e7362234f0497b73ff4",
+            "libm.so.6": "eaf47111e848a75348fff6a2232a1fbac70e262fb342beedcea4b914822ad937",
+            "probe.py": "84e1d2f2dd3006dbaca62f9d9604d5f467439af253c1420fe12ad7d4be801fcc",
+            "solver": "db89652d614a0250c282c6575c42662562fe3391c7079a1b39d87b6d8a61eb6e"
+          },
+          "memory": "16Gi",
+          "name": "sh30exact1-face-2image.1",
+          "output_sha256": "c43b33b501cd51e37dd0b5eb620fc1f7f5a754b10a90067674af1746a5a92099",
+          "resources": [
+            "x86_64",
+            "1",
+            "max 100000",
+            "17179869184"
+          ],
+          "start": "Wed Dec 30 09:07:20 AM UTC 2026",
+          "threads": 16
+        },
+        "runtime": {
+          "args": [
+            "./solver",
+            "2",
+            "20",
+            "512",
+            "1",
+            "0.25",
+            "0",
+            "16",
+            "run"
+          ],
+          "cpu": "AMD EPYC 9335 32-Core Processor",
+          "cpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "libc": "glibc 2.35",
+          "math": "ec93672ba45de8a12ff774c9bcd993fa5c00155f0a64dfe1c4e984282eaf236e",
+          "solver": "db89652d614a0250c282c6575c42662562fe3391c7079a1b39d87b6d8a61eb6e"
+        }
+      },
+      "pinned": {
+        "receipt": {
+          "args": [
+            "timeout",
+            "900",
+            "python3",
+            "-B",
+            "faces.py",
+            "pinned",
+            "2"
+          ],
+          "command_sha256": "27fdaee69e154711a2614f06a27ca96401276597140aeb2a4edf9c4ce20d4dac",
+          "cpu": 16,
+          "end": "Wed Dec 30 09:09:01 AM UTC 2026",
+          "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+          "inputs": {
+            "faces.py": "93e685a775dd205bc253ed198829944ea0ee4202bb2d8e7362234f0497b73ff4",
+            "libm.so.6": "eaf47111e848a75348fff6a2232a1fbac70e262fb342beedcea4b914822ad937",
+            "probe.py": "84e1d2f2dd3006dbaca62f9d9604d5f467439af253c1420fe12ad7d4be801fcc",
+            "solver": "db89652d614a0250c282c6575c42662562fe3391c7079a1b39d87b6d8a61eb6e"
+          },
+          "memory": "16Gi",
+          "name": "sh30exact1-face-2pinned.1",
+          "output_sha256": "7a0f3718d050c775cbe38ed52320e7dd46ae08e0ace31703abd3dd6f8a4bd127",
+          "resources": [
+            "x86_64",
+            "1",
+            "max 100000",
+            "17179869184"
+          ],
+          "start": "Wed Dec 30 09:07:12 AM UTC 2026",
+          "threads": 16
+        },
+        "runtime": {
+          "args": [
+            "./solver",
+            "2",
+            "20",
+            "512",
+            "1",
+            "0.25",
+            "0",
+            "16",
+            "run"
+          ],
+          "cpu": "AMD EPYC 9335 32-Core Processor",
+          "cpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "libc": "glibc 2.35",
+          "math": "eaf47111e848a75348fff6a2232a1fbac70e262fb342beedcea4b914822ad937",
+          "solver": "db89652d614a0250c282c6575c42662562fe3391c7079a1b39d87b6d8a61eb6e"
+        }
+      }
+    },
+    "steps": [
+      32,
+      32
+    ]
+  },
+  "53": {
+    "first": {
+      "hypot": {
+        "end": 0.0390625,
+        "face": 1,
+        "image": "0x1.b8221d391561ep-4",
+        "pinned": "0x1.b8221d391561dp-4",
+        "stage": 3,
+        "step": 10
+      },
+      "stages": {
+        "image": [
+          [
+            [
+              "0x1.2f20000000000p-4",
+              "0x1.b8c7075979cc6p-4",
+              "0x1.73e7ee337ec47p-8"
+            ],
+            [
+              "-0x1.0e00000000000p-8",
+              "0x1.4071d3c159a90p-4",
+              "0x1.2f8bd316a76eap-4"
+            ]
+          ],
+          [
+            [
+              "0x1.2d40000000000p-4",
+              "0x1.b77d78465cf26p-4",
+              "0x1.9c05a0c1f7233p-8"
+            ],
+            [
+              "-0x1.2c00000000000p-8",
+              "0x1.408c812764b3ap-4",
+              "0x1.2dc4459615cd2p-4"
+            ]
+          ],
+          [
+            [
+              "0x1.2e30000000000p-4",
+              "0x1.b8221d391561ep-4",
+              "0x1.87fe6206d70b2p-8"
+            ],
+            [
+              "-0x1.1d00000000000p-8",
+              "0x1.407ed0df1730cp-4",
+              "0x1.2ea7c1beac265p-4"
+            ]
+          ]
+        ],
+        "pinned": [
+          [
+            [
+              "0x1.2f20000000000p-4",
+              "0x1.b8c7075979cc6p-4",
+              "0x1.73e7ee337ec47p-8"
+            ],
+            [
+              "-0x1.0e00000000000p-8",
+              "0x1.4071d3c159a90p-4",
+              "0x1.2f8bd316a76eap-4"
+            ]
+          ],
+          [
+            [
+              "0x1.2d40000000000p-4",
+              "0x1.b77d78465cf26p-4",
+              "0x1.9c05a0c1f7233p-8"
+            ],
+            [
+              "-0x1.2c00000000000p-8",
+              "0x1.408c812764b3ap-4",
+              "0x1.2dc4459615cd2p-4"
+            ]
+          ],
+          [
+            [
+              "0x1.2e30000000000p-4",
+              "0x1.b8221d391561dp-4",
+              "0x1.87fe6206d70b2p-8"
+            ],
+            [
+              "-0x1.1d00000000000p-8",
+              "0x1.407ed0df1730cp-4",
+              "0x1.2ea7c1beac265p-4"
+            ]
+          ]
+        ],
+        "step": 10
+      }
+    },
+    "probes": {
+      "image": {
+        "receipt": {
+          "args": [
+            "timeout",
+            "900",
+            "python3",
+            "-B",
+            "faces.py",
+            "image",
+            "5/3"
+          ],
+          "command_sha256": "693f5d76ce1715cffecc33d00cfa6587a84577baa4acbcb276779c1618cf06b3",
+          "cpu": 16,
+          "end": "Wed Dec 30 09:08:55 AM UTC 2026",
+          "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+          "inputs": {
+            "faces.py": "93e685a775dd205bc253ed198829944ea0ee4202bb2d8e7362234f0497b73ff4",
+            "libm.so.6": "eaf47111e848a75348fff6a2232a1fbac70e262fb342beedcea4b914822ad937",
+            "probe.py": "84e1d2f2dd3006dbaca62f9d9604d5f467439af253c1420fe12ad7d4be801fcc",
+            "solver": "db89652d614a0250c282c6575c42662562fe3391c7079a1b39d87b6d8a61eb6e"
+          },
+          "memory": "16Gi",
+          "name": "sh30exact1-face-53image.1",
+          "output_sha256": "9b96a1321f1ac126ee93607ddbeb4d5cae7792f35125e34c5a827c2c0721dfb3",
+          "resources": [
+            "x86_64",
+            "1",
+            "max 100000",
+            "17179869184"
+          ],
+          "start": "Wed Dec 30 09:07:07 AM UTC 2026",
+          "threads": 16
+        },
+        "runtime": {
+          "args": [
+            "./solver",
+            "5/3",
+            "20",
+            "512",
+            "1",
+            "0.25",
+            "0",
+            "16",
+            "run"
+          ],
+          "cpu": "AMD EPYC 9335 32-Core Processor",
+          "cpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "libc": "glibc 2.35",
+          "math": "ec93672ba45de8a12ff774c9bcd993fa5c00155f0a64dfe1c4e984282eaf236e",
+          "solver": "db89652d614a0250c282c6575c42662562fe3391c7079a1b39d87b6d8a61eb6e"
+        }
+      },
+      "pinned": {
+        "receipt": {
+          "args": [
+            "timeout",
+            "900",
+            "python3",
+            "-B",
+            "faces.py",
+            "pinned",
+            "5/3"
+          ],
+          "command_sha256": "4b3ee99a4eb446e8b673e370abe64744d8c0e99b7f0b88d8f5e38594e8363afe",
+          "cpu": 16,
+          "end": "Wed Dec 30 09:08:56 AM UTC 2026",
+          "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+          "inputs": {
+            "faces.py": "93e685a775dd205bc253ed198829944ea0ee4202bb2d8e7362234f0497b73ff4",
+            "libm.so.6": "eaf47111e848a75348fff6a2232a1fbac70e262fb342beedcea4b914822ad937",
+            "probe.py": "84e1d2f2dd3006dbaca62f9d9604d5f467439af253c1420fe12ad7d4be801fcc",
+            "solver": "db89652d614a0250c282c6575c42662562fe3391c7079a1b39d87b6d8a61eb6e"
+          },
+          "memory": "16Gi",
+          "name": "sh30exact1-face-53pinned.1",
+          "output_sha256": "21a5abf4bc04168af0fe967d50318d93aabd919242a57ba3a02638c04cafc700",
+          "resources": [
+            "x86_64",
+            "1",
+            "max 100000",
+            "17179869184"
+          ],
+          "start": "Wed Dec 30 09:07:09 AM UTC 2026",
+          "threads": 16
+        },
+        "runtime": {
+          "args": [
+            "./solver",
+            "5/3",
+            "20",
+            "512",
+            "1",
+            "0.25",
+            "0",
+            "16",
+            "run"
+          ],
+          "cpu": "AMD EPYC 9335 32-Core Processor",
+          "cpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "libc": "glibc 2.35",
+          "math": "eaf47111e848a75348fff6a2232a1fbac70e262fb342beedcea4b914822ad937",
+          "solver": "db89652d614a0250c282c6575c42662562fe3391c7079a1b39d87b6d8a61eb6e"
+        }
+      }
+    },
+    "steps": [
+      32,
+      32
+    ]
+  }
+}
