@@ -1,0 +1,24 @@
+Wed Dec 30 00:56:58 UTC 2026
+78791fe8cbe2d73413bd115c3cfbe99fbd229ef3cbbd9d440d7ee6cd085fcfcc  disc
+
+running 1 test
+test models::graded::readiness::frame::carried_thermal ... REFINED sha256 4fc4134b674218b8bc9667b62cac61ce482fc4263c7b739bcdb4cfa841db5e2f
+CARRIED 306 myr 0.0000 cells 705750 with_field 313866 energy_J 6.25283742e43 toroidal 0.991776 peak_uG 1.012184e-1 ratio 2.4329e-4 strong 0.0000e0 gradient_l1 7.1160e-2 face_l1 6.9894e-2 failed 0 linear 0 high 1.9222e-3 0.0000e0 0.0000e0 wide 4.3912e-18 mass_change 0.00e0 seconds 1
+PASS 306 true
+CARRIED 310 myr 1.3321 cells 714787 with_field 390460 energy_J 6.40387002e43 toroidal 0.989930 peak_uG 1.049087e-1 ratio 1.5360e-3 strong 0.0000e0 gradient_l1 6.7826e-2 face_l1 6.6839e-2 failed 0 linear 0 high 1.3890e-3 3.1664e-6 1.0262e-10 wide 1.6366e-16 mass_change 6.66e-16 seconds 107
+PASS 310 true
+CARRIED 314 myr 2.4899 cells 726368 with_field 403970 energy_J 6.62847307e43 toroidal 0.984140 peak_uG 1.420399e-1 ratio 2.1418e-3 strong 0.0000e0 gradient_l1 6.7733e-2 face_l1 6.6858e-2 failed 0 linear 0 high 1.9791e-3 1.9844e-5 5.8452e-9 wide 4.8196e-16 mass_change 2.00e-15 seconds 180
+PASS 314 true
+CARRIED 318 myr 3.4254 cells 738039 with_field 416095 energy_J 6.88903279e43 toroidal 0.977969 peak_uG 1.778042e-1 ratio 3.2100e-3 strong 0.0000e0 gradient_l1 6.7725e-2 face_l1 6.6931e-2 failed 0 linear 0 high 2.7225e-3 5.6877e-5 4.6731e-8 wide 1.4793e-15 mass_change -1.11e-16 seconds 242
+PASS 318 true
+CARRIED 322 myr 4.2918 cells 749595 with_field 427914 energy_J 7.18543791e43 toroidal 0.971896 peak_uG 2.134357e-1 ratio 5.0545e-3 strong 0.0000e0 gradient_l1 6.8194e-2 face_l1 6.7451e-2 failed 0 linear 0 high 3.6342e-3 1.1912e-4 2.3158e-7 wide 4.9139e-15 mass_change 1.55e-15 seconds 292
+PASS 322 true
+CARRIED 326 myr 5.0000 cells 760684 with_field 439232 energy_J 7.48200613e43 toroidal 0.966914 peak_uG 2.667983e-1 ratio 8.3337e-3 strong 0.0000e0 gradient_l1 6.8621e-2 face_l1 6.8031e-2 failed 0 linear 0 high 4.3781e-3 2.0513e-4 4.7351e-7 wide 1.2734e-14 mass_change 0.00e0 seconds 333
+PASS 326 true
+GAS same true sha256 899b3855fd1d6fd3255a4db892d9dcf887e6e6382703491c2ba7733cdab825f3
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 84 filtered out; finished in 344.32s
+
+COMPLETE 0
+Wed Dec 30 01:02:43 UTC 2026
