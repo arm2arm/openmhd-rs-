@@ -1,0 +1,6 @@
+test_double_jump (__main__.Ledger.test_double_jump) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK

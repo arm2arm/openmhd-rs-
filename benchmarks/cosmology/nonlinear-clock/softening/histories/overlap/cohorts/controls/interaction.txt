@@ -1,0 +1,6 @@
+test_interaction (__main__.Cohort.test_interaction) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

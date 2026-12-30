@@ -1,0 +1,6 @@
+test_periodic_chain (__main__.Ledger.test_periodic_chain) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

@@ -1,0 +1,124 @@
+{
+  "1550": {
+    "clocks": {
+      "coarse": {
+        "chain": null,
+        "closest": [
+          259850,
+          1612
+        ],
+        "direct": 0,
+        "distance": 0.45951564731766914
+      },
+      "fine": {
+        "chain": [
+          9674,
+          259852
+        ],
+        "closest": [
+          22095,
+          259852
+        ],
+        "direct": 104,
+        "distance": 0.05092161666891878
+      },
+      "joint": {
+        "chain": [
+          259723,
+          1679
+        ],
+        "closest": [
+          259850,
+          1739
+        ],
+        "direct": 45,
+        "distance": 0.07755541317689763
+      },
+      "local": {
+        "chain": [
+          5580,
+          9998
+        ],
+        "closest": [
+          5709,
+          9932
+        ],
+        "direct": 15,
+        "distance": 0.11668033769907067
+      }
+    },
+    "sources": [
+      {
+        "leader": 5580,
+        "shared": 165,
+        "size": 182
+      },
+      {
+        "leader": 1549,
+        "shared": 84,
+        "size": 99
+      }
+    ]
+  },
+  "741": {
+    "clocks": {
+      "coarse": {
+        "chain": null,
+        "closest": [
+          13223,
+          250983
+        ],
+        "direct": 0,
+        "distance": 0.33456375807077127
+      },
+      "fine": {
+        "chain": [
+          872,
+          242791
+        ],
+        "closest": [
+          234407,
+          242532
+        ],
+        "direct": 50,
+        "distance": 0.04752785684414673
+      },
+      "joint": {
+        "chain": [
+          804,
+          246692
+        ],
+        "closest": [
+          9319,
+          246692
+        ],
+        "direct": 58,
+        "distance": 0.1254194620405454
+      },
+      "local": {
+        "chain": [
+          744,
+          242661
+        ],
+        "closest": [
+          234407,
+          238502
+        ],
+        "direct": 70,
+        "distance": 0.059668149901275114
+      }
+    },
+    "sources": [
+      {
+        "leader": 742,
+        "shared": 190,
+        "size": 234
+      },
+      {
+        "leader": 234278,
+        "shared": 79,
+        "size": 82
+      }
+    ]
+  }
+}

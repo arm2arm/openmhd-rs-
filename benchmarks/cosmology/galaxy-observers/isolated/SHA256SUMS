@@ -1,0 +1,13 @@
+92971d2fcb39c6c83da7863c16159fb3d260ba354216d71f8a40372b245ab247  PROTOCOL.md
+756702563f39386d4807c7fb1905776a9b917e90242ef8a6da3a8daeaf1683e7  isolated.py
+bc3312560a892c153abae3b073a406a666f67e53d9c783795f0db4dab9797c66  README.md
+269a1761cf22369f844642989b8abfba6a1bf37369560e9319b5e09805f8589b  report.json
+ff4991aef70caa43f4be325f5ce507e943191d1a9f8b6e4aa2bc41ed5c3057b8  ../observers.py
+31518a14084135acd2ab3d2a727ac58232d20dd4869ebd017d6fe151c6e5544d  ../../parent-halo/parent_halo.py
+481cee067526785bdaea9f341629e3816c6de36b8ce1cba38d3a657a33b10ec1  ../../../galaxy/stellar-winds/summary.py
+9dcbcaf34648d309de7e61cf798f6d4e1b04f9f7ab7cf1954774f180147a9cc5  ../../../galaxy/stellar-winds/evidence.json
+ebdf80debd773ee646cfd89dbf9d8daafb50667bf9fc430dcce665270ed584e6  ../../../galaxy/stellar-winds/rows/thermal.tsv
+53c6824293f174e3dead55b846f257671a084d4fe2339e15e8ea7bf0f2d66669  ../../../galaxy/stellar-winds/rows/kinetic.tsv
+175121dcd285424160b2176b97d12d808d940aab099e5991cc3fb8de43b294e0  ../../../galaxy/stellar-winds/fivefold/evidence.json
+decaf4434d7b687158c33f7e91a5e03e6edacca8f01e4d30ad95e6646610963b  ../../../galaxy/stellar-winds/fivefold/rows/thermal.tsv
+1ead55c47c32ba854dea782bb27b63f064bdfff7f27e8c8c424b9992c2b997d2  ../../../galaxy/stellar-winds/fivefold/rows/kinetic.tsv

@@ -1,0 +1,31 @@
+[
+  {
+    "args": [
+      "bash",
+      "-c",
+      "set -eu; python3 -V; python3 -m py_compile parent_halo.py observers.py measure.py run.py; ./solver format"
+    ],
+    "command_sha256": "9a0b83374b058d725bc475bfec6e23fb02acdf32ad827ab212a6a7123a42dd88",
+    "cpu": 1,
+    "end": "Wed Dec 30 12:07:33 AM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "measure.py": "d9fb25b81afcc5a3f04355764528b31882f452d7e21434ec58ac7efc5dce06f0",
+      "observers.py": "ff4991aef70caa43f4be325f5ce507e943191d1a9f8b6e4aa2bc41ed5c3057b8",
+      "parent_halo.py": "31518a14084135acd2ab3d2a727ac58232d20dd4869ebd017d6fe151c6e5544d",
+      "run.py": "1b1b097e5a7d82cba3a0732823c8d046a58ddea75c81e1bfc34736a8ec111190",
+      "solver": "042f5b1362c9feaad15d29c3ff9eac702ddc9208ad7b055074a9ad2333d81b22"
+    },
+    "memory": "4Gi",
+    "name": "c1a30-densepre01-compile.1",
+    "output_sha256": "7497793600e5ac2df6bdd285f7094419938f8126bab3d817d6ca882e7ad8ddaf",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "4294967296"
+    ],
+    "start": "Wed Dec 30 12:07:32 AM UTC 2026",
+    "threads": 1
+  }
+]

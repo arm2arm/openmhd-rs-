@@ -1,0 +1,6 @@
+test_relative (__main__.Cohort.test_relative) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

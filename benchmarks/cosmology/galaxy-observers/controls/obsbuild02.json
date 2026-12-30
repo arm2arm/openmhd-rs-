@@ -1,0 +1,32 @@
+[
+  {
+    "args": [
+      "python3",
+      "-m",
+      "py_compile",
+      "parent_halo.py",
+      "observers.py",
+      "test_observers.py"
+    ],
+    "command_sha256": "046db8fa3d59e67a75315c98a9f63223363e49cbe46bfa1d75de540fd3887c7c",
+    "cpu": 1,
+    "end": "Tue Dec 29 11:59:57 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "observers.py": "ff4991aef70caa43f4be325f5ce507e943191d1a9f8b6e4aa2bc41ed5c3057b8",
+      "parent_halo.py": "31518a14084135acd2ab3d2a727ac58232d20dd4869ebd017d6fe151c6e5544d",
+      "test_observers.py": "b59d016902e2bc48e14996cbe6065017b163128211a3368dd98c5641c9473f8f"
+    },
+    "memory": "1Gi",
+    "name": "c1a30-obsbuild02-compile.1",
+    "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "1073741824"
+    ],
+    "start": "Tue Dec 29 11:59:57 PM UTC 2026",
+    "threads": 1
+  }
+]

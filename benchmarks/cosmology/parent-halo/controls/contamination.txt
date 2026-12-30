@@ -1,0 +1,6 @@
+test_contamination (__main__.Parent.test_contamination) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK

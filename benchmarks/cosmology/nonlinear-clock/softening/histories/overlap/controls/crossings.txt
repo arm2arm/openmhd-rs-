@@ -1,0 +1,6 @@
+test_crossings (__main__.Ledger.test_crossings) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+OK

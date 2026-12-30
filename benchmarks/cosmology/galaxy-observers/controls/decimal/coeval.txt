@@ -1,0 +1,6 @@
+test_coeval (__main__.Observers.test_coeval) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.006s
+
+OK

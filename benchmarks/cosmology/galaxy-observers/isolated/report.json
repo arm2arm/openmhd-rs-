@@ -1,0 +1,2153 @@
+{
+  "fivefold-kinetic": {
+    "bulge_kpc": [
+      250.04584766240086,
+      250.12078499679802,
+      250.08662694849372
+    ],
+    "census": {
+      "all_ids": 1407573,
+      "components": {
+        "bulge": {
+          "count": 125000,
+          "ids": "338ecaf097ede13327767af3d7d4aeccc6dcbaf62ea1dc673778d11b2bcda229",
+          "mass": 0.38072575847709694
+        },
+        "dark": {
+          "count": 750000,
+          "ids": "f9418e186b84c7091c477b05b213b14e6865fd9133aa12faefbf5d97e011570a",
+          "mass": 37.80718336483932
+        },
+        "disc": {
+          "count": 400000,
+          "ids": "e2da72f21559061cdfbcfd5a6745058f55dcf86e76b51611fbece0c29ee72d76",
+          "mass": 5.0
+        },
+        "gas": {
+          "count": 76775,
+          "ids": "1c4a037102a022f5382042ef62036f3e5ebd534d1d560c449a9e32ef1497c6fe",
+          "mass": 0.46341890390392204
+        },
+        "holes": {
+          "count": 0,
+          "ids": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "mass": 0.0
+        },
+        "young": {
+          "count": 55798,
+          "ids": "3c5addd02e55fe67fea8de0d463c47c4183e52f02907b6aa6fef81bf62bb4d57",
+          "mass": 0.1615748458585843
+        }
+      },
+      "drawn": 0.16157484585858356,
+      "expected_locked": 0.15942370173807277,
+      "initial_cells": 227521,
+      "launched_event_mass": 0.1520423619692015,
+      "mass": 43.81290287307892,
+      "merged": 377650,
+      "next_name": 1785223,
+      "relative_history_difference": 2.956745959181717e-11,
+      "softening": 0.08772053214638598,
+      "split": 226904,
+      "steps": 1797,
+      "unaccounted_names": 0
+    },
+    "closest": 0,
+    "evidence": {
+      "archive": "08fbf0e1558d533ffb451fcb778f2df7a864d64b4afe8a6c66e529cf77d3704b",
+      "driver": "b8e19faab4dd446410fc67048040d781a543724f17f804d37d299fbec00a90f8",
+      "executable": "1808b01b2d0a69d1426feb697ded8cd4169859f994375d6bd171f3d300f21ae3",
+      "files": {
+        "frames/frame-0100.bin": "358f1a281dee07aac643da7c759d132d0fe3c904632e737d483eaca39325dde2",
+        "frames/restart.bin": "3b29bc195720c6db8c104c3d7023c18d7461844579bbbcb9f318159b668d2b80",
+        "hashes": "01156aa85165a48da413eb7bf2e12057fad0e66b77505d4c7ecff6959ae1e0c8",
+        "history.tsv": "df2cac3e37a1396c9ee8004ef953cdc7b829856411f23ace347dea7f915f24ef",
+        "receipt": "faf34985fc48a3380c4fee9a1cafd873d52e326fc0f8e80f9d705c7e5c287e7e"
+      },
+      "index": "1ead55c47c32ba854dea782bb27b63f064bdfff7f27e8c8c424b9992c2b997d2",
+      "mode": "kinetic",
+      "source": "fe362cd2fdb14c0795dd5f079c48c119c42482c8",
+      "workflow": "oc3-wf5dfe362c-kinetic.1"
+    },
+    "field": {
+      "bulge": {
+        "count": 241,
+        "mass": 0.0007340392623438431
+      },
+      "disc": {
+        "count": 4,
+        "mass": 5e-05
+      },
+      "gas": {
+        "count": 19162,
+        "mass": 0.12438355331548062
+      },
+      "holes": {
+        "count": 0,
+        "mass": 0.0
+      },
+      "young": {
+        "count": 0,
+        "mass": 0.0
+      }
+    },
+    "fof": {
+      "kept_members": 290698,
+      "largest_count": 289689,
+      "link_kpc": 1.1006424162982091,
+      "linked_pairs": 6447928,
+      "total_groups": 362736
+    },
+    "observer": {
+      "inventory": {
+        "gas": {
+          "count": 76775,
+          "field": 0.12438355331548062,
+          "overlap_count": 0,
+          "total": 0.46341890390392204
+        },
+        "holes": {
+          "count": 0,
+          "field": 0.0,
+          "overlap_count": 0,
+          "total": 0.0
+        },
+        "stars": {
+          "count": 580798,
+          "field": 0.0007840392623438429,
+          "overlap_count": 1,
+          "total": 5.542300604335681
+        }
+      },
+      "pairs": [
+        {
+          "centre_kpc": [
+            249.98708188883117,
+            250.14237807268916,
+            250.09760843759895
+          ],
+          "dm_count": 289689,
+          "dm_fof": 14.603100189035915,
+          "dm_ids": "27d2a05200645b76a717b17593e88d9e690debd84c2ea051a4ffcfd7fc578791",
+          "exclusive": {
+            "bulge": {
+              "count": 124755,
+              "mass": 0.3799795359904819
+            },
+            "disc": {
+              "count": 399996,
+              "mass": 4.999950000000002
+            },
+            "gas": {
+              "count": 57606,
+              "mass": 0.3390118870387536
+            },
+            "holes": {
+              "count": 0,
+              "mass": 0.0
+            },
+            "young": {
+              "count": 55798,
+              "mass": 0.1615748458585843
+            }
+          },
+          "gas": 0.3390118870387536,
+          "holes": 0.0,
+          "leader": 0,
+          "offset_kpc": 0.06356311959503393,
+          "r90": 31.384655013519094,
+          "stars": 5.541504381849067,
+          "uncertain_gas": {
+            "count": 0,
+            "mass": 0.0
+          }
+        },
+        {
+          "centre_kpc": [
+            238.97593029385823,
+            221.14187676992714,
+            270.1991165856947
+          ],
+          "dm_count": 81,
+          "dm_fof": 0.004083175803402646,
+          "dm_ids": "5795d265433b0af4f178496767402a3dda154543c90262d31c7233f2cfb5ad99",
+          "exclusive": {
+            "bulge": {
+              "count": 0,
+              "mass": 0.0
+            },
+            "disc": {
+              "count": 0,
+              "mass": 0.0
+            },
+            "gas": {
+              "count": 0,
+              "mass": 0.0
+            },
+            "holes": {
+              "count": 0,
+              "mass": 0.0
+            },
+            "young": {
+              "count": 0,
+              "mass": 0.0
+            }
+          },
+          "gas": 0.0,
+          "holes": 0.0,
+          "leader": 8240,
+          "offset_kpc": 36.970696936550745,
+          "r90": 4.872180921406292,
+          "stars": 0.0,
+          "uncertain_gas": {
+            "count": 0,
+            "mass": 0.0
+          }
+        },
+        {
+          "centre_kpc": [
+            239.78218972458998,
+            214.49441841036975,
+            254.75088287125672
+          ],
+          "dm_count": 113,
+          "dm_fof": 0.005696282293635791,
+          "dm_ids": "9e97e5eac0ed1871c465066725f6d98d6626f2da8ab62f6fdb8673941fb693bd",
+          "exclusive": {
+            "bulge": {
+              "count": 0,
+              "mass": 0.0
+            },
+            "disc": {
+              "count": 0,
+              "mass": 0.0
+            },
+            "gas": {
+              "count": 1,
+              "mass": 4.386992713702655e-06
+            },
+            "holes": {
+              "count": 0,
+              "mass": 0.0
+            },
+            "young": {
+              "count": 0,
+              "mass": 0.0
+            }
+          },
+          "gas": 4.386992713702655e-06,
+          "holes": 0.0,
+          "leader": 23334,
+          "offset_kpc": 37.36757891177847,
+          "r90": 5.97022692871455,
+          "stars": 0.0,
+          "uncertain_gas": {
+            "count": 0,
+            "mass": 0.0
+          }
+        },
+        {
+          "centre_kpc": [
+            233.84519796309425,
+            240.78061249353544,
+            219.42623465686697
+          ],
+          "dm_count": 102,
+          "dm_fof": 0.005141776937618147,
+          "dm_ids": "cd447223ada90bf3babde2a52b34b141beeadba1c308cee7736b96d00f8e74bd",
+          "exclusive": {
+            "bulge": {
+              "count": 0,
+              "mass": 0.0
+            },
+            "disc": {
+              "count": 0,
+              "mass": 0.0
+            },
+            "gas": {
+              "count": 1,
+              "mass": 3.448328195063784e-06
+            },
+            "holes": {
+              "count": 0,
+              "mass": 0.0
+            },
+            "young": {
+              "count": 0,
+              "mass": 0.0
+            }
+          },
+          "gas": 3.448328195063784e-06,
+          "holes": 0.0,
+          "leader": 31555,
+          "offset_kpc": 35.91322219666164,
+          "r90": 6.282931093792449,
+          "stars": 0.0,
+          "uncertain_gas": {
+            "count": 0,
+            "mass": 0.0
+          }
+        },
+        {
+          "centre_kpc": [
+            284.48040947697007,
+            251.45694603340536,
+            260.69121274539737
+          ],
+          "dm_count": 97,
+          "dm_fof": 0.004889729048519219,
+          "dm_ids": "46b8c8c7b41d21dfa77bbd671d17060a475cc3918f190f4fef6264316d9f7ca2",
+          "exclusive": {
+            "bulge": {
+              "count": 1,
+              "mass": 3.0458060678167755e-06
+            },
+            "disc": {
+              "count": 0,
+              "mass": 0.0
+            },
+            "gas": {
+              "count": 1,
+              "mass": 3.328197916222176e-06
+            },
+            "holes": {
+              "count": 0,
+              "mass": 0.0
+            },
+            "young": {
+              "count": 0,
+              "mass": 0.0
+            }
+          },
+          "gas": 3.328197916222176e-06,
+          "holes": 0.0,
+          "leader": 62320,
+          "offset_kpc": 36.055257780260334,
+          "r90": 4.703754559246909,
+          "stars": 3.0458060678167755e-06,
+          "uncertain_gas": {
+            "count": 0,
+            "mass": 0.0
+          }
+        },
+        {
+          "centre_kpc": [
+            224.02122358331152,
+            263.3320946256329,
+            224.29291991516956
+          ],
+          "dm_count": 84,
+          "dm_fof": 0.004234404536862003,
+          "dm_ids": "794cae73f3631a42533c55d1d95520b817c2ae34b59c642c982c91ec39f4c18d",
+          "exclusive": {
+            "bulge": {
+              "count": 0,
+              "mass": 0.0
+            },
+            "disc": {
+              "count": 0,
+              "mass": 0.0
+            },
+            "gas": {
+              "count": 0,
+              "mass": 0.0
+            },
+            "holes": {
+              "count": 0,
+              "mass": 0.0
+            },
+            "young": {
+              "count": 0,
+              "mass": 0.0
+            }
+          },
+          "gas": 0.0,
+          "holes": 0.0,
+          "leader": 67056,
+          "offset_kpc": 38.95041826589052,
+          "r90": 4.965246196523887,
+          "stars": 0.0,
+          "uncertain_gas": {
+            "count": 0,
+            "mass": 0.0
+          }
+        },
+        {
+          "centre_kpc": [
+            261.7275590480871,
+            257.96262474010433,
+            216.80318652086234
+          ],
+          "dm_count": 69,
+          "dm_fof": 0.003478260869565217,
+          "dm_ids": "f80af59ae6dec57e1015ced2f3c39417d889612042b4525054acf99f89da125d",
+          "exclusive": {
+            "bulge": {
+              "count": 0,
+              "mass": 0.0
+            },
+            "disc": {
+              "count": 0,
+              "mass": 0.0
+            },
+            "gas": {
+              "count": 1,
+              "mass": 3.643733055936006e-06
+            },
+            "holes": {
+              "count": 0,
+              "mass": 0.0
+            },
+            "young": {
+              "count": 0,
+              "mass": 0.0
+            }
+          },
+          "gas": 3.643733055936006e-06,
+          "holes": 0.0,
+          "leader": 71637,
+          "offset_kpc": 36.13508320397028,
+          "r90": 4.309999488920099,
+          "stars": 0.0,
+          "uncertain_gas": {
+            "count": 0,
+            "mass": 0.0
+          }
+        },
+        {
+          "centre_kpc": [
+            257.94676789307266,
+            280.32432522820665,
+            232.4953284939405
+          ],
+          "dm_count": 71,
+          "dm_fof": 0.003579080025204789,
+          "dm_ids": "87e35b1920eddedb311b6c5033d1a7b4cdf3ff420b19e653c5ea52364d528e48",
+          "exclusive": {
+            "bulge": {
+              "count": 1,
+              "mass": 3.0458060678167755e-06
+            },
+            "disc": {
+              "count": 0,
+              "mass": 0.0
+            },
+            "gas": {
+              "count": 0,
+              "mass": 0.0
+            },
+            "holes": {
+              "count": 0,
+              "mass": 0.0
+            },
+            "young": {
+              "count": 0,
+              "mass": 0.0
+            }
+          },
+          "gas": 0.0,
+          "holes": 0.0,
+          "leader": 75216,
+          "offset_kpc": 35.83478986011952,
+          "r90": 3.4359400952912234,
+          "stars": 3.0458060678167755e-06,
+          "uncertain_gas": {
+            "count": 0,
+            "mass": 0.0
+          }
+        },
+        {
+          "centre_kpc": [
+            284.1396233793888,
+            250.32766758208237,
+            248.11085361002742
+          ],
+          "dm_count": 105,
+          "dm_fof": 0.005293005671077504,
+          "dm_ids": "2368f6ef8f005033a308722d017d45948137b5bad09aa199edaa36a2c5308e8a",
+          "exclusive": {
+            "bulge": {
+              "count": 0,
+              "mass": 0.0
+            },
+            "disc": {
+              "count": 0,
+              "mass": 0.0
+            },
+            "gas": {
+              "count": 1,
+              "mass": 2.455901930547007e-06
+            },
+            "holes": {
+              "count": 0,
+              "mass": 0.0
+            },
+            "young": {
+              "count": 0,
+              "mass": 0.0
+            }
+          },
+          "gas": 2.455901930547007e-06,
+          "holes": 0.0,
+          "leader": 80167,
+          "offset_kpc": 34.151603525008355,
+          "r90": 5.282271443068342,
+          "stars": 0.0,
+          "uncertain_gas": {
+            "count": 0,
+            "mass": 0.0
+          }
+        },
+        {
+          "centre_kpc": [
+            224.31610884214828,
+            225.13317462386823,
+            253.4044882105421
+          ],
+          "dm_count": 136,
+          "dm_fof": 0.006855702583490863,
+          "dm_ids": "c3badd8a15755eedc87e0a102779d0f7c0087f3761df26765101901c2be00735",
+          "exclusive": {
+            "bulge": {
+              "count": 1,
+              "mass": 3.0458060678167755e-06
+            },
+            "disc": {
+              "count": 0,
+              "mass": 0.0
+            },
+            "gas": {
+              "count": 1,
+              "mass": 3.3634001797138215e-06
+            },
+            "holes": {
+              "count": 0,
+              "mass": 0.0
+            },
+            "young": {
+              "count": 0,
+              "mass": 0.0
+            }
+          },
+          "gas": 3.3634001797138215e-06,
+          "holes": 0.0,
+          "leader": 80822,
+          "offset_kpc": 36.01955490094183,
+          "r90": 5.865550384706835,
+          "stars": 3.0458060678167755e-06,
+          "uncertain_gas": {
+            "count": 0,
+            "mass": 0.0
+          }
+        },
+        {
+          "centre_kpc": [
+            251.04317571882424,
+            242.57492975887982,
+            286.9175006647798
+          ],
+          "dm_count": 77,
+          "dm_fof": 0.0038815374921235034,
+          "dm_ids": "76aec29a4895192a448f805e2ecc31673b22822aad2aca9efd400d9eecd0cfc2",
+          "exclusive": {
+            "bulge": {
+              "count": 1,
+              "mass": 3.0458060678167755e-06
+            },
+            "disc": {
+              "count": 0,
+              "mass": 0.0
+            },
+            "gas": {
+              "count": 0,
+              "mass": 0.0
+            },
+            "holes": {
+              "count": 0,
+              "mass": 0.0
+            },
+            "young": {
+              "count": 0,
+              "mass": 0.0
+            }
+          },
+          "gas": 0.0,
+          "holes": 0.0,
+          "leader": 82142,
+          "offset_kpc": 37.60914587209818,
+          "r90": 3.671080128848803,
+          "stars": 3.0458060678167755e-06,
+          "uncertain_gas": {
+            "count": 0,
+            "mass": 0.0
+          }
+        },
+        {
+          "centre_kpc": [
+            255.9704595773861,
+            274.133408150414,
+            223.70054023716145
+          ],
+          "dm_count": 74,
+          "dm_fof": 0.003730308758664146,
+          "dm_ids": "f017db79226e122f8efeb0f2c1d1066d6dba1117deb0dd2888bf45fa090d823e",
+          "exclusive": {
+            "bulge": {
+              "count": 0,
+              "mass": 0.0
+            },
+            "disc": {
+              "count": 0,
+              "mass": 0.0
+            },
+            "gas": {
+              "count": 1,
+              "mass": 2.836995696596194e-06
+            },
+            "holes": {
+              "count": 0,
+              "mass": 0.0
+            },
+            "young": {
+              "count": 0,
+              "mass": 0.0
+            }
+          },
+          "gas": 2.836995696596194e-06,
+          "holes": 0.0,
+          "leader": 97804,
+          "offset_kpc": 36.165351774850826,
+          "r90": 3.62957747356511,
+          "stars": 0.0,
+          "uncertain_gas": {
+            "count": 0,
+            "mass": 0.0
+          }
+        }
+      ]
+    },
+    "overlaps": {
+      "bulge": [
+        {
+          "id": 861251,
+          "owner": 0
+        }
+      ],
+      "disc": [],
+      "gas": [],
+      "holes": [],
+      "young": []
+    },
+    "primary": 0,
+    "spheres": {
+      "10": {
+        "bulge": {
+          "count": 117113,
+          "mass": 0.35670348602022606
+        },
+        "dark": {
+          "count": 64880,
+          "mass": 3.2705734089477
+        },
+        "disc": {
+          "count": 320296,
+          "mass": 4.003700000000002
+        },
+        "gas": {
+          "count": 40151,
+          "mass": 0.24721354552287417
+        },
+        "holes": {
+          "count": 0,
+          "mass": 0.0
+        },
+        "uncertain_gas": {
+          "count": 0,
+          "mass": 0.0
+        },
+        "young": {
+          "count": 51423,
+          "mass": 0.14843780710740972
+        }
+      },
+      "2": {
+        "bulge": {
+          "count": 76181,
+          "mass": 0.23203255205234974
+        },
+        "dark": {
+          "count": 3887,
+          "mass": 0.19594202898550725
+        },
+        "disc": {
+          "count": 60696,
+          "mass": 0.7587000000000002
+        },
+        "gas": {
+          "count": 5085,
+          "mass": 0.032962461940804356
+        },
+        "holes": {
+          "count": 0,
+          "mass": 0.0
+        },
+        "uncertain_gas": {
+          "count": 0,
+          "mass": 0.0
+        },
+        "young": {
+          "count": 13866,
+          "mass": 0.04094741221598265
+        }
+      },
+      "30": {
+        "bulge": {
+          "count": 124744,
+          "mass": 0.3799460321237359
+        },
+        "dark": {
+          "count": 250797,
+          "mass": 12.64257088846881
+        },
+        "disc": {
+          "count": 399996,
+          "mass": 4.999950000000002
+        },
+        "gas": {
+          "count": 57555,
+          "mass": 0.3388891276821878
+        },
+        "holes": {
+          "count": 0,
+          "mass": 0.0
+        },
+        "uncertain_gas": {
+          "count": 0,
+          "mass": 0.0
+        },
+        "young": {
+          "count": 55798,
+          "mass": 0.1615748458585843
+        }
+      }
+    },
+    "time_gyr": 0.5,
+    "units": "physical kpc and 1e10 Msun"
+  },
+  "fivefold-thermal": {
+    "bulge_kpc": [
+      250.00007601140712,
+      250.11104715371718,
+      250.0884465983812
+    ],
+    "census": {
+      "all_ids": 1416700,
+      "components": {
+        "bulge": {
+          "count": 125000,
+          "ids": "338ecaf097ede13327767af3d7d4aeccc6dcbaf62ea1dc673778d11b2bcda229",
+          "mass": 0.38072575847709694
+        },
+        "dark": {
+          "count": 750000,
+          "ids": "f9418e186b84c7091c477b05b213b14e6865fd9133aa12faefbf5d97e011570a",
+          "mass": 37.80718336483932
+        },
+        "disc": {
+          "count": 400000,
+          "ids": "e2da72f21559061cdfbcfd5a6745058f55dcf86e76b51611fbece0c29ee72d76",
+          "mass": 5.0
+        },
+        "gas": {
+          "count": 89101,
+          "ids": "f39d6117cae07ff86767108c8d63cdffecd66dd27d6b811fdde959c82f0d0610",
+          "mass": 0.4848716216456873
+        },
+        "holes": {
+          "count": 0,
+          "ids": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "mass": 0.0
+        },
+        "young": {
+          "count": 52599,
+          "ids": "11977bd1f434a0eece7b76f259d2fe23b91e3184f249127fe5f56f53ff5e1dd9",
+          "mass": 0.14012212811681896
+        }
+      },
+      "drawn": 0.14012212811681973,
+      "expected_locked": 0.13993292392074022,
+      "initial_cells": 227521,
+      "launched_event_mass": 0.0,
+      "mass": 43.81290287307892,
+      "merged": 488118,
+      "next_name": 1904818,
+      "relative_history_difference": 2.95907742753343e-11,
+      "softening": 0.08772053214638598,
+      "split": 349698,
+      "steps": 1897,
+      "unaccounted_names": 0
+    },
+    "closest": 0,
+    "evidence": {
+      "archive": "08fbf0e1558d533ffb451fcb778f2df7a864d64b4afe8a6c66e529cf77d3704b",
+      "driver": "b8e19faab4dd446410fc67048040d781a543724f17f804d37d299fbec00a90f8",
+      "executable": "1808b01b2d0a69d1426feb697ded8cd4169859f994375d6bd171f3d300f21ae3",
+      "files": {
+        "frames/frame-0100.bin": "59132b060fd5df75d380aeea97ba75f7a21eadf8273ae89040d55fc7e5530a85",
+        "frames/restart.bin": "2af877a809a3e1f1286ef7958f05abd9622c5677e006cd31923682f86ca90b63",
+        "hashes": "4f5577dc6b54374a63607833d34f3d7c591205301ccbd74da2054de40db81b69",
+        "history.tsv": "07498ffeebfafee79faf67947518e15b00128094fcb8155f4819be81031b278a",
+        "receipt": "b9c36f1ccfe686761bd28d806c13cae81e3245eb0c12f9b989b5dc75fef62506"
+      },
+      "index": "decaf4434d7b687158c33f7e91a5e03e6edacca8f01e4d30ad95e6646610963b",
+      "mode": "thermal",
+      "source": "fe362cd2fdb14c0795dd5f079c48c119c42482c8",
+      "workflow": "oc3-wf5dfe362c-thermal.1"
+    },
+    "field": {
+      "bulge": {
+        "count": 241,
+        "mass": 0.0007340392623438431
+      },
+      "disc": {
+        "count": 4,
+        "mass": 5e-05
+      },
+      "gas": {
+        "count": 19162,
+        "mass": 0.12436111888866513
+      },
+      "holes": {
+        "count": 0,
+        "mass": 0.0
+      },
+      "young": {
+        "count": 0,
+        "mass": 0.0
+      }
+    },
+    "fof": {
+      "kept_members": 290498,
+      "largest_count": 289622,
+      "link_kpc": 1.1006424162982091,
+      "linked_pairs": 6498284,
+      "total_groups": 362357
+    },
+    "observer": {
+      "inventory": {
+        "gas": {
+          "count": 89101,
+          "field": 0.12436111888866513,
+          "overlap_count": 1,
+          "total": 0.4848716216456873
+        },
+        "holes": {
+          "count": 0,
+          "field": 0.0,
+          "overlap_count": 0,
+          "total": 0.0
+        },
+        "stars": {
+          "count": 577599,
+          "field": 0.0007840392623438429,
+          "overlap_count": 0,
+          "total": 5.520847886593916
+        }
+      },
+      "pairs": [
+        {
+          "centre_kpc": [
+            250.03276866677604,
+            250.09938650936394,
+            250.11619935382316
+          ],
+          "dm_count": 289622,
+          "dm_fof": 14.59972274732199,
+          "dm_ids": "0490ef5ea3181db680a58d92378724ead3ce9d1cdd29def97499a88e2269865b",
+          "exclusive": {
+            "bulge": {
+              "count": 124758,
+              "mass": 0.37998867340868536
+            },
+            "disc": {
+              "count": 399996,
+              "mass": 4.999950000000002
+            },
+            "gas": {
+              "count": 69934,
+              "mass": 0.36049446624307824
+            },
+            "holes": {
+              "count": 0,
+              "mass": 0.0
+            },
+            "young": {
+              "count": 52599,
+              "mass": 0.14012212811681896
+            }
+          },
+          "gas": 0.36049446624307824,
+          "holes": 0.0,
+          "leader": 0,
+          "offset_kpc": 0.04444092456761568,
+          "r90": 31.376726156140204,
+          "stars": 5.520060801525505,
+          "uncertain_gas": {
+            "count": 0,
+            "mass": 0.0
+          }
+        },
+        {
+          "centre_kpc": [
+            240.7245384921283,
+            221.03040128595225,
+            271.785072588356
+          ],
+          "dm_count": 66,
+          "dm_fof": 0.00332703213610586,
+          "dm_ids": "0e88ddd9dd4e2b918bab9ad77d1d66c93d159f29ee02fc9a5ca5c096ca155f5e",
+          "exclusive": {
+            "bulge": {
+              "count": 0,
+              "mass": 0.0
+            },
+            "disc": {
+              "count": 0,
+              "mass": 0.0
+            },
+            "gas": {
+              "count": 1,
+              "mass": 3.092431281306656e-06
+            },
+            "holes": {
+              "count": 0,
+              "mass": 0.0
+            },
+            "young": {
+              "count": 0,
+              "mass": 0.0
+            }
+          },
+          "gas": 3.092431281306656e-06,
+          "holes": 0.0,
+          "leader": 8240,
+          "offset_kpc": 37.44947449173022,
+          "r90": 4.448482489675692,
+          "stars": 0.0,
+          "uncertain_gas": {
+            "count": 0,
+            "mass": 0.0
+          }
+        },
+        {
+          "centre_kpc": [
+            247.367525461226,
+            285.04700249829693,
+            258.60624496104936
+          ],
+          "dm_count": 76,
+          "dm_fof": 0.0038311279143037175,
+          "dm_ids": "26d2cd3f39707c30d4be0f56949e79ae3c9e8305135c6a3205b56d3dd638e260",
+          "exclusive": {
+            "bulge": {
+              "count": 0,
+              "mass": 0.0
+            },
+            "disc": {
+              "count": 0,
+              "mass": 0.0
+            },
+            "gas": {
+              "count": 1,
+              "mass": 3.3186452703485007e-06
+            },
+            "holes": {
+              "count": 0,
+              "mass": 0.0
+            },
+            "young": {
+              "count": 0,
+              "mass": 0.0
+            }
+          },
+          "gas": 3.3186452703485007e-06,
+          "holes": 0.0,
+          "leader": 20822,
+          "offset_kpc": 36.05557082039889,
+          "r90": 3.7269439763507792,
+          "stars": 0.0,
+          "uncertain_gas": {
+            "count": 0,
+            "mass": 0.0
+          }
+        },
+        {
+          "centre_kpc": [
+            242.78513865737543,
+            247.1327029550208,
+            283.9111976223968
+          ],
+          "dm_count": 87,
+          "dm_fof": 0.004385633270321361,
+          "dm_ids": "dd3d3c9c9cc5ae797d97610e795554376e9b80506a2c3d245bc481f40027e915",
+          "exclusive": {
+            "bulge": {
+              "count": 0,
+              "mass": 0.0
+            },
+            "disc": {
+              "count": 0,
+              "mass": 0.0
+            },
+            "gas": {
+              "count": 1,
+              "mass": 3.614330004242308e-06
+            },
+            "holes": {
+              "count": 0,
+              "mass": 0.0
+            },
+            "young": {
+              "count": 0,
+              "mass": 0.0
+            }
+          },
+          "gas": 3.614330004242308e-06,
+          "holes": 0.0,
+          "leader": 33540,
+          "offset_kpc": 34.71173205158535,
+          "r90": 3.908114234393177,
+          "stars": 0.0,
+          "uncertain_gas": {
+            "count": 0,
+            "mass": 0.0
+          }
+        },
+        {
+          "centre_kpc": [
+            259.5295502385186,
+            276.2200066188286,
+            271.97799592273043
+          ],
+          "dm_count": 133,
+          "dm_fof": 0.006704473850031506,
+          "dm_ids": "2294616f68ccfc3f78d498b8f33c4fe568068a850b0d7fe5f22d933bc3bced16",
+          "exclusive": {
+            "bulge": {
+              "count": 0,
+              "mass": 0.0
+            },
+            "disc": {
+              "count": 0,
+              "mass": 0.0
+            },
+            "gas": {
+              "count": 0,
+              "mass": 0.0
+            },
+            "holes": {
+              "count": 0,
+              "mass": 0.0
+            },
+            "young": {
+              "count": 0,
+              "mass": 0.0
+            }
+          },
+          "gas": 0.0,
+          "holes": 0.0,
+          "leader": 56468,
+          "offset_kpc": 35.37853887626126,
+          "r90": 4.408717510178948,
+          "stars": 0.0,
+          "uncertain_gas": {
+            "count": 0,
+            "mass": 0.0
+          }
+        },
+        {
+          "centre_kpc": [
+            280.21812246749914,
+            255.324729160749,
+            266.59914808796077
+          ],
+          "dm_count": 66,
+          "dm_fof": 0.00332703213610586,
+          "dm_ids": "2d083e34704ba4c73d8b0b4518afb1a2fad6b2f7015f539c71e69bd8e41edfdf",
+          "exclusive": {
+            "bulge": {
+              "count": 0,
+              "mass": 0.0
+            },
+            "disc": {
+              "count": 0,
+              "mass": 0.0
+            },
+            "gas": {
+              "count": 0,
+              "mass": 0.0
+            },
+            "holes": {
+              "count": 0,
+              "mass": 0.0
+            },
+            "young": {
+              "count": 0,
+              "mass": 0.0
+            }
+          },
+          "gas": 0.0,
+          "holes": 0.0,
+          "leader": 63601,
+          "offset_kpc": 34.826944674647905,
+          "r90": 4.284794265895615,
+          "stars": 0.0,
+          "uncertain_gas": {
+            "count": 0,
+            "mass": 0.0
+          }
+        },
+        {
+          "centre_kpc": [
+            271.80951674229914,
+            273.68819755514596,
+            263.2551206534396
+          ],
+          "dm_count": 67,
+          "dm_fof": 0.0033774417139256457,
+          "dm_ids": "f77021a5a77d4d1ee41e2a2f4fd04b7d0b14a9485d01c88ffb2f2b26b1ae131f",
+          "exclusive": {
+            "bulge": {
+              "count": 0,
+              "mass": 0.0
+            },
+            "disc": {
+              "count": 0,
+              "mass": 0.0
+            },
+            "gas": {
+              "count": 0,
+              "mass": 0.0
+            },
+            "holes": {
+              "count": 0,
+              "mass": 0.0
+            },
+            "young": {
+              "count": 0,
+              "mass": 0.0
+            }
+          },
+          "gas": 0.0,
+          "holes": 0.0,
+          "leader": 65055,
+          "offset_kpc": 34.711597942446126,
+          "r90": 4.405905291000836,
+          "stars": 0.0,
+          "uncertain_gas": {
+            "count": 0,
+            "mass": 0.0
+          }
+        },
+        {
+          "centre_kpc": [
+            252.21056719975283,
+            249.90979907601488,
+            284.9194848364158
+          ],
+          "dm_count": 83,
+          "dm_fof": 0.004183994959042218,
+          "dm_ids": "7faa637cada5974c9cbcaf5324f0b6d33a44440f0a0c26b07eb0b55558af44d4",
+          "exclusive": {
+            "bulge": {
+              "count": 0,
+              "mass": 0.0
+            },
+            "disc": {
+              "count": 0,
+              "mass": 0.0
+            },
+            "gas": {
+              "count": 0,
+              "mass": 0.0
+            },
+            "holes": {
+              "count": 0,
+              "mass": 0.0
+            },
+            "young": {
+              "count": 0,
+              "mass": 0.0
+            }
+          },
+          "gas": 0.0,
+          "holes": 0.0,
+          "leader": 69556,
+          "offset_kpc": 34.90169045794143,
+          "r90": 3.5286343322454465,
+          "stars": 0.0,
+          "uncertain_gas": {
+            "count": 0,
+            "mass": 0.0
+          }
+        },
+        {
+          "centre_kpc": [
+            254.25442661223857,
+            271.63751599360535,
+            221.70776063711753
+          ],
+          "dm_count": 95,
+          "dm_fof": 0.004788909892879647,
+          "dm_ids": "c6306cad5c76365316d32da92c8a244c55b3776a11994dd2b3c765f8fb1a0986",
+          "exclusive": {
+            "bulge": {
+              "count": 0,
+              "mass": 0.0
+            },
+            "disc": {
+              "count": 0,
+              "mass": 0.0
+            },
+            "gas": {
+              "count": 0,
+              "mass": 0.0
+            },
+            "holes": {
+              "count": 0,
+              "mass": 0.0
+            },
+            "young": {
+              "count": 0,
+              "mass": 0.0
+            }
+          },
+          "gas": 0.0,
+          "holes": 0.0,
+          "leader": 75471,
+          "offset_kpc": 35.87410898379692,
+          "r90": 5.3270899541431,
+          "stars": 0.0,
+          "uncertain_gas": {
+            "count": 0,
+            "mass": 0.0
+          }
+        },
+        {
+          "centre_kpc": [
+            222.79788596166097,
+            237.88424022566082,
+            228.60749468333415
+          ],
+          "dm_count": 136,
+          "dm_fof": 0.006855702583490863,
+          "dm_ids": "3cdecccf37acc8d713ec393cda54dfd8f692b71e71c85d7bec03e2dc5c997db4",
+          "exclusive": {
+            "bulge": {
+              "count": 1,
+              "mass": 3.0458060678167755e-06
+            },
+            "disc": {
+              "count": 0,
+              "mass": 0.0
+            },
+            "gas": {
+              "count": 1,
+              "mass": 3.2722623889647e-06
+            },
+            "holes": {
+              "count": 0,
+              "mass": 0.0
+            },
+            "young": {
+              "count": 0,
+              "mass": 0.0
+            }
+          },
+          "gas": 3.2722623889647e-06,
+          "holes": 0.0,
+          "leader": 92477,
+          "offset_kpc": 36.75439084429287,
+          "r90": 6.393881565555234,
+          "stars": 3.0458060678167755e-06,
+          "uncertain_gas": {
+            "count": 0,
+            "mass": 0.0
+          }
+        },
+        {
+          "centre_kpc": [
+            260.92872729323994,
+            224.0803727698785,
+            234.97189721129814
+          ],
+          "dm_count": 67,
+          "dm_fof": 0.0033774417139256457,
+          "dm_ids": "a50936905f958e4bd06679e232d66c965c42117473c3f1f1f1394f38c47371d1",
+          "exclusive": {
+            "bulge": {
+              "count": 0,
+              "mass": 0.0
+            },
+            "disc": {
+              "count": 0,
+              "mass": 0.0
+            },
+            "gas": {
+              "count": 1,
+              "mass": 2.7388449991024577e-06
+            },
+            "holes": {
+              "count": 0,
+              "mass": 0.0
+            },
+            "young": {
+              "count": 0,
+              "mass": 0.0
+            }
+          },
+          "gas": 2.7388449991024577e-06,
+          "holes": 0.0,
+          "leader": 100533,
+          "offset_kpc": 32.024076771851874,
+          "r90": 4.04623813480617,
+          "stars": 0.0,
+          "uncertain_gas": {
+            "count": 0,
+            "mass": 0.0
+          }
+        }
+      ]
+    },
+    "overlaps": {
+      "bulge": [],
+      "disc": [],
+      "gas": [
+        {
+          "id": 1867064,
+          "owner": 100533
+        }
+      ],
+      "holes": [],
+      "young": []
+    },
+    "primary": 0,
+    "spheres": {
+      "10": {
+        "bulge": {
+          "count": 117076,
+          "mass": 0.35659079119571685
+        },
+        "dark": {
+          "count": 64728,
+          "mass": 3.2629111531190924
+        },
+        "disc": {
+          "count": 314902,
+          "mass": 3.936275000000001
+        },
+        "gas": {
+          "count": 49881,
+          "mass": 0.2571362040729378
+        },
+        "holes": {
+          "count": 0,
+          "mass": 0.0
+        },
+        "uncertain_gas": {
+          "count": 0,
+          "mass": 0.0
+        },
+        "young": {
+          "count": 49353,
+          "mass": 0.13034644250115962
+        }
+      },
+      "2": {
+        "bulge": {
+          "count": 76990,
+          "mass": 0.23449660916121354
+        },
+        "dark": {
+          "count": 3957,
+          "mass": 0.19947069943289225
+        },
+        "disc": {
+          "count": 63789,
+          "mass": 0.7973625000000003
+        },
+        "gas": {
+          "count": 8038,
+          "mass": 0.045834470134330424
+        },
+        "holes": {
+          "count": 0,
+          "mass": 0.0
+        },
+        "uncertain_gas": {
+          "count": 0,
+          "mass": 0.0
+        },
+        "young": {
+          "count": 15800,
+          "mass": 0.04244001714152319
+        }
+      },
+      "30": {
+        "bulge": {
+          "count": 124744,
+          "mass": 0.3799460321237359
+        },
+        "dark": {
+          "count": 250848,
+          "mass": 12.64514177693762
+        },
+        "disc": {
+          "count": 399996,
+          "mass": 4.999950000000002
+        },
+        "gas": {
+          "count": 69901,
+          "mass": 0.3604192467159791
+        },
+        "holes": {
+          "count": 0,
+          "mass": 0.0
+        },
+        "uncertain_gas": {
+          "count": 0,
+          "mass": 0.0
+        },
+        "young": {
+          "count": 52599,
+          "mass": 0.14012212811681896
+        }
+      }
+    },
+    "time_gyr": 0.5,
+    "units": "physical kpc and 1e10 Msun"
+  },
+  "original-kinetic": {
+    "bulge_kpc": [
+      249.6950825725655,
+      249.87172044559588,
+      249.9860562817397
+    ],
+    "census": {
+      "all_ids": 282260,
+      "components": {
+        "bulge": {
+          "count": 25000,
+          "ids": "5c33f52f8dc0feb0da6b8389820d582e4d923900d4bbc2120e0eae2320f2353b",
+          "mass": 0.38072575847709694
+        },
+        "dark": {
+          "count": 150000,
+          "ids": "91429acb076e790b2eb5c752c44f90c6653ad178fbfa80017475fd71d56241fb",
+          "mass": 37.80718336483932
+        },
+        "disc": {
+          "count": 80000,
+          "ids": "7eeb57abcce426628c288a7334d8729a6f72d71ea713bfdd1e6186bcb12a4004",
+          "mass": 5.0
+        },
+        "gas": {
+          "count": 16879,
+          "ids": "62b51a198cb06ae57b9a643011942a1f72d4f08b6aee285dac03bbc61330a1fd",
+          "mass": 0.4685291882319288
+        },
+        "holes": {
+          "count": 0,
+          "ids": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "mass": 0.0
+        },
+        "young": {
+          "count": 10381,
+          "ids": "c9c582e5a4bbd65ff32e0d1a3ca5d83158737cafed30a47f2268bafafe7297cb",
+          "mass": 0.1564647352482294
+        }
+      },
+      "drawn": 0.15646473524822938,
+      "expected_locked": 0.15664802094470567,
+      "initial_cells": 47703,
+      "launched_event_mass": 0.11990092328569271,
+      "mass": 43.81290304679657,
+      "merged": 98001,
+      "next_name": 380261,
+      "relative_history_difference": 3.711697615926823e-12,
+      "softening": 0.15,
+      "split": 67177,
+      "steps": 1162,
+      "unaccounted_names": 0
+    },
+    "closest": 0,
+    "evidence": {
+      "archive": "546d266009d84f85ff375749114591f1acbd26f3930d39c1d476d3b42247fa4f",
+      "driver": "a4ba4147426253362fb99366a4bc8ae1386c5a1f21574c4041f00c6923403220",
+      "executable": "ef96e08bd6d8871c90d6cab3ae119b08647d31b2d56e94e04153713c0ed7c231",
+      "files": {
+        "frames/frame-0100.bin": "bf741cfba121d2174974e4334b11423889a7663d404943f56de6d3a8b1c465ad",
+        "frames/restart.bin": "b7394b7eae4f1db745de81d74e25a03f4a4568bbad960c72a65edccc5c561138",
+        "hashes": "bdac5d21f4e5ad483cca4650065620c8ca3a2fc0594e3c53b9cbb749a8207b70",
+        "history.tsv": "58b8f7c6114167bb44f4761e4e854ddfb4092670a7d2277d695ec16ecfa6231f",
+        "receipt": "638643a411289fcaa6379d66e5e96e9087ca1d08b62dd30ace27e731d37dbe01"
+      },
+      "index": "53c6824293f174e3dead55b846f257671a084d4fe2339e15e8ea7bf0f2d66669",
+      "mode": "kinetic",
+      "source": "4dfb0568af0a758fe51f787164e18bfc8fda53ee",
+      "workflow": "oc3-disc4dfb05-kinetic.1"
+    },
+    "field": {
+      "bulge": {
+        "count": 57,
+        "mass": 0.000868054729327781
+      },
+      "disc": {
+        "count": 0,
+        "mass": 0.0
+      },
+      "gas": {
+        "count": 3954,
+        "mass": 0.1256015672130636
+      },
+      "holes": {
+        "count": 0,
+        "mass": 0.0
+      },
+      "young": {
+        "count": 1,
+        "mass": 9.034857230587977e-06
+      }
+    },
+    "fof": {
+      "kept_members": 58313,
+      "largest_count": 58247,
+      "link_kpc": 1.8820720577620575,
+      "linked_pairs": 1261215,
+      "total_groups": 72426
+    },
+    "observer": {
+      "inventory": {
+        "gas": {
+          "count": 16879,
+          "field": 0.1256015672130636,
+          "overlap_count": 1,
+          "total": 0.4685291882319288
+        },
+        "holes": {
+          "count": 0,
+          "field": 0.0,
+          "overlap_count": 0,
+          "total": 0.0
+        },
+        "stars": {
+          "count": 115381,
+          "field": 0.0008770895865583691,
+          "overlap_count": 0,
+          "total": 5.537190493725326
+        }
+      },
+      "pairs": [
+        {
+          "centre_kpc": [
+            250.08478500194312,
+            249.8668486082878,
+            249.9605497532923
+          ],
+          "dm_count": 58247,
+          "dm_fof": 14.681033396345306,
+          "dm_ids": "846496fa3652cb88b3b42f4e3a4d82f7d6204584c971f32214902fb701358868",
+          "exclusive": {
+            "bulge": {
+              "count": 24943,
+              "mass": 0.3798577037477692
+            },
+            "disc": {
+              "count": 80000,
+              "mass": 5.000000000000001
+            },
+            "gas": {
+              "count": 12921,
+              "mass": 0.34288584690717905
+            },
+            "holes": {
+              "count": 0,
+              "mass": 0.0
+            },
+            "young": {
+              "count": 10380,
+              "mass": 0.15645570039099882
+            }
+          },
+          "gas": 0.3428858469071791,
+          "holes": 0.0,
+          "leader": 0,
+          "offset_kpc": 0.3905666412470665,
+          "r90": 31.715008366291638,
+          "stars": 5.5363134041387685,
+          "uncertain_gas": {
+            "count": 0,
+            "mass": 0.0
+          }
+        },
+        {
+          "centre_kpc": [
+            258.5697293387425,
+            282.99198205177845,
+            245.48417510897468
+          ],
+          "dm_count": 66,
+          "dm_fof": 0.0166351606805293,
+          "dm_ids": "d1549d41a5c0911b263d716896f94fcc33fce77ecc157edc1261aec04c1e43f5",
+          "exclusive": {
+            "bulge": {
+              "count": 0,
+              "mass": 0.0
+            },
+            "disc": {
+              "count": 0,
+              "mass": 0.0
+            },
+            "gas": {
+              "count": 4,
+              "mass": 4.1774111686079415e-05
+            },
+            "holes": {
+              "count": 0,
+              "mass": 0.0
+            },
+            "young": {
+              "count": 0,
+              "mass": 0.0
+            }
+          },
+          "gas": 4.1774111686079415e-05,
+          "holes": 0.0,
+          "leader": 12144,
+          "offset_kpc": 34.58291511975361,
+          "r90": 7.666461479997423,
+          "stars": 0.0,
+          "uncertain_gas": {
+            "count": 0,
+            "mass": 0.0
+          }
+        }
+      ]
+    },
+    "overlaps": {
+      "bulge": [],
+      "disc": [],
+      "gas": [
+        {
+          "id": 274796,
+          "owner": 12144
+        }
+      ],
+      "holes": [],
+      "young": []
+    },
+    "primary": 0,
+    "spheres": {
+      "10": {
+        "bulge": {
+          "count": 23405,
+          "mass": 0.3564354550862582
+        },
+        "dark": {
+          "count": 13026,
+          "mass": 3.2831758034026457
+        },
+        "disc": {
+          "count": 64114,
+          "mass": 4.007125000000002
+        },
+        "gas": {
+          "count": 8499,
+          "mass": 0.2415274920148867
+        },
+        "holes": {
+          "count": 0,
+          "mass": 0.0
+        },
+        "uncertain_gas": {
+          "count": 0,
+          "mass": 0.0
+        },
+        "young": {
+          "count": 9601,
+          "mass": 0.14437195079934065
+        }
+      },
+      "2": {
+        "bulge": {
+          "count": 15218,
+          "mass": 0.23175538370017848
+        },
+        "dark": {
+          "count": 844,
+          "mass": 0.21272841839949586
+        },
+        "disc": {
+          "count": 13201,
+          "mass": 0.8250625000000003
+        },
+        "gas": {
+          "count": 1088,
+          "mass": 0.035827179827659
+        },
+        "holes": {
+          "count": 0,
+          "mass": 0.0
+        },
+        "uncertain_gas": {
+          "count": 0,
+          "mass": 0.0
+        },
+        "young": {
+          "count": 2814,
+          "mass": 0.04506566910628898
+        }
+      },
+      "30": {
+        "bulge": {
+          "count": 24939,
+          "mass": 0.3797967876264129
+        },
+        "dark": {
+          "count": 50009,
+          "mass": 12.604662885948326
+        },
+        "disc": {
+          "count": 80000,
+          "mass": 5.000000000000001
+        },
+        "gas": {
+          "count": 12883,
+          "mass": 0.3424174733853494
+        },
+        "holes": {
+          "count": 0,
+          "mass": 0.0
+        },
+        "uncertain_gas": {
+          "count": 0,
+          "mass": 0.0
+        },
+        "young": {
+          "count": 10380,
+          "mass": 0.15645570039099882
+        }
+      }
+    },
+    "time_gyr": 0.5,
+    "units": "physical kpc and 1e10 Msun"
+  },
+  "original-thermal": {
+    "bulge_kpc": [
+      249.74001580533283,
+      249.84827576220522,
+      249.9956714688352
+    ],
+    "census": {
+      "all_ids": 282024,
+      "components": {
+        "bulge": {
+          "count": 25000,
+          "ids": "5c33f52f8dc0feb0da6b8389820d582e4d923900d4bbc2120e0eae2320f2353b",
+          "mass": 0.38072575847709694
+        },
+        "dark": {
+          "count": 150000,
+          "ids": "91429acb076e790b2eb5c752c44f90c6653ad178fbfa80017475fd71d56241fb",
+          "mass": 37.80718336483932
+        },
+        "disc": {
+          "count": 80000,
+          "ids": "7eeb57abcce426628c288a7334d8729a6f72d71ea713bfdd1e6186bcb12a4004",
+          "mass": 5.0
+        },
+        "gas": {
+          "count": 18434,
+          "ids": "1c5765f35fccf59a0976a66fbe7b47bb92d0f3ff44f1aa6ad2e11e641d8d4a8a",
+          "mass": 0.49864810288419686
+        },
+        "holes": {
+          "count": 0,
+          "ids": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "mass": 0.0
+        },
+        "young": {
+          "count": 8590,
+          "ids": "ebb1cdfa91f2bbc5e6eb6aaf0e76a8e87a5e93384e3ab38c86e94cb37397264e",
+          "mass": 0.12634582059596117
+        }
+      },
+      "drawn": 0.1263458205959612,
+      "expected_locked": 0.12485781879714533,
+      "initial_cells": 47703,
+      "launched_event_mass": 0.0,
+      "mass": 43.81290304679657,
+      "merged": 137827,
+      "next_name": 419851,
+      "relative_history_difference": 3.7132519281612986e-12,
+      "softening": 0.15,
+      "split": 108558,
+      "steps": 1247,
+      "unaccounted_names": 0
+    },
+    "closest": 0,
+    "evidence": {
+      "archive": "546d266009d84f85ff375749114591f1acbd26f3930d39c1d476d3b42247fa4f",
+      "driver": "a4ba4147426253362fb99366a4bc8ae1386c5a1f21574c4041f00c6923403220",
+      "executable": "ef96e08bd6d8871c90d6cab3ae119b08647d31b2d56e94e04153713c0ed7c231",
+      "files": {
+        "frames/frame-0100.bin": "9fdc889b5ddd02ff2b7db77bb67a15efef90381b6ffb479d9e31b51702bde21d",
+        "frames/restart.bin": "e6d14df465ce882f329b248ba7146eb1e9208261dca59aa6e71adaa0eb89a75e",
+        "hashes": "6bc1cf69d2faa5617668ac5d7648f1899c6699ba5e478530cc85ca0967586cf7",
+        "history.tsv": "2c0305de513da8366080577da73cadafd84fc6b8b68e80b93a8906e961b826a1",
+        "receipt": "0c3ddb6e11e3d0eee7c321b9b727a0ae15c191105cfb421f0778de6f332527cf"
+      },
+      "index": "ebdf80debd773ee646cfd89dbf9d8daafb50667bf9fc430dcce665270ed584e6",
+      "mode": "thermal",
+      "source": "4dfb0568af0a758fe51f787164e18bfc8fda53ee",
+      "workflow": "oc3-disc4dfb05-thermal.1"
+    },
+    "field": {
+      "bulge": {
+        "count": 56,
+        "mass": 0.0008528256989886972
+      },
+      "disc": {
+        "count": 0,
+        "mass": 0.0
+      },
+      "gas": {
+        "count": 3943,
+        "mass": 0.125437572723037
+      },
+      "holes": {
+        "count": 0,
+        "mass": 0.0
+      },
+      "young": {
+        "count": 0,
+        "mass": 0.0
+      }
+    },
+    "fof": {
+      "kept_members": 58652,
+      "largest_count": 58353,
+      "link_kpc": 1.8820720577620575,
+      "linked_pairs": 1261901,
+      "total_groups": 72428
+    },
+    "observer": {
+      "inventory": {
+        "gas": {
+          "count": 18434,
+          "field": 0.125437572723037,
+          "overlap_count": 2,
+          "total": 0.49864810288419686
+        },
+        "holes": {
+          "count": 0,
+          "field": 0.0,
+          "overlap_count": 0,
+          "total": 0.0
+        },
+        "stars": {
+          "count": 113590,
+          "field": 0.0008528256989886972,
+          "overlap_count": 1,
+          "total": 5.507071579073059
+        }
+      },
+      "pairs": [
+        {
+          "centre_kpc": [
+            250.06616563807322,
+            249.8663268383395,
+            250.0215890285566
+          ],
+          "dm_count": 58353,
+          "dm_fof": 14.707750472589792,
+          "dm_ids": "7f45114c3402d6d648a84d6b5d6bd354b37a36a1a254e83417b98982472e5d07",
+          "exclusive": {
+            "bulge": {
+              "count": 24943,
+              "mass": 0.3798577037477692
+            },
+            "disc": {
+              "count": 80000,
+              "mass": 5.000000000000001
+            },
+            "gas": {
+              "count": 14484,
+              "mass": 0.37315226789614286
+            },
+            "holes": {
+              "count": 0,
+              "mass": 0.0
+            },
+            "young": {
+              "count": 8590,
+              "mass": 0.12634582059596117
+            }
+          },
+          "gas": 0.3731522678961429,
+          "holes": 0.0,
+          "leader": 0,
+          "offset_kpc": 0.32767556309266915,
+          "r90": 31.779684603548212,
+          "stars": 5.50620352434373,
+          "uncertain_gas": {
+            "count": 0,
+            "mass": 0.0
+          }
+        },
+        {
+          "centre_kpc": [
+            245.83049075874223,
+            276.1191145522893,
+            270.75193695177234
+          ],
+          "dm_count": 80,
+          "dm_fof": 0.020163831127914304,
+          "dm_ids": "aa677beb840defcbd1495bdd2fbe80ab11c24659a8f97155cd55a83b5167c9c0",
+          "exclusive": {
+            "bulge": {
+              "count": 1,
+              "mass": 1.5229030339083879e-05
+            },
+            "disc": {
+              "count": 0,
+              "mass": 0.0
+            },
+            "gas": {
+              "count": 1,
+              "mass": 1.1997828462354156e-05
+            },
+            "holes": {
+              "count": 0,
+              "mass": 0.0
+            },
+            "young": {
+              "count": 0,
+              "mass": 0.0
+            }
+          },
+          "gas": 1.1997828462354156e-05,
+          "holes": 0.0,
+          "leader": 2004,
+          "offset_kpc": 33.70851396342879,
+          "r90": 8.646149803312252,
+          "stars": 1.5229030339083879e-05,
+          "uncertain_gas": {
+            "count": 0,
+            "mass": 0.0
+          }
+        },
+        {
+          "centre_kpc": [
+            263.17597662459093,
+            215.0638621878175,
+            238.4755950932015
+          ],
+          "dm_count": 97,
+          "dm_fof": 0.024448645242596094,
+          "dm_ids": "52c229a23bfbcba35852cb368b0ea97d053a3453181a636b0c81e792e955e6b9",
+          "exclusive": {
+            "bulge": {
+              "count": 0,
+              "mass": 0.0
+            },
+            "disc": {
+              "count": 0,
+              "mass": 0.0
+            },
+            "gas": {
+              "count": 4,
+              "mass": 3.369084432443438e-05
+            },
+            "holes": {
+              "count": 0,
+              "mass": 0.0
+            },
+            "young": {
+              "count": 0,
+              "mass": 0.0
+            }
+          },
+          "gas": 3.369084432443438e-05,
+          "holes": 0.0,
+          "leader": 3112,
+          "offset_kpc": 39.02810052450824,
+          "r90": 10.679269279553788,
+          "stars": 0.0,
+          "uncertain_gas": {
+            "count": 0,
+            "mass": 0.0
+          }
+        },
+        {
+          "centre_kpc": [
+            280.6549688432326,
+            260.81308003238854,
+            241.521482222828
+          ],
+          "dm_count": 122,
+          "dm_fof": 0.030749842470069313,
+          "dm_ids": "cc13c65df139c988e046c4971b4c34b1954c6a46f1fc4c6cf7ac4ac75c945e03",
+          "exclusive": {
+            "bulge": {
+              "count": 0,
+              "mass": 0.0
+            },
+            "disc": {
+              "count": 0,
+              "mass": 0.0
+            },
+            "gas": {
+              "count": 2,
+              "mass": 1.2573592230199607e-05
+            },
+            "holes": {
+              "count": 0,
+              "mass": 0.0
+            },
+            "young": {
+              "count": 0,
+              "mass": 0.0
+            }
+          },
+          "gas": 1.2573592230199607e-05,
+          "holes": 0.0,
+          "leader": 3788,
+          "offset_kpc": 33.87880070776003,
+          "r90": 7.946324274341201,
+          "stars": 0.0,
+          "uncertain_gas": {
+            "count": 0,
+            "mass": 0.0
+          }
+        }
+      ]
+    },
+    "overlaps": {
+      "bulge": [
+        {
+          "id": 173736,
+          "owner": 2004
+        }
+      ],
+      "disc": [],
+      "gas": [
+        {
+          "id": 382794,
+          "owner": 3112
+        },
+        {
+          "id": 415563,
+          "owner": 3112
+        }
+      ],
+      "holes": [],
+      "young": []
+    },
+    "primary": 0,
+    "spheres": {
+      "10": {
+        "bulge": {
+          "count": 23397,
+          "mass": 0.3563136228435455
+        },
+        "dark": {
+          "count": 13003,
+          "mass": 3.2773787019533707
+        },
+        "disc": {
+          "count": 63467,
+          "mass": 3.9666875000000017
+        },
+        "gas": {
+          "count": 9761,
+          "mass": 0.2683409497871264
+        },
+        "holes": {
+          "count": 0,
+          "mass": 0.0
+        },
+        "uncertain_gas": {
+          "count": 0,
+          "mass": 0.0
+        },
+        "young": {
+          "count": 8104,
+          "mass": 0.11841717651385517
+        }
+      },
+      "2": {
+        "bulge": {
+          "count": 15452,
+          "mass": 0.23531897679952407
+        },
+        "dark": {
+          "count": 837,
+          "mass": 0.21096408317580334
+        },
+        "disc": {
+          "count": 13687,
+          "mass": 0.8554375000000003
+        },
+        "gas": {
+          "count": 2002,
+          "mass": 0.06015129853447255
+        },
+        "holes": {
+          "count": 0,
+          "mass": 0.0
+        },
+        "uncertain_gas": {
+          "count": 0,
+          "mass": 0.0
+        },
+        "young": {
+          "count": 3177,
+          "mass": 0.04568875990626737
+        }
+      },
+      "30": {
+        "bulge": {
+          "count": 24939,
+          "mass": 0.3797967876264129
+        },
+        "dark": {
+          "count": 50025,
+          "mass": 12.60869565217391
+        },
+        "disc": {
+          "count": 80000,
+          "mass": 5.000000000000001
+        },
+        "gas": {
+          "count": 14464,
+          "mass": 0.37294235132853726
+        },
+        "holes": {
+          "count": 0,
+          "mass": 0.0
+        },
+        "uncertain_gas": {
+          "count": 0,
+          "mass": 0.0
+        },
+        "young": {
+          "count": 8590,
+          "mass": 0.12634582059596117
+        }
+      }
+    },
+    "time_gyr": 0.5,
+    "units": "physical kpc and 1e10 Msun"
+  }
+}
