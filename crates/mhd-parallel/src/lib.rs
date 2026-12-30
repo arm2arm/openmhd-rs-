@@ -147,6 +147,22 @@ pub fn update_indexed<T: Send>(
     }
 }
 
+/// Work on consecutive blocks of `values` in place. `work` gets the index of the first
+/// entry of its block. Returns what it returns, in the order of the blocks.
+pub fn update_blocks<T: Send, S: Send>(
+    values: &mut [T],
+    block: std::num::NonZeroUsize,
+    work: impl Fn(usize, &mut [T]) -> S + Sync + Send,
+) -> Vec<S> {
+    let block = block.get();
+    let work = |(k, values)| work(k * block, values);
+    if team_size() > 1 {
+        values.par_chunks_mut(block).enumerate().map(work).collect()
+    } else {
+        values.chunks_mut(block).enumerate().map(work).collect()
+    }
+}
+
 /// Compute independent entries concurrently; commit in ascending ordinal
 /// order with bounded temporary storage. The one-thread path streams directly.
 /// A team computes the next batch while the calling thread commits the last

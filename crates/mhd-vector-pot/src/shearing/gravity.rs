@@ -1,7 +1,10 @@
 //! Poisson solve in the labels X = x, Y = y + St x, Z = z − Wt.
 //! Each generator is both a cell centre and a grid node. Deposit mass
 //! once at its own node, and gather with the identical weights.
-use super::{Config, Mesh, Vec3, parallel};
+use super::{
+    Config, Mesh, Vec3, parallel,
+    store::{Store, sums},
+};
 use rustfft::{Fft, FftPlanner, num_complex::Complex64 as C};
 use std::f64::consts::{PI, TAU};
 use std::num::NonZeroUsize;
@@ -82,29 +85,41 @@ fn plan(n: usize, inverse: bool) -> Arc<dyn Fft<f64>> {
     }
 }
 
-fn transform(data: &mut [C], shape: [usize; 3], inverse: bool) {
+/// Lines that one task transforms.
+const LINES: usize = 8;
+
+fn transform(store: &Store, data: &mut [C], shape: [usize; 3], inverse: bool) {
     let mut stride = 1;
     for n in shape {
         if n == 1 {
             continue;
         }
         let fft = plan(n, inverse);
-        // One line at a time, each on its own thread. A line's result does not
-        // depend on the other lines.
-        let grain = NonZeroUsize::new(8).unwrap();
-        let block = n * stride;
-        let lines = parallel::map_indexed(data.len() / n, grain, |id| {
-            let start = id / stride * block + id % stride;
-            let mut line: Vec<_> = (0..n).map(|k| data[start + k * stride]).collect();
-            fft.process(&mut line);
-            line
-        });
-        let grain = NonZeroUsize::new(1024).unwrap();
-        parallel::fill_indexed(data, grain, |i| {
-            let id = i / block * stride + i % stride;
-            lines[id][i % block / stride]
-        });
-        stride = block;
+        let some = NonZeroUsize::new(LINES * n).unwrap();
+        // A line's result does not depend on the other lines.
+        if stride == 1 {
+            parallel::update_blocks(data, some, |_, lines| fft.process(lines));
+        } else {
+            let block = n * stride;
+            let (lines, _) = store.blocks(data.len(), some, C::default(), |first, lines| {
+                for (j, line) in lines.chunks_exact_mut(n).enumerate() {
+                    let id = first / n + j;
+                    let start = id / stride * block + id % stride;
+                    for (k, value) in line.iter_mut().enumerate() {
+                        *value = data[start + k * stride];
+                    }
+                }
+                fft.process(lines);
+            });
+            let row = NonZeroUsize::new(stride).unwrap();
+            parallel::update_blocks(data, row, |first, row| {
+                let (id, k) = (first / block * stride, first % block / stride);
+                for (j, value) in row.iter_mut().enumerate() {
+                    *value = lines[(id + j) * n + k];
+                }
+            });
+        }
+        stride *= n;
     }
 }
 
@@ -130,32 +145,34 @@ impl Mesh {
         if mass.len() != n || !parallel::all(n, |i| mass[i].is_finite() && mass[i] >= 0.) {
             return Err("invalid masses on the shearing lattice".into());
         }
-        let mut field = Field {
+        let none = || Field {
             potential: vec![0.; n],
             acceleration: vec![[0.; 3]; n],
             energy: 0.,
             shear_power: 0.,
         };
         let (factor, power) = match law {
-            Gravity::None => return Ok(field),
+            Gravity::None => return Ok(none()),
             Gravity::Sheet(g) => (-2. * PI * g, 1.),
             Gravity::Periodic(g) => (-4. * PI * g, 2.),
             Gravity::Stratified { g, nu } => {
+                let mut field = none();
                 self.layer(mass, g, nu, &mut field);
                 return field.checked();
             }
         };
+        let store = &self.store;
         let volume = self.volume * n as f64;
         let mean = mass.iter().sum::<f64>() / n as f64;
-        let mut spectrum = parallel::map(n, |i| C::new((mass[i] - mean) / volume, 0.));
-        transform(&mut spectrum, c.cells, false);
+        let mut spectrum = store.map(n, |i| C::new((mass[i] - mean) / volume, 0.));
+        transform(store, &mut spectrum, c.cells, false);
         let lz = c.lengths[2];
         // Two packed spectra and the mode's part of the shear power.
-        let modes = parallel::map(n, |i| {
+        let modes = store.map(n, |i| {
             let (ix, iy, iz) = (i % nx, i / nx % ny, i / nx / ny);
             // Drop modes with an ambiguous sign along the unsheared axes.
             if i == 0 || 2 * iy == ny || 2 * iz == nz {
-                return (C::default(), C::default(), None);
+                return (C::default(), C::default(), 0.);
             }
             let rho = spectrum[i];
             let [kx, ky, dx] = self.wavevector(ix, iy);
@@ -168,22 +185,21 @@ impl Mesh {
             // Pack two Hermitian spectra into one inverse transform.
             let xy = C::new(ky, -dx) * phi;
             let zp = C::new(0., -kz) * phi + phi * C::i();
-            (xy, zp, Some(sheared))
+            (xy, zp, sheared)
         });
-        let sheared = || {
-            let parts = modes.iter().filter_map(|mode| mode.2);
-            parts.fold(0., |sum, part| sum - part)
+        let mut xy = store.map(n, |i| modes[i].0);
+        let mut zp = store.map(n, |i| modes[i].1);
+        transform(store, &mut xy, c.cells, true);
+        transform(store, &mut zp, c.cells, true);
+        let [sheared] = sums(n, |i| [modes[i].2]);
+        let [energy] = sums(n, |i| [0.5 * mass[i] * zp[i].im]);
+        let acceleration = store.map(n, |i| [xy[i].re, xy[i].im, zp[i].re]);
+        let field = Field {
+            potential: store.map(n, |i| zp[i].im).into_vec(),
+            acceleration: acceleration.into_vec(),
+            energy,
+            shear_power: -sheared,
         };
-        let (power, mut xy) = parallel::join(sheared, || parallel::map(n, |i| modes[i].0));
-        field.shear_power = power;
-        let mut zp = parallel::map(n, |i| modes[i].1);
-        transform(&mut xy, c.cells, true);
-        transform(&mut zp, c.cells, true);
-        field.acceleration = parallel::map(n, |i| [xy[i].re, xy[i].im, zp[i].re]);
-        field.potential = parallel::map(n, |i| zp[i].im);
-        for (m, phi) in mass.iter().zip(&field.potential) {
-            field.energy += 0.5 * m * phi;
-        }
         field.checked()
     }
 
@@ -217,7 +233,7 @@ impl Mesh {
         if g > 0. {
             let shape = [nx, ny, 1];
             let mut sigma: Vec<_> = mass.iter().map(|m| C::new(m / area, 0.)).collect();
-            transform(&mut sigma, shape, false);
+            transform(&self.store, &mut sigma, shape, false);
             let mut xy = vec![C::default(); mass.len()];
             let mut zp = vec![C::default(); mass.len()];
             let mut below = vec![(C::default(), C::default()); nz];
@@ -257,8 +273,8 @@ impl Mesh {
                     upper = advance(upper, sigma[i]);
                 }
             }
-            transform(&mut xy, shape, true);
-            transform(&mut zp, shape, true);
+            transform(&self.store, &mut xy, shape, true);
+            transform(&self.store, &mut zp, shape, true);
             for i in 0..mass.len() {
                 field.acceleration[i] = [xy[i].re, xy[i].im, zp[i].re];
                 field.potential[i] = zp[i].im;
@@ -275,6 +291,12 @@ impl Mesh {
 }
 
 impl Field {
+    /// Gives the arrays back.
+    pub(super) fn done(self, store: &Store) {
+        store.keep(self.potential);
+        store.keep(self.acceleration);
+    }
+
     fn checked(self) -> Result<Self, String> {
         if !self.energy.is_finite()
             || !self.shear_power.is_finite()
