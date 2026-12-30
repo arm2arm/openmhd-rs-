@@ -164,7 +164,9 @@ can pass independently.
 
 The [substep measurements](stages/README.md) now separate the immediate
 changes in the central layer during kicks, transport and heat settlement.
-They retain the archive discrepancies above.
+The [frozen-state replays](frozen/README.md) compare magnetic transport
+with a passive tracer and trace energy redistribution cell by cell.
+Both studies retain the archive discrepancies above.
 
 Locating the first difference from the archived shock still requires
 a matched replay of the original executable.

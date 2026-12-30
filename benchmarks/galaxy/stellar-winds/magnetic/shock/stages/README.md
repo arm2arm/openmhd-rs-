@@ -119,3 +119,6 @@ control. Measure field-line stretching separately because it can change
 Bz/ρ in three dimensions. For thermal errors, compare the account deficit
 before spreading with the heat actually paid to each cell. The present
 evidence does not justify changing a solver default.
+
+The [frozen-state replays](../frozen/README.md) now compare the tracer,
+stretching, impulse and heat responses at two checkpoints per fixture.
