@@ -120,6 +120,14 @@ An evolved change could alter both.
 
 ## Next decision
 
+The [pressure handoff](../pressure/README.md) now measures these
+terms separately. The accepted update drives the pressure rise.
+The limited slope underestimates the drop from the mixed cell to
+its upstream surface. The exact pressure ratio improves the early
+flux and fails the wider pooled comparison.
+
+### Original question
+
 Locate the source of the large inner pressure supplied to HLLC.
 Its upstream excess is zero to rounding on the initial old mesh,
 +0.0083–0.0180 at the first new prediction and +0.167–0.369 at

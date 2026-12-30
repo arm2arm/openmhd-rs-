@@ -22,6 +22,9 @@ Riemann solver and spatial reconstruction at fixed motion.
 The [one-sided comparison](front/README.md) isolates the excess
 pressure on the inner side of still-upstream faces and shows where
 a pressure-only change would overcorrect.
+The [pressure comparison](pressure/README.md) separates the first
+accepted update, time prediction and slope refresh. It tests why
+even the exact cell pressure leaves the outer face too hot.
 
 The [heating option](../HEAT.md) conserves energy in this collision.
 **Without damping, downstream pressure and magnetic field fail to converge.**
