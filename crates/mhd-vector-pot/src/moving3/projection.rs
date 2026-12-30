@@ -20,7 +20,6 @@ mod strips;
 mod team;
 pub(super) use distributed::Partitioned;
 use spectral::PeriodicScreen;
-#[allow(unused_imports, reason = "owner stage call site belongs to #557")]
 pub(super) use team::OwnedStage;
 pub(super) use team::follows_ranges;
 
