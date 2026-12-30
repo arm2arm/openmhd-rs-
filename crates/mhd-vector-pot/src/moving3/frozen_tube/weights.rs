@@ -25,6 +25,7 @@ fn norm(v: &[Vec3]) -> f64 {
 pub(super) struct Sweep<W: Write = BufWriter<std::fs::File>> {
     screen: ScreenedCurl,
     identity: bool,
+    first_only: bool,
     out: W,
 }
 
@@ -40,12 +41,20 @@ impl Sweep {
 
 impl<W: Write> Sweep<W> {
     fn open(sim: &PeriodicMhd3, name: &str, mut out: W) -> Result<Self> {
+        let first_only = matches!(name, "first-mesh" | "first-one");
+        let name = if first_only { &name[6..] } else { name };
         let lambda = weight(sim, name)?;
         let (screen, _) = ScreenedCurl::tube_screen(sim.epoch.magnetic.samples(), lambda)?;
-        writeln!(out, "TUBE_WEIGHT_1 {name} {lambda:.17e}")?;
+        let tag = if first_only {
+            "TUBE_FIRST_1"
+        } else {
+            "TUBE_WEIGHT_1"
+        };
+        writeln!(out, "{tag} {name} {lambda:.17e}")?;
         Ok(Self {
             screen,
-            identity: name == "mesh",
+            identity: !first_only && name == "mesh",
+            first_only,
             out,
         })
     }
@@ -77,7 +86,14 @@ impl<W: Write> Sweep<W> {
                 "{step} {j} {first:.17e} {second:.17e} {rhs_norm:.17e} {true_residual:.17e} {iterations}"
             )?;
             j += 1;
-            Ok(Some(projection::sum_of(&parts)))
+            // In the pass-count control compute the remainder for diagnosis,
+            // but discard it before updating the predictor or accepted state.
+            Ok(Some(if self.first_only {
+                let [first, _] = parts;
+                first
+            } else {
+                projection::sum_of(&parts)
+            }))
         })
     }
 
@@ -124,6 +140,27 @@ fn mesh_identity() -> Result<()> {
 }
 
 #[test]
+fn first_increment() -> Result<()> {
+    let mut sim = tube(8)?;
+    let mut sweep = Sweep::open(&sim, "first-mesh", Vec::new())?;
+    let shadow = potentials(sim.cells());
+    let dt = 1. / 512.;
+    let ([first, _], _) = sim.epoch.screen.parts(&sim.staged.defect, dt, None)?;
+    let mut expected = advance(&shadow, &sim.staged, None, dt)?;
+    for (q, v) in expected.iter_mut().zip(first) {
+        q.a = add(q.a, v);
+    }
+    let predicted = curl(&sim, &expected)?;
+    let (_, pair) =
+        sim.step_observing::<false, _>(dt, None, |_| {}, |s| sweep.observe(s, &shadow, 1))?;
+    assert_eq!(pair.shadow[0], predicted);
+    assert_ne!(pair.reference_predictor, predicted);
+    assert_ne!(sim.field(), pair.shadow[1]);
+    assert!(sweep.out.starts_with(b"TUBE_FIRST_1 mesh "));
+    Ok(())
+}
+
+#[test]
 fn squared_remainder() -> Result<()> {
     let sim = tube(8)?;
     // A transverse Fourier mode is an eigenvector of Cᵀ V C on this grid.
@@ -136,16 +173,20 @@ fn squared_remainder() -> Result<()> {
     for name in ["quarter", "mesh", "d64", "d8", "one", "eight"] {
         let (screen, d) =
             ScreenedCurl::tube_screen(sim.epoch.magnetic.samples(), weight(&sim, name)?)?;
-        let (inc, report) = screen.correction(&target, 1.)?;
-        let difference: Vec<_> = target
-            .iter()
-            .zip(screen.direct(&inc)?)
-            .map(|(&x, y)| sub(x, y))
-            .collect();
-        let ratio = norm(&difference) / norm(&target);
-        let predicted = (d[1] / (eigenvalue + d[1])).powi(2);
+        let (parts, report) = screen.parts(&target, 1., None)?;
+        let remainder = |inc: &[Vec3]| -> Result<f64> {
+            let difference: Vec<_> = target
+                .iter()
+                .zip(screen.direct(inc)?)
+                .map(|(&x, y)| sub(x, y))
+                .collect();
+            Ok(norm(&difference) / norm(&target))
+        };
+        let predicted = d[1] / (eigenvalue + d[1]);
+        let ratio = remainder(&projection::sum_of(&parts))?;
         assert!(report.true_residual <= 1e-9);
-        assert!((ratio - predicted).abs() < 1e-10 && ratio > last);
+        assert!((remainder(&parts[0])? - predicted).abs() < 1e-10);
+        assert!((ratio - predicted.powi(2)).abs() < 1e-10 && ratio > last);
         last = ratio;
     }
     Ok(())
@@ -154,5 +195,22 @@ fn squared_remainder() -> Result<()> {
 #[test]
 #[ignore = "one registered two-pass weight per REANA workflow"]
 fn trajectory() -> Result<()> {
-    registered(Some(&std::env::var("WEIGHT")?))
+    let name = std::env::var("WEIGHT")?;
+    if name.starts_with("first-") {
+        return Err("use the separate first-increment control".into());
+    }
+    registered(Some(&name))
+}
+
+#[test]
+#[ignore = "apply only the first increment on the registered short tube"]
+fn first_pass() -> Result<()> {
+    let name = std::env::var("WEIGHT")?;
+    if !matches!(name.as_str(), "mesh" | "one")
+        || std::env::var("PAIR_N")? != "16"
+        || std::env::var("PAIR_STOP")? != "short"
+    {
+        return Err("unregistered first-increment replay".into());
+    }
+    registered(Some(&format!("first-{name}")))
 }
