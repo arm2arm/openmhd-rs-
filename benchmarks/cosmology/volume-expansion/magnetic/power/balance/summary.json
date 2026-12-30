@@ -1,0 +1,481 @@
+{
+  "guide-3-2": {
+    "faces": 162,
+    "improved_steps": {
+      "mass_improves": 0,
+      "width_improves": 2
+    },
+    "interval_maxima": {
+      "charge": 103639760.0,
+      "full_residual": 4.2185695544791273e-19,
+      "geometry_error": 1.3443195938962256e-16,
+      "long_calls": 38,
+      "refinement": 1.9128551665288765e-24,
+      "short_nodes": 123584,
+      "spread": 1.1102230246251565e-16,
+      "volume_minus_face": 7.176667978954157e-22
+    },
+    "mass_improves": false,
+    "native": {
+      "gcl": 1.8735603255001265e-16,
+      "incidence": 4.702960707251845e-18,
+      "peaks": {
+        "deformation": 0.00012584829396389274,
+        "flux": 2.220446049250329e-16,
+        "limited": 2.0279731177830034e-19,
+        "ls": 1.3549001729721425e-19,
+        "mean": 1.3549607516529322e-19,
+        "momentum": 8.153726131794389e-20,
+        "phi": 2.77480193935608e-25
+      },
+      "source": 7.288204047510318e-08
+    },
+    "observed": 1.3042964768858618e-10,
+    "pair": {
+      "cross_build": false,
+      "logged": {
+        "final": "3f72fb83155e6f62de57193482146ac74a805ac27e6067f7812fa49fa25a3ab8"
+      },
+      "original": {
+        "final": "ce8d1952812b61b68960158ee7dc673bfcd5af437caa4e33001d3c00f17e9544"
+      },
+      "physical_rows": 57,
+      "unlogged": {
+        "final": "3f72fb83155e6f62de57193482146ac74a805ac27e6067f7812fa49fa25a3ab8"
+      }
+    },
+    "passes": {
+      "C": false,
+      "CM": false,
+      "CMS": false,
+      "full": true
+    },
+    "passing_steps": {
+      "C": 0,
+      "CM": 0,
+      "CMS": 0,
+      "full": 2
+    },
+    "peak_native_error": {
+      "lg": 3.1075521252392144e-20,
+      "lx": 2.0614664353801535e-19,
+      "sg": 4.0657581468206416e-20,
+      "sx": 3.7947076036992655e-19
+    },
+    "point_pairs": -1.0941760974132557e-13,
+    "predictions": {
+      "C": 2.472276883637856e-10,
+      "CM": 2.7666173716968837e-10,
+      "CMS": 1.3004411466180832e-10,
+      "full": 1.3042964730007705e-10
+    },
+    "reconstruction_ok": true,
+    "residual": {
+      "C": -1.1679804067519942e-10,
+      "CM": -1.4623208948110218e-10,
+      "CMS": 3.855330267778636e-13,
+      "full": 3.885091302787462e-19
+    },
+    "resource": {
+      "final": "3f72fb83155e6f62de57193482146ac74a805ac27e6067f7812fa49fa25a3ab8",
+      "rss": 67592.0,
+      "seconds": 21.150326
+    },
+    "terms": {
+      "centroid": 2.472276883637856e-10,
+      "clock": -9.433496017447903e-18,
+      "fluid": -1.220009365242329e-13,
+      "gather": 6.16941671775143e-13,
+      "gradient": 1.8946255191238595e-17,
+      "mass": 2.943404880590274e-11,
+      "width": -1.4661762250788005e-10
+    },
+    "transport": 5.280000965191325e-08,
+    "width_improves": true
+  },
+  "guide-3-4": {
+    "faces": 324,
+    "improved_steps": {
+      "mass_improves": 0,
+      "width_improves": 4
+    },
+    "interval_maxima": {
+      "charge": 103582160.0,
+      "full_residual": 4.529484451635363e-19,
+      "geometry_error": 7.632486832766412e-17,
+      "long_calls": 50,
+      "refinement": 6.462348535570529e-25,
+      "short_nodes": 131808,
+      "spread": 1.1102230246251565e-16,
+      "volume_minus_face": 6.016227765009202e-22
+    },
+    "mass_improves": false,
+    "native": {
+      "gcl": 1.873588015756507e-16,
+      "incidence": 1.1052333690939369e-17,
+      "peaks": {
+        "deformation": 0.00012582499209568,
+        "flux": 4.440892098500626e-16,
+        "limited": 1.4694201949601689e-19,
+        "ls": 1.68929187333177e-19,
+        "mean": 9.306165233740643e-20,
+        "momentum": 1.2271162354641194e-19,
+        "phi": 2.525786140524863e-25
+      },
+      "source": 7.288204045728804e-08
+    },
+    "observed": 1.303942721056718e-10,
+    "pair": {
+      "cross_build": false,
+      "logged": {
+        "final": "0418994bf5e1dbcbb607f28995730ab2916925771917197154f5bd540fae0514",
+        "middle": "d78e82d53a7ea3006256916b567ffbcb9ff08adef9a50f7b5c51f7cc262c64c0"
+      },
+      "original": {
+        "final": "acd2f4bf4ae0b4a9df8aaf7cbff46baa5a68872c505cd8b79a1431e3f81c590f",
+        "middle": "d4375a1960954bcf3b28ea2ca806683ed61f0807afa2f7cb8ef719569f58ab40"
+      },
+      "physical_rows": 85,
+      "unlogged": {
+        "final": "0418994bf5e1dbcbb607f28995730ab2916925771917197154f5bd540fae0514",
+        "middle": "d78e82d53a7ea3006256916b567ffbcb9ff08adef9a50f7b5c51f7cc262c64c0"
+      }
+    },
+    "passes": {
+      "C": false,
+      "CM": false,
+      "CMS": false,
+      "full": true
+    },
+    "passing_steps": {
+      "C": 0,
+      "CM": 0,
+      "CMS": 0,
+      "full": 4
+    },
+    "peak_native_error": {
+      "lg": 5.544095337575413e-20,
+      "lx": 3.6062427729351837e-19,
+      "sg": 4.0657581468206416e-20,
+      "sx": 3.5914196963582334e-19
+    },
+    "point_pairs": -1.0942769207314181e-13,
+    "predictions": {
+      "C": 2.47181925399696e-10,
+      "CM": 2.7653824681918497e-10,
+      "CMS": 1.299477681480149e-10,
+      "full": 1.3039427170352863e-10
+    },
+    "reconstruction_ok": true,
+    "residual": {
+      "C": -1.1678765329402422e-10,
+      "CM": -1.4614397471351318e-10,
+      "CMS": 4.4650395765688986e-13,
+      "full": 4.0214316057454563e-19
+    },
+    "resource": {
+      "final": "0418994bf5e1dbcbb607f28995730ab2916925771917197154f5bd540fae0514",
+      "rss": 67400.0,
+      "seconds": 63.100736
+    },
+    "terms": {
+      "centroid": 2.47181925399696e-10,
+      "clock": -2.358097322151468e-18,
+      "fluid": -6.101336430247942e-14,
+      "gather": 6.169422360675869e-13,
+      "gradient": 4.733919066941264e-18,
+      "mass": 2.935632141948898e-11,
+      "width": -1.4659047867117007e-10
+    },
+    "transport": 5.2660577809825984e-08,
+    "width_improves": true
+  },
+  "guide-6-2": {
+    "faces": 324,
+    "improved_steps": {
+      "mass_improves": 2,
+      "width_improves": 2
+    },
+    "interval_maxima": {
+      "charge": 168063187.0,
+      "full_residual": 1.7057762516664227e-19,
+      "geometry_error": 1.8872910504362517e-16,
+      "long_calls": 74,
+      "refinement": 1.6285118309637732e-24,
+      "short_nodes": 360544,
+      "spread": 1.1102230246251565e-16,
+      "volume_minus_face": 6.250233758008316e-22
+    },
+    "mass_improves": true,
+    "native": {
+      "gcl": 3.7470027081099033e-16,
+      "incidence": 5.251768323559033e-18,
+      "peaks": {
+        "deformation": 0.00025175323491688495,
+        "flux": 7.771561172376096e-16,
+        "limited": 1.4122288913879952e-19,
+        "ls": 9.602723223991119e-20,
+        "mean": 9.470280495178218e-20,
+        "momentum": 6.945670167485263e-20,
+        "phi": 3.219412715892564e-25
+      },
+      "source": 7.288204182360078e-08
+    },
+    "observed": -7.491204466246586e-11,
+    "pair": {
+      "cross_build": false,
+      "logged": {
+        "final": "b06328b226c3150b3fd1e9aca33a33c2da031193499a31ad1949a3e330b5b489"
+      },
+      "original": {
+        "final": "2272e0b71583c563ea2618fc221ea1b7211eed1bf26e16d9a63c88476ab160c4"
+      },
+      "physical_rows": 84,
+      "unlogged": {
+        "final": "b06328b226c3150b3fd1e9aca33a33c2da031193499a31ad1949a3e330b5b489"
+      }
+    },
+    "passes": {
+      "C": false,
+      "CM": false,
+      "CMS": false,
+      "full": true
+    },
+    "passing_steps": {
+      "C": 0,
+      "CM": 0,
+      "CMS": 0,
+      "full": 2
+    },
+    "peak_native_error": {
+      "lg": 1.7152417181899582e-20,
+      "lx": 6.913906431963227e-20,
+      "sg": 1.8634724839594607e-20,
+      "sx": 3.3881317890172014e-19
+    },
+    "point_pairs": -1.0950127767060369e-13,
+    "predictions": {
+      "C": 2.370967972961306e-10,
+      "CM": 8.778697763623979e-11,
+      "CMS": -7.320873313942378e-11,
+      "full": -7.491204476854344e-11
+    },
+    "reconstruction_ok": true,
+    "residual": {
+      "C": -3.1200884195859644e-10,
+      "CM": -1.6269902229870566e-10,
+      "CMS": -1.7033115230420788e-12,
+      "full": 1.0607757713031491e-19
+    },
+    "resource": {
+      "final": "b06328b226c3150b3fd1e9aca33a33c2da031193499a31ad1949a3e330b5b489",
+      "rss": 68544.0,
+      "seconds": 39.805842
+    },
+    "terms": {
+      "centroid": 2.370967972961306e-10,
+      "clock": 6.340258289491332e-17,
+      "fluid": 7.481173398539782e-13,
+      "gather": -2.342164027223596e-12,
+      "gradient": 1.72933337673057e-16,
+      "mass": -1.4930981965989078e-10,
+      "width": -1.6099571077566358e-10
+    },
+    "transport": 5.044409055599303e-07,
+    "width_improves": true
+  },
+  "guide-6-4": {
+    "faces": 648,
+    "improved_steps": {
+      "mass_improves": 4,
+      "width_improves": 4
+    },
+    "interval_maxima": {
+      "charge": 168199635.0,
+      "full_residual": 6.196496790287306e-19,
+      "geometry_error": 1.4397069669293862e-16,
+      "long_calls": 74,
+      "refinement": 4.03250548619601e-24,
+      "short_nodes": 391840,
+      "spread": 1.1102230246251565e-16,
+      "volume_minus_face": 7.0050064133813425e-22
+    },
+    "mass_improves": true,
+    "native": {
+      "gcl": 1.8738551735160586e-16,
+      "incidence": 1.056437958303171e-17,
+      "peaks": {
+        "deformation": 0.00025173127893318714,
+        "flux": 7.771561172376096e-16,
+        "limited": 1.5902552112235512e-19,
+        "ls": 1.1883182639027827e-19,
+        "mean": 1.0494271772414418e-19,
+        "momentum": 8.240166467270225e-20,
+        "phi": 1.2973927454804534e-25
+      },
+      "source": 7.288204169348994e-08
+    },
+    "observed": -7.492090847424324e-11,
+    "pair": {
+      "cross_build": false,
+      "logged": {
+        "final": "3a0b9f42b111363661b1da7c8eca5c3d50a13e3a794a74213902210c7a6206be",
+        "middle": "47ba8e12955be12851929d8b2a7aae6db5a65e3097521707b05e7fc3cef8e5e6"
+      },
+      "original": {
+        "final": "d1c4b6c32a157125cfeb79d355c1d7206dc136f41709678235371b1d8dca2a9d",
+        "middle": "591ce5bb7948276c34b2da6b0405d2ab1524d9031e983e1cee4b3443a80d8b62"
+      },
+      "physical_rows": 112,
+      "unlogged": {
+        "final": "3a0b9f42b111363661b1da7c8eca5c3d50a13e3a794a74213902210c7a6206be",
+        "middle": "47ba8e12955be12851929d8b2a7aae6db5a65e3097521707b05e7fc3cef8e5e6"
+      }
+    },
+    "passes": {
+      "C": false,
+      "CM": false,
+      "CMS": false,
+      "full": true
+    },
+    "passing_steps": {
+      "C": 0,
+      "CM": 0,
+      "CMS": 0,
+      "full": 4
+    },
+    "peak_native_error": {
+      "lg": 2.244637310223896e-20,
+      "lx": 1.3234889800848443e-19,
+      "sg": 3.6422416731934915e-20,
+      "sx": 3.3881317890172014e-19
+    },
+    "point_pairs": -1.095188725590597e-13,
+    "predictions": {
+      "C": 2.375321635205624e-10,
+      "CM": 8.813798413383324e-11,
+      "CMS": -7.284327361036137e-11,
+      "full": -7.492090868565915e-11
+    },
+    "reconstruction_ok": true,
+    "residual": {
+      "C": -3.124530719948056e-10,
+      "CM": -1.6305889260807648e-10,
+      "CMS": -2.0776348638818653e-12,
+      "full": 2.1141591328694884e-19
+    },
+    "resource": {
+      "final": "3a0b9f42b111363661b1da7c8eca5c3d50a13e3a794a74213902210c7a6206be",
+      "rss": 68252.0,
+      "seconds": 121.227886
+    },
+    "terms": {
+      "centroid": 2.375321635205624e-10,
+      "clock": 1.5850838002792776e-17,
+      "fluid": 3.740183207627787e-13,
+      "gather": -2.3421935964604835e-12,
+      "gradient": 4.322212098023954e-17,
+      "mass": -1.4939417938672914e-10,
+      "width": -1.6098125774419461e-10
+    },
+    "transport": 5.047216483016703e-07,
+    "width_improves": true
+  },
+  "zero-3-4": {
+    "faces": 324,
+    "improved_steps": {
+      "mass_improves": 0,
+      "width_improves": 4
+    },
+    "interval_maxima": {
+      "charge": 103621328.0,
+      "full_residual": 3.470870335917362e-19,
+      "geometry_error": 1.2715023329471116e-16,
+      "long_calls": 50,
+      "refinement": 9.305781891221561e-25,
+      "short_nodes": 133760,
+      "spread": 1.1102230246251565e-16,
+      "volume_minus_face": 1.4555470958970528e-21
+    },
+    "mass_improves": false,
+    "native": {
+      "gcl": 1.8734727666929823e-16,
+      "incidence": 4.689387988188973e-18,
+      "peaks": {
+        "deformation": 0.00012582985695841487,
+        "flux": 0.0,
+        "limited": 0.0,
+        "ls": 0.0,
+        "mean": 0.0,
+        "momentum": 1.4794497500402125e-19,
+        "phi": 0.0
+      },
+      "source": 0.0
+    },
+    "observed": 1.3386038671669743e-10,
+    "pair": {
+      "cross_build": false,
+      "logged": {
+        "final": "00a34c24a02704703a2576539490067868d536ff364de8010db0495de3e311bf",
+        "middle": "668544895dae2c1c8022eafcf1934e9b35f4b54832f61d446bdf5d46f13e3efc"
+      },
+      "original": {
+        "final": "ee865387d4352f63a6450089a92bce23152ccd087c69c3e91ca749ad61a24c64",
+        "middle": "f3e1d624020759d2ab4e9c8a472f202ce7bb7b9bdc3045a9cc19bb7b4f6a1a4e"
+      },
+      "physical_rows": 85,
+      "unlogged": {
+        "final": "00a34c24a02704703a2576539490067868d536ff364de8010db0495de3e311bf",
+        "middle": "668544895dae2c1c8022eafcf1934e9b35f4b54832f61d446bdf5d46f13e3efc"
+      }
+    },
+    "passes": {
+      "C": false,
+      "CM": false,
+      "CMS": false,
+      "full": true
+    },
+    "passing_steps": {
+      "C": 0,
+      "CM": 0,
+      "CMS": 0,
+      "full": 4
+    },
+    "peak_native_error": {
+      "lg": 4.419129704503295e-20,
+      "lx": 1.5024246901923152e-19,
+      "sg": 4.0657581468206416e-20,
+      "sx": 3.5914196963582334e-19
+    },
+    "point_pairs": -1.0942727380275235e-13,
+    "predictions": {
+      "C": 2.4719040172936756e-10,
+      "CM": 2.8000705559319496e-10,
+      "CMS": 1.33409605011625e-10,
+      "full": 1.3386038661829677e-10
+    },
+    "reconstruction_ok": true,
+    "residual": {
+      "C": -1.1333001501267013e-10,
+      "CM": -1.4614666887649753e-10,
+      "CMS": 4.5078170507243105e-13,
+      "full": 9.840065603687805e-20
+    },
+    "resource": {
+      "final": "00a34c24a02704703a2576539490067868d536ff364de8010db0495de3e311bf",
+      "rss": 67160.0,
+      "seconds": 62.870652
+    },
+    "terms": {
+      "centroid": 2.4719040172936756e-10,
+      "clock": -2.2988395097957184e-18,
+      "fluid": -5.676735775849816e-14,
+      "gather": 6.169738019849805e-13,
+      "gradient": 4.735087546774029e-18,
+      "mass": 3.281665386382742e-11,
+      "width": -1.4659745058156996e-10
+    },
+    "transport": 5.886794948331058e-08,
+    "width_improves": true
+  }
+}
