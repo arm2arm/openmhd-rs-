@@ -9,6 +9,7 @@ mod balanced;
 mod checkpoint;
 mod dyadic;
 mod gravity;
+mod heat;
 mod mesh;
 mod stage_work;
 mod store;
