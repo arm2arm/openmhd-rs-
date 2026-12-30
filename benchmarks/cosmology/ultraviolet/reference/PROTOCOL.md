@@ -134,3 +134,10 @@ pass run each reference refinement, each Rust trajectory and
 each dense epoch in its own job. Block joint scoring on a failed
 prerequisite. Preserve failure evidence, with no fitting,
 threshold revision or automatic publication of inputs.
+
+### Additional CMB sign control, before any execution
+
+The 10 K probe at q = 0.5 is still warmer than the CMB. Keep
+that cooling case and add a separate 10 K observation at q = 0.75
+to check heating. Require both signs and agreement with the
+independent specific CMB exchange within 10⁻¹² relative.
