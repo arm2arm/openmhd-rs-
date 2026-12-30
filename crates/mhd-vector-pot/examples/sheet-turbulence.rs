@@ -3,6 +3,10 @@
 //!
 //! `sheet-turbulence [split-heat] GAMMA BETA N SEED END HOURS THREADS FOLDER [KIND BY RM AT]`
 //!
+//! `SEED` may also be the folder of a run with half the cells along each axis. Then the gas
+//! starts at t = 0 as that run ended, and goes on cooling. The end has to be a time at
+//! which the box is a whole number of widths past its image, or a multiple of 2/3.
+//!
 //! With `split-heat` the gas conducts its heat in steps of its own, which do not limit
 //! the others. A run goes on with the choice it started with.
 //!
@@ -89,6 +93,17 @@ fn start(gamma: f64, n: usize, seed: u64) -> Result<ShearingBox> {
             }
         },
     )?)
+}
+
+/// The end of a run with half the cells along each axis.
+fn finer(folder: &Path, gamma: f64, n: usize) -> Result<ShearingBox> {
+    let bytes = std::fs::read(folder.join("restart.bin"))?;
+    let sim = ShearingBox::restart(&bytes[..bytes.len() - evolve::TAIL])?.finer()?;
+    let config = sim.snapshot().config;
+    if config.cells[0] != n || config.gamma != gamma {
+        return Err("the coarser run has other cells or another gas".into());
+    }
+    Ok(sim)
 }
 
 /// A magnetic field that enters at a time.
@@ -217,7 +232,7 @@ fn run(case: &[String], split: bool, folder: &Path, magnet: Option<&Magnet>) -> 
     } else {
         gamma.parse()?
     };
-    let (n, seed): (usize, u64) = (n.parse()?, seed.parse()?);
+    let n: usize = n.parse()?;
     let case = Case {
         beta: beta.parse()?,
         end: end.parse()?,
@@ -230,7 +245,10 @@ fn run(case: &[String], split: bool, folder: &Path, magnet: Option<&Magnet>) -> 
     // rest, and in these motions it soon empties a cold cell of its heat.
     evolve(
         &case,
-        || start(gamma, n, seed),
+        || match seed.parse() {
+            Ok(seed) => start(gamma, n, seed),
+            Err(_) => finer(Path::new(seed), gamma, n),
+        },
         |sim| match magnet {
             Some(magnet) if sim.snapshot().time == magnet.at => magnet.enter(sim),
             _ => Ok(()),

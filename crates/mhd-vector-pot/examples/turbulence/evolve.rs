@@ -97,6 +97,9 @@ pub struct Case<'a> {
 /// Steps and repeated trials.
 pub type Counts = [u64; 2];
 
+/// Bytes of the numbers that follow the box in `restart.bin`.
+pub const TAIL: usize = 40;
+
 /// Begins or continues a run. `enter` may change the box before each step.
 pub fn evolve(
     case: &Case,
@@ -121,7 +124,7 @@ pub fn evolve(
     let (mut counts, mut dt, mut held) = ([0, 0], CAP, 0);
     let mut sim = if resumed {
         let bytes = fs::read(&restart)?;
-        let (state, rest) = bytes.split_at(bytes.len() - 40);
+        let (state, rest) = bytes.split_at(bytes.len() - TAIL);
         let word = |k: usize| rest[8 * k..8 * (k + 1)].try_into().unwrap();
         counts = [u64::from_le_bytes(word(0)), u64::from_le_bytes(word(1))];
         dt = f64::from_le_bytes(word(2));

@@ -1,8 +1,8 @@
 //! The step without the power accounting, thread teams and a later start of the
 //! cooling, for a razor-thin sheet with motions near the speed of sound.
 use mhd_vector_pot::{
-    moving3::OrbitalShear3,
-    shearing::{Config, Disc, Gravity, Initial, ShearingBox, Transport},
+    moving3::{CellState3, OrbitalShear3},
+    shearing::{Config, Disc, Gravity, Initial, ShearingBox, Transport, stress::Sample},
 };
 use moving_mesh::parallel::with_threads;
 use std::f64::consts::TAU;
@@ -114,4 +114,47 @@ fn cooling_can_start_later() {
     }
     sim.set_cooling(None).unwrap();
     assert_eq!(run(&mut sim), 0.0);
+}
+
+#[test]
+fn a_finer_grid_takes_over_the_gas() {
+    // The image passes by 1.5 widths of the box per unit of time.
+    let mut sim = stirred(Some(5.0));
+    assert!(sim.finer().is_ok());
+    for step in 1..=128 {
+        sim.step_trace_contact_with_limits(1.0 / 192.0, &mut [None; 3])
+            .unwrap();
+        // The lattice is oblique on the way.
+        if step == 100 {
+            assert!(sim.finer().unwrap_err().contains("whole number"));
+        }
+    }
+    let fine = sim.finer().unwrap();
+    let (a, b) = (sim.snapshot(), fine.snapshot());
+    assert_eq!(b.config.cells, [48, 80, 1]);
+    assert_eq!((b.time, b.disc.beta), (0.0, Some(5.0)));
+    let sum = |s: &[_], f: fn(&CellState3) -> f64| s.iter().map(f).sum::<f64>();
+    for f in [(|c| c.conserved[0]) as fn(&CellState3) -> f64, |c| {
+        c.conserved[1]
+    }] {
+        assert!((sum(&a.state, f) - sum(&b.state, f)).abs() < 1e-11);
+    }
+    // Averages over the box agree. Gravity sees the steps between the cells.
+    let [a, b] = [&sim, &fine].map(|s| Sample::measure(s).unwrap());
+    for (x, y, most) in [
+        (a.pressure, b.pressure, 1e-12),
+        (a.toomre, b.toomre, 1e-12),
+        (a.stress.reynolds, b.stress.reynolds, 1e-12),
+        (a.potential, b.potential, 0.05 * a.potential.abs()),
+        (
+            a.stress.gravity,
+            b.stress.gravity,
+            0.05 * a.stress.gravity.abs(),
+        ),
+    ] {
+        assert!((x - y).abs() <= most, "{x} {y}");
+    }
+    let mut fine = fine;
+    fine.step_trace_contact_with_limits(1.0 / 384.0, &mut [None; 3])
+        .unwrap();
 }

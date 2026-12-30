@@ -339,6 +339,47 @@ impl ShearingBox {
         Ok(())
     }
 
+    /// The same gas on a grid with twice the cells along both axes, at time zero. Every
+    /// cell passes its density, pressure and motion on to four. This needs a sheet without
+    /// a field, at a time when the shear has moved the box by whole widths past its image.
+    pub fn finer(&self) -> Result<Self, String> {
+        let s = &self.snapshot;
+        let mut config = s.config;
+        let [nx, ny, nz] = config.cells;
+        let gas = self.primitives()?;
+        if nz != 1 || s.floor.is_some() || gas.iter().any(|q| q.magnetic != [0.; 3]) {
+            return Err("only a sheet without a field can go to a finer grid".into());
+        }
+        let turns = config.shear() * s.time * config.lengths[0] / config.lengths[1];
+        if (turns - turns.round()).abs() > 1e-9 {
+            return Err(format!(
+                "the images are {turns} widths apart, not a whole number"
+            ));
+        }
+        config.cells = [2 * nx, 2 * ny, 1];
+        let [dx, dy, _] = self.mesh.spacing;
+        let mut parts = vec![0; gas.len()];
+        let fine = Self::new_with_transport(config, s.disc, s.transport, |[x, y, _]| {
+            // The cell of this column around `y`. The shear has moved the column.
+            let column = (x / dx + 0.5 * nx as f64) as usize;
+            let middle = self.mesh.x(column);
+            let row = (y + config.shear() * s.time * middle) / dy;
+            let i = column + nx * (row.floor().rem_euclid(ny as f64) as usize % ny);
+            parts[i] += 1;
+            Initial {
+                density: gas[i].density,
+                pressure: gas[i].pressure,
+                peculiar: plus(gas[i].velocity, -1., self.mesh.auxiliary(middle)),
+                potential: [0.; 3],
+                phi: 0.,
+            }
+        })?;
+        if parts.iter().any(|&n| n != 4) {
+            return Err("some cells would not pass on all of their gas".into());
+        }
+        Ok(fine)
+    }
+
     /// Adds a uniform field `mean` and the curl of `potential` to the present field.
     /// Density, velocity and pressure stay. The energy that comes with the field counts
     /// as if the box had begun with it, so that the budgets stay closed.
