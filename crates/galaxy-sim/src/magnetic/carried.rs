@@ -18,12 +18,16 @@
 //! The gas moves less than a cell relative to it. Where a split or a merger moves a
 //! centre, the fit gives A at the new one.
 //!
+//! A uniform field B₀ has no periodic potential. In a periodic box it is kept apart as
+//! [`Carried::mean`]. With e = B₀ × ξ it adds eᵢ + ½ Σ eₖ ∂ᵢξₖ to the potential in a step, up to
+//! the gradient of a function.
+//!
 //! This is a scheme of this project and not the one of Springel, Mayer & Pakmor (2026).
 
 use super::resolution::{quadratic, rings};
 use crate::{
     gas::{Gas, checked_gradients, sorted},
-    vector::{Vec3, add, dot, norm, scale, shift, sub},
+    vector::{Vec3, add, cross, dot, norm, scale, shift, sub},
     voronoi::WALL,
 };
 use rayon::prelude::*;
@@ -44,13 +48,16 @@ const WALLED: f64 = 1e-4;
 /// Kinds of files, and how many numbers stand between that of the linear fits and that of
 /// the cells: the work, with heat what was given and taken, and in the later kinds the
 /// growth, and 0 or 1 for `careful` and `damped`. With heat the energies of the cells
-/// follow the potential.
-const KINDS: [(&[u8; 8], usize); 5] = [
+/// follow the potential. The last kind is for a uniform field or an expanding box. It
+/// always has the work, the heat and the growth, then 0 or 1 for `careful`, `damped`,
+/// `force` and `heat`, the three components of the uniform field and `grown`.
+const KINDS: [(&[u8; 8], usize); 6] = [
     (b"carryA01", 0),
     (b"carryA02", 1),
     (b"carryA03", 3),
     (b"carryA04", 4),
     (b"carryA05", 6),
+    (b"carryA06", 12),
 ];
 
 /// The potential at the centre of every cell.
@@ -71,6 +78,11 @@ pub struct Carried {
     pub growth: f64,
     /// Whether a run stops when its force may be unstable. Off only for tests of that.
     pub careful: bool,
+    /// A uniform field on top of the curl of the potential. See [`Carried::uniform`].
+    pub mean: Vec3,
+    /// Magnetic energy from the expansion of a cosmological box so far, with heat only.
+    /// See [`Carried::grow`].
+    pub grown: f64,
 }
 
 /// A around the centre of a cell.
@@ -84,6 +96,8 @@ pub(crate) struct Fit {
     low: Vec3,
     high: Vec3,
     linear: bool,
+    /// The uniform field.
+    mean: Vec3,
 }
 
 /// The fit of every cell, or none where the field is zero.
@@ -136,7 +150,11 @@ fn turn(gas: &Gas, i: usize) -> [Vec3; 3] {
 
 impl Fit {
     /// None if the field is zero in the cell and in its neighbours, or at a wall.
-    fn new(gas: &Gas, a: &[Vec3], i: usize) -> Result<Option<Box<Self>>, &'static str> {
+    fn new(
+        gas: &Gas,
+        (a, mean): (&[Vec3], Vec3),
+        i: usize,
+    ) -> Result<Option<Box<Self>>, &'static str> {
         let (mut low, mut high) = (a[i], a[i]);
         for &index in gas.mesh.faces_of(i) {
             let face = &gas.mesh.faces[index as usize];
@@ -153,7 +171,7 @@ impl Fit {
                 high[k] = high[k].max(a[other as usize][k]);
             }
         }
-        if low == [0.0; 3] && high == [0.0; 3] {
+        if low == [0.0; 3] && high == [0.0; 3] && mean == [0.0; 3] {
             return Ok(None);
         }
         let h = gas.mesh.shapes[i].volume.cbrt();
@@ -168,6 +186,7 @@ impl Fit {
             low,
             high,
             linear: false,
+            mean,
         };
         let solution = quadratic(&points, h);
         if let Ok(all) = solution
@@ -201,7 +220,12 @@ impl Fit {
 
     /// B at an offset from the centre.
     fn field(&self, offset: Vec3) -> Vec3 {
-        curl(&self.slopes(offset))
+        let curl = curl(&self.slopes(offset));
+        if self.mean == [0.0; 3] {
+            curl
+        } else {
+            add(curl, self.mean)
+        }
     }
 
     /// A at an offset from the centre.
@@ -236,7 +260,35 @@ impl Carried {
             damped: false,
             growth: 0.0,
             careful: true,
+            mean: [0.0; 3],
+            grown: 0.0,
         }
+    }
+
+    /// A field that is the same everywhere, in a periodic box.
+    pub fn uniform(gas: &Gas, mean: Vec3) -> Result<Self, &'static str> {
+        Self::new(gas, |_| [0.0; 3]).with_mean(gas, mean)
+    }
+
+    /// Adds a uniform field to that of the potential.
+    pub fn with_mean(mut self, gas: &Gas, mean: Vec3) -> Result<Self, &'static str> {
+        if gas.domain.periodic != [true; 3] {
+            return Err("a uniform field needs a periodic box");
+        }
+        self.mean = mean;
+        Ok(self)
+    }
+
+    /// Multiplies the field by the root of `ratio`, by which the scale factor of a box grew.
+    /// In the variables of [`crate::cosmic`] the comoving field a² B stays, and its energy
+    /// is a (a² B)² / 2. The field here is √a times the comoving one, so that its energy has
+    /// the usual form.
+    pub(crate) fn grow(&mut self, ratio: f64) {
+        let root = ratio.sqrt();
+        self.potential
+            .par_iter_mut()
+            .for_each(|a| *a = scale(root, *a));
+        self.mean = scale(root, self.mean);
     }
 
     pub(crate) fn sort(&mut self, order: &[usize]) {
@@ -253,7 +305,9 @@ impl Carried {
 
     pub(crate) fn fits(&self, gas: &Gas) -> Result<Fits, &'static str> {
         let cells = (0..gas.len()).into_par_iter();
-        cells.map(|i| Fit::new(gas, &self.potential, i)).collect()
+        cells
+            .map(|i| Fit::new(gas, (&self.potential, self.mean), i))
+            .collect()
     }
 
     pub(crate) fn before_with(&self, gas: &Gas, fits: Fits) -> Before {
@@ -268,7 +322,7 @@ impl Carried {
             turns: turns.collect(),
             fits,
             seep: Vec::new(),
-            least: LEAST * self.largest(),
+            least: self.least(),
         }
     }
 
@@ -301,6 +355,10 @@ impl Carried {
                 let way = sub(origin, moved);
                 let along = left(way, &fit.slopes(origin));
                 let mut a = sub(fit.at(origin), left(along, &map));
+                if self.mean != [0.0; 3] {
+                    let e = cross(self.mean, way);
+                    a = shift(a, 0.5, add(e, left(e, &map)));
+                }
                 if let Some(seep) = before.seep.get(i) {
                     a = shift(a, dt, *seep);
                 }
@@ -322,6 +380,15 @@ impl Carried {
     fn count(&mut self, fits: &[Option<Box<Fit>>]) {
         let linear = fits.par_iter().flatten().filter(|fit| fit.linear).count();
         self.linear += linear as u64;
+    }
+
+    /// Below this a cell without a potential gets none.
+    fn least(&self) -> f64 {
+        if self.mean == [0.0; 3] {
+            LEAST * self.largest()
+        } else {
+            0.0
+        }
     }
 
     fn largest(&self) -> f64 {
@@ -349,7 +416,7 @@ impl Carried {
         gas: &Gas,
         places: &[(usize, Vec3)],
     ) -> Result<(), &'static str> {
-        let least = LEAST * self.largest();
+        let least = self.least();
         let rows: Result<Vec<_>, &'static str> = places
             .par_iter()
             .map(|&(cell, center)| {
@@ -357,13 +424,14 @@ impl Carried {
                 if offset == [0.0; 3] {
                     return Ok((self.potential[cell], false));
                 }
-                Ok(
-                    Fit::new(gas, &self.potential, cell)?.map_or(([0.0; 3], false), |fit| {
+                Ok(Fit::new(gas, (&self.potential, self.mean), cell)?.map_or(
+                    ([0.0; 3], false),
+                    |fit| {
                         let a = fit.at(offset);
                         let faint = fit.value == [0.0; 3] && norm(a) < least;
                         (if faint { [0.0; 3] } else { a }, fit.linear)
-                    }),
-                )
+                    },
+                ))
             })
             .collect();
         let rows = rows?;
@@ -377,9 +445,9 @@ impl Carried {
     pub fn field(&self, gas: &Gas) -> (Vec<Vec3>, usize) {
         let all: Vec<_> = (0..gas.len())
             .into_par_iter()
-            .map(|i| match Fit::new(gas, &self.potential, i) {
+            .map(|i| match Fit::new(gas, (&self.potential, self.mean), i) {
                 Ok(None) => ([0.0; 3], false),
-                Ok(Some(fit)) if !fit.linear => (curl(&fit.slopes), false),
+                Ok(Some(fit)) if !fit.linear => (fit.field([0.0; 3]), false),
                 _ => ([0.0; 3], true),
             })
             .collect();
@@ -425,6 +493,7 @@ impl Carried {
     /// The potential as bytes that belong to one restart file.
     pub fn to_bytes(&self, state: &[u8]) -> Vec<u8> {
         let kind = match (&self.heat, self.force) {
+            _ if self.mean != [0.0; 3] || self.grown != 0.0 => 5,
             (Some(_), _) => 4,
             (None, true) => 3,
             (None, false) => 0,
@@ -432,14 +501,24 @@ impl Carried {
         let mut out = KINDS[kind].0.to_vec();
         out.extend(Sha256::digest(state));
         out.extend(self.linear.to_le_bytes());
-        if self.force {
+        if kind == 5 {
+            let [given, taken] = self.heat.as_ref().map_or([0.0; 2], |h| [h.given, h.taken]);
+            let flags = [self.careful, self.damped, self.force, self.heat.is_some()];
+            let [careful, damped, force, heat] = flags.map(f64::from);
+            let [x, y, z] = self.mean;
+            let heat_and_growth = [self.work, given, taken, self.growth];
+            let flags = [careful, damped, force, heat];
+            let numbers = heat_and_growth.into_iter().chain(flags);
+            let numbers = numbers.chain([x, y, z, self.grown]);
+            out.extend(numbers.flat_map(|x| x.to_le_bytes()));
+        } else if self.force {
             out.extend(self.work.to_le_bytes());
         }
-        if let Some(heat) = &self.heat {
+        if let Some(heat) = self.heat.as_ref().filter(|_| kind != 5) {
             out.extend(heat.given.to_le_bytes());
             out.extend(heat.taken.to_le_bytes());
         }
-        if self.force {
+        if self.force && kind != 5 {
             let flags = [self.careful, self.damped].map(f64::from);
             let numbers = [self.growth, flags[0], flags[1]];
             out.extend(numbers.iter().flat_map(|x| x.to_le_bytes()));
@@ -465,7 +544,9 @@ impl Carried {
         {
             return Err("the file is damaged or of another kind");
         }
-        let (heated, later) = (sums == 3 || sums == 6, sums > 3);
+        let whole = sums == 12;
+        let mut heated = sums == 3 || sums == 6;
+        let later = sums > 3;
         if Sha256::digest(state).as_slice() != &body[8..40] {
             return Err("the file belongs to another state");
         }
@@ -473,6 +554,9 @@ impl Carried {
         let first = numbers[0];
         let (sums, numbers) = numbers[1..].split_at(sums);
         let sums: Vec<f64> = sums.iter().map(|x| f64::from_le_bytes(*x)).collect();
+        if whole {
+            heated = sums[7] != 0.0;
+        }
         let count = u64::from_le_bytes(numbers[0]);
         let values = numbers[1..].iter().map(|x| f64::from_le_bytes(*x));
         let mut values: Vec<f64> = values.collect();
@@ -484,6 +568,12 @@ impl Carried {
             return Err("the file has no valid potential");
         }
         let energy = values.split_off(3 * count as usize);
+        // Where the growth and the two flags after it stand.
+        let watch = if whole {
+            3
+        } else {
+            sums.len().saturating_sub(3)
+        };
         Ok(Self {
             potential: values.as_chunks().0.to_vec(),
             linear: u64::from_le_bytes(first),
@@ -493,11 +583,17 @@ impl Carried {
                 taken: sums[2],
             }),
             work: sums.first().copied().unwrap_or(0.0),
-            force: !sums.is_empty(),
+            force: !sums.is_empty() && (!whole || sums[6] != 0.0),
             // The older kinds did not count the growth.
-            growth: if later { sums[sums.len() - 3] } else { 0.0 },
-            careful: !later || sums[sums.len() - 2] != 0.0,
-            damped: later && sums[sums.len() - 1] != 0.0,
+            growth: if later { sums[watch] } else { 0.0 },
+            careful: !later || sums[watch + 1] != 0.0,
+            damped: later && sums[watch + 2] != 0.0,
+            mean: if whole {
+                [8, 9, 10].map(|k| sums[k])
+            } else {
+                [0.0; 3]
+            },
+            grown: if whole { sums[11] } else { 0.0 },
         })
     }
 }
