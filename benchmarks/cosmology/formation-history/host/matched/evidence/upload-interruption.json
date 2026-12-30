@@ -1,0 +1,133 @@
+{
+  "jobs": {
+    "end-64": {
+      "expected_parts": 36,
+      "first_submit": "client timeout",
+      "initial_state": "created",
+      "inputs": {
+        "box.bin": "bae35777c866364e99825961b7b53c5b59d3bcbf20915ef3536cdc61db9103d1",
+        "cases.json": "438a72b4f1a813e6b233ddf4b11420ad7b5e94bdfe794401e19ed77ac73f7293",
+        "cosmic_groups.py": "4e37746e80ac82c734930db1a19da6c2953e97c6e32b93bed76d8b4e70384704",
+        "nearest.json": "3fd228ac9eb385c2fd82d7bebb4c1012c214dd59c6a8cd15cf15920244c16b49",
+        "observe.py": "406bf87f4d83ab81238fe443be3d50cb8c39d9bff11d5b6cabd59bfcc2d70b1d",
+        "records.py": "afbc0a16aea1be75354bc083b55b784d7e9724c98f56bf6a74c32bca21d15c41",
+        "z4.json": "362e9b7434527e32c46a4df6504f898b6fb8b59733e7a4e7b9177ec988ba909b"
+      },
+      "observed_vs_expected_bytes": {
+        "box.bin.part000": [
+          null,
+          1600000
+        ],
+        "box.bin.part005": [
+          196608,
+          1600000
+        ],
+        "box.bin.part009": [
+          196608,
+          1600000
+        ],
+        "box.bin.part016": [
+          null,
+          1600000
+        ],
+        "box.bin.part019": [
+          0,
+          1600000
+        ],
+        "box.bin.part020": [
+          null,
+          1600000
+        ],
+        "box.bin.part026": [
+          98304,
+          1600000
+        ],
+        "box.bin.part028": [
+          98304,
+          1405072
+        ],
+        "cosmic_groups.py.part000": [
+          null,
+          9167
+        ],
+        "observe.py.part000": [
+          null,
+          7171
+        ],
+        "records.py.part000": [
+          null,
+          7465
+        ]
+      },
+      "workflow": "om26-c3m3078b00f5de64-end-64.1"
+    },
+    "start-64": {
+      "expected_parts": 38,
+      "first_submit": "client timeout",
+      "initial_state": "created",
+      "inputs": {
+        "box.bin": "ad00da80139ff88a8ec16dd4b2630e0c45b5b96e21e17953e176166f99f173f8",
+        "cases.json": "438a72b4f1a813e6b233ddf4b11420ad7b5e94bdfe794401e19ed77ac73f7293",
+        "cosmic_groups.py": "4e37746e80ac82c734930db1a19da6c2953e97c6e32b93bed76d8b4e70384704",
+        "nearest.json": "3fd228ac9eb385c2fd82d7bebb4c1012c214dd59c6a8cd15cf15920244c16b49",
+        "observe.py": "406bf87f4d83ab81238fe443be3d50cb8c39d9bff11d5b6cabd59bfcc2d70b1d",
+        "records.py": "afbc0a16aea1be75354bc083b55b784d7e9724c98f56bf6a74c32bca21d15c41",
+        "z4.json": "362e9b7434527e32c46a4df6504f898b6fb8b59733e7a4e7b9177ec988ba909b"
+      },
+      "observed_vs_expected_bytes": {
+        "box.bin.part001": [
+          0,
+          1600000
+        ],
+        "box.bin.part002": [
+          null,
+          1600000
+        ],
+        "box.bin.part004": [
+          0,
+          1600000
+        ],
+        "box.bin.part006": [
+          null,
+          1600000
+        ],
+        "box.bin.part008": [
+          null,
+          1600000
+        ],
+        "box.bin.part010": [
+          null,
+          1600000
+        ],
+        "box.bin.part011": [
+          196608,
+          1600000
+        ],
+        "box.bin.part015": [
+          null,
+          1600000
+        ],
+        "box.bin.part018": [
+          null,
+          1600000
+        ],
+        "box.bin.part021": [
+          32768,
+          1600000
+        ],
+        "box.bin.part024": [
+          32768,
+          1600000
+        ],
+        "box.bin.part026": [
+          196608,
+          1600000
+        ]
+      },
+      "workflow": "om26-c3m3078b00f5ds64-start-64.1"
+    }
+  },
+  "meaning": "Snapshot of a REANA transfer interruption. Null means missing. No command ran at this stage.",
+  "reported_utc": "2026-12-30 19:17:43",
+  "source": "78b00f5d4fbd1fc0fef6fc6ff22bb106f5498acc"
+}
