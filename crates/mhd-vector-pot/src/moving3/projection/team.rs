@@ -16,6 +16,7 @@ use super::*;
 use light::{Light, Single, Triple};
 use one_pass::{Block, Private, block_rows};
 use parallel::peers::{self, Peers};
+use parallel::profile::{active, capacity, metric, stage};
 use std::ops::Range;
 use std::sync::{Mutex, OnceLock};
 
@@ -134,6 +135,7 @@ pub(super) struct Share {
 
 impl Share {
     fn new(screen: &ScreenedCurl, peers: Option<&dyn Peers>) -> Option<Self> {
+        let _setup = stage("projection_setup");
         let (rank, size) = peers.map_or((0, 1), |p| (p.rank(), p.size()));
         let count = screen.rows.len();
         let side = cube(count)?;
@@ -203,7 +205,11 @@ impl Share {
             let slots = owned.map(|(k, b)| (k, within(&lists[b], &cells[r])));
             slots.filter(|(_, s)| !s.is_empty()).collect()
         });
-        let (exports, imports, foreign) = (exports.collect(), imports.collect(), foreign.collect());
+        let (exports, imports, foreign) = (
+            exports.collect(),
+            imports.collect::<Vec<_>>(),
+            foreign.collect(),
+        );
         let mut parts = vec![Vec::new(); own.len()];
         let mut returned = vec![0; size];
         for (r, returned) in returned.iter_mut().enumerate() {
@@ -230,6 +236,37 @@ impl Share {
             let b = mine.start + k;
             Block::new(&screen.rows, bounds[b].clone(), lists[b].clone())
         });
+        if active() {
+            let _inventory = stage("inventory");
+            metric("projection_owned", own.len());
+            metric("projection_ghosts", imports.iter().map(Vec::len).sum());
+            metric(
+                "nonzeros",
+                screen.rows[own.clone()].iter().map(Vec::len).sum(),
+            );
+            metric("full.row_headers", size_of_val(&*screen.rows));
+            metric("full.column_headers", size_of_val(&*screen.transpose));
+            metric("matrix.rows", screen.rows.iter().map(capacity).sum());
+            metric(
+                "matrix.columns",
+                screen.transpose.iter().map(capacity).sum(),
+            );
+            metric("full.diagonal", capacity(&screen.diagonal));
+            metric("full.volumes", capacity(&screen.volumes));
+            metric(
+                "full.scales",
+                screen.screen_scales.as_ref().map_or(0, capacity),
+            );
+            metric("local.merge", capacity(&merge));
+            metric("local.merge_ends", capacity(&merge_ends));
+            metric(
+                "local.block_entries",
+                blocks
+                    .iter()
+                    .map(|b| b.slots().len() * (size_of::<u32>() + size_of::<Vec3>()))
+                    .sum(),
+            );
+        }
         Some(Self {
             rank,
             size,
@@ -339,18 +376,29 @@ impl<'a> Team<'a> {
         finish: impl Fn(usize, Vec3) -> Vec3 + Sync + Send,
         out: &mut [Vec3],
     ) -> Result<()> {
+        let _product = stage("operator_product");
         let share = &*self.share;
         let own = share.cells[share.rank].clone();
         // Every product overwrites the current values, also after a panic.
         let mut guard = workspace.lock().unwrap_or_else(|e| e.into_inner());
         let Workspace { x, private } = &mut *guard;
+        metric(
+            if kernel == "halo" {
+                "full.product_double"
+            } else {
+                "full.product_single"
+            },
+            capacity(x),
+        );
         parallel::fill_indexed(&mut x[own.clone()], VECTOR_GRAIN, start);
         if share.size > 1 {
+            let _packing = stage("halo_pack");
             let sent = parallel::map_indexed(share.size, NonZeroUsize::MIN, |r| {
                 T::write(share.exports[r].iter().map(|&j| x[j as usize]))
             });
             let counts: Vec<_> = share.imports.iter().map(|l| T::words(l.len())).collect();
             let found = self.swap(kernel, sent, &counts)?;
+            let _unpack = stage("halo_unpack");
             // The cells of the processes follow each other.
             let (mut rest, mut parts) = (&mut x[..], Vec::with_capacity(share.size));
             for (r, cells) in share.cells.iter().enumerate() {
@@ -370,6 +418,7 @@ impl<'a> Team<'a> {
         parallel::update_indexed(private, NonZeroUsize::MIN, |k, part| run(k, x, part));
         let private: &[Private<T>] = private;
         let returned = if share.size > 1 {
+            let _packing = stage("halo_pack");
             let sent = parallel::map_indexed(share.size, NonZeroUsize::MIN, |r| {
                 let list = &share.foreign[r];
                 let mut sums = Vec::with_capacity(list.iter().map(|(_, s)| s.len()).sum());
@@ -427,7 +476,9 @@ impl<'a> Team<'a> {
 
     fn gather(&self, part: &[Vec3]) -> Result<Vec<Vec3>> {
         let counts: Vec<_> = self.share.cells.iter().map(|c| 3 * c.len()).collect();
+        let _gather = stage("vector_gather");
         let all = self.collect(part.as_flattened().to_vec(), &counts)?;
+        metric("tmp.full.gather_vector", capacity(&all));
         Ok(all
             .as_chunks::<3>()
             .0
@@ -448,6 +499,7 @@ impl Normal for Team<'_> {
         Ok(self.products([(a, b)])?[0])
     }
     fn products<const N: usize>(&self, pairs: [(&[Vec3], &[Vec3]); N]) -> Result<[f64; N]> {
+        let _reduction = stage("scalar_products");
         let blocks = &self.share.blocks;
         let base = self.share.cells[self.share.rank].start;
         let own = parallel::map_indexed(blocks.len(), PRODUCT_GRAIN, |k| {
@@ -462,12 +514,14 @@ impl Normal for Team<'_> {
         }))
     }
     fn direct(&self, x: &[Vec3]) -> Result<Vec<Vec3>> {
+        let _direct = stage("operator_direct");
         let (all, ids) = (self.gather(x)?, &self.share.owned);
         Ok(parallel::map_indexed(ids.len(), CELL_GRAIN, |k| {
             self.screen.curl_row(&all, ids[k])
         }))
     }
     fn adjoint(&self, x: &[Vec3]) -> Result<Vec<Vec3>> {
+        let _adjoint = stage("operator_adjoint");
         let ids = &self.share.owned;
         let weighted = parallel::map_indexed(ids.len(), CELL_GRAIN, |k| {
             x[k].map(|b| self.screen.volumes[ids[k]] * b)

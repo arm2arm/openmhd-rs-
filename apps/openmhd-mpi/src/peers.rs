@@ -6,6 +6,8 @@
 //! This saves the handover between two threads, which takes about a millisecond
 //! where both share one core.
 use mhd_parallel::peers::{self, Peers};
+#[cfg(feature = "wave-profile")]
+use mhd_parallel::profile;
 use mpi::{
     Count, collective::SystemOperation, datatype::PartitionMut, topology::SimpleCommunicator,
     traits::*,
@@ -90,6 +92,8 @@ fn polls() -> u32 {
 
 impl Link {
     fn ask(&self, request: Request) -> Reply {
+        #[cfg(feature = "wave-profile")]
+        let _link = profile::stage("link");
         let Some(ends) = &self.ends else {
             return HERE.with_borrow(|world| match world {
                 Some(world) => serve(world, request),
@@ -193,12 +197,20 @@ fn serve(world: &SimpleCommunicator, request: Request) -> Reply {
         }
         Request::Lengths(own) => {
             let mut found = vec![0_u64; own.len()];
+            #[cfg(feature = "wave-profile")]
+            profile::traffic("lengths", |_| (1, 1));
+            #[cfg(feature = "wave-profile")]
+            let _mpi = profile::stage("mpi_lengths");
             world.all_to_all_into(&own[..], &mut found[..]);
             Ok(Answer::Lengths(found))
         }
         Request::Sum(own) => {
             let mut found = vec![0_i64; own.len()];
             for (own, found) in own.chunks(WORDS).zip(found.chunks_mut(WORDS)) {
+                #[cfg(feature = "wave-profile")]
+                profile::traffic("sum", |_| (own.len(), own.len()));
+                #[cfg(feature = "wave-profile")]
+                let _mpi = profile::stage("mpi_sum");
                 world.all_reduce_into(own, found, SystemOperation::sum());
             }
             Ok(Answer::Words(found))
@@ -206,6 +218,10 @@ fn serve(world: &SimpleCommunicator, request: Request) -> Reply {
         Request::Most(own) => {
             let mut found = vec![0_f64; own.len()];
             for (own, found) in own.chunks(WORDS).zip(found.chunks_mut(WORDS)) {
+                #[cfg(feature = "wave-profile")]
+                profile::traffic("max", |_| (own.len(), own.len()));
+                #[cfg(feature = "wave-profile")]
+                let _mpi = profile::stage("mpi_max");
                 world.all_reduce_into(own, found, SystemOperation::max());
             }
             Ok(Answer::Floats(found))
@@ -219,12 +235,21 @@ fn exchange(
     out: &[Vec<f64>],
     counts: &[usize],
 ) -> Result<Table, String> {
+    #[cfg(feature = "wave-profile")]
+    profile::traffic("point", |r| (out[r].len(), counts[r]));
     let mut found: Table = counts.iter().map(|&n| vec![0.; n]).collect();
+    #[cfg(feature = "wave-profile")]
+    {
+        profile::metric("tmp.mpi_send", out.iter().map(profile::capacity).sum());
+        profile::metric("tmp.mpi_receive", found.iter().map(profile::capacity).sum());
+    }
     let mut done = Vec::new();
     let mut received = 0;
     let sent = out.iter().filter(|row| !row.is_empty()).count();
     let wanted = counts.iter().filter(|&&n| n > 0).count();
     mpi::request::multiple_scope(sent + wanted, |scope, requests| {
+        #[cfg(feature = "wave-profile")]
+        let post = profile::stage("mpi_post");
         let ranks = |r: usize| world.process_at_rank(r as i32);
         for (r, row) in found.iter_mut().enumerate().filter(|(_, v)| !v.is_empty()) {
             requests.add(ranks(r).immediate_receive_into(scope, &mut row[..]));
@@ -233,7 +258,13 @@ fn exchange(
         for (r, row) in out.iter().enumerate().filter(|(_, v)| !v.is_empty()) {
             requests.add(ranks(r).immediate_send(scope, &row[..]));
         }
-        requests.wait_all(&mut done);
+        #[cfg(feature = "wave-profile")]
+        drop(post);
+        {
+            #[cfg(feature = "wave-profile")]
+            let _wait = profile::stage("mpi_wait");
+            requests.wait_all(&mut done);
+        }
         let mut full = true;
         for (i, status, row) in &done {
             if *i < received {
@@ -268,8 +299,14 @@ fn gathered(
             .ok_or("messages exceed the MPI count range")?;
     }
     let mut all = vec![0.; end as usize];
+    #[cfg(feature = "wave-profile")]
+    profile::metric("tmp.gather_joined", profile::capacity(&all));
     {
         let mut target = PartitionMut::new(&mut all[..], &sizes[..], &offsets[..]);
+        #[cfg(feature = "wave-profile")]
+        profile::traffic("gather", |r| (message.len(), counts[r]));
+        #[cfg(feature = "wave-profile")]
+        let _mpi = profile::stage("mpi_gather");
         world.all_gather_varcount_into(message, &mut target);
     }
     Ok((all, sizes))

@@ -382,6 +382,7 @@ impl PeriodicMhd3 {
             return Err("dual-energy states have no checkpoint format".into());
         }
         let image = self.local_parent_checkpoint(metadata)?;
+        parallel::profile::metric("tmp.full.parent_image", parallel::profile::capacity(&image));
         let Some(earlier) = &self.earlier else {
             return Ok(image);
         };
@@ -391,7 +392,12 @@ impl PeriodicMhd3 {
         for v in earlier.0.iter().flat_map(|parts| parts.iter()).flatten() {
             w.floats(v);
         }
-        Ok(mhd_io::seal(EARLIER_PROJECTIONS_FORMAT, &w.finish()))
+        let payload = w.finish();
+        parallel::profile::metric(
+            "tmp.full.reuse_payload",
+            parallel::profile::capacity(&payload),
+        );
+        Ok(mhd_io::seal(EARLIER_PROJECTIONS_FORMAT, &payload))
     }
 
     fn get_earlier(r: &mut Decoder<'_>, cells: usize) -> Result<projection::Earlier> {
@@ -434,6 +440,10 @@ impl PeriodicMhd3 {
         }
         let header = self.parent_header(witness)?;
         let records = self.parent_records(0..self.state.len())?;
+        parallel::profile::metric(
+            "tmp.full.checkpoint_records",
+            parallel::profile::capacity(&records),
+        );
         Ok((header, records))
     }
 

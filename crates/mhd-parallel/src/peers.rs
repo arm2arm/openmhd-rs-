@@ -80,6 +80,7 @@ pub trait Peers: Send + Sync {
 
 /// Run `work` and report its wall time to `peers`.
 pub fn timed<T>(peers: Option<&dyn Peers>, kernel: &'static str, work: impl FnOnce() -> T) -> T {
+    let _stage = crate::profile::stage(kernel);
     let Some(peers) = peers else {
         return work();
     };
