@@ -148,6 +148,24 @@ def write_csv(rows, path):
                         out.writerow([b, mode, n, r.stop, tick, *s[:-1], zone, volume, key, *m])
 
 
+def differences(rows, path):
+    """Match target times, preserving the distinct actual step endpoints."""
+    with path.open("w", newline="") as handle:
+        out = csv.writer(handle)
+        out.writerow(["field", "mode", "n", "target", "baseline_time", "time",
+                      "zone", "quantity", "bias_delta", "mae_delta", "rms_delta"])
+        for (b, mode, n), r in rows.items():
+            if mode == "abrupt":
+                continue
+            baseline = rows[b, "abrupt", n]
+            for tick, a, s in zip(TIMES, baseline.snapshots, r.snapshots):
+                for zone, (_, metrics) in s.zones.items():
+                    for key, m in metrics.items():
+                        initial = a.zones[zone][1][key]
+                        delta = [x-y for x, y in zip(m, initial)]
+                        out.writerow([b, mode, n, tick, a.time, s.time, zone, key, *delta])
+
+
 def report(rows):
     for (field, mode, n), r in rows.items():
         layer = [s.zones["return"][1] for s in r.snapshots]
@@ -189,8 +207,11 @@ if __name__ == "__main__":
     from pathlib import Path
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--csv", type=Path)
+    p.add_argument("--differences", type=Path)
     args = p.parse_args()
     runs = load()
     report(runs)
     if args.csv:
         write_csv(runs, args.csv)
+    if args.differences:
+        differences(runs, args.differences)

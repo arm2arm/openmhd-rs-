@@ -18,8 +18,8 @@ plot. The first three commands need only the standard library.
 d=benchmarks/galaxy/stellar-winds/magnetic/shock/precision
 python3 -B "$d/cases.py" receipts
 python3 -B "$d/reduce.py"
-python3 -B "$d/reduce.py" --csv /tmp/guarded-shock.csv
-python3 -B "$d/plot.py" /tmp/guarded-shock.png
+python3 -B "$d/reduce.py" --csv /tmp/guarded-shock.csv --differences /tmp/return-deltas.csv
+python3 -B "$d/plot.py" /tmp/guarded-shock.png --contrast /tmp/return-layer.png
 ```
 
 [Each packet](rows/) gives a unique workflow name, command checksum,
@@ -62,6 +62,11 @@ failures remain verifiable through [the integration reader](../integration/READM
   step count and the reason. Never substitute the preceding profile
   for a missing endpoint. The CSV keeps both target and actual
   snapshot times and lists errors as fractions.
+* The differences file gives every return and downstream statistic
+  for rotating or wider minus the original abrupt return, paired
+  by field, N and target time. Both actual times are included.
+  Take 100 times a difference to express it in percentage points.
+  Only snapshots present in both cases are paired.
 
 ## Regenerate separate REANA workflows
 
