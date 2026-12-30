@@ -18,7 +18,7 @@ use mhd_parallel::{
     partition::Partition,
     peers::{self, Peers},
 };
-pub use owned::SweepStats3;
+pub use owned::{OwnedFaceSweep3, OwnedSweeps3, SweepStats3};
 use std::collections::BTreeMap;
 use std::ops::Range;
 
@@ -642,8 +642,10 @@ fn solve_components(
                 false => None,
             };
             let (x, norm, row_sums) = if let Some(x) = quick {
+                mhd_parallel::profile::metric("sweep.global.lattice", 1);
                 (x[1..].to_vec(), 1., Vec::new())
             } else if m > 127 {
+                mhd_parallel::profile::metric("sweep.global.sparse", 1);
                 let graph = sparse::GroundedGraph::new(&index, m, edges)?;
                 let (row_sums, x) = if condition {
                     let ones = vec![1.; m];
@@ -653,6 +655,7 @@ fn solve_components(
                 };
                 (x?, graph.norm_inf, row_sums?)
             } else {
+                mhd_parallel::profile::metric("sweep.global.dense", 1);
                 let mut a = vec![vec![0.0; m]; m];
                 for edge in edges {
                     let left = index[edge.left];
@@ -727,6 +730,13 @@ fn face_rows<L: Layout, const N: usize>(
         .map_err(SweepError3::Distribution)
 }
 
+#[derive(Clone, Copy, PartialEq)]
+enum SolveMode {
+    Condition,
+    Reference,
+    Owned,
+}
+
 impl SharedSweeps3 {
     /// Old-face Euler quadrature for the provisional state on the rebuilt volumes.
     pub fn euler(
@@ -735,7 +745,16 @@ impl SharedSweeps3 {
         end: &ValidatedGeometry3,
         dt: f64,
     ) -> Result<Self, SweepError3> {
-        Self::build::<LocalLayout>(start, old, end, None, dt, None, CLOSURE, true)
+        Self::build::<LocalLayout>(
+            start,
+            old,
+            end,
+            None,
+            dt,
+            None,
+            CLOSURE,
+            SolveMode::Condition,
+        )
     }
     /// Endpoint trapezoid on the canonical face-key union for the final state.
     pub fn heun(
@@ -745,12 +764,23 @@ impl SharedSweeps3 {
         new: &MotionRates3,
         dt: f64,
     ) -> Result<Self, SweepError3> {
-        Self::build::<LocalLayout>(start, old, end, Some(new), dt, None, CLOSURE, true)
+        Self::build::<LocalLayout>(
+            start,
+            old,
+            end,
+            Some(new),
+            dt,
+            None,
+            CLOSURE,
+            SolveMode::Condition,
+        )
     }
     /// [`Self::heun`] with the rates `new`, or [`Self::euler`] without them,
     /// but without the condition of the graph. It needs a second solve that
     /// takes longer than the first, and is NaN here. The corrections come from a
     /// faster solve with the same residual and can differ by it.
+    /// With near faces, set OPENMHD_OWNED_SWEEPS=1 on every peer to
+    /// distribute the graph. A full endpoint pair stays on the reference.
     pub fn for_step(
         start: &ValidatedGeometry3,
         old: &MotionRates3,
@@ -758,7 +788,12 @@ impl SharedSweeps3 {
         new: Option<&MotionRates3>,
         dt: f64,
     ) -> Result<Self, SweepError3> {
-        Self::build::<LocalLayout>(start, old, end, new, dt, None, CLOSURE, false)
+        let mode = if std::env::var_os("OPENMHD_OWNED_SWEEPS").is_some_and(|s| s == "1") {
+            SolveMode::Owned
+        } else {
+            SolveMode::Reference
+        };
+        Self::build::<LocalLayout>(start, old, end, new, dt, None, CLOSURE, mode)
     }
     /// Rank-owned endpoint flux quadrature and graph-edge corrections.
     /// Supply endpoint rates for Heun or omit them for Euler. The small grounded
@@ -780,7 +815,7 @@ impl SharedSweeps3 {
             dt,
             Some((owners, layout)),
             CLOSURE,
-            true,
+            SolveMode::Condition,
         )
     }
 
@@ -797,8 +832,9 @@ impl SharedSweeps3 {
         dt: f64,
         execution: Option<(&Partition, &L)>,
         refine_above: f64,
-        condition: bool,
+        mode: SolveMode,
     ) -> Result<Self, SweepError3> {
+        let condition = mode == SolveMode::Condition;
         if !dt.is_finite() || dt <= 0.0 {
             return Err(SweepError3::InvalidTimestep);
         }
@@ -876,7 +912,7 @@ impl SharedSweeps3 {
             Ok(())
         });
         if !condition && let (Some(own), Some(peers)) = (&own, &peers) {
-            let enabled = std::env::var_os("OPENMHD_OWNED_SWEEPS").is_some_and(|s| s == "1");
+            let enabled = mode == SolveMode::Owned;
             let mut modes = [f64::from(enabled), f64::from(!enabled)];
             peers.most(&mut modes).map_err(SweepError3::Distribution)?;
             if modes == [1., 1.] {
@@ -893,6 +929,13 @@ impl SharedSweeps3 {
                 );
             }
         }
+        let reason = match &own {
+            None if mode == SolveMode::Owned => "sweep.fallback.full_geometry",
+            None => "sweep.global.full_geometry",
+            Some(_) if condition => "sweep.global.condition_reference",
+            Some(_) => "sweep.global.near_reference",
+        };
+        mhd_parallel::profile::metric(reason, 1);
         let cells = Cells::new(start, end);
         let index: BTreeMap<_, _> = cells
             .owners
@@ -928,6 +971,7 @@ impl SharedSweeps3 {
                 let peers = &**peers;
                 match rows::balance(peers, own, &cells, mine, refine_above) {
                     Ok(None) => Some(gather_edges(peers, own, mine).and_then(|all| {
+                        mhd_parallel::profile::metric("sweep.global.edge_gather", 1);
                         let (part, above) = (None::<(&Partition, &L)>, refine_above);
                         let mut found = balance_alone(&cells, &all, part, above, condition)?;
                         let corrections = all.iter().zip(found.corrections);
@@ -1226,12 +1270,33 @@ mod tests {
                     });
                     let new = new.map(|_| &b.1);
                     let ends = (a.0.geometry(), b.0.geometry());
-                    let sweep = SharedSweeps3::for_step(ends.0, &a.1, ends.1, new, dt).unwrap();
+                    let build = |mode| {
+                        SharedSweeps3::build::<LocalLayout>(
+                            ends.0, &a.1, ends.1, new, dt, None, CLOSURE, mode,
+                        )
+                        .unwrap()
+                    };
+                    let sweep = build(SolveMode::Reference);
+                    let distributed = build(SolveMode::Owned);
                     let rows = rows(&sweep);
-                    (sweep, rows)
+                    (sweep, rows, distributed)
                 });
-                for (rank, (sweep, rows)) in found.iter().enumerate() {
+                for (rank, (sweep, rows, distributed)) in found.iter().enumerate() {
                     let own = peers::range(rank, size, start.cells().len());
+                    assert!(sweep.owned_stats.is_none());
+                    let stats = distributed.owned_stats.unwrap();
+                    assert_eq!(stats.rows, own.len());
+                    assert!(stats.rows + stats.ghosts < start.cells().len());
+                    assert!(stats.iterations > 0);
+                    assert!(distributed.max_corrected_relative_defect <= CLOSURE);
+                    assert_eq!(sweep.endpoint_faces(), distributed.endpoint_faces());
+                    assert!(sweep.faces.keys().eq(distributed.faces.keys()));
+                    for (key, f) in &distributed.faces {
+                        let other = &alone.faces[key];
+                        assert_eq!(f.raw.to_bits(), other.raw.to_bits());
+                        assert_eq!(f.weight.to_bits(), other.weight.to_bits());
+                        assert!((f.correction - other.correction).abs() <= CLOSURE / 512.);
+                    }
                     let ids: std::collections::BTreeSet<_> =
                         start.cells()[own].iter().map(|c| c.generator.id).collect();
                     let mut kept = alone
@@ -1300,7 +1365,16 @@ mod tests {
         let [first, refined] = shear(8, dt, |[(start, old), (end, new)]| {
             [CLOSURE, 0.].map(|above| {
                 let (new, local) = (Some(new), None::<(&Partition, &LocalLayout)>);
-                let sweep = SharedSweeps3::build(start, old, end, new, dt, local, above, true);
+                let sweep = SharedSweeps3::build(
+                    start,
+                    old,
+                    end,
+                    new,
+                    dt,
+                    local,
+                    above,
+                    SolveMode::Condition,
+                );
                 sweep.unwrap().max_corrected_relative_defect
             })
         });

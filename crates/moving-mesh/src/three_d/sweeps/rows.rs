@@ -149,6 +149,7 @@ pub(super) fn balance(
     let failed = || SweepError3::Distribution("sweeps of a peer".into());
     let n = cells.owners.len();
     let Some(side) = lattice::side(n) else {
+        mhd_parallel::profile::metric("sweep.fallback.no_lattice", 1);
         return Ok(None);
     };
     let out = edges.map_or_else(Vec::new, |edges| message(own, cells, edges, side));
@@ -159,9 +160,14 @@ pub(super) fn balance(
     let edges = edges.ok_or_else(failed)?;
     let whole = Whole::read(&messages, n).ok_or_else(failed)?;
     drop(messages);
-    let Some(average) = Average::new(side, &whole.offsets).filter(|_| whole.connected()) else {
+    let Some(average) = Average::new(side, &whole.offsets) else {
+        mhd_parallel::profile::metric("sweep.fallback.no_average", 1);
         return Ok(None);
     };
+    if !whole.connected() {
+        mhd_parallel::profile::metric("sweep.fallback.disconnected", 1);
+        return Ok(None);
+    }
     let Whole {
         defect,
         scales,
@@ -174,6 +180,7 @@ pub(super) fn balance(
     let residual = compatible(cells.owners[0], every.clone(), &defect, &scales)?;
     let graph = GroundedGraph::from_rows(ends, entries)?;
     let Some(mut lambda) = lattice::solve(&defect, &graph, &average)? else {
+        mhd_parallel::profile::metric("sweep.fallback.lattice_solve", 1);
         return Ok(None);
     };
     let mut corrections = vec![0.; edges.len()];
@@ -207,13 +214,17 @@ pub(super) fn balance(
         compatible(cells.owners[0], every.clone(), &remainder, &scales)?;
         lambda = match lattice::solve(&remainder, &graph, &average)? {
             Some(lambda) => lambda,
-            None => return Ok(None),
+            None => {
+                mhd_parallel::profile::metric("sweep.fallback.refinement", 1);
+                return Ok(None);
+            }
         };
     };
     let mut largest = [cells.largest_correction(edges, &corrections)];
     peers
         .most(&mut largest)
         .map_err(SweepError3::Distribution)?;
+    mhd_parallel::profile::metric("sweep.global.shared_rows", 1);
     Ok(Some(Balance {
         corrections,
         components: vec![ComponentSweep3 {

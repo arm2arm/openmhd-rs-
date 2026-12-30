@@ -11,6 +11,8 @@ use mhd_parallel::{
 };
 use std::{cell::Cell, sync::Arc, time::Instant};
 
+mod endpoint;
+pub use endpoint::{OwnedFaceSweep3, OwnedSweeps3};
 mod graph;
 pub(super) mod near;
 use graph::Graph;
@@ -152,6 +154,7 @@ struct Contact {
 }
 
 fn solve(team: &Team, cells: &[Volume], faces: &[Contact]) -> Result<(Balance, SweepStats3)> {
+    let _stage = mhd_parallel::profile::stage("sweep_owned");
     let start = Instant::now();
     let dir = team.directory(cells)?;
     let anchor = dir.ranges[0].0;
@@ -236,6 +239,7 @@ fn solve(team: &Team, cells: &[Volume], faces: &[Contact]) -> Result<(Balance, S
         stats.received_bytes,
         stats.peak_message_bytes,
     ] = team.traffic.get();
+    stats.record();
     Ok((
         Balance {
             corrections,
@@ -251,6 +255,26 @@ fn solve(team: &Team, cells: &[Volume], faces: &[Contact]) -> Result<(Balance, S
         },
         stats,
     ))
+}
+
+impl SweepStats3 {
+    fn record(&self) {
+        use mhd_parallel::profile::metric;
+        metric("sweep.path.owned", 1);
+        metric("sweep_rows", self.rows);
+        metric("sweep_entries", self.entries);
+        metric("sweep_ghosts", self.ghosts);
+        metric("sweep_produced", self.produced_edges);
+        metric("tmp.local.sweep_graph", self.graph_bytes);
+        metric("tmp.local.sweep_vectors", self.peak_vector_bytes);
+        metric("tmp.local.sweep_messages", self.peak_message_bytes);
+        metric("sweep_sent_bytes", self.sent_bytes);
+        metric("sweep_received_bytes", self.received_bytes);
+        metric("sweep_iterations", self.iterations);
+        metric("sweep_refinements", self.refinements);
+        metric("sweep_residual_bits", self.residual.to_bits() as usize);
+        metric("sweep_worst_ns", (self.worst_rank_seconds * 1e9) as usize);
+    }
 }
 
 #[cfg(test)]

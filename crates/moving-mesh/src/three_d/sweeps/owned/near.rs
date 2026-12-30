@@ -51,6 +51,13 @@ pub(in crate::three_d::sweeps) fn balance(
         union[j].sweep.correction = correction;
     }
     let owners: Vec<_> = start.cells().iter().map(|c| c.generator.id).collect();
+    if mhd_parallel::profile::active() {
+        use mhd_parallel::profile::{capacity, metric};
+        metric("tmp.full.sweep_ids", capacity(&owners));
+        metric("tmp.local.edges", capacity(&contacts));
+        metric("tmp.local.union_faces", capacity(&union));
+        metric("tmp.local.sweep_volumes", capacity(&cells));
+    }
     let corrections = union.iter().map(|f| f.sweep.correction).collect();
     let incidence = Incidence::new(rows, corrections, owners.len());
     let endpoint_faces = union.iter().map(|f| f.sources).collect();
