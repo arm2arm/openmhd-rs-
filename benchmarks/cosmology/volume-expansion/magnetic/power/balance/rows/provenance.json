@@ -1,0 +1,184 @@
+{
+  "binaries": {
+    "volume-expansion": "aad06cb4ffd2a972cc38ed1594e176d31f8a9f5cda934240024d694af417a388"
+  },
+  "build_job": "local-cross-musl",
+  "codegen_units": 16,
+  "lto": "off",
+  "profile": "release",
+  "revision": "98340d096b818d2c06995f91af3d33407fcf3a83",
+  "runs": {
+    "guide-3-2": {
+      "archived_sha256": "c30f99b1773b79a11fe06a19ba1227d45f85f156ed0ee6695718362b91247676",
+      "args": [
+        "timeout",
+        "900",
+        "./solver",
+        "balance",
+        "tree",
+        "guide",
+        "3",
+        "2"
+      ],
+      "command_sha256": "6e01f85a7031b6f71ef82f9cabf2abf25d9820324534d5949f6c9f2c7109f1eb",
+      "cpu": 1,
+      "end": "Wed Dec 30 08:53:42 AM UTC 2026",
+      "group": "balruns1",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "aad06cb4ffd2a972cc38ed1594e176d31f8a9f5cda934240024d694af417a388"
+      },
+      "memory": "2Gi",
+      "name": "c2d30x-balruns1-guide-3-2.1",
+      "output_sha256": "c30f99b1773b79a11fe06a19ba1227d45f85f156ed0ee6695718362b91247676",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Wed Dec 30 08:53:21 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "guide-3-4": {
+      "archived_sha256": "051e993c869600508009fbf21906b3518f9394e05fd861f79bf3510183d5672c",
+      "args": [
+        "timeout",
+        "900",
+        "./solver",
+        "balance",
+        "tree",
+        "guide",
+        "3",
+        "4"
+      ],
+      "command_sha256": "c2d7b33449207589d08e5e1b368c2c9351b07ef189ae2e1b83d796f84da29844",
+      "cpu": 1,
+      "end": "Wed Dec 30 08:54:16 AM UTC 2026",
+      "group": "balruns1",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "aad06cb4ffd2a972cc38ed1594e176d31f8a9f5cda934240024d694af417a388"
+      },
+      "memory": "2Gi",
+      "name": "c2d30x-balruns1-guide-3-4.1",
+      "output_sha256": "051e993c869600508009fbf21906b3518f9394e05fd861f79bf3510183d5672c",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Wed Dec 30 08:53:13 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "guide-6-2": {
+      "archived_sha256": "432aab443ef05d7265291b6fe699b61e92ffb9fbf74ee15b3a918bab43cacb59",
+      "args": [
+        "timeout",
+        "900",
+        "./solver",
+        "balance",
+        "tree",
+        "guide",
+        "6",
+        "2"
+      ],
+      "command_sha256": "e073c905ad056e0480e1c856e96ac83b0714ee58bbd7473e5760d07feadb5fb4",
+      "cpu": 1,
+      "end": "Wed Dec 30 08:53:59 AM UTC 2026",
+      "group": "balruns1",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "aad06cb4ffd2a972cc38ed1594e176d31f8a9f5cda934240024d694af417a388"
+      },
+      "memory": "2Gi",
+      "name": "c2d30x-balruns1-guide-6-2.1",
+      "output_sha256": "432aab443ef05d7265291b6fe699b61e92ffb9fbf74ee15b3a918bab43cacb59",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Wed Dec 30 08:53:19 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "guide-6-4": {
+      "archived_sha256": "cf2944a983ebe25373650074b24bb157a573508cdf6e902303bdc0cd971f99c4",
+      "args": [
+        "timeout",
+        "900",
+        "./solver",
+        "balance",
+        "tree",
+        "guide",
+        "6",
+        "4"
+      ],
+      "command_sha256": "e11a874ad83a43336b32d28785bf148802d8f386464544bff267f28de4a1ef1f",
+      "cpu": 1,
+      "end": "Wed Dec 30 08:55:17 AM UTC 2026",
+      "group": "balruns1",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "aad06cb4ffd2a972cc38ed1594e176d31f8a9f5cda934240024d694af417a388"
+      },
+      "memory": "2Gi",
+      "name": "c2d30x-balruns1-guide-6-4.1",
+      "output_sha256": "cf2944a983ebe25373650074b24bb157a573508cdf6e902303bdc0cd971f99c4",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Wed Dec 30 08:53:16 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "zero-3-4": {
+      "archived_sha256": "982ada96bc537b70b43392ecdb4a7cd93670b96cb4f310a6d5bb7d98f662ad17",
+      "args": [
+        "timeout",
+        "900",
+        "./solver",
+        "balance",
+        "tree",
+        "zero",
+        "3",
+        "4"
+      ],
+      "command_sha256": "f8b4a247360cea83babbd2c0c967071337e2d288bdfd886d7b017a2b25a17fc6",
+      "cpu": 1,
+      "end": "Wed Dec 30 08:54:20 AM UTC 2026",
+      "group": "balruns1",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "aad06cb4ffd2a972cc38ed1594e176d31f8a9f5cda934240024d694af417a388"
+      },
+      "memory": "2Gi",
+      "name": "c2d30x-balruns1-zero-3-4.1",
+      "output_sha256": "982ada96bc537b70b43392ecdb4a7cd93670b96cb4f310a6d5bb7d98f662ad17",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Wed Dec 30 08:53:17 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    }
+  },
+  "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+  "source_tgz_sha256": "8f7f801e3c0036d6e06f4d0e1eebf9da8c66452c7b7061fd8c871a690f3cde6d"
+}
