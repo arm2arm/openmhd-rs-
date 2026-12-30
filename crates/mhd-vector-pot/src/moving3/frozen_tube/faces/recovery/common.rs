@@ -132,20 +132,42 @@ fn probe(s: AcceptedStages<'_>, gauge: &[Gauge], field: &[Vec3], op: &Symbol) ->
         }
         let (t, err1) = target(s, field, &a, Some(&b))?;
         let mut q = advance(gauge, &a.rates, Some(&b.rates), dt)?;
-        let raw = curl(sim, &q)?;
-        assert_eq!(raw, original.stage[1].raw_field);
+        let native_raw = curl(sim, &q)?;
         let (opening, r0) = sim.epoch.screen.correction(&a.rates.defect, dt)?;
         let (closing, r1) = sim.epoch.screen.correction(&b.rates.defect, 0.5 * dt)?;
         for ((cell, z), w) in q.iter_mut().zip(closing).zip(opening) {
             cell.a = add(cell.a, axpy(z, 0.5, w));
         }
-        let y = curl(sim, &q)?;
+        let native = curl(sim, &q)?;
+        let predicted_native = op.predict(&t, &native_raw)?;
+        let native_error = max_error(&native, &predicted_native.second);
+        assert!(native_error <= 1e-10 && predicted_native.raw_error <= 1e-10);
+        // Trace choices also affect the raw potential rate. Hold that path
+        // fixed explicitly when comparing the induction targets.
+        let raw = &original.stage[1].raw_field;
+        let delta: Vec<_> = t.iter().zip(raw).map(|(&x, &y)| sub(x, y)).collect();
+        let (parts, solve) = sim.epoch.screen.parts(&delta, 1., None)?;
+        assert!((0. ..=1e-9).contains(&solve.true_residual));
+        let shift = sim.epoch.screen.direct(&projection::sum_of(&parts))?;
+        let y: Vec<_> = raw.iter().zip(shift).map(|(&x, z)| add(x, z)).collect();
+        let wave = op.predict(&t, raw)?;
+        assert_eq!(wave.range, predicted_native.range);
         if part == Part::Local {
             assert_eq!(q, original.pair.next);
-            assert_eq!(y, original.pair.shadow[1]);
+            assert_eq!(native, original.pair.shadow[1]);
+            assert_eq!(native_raw, *raw);
             assert_eq!(t, original.stage[1].target);
+            assert!(max_error(&native, &y) <= 1e-10);
         }
-        let wave = op.predict(&t, &raw)?;
+        println!(
+            "NATIVE {name} {} {} {:.17e} {:.17e} {native_error:.17e} {:.17e} {:.17e}",
+            digest(&native_raw),
+            digest(&native),
+            max_error(raw, &native_raw),
+            max_error(&y, &native),
+            predicted_native.raw_error,
+            solve.true_residual
+        );
         let error = max_error(&y, &wave.second);
         assert!(error <= 1e-10 && wave.raw_error <= 1e-10);
         let miss = rms(&t, &wave.range);
@@ -162,7 +184,7 @@ fn probe(s: AcceptedStages<'_>, gauge: &[Gauge], field: &[Vec3], op: &Symbol) ->
             a.digest,
             b.digest,
             digest(&t),
-            digest(&raw),
+            digest(raw),
             digest(&y)
         )?;
         for v in [
