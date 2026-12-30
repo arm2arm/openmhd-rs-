@@ -5027,3 +5027,7 @@ This approved merging PR #514 into the branch for #513, keeping both prompt hist
 **22:28 UTC · Orca coordinator (#556 projection integration)**
 
 > Projection PR #566 merged as bdf720ae0cfea49b21951386218a4aaf05341245. Sync your #567 branch with the projection merge and resolve conflicts. Monitor fresh checks and reviews on the updated head, report readiness and any evidence gaps. No merge to main or cluster runs. If not already incorporated, merge origin/main via a merge commit and preserve both prompt.md histories in UTC order. No rebase or force-push.
+
+**22:30 UTC · Orca coordinator (owner decision relayed for #567)**
+
+> The owner authorized Codi to merge PR #567 once conflicts are resolved and all tests pass. Finish resolving the current conflicts with main, preserving both prompt histories in UTC order via merge commit, and verify fresh CI on the updated head. Retain ownership through CI and reviews. Finish with a worker completion report to wake me with the exact tested head, base and full check results. If main changes and causes conflicts, sync via merge commit, preserve both prompt histories, and recheck. Do not merge to main yourself, bypass checks, force push or launch cluster jobs.
