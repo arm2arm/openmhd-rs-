@@ -1,0 +1,215 @@
+{
+  "binary": "7e5d2ec31b5c79cc6198eeadc991c76a2c52c7e6a8977b9683d4e2340d1acdb7",
+  "cases": {
+    "from-2-to-3": {
+      "plan": "b7fa722b7666ebc30934c443d14de72e4080af64109eb406f87a6ccc2af313b2",
+      "result": "9cf2a0731d79ef9fcc745c0b1a0c5caa1d0abbba2c7c8168a0328f881ecd85e5",
+      "workflow": {
+        "ended": "2026-12-30T21:09:32",
+        "name": "om26-m561-b7fa722b76-from-2-to-3",
+        "run_number": "1",
+        "started": "2026-12-30T21:09:23",
+        "status": "finished"
+      }
+    },
+    "from-3-to-2": {
+      "plan": "c489c60cd4558451aaaab87a54f9a390a0b1ee320e48c471285a427570c1e62a",
+      "result": "0c50be3446a093d7a83f4bee5c5ce64e0a5bc6c9de41c498c561f5a39a1c7886",
+      "workflow": {
+        "ended": "2026-12-30T21:09:28",
+        "name": "om26-m561-c489c60cd4-from-3-to-2",
+        "run_number": "1",
+        "started": "2026-12-30T21:09:19",
+        "status": "finished"
+      }
+    },
+    "invalid-damage": {
+      "plan": "ba5106f37b687761f5a2df3a89e57eb79b286cdb9d7023f7f8e59d1cb1e51d3c",
+      "result": "859cea779c6ac1c79dbda220e9366fdaefaab627f327e1c2ec68101b05eea28d",
+      "workflow": {
+        "ended": "2026-12-30T21:09:41",
+        "name": "om26-m561-ba5106f37b-invalid-damage",
+        "run_number": "1",
+        "started": "2026-12-30T21:09:32",
+        "status": "finished"
+      }
+    },
+    "invalid-different": {
+      "plan": "a14d7c75072ffc3bca2c2454c45dce640b887a1e2437f943047318c44a15673c",
+      "result": "ca12192ceeaffeb74359ca39f25bd0a7693091c6f3f0e72523ca7e2ec2660b1e",
+      "workflow": {
+        "ended": "2026-12-30T21:09:48",
+        "name": "om26-m561-a14d7c7507-invalid-different",
+        "run_number": "1",
+        "started": "2026-12-30T21:09:39",
+        "status": "finished"
+      }
+    },
+    "invalid-duplicate": {
+      "plan": "675d75eea1c6186843aafd081651aab0f2179792f65e2fdbc6d47627779dc1bf",
+      "result": "d21fbac3a05ecad5518ce94ad948463a656d749a93fe9dd61612c4e1a1b0b0ee",
+      "workflow": {
+        "ended": "2026-12-30T21:10:08",
+        "name": "om26-m561-675d75eea1-invalid-duplicate",
+        "run_number": "1",
+        "started": "2026-12-30T21:09:58",
+        "status": "finished"
+      }
+    },
+    "invalid-input": {
+      "plan": "e7b712206da096735825357f1907c48ef061a59570a12e677f5197d83e6b8750",
+      "result": "bb48fadb44c4ac03cadaca21f6b616e81e19eec7f9360c6a8cfe47278b2e4270",
+      "workflow": {
+        "ended": "2026-12-30T21:09:45",
+        "name": "om26-m561-e7b712206d-invalid-input",
+        "run_number": "1",
+        "started": "2026-12-30T21:09:36",
+        "status": "finished"
+      }
+    },
+    "invalid-legacy": {
+      "plan": "2f574ab8924b60b36ac1708648f38e2801b6fec45b4bdb243bd7880c29d50c35",
+      "result": "350d03f554d042aba9c4b52b41e9a5e48e5f0b129d6d0aa951e846bd12e2676a",
+      "workflow": {
+        "ended": "2026-12-30T21:10:10",
+        "name": "om26-m561-2f574ab892-invalid-legacy",
+        "run_number": "1",
+        "started": "2026-12-30T21:10:01",
+        "status": "finished"
+      }
+    },
+    "invalid-mesh": {
+      "plan": "34e6cf1463e3f4348a7d772aeef884c698aa09239068037e5e85f27a4c7b9346",
+      "result": "b6c1fb9ebdaeb1b1fab607927a84913312441ec520896492c0c7b5b624b4f270",
+      "workflow": {
+        "ended": "2026-12-30T21:09:59",
+        "name": "om26-m561-34e6cf1463-invalid-mesh",
+        "run_number": "1",
+        "started": "2026-12-30T21:09:49",
+        "status": "finished"
+      }
+    },
+    "invalid-source": {
+      "plan": "9cbabe699879a342c393021c21e725264e61f718bf1d69edc385c3e6a29a6dde",
+      "result": "77b4b0e3719b88f778652aa208bfc643f4c235a1baef01605d2ae26cbae59433",
+      "workflow": {
+        "ended": "2026-12-30T21:10:00",
+        "name": "om26-m561-9cbabe6998-invalid-source",
+        "run_number": "1",
+        "started": "2026-12-30T21:09:51",
+        "status": "finished"
+      }
+    },
+    "invalid-stale": {
+      "plan": "edc9d7b7273a8b62af2e498319cc50030094a0eef3cbf6d0c6d368bb45604684",
+      "result": "ffacdc3f30cac58e2c661ae7bf417b08ba5552d207f87183a153d242b2666796",
+      "workflow": {
+        "ended": "2026-12-30T21:09:43",
+        "name": "om26-m561-edc9d7b727-invalid-stale",
+        "run_number": "1",
+        "started": "2026-12-30T21:09:34",
+        "status": "finished"
+      }
+    },
+    "invalid-strong": {
+      "plan": "b3f197a5b4ce39c0ef525a8e082ff6233c275084407faf5e7100a62447886a6e",
+      "result": "ea101d2ea15a67287eb85fadc3126249c21ef00fcaf436ee98b7ab6c7b57630d",
+      "workflow": {
+        "ended": "2026-12-30T21:10:05",
+        "name": "om26-m561-b3f197a5b4-invalid-strong",
+        "run_number": "1",
+        "started": "2026-12-30T21:09:56",
+        "status": "finished"
+      }
+    },
+    "seed-1": {
+      "plan": "0c8342d784397b15caa5e34aeec9f6da3fba2d458211209ab3922307c06a6abe",
+      "result": "60eb927fea4e7c222dc5d25470a888cee9f9f2708b881de5f2cfb32657dd82c2",
+      "workflow": {
+        "ended": "2026-12-30T21:08:48",
+        "name": "om26-m561-0c8342d784-seed-1",
+        "run_number": "1",
+        "started": "2026-12-30T21:08:38",
+        "status": "finished"
+      }
+    },
+    "seed-2": {
+      "plan": "34d97cc4ab1b7a901421ee45c3f4960ac8d4f5de6dfa7c98b1b26e2d36b79879",
+      "result": "e00fe8c2649743e795fdb867fd535ea8f4237a323cb47e7dd68f402c40dc7b61",
+      "workflow": {
+        "ended": "2026-12-30T21:08:45",
+        "name": "om26-m561-34d97cc4ab-seed-2",
+        "run_number": "1",
+        "started": "2026-12-30T21:08:35",
+        "status": "finished"
+      }
+    },
+    "seed-3": {
+      "plan": "cccb662d9e5fa9f18aec5fc29cbbf121502f5fa00a63a540607f3cae25faf63f",
+      "result": "e8548ea2a127d14d5f11e7dbf6fa5ffae92d287b168e3baeb8bc4f26b45f0589",
+      "workflow": {
+        "ended": "2026-12-30T21:08:57",
+        "name": "om26-m561-cccb662d9e-seed-3",
+        "run_number": "1",
+        "started": "2026-12-30T21:08:45",
+        "status": "finished"
+      }
+    },
+    "seed-reference": {
+      "plan": "a29e3eb6a3d296ebbfc3a5bac835ab51b4f7edc8aa278373346139c97db12ee6",
+      "result": "a18f03b37e98e45ea5af5fd03a800a711c3379f95841603bc3badf1139756f2b",
+      "workflow": {
+        "ended": "2026-12-30T21:08:51",
+        "name": "om26-m561-a29e3eb6a3-seed-reference",
+        "run_number": "1",
+        "started": "2026-12-30T21:08:41",
+        "status": "finished"
+      }
+    },
+    "zero-1": {
+      "plan": "a9a9dadca44fca77d1986ef4363bef9309fd0671e6108280e45ba90a4f3bb820",
+      "result": "cb76bdb03702729f0fd17407ec6e72b47e929e227fa0d439a349ecd3bcfd5d8f",
+      "workflow": {
+        "ended": "2026-12-30T21:09:16",
+        "name": "om26-m561-a9a9dadca4-zero-1",
+        "run_number": "1",
+        "started": "2026-12-30T21:09:03",
+        "status": "finished"
+      }
+    },
+    "zero-2": {
+      "plan": "e9220dc17c789c33283ad99419ed90cab7eedff95d7a019ba85cb29f3296b621",
+      "result": "542070ccbfc28e0eb5bfee06f0e3f911f0f93cb6a330ddf2d9b0866e14a2b6b8",
+      "workflow": {
+        "ended": "2026-12-30T21:09:10",
+        "name": "om26-m561-e9220dc17c-zero-2",
+        "run_number": "1",
+        "started": "2026-12-30T21:09:01",
+        "status": "finished"
+      }
+    },
+    "zero-3": {
+      "plan": "132cdd0d66378f36edde7ffb56efa6251c09790ac0413c09f6a994da21aeea88",
+      "result": "f02a96674dd01988d77e530bc7c405299c6f88290f174a6a856bea105d859e6f",
+      "workflow": {
+        "ended": "2026-12-30T21:09:15",
+        "name": "om26-m561-132cdd0d66-zero-3",
+        "run_number": "1",
+        "started": "2026-12-30T21:09:06",
+        "status": "finished"
+      }
+    },
+    "zero-reference": {
+      "plan": "8d18c650ff04993595ff38f2c27433f77dce91811e182135ecc444ca3581508f",
+      "result": "564a58cccdefc75a98155990ace58f525ea182aa6cccfa767cd9b93431d2febd",
+      "workflow": {
+        "ended": "2026-12-30T21:09:11",
+        "name": "om26-m561-8d18c650ff-zero-reference",
+        "run_number": "1",
+        "started": "2026-12-30T21:08:58",
+        "status": "finished"
+      }
+    }
+  },
+  "revision": "d6fd1a0e013b15b0e0814f9c3b8a31c29cf90028"
+}

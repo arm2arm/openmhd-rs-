@@ -11,9 +11,10 @@ and [replay](REPLAY.md).
 
 These controls address the first part of [#561](https://github.com/arm2arm/openmhd-rs-/issues/561).
 They use the carried magnetic model of `galaxy-sim`. The [external comparison](../README.md)
-still fails three of thirteen limits against AREPO. The coupled
-`mhd-vector-pot` solver, isolated galaxy, adaptive cell count,
-stellar sources and individual clocks require their own evidence.
+still fails three of thirteen limits against AREPO. The [bounded galaxy control](../../../../galaxy/carried-mpi/README.md)
+uses this exchange during the gas solve and retains global outer phases.
+The coupled `mhd-vector-pot` solver, adaptive cell count, stellar
+sources and individual magnetic clocks require their own evidence.
 
 ## What moved between ranks
 

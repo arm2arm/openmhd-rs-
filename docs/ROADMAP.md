@@ -1717,8 +1717,16 @@ zero-field subset of steps 1 and 2. Register each extension before running.
   The [serial dark gravity controls](../benchmarks/cosmology/gas-box/magnetic/clocks/README.md)
   give an exact shared-step match at bin zero. In a 4³ box two dark
   particles used eight substeps while 62 stayed on the outer clock.
-  The field still advances with the gas. Distributed magnetic evolution
-  and a magnetic box with stellar sources remain open.
+  The field still advances with the gas. On the common clock the
+  [periodic MPI control](../benchmarks/cosmology/gas-box/magnetic/divided/README.md)
+  and [bounded galaxy](../benchmarks/galaxy/carried-mpi/README.md)
+  each matched eight two-step physical histories bit for bit, including
+  restarts between two and three ranks in both directions. These
+  [#561](https://github.com/arm2arm/openmhd-rs-/issues/561) runs use
+  the carried field with 16³ gas cells. The galaxy retains global gas
+  around gravity and has final normalized divergence of 0.125 and 0.127.
+  Distributed coupled MHD, mesh adaptation with fields, a magnetic
+  box with stellar sources and cluster scaling remain open.
 
 - [x] [Gas and dark matter in a box to today](../benchmarks/cosmology/gas-box/README.md) with the separate
   gas solver that has no magnetic field. The 32³, 64³ and 128³ boxes of 50 Mpc/h passed all five
