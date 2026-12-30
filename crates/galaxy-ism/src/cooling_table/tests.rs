@@ -387,5 +387,8 @@ fn ambiguous_interpolated_energy() {
     let at = law.bind(UV, 0., 0.).unwrap();
     let u = at.energy(2., 5000.).unwrap();
     assert_eq!(u, at.energy(2., 20000.).unwrap());
-    assert_eq!(at.from_energy(2., u).err(), Some(TableError::UnresolvedEnergy));
+    assert_eq!(
+        at.from_energy(2., u).err(),
+        Some(TableError::UnresolvedEnergy)
+    );
 }
