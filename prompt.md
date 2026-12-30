@@ -4754,3 +4754,7 @@ This approved merging PR #514 into the branch for #513, keeping both prompt hist
 **01:23 UTC · Codex in Orca (user)**
 
 > Continue with the registered control comparing long binding energy changes against the spectral force on the same gas states.
+
+**01:49 UTC · Codex in Orca (user)**
+
+> Continue with a registered control testing whether centroid motion and mass transfer explain the full energy defect.
