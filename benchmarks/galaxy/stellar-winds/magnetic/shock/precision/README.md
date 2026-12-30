@@ -113,6 +113,10 @@ comparisons, keeping the slightly different times of accepted steps.
 
 ## Remaining precision limit
 
+The [startup and transport study](../core/README.md) follows up on
+this limit. It found smaller core F errors with less initial jitter,
+alongside a larger Bz error.
+
 At N = 192 the mean absolute F error in the core is 1.303% with the
 abrupt return, 1.305% with rotation and 1.300% in the wider box.
 Core entropy-proxy errors are 2.163%, 2.166% and 2.159% respectively.

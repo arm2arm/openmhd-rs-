@@ -4,7 +4,9 @@ Measured at `9cbae8879` before damping was added. The [merged interface
 checks](integration/README.md) cover damping at one resolution. The
 [guarded damping study](precision/README.md) measures signed bias and
 absolute cell errors at N = 96, 144 and 192 and checks sensitivity to
-the distant field reversal.
+the distant field reversal. The [shock startup comparison](core/README.md)
+then tests motion and initial site offsets while separating mass
+exchange, changing cell volumes and the direct damping increment.
 
 The [heating option](../HEAT.md) conserves energy in this collision.
 **Without damping, downstream pressure and magnetic field fail to converge.**
