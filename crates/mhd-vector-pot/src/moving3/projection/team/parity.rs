@@ -342,3 +342,70 @@ fn reshard_history_for_a_changed_stencil_and_force_double_directions() {
         assert!(fallback.iterations > 0 && fallback.true_residual <= SOLVE_TOLERANCE);
     }
 }
+
+#[test]
+fn geometry_slots_and_sparse_ids_are_not_projection_ordinals() {
+    use moving_mesh::three_d::{OwnedGeometry3, owned_fixture::two_rank_sites};
+    // #554 has nonconsecutive counters above 2^53 and a slot table
+    // that includes ghosts. Exercise the #557 mapping with a synthetic matrix,
+    // independently of the wider curl stencil's geometry requirements.
+    let sites: Vec<_> = (0..2).flat_map(|r| two_rank_sites(r).1).collect();
+    let n = sites.len();
+    let volumes = vec![1. / n as f64; n];
+    let row = |i| -> Row<Vec3> {
+        [(i, [1., 2., -1.]), ((i + n / 2) % n, [0.25, -0.5, 0.125])]
+            .into_iter()
+            .collect()
+    };
+    let reference =
+        ScreenedCurl::from_rows(volumes.clone(), (0..n).map(row).collect(), METHOD, [1.; 3])
+            .unwrap();
+    let defect: Vec<_> = sites.iter().map(|g| g.position).collect();
+    let (expected, report) = reference
+        .correction_from(&defect, 0.25, &Earlier::default())
+        .unwrap();
+
+    let results = peers::local::run(2, |rank| {
+        let peers = peers::current().unwrap();
+        let (domain, local) = two_rank_sites(rank);
+        let mesh = OwnedGeometry3::build(domain, 19, &local, Arc::clone(&peers)).unwrap();
+        let mut counts = [0; 2];
+        counts[rank] = mesh.owned_cells().count() as i64;
+        peers.sum(&mut counts).unwrap();
+        let first = counts[..rank].iter().sum::<i64>() as usize;
+        let own = first..first + counts[rank] as usize;
+        assert_eq!(Some(&own), own_cells(n, METHOD, rank, 2).as_ref());
+        assert!(
+            mesh.owned_cells()
+                .map(|(_, c)| c.generator.id)
+                .eq(local.iter().map(|g| g.id))
+        );
+        let defect: Vec<_> = mesh
+            .owned_cells()
+            .map(|(_, c)| c.generator.position)
+            .collect();
+        let rows = own.clone().map(row).collect();
+        let screen =
+            ScreenedCurl::divide(&*peers, &volumes, own.clone(), Some(rows), METHOD, [1.; 3])
+                .unwrap()
+                .unwrap();
+        let stage = OwnedStage {
+            generation: mesh.generation(),
+            ..cut(own.clone())
+        };
+        let result = screen
+            .owned_parts(stage, &defect, 0.25, Some(&Earlier::default()))
+            .unwrap();
+        (own, result)
+    });
+    for (own, (parts, actual)) in results {
+        assert_eq!(actual.iterations, report.iterations);
+        assert_eq!(
+            actual.true_residual.to_bits(),
+            report.true_residual.to_bits()
+        );
+        for i in 0..2 {
+            assert_eq!(bits(&parts[i]), bits(&expected[i][own.clone()]));
+        }
+    }
+}

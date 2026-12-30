@@ -5007,3 +5007,7 @@ This approved merging PR #514 into the branch for #513, keeping both prompt hist
 **20:56 UTC · Orca coordinator (#555 integration)**
 
 > Profiling PR #564 merged into main as 4cd8ccc90bcbf4e55639bbef5261bc548f514d9d. Integrate origin/main into your branch and proceed with the counters, MPI post and wait boundaries and verified reducer using your frozen plan. No new cluster runs. Use a merge commit and preserve both prompt.md histories in UTC order. No rebase, force-push or merge to main.
+
+**21:40 UTC · Orca coordinator (#555 geometry integration)**
+
+> Geometry PR #562 merged at 5fba50d2e153bb6a07668419ac534b555f34ce98. Sync your #566 branch and check the new geometry interface for compatibility. Monitor fresh checks and reviews through readiness. No new cluster jobs or merge to main. If not already included, merge origin/main via a merge commit and preserve both prompt.md histories in UTC order. No rebase or force-push.
