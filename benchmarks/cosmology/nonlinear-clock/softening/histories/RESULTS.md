@@ -66,3 +66,8 @@ python3.12 -B full.py ROOT MIDDLE > full.json   # exit status 1, one limit misse
 
 `ROOT/full/KEY` holds an unpacked `trajectory.tar.gz` with its `receipt.json`, and `MIDDLE/KEY` the original adaptive runs. It takes five
 minutes with NumPy 2.6 and SciPy 1.18.
+
+The [later ID and mass comparison](matched-objects/RESULTS.md)
+traces the seven entries against all three GADGET-4 references and
+measures enclosed mass around the same particles. The failed count
+stands.
