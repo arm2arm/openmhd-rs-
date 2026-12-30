@@ -248,6 +248,9 @@ impl State {
 }
 
 impl Universe {
+    /// Identifies the block-checksummed distributed stellar restart format.
+    pub const DIVIDED_STELLAR_MAGIC: [u8; 8] = *MAGIC;
+
     /// Collectively replace a file on a shared filesystem at a synchronized
     /// endpoint of a divided thermal G3 run, with or without one K08 sink.
     /// The caller records the *next* short-range dark clock as (eta, depth)

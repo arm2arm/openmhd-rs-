@@ -191,3 +191,78 @@ impl Layout {
         })
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::io::Cursor;
+
+    #[test]
+    fn page_prefixes_cover_empty_partial_and_split_runs() {
+        let writers = 7;
+        for count in [1, 255, 256, 257, 1024, 1025, 1791, 1792, 1793, 7183] {
+            let layout = Layout::new(writers, [count; 3]).unwrap();
+            let gas = crate::gas::bounds(count, writers);
+            let mut cursor = super::super::HEADER as u64;
+            for table in [&layout.gas, &layout.dark, &layout.stars] {
+                for rank in 0..writers {
+                    let expected = match table.order {
+                        Order::Gas => gas[rank + 1] - gas[rank],
+                        Order::Dark => mhd_parallel::peers::range(rank, writers, count).len(),
+                        Order::Births => (rank..count).step_by(writers).count(),
+                    };
+                    assert_eq!(table.part(rank).len(), expected);
+                    assert_eq!(table.offset(rank), cursor);
+                    cursor += (table.width * expected + expected.div_ceil(ROWS) * HASH) as u64;
+                }
+                assert_eq!(table.bound(writers), count);
+            }
+            assert_eq!(layout.length, cursor);
+        }
+        let count = 1793;
+        let layout = Layout::new(writers, [64, 0, count]).unwrap();
+        let table = layout.stars;
+        let mut file = Cursor::new(Vec::new());
+        for r in 0..writers {
+            table
+                .write(&mut file, r, b"start", |out, j| {
+                    out.put(&[(r + writers * j) as f64; 14]);
+                    Ok(())
+                })
+                .unwrap();
+        }
+        assert_eq!(file.into_inner().len() as u64, layout.length);
+    }
+
+    #[test]
+    fn new_reader_checks_even_the_unused_prefix_of_a_partial_page() {
+        let layout = Layout::new(1, [64, 513, 0]).unwrap();
+        let mut file = Cursor::new(Vec::new());
+        layout
+            .dark
+            .write(&mut file, 0, b"start", |out, j| {
+                out.put(&[j as f64; 7]);
+                Ok(())
+            })
+            .unwrap();
+        let mut found = Vec::new();
+        layout
+            .dark
+            .read(&mut file, 227..513, b"start", |rank, j, bytes| {
+                assert_eq!(rank, 0);
+                let value = f64::from_le_bytes(bytes[..8].try_into().unwrap());
+                assert_eq!(j as f64, value);
+                found.push(j);
+                Ok(())
+            })
+            .unwrap();
+        assert_eq!(found, (227..513).collect::<Vec<_>>());
+        file.get_mut()[layout.dark.start as usize] ^= 1;
+        assert!(
+            layout
+                .dark
+                .read(&mut file, 227..513, b"start", |_, _, _| Ok(()))
+                .is_err()
+        );
+    }
+}
