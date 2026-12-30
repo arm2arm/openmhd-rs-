@@ -709,8 +709,12 @@ retained 99.89% of its initial magnetic energy at t = 1 against
 the stroke intervals. The [three N = 32 runs](../benchmarks/m2/inclined-tube/rectangular/full/README.md)
 passed their engineering checks. The rigid comoving grid retained
 99.99991% of its initial magnetic energy. The joint boost changed the scaled
-magnetic field by 3.19 × 10⁻¹⁴ in mean vector norm. Agreement with
-Figure 15 remains open.
+magnetic field by 3.19 × 10⁻¹⁴ in mean vector norm.
+The [direct transport control](../benchmarks/m2/inclined-tube/transport/README.md)
+prescribed the gas velocity and retained 81.98% at N = 32 after one
+crossing, with zero measured axial field. In the short N = 16, 32, 64
+series the mean magnetic translation error fell on both clocks, while
+its relative RMS rose and then fell. Agreement with Figure 15 remains open.
 
 The [gas-driven blast](../benchmarks/m2/c03/live-blast/RESULTS.md)
 passed all six runs through t = 0.02, including boosts and exact
