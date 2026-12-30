@@ -70,3 +70,25 @@ No positive wind event count is required.
   workflow requests 1 CPU and 4 GiB, with one thread per library. Record
   commands, workflow IDs and input, output and image hashes. Only archived
   outputs may be reduced locally. No new simulation outside REANA.
+
+## Supplement registered before the launch control
+
+The three fixed runs passed. Both kinetic runs retained credit but launched
+zero events, as can happen with whole-cell kicks in this short interval.
+Keep those observations fixed. Test positive debits with the same 4³ CLI
+fixture, h, start, target, seed and two successive endpoints as dense,
+no BH, kinetic fraction 0.25 and artificial loading 1e8. These choices
+come from the existing forced-kick test in cosmic_stars.rs. That test
+uses a different box. This supplemental workflow is solely an observer
+stress control, never a physical loading choice. Keep the current
+driver and solver. Add only a reader configuration for this checkpoint.
+
+Require at least one event overall, positive spent energy and kicked mass.
+Per output check cumulative wind credit = pending + spent, and
+spent = kicked kg × credited J / (loading × cumulative expected kg).
+Require the measured kicked mass to match the history in solar masses,
+including across restart. Keep the same time, census, metals, concurrent
+resource, provenance and mass checks and limits. Compare total gas +
+retained stellar mass to initial gas before adding any event mass.
+Report how much counting kicked mass again would bias the inventory.
+No other evolution is registered here.
