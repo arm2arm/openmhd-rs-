@@ -1788,6 +1788,9 @@ background. See [the source model](galaxy/COSMIC_STARS.md#radiation-and-cooling-
     three clocks retained 98.34% of the original dark members.
     No star formed. The MPI restart repeated all gas and particle
     rows but failed exact identity of two cumulative energy sums.
+    A [repeat with exact per-cell sums](../benchmarks/cosmology/formation-history/host/sums/README.md)
+    reproduced all 20 physical files and the native checkpoint on
+    the 8-to-16-rank restart. Its halo had no stellar births.
     At redshift four the original runs produced a positive expected
     formation rate before a negative metal mass stopped the solver.
     With conservative face retries all three clocks advanced 57.93 Myr.

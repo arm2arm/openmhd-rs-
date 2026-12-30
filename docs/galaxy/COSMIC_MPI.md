@@ -175,6 +175,12 @@ birth shards and synchronized checkpoint must also be present. The
 [denser start](../../benchmarks/cosmology/formation-history/host/dense/CONTINUATION.md)
 uses a different file, anchor, seed time and interval.
 
+The [64³ restart with exact source sums](../../benchmarks/cosmology/formation-history/host/sums/README.md)
+matched the direct checkpoint on the same final 16 ranks. The
+[16³ test](../../benchmarks/cosmology/source-restart/budgets/README.md)
+matched 8,192 births through a two-to-three-rank restart. Earlier
+checkpoints retain the rounding of totals accumulated before saving.
+
 ## Paired stellar winds
 
 Append `--wind-fraction 0.25 --wind-loading 2` to **both** MPI

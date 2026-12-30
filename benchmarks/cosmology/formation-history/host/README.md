@@ -87,6 +87,12 @@ keeps the failed identity check separate from the halo and budget
 verdicts. [Receipts and solver outputs](evidence/runs.json) cover the
 initial transfer, three clocks, prefix and continuation.
 
+**The [four-workflow replay](sums/README.md) passed all six restart
+checks.** Summing the source terms before rounding reproduced the
+entire checkpoint and every physical table on the 8-to-16 rank
+restart. Compared with the original build, the final gas and dark
+rows and the halo catalogue stayed unchanged.
+
 ## Redshift four · original histories
 
 A search at z = 5, 4 and 3 required at least 64 dark members,

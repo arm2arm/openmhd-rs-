@@ -36,6 +36,8 @@ restart reproduced its 65,536 stars, 32,766 launches and active sink.
 Two [source starts on cosmological haloes](../benchmarks/cosmology/formation-history/host/README.md)
 now separate a resolved dark group from the presence of star-forming
 gas. At redshift one no gas crossed the threshold at either endpoint.
+The [8-to-16-rank restart](../benchmarks/cosmology/formation-history/host/sums/README.md)
+now repeats every physical table and the final 64³ checkpoint exactly.
 The redshift-four start contained eleven dense cells. All three clocks
 produced one [stellar particle in a different halo from the black hole](../benchmarks/cosmology/formation-history/host/hosts.png).
 The original negative metal mass failure is kept with the completed
