@@ -26,3 +26,24 @@ Require strictly fewer than N real sites and N measures per rank throughout
 each distributed build. Keep the full oracle outside this accounting.
 Report limits separately from the later 16³ parity and 64³/128³ paired
 wave runs in #553. Geometry alone cannot qualify MHD or establish speedup.
+
+## Common #553 control
+
+Also retain the full plan at revision
+`78750b0f8431c4aa639ab80378713a8ffc7bd491`, path
+`benchmarks/m2/shared-solve/profile/PLAN.md`. This is a protocol reference,
+with no build dependency. Use `standing 16 jitter sampled reuse 128 3 1 2 state.bin`
+at 1, 2 and uneven 3 ranks. The unit-box C02 positions use jitter seed
+20261122, ID (73, (i×N+j)×N+k), k fastest. Compare the initial geometry
+and then each rebuilt epoch by the original exact rules above. For one
+rank use the full oracle only. A single rank owns all N sites by definition
+and cannot pass the strict distributed storage check.
+
+After integration require exact STATE, MACRO except timing, MEAN, BUDGET,
+checks, iteration counts and accepted endpoints through the eight steps.
+Compare native checkpoint bytes within a build. Across builds verify both
+seals and exclude only source and binary fingerprints and the two dependent
+checksums. Keep GCL ≤ 1e-12, driver true residual ≤ 1e-9, solver target
+1e-11, positive density and pressure, and scaled gas drift ≤ 1e-10.
+The stand-alone geometry interface can check the initial catalogue.
+Only the integrated driver can check all wave endpoints and checkpoints.
