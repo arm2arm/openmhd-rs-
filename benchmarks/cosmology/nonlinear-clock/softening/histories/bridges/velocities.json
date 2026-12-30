@@ -1,0 +1,138 @@
+{
+  "eps020-coarse": {
+    "args": [
+      "python3",
+      "-B",
+      "kinematics.py",
+      "eps020-coarse"
+    ],
+    "command_sha256": "03af300705e1b3f69bc1b37fb85abda761c13496966ba67365745cb8d1b92c7a",
+    "cpu": 1,
+    "end": "Wed Dec 30 11:40:53 AM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "candidates.json": "dae758cdc583b133119b34d28f56a9da4c5d1289a1f53aeb54ecea4b956a5bd2",
+      "contributors.json": "20c8d0a814600d5bc7232d69a26e8cdaac10a9689512ca0852df54e9a7f87f18",
+      "kinematics.py": "f225f5ec7b1205049652132031f38296db9ac19158c958a0a1ad2b6bde878222",
+      "links.py": "957af80f1bccafa94b5d9fc34142e966fc5861912d77b4d66ef825d1e66b6e0a",
+      "ordered.bin": "03f150ffa77c6df784fe56831de1a577d130bbf2cc67a8013b98a6077b98b5b8",
+      "spatial.py": "3ef8303f926e1fad3ce08b3fc74c63c9f5c2db0a5d7718d71a79185f8555175b",
+      "velocities.bin": "4542b4bc72b2cdddc07bf3e9df76bc7dedb52cbc40032760855c69e263c28d41"
+    },
+    "memory": "2Gi",
+    "name": "om26-vel66b7530fadfeps020coarse-speed.1",
+    "output_sha256": "bef0a00a11247471edd07ba33c0ed9942ab116954ac960027778489035af1f7a",
+    "progress": "{\"cap\": 0.0025, \"intervals\": [[872, 242791, 0.9259713933557165, 0.9421366226327929, 0.9586584018352027], [1612, 259723, 1.0815460973821835, 1.0926739784570547, 1.104026296310259], [1613, 30033, 0.3206815964212974, 0.3207907879577948, 0.3217578126391793], [1868, 9998, 0.7350048593144026, 0.7368663028738891, 0.7391937297985767], [5580, 9998, 0.6181445656693266, 0.619535429572078, 0.6222934943965553], [5580, 21900, 0.21236377598118006, 0.21871394982946668, 0.2270873255034256], [10125, 17803, 0.3519806608100958, 0.3768635042389046, 0.40361165787431924], [13223, 250983, 0.322617233085776, 0.33456375807077127, 0.34722410016840255], [234470, 246757, 0.13693891437912334, 0.14491834821875035, 0.15556907516922125], [234470, 247015, 0.6006843621010117, 0.6097487039945623, 0.6194569370765192], [242471, 246563, 0.17875576812599864, 0.2125626761825431, 0.24732973488884352]], \"maximum\": 0.07652149145643042, \"name\": \"eps020-coarse\", \"pairs\": {\"5580\": {\"now\": {\"groups\": [{\"leader\": 5580, \"primary\": 182, \"secondary\": 0, \"size\": 182}, {\"leader\": 1549, \"primary\": 0, \"secondary\": 99, \"size\": 99}], \"joined\": false}, \"persistent\": {\"groups\": [{\"leader\": 5580, \"primary\": 180, \"secondary\": 0, \"size\": 180}, {\"leader\": 1549, \"primary\": 0, \"secondary\": 95, \"size\": 95}], \"joined\": false}, \"possible\": {\"groups\": [{\"leader\": 5580, \"primary\": 182, \"secondary\": 0, \"size\": 187}, {\"leader\": 1549, \"primary\": 0, \"secondary\": 99, \"size\": 99}], \"joined\": false}}, \"742\": {\"now\": {\"groups\": [{\"leader\": 742, \"primary\": 234, \"secondary\": 0, \"size\": 234}, {\"leader\": 234278, \"primary\": 0, \"secondary\": 82, \"size\": 82}], \"joined\": false}, \"persistent\": {\"groups\": [{\"leader\": 742, \"primary\": 230, \"secondary\": 0, \"size\": 230}, {\"leader\": 234278, \"primary\": 0, \"secondary\": 80, \"size\": 80}], \"joined\": false}, \"possible\": {\"groups\": [{\"leader\": 742, \"primary\": 234, \"secondary\": 0, \"size\": 236}, {\"leader\": 234278, \"primary\": 0, \"secondary\": 82, \"size\": 82}], \"joined\": false}}}, \"radius\": 0.46554298301286084}\n",
+    "receipt": "Wed Dec 30 11:40:52 AM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n957af80f1bccafa94b5d9fc34142e966fc5861912d77b4d66ef825d1e66b6e0a  links.py\nf225f5ec7b1205049652132031f38296db9ac19158c958a0a1ad2b6bde878222  kinematics.py\n20c8d0a814600d5bc7232d69a26e8cdaac10a9689512ca0852df54e9a7f87f18  contributors.json\n3ef8303f926e1fad3ce08b3fc74c63c9f5c2db0a5d7718d71a79185f8555175b  spatial.py\ndae758cdc583b133119b34d28f56a9da4c5d1289a1f53aeb54ecea4b956a5bd2  candidates.json\n03f150ffa77c6df784fe56831de1a577d130bbf2cc67a8013b98a6077b98b5b8  ordered.bin\n4542b4bc72b2cdddc07bf3e9df76bc7dedb52cbc40032760855c69e263c28d41  velocities.bin\nWed Dec 30 11:40:53 AM UTC 2026\nstatus 0\nbef0a00a11247471edd07ba33c0ed9942ab116954ac960027778489035af1f7a  progress\n",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "2147483648"
+    ],
+    "start": "Wed Dec 30 11:40:52 AM UTC 2026",
+    "threads": 1
+  },
+  "eps020-fine": {
+    "args": [
+      "python3",
+      "-B",
+      "kinematics.py",
+      "eps020-fine"
+    ],
+    "command_sha256": "bdf4d72844ed12150cb20dfc90b08eed762e9d49ee3c564e554a3a410ed194c2",
+    "cpu": 1,
+    "end": "Wed Dec 30 11:43:37 AM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "candidates.json": "dae758cdc583b133119b34d28f56a9da4c5d1289a1f53aeb54ecea4b956a5bd2",
+      "contributors.json": "20c8d0a814600d5bc7232d69a26e8cdaac10a9689512ca0852df54e9a7f87f18",
+      "kinematics.py": "f225f5ec7b1205049652132031f38296db9ac19158c958a0a1ad2b6bde878222",
+      "links.py": "957af80f1bccafa94b5d9fc34142e966fc5861912d77b4d66ef825d1e66b6e0a",
+      "ordered.bin": "b3d4fb26c98bea9273c60fa8701287e2c5f5261258964870d08f90fc43e91a6b",
+      "spatial.py": "3ef8303f926e1fad3ce08b3fc74c63c9f5c2db0a5d7718d71a79185f8555175b",
+      "velocities.bin": "f29654a127783e776ecfd2ebbf89b8d9afe835898da33ddcb0794047cb92e78f"
+    },
+    "memory": "2Gi",
+    "name": "om26-vel66b7530fadfeps020fine-speed.1",
+    "output_sha256": "6bd8e66b3b2323417ae3f3d5d5741be75044ddee4aa01eb2341d60f6503d64a0",
+    "progress": "{\"cap\": 0.00125, \"intervals\": [[872, 242791, 0.2567283726625413, 0.2666350315090792, 0.27664912780765877], [1612, 259723, 0.27800033403089386, 0.2804533746597761, 0.28296140942799947], [1613, 30033, 0.7866164358003844, 0.7928205815904161, 0.799096178786801], [1868, 9998, 0.8639362126521747, 0.8674240692841291, 0.8709121252102043], [5580, 9998, 0.47515295088462484, 0.4785350912548317, 0.48220941056162736], [5580, 21900, 0.385271647629937, 0.39262588363546574, 0.40030942037967043], [10125, 17803, 0.3749482310883507, 0.38314797953221047, 0.39209085574566094], [13223, 250983, 1.1162421690927788, 1.1259271838240763, 1.135643358694192], [234470, 246757, 0.20963776527329878, 0.21414203499736933, 0.21879373646205982], [234470, 247015, 0.7468436278087847, 0.7478318062927557, 0.7489528462114032], [242471, 246563, 0.2728461037298773, 0.27493976285229405, 0.277388391401512]], \"maximum\": 0.03746811679537127, \"name\": \"eps020-fine\", \"pairs\": {\"5580\": {\"now\": {\"groups\": [{\"leader\": 1549, \"primary\": 163, \"secondary\": 97, \"size\": 285}, {\"leader\": 1549, \"primary\": 163, \"secondary\": 97, \"size\": 285}], \"joined\": true}, \"persistent\": {\"groups\": [{\"leader\": 1549, \"primary\": 162, \"secondary\": 97, \"size\": 282}, {\"leader\": 1549, \"primary\": 162, \"secondary\": 97, \"size\": 282}], \"joined\": true}, \"possible\": {\"groups\": [{\"leader\": 1549, \"primary\": 163, \"secondary\": 98, \"size\": 287}, {\"leader\": 1549, \"primary\": 163, \"secondary\": 98, \"size\": 287}], \"joined\": true}}, \"742\": {\"now\": {\"groups\": [{\"leader\": 741, \"primary\": 214, \"secondary\": 79, \"size\": 344}, {\"leader\": 741, \"primary\": 214, \"secondary\": 79, \"size\": 344}], \"joined\": true}, \"persistent\": {\"groups\": [{\"leader\": 741, \"primary\": 208, \"secondary\": 79, \"size\": 338}, {\"leader\": 741, \"primary\": 208, \"secondary\": 79, \"size\": 338}], \"joined\": true}, \"possible\": {\"groups\": [{\"leader\": 741, \"primary\": 215, \"secondary\": 79, \"size\": 345}, {\"leader\": 741, \"primary\": 215, \"secondary\": 79, \"size\": 345}], \"joined\": true}}}, \"radius\": 0.38743623369074254}\n",
+    "receipt": "Wed Dec 30 11:43:36 AM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n957af80f1bccafa94b5d9fc34142e966fc5861912d77b4d66ef825d1e66b6e0a  links.py\nf225f5ec7b1205049652132031f38296db9ac19158c958a0a1ad2b6bde878222  kinematics.py\n20c8d0a814600d5bc7232d69a26e8cdaac10a9689512ca0852df54e9a7f87f18  contributors.json\n3ef8303f926e1fad3ce08b3fc74c63c9f5c2db0a5d7718d71a79185f8555175b  spatial.py\ndae758cdc583b133119b34d28f56a9da4c5d1289a1f53aeb54ecea4b956a5bd2  candidates.json\nb3d4fb26c98bea9273c60fa8701287e2c5f5261258964870d08f90fc43e91a6b  ordered.bin\nf29654a127783e776ecfd2ebbf89b8d9afe835898da33ddcb0794047cb92e78f  velocities.bin\nWed Dec 30 11:43:37 AM UTC 2026\nstatus 0\n6bd8e66b3b2323417ae3f3d5d5741be75044ddee4aa01eb2341d60f6503d64a0  progress\n",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "2147483648"
+    ],
+    "start": "Wed Dec 30 11:43:36 AM UTC 2026",
+    "threads": 1
+  },
+  "eps020-joint": {
+    "args": [
+      "python3",
+      "-B",
+      "kinematics.py",
+      "eps020-joint"
+    ],
+    "command_sha256": "ada0d9ae4bce4e1af284c23f479eb70413413fb225be015dda78f8a77094d0d6",
+    "cpu": 1,
+    "end": "Wed Dec 30 11:40:51 AM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "candidates.json": "dae758cdc583b133119b34d28f56a9da4c5d1289a1f53aeb54ecea4b956a5bd2",
+      "contributors.json": "20c8d0a814600d5bc7232d69a26e8cdaac10a9689512ca0852df54e9a7f87f18",
+      "kinematics.py": "f225f5ec7b1205049652132031f38296db9ac19158c958a0a1ad2b6bde878222",
+      "links.py": "957af80f1bccafa94b5d9fc34142e966fc5861912d77b4d66ef825d1e66b6e0a",
+      "ordered.bin": "d72cd5d0b68c50f3fa83c4ed3fb527c0d77b450ef5a49fe363b74c7cefca00a4",
+      "spatial.py": "3ef8303f926e1fad3ce08b3fc74c63c9f5c2db0a5d7718d71a79185f8555175b",
+      "velocities.bin": "64a9909a0472d3a2f44c53d23b6e9334d8677db9351c3651b6bfe76f27c9e4b6"
+    },
+    "memory": "2Gi",
+    "name": "om26-vel66b7530fadfeps020joint-speed.1",
+    "output_sha256": "f6ee3698c4699b5d0060a4f4b36753da9dccfbf4413bfb25ceff21d774cc6b44",
+    "progress": "{\"cap\": 0.00125, \"intervals\": [[872, 242791, 1.4662003779957868, 1.4672453397779228, 1.4682905136929434], [1612, 259723, 0.47147160485449136, 0.47419509043144575, 0.4769192499620693], [1613, 30033, 0.6161611892189033, 0.6199099922559071, 0.6238484410880785], [1868, 9998, 0.275943771382732, 0.27684042877748255, 0.27777228249029384], [5580, 9998, 1.491334557888336, 1.4971008879202503, 1.5029298076545874], [5580, 21900, 0.6789397717320297, 0.6846927347875681, 0.690948187710211], [10125, 17803, 0.3184902594238019, 0.3336111280553132, 0.3489967287768904], [13223, 250983, 1.1240014386966053, 1.1375791249673695, 1.1512024145736837], [234470, 246757, 0.46211898078384944, 0.4660282544100763, 0.4699965957746908], [234470, 247015, 0.6212478075802227, 0.6238123355722488, 0.6264865263379633], [242471, 246563, 0.31238340685761873, 0.31561240433375337, 0.31929798276389776]], \"maximum\": 0.03982728965047142, \"name\": \"eps020-joint\", \"pairs\": {\"5580\": {\"now\": {\"groups\": [{\"leader\": 1679, \"primary\": 166, \"secondary\": 3, \"size\": 185}, {\"leader\": 1550, \"primary\": 2, \"secondary\": 77, \"size\": 90}], \"joined\": false}, \"persistent\": {\"groups\": [{\"leader\": 1679, \"primary\": 166, \"secondary\": 3, \"size\": 184}, {\"leader\": 1550, \"primary\": 2, \"secondary\": 77, \"size\": 90}], \"joined\": false}, \"possible\": {\"groups\": [{\"leader\": 1679, \"primary\": 168, \"secondary\": 3, \"size\": 187}, {\"leader\": 1550, \"primary\": 2, \"secondary\": 77, \"size\": 90}], \"joined\": false}}, \"742\": {\"now\": {\"groups\": [{\"leader\": 741, \"primary\": 192, \"secondary\": 4, \"size\": 210}, {\"leader\": 5096, \"primary\": 4, \"secondary\": 75, \"size\": 96}], \"joined\": false}, \"persistent\": {\"groups\": [{\"leader\": 741, \"primary\": 191, \"secondary\": 4, \"size\": 207}, {\"leader\": 5096, \"primary\": 4, \"secondary\": 75, \"size\": 94}], \"joined\": false}, \"possible\": {\"groups\": [{\"leader\": 741, \"primary\": 196, \"secondary\": 79, \"size\": 306}, {\"leader\": 741, \"primary\": 196, \"secondary\": 79, \"size\": 306}], \"joined\": true}}}, \"radius\": 0.39215457940094284}\n",
+    "receipt": "Wed Dec 30 11:40:50 AM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n957af80f1bccafa94b5d9fc34142e966fc5861912d77b4d66ef825d1e66b6e0a  links.py\nf225f5ec7b1205049652132031f38296db9ac19158c958a0a1ad2b6bde878222  kinematics.py\n20c8d0a814600d5bc7232d69a26e8cdaac10a9689512ca0852df54e9a7f87f18  contributors.json\n3ef8303f926e1fad3ce08b3fc74c63c9f5c2db0a5d7718d71a79185f8555175b  spatial.py\ndae758cdc583b133119b34d28f56a9da4c5d1289a1f53aeb54ecea4b956a5bd2  candidates.json\nd72cd5d0b68c50f3fa83c4ed3fb527c0d77b450ef5a49fe363b74c7cefca00a4  ordered.bin\n64a9909a0472d3a2f44c53d23b6e9334d8677db9351c3651b6bfe76f27c9e4b6  velocities.bin\nWed Dec 30 11:40:51 AM UTC 2026\nstatus 0\nf6ee3698c4699b5d0060a4f4b36753da9dccfbf4413bfb25ceff21d774cc6b44  progress\n",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "2147483648"
+    ],
+    "start": "Wed Dec 30 11:40:50 AM UTC 2026",
+    "threads": 1
+  },
+  "eps020-local": {
+    "args": [
+      "python3",
+      "-B",
+      "kinematics.py",
+      "eps020-local"
+    ],
+    "command_sha256": "8a278c8df5f94964f6abc737cc82024002b3c568af47700b1df2dd86e1155f2f",
+    "cpu": 1,
+    "end": "Wed Dec 30 11:41:15 AM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "candidates.json": "dae758cdc583b133119b34d28f56a9da4c5d1289a1f53aeb54ecea4b956a5bd2",
+      "contributors.json": "20c8d0a814600d5bc7232d69a26e8cdaac10a9689512ca0852df54e9a7f87f18",
+      "kinematics.py": "f225f5ec7b1205049652132031f38296db9ac19158c958a0a1ad2b6bde878222",
+      "links.py": "957af80f1bccafa94b5d9fc34142e966fc5861912d77b4d66ef825d1e66b6e0a",
+      "ordered.bin": "34533b597bcc6d76ca18cf51e60f2fb0e3bd33e710330683f1604f0e8a062abb",
+      "spatial.py": "3ef8303f926e1fad3ce08b3fc74c63c9f5c2db0a5d7718d71a79185f8555175b",
+      "velocities.bin": "158eaebe2288020eef845d88ec5e223cbc2975079bf471e5a802d92649d61775"
+    },
+    "memory": "2Gi",
+    "name": "om26-vel66b7530fadfeps020local-speed.1",
+    "output_sha256": "165b6931f55a566ce8b8dd1b3de5b2b124f9cf4a5cf1eb982f94355ec4f675e6",
+    "progress": "{\"cap\": 0.0025, \"intervals\": [[872, 242791, 1.079870216048688, 1.0862063133442308, 1.0926505330012886], [1612, 259723, 0.4823861655656251, 0.4893199872070655, 0.4965776568209125], [1613, 30033, 0.48670823627596355, 0.4891648839075742, 0.49257896089115794], [1868, 9998, 0.20388002111493986, 0.21692718676267045, 0.23012226069276237], [5580, 9998, 0.2704386010946585, 0.2926436192339467, 0.31609876515431545], [5580, 21900, 0.25105838940380265, 0.25365458724101597, 0.2575657767970518], [10125, 17803, 0.5217323125247183, 0.5217704605702239, 0.5234258284968197], [13223, 250983, 0.8407390834556154, 0.8499269108691518, 0.8600779377973646], [234470, 246757, 0.27160702457965985, 0.2726529327026035, 0.27388597485985633], [234470, 247015, 0.24955303295691164, 0.254584169834641, 0.260162272952324], [242471, 246563, 0.545604857534205, 0.5481586637203719, 0.5511143928583948]], \"maximum\": 0.07223529451191843, \"name\": \"eps020-local\", \"pairs\": {\"5580\": {\"now\": {\"groups\": [{\"leader\": 1550, \"primary\": 165, \"secondary\": 84, \"size\": 280}, {\"leader\": 1550, \"primary\": 165, \"secondary\": 84, \"size\": 280}], \"joined\": true}, \"persistent\": {\"groups\": [{\"leader\": 1677, \"primary\": 163, \"secondary\": 2, \"size\": 178}, {\"leader\": 1550, \"primary\": 2, \"secondary\": 82, \"size\": 102}], \"joined\": false}, \"possible\": {\"groups\": [{\"leader\": 1550, \"primary\": 167, \"secondary\": 95, \"size\": 295}, {\"leader\": 1550, \"primary\": 167, \"secondary\": 95, \"size\": 295}], \"joined\": true}}, \"742\": {\"now\": {\"groups\": [{\"leader\": 741, \"primary\": 190, \"secondary\": 79, \"size\": 306}, {\"leader\": 741, \"primary\": 190, \"secondary\": 79, \"size\": 306}], \"joined\": true}, \"persistent\": {\"groups\": [{\"leader\": 741, \"primary\": 190, \"secondary\": 78, \"size\": 303}, {\"leader\": 741, \"primary\": 190, \"secondary\": 78, \"size\": 303}], \"joined\": true}, \"possible\": {\"groups\": [{\"leader\": 741, \"primary\": 207, \"secondary\": 79, \"size\": 338}, {\"leader\": 741, \"primary\": 207, \"secondary\": 79, \"size\": 338}], \"joined\": true}}}, \"radius\": 0.45697058912383687}\n",
+    "receipt": "Wed Dec 30 11:41:14 AM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n957af80f1bccafa94b5d9fc34142e966fc5861912d77b4d66ef825d1e66b6e0a  links.py\nf225f5ec7b1205049652132031f38296db9ac19158c958a0a1ad2b6bde878222  kinematics.py\n20c8d0a814600d5bc7232d69a26e8cdaac10a9689512ca0852df54e9a7f87f18  contributors.json\n3ef8303f926e1fad3ce08b3fc74c63c9f5c2db0a5d7718d71a79185f8555175b  spatial.py\ndae758cdc583b133119b34d28f56a9da4c5d1289a1f53aeb54ecea4b956a5bd2  candidates.json\n34533b597bcc6d76ca18cf51e60f2fb0e3bd33e710330683f1604f0e8a062abb  ordered.bin\n158eaebe2288020eef845d88ec5e223cbc2975079bf471e5a802d92649d61775  velocities.bin\nWed Dec 30 11:41:15 AM UTC 2026\nstatus 0\n165b6931f55a566ce8b8dd1b3de5b2b124f9cf4a5cf1eb982f94355ec4f675e6  progress\n",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "2147483648"
+    ],
+    "start": "Wed Dec 30 11:41:14 AM UTC 2026",
+    "threads": 1
+  }
+}

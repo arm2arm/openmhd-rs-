@@ -1,5 +1,10 @@
+mod trace;
+pub use trace::BlockStepSample;
+
 use crate::split::ShortRange;
-use crate::{ComovingParticle, ComovingSystem, Error, FlatLambdaCdm, ParticleMesh, Vec3};
+use crate::{
+    ComovingParticle, ComovingSystem, Error, FlatLambdaCdm, ParticleId, ParticleMesh, Vec3,
+};
 use crate::{finite_vector, positive, wrap};
 use rayon::prelude::*;
 use std::sync::Arc;
@@ -141,6 +146,21 @@ impl ComovingSystem {
         eta: f64,
         maximum_bin: u8,
     ) -> Result<BlockStepReport, Error> {
+        self.block_step_to_traced(scale_end, eta, maximum_bin, &[])
+            .map(|(report, _)| report)
+    }
+
+    /// As [`Self::block_step_to`], also return samples in increasing ID order.
+    /// Unknown or duplicate IDs fail before advancing. An empty selection
+    /// disables tracing. No sample or new state is published on a failed step.
+    pub fn block_step_to_traced(
+        &mut self,
+        scale_end: f64,
+        eta: f64,
+        maximum_bin: u8,
+        ids: &[ParticleId],
+    ) -> Result<(BlockStepReport, Vec<BlockStepSample>), Error> {
+        let selected = trace::select(&self.particles, ids)?;
         positive(eta, "block timestep accuracy")?;
         if maximum_bin > 16 {
             return Err(Error::Invalid("block timestep depth above sixteen"));
@@ -182,7 +202,12 @@ impl ComovingSystem {
         };
         let mut next = self.particles.clone();
         mesh_kick(&mut next, mesh_at_start, first_kick)?;
+        let traces = selected
+            .into_iter()
+            .map(|i| trace::ShortTrace::new(i, next[i].canonical_momentum, bins.len()))
+            .collect();
         let mut integrator = BlockIntegrator {
+            traces,
             background: self.background,
             mesh: &self.mesh,
             particles: &mut next,
@@ -195,6 +220,7 @@ impl ComovingSystem {
         };
         integrator.advance(0, start, end)?;
         integrator.flush_kicks()?;
+        let traces = integrator.traces;
         let short_range = integrator.short_range;
         let mut tree = integrator.tree;
         let report = BlockStepReport {
@@ -216,6 +242,24 @@ impl ComovingSystem {
                 short_range.as_deref(),
             )?
         };
+        let samples = traces
+            .into_iter()
+            .map(|t| {
+                let i = t.index;
+                BlockStepSample {
+                    bin: particle_bins[i],
+                    start: self.particles[i],
+                    end: next[i],
+                    start_force: self.force[i],
+                    end_force: force[i],
+                    start_mesh_force: mesh_at_start[i],
+                    end_mesh_force: mesh_at_end[i],
+                    after_opening: t.opening,
+                    before_closing: t.previous,
+                    short_impulses: t.impulses,
+                }
+            })
+            .collect();
         self.scale_factor = scale_end;
         self.particles = next;
         self.force = force;
@@ -224,7 +268,7 @@ impl ComovingSystem {
             tree,
         });
         self.block_short_range = short_range;
-        Ok(report)
+        Ok((report, samples))
     }
 }
 
@@ -248,6 +292,7 @@ struct BlockIntegrator<'a> {
     short_range: Option<Arc<ShortRange>>,
     tree: Option<Arc<TreeImpulse>>,
     pending_kicks: Vec<(f64, u64)>,
+    traces: Vec<trace::ShortTrace>,
 }
 
 impl BlockIntegrator<'_> {
@@ -304,6 +349,9 @@ impl BlockIntegrator<'_> {
             let (factor, count) = std::mem::take(&mut self.pending_kicks[bin]);
             if count > 0 {
                 self.kick_pairs(bin, factor, count)?;
+                for t in &mut self.traces {
+                    t.observe(bin, self.particles[t.index].canonical_momentum)?;
+                }
             }
         }
         Ok(())
