@@ -62,6 +62,7 @@ impl Part {
 
 pub(in crate::moving3) struct Replay {
     part: Part,
+    restore: Option<Vec<bool>>,
     material: Vec<[Primitive; 2]>,
     moments: moments::Moments,
 }
@@ -116,9 +117,19 @@ impl Replay {
         .collect::<Result<_>>()?;
         Ok(Self {
             part,
+            restore: None,
             material,
             moments: moments::Moments::new(part, mesh, field),
         })
+    }
+
+    /// Revert both traces of a selected shared face to the original line.
+    pub(in crate::moving3) fn restore_on(&mut self, faces: &[bool]) -> Result<()> {
+        if self.part != Part::Local || faces.len() != self.material.len() {
+            return Err("unmatched shared face selection".into());
+        }
+        self.restore = Some(faces.to_vec());
+        Ok(())
     }
 
     pub(super) fn replace(
@@ -128,7 +139,12 @@ impl Replay {
         compact: [[f64; 8]; 2],
         normal: Vec3,
     ) -> [Primitive; 2] {
-        let b = self.part.select(
+        let part = if self.restore.as_ref().is_some_and(|v| v[face]) {
+            Part::Line
+        } else {
+            self.part
+        };
+        let b = part.select(
             line.map(|s| s.magnetic),
             compact.map(|s| [s[5], s[6], s[7]]),
             normal,

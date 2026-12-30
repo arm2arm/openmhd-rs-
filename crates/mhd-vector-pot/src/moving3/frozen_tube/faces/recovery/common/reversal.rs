@@ -2,7 +2,7 @@
 //! See benchmarks/m2/inclined-tube/recovery/reversal/PROTOCOL.md.
 use super::*;
 
-fn region(point: Vec3, t: f64) -> usize {
+pub(super) fn region(point: Vec3, t: f64) -> usize {
     let [x, y, z] = axpy(point, -t, FLOW);
     let phase = x + 0.5 * z;
     let xp = 2. * (phase - phase.round()) / 5_f64.sqrt();
@@ -103,7 +103,17 @@ fn inspect(
         .iter()
         .map(|c| region(c.generator.position, start))
         .collect::<Vec<_>>();
-    let (_, h) = probe(s, a, b, op, pairing, Some(&bins))?;
+    let (_, h) = probe(
+        s,
+        a,
+        b,
+        op,
+        pairing,
+        Some(Regions {
+            cells: &bins,
+            restore: None,
+        }),
+    )?;
     Ok(h)
 }
 
