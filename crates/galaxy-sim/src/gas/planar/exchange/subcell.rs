@@ -3,6 +3,7 @@
 mod geometry;
 pub(in crate::gas::planar) mod live;
 pub(super) mod measure;
+pub(in crate::gas::planar) mod timing;
 
 use crate::{
     gas::{Gas, Primitive},
@@ -158,6 +159,7 @@ impl Tracker {
         let plane = |height| Plane {
             states: seed.states,
             axis: seed.axis,
+            speed: seed.speed,
             spread: time * seed.speed,
             offset: -height - dot(face.from_left, seed.axis),
         };
@@ -172,6 +174,7 @@ impl Tracker {
 struct Plane {
     states: [Primitive; 3],
     axis: Vec3,
+    speed: f64,
     spread: f64,
     // Projected distance from contact to the current left site.
     offset: f64,
@@ -305,6 +308,7 @@ fn moments() {
     let p = Plane {
         states: e.states,
         axis: e.axis,
+        speed: e.speed,
         spread: 0.5,
         offset: 0.,
     };

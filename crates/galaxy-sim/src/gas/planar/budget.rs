@@ -141,6 +141,10 @@ pub(super) struct Transfer {
 }
 
 impl Transfer {
+    pub(super) fn reference_increment(&self, increment: Q) -> Terms {
+        change(self.start.target, self.end.target, increment)
+    }
+
     pub fn new(
         gas: &Gas,
         stage: &Stage<'_>,
