@@ -5003,3 +5003,7 @@ This approved merging PR #514 into the branch for #513, keeping both prompt hist
 **20:56 UTC · Orca coordinator (#556 branch sync)**
 
 > Profiling PR #564 merged into main as 4cd8ccc90bcbf4e55639bbef5261bc548f514d9d. Incorporate the new profiling hooks in your #556 work when integrating main. Geometry is still pending. No new cluster runs. Use a merge commit and preserve both prompt.md histories in UTC order. No rebase, force-push or merge to main.
+
+**21:40 UTC · Orca coordinator (#556 geometry integration)**
+
+> Geometry PR #562 merged at 5fba50d2e153bb6a07668419ac534b555f34ce98. Integrate the merged geometry and profiling changes into your branch. Complete the planned closure checks and own your PR through green CI and review. No new cluster jobs or merge to main. If not already included, merge origin/main via a merge commit and preserve both prompt.md histories in UTC order. No rebase or force-push.
