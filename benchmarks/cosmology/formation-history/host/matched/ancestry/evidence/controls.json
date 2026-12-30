@@ -1,0 +1,218 @@
+{
+  "jobs": {
+    "floors": {
+      "args": [
+        "timeout",
+        "900",
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_lineage.Controls.test_floors"
+      ],
+      "command_sha256": "b737f1c80aaf4ec3649f6497b3c2d571ecd5829bd840879c156763908a238156",
+      "cpu": 1,
+      "end": "Wed Dec 30 08:25:28 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "cosmic_groups.py": "4e37746e80ac82c734930db1a19da6c2953e97c6e32b93bed76d8b4e70384704",
+        "lineage.py": "306dd320b86eca5dc5d8c2b08e8e148bccea5ae3037fce0eba5c4d8cfea4ec37",
+        "measure.py": "1e8a01019bfecfc9fa071201ba26817d308d18c67ff5e315cfc9540c67040e7e",
+        "test_lineage.py": "182b44809a6072f45d4117ad6a37a50c7bf166f1bacd5961c86692cd8440573b"
+      },
+      "memory": "2Gi",
+      "name": "om26-c3p3012bdd4a5u-floors.1",
+      "output_sha256": "8f74e766a08b4a22b2318caf085d00442d66a616ec72986bf406881f6793d602",
+      "progress": "test_floors (test_lineage.Controls.test_floors) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK\n",
+      "receipt": "Wed Dec 30 08:25:28 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n306dd320b86eca5dc5d8c2b08e8e148bccea5ae3037fce0eba5c4d8cfea4ec37  lineage.py\n1e8a01019bfecfc9fa071201ba26817d308d18c67ff5e315cfc9540c67040e7e  measure.py\n4e37746e80ac82c734930db1a19da6c2953e97c6e32b93bed76d8b4e70384704  cosmic_groups.py\n182b44809a6072f45d4117ad6a37a50c7bf166f1bacd5961c86692cd8440573b  test_lineage.py\nWed Dec 30 08:25:28 PM UTC 2026\nstatus 0\n8f74e766a08b4a22b2318caf085d00442d66a616ec72986bf406881f6793d602  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "start": "Wed Dec 30 08:25:28 PM UTC 2026",
+      "threads": 1
+    },
+    "grouping": {
+      "args": [
+        "timeout",
+        "900",
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_lineage.Controls.test_grouping"
+      ],
+      "command_sha256": "0da90c3a22bec8c9125e4020bab63f47ebab86e334ed873de0ee75b3e856b4fe",
+      "cpu": 1,
+      "end": "Wed Dec 30 08:25:28 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "cosmic_groups.py": "4e37746e80ac82c734930db1a19da6c2953e97c6e32b93bed76d8b4e70384704",
+        "lineage.py": "306dd320b86eca5dc5d8c2b08e8e148bccea5ae3037fce0eba5c4d8cfea4ec37",
+        "measure.py": "1e8a01019bfecfc9fa071201ba26817d308d18c67ff5e315cfc9540c67040e7e",
+        "test_lineage.py": "182b44809a6072f45d4117ad6a37a50c7bf166f1bacd5961c86692cd8440573b"
+      },
+      "memory": "2Gi",
+      "name": "om26-c3p3012bdd4a5u-grouping.1",
+      "output_sha256": "965d3b1a2d0e11fc3bb8d7a9ef4701d64d0f798e9ff60968b0f7b417d04ea573",
+      "progress": "test_grouping (test_lineage.Controls.test_grouping) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.015s\n\nOK\n",
+      "receipt": "Wed Dec 30 08:25:25 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n306dd320b86eca5dc5d8c2b08e8e148bccea5ae3037fce0eba5c4d8cfea4ec37  lineage.py\n1e8a01019bfecfc9fa071201ba26817d308d18c67ff5e315cfc9540c67040e7e  measure.py\n4e37746e80ac82c734930db1a19da6c2953e97c6e32b93bed76d8b4e70384704  cosmic_groups.py\n182b44809a6072f45d4117ad6a37a50c7bf166f1bacd5961c86692cd8440573b  test_lineage.py\nWed Dec 30 08:25:28 PM UTC 2026\nstatus 0\n965d3b1a2d0e11fc3bb8d7a9ef4701d64d0f798e9ff60968b0f7b417d04ea573  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "start": "Wed Dec 30 08:25:25 PM UTC 2026",
+      "threads": 1
+    },
+    "links": {
+      "args": [
+        "timeout",
+        "900",
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_lineage.Controls.test_links"
+      ],
+      "command_sha256": "28182cae8d8f7565f013fdf4abf4855eb0d77eb8fb5092eee6d68215a2e7f285",
+      "cpu": 1,
+      "end": "Wed Dec 30 08:25:31 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "cosmic_groups.py": "4e37746e80ac82c734930db1a19da6c2953e97c6e32b93bed76d8b4e70384704",
+        "lineage.py": "306dd320b86eca5dc5d8c2b08e8e148bccea5ae3037fce0eba5c4d8cfea4ec37",
+        "measure.py": "1e8a01019bfecfc9fa071201ba26817d308d18c67ff5e315cfc9540c67040e7e",
+        "test_lineage.py": "182b44809a6072f45d4117ad6a37a50c7bf166f1bacd5961c86692cd8440573b"
+      },
+      "memory": "2Gi",
+      "name": "om26-c3p3012bdd4a5u-links.1",
+      "output_sha256": "72b483958133d0561ace40b54f2a13d5c35fb85ee3ac951a4ad882ec21b03285",
+      "progress": "test_links (test_lineage.Controls.test_links) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK\n",
+      "receipt": "Wed Dec 30 08:25:30 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n306dd320b86eca5dc5d8c2b08e8e148bccea5ae3037fce0eba5c4d8cfea4ec37  lineage.py\n1e8a01019bfecfc9fa071201ba26817d308d18c67ff5e315cfc9540c67040e7e  measure.py\n4e37746e80ac82c734930db1a19da6c2953e97c6e32b93bed76d8b4e70384704  cosmic_groups.py\n182b44809a6072f45d4117ad6a37a50c7bf166f1bacd5961c86692cd8440573b  test_lineage.py\nWed Dec 30 08:25:31 PM UTC 2026\nstatus 0\n72b483958133d0561ace40b54f2a13d5c35fb85ee3ac951a4ad882ec21b03285  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "start": "Wed Dec 30 08:25:30 PM UTC 2026",
+      "threads": 1
+    },
+    "majority": {
+      "args": [
+        "timeout",
+        "900",
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_lineage.Controls.test_majority"
+      ],
+      "command_sha256": "3107914f9c4c467c43289539c2745f17f6960d95627a9ec5f15a0386bba34496",
+      "cpu": 1,
+      "end": "Wed Dec 30 08:25:34 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "cosmic_groups.py": "4e37746e80ac82c734930db1a19da6c2953e97c6e32b93bed76d8b4e70384704",
+        "lineage.py": "306dd320b86eca5dc5d8c2b08e8e148bccea5ae3037fce0eba5c4d8cfea4ec37",
+        "measure.py": "1e8a01019bfecfc9fa071201ba26817d308d18c67ff5e315cfc9540c67040e7e",
+        "test_lineage.py": "182b44809a6072f45d4117ad6a37a50c7bf166f1bacd5961c86692cd8440573b"
+      },
+      "memory": "2Gi",
+      "name": "om26-c3p3012bdd4a5u-majority.1",
+      "output_sha256": "aa0d5eee5f38adf553f46a1a91750513808eb32dc3f165d79a1be6bc1af48f2a",
+      "progress": "test_majority (test_lineage.Controls.test_majority) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK\n",
+      "receipt": "Wed Dec 30 08:25:34 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n306dd320b86eca5dc5d8c2b08e8e148bccea5ae3037fce0eba5c4d8cfea4ec37  lineage.py\n1e8a01019bfecfc9fa071201ba26817d308d18c67ff5e315cfc9540c67040e7e  measure.py\n4e37746e80ac82c734930db1a19da6c2953e97c6e32b93bed76d8b4e70384704  cosmic_groups.py\n182b44809a6072f45d4117ad6a37a50c7bf166f1bacd5961c86692cd8440573b  test_lineage.py\nWed Dec 30 08:25:34 PM UTC 2026\nstatus 0\naa0d5eee5f38adf553f46a1a91750513808eb32dc3f165d79a1be6bc1af48f2a  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "start": "Wed Dec 30 08:25:34 PM UTC 2026",
+      "threads": 1
+    },
+    "native": {
+      "args": [
+        "timeout",
+        "900",
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_lineage.Controls.test_native"
+      ],
+      "command_sha256": "a78cec8bc31630b79f7e52930da40d9f30c9b9b8c2532d41fc3fc29dc9474c5d",
+      "cpu": 1,
+      "end": "Wed Dec 30 08:25:41 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "a-0.0156.bin.gz": "55839733e330ade1f8510134a858598b4959113082e922653a75b4511b6fa264",
+        "a-0.0157.bin.gz": "d8d2276108ab8734b540aab7585aba82053c3c4cd9f138ca5ba44418aef05a57",
+        "a-0.0157.bin.ids.gz": "244ba1b8377e98c9723b9b0af3a7d9cbd1609df0bee87c20c2fb9b930521650d",
+        "cosmic_groups.py": "4e37746e80ac82c734930db1a19da6c2953e97c6e32b93bed76d8b4e70384704",
+        "lineage.py": "306dd320b86eca5dc5d8c2b08e8e148bccea5ae3037fce0eba5c4d8cfea4ec37",
+        "measure.py": "1e8a01019bfecfc9fa071201ba26817d308d18c67ff5e315cfc9540c67040e7e",
+        "test_lineage.py": "182b44809a6072f45d4117ad6a37a50c7bf166f1bacd5961c86692cd8440573b"
+      },
+      "memory": "2Gi",
+      "name": "om26-c3p3012bdd4a5n-native.1",
+      "output_sha256": "e4a08adb9ea2df203fc6aaf4ce234febc9b2ec070401352ad9e844a2a292441c",
+      "progress": "test_native (test_lineage.Controls.test_native) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.007s\n\nOK\nrows moved 4094 max Mpc/h 0.0027582438184380574\n",
+      "receipt": "Wed Dec 30 08:25:41 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n306dd320b86eca5dc5d8c2b08e8e148bccea5ae3037fce0eba5c4d8cfea4ec37  lineage.py\n1e8a01019bfecfc9fa071201ba26817d308d18c67ff5e315cfc9540c67040e7e  measure.py\n4e37746e80ac82c734930db1a19da6c2953e97c6e32b93bed76d8b4e70384704  cosmic_groups.py\n182b44809a6072f45d4117ad6a37a50c7bf166f1bacd5961c86692cd8440573b  test_lineage.py\n55839733e330ade1f8510134a858598b4959113082e922653a75b4511b6fa264  a-0.0156.bin.gz\nd8d2276108ab8734b540aab7585aba82053c3c4cd9f138ca5ba44418aef05a57  a-0.0157.bin.gz\n244ba1b8377e98c9723b9b0af3a7d9cbd1609df0bee87c20c2fb9b930521650d  a-0.0157.bin.ids.gz\nWed Dec 30 08:25:41 PM UTC 2026\nstatus 0\ne4a08adb9ea2df203fc6aaf4ce234febc9b2ec070401352ad9e844a2a292441c  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "start": "Wed Dec 30 08:25:41 PM UTC 2026",
+      "threads": 1
+    },
+    "rows": {
+      "args": [
+        "timeout",
+        "900",
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_lineage.Controls.test_rows"
+      ],
+      "command_sha256": "df9b80e6b5731f32e0be88b2fe5f89d4354ff18cab133859b0e2242864b98f29",
+      "cpu": 1,
+      "end": "Wed Dec 30 08:25:33 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "cosmic_groups.py": "4e37746e80ac82c734930db1a19da6c2953e97c6e32b93bed76d8b4e70384704",
+        "lineage.py": "306dd320b86eca5dc5d8c2b08e8e148bccea5ae3037fce0eba5c4d8cfea4ec37",
+        "measure.py": "1e8a01019bfecfc9fa071201ba26817d308d18c67ff5e315cfc9540c67040e7e",
+        "test_lineage.py": "182b44809a6072f45d4117ad6a37a50c7bf166f1bacd5961c86692cd8440573b"
+      },
+      "memory": "2Gi",
+      "name": "om26-c3p3012bdd4a5u-rows.1",
+      "output_sha256": "5232e1c7b2ffcd5ea828c394175e6621f1923193f7776cdaac56b54a4d18b467",
+      "progress": "test_rows (test_lineage.Controls.test_rows) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK\n",
+      "receipt": "Wed Dec 30 08:25:32 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n306dd320b86eca5dc5d8c2b08e8e148bccea5ae3037fce0eba5c4d8cfea4ec37  lineage.py\n1e8a01019bfecfc9fa071201ba26817d308d18c67ff5e315cfc9540c67040e7e  measure.py\n4e37746e80ac82c734930db1a19da6c2953e97c6e32b93bed76d8b4e70384704  cosmic_groups.py\n182b44809a6072f45d4117ad6a37a50c7bf166f1bacd5961c86692cd8440573b  test_lineage.py\nWed Dec 30 08:25:33 PM UTC 2026\nstatus 0\n5232e1c7b2ffcd5ea828c394175e6621f1923193f7776cdaac56b54a4d18b467  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "start": "Wed Dec 30 08:25:32 PM UTC 2026",
+      "threads": 1
+    }
+  },
+  "source": "12bdd4a56b0ac96b26cc2c68c1ebabcf488e55fa"
+}
