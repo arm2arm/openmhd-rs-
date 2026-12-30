@@ -1,0 +1,134 @@
+{
+  "protocol": "0ca1c24a859089ec3a639e45e4121937a5cd905a",
+  "source": "3b82cb88c1fc29a8b950a43761cd403c3e493454",
+  "observer": "02a2035fbe6e6a7fd1f1a17493161f603edbca5e",
+  "displacement": "4a3bf92285fcbc0996ddebcfb3c3ef981187b2d5",
+  "comparison": "644a012e5237f4a939ecdfd5a559dd477c6696cc",
+  "build": {
+    "rustc": "1.101.0 (4fe83d837 2026-12-22)",
+    "target": "x86_64-unknown-linux-gnu",
+    "linker": "zig cc 0.14.1 -target x86_64-linux-gnu.2.28",
+    "profile": "release",
+    "lto": "off",
+    "codegen_units": 16,
+    "locked": true,
+    "offline": true
+  },
+  "artifacts": {
+    "mpich-5.0.3-py3-none-manylinux_2_28_x86_64.whl": "6d92a4fc3783b23b661edb0237da274bf7818287c81cde6a24184113d6278b1c",
+    "mpi.tar": "8a311d773305e02e310380531e8c11b4a420df5952b31dca7cfad22ee4933095",
+    "cosmic-stars-mpi": "eb927923e9963cec215e07ec70e1e8f95eff7861d21629ce9c167af2f8e0765f",
+    "case.py": "a8811f91477d8dace34067d352a53427726e84ce8af2e8fb1f2eaeb78a6c922d",
+    "audit.py": "a1f683138c255f146b351df73299449731c76de73e12501ec016beab3e076392",
+    "stage.py": "96ed4c6c3646f0736eb885601ffb0c38c04a5362fc873dbd0f80f2b3fb83fefa",
+    "compare.py": "0b7e966ce35cc74aa2be6be10adbf33f44420c8c897c3577cd749ebc6ab9af76",
+    "PROTOCOL.md": "142192e1c262791918c5951aab13c7a3b69f99cddfbf89e20b0a691d8ee913ec",
+    "probe.rs": "68c8343d49b9b7e6090cadd8021e9254fd9b2585f180e85ad7ddf2c32a852122",
+    "../stage.py": "ef7f40574c3e53d80037ad3391f5b0863b216840a5bad80fe5b7c8d54c8a8cf9",
+    "Cargo.lock": "b2a6b6733605fb8fa117a41949cd397f9d27bdb8976ec2dc502b88f927d663fe",
+    "apps/openmhd-mpi/Cargo.lock": "efbe6fc9a2af2478c53d46d8594967bb26447bb95805fc87798f807a3391fd93",
+    "crates/galaxy-sim/src/cosmic.rs": "58f9c3e300bf137adc7d55eaf8d625014f30f5f866f724748ff017e009ed8aeb",
+    "crates/galaxy-sim/src/cosmic/stars/k08.rs": "d3bc96678fb38da2af256e91f371672bef94de31febb09d20d6673dc446c9b96"
+  },
+  "workflows": [
+    {
+      "name": "om26-asym30-4a3bf9-mixed1.1",
+      "args": [
+        "timeout",
+        "600",
+        "python3",
+        "-B",
+        "audit.py",
+        "mixed1"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "8Gi",
+      "inputs": {
+        "solver": "eb927923e9963cec215e07ec70e1e8f95eff7861d21629ce9c167af2f8e0765f",
+        "audit.py": "a1f683138c255f146b351df73299449731c76de73e12501ec016beab3e076392",
+        "case.py": "a8811f91477d8dace34067d352a53427726e84ce8af2e8fb1f2eaeb78a6c922d",
+        "mpi.tar": "8a311d773305e02e310380531e8c11b4a420df5952b31dca7cfad22ee4933095"
+      },
+      "command_sha256": "f57667712345632cd13daf4a21e2868cc19e4910508f9193e4c95881a22b62c3",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "f1c991bf2b7ba559e594273c1d0864cdeef7824fd9b727799851ab397fc1105d",
+      "start": "Wed Dec 30 09:19:13 AM UTC 2026",
+      "end": "Wed Dec 30 09:19:26 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "8589934592"
+      ]
+    },
+    {
+      "name": "om26-asym30-4a3bf9-shared1.1",
+      "args": [
+        "timeout",
+        "600",
+        "python3",
+        "-B",
+        "audit.py",
+        "shared1"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "8Gi",
+      "inputs": {
+        "solver": "eb927923e9963cec215e07ec70e1e8f95eff7861d21629ce9c167af2f8e0765f",
+        "audit.py": "a1f683138c255f146b351df73299449731c76de73e12501ec016beab3e076392",
+        "case.py": "a8811f91477d8dace34067d352a53427726e84ce8af2e8fb1f2eaeb78a6c922d",
+        "mpi.tar": "8a311d773305e02e310380531e8c11b4a420df5952b31dca7cfad22ee4933095"
+      },
+      "command_sha256": "95f8f60912d43bf80711b3245acd80fd5a93389228a6625c049e568325722c8b",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "e6f70e599d55e75acf674dfb636ec2e690dc2fdb712be110334750efd48845f6",
+      "start": "Wed Dec 30 09:18:54 AM UTC 2026",
+      "end": "Wed Dec 30 09:19:06 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "8589934592"
+      ]
+    },
+    {
+      "name": "om26-asym30-4a3bf9-reduce-check.1",
+      "args": [
+        "timeout",
+        "180",
+        "python3",
+        "-B",
+        "compare.py"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "1Gi",
+      "inputs": {
+        "compare.py": "0b7e966ce35cc74aa2be6be10adbf33f44420c8c897c3577cd749ebc6ab9af76",
+        "shared1.txt": "e6f70e599d55e75acf674dfb636ec2e690dc2fdb712be110334750efd48845f6",
+        "mixed1.txt": "f1c991bf2b7ba559e594273c1d0864cdeef7824fd9b727799851ab397fc1105d"
+      },
+      "command_sha256": "314167e63f0b8d0253f84dc7d5087cd66247572f8bf46e8ff2f82ce117748f9c",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "7322733e18fde5f5b71aff67b99f1facb348143618e04c824586a4343a5d192c",
+      "start": "Wed Dec 30 09:19:52 AM UTC 2026",
+      "end": "Wed Dec 30 09:19:52 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ]
+    }
+  ],
+  "archive_and_staged_files": {
+    "archive": "6923b8542167e48bdb78698b1e5c7f336f164486abb8d900112ab1dfc90e5e90",
+    "crates/galaxy-sim/src/cosmic.rs": "d114a4e31b00b1d3f1f03b626c2394a36e78ee762c0e221ea0ed2d92d37fdc36",
+    "crates/galaxy-sim/src/cosmic/seed_gap.rs": "68c8343d49b9b7e6090cadd8021e9254fd9b2585f180e85ad7ddf2c32a852122",
+    "apps/openmhd-mpi/examples/cosmic-stars-mpi.rs": "e2c01a9ad748caec917e22464699771ee85961f13748df4f14eeaffaf3f2b181",
+    "apps/openmhd-mpi/examples/cosmic_stars/active.rs": "c8733e5352e98ecf2e2deb3c58168aad1c80db2b5d2f81c97a18392e2e27d960",
+    "displaced_driver": "64f3552f68a31ee26c88542714f6d128e7338e89e5f642519f9c88a61381d71b"
+  }
+}
