@@ -1,6 +1,7 @@
 //! Change only the selected magnetic jumps on archived Local inputs.
 //! See benchmarks/m2/inclined-tube/recovery/face-zones/PROTOCOL.md.
 use super::*;
+mod rim;
 
 const START: f64 = 11. / 1024.;
 

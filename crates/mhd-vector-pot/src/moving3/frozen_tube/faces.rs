@@ -277,6 +277,17 @@ fn replay_faces(
     shadow: &[Gauge],
     start: &[Vec3],
 ) -> Result<History> {
+    replay_selected(s, other, mode, shadow, start, None)
+}
+
+fn replay_selected(
+    s: AcceptedStages<'_>,
+    other: &Epoch,
+    mode: Mode,
+    shadow: &[Gauge],
+    start: &[Vec3],
+    restore: Option<&[bool]>,
+) -> Result<History> {
     let sim = s.old;
     if !std::ptr::eq(sim.geometry(), s.endpoint)
         || sim.earlier.is_some()
@@ -290,7 +301,7 @@ fn replay_faces(
     let initial = potentials(sim.cells());
     let local_p = advance(&initial, &sim.staged, None, dt)?;
     let local_c = advance(&initial, &sim.staged, Some(s.rates), dt)?;
-    let old = evaluate(s, other, mode, shadow, start, false)?;
+    let old = evaluate_selected(s, other, mode, shadow, start, false, restore)?;
     let mut p = advance(shadow, &old.rates, None, dt)?;
     let (opening, rp) = sim.epoch.screen.correction(&old.rates.defect, dt)?;
     let predictor = Stage::new(
@@ -308,7 +319,7 @@ fn replay_faces(
     if mode == Mode::Coupled && (p != potentials(s.predictor) || bp != s.predictor_closure.b) {
         return Err("coupled predictor identity".into());
     }
-    let pred = evaluate(s, other, mode, &p, &bp, true)?;
+    let pred = evaluate_selected(s, other, mode, &p, &bp, true, restore)?;
     let mut next = advance(shadow, &old.rates, Some(&pred.rates), dt)?;
     let (closing, rc) = sim.epoch.screen.correction(&pred.rates.defect, 0.5 * dt)?;
     let corrector = Stage::new(

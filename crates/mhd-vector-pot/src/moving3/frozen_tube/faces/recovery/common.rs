@@ -128,12 +128,41 @@ fn probe(
     pairing: Pairing,
     regions: Option<Regions<'_>>,
 ) -> Result<(Vec<Vec3>, History)> {
+    probe_path(s, gauge, field, op, pairing, regions, PathMode::Original)
+}
+
+#[derive(Clone, Copy, PartialEq)]
+enum PathMode {
+    Original,
+    Reset,
+    Carry,
+}
+
+fn probe_path(
+    s: AcceptedStages<'_>,
+    gauge: &[Gauge],
+    field: &[Vec3],
+    op: &Symbol,
+    pairing: Pairing,
+    regions: Option<Regions<'_>>,
+    path: PathMode,
+) -> Result<(Vec<Vec3>, History)> {
     let sim = s.old;
     let dt = s.dt;
     let anchor = Mode::Trace(pairing.predictor());
-    let original = replay_faces(s, &sim.epoch, anchor, gauge, field)?;
+    let restore = regions.as_ref().and_then(|r| r.restore);
+    let anchor_mask = if path == PathMode::Carry {
+        Some(restore.ok_or("missing carried mask")?)
+    } else {
+        None
+    };
+    let clock = std::time::Instant::now();
+    let original = replay_selected(s, &sim.epoch, anchor, gauge, field, anchor_mask)?;
+    if path != PathMode::Original {
+        println!("REPLAY_NS {}", clock.elapsed().as_nanos());
+    }
     let predictor = {
-        let old = evaluate(s, &sim.epoch, anchor, gauge, field, false)?;
+        let old = evaluate_selected(s, &sim.epoch, anchor, gauge, field, false, anchor_mask)?;
         let mut p = advance(gauge, &old.rates, None, dt)?;
         let (shift, report) = sim.epoch.screen.correction(&old.rates.defect, dt)?;
         assert!((0. ..=1e-9).contains(&report.true_residual));
@@ -153,7 +182,6 @@ fn probe(
     }
     let endpoint = shifted_seed(sim, s.end_time)?;
     let mut drift_open = Vec::new();
-    let restore = regions.as_ref().and_then(|r| r.restore);
     let mut audit = restore.map(zones::FaceCheck::new);
     let third = if restore.is_some() {
         assert!(pairing == Pairing::Local);
@@ -201,7 +229,7 @@ fn probe(
         let y: Vec<_> = raw.iter().zip(shift).map(|(&x, z)| add(x, z)).collect();
         let wave = op.predict(&t, raw)?;
         assert_eq!(wave.range, predicted_native.range);
-        if part == pairing.predictor() && mask.is_none() {
+        if part == pairing.predictor() && mask == anchor_mask {
             assert_eq!(q, original.pair.next);
             assert_eq!(native, original.pair.shadow[1]);
             assert_eq!(native_raw, *raw);
