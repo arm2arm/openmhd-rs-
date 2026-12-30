@@ -1595,6 +1595,7 @@ impl StageGeometry<'_> {
             });
             Ok((entry, target, sample, fallback, dual, donor_weight > 0.))
         };
+        let flux = parallel::profile::stage("face_flux");
         let solve_face = |j: usize| solve_with(&face_traces, None, j);
         // Face rows in face order; the maps are built once after the commit.
         let incident = route.map(|r| r.incident);
@@ -1724,6 +1725,11 @@ impl StageGeometry<'_> {
                 solve_face,
                 scatter,
             )?;
+        }
+        drop(flux);
+        if parallel::profile::active() {
+            parallel::profile::metric("tmp.face_samples", parallel::profile::capacity(&solutions));
+            parallel::profile::metric("tmp.full.db", parallel::profile::capacity(&db));
         }
         if let Some(stamp) = after_flux {
             *stamp = Instant::now();

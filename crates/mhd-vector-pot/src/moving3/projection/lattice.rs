@@ -14,6 +14,7 @@
 //! messages have single precision, which costs about 1% more iterations.
 use super::*;
 use parallel::peers::{Peers, timed};
+use parallel::profile::{capacity, metric, stage};
 use rayon::prelude::*;
 use rustfft::{
     Fft, FftNum, FftPlanner,
@@ -194,6 +195,7 @@ impl Lattice {
                 });
                 grid[place].re += scale * entry(sums);
             }
+            let _fft = stage("setup_fft");
             spectral::transform(side, inverse.as_ref(), &mut grid);
             grid
         };
@@ -218,6 +220,11 @@ impl Lattice {
         })
         .into_iter()
         .collect::<Option<_>>()?;
+        metric(
+            "tmp.full.symbols",
+            diagonal.iter().chain(&upper).map(capacity).sum(),
+        );
+        metric("tmp.full.modes", capacity(&modes));
         let parts: Vec<_> = (0..size).map(|r| team::planes(side, size, r)).collect();
         let own = parts[rank].clone();
         let half = side / 2 + 1;
@@ -277,6 +284,7 @@ impl Lattice {
         toward_pencils: bool,
         value: impl Fn(usize, usize, usize, usize) -> Complex32 + Sync + Send,
     ) -> Result<Vec<Vec<f64>>> {
+        let _pack = stage("transpose_pack");
         let (half, own) = (self.half, &self.parts[self.rank]);
         let mut out = Vec::with_capacity(self.parts.len());
         let mut counts = Vec::with_capacity(self.parts.len());
@@ -342,6 +350,10 @@ impl Lattice {
             rows,
             pencils,
         } = &mut *guard;
+        metric("local.fft_rows", capacity(rows));
+        metric("local.fft_planes", capacity(planes));
+        metric("local.fft_pencils", capacity(pencils));
+        metric("local.fft_modes", capacity(&self.modes));
         self.each(rows, |i, lines, scratch| {
             // The first two components share one transform.
             for (z, r) in rhs[i * n..(i + 1) * n].iter().enumerate() {

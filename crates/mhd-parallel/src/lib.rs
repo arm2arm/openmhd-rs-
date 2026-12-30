@@ -5,6 +5,7 @@ pub mod layout;
 pub mod ordinals;
 pub mod partition;
 pub mod peers;
+pub mod profile;
 pub mod reduction;
 pub mod time_bins;
 
