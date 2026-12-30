@@ -89,8 +89,9 @@ def ledger(data, plan, tag, raw):
     require(unpack_from("<8sddQ8sdd", settings) ==
             (b"C3k08v01", .202, 245., anchor, b"C3wind01", .25, 2.), "K08 and wind")
     config = unpack_from("<13d2Q", settings, 56)
+    seed = plan["pair"]["seed"] if "pair" in plan else 17
     require(config[3:5] == (2./side, .3) and config[9:11] == (.678, .1)
-            and config[13:] == (2*side, 4) and int.from_bytes(settings[176:208], "little") == 17,
+            and config[13:] == (2*side, 4) and int.from_bytes(settings[176:208], "little") == seed,
             "accuracy or stochastic seed")
     writers, gas, dark, stars = unpack_from("<4Q", settings, 208)
     require((writers, gas, dark) == (n, count, count) and count % (1024*n) == 0, "aligned layout")

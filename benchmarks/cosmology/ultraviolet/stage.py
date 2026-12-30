@@ -30,7 +30,7 @@ LOWER = "af8461883330280c0d6a83cacc11d2906c5fdd6d6c19edf2608dab7f59af98bf"
 PARENT = "ad00da80139ff88a8ec16dd4b2630e0c45b5b96e21e17953e176166f99f173f8"
 
 
-def stage(root, case, parent=None, method=None):
+def stage(root, case, parent=None, method=None, pair=None):
     mpi = method is None
     low = case.startswith("low-")
     large = case.removeprefix("low-") in VOLUMES
@@ -51,7 +51,8 @@ def stage(root, case, parent=None, method=None):
     if method in (COUPLED[0], COUPLED[3]):
         ranks = 3
     memory = "24Gi" if large else "4Gi"
-    folder = root/case
+    label = case if pair is None else f"pair-{case}-{len(pair['epochs'])}-{pair['seed']}"
+    folder = root/label
     folder.mkdir()
     plan = dict(case=case, test=method, ranks=ranks, memory=memory, inputs={},
                 revision=build["revision"], build=build["plan"], binary=build[binary])
@@ -74,6 +75,10 @@ def stage(root, case, parent=None, method=None):
         plan[name] = dict(parts=parts, sha256=digest)
 
     put(HERE/"case.py")
+    if pair is not None:
+        assert large and case.removeprefix("low-") in ("fine", "zero")
+        plan["pair"] = pair
+        put(HERE/"paired/paired_clock.py")
     split(base/"out"/(binary+".gz"), "program.gz", build[binary]["gz"])
     if mpi:
         put(base/"mpi_runtime.py")
@@ -92,7 +97,7 @@ def stage(root, case, parent=None, method=None):
     sha.update(data)
     checksum = sha.hexdigest()
     (folder/"plan.json").write_bytes(data)
-    step = dict(name="uv-"+case, environment=inputs["image"], compute_backend="kubernetes",
+    step = dict(name="uv-"+label, environment=inputs["image"], compute_backend="kubernetes",
                 kubernetes_cpu_request=str(ranks), kubernetes_cpu_limit=str(ranks),
                 kubernetes_memory_limit=memory,
                 commands=["timeout 3600 python3 -Bu case.py "+checksum])
@@ -103,7 +108,7 @@ def stage(root, case, parent=None, method=None):
                 workflow=dict(type="serial", specification=dict(steps=[step])),
                 outputs=dict(files=outputs))
     (folder/"reana.yaml").write_text(json.dumps(spec, indent=2)+"\n")
-    (folder/"intent").write_text(f"om26-uv-{checksum[:10]}-{case}\n")
+    (folder/"intent").write_text(f"om26-uv-{checksum[:10]}-{label}\n")
     print(folder)
 
 

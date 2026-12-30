@@ -56,7 +56,8 @@ def main(checksum):
             out.write(proc.stdout)
         result["commands"].append(dict(args=args, status=proc.returncode, rejection=error,
                                        seconds=time.monotonic()-started))
-        print(text[-1300:], flush=True)
+        if "pair" not in plan or proc.returncode:
+            print(text[-1300:], flush=True)
         if error:
             require(proc.returncode != 0 and error in text and "panicked" not in text, error)
         elif method:
@@ -102,9 +103,13 @@ def main(checksum):
         if case == "resume":
             unpack(plan, "state.zip")
             volume.restore(folder)
-        command = volume.command(case)
-        log = invoke(launch+[str(n), "./solver", "--mpi-profile-single-pass"]+command)
-        result["volume"] = volume.inspect(plan, folder, log)
+        prefix = launch+[str(n), "./solver", "--mpi-profile-single-pass"]
+        if "pair" in plan:
+            from paired_clock import replay
+            result["volume"] = replay(plan, prefix, invoke)
+        else:
+            log = invoke(prefix+volume.command(case))
+            result["volume"] = volume.inspect(plan, folder, log)
         if case == "prefix":
             volume.archive(folder)
             result["state_zip"] = digest("state.zip")
