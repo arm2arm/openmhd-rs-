@@ -1,7 +1,7 @@
 use super::*;
 use crate::{EntityId, Multipole, ParticleId};
 
-fn fixture(order: Multipole) -> ComovingSystem {
+pub(super) fn fixture(order: Multipole) -> ComovingSystem {
     let background = FlatLambdaCdm::new(1.0, 0.3, 1.0).unwrap();
     let mesh = ParticleMesh::gaussian_split_tsc(32, 1., 0.003)
         .unwrap()

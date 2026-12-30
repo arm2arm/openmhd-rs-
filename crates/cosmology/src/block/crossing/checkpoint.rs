@@ -7,21 +7,35 @@ use mhd_io::{Decoder, Encoder, digest_rows, seal, unseal};
 use std::sync::Arc;
 
 const VERSION: u64 = u64::from_le_bytes(*b"C1CLK001");
+const TREE_VERSION: u64 = u64::from_le_bytes(*b"C1TRC001");
 
 impl ComovingSystem {
+    fn crossing_version(&self) -> u64 {
+        if self.mesh.opening.is_some() {
+            TREE_VERSION
+        } else {
+            VERSION
+        }
+    }
+
     fn crossing_binding(&self, eta: f64, maximum_bin: u8, cap: f64) -> Result<[u8; 32], String> {
-        if self.mesh.opening.is_some()
-            || !eta.is_finite()
-            || eta <= 0.
-            || maximum_bin > 16
-            || !cap.is_finite()
-            || cap <= 0.
-        {
-            return Err("invalid direct crossing clock settings".into());
+        if !eta.is_finite() || eta <= 0. || maximum_bin > 16 || !cap.is_finite() || cap <= 0. {
+            return Err("invalid crossing clock settings".into());
         }
         let kernel = self.mesh.short_kernel().ok_or("missing Gaussian split")?;
         let mut h = Encoder::new();
-        h.string("direct-bidirectional-v1");
+        if let Some(opening) = self.mesh.opening {
+            h.string("tree-bidirectional-v1");
+            h.float(opening.theta);
+            h.boolean(match opening.order {
+                crate::Multipole::Monopole => false,
+                crate::Multipole::Quadrupole => true,
+            });
+            h.usize(opening.lanes.get());
+        } else {
+            // Keep the original direct checkpoint binding byte for byte.
+            h.string("direct-bidirectional-v1");
+        }
         h.floats(&self.background.parameters());
         h.float(self.mesh.box_length());
         h.usize(self.mesh.cells_per_axis());
@@ -67,7 +81,7 @@ impl ComovingSystem {
         for position in history.index.positions() {
             w.floats(position);
         }
-        Ok(seal(VERSION, &w.finish()))
+        Ok(seal(self.crossing_version(), &w.finish()))
     }
 
     /// Restore the previous opening on the matching synchronized system.
@@ -80,7 +94,7 @@ impl ComovingSystem {
         maximum_bin: u8,
         max_log_step: f64,
     ) -> Result<(), String> {
-        let mut r = Decoder::new(unseal(data, VERSION)?);
+        let mut r = Decoder::new(unseal(data, self.crossing_version())?);
         if r.bytes()? != self.crossing_binding(eta, maximum_bin, max_log_step)? {
             return Err("crossing clock settings or synchronized state mismatch".into());
         }
@@ -103,22 +117,52 @@ impl ComovingSystem {
             .mesh
             .short_range(&opening)
             .map_err(|e| e.to_string())?
-            .ok_or("missing direct force index")?;
-        let long = self
-            .mesh
-            .mesh_forces(&self.particles, self.background.gravitational_constant())
+            .ok_or("missing opening index")?;
+        let history = History {
+            index: Arc::new(index),
+            bins: bins.to_vec(),
+            eta,
+            maximum: maximum_bin,
+            width,
+        };
+        // A tree constructor already holds both force components. Attach
+        // history only after all fallible decoding and indexing succeeds.
+        if self.mesh.opening.is_some() {
+            if let Some(endpoint) = &mut self.block_mesh_force {
+                if endpoint.tree.is_none() {
+                    return Err("missing reciprocal tree impulse".into());
+                }
+                endpoint.history = Some(history);
+                return Ok(());
+            }
+            // A global step may have discarded the split cache.
+            let (force, endpoint) = Endpoint::initial(
+                &self.mesh,
+                &self.particles,
+                self.background.gravitational_constant(),
+            )
             .map_err(|e| e.to_string())?;
-        self.block_mesh_force = Some(Endpoint {
-            long,
-            tree: None,
-            history: Some(History {
-                index: Arc::new(index),
-                bins: bins.to_vec(),
-                eta,
-                maximum: maximum_bin,
-                width,
-            }),
-        });
+            if !force
+                .iter()
+                .zip(&self.force)
+                .all(|(a, b)| a.map(f64::to_bits) == b.map(f64::to_bits))
+            {
+                return Err("inconsistent reconstructed TreePM force".into());
+            }
+            let mut endpoint = endpoint.ok_or("missing reciprocal tree endpoint")?;
+            endpoint.history = Some(history);
+            self.block_mesh_force = Some(endpoint);
+        } else {
+            let long = self
+                .mesh
+                .mesh_forces(&self.particles, self.background.gravitational_constant())
+                .map_err(|e| e.to_string())?;
+            self.block_mesh_force = Some(Endpoint {
+                long,
+                tree: None,
+                history: Some(history),
+            });
+        }
         Ok(())
     }
 }

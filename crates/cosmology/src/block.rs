@@ -34,6 +34,8 @@ pub(super) struct Endpoint {
 struct TreeImpulse {
     acceleration: Vec<Vec3>,
     covered_pairs: u64,
+    exact_pairs: u64,
+    accepted_groups: u64,
 }
 
 impl TreeImpulse {
@@ -58,6 +60,8 @@ impl TreeImpulse {
         Ok(Arc::new(Self {
             acceleration: field.acceleration,
             covered_pairs: field.covered_pairs,
+            exact_pairs: field.exact_pairs,
+            accepted_groups: field.accepted_groups,
         }))
     }
 }
@@ -167,7 +171,7 @@ impl ComovingSystem {
         self.block_with_clock(scale_end, eta, maximum_bin, ids, None)
     }
 
-    /// Experimental direct Gaussian-split clock. As [`Self::block_step_to_traced`],
+    /// Experimental direct or reciprocal TreePM Gaussian-split clock. As [`Self::block_step_to_traced`],
     /// but hold a slowing pair's previously fastest bin for one PM interval
     /// if its distance crossed the softening radius in either direction.
     /// Only consecutive calls with equal ln(a) widths, eta and maximum bin
@@ -191,7 +195,7 @@ impl ComovingSystem {
         eta: f64,
         maximum_bin: u8,
         ids: &[ParticleId],
-        crossing: Option<&mut CrossingReport>,
+        mut crossing: Option<&mut CrossingReport>,
     ) -> Result<(BlockStepReport, Vec<BlockStepSample>), Error> {
         let selected = trace::select(&self.particles, ids)?;
         positive(eta, "block timestep accuracy")?;
@@ -216,6 +220,7 @@ impl ComovingSystem {
             particle_bins.push(rule.bin(force)?);
         }
         let history = crossing
+            .as_deref_mut()
             .map(|report| {
                 crossing::History::prepare(
                     self,
@@ -260,10 +265,15 @@ impl ComovingSystem {
             particle_bins: &particle_bins,
             bins: &bins,
             pair_kicks: vec![0; bins.len()],
-            short_range: history
-                .as_ref()
-                .map(|h| Arc::clone(&h.index))
-                .or_else(|| self.block_short_range.clone()),
+            short_range: if self.mesh.opening.is_some() {
+                None
+            } else {
+                history
+                    .as_ref()
+                    .map(|h| Arc::clone(&h.index))
+                    .or_else(|| self.block_short_range.clone())
+            },
+            tree_work: crossing,
             tree: self.block_mesh_force.as_ref().and_then(|e| e.tree.clone()),
             pending_kicks: vec![(0.0, 0); bins.len()],
         };
@@ -341,6 +351,7 @@ struct BlockIntegrator<'a> {
     pair_kicks: Vec<u64>,
     short_range: Option<Arc<ShortRange>>,
     tree: Option<Arc<TreeImpulse>>,
+    tree_work: Option<&'a mut CrossingReport>,
     pending_kicks: Vec<(f64, u64)>,
     traces: Vec<trace::ShortTrace>,
 }
@@ -423,8 +434,9 @@ impl BlockIntegrator<'_> {
                     self.background.gravitational_constant(),
                 )?;
                 mesh_kick(self.particles, &tree.acceleration, factor)?;
-                let pairs = tree.covered_pairs;
-                return self.record_pairs(bin, pairs, multiplicity);
+                let (covered, exact, groups) =
+                    (tree.covered_pairs, tree.exact_pairs, tree.accepted_groups);
+                return self.record_tree(bin, covered, exact, groups, multiplicity);
             }
             // The faster member owns the pair clock. Nodes containing
             // different pair clocks must open before applying this kick.
@@ -434,7 +446,13 @@ impl BlockIntegrator<'_> {
                 Some((self.particle_bins, bin as u8)),
             )?;
             mesh_kick(self.particles, &field.acceleration, factor)?;
-            return self.record_pairs(bin, field.covered_pairs, multiplicity);
+            return self.record_tree(
+                bin,
+                field.covered_pairs,
+                field.exact_pairs,
+                field.accepted_groups,
+                multiplicity,
+            );
         }
         if self.short_range.is_none() {
             self.short_range = self.mesh.short_range(self.particles)?.map(Arc::new);
@@ -479,6 +497,28 @@ impl BlockIntegrator<'_> {
         self.record_pairs(bin, count, multiplicity)
     }
 
+    fn record_tree(
+        &mut self,
+        bin: usize,
+        covered: u64,
+        exact: u64,
+        groups: u64,
+        multiplicity: u64,
+    ) -> Result<(), Error> {
+        if let Some(work) = &mut self.tree_work {
+            for (counter, count) in [
+                (&mut work.tree_exact_kicks, exact),
+                (&mut work.tree_group_kicks, groups),
+            ] {
+                *counter = count
+                    .checked_mul(multiplicity)
+                    .and_then(|n| counter.checked_add(n))
+                    .ok_or(Error::Nonrepresentable("tree clock work"))?;
+            }
+        }
+        self.record_pairs(bin, covered, multiplicity)
+    }
+
     fn record_pairs(&mut self, bin: usize, count: u64, multiplicity: u64) -> Result<(), Error> {
         let scheduled = count
             .checked_mul(multiplicity)
@@ -492,3 +532,6 @@ impl BlockIntegrator<'_> {
 
 #[cfg(test)]
 mod endpoint_tests;
+
+#[cfg(test)]
+mod tree_crossings;

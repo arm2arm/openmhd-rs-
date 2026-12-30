@@ -16,6 +16,10 @@ pub struct CrossingReport {
     pub preparation: Duration,
     /// True if the previous opening is comparable.
     pub compared: bool,
+    /// TreePM only. Scheduled exact short pair half kicks, including fused or cached terms.
+    pub tree_exact_kicks: u64,
+    /// TreePM only. Scheduled accepted group half kicks, with the same multiplicities.
+    pub tree_group_kicks: u64,
 }
 
 pub(super) struct History {
@@ -36,11 +40,8 @@ impl History {
         report: &mut CrossingReport,
     ) -> Result<Self, Error> {
         let start = Instant::now();
-        if system.mesh.opening.is_some() {
-            return Err(Error::Invalid(
-                "crossing delay requires direct split gravity",
-            ));
-        }
+        // The index tests exact endpoint separations for either force
+        // model. It neither groups particles nor contributes tree forces.
         let index = match &system.block_short_range {
             Some(index) => Arc::clone(index),
             None => Arc::new(

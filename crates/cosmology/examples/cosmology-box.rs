@@ -155,10 +155,12 @@ fn run(args: &[String]) -> Result<()> {
             if !matches!(timestep, Timestep::Block { .. })
                 || !matches!(
                     profile,
-                    ForceProfile::GaussianCic(_) | ForceProfile::GaussianTsc(_)
+                    ForceProfile::GaussianCic(_)
+                        | ForceProfile::GaussianTsc(_)
+                        | ForceProfile::TreeTsc(..)
                 )
             {
-                return Err("crossing delay requires direct split block steps".into());
+                return Err("crossing delay requires Gaussian-split block steps".into());
             }
             (true, rest)
         }
@@ -281,9 +283,21 @@ fn run(args: &[String]) -> Result<()> {
         }
     };
     let mut crossings = if delay {
-        writeln!(header, "crossing_delay=direct-bidirectional-v1")?;
+        let rule = if matches!(profile, ForceProfile::TreeTsc(..)) {
+            "tree-bidirectional-v1"
+        } else {
+            "direct-bidirectional-v1"
+        };
+        writeln!(header, "crossing_delay={rule}")?;
         let mut file = BufWriter::new(fs::File::create_new(dir.join("crossings.csv"))?);
         writeln!(file, "step,compared,inward,outward,preparation_ns,retained")?;
+        Some(file)
+    } else {
+        None
+    };
+    let mut tree_work = if delay && matches!(profile, ForceProfile::TreeTsc(..)) {
+        let mut file = BufWriter::new(fs::File::create_new(dir.join("tree_kicks.csv"))?);
+        writeln!(file, "step,exact_pair_kicks,accepted_group_kicks")?;
         Some(file)
     } else {
         None
@@ -316,6 +330,13 @@ fn run(args: &[String]) -> Result<()> {
                     let (report, samples) = if let Some(log) = &mut crossings {
                         let (work, rows, info) =
                             system.block_step_to_crossing(ceiling, eta, maximum_bin, &trace_ids)?;
+                        if let Some(out) = &mut tree_work {
+                            writeln!(
+                                out,
+                                "{steps},{},{}",
+                                info.tree_exact_kicks, info.tree_group_kicks
+                            )?;
+                        }
                         write!(
                             log,
                             "{steps},{},{},{},{},",
@@ -367,6 +388,9 @@ fn run(args: &[String]) -> Result<()> {
         )?;
     }
     index.flush()?;
+    if let Some(mut log) = tree_work {
+        log.flush()?;
+    }
     if let Some(mut log) = crossings {
         log.flush()?;
     }
