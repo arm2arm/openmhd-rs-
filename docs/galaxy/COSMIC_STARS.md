@@ -8,6 +8,18 @@ The [G3 one-cell results](../../benchmarks/g3/one-zone/README.md) and
 [nonradiative boxes](../../benchmarks/cosmology/gas-box/README.md) have separate
 validation records. Neither establishes the accuracy of this coupling.
 
+## Measure completed source runs
+
+The [formation history](../../benchmarks/cosmology/formation-history/README.md)
+reports the mass processed, prompt return, expected locked mass,
+actual stellar births and black hole accretion per year and comoving
+Mpc³. It reads birth shards from every writer layout. The
+[group catalogue](../../benchmarks/cosmology/formation-history/groups/README.md)
+uses the current positions in a synchronized MPI checkpoint. It assigns
+gas, stars and the sink to periodic dark matter groups and records
+unresolved and unassociated mass. All six early source checkpoints
+had zero groups of 64 dark particles or more.
+
 ## Rank-owned thermal source
 
 The separate [MPI control](../../benchmarks/cosmology/stellar-mpi/README.md)

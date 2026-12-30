@@ -63,6 +63,10 @@ the distinction between the two initial conditions. A resolved
 cosmological sample, a halo catalogue and a resolution study are
 still required for C3.
 
+The [group catalogue](groups/README.md) checks those endpoints.
+No dark group had more than one particle, including in the boxes
+with 65,536 stars.
+
 The [protocol](PROTOCOL.md) gives the checks. To replay from the
 repository root without launching a simulation, run
 

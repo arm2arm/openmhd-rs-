@@ -1,0 +1,394 @@
+{
+  "cases": {
+    "cold1": {
+      "a": 0.016,
+      "all_rows": {
+        "count": {
+          "bh": 0,
+          "dark": 4096,
+          "gas": 4096,
+          "stars": 0
+        },
+        "mass": {
+          "bh": 0.0,
+          "dark": 1.329056654612751e+16,
+          "gas": 2465763308403949.0,
+          "stars": 0.0
+        },
+        "stellar_fraction": 0.0,
+        "total": 1.575632985453146e+16
+      },
+      "box_mpc_h": 50.0,
+      "groups": [],
+      "h": 0.678,
+      "job": "om26-cold30da34ef01cold1-box.1",
+      "largest_dark_group": 1,
+      "ledger_error": 3.649985369368466e-15,
+      "link_mpc_h": 0.625,
+      "mass_unit": "Msun",
+      "min_dark": 64,
+      "outside": {
+        "count": {
+          "bh": 0,
+          "dark": 0,
+          "gas": 4096,
+          "stars": 0
+        },
+        "mass": {
+          "bh": 0.0,
+          "dark": 0.0,
+          "gas": 2465763308403949.0,
+          "stars": 0.0
+        },
+        "stellar_fraction": 0.0,
+        "total": 2465763308403949.0
+      },
+      "ranks": 1,
+      "retained_dark": 0,
+      "sha256": "ce559c15eb4376bf9fa8492b3d1dbe9f586f05bfbceb0ff02d8145d071b637a4",
+      "steps": 2,
+      "unresolved": {
+        "count": {
+          "bh": 0,
+          "dark": 4096,
+          "gas": 0,
+          "stars": 0
+        },
+        "mass": {
+          "bh": 0.0,
+          "dark": 1.329056654612751e+16,
+          "gas": 0.0,
+          "stars": 0.0
+        },
+        "stellar_fraction": 0.0,
+        "total": 1.329056654612751e+16
+      }
+    },
+    "cold3": {
+      "a": 0.016,
+      "all_rows": {
+        "count": {
+          "bh": 0,
+          "dark": 4096,
+          "gas": 4096,
+          "stars": 0
+        },
+        "mass": {
+          "bh": 0.0,
+          "dark": 1.329056654612751e+16,
+          "gas": 2465763308403949.0,
+          "stars": 0.0
+        },
+        "stellar_fraction": 0.0,
+        "total": 1.575632985453146e+16
+      },
+      "box_mpc_h": 50.0,
+      "groups": [],
+      "h": 0.678,
+      "job": "om26-cold30da34ef01cold3-box.1",
+      "largest_dark_group": 1,
+      "ledger_error": 3.649985369368466e-15,
+      "link_mpc_h": 0.625,
+      "mass_unit": "Msun",
+      "min_dark": 64,
+      "outside": {
+        "count": {
+          "bh": 0,
+          "dark": 0,
+          "gas": 4096,
+          "stars": 0
+        },
+        "mass": {
+          "bh": 0.0,
+          "dark": 0.0,
+          "gas": 2465763308403949.0,
+          "stars": 0.0
+        },
+        "stellar_fraction": 0.0,
+        "total": 2465763308403949.0
+      },
+      "ranks": 3,
+      "retained_dark": 0,
+      "sha256": "e91b3e9658cc4880e3bd17e84441a5cae3fc95fca935e98ed9dfae2bbe55bb1d",
+      "steps": 2,
+      "unresolved": {
+        "count": {
+          "bh": 0,
+          "dark": 4096,
+          "gas": 0,
+          "stars": 0
+        },
+        "mass": {
+          "bh": 0.0,
+          "dark": 1.329056654612751e+16,
+          "gas": 0.0,
+          "stars": 0.0
+        },
+        "stellar_fraction": 0.0,
+        "total": 1.329056654612751e+16
+      }
+    },
+    "direct8": {
+      "a": 0.010101,
+      "all_rows": {
+        "count": {
+          "bh": 1,
+          "dark": 4096,
+          "gas": 4096,
+          "stars": 8192
+        },
+        "mass": {
+          "bh": 29500235.19620898,
+          "dark": 1.3290566546127446e+16,
+          "gas": 2465442221351255.5,
+          "stars": 321057552446.5737
+        },
+        "stellar_fraction": 2.0376417313594152e-05,
+        "total": 1.5756329854531384e+16
+      },
+      "box_mpc_h": 50.0,
+      "groups": [],
+      "h": 0.678,
+      "job": "om26-wo306d7d74aedirect8-box.1",
+      "largest_dark_group": 1,
+      "ledger_error": 9.315222873467989e-15,
+      "link_mpc_h": 0.625,
+      "mass_unit": "Msun",
+      "min_dark": 64,
+      "outside": {
+        "count": {
+          "bh": 1,
+          "dark": 0,
+          "gas": 4096,
+          "stars": 8192
+        },
+        "mass": {
+          "bh": 29500235.19620898,
+          "dark": 0.0,
+          "gas": 2465442221351255.5,
+          "stars": 321057552446.5737
+        },
+        "stellar_fraction": 0.00013020615212836097,
+        "total": 2465763308403937.5
+      },
+      "ranks": 8,
+      "retained_dark": 0,
+      "sha256": "40596b9b64717c3752e2fe4b5697db9ce36d2c6861965179e67827d022ca5671",
+      "steps": 2,
+      "unresolved": {
+        "count": {
+          "bh": 0,
+          "dark": 4096,
+          "gas": 0,
+          "stars": 0
+        },
+        "mass": {
+          "bh": 0.0,
+          "dark": 1.3290566546127446e+16,
+          "gas": 0.0,
+          "stars": 0.0
+        },
+        "stellar_fraction": 0.0,
+        "total": 1.3290566546127446e+16
+      }
+    },
+    "large4": {
+      "a": 0.010101,
+      "all_rows": {
+        "count": {
+          "bh": 1,
+          "dark": 32768,
+          "gas": 32768,
+          "stars": 65536
+        },
+        "mass": {
+          "bh": 29500235.19620898,
+          "dark": 1.3290566546127446e+16,
+          "gas": 2465442221351255.5,
+          "stars": 321057552446.5742
+        },
+        "stellar_fraction": 2.0376417313594182e-05,
+        "total": 1.5756329854531384e+16
+      },
+      "box_mpc_h": 50.0,
+      "groups": [],
+      "h": 0.678,
+      "job": "om26-wo306d7d74aelarge4-box.1",
+      "largest_dark_group": 1,
+      "ledger_error": 9.754842271995616e-14,
+      "link_mpc_h": 0.3125,
+      "mass_unit": "Msun",
+      "min_dark": 64,
+      "outside": {
+        "count": {
+          "bh": 1,
+          "dark": 0,
+          "gas": 32768,
+          "stars": 65536
+        },
+        "mass": {
+          "bh": 29500235.19620898,
+          "dark": 0.0,
+          "gas": 2465442221351255.5,
+          "stars": 321057552446.5742
+        },
+        "stellar_fraction": 0.00013020615212836116,
+        "total": 2465763308403937.5
+      },
+      "ranks": 4,
+      "retained_dark": 0,
+      "sha256": "9a969ca89fc05fb33c5052fd21d45e7c08d00999a36bae4fbb2af56cd61e9210",
+      "steps": 2,
+      "unresolved": {
+        "count": {
+          "bh": 0,
+          "dark": 32768,
+          "gas": 0,
+          "stars": 0
+        },
+        "mass": {
+          "bh": 0.0,
+          "dark": 1.3290566546127446e+16,
+          "gas": 0.0,
+          "stars": 0.0
+        },
+        "stellar_fraction": 0.0,
+        "total": 1.3290566546127446e+16
+      }
+    },
+    "large8": {
+      "a": 0.010101,
+      "all_rows": {
+        "count": {
+          "bh": 1,
+          "dark": 32768,
+          "gas": 32768,
+          "stars": 65536
+        },
+        "mass": {
+          "bh": 29500235.19620898,
+          "dark": 1.3290566546127446e+16,
+          "gas": 2465442221351255.5,
+          "stars": 321057552446.5742
+        },
+        "stellar_fraction": 2.0376417313594182e-05,
+        "total": 1.5756329854531384e+16
+      },
+      "box_mpc_h": 50.0,
+      "groups": [],
+      "h": 0.678,
+      "job": "om26-wo306d7d74aelarge8-box.1",
+      "largest_dark_group": 1,
+      "ledger_error": 9.754842271995616e-14,
+      "link_mpc_h": 0.3125,
+      "mass_unit": "Msun",
+      "min_dark": 64,
+      "outside": {
+        "count": {
+          "bh": 1,
+          "dark": 0,
+          "gas": 32768,
+          "stars": 65536
+        },
+        "mass": {
+          "bh": 29500235.19620898,
+          "dark": 0.0,
+          "gas": 2465442221351255.5,
+          "stars": 321057552446.5742
+        },
+        "stellar_fraction": 0.00013020615212836116,
+        "total": 2465763308403937.5
+      },
+      "ranks": 8,
+      "retained_dark": 0,
+      "sha256": "c01e35fd6ca127693781d667a4fc859b06259ea24babc7ef9df6083b4f3ebaa8",
+      "steps": 2,
+      "unresolved": {
+        "count": {
+          "bh": 0,
+          "dark": 32768,
+          "gas": 0,
+          "stars": 0
+        },
+        "mass": {
+          "bh": 0.0,
+          "dark": 1.3290566546127446e+16,
+          "gas": 0.0,
+          "stars": 0.0
+        },
+        "stellar_fraction": 0.0,
+        "total": 1.3290566546127446e+16
+      }
+    },
+    "resume8": {
+      "a": 0.010101,
+      "all_rows": {
+        "count": {
+          "bh": 1,
+          "dark": 32768,
+          "gas": 32768,
+          "stars": 65536
+        },
+        "mass": {
+          "bh": 29500235.19620898,
+          "dark": 1.3290566546127446e+16,
+          "gas": 2465442221351255.5,
+          "stars": 321057552446.5742
+        },
+        "stellar_fraction": 2.0376417313594182e-05,
+        "total": 1.5756329854531384e+16
+      },
+      "box_mpc_h": 50.0,
+      "groups": [],
+      "h": 0.678,
+      "job": "om26-wrep306d7d74aeresume8-box.1",
+      "largest_dark_group": 1,
+      "ledger_error": 9.754842271995616e-14,
+      "link_mpc_h": 0.3125,
+      "mass_unit": "Msun",
+      "min_dark": 64,
+      "outside": {
+        "count": {
+          "bh": 1,
+          "dark": 0,
+          "gas": 32768,
+          "stars": 65536
+        },
+        "mass": {
+          "bh": 29500235.19620898,
+          "dark": 0.0,
+          "gas": 2465442221351255.5,
+          "stars": 321057552446.5742
+        },
+        "stellar_fraction": 0.00013020615212836116,
+        "total": 2465763308403937.5
+      },
+      "ranks": 8,
+      "retained_dark": 0,
+      "sha256": "5fe2aa8f246f90081963631e17ff094c32edb27ea62af07bf8d33fa44a79edf4",
+      "steps": 2,
+      "unresolved": {
+        "count": {
+          "bh": 0,
+          "dark": 32768,
+          "gas": 0,
+          "stars": 0
+        },
+        "mass": {
+          "bh": 0.0,
+          "dark": 1.3290566546127446e+16,
+          "gas": 0.0,
+          "stars": 0.0
+        },
+        "stellar_fraction": 0.0,
+        "total": 1.3290566546127446e+16
+      }
+    }
+  },
+  "controls": 7,
+  "rank_comparison": {
+    "cold3": 0.0,
+    "large8": 0.0,
+    "resume8": 0.0
+  }
+}
