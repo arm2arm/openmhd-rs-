@@ -1,0 +1,98 @@
+{
+  "binary": "303835d95b9e18cfc4cb9fa67683cc8d32628546d0486212c583f3ba51a64745",
+  "controls": {
+    "cosmology": {
+      "case0": {
+        "args": [
+          "timeout",
+          "240",
+          "./solver",
+          "--exact",
+          "block::crossing::checkpoint::repeated::same_pair_exits_without_inheriting_either_hold",
+          "--nocapture"
+        ],
+        "command_sha256": "d74a7e8b47bc9a23c0903eb1a1476dd2b5ec3952844dbd264eb0297e5a0850c3",
+        "cpu": 1,
+        "end": "Wed Dec 30 01:09:08 PM UTC 2026",
+        "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+        "inputs": {
+          "solver": "303835d95b9e18cfc4cb9fa67683cc8d32628546d0486212c583f3ba51a64745"
+        },
+        "memory": "2Gi",
+        "name": "om26-rep6678bc5f62lib-case0.1",
+        "output_sha256": "9f0ffdcebb17a7a4f3a6ca9b9b289d9910ea68d25bc4ff4e7ddc81e60d60378e",
+        "progress": "\nrunning 1 test\ntest block::crossing::checkpoint::repeated::same_pair_exits_without_inheriting_either_hold ... separations 1.050000000e-2 -> 4.499216502e-3, 4.499216502e-3 -> 1.949561165e-2\nproposed [3, 3] [2, 2] [2, 2]\nretained [(ParticleId(EntityId { namespace: 7, counter: 100 }), 2, 3), (ParticleId(EntityId { namespace: 7, counter: 103 }), 2, 3)] []\nfinal populations [0, 0, 2], kicks [0, 0, 8]\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 127 filtered out; finished in 0.03s\n\n",
+        "receipt": "Wed Dec 30 01:09:07 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n303835d95b9e18cfc4cb9fa67683cc8d32628546d0486212c583f3ba51a64745  solver\nWed Dec 30 01:09:08 PM UTC 2026\nstatus 0\n9f0ffdcebb17a7a4f3a6ca9b9b289d9910ea68d25bc4ff4e7ddc81e60d60378e  progress\n",
+        "resources": [
+          "x86_64",
+          "1",
+          "max 100000",
+          "2147483648"
+        ],
+        "start": "Wed Dec 30 01:09:07 PM UTC 2026",
+        "threads": 1
+      },
+      "case1": {
+        "args": [
+          "timeout",
+          "240",
+          "./solver",
+          "--exact",
+          "block::crossing::checkpoint::repeated::a_new_slowdown_reuses_only_the_previous_proposal",
+          "--nocapture"
+        ],
+        "command_sha256": "608bd3b7ccfb44640dfe912ca905ac19d387faacf8f4d53c37a2be5193872a2e",
+        "cpu": 1,
+        "end": "Wed Dec 30 01:09:10 PM UTC 2026",
+        "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+        "inputs": {
+          "solver": "303835d95b9e18cfc4cb9fa67683cc8d32628546d0486212c583f3ba51a64745"
+        },
+        "memory": "2Gi",
+        "name": "om26-rep6678bc5f62lib-case1.1",
+        "output_sha256": "1a5692d1c40fa25255d2c4bd6fd65fe90887e0f254dd4203e7776b8b30e9be91",
+        "progress": "\nrunning 1 test\ntest block::crossing::checkpoint::repeated::a_new_slowdown_reuses_only_the_previous_proposal ... separations 9.000000000e-3 -> 7.899434753e-2, 1.290066980e-2 -> 1.902770001e-3\nproposed [3, 2, 2] [2, 0, 1] [1, 0, 0]\nretained [(ParticleId(EntityId { namespace: 7, counter: 100 }), 2, 3)] [(ParticleId(EntityId { namespace: 7, counter: 100 }), 1, 2)]\nfinal populations [2, 0, 1], kicks [2, 0, 16]\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 127 filtered out; finished in 0.03s\n\n",
+        "receipt": "Wed Dec 30 01:09:10 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n303835d95b9e18cfc4cb9fa67683cc8d32628546d0486212c583f3ba51a64745  solver\nWed Dec 30 01:09:10 PM UTC 2026\nstatus 0\n1a5692d1c40fa25255d2c4bd6fd65fe90887e0f254dd4203e7776b8b30e9be91  progress\n",
+        "resources": [
+          "x86_64",
+          "1",
+          "max 100000",
+          "2147483648"
+        ],
+        "start": "Wed Dec 30 01:09:10 PM UTC 2026",
+        "threads": 1
+      },
+      "case2": {
+        "args": [
+          "timeout",
+          "240",
+          "./solver",
+          "--exact",
+          "block::crossing::checkpoint::repeated::a_faster_encounter_refines_immediately_after_a_hold",
+          "--nocapture"
+        ],
+        "command_sha256": "338d307aa41d8cb7a1335bfb1543ff6278d38ccaa6537403ea418f917e309bce",
+        "cpu": 1,
+        "end": "Wed Dec 30 01:09:06 PM UTC 2026",
+        "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+        "inputs": {
+          "solver": "303835d95b9e18cfc4cb9fa67683cc8d32628546d0486212c583f3ba51a64745"
+        },
+        "memory": "2Gi",
+        "name": "om26-rep6678bc5f62lib-case2.1",
+        "output_sha256": "bd2d3c97827939e54e1ff7d152e50d88003e430042fcfc6fb391848bc9bf1155",
+        "progress": "\nrunning 1 test\ntest block::crossing::checkpoint::repeated::a_faster_encounter_refines_immediately_after_a_hold ... separations 9.000000000e-3 -> 7.899450826e-2, 5.400354052e-2 -> 8.014052514e-3\nproposed [2, 1, 0] [1, 0, 0] [3, 0, 0]\nretained [(ParticleId(EntityId { namespace: 7, counter: 100 }), 1, 2)] []\nfinal populations [2, 0, 0, 1], kicks [2, 0, 0, 32]\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 127 filtered out; finished in 0.03s\n\n",
+        "receipt": "Wed Dec 30 01:09:06 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n303835d95b9e18cfc4cb9fa67683cc8d32628546d0486212c583f3ba51a64745  solver\nWed Dec 30 01:09:06 PM UTC 2026\nstatus 0\nbd2d3c97827939e54e1ff7d152e50d88003e430042fcfc6fb391848bc9bf1155  progress\n",
+        "resources": [
+          "x86_64",
+          "1",
+          "max 100000",
+          "2147483648"
+        ],
+        "start": "Wed Dec 30 01:09:06 PM UTC 2026",
+        "threads": 1
+      }
+    }
+  },
+  "source": "78bc5f627b1f3d4bd3e7189b0201f5d12a096f46"
+}
