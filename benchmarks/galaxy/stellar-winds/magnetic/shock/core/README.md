@@ -186,9 +186,7 @@ and [strong-field limit](../../DAMPING.md) still apply. The test
 covers one seed and a quasi-one-dimensional collision with changing
 transverse extent. It gives no general order of convergence.
 
-The next test should vary independent tile seeds at fixed regularity
-and follow the first two spacings of shock travel. Compare the
-entropy and F residuals on the same initial gas labels before and
-after their first crossing of the shock. Keep both the original and
-quiet starts and track the central Bz penalty before considering a
-change to initialization.
+The [first crossing study](../crossing/README.md) follows the same
+initial labels on three new tiles. It repeats the improvement in F
+and penalty in Bz, and tests whether changing heat placement during
+the first two spacings of shock travel reduces the endpoint error.

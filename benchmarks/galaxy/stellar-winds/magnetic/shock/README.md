@@ -7,6 +7,9 @@ absolute cell errors at N = 96, 144 and 192 and checks sensitivity to
 the distant field reversal. The [shock startup comparison](core/README.md)
 then tests motion and initial site offsets while separating mass
 exchange, changing cell volumes and the direct damping increment.
+The [first crossing study](crossing/README.md) repeats the comparison
+on three new meshes, follows common cell IDs and measures the effect
+of sharing magnetic heat while the shock forms.
 
 The [heating option](../HEAT.md) conserves energy in this collision.
 **Without damping, downstream pressure and magnetic field fail to converge.**
