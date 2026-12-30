@@ -2,7 +2,10 @@
 //! send each new particle once to its permanent owner. No global cell table.
 
 use super::{CellTransfers, CosmicError, SourceBudget, Star, StarConfig, StellarSources, Universe};
-use crate::gas::Gas;
+use crate::{
+    cosmic::{K08, K08Config},
+    gas::Gas,
+};
 use galaxy_types::{CellId, EntityId, ParticleId};
 use mhd_parallel::peers::{Peers, agree, alike, current, exchange_sized};
 
@@ -15,7 +18,8 @@ const MAX_COUNT: usize = 1 << 53;
 impl Universe {
     /// Enable thermal-only G3 on an initial [`Universe::divided`] box. Call
     /// collectively with the same configuration. Advance with [`Universe::step`].
-    /// The standard source driver, checkpoints, winds and K08 remain serial.
+    /// [`Universe::enable_divided_k08`] adds one sink. The ordinary checkpoint
+    /// and winds remain serial.
     ///
     /// Stars receive consecutive IDs after all gas and dark matter, in order
     /// of step then global parent ID. For P ranks the nth star (from zero)
@@ -50,6 +54,44 @@ impl Universe {
         Ok(())
     }
 
+    /// Enable one gas-funded central sink after [`Self::enable_divided_stars`].
+    /// Every peer supplies the same halo selection before the first step.
+    /// The orbit is replicated. Only rank zero contributes the sink to the
+    /// gravity solve, kinetic energy and momentum.
+    pub fn enable_divided_k08(&mut self, config: K08Config) -> Result<(), CosmicError> {
+        let _peers = current().ok_or(INCONSISTENT)?;
+        let model = K08::for_box(
+            config,
+            self.a,
+            self.gas.domain.width[0],
+            self.particles(),
+            self.gas.count(),
+        );
+        let ready = self.divided.is_some()
+            && self.steps == 0
+            && model.is_ok()
+            && self
+                .sources()
+                .is_some_and(|s| s.divided_stars == Some(0) && s.k08.is_none() && s.wind.is_none());
+        if !agree(ready)
+            || !alike(&[
+                self.a,
+                config.seed_a,
+                config.anchor as f64,
+                config.radius_kpc_h,
+            ])
+        {
+            return Err(CosmicError::Setup(
+                "divided K08 needs a common halo and initial divided G3 sources",
+            ));
+        }
+        self.sources
+            .as_mut()
+            .expect("checked divided G3 sources")
+            .k08 = Some(model?);
+        Ok(())
+    }
+
     pub(super) fn check_divided_step(&self, end: f64) -> Result<(), CosmicError> {
         let peers = current().ok_or(INCONSISTENT)?;
         let sources = self.sources().expect("enabled stellar sources");
@@ -65,13 +107,13 @@ impl Universe {
         let ready = same_partition
             && self.gas.domain.shear == Default::default()
             && self.adapts().is_ok_and(|adapts| !adapts)
-            && sources.k08.is_none()
             && sources.wind.is_none()
             && sources.divided_stars.is_some()
             && self
                 .particles()
                 .saturating_add(count)
                 .saturating_add(2 * self.gas.count())
+                .saturating_add(usize::from(sources.k08.is_some()))
                 <= MAX_COUNT;
         let clock = [
             self.a,
@@ -79,6 +121,8 @@ impl Universe {
             f64::from_bits(self.steps),
             sources.total.seconds,
             count as f64,
+            f64::from(sources.k08.is_some()),
+            f64::from(self.black_hole().is_some()),
         ];
         if !agree(ready) || !alike(&clock) {
             return Err(INCONSISTENT);

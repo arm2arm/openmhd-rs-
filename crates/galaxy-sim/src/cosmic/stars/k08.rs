@@ -3,13 +3,16 @@
 
 use super::{CosmicError, Star, StarConfig, Universe, single_process};
 use crate::{
-    gas::{ENTROPY, Gas, entropy},
+    gas::{Conserved, ENTROPY, Gas, entropy},
     holes::spline,
     vector::{Vec3, dot, norm, scale, shift, sub},
 };
 use cosmology::ComovingParticle;
 use galaxy_ism::constants::{LIGHT, PROTON, THOMSON};
+use mhd_parallel::peers::Peers;
 use std::f64::consts::PI;
+
+mod divided;
 
 const G: f64 = 6.674_30e-11;
 const EFFICIENCY: f64 = 0.1;
@@ -104,6 +107,12 @@ pub struct K08 {
     pub total: HoleBudget,
 }
 
+struct Source<'a> {
+    gas: &'a mut Gas,
+    stars: &'a [Star],
+    peers: Option<&'a dyn Peers>,
+}
+
 impl Universe {
     /// Select one central BH for the single-process G3 run. Leaving this
     /// disabled preserves the source-only evolution and checkpoint format.
@@ -144,6 +153,23 @@ impl K08 {
     /// K08 §2.3, both in units of 10¹⁰ solar masses/h.
     pub const SEED_MASS: f64 = 0.002;
     pub const HOST_MASS: f64 = 1.2;
+
+    /// Standalone source at a preselected halo. The caller supplies the
+    /// potential minimum at seeding, the orbit and the source interval.
+    /// This does not enable any sources on a [`Universe`].
+    pub fn for_box(
+        config: K08Config,
+        start: f64,
+        width: f64,
+        dark_count: usize,
+        gas_count: usize,
+    ) -> Result<Self, CosmicError> {
+        if !(start > 0.0 && width.is_finite() && width > 0.0) {
+            return Err(CosmicError::Setup("invalid K08 box or start epoch"));
+        }
+        config.validate(start, width, dark_count, gas_count)?;
+        Ok(Self::new(config))
+    }
 
     pub(in crate::cosmic) fn new(config: K08Config) -> Self {
         Self {
@@ -190,7 +216,9 @@ impl K08 {
         Ok(end.min(run.a * (dt * h).exp()))
     }
 
-    pub(super) fn advance(
+    /// One serial endpoint on an undivided box. Returns whether the gas
+    /// or sink mass changed. Gravity and clocks are maintained by the caller.
+    pub fn advance(
         &mut self,
         gas: &mut Gas,
         stars: &[Star],
@@ -199,6 +227,34 @@ impl K08 {
         seconds: f64,
         seed_site: Option<Vec3>,
     ) -> Result<bool, CosmicError> {
+        single_process()?;
+        if gas.part().is_some() || gas.len() <= NEIGHBOURS {
+            return Err(CosmicError::Setup(
+                "serial K08 needs at least 41 undivided cells",
+            ));
+        }
+        self.update(
+            Source {
+                gas,
+                stars,
+                peers: None,
+            },
+            units,
+            a,
+            seconds,
+            seed_site,
+        )
+    }
+
+    fn update(
+        &mut self,
+        source: Source<'_>,
+        units: StarConfig,
+        a: f64,
+        seconds: f64,
+        seed_site: Option<Vec3>,
+    ) -> Result<bool, CosmicError> {
+        let Source { gas, stars, peers } = source;
         self.last = HoleBudget::default();
         self.sample = K08Sample::default();
         if a < self.config.seed_a {
@@ -215,15 +271,22 @@ impl K08 {
         }
         let hole = self.hole.as_mut().unwrap();
         let r = self.config.radius(a);
-        let host: f64 = stars
+        let masses = stars
             .iter()
             .filter(|s| norm(gas.domain.nearest_image(sub(s.position, hole.position))) <= r)
-            .map(|s| s.mass)
-            .sum();
+            .map(|s| s.mass);
+        let host = match peers {
+            Some(p) => divided::host_mass(p, masses)?,
+            None => masses.sum(),
+        };
         self.sample.host_stars = host;
         let active = hole.active_since.is_some();
         if hole.mass < Self::SEED_MASS || active {
-            let kernel = Kernel::sample(gas, hole.position, a, units, &mut self.sample)?;
+            let mut kernel = match peers {
+                Some(p) => divided::nearest(p, gas, hole.position)?,
+                None => Kernel::nearest(gas, hole.position),
+            };
+            kernel.sample(gas.gamma, a, units, &mut self.sample)?;
             let desired = if active {
                 // K08 uses Bondi, without the isolated model's relative-speed term.
                 let mass = hole.mass * units.mass_kg();
@@ -238,12 +301,16 @@ impl K08 {
             } else {
                 Self::SEED_MASS - hole.mass
             };
-            self.last = kernel.transfer(gas, hole, desired, a, active)?;
+            self.last = kernel.transfer(gas.gamma, hole, desired, a, active)?;
             self.total.seeded += self.last.seeded;
             self.total.accreted += self.last.accreted;
             self.total.heat += self.last.heat;
             self.total.swallowed += self.last.swallowed;
             self.total.scaled_exchange += self.last.scaled_exchange;
+            if !self.total.values().iter().all(|v| v.is_finite()) {
+                return Err(CosmicError::BlackHole("non-finite sink budget"));
+            }
+            kernel.commit(gas);
         }
         if !active && hole.mass >= Self::SEED_MASS && host >= Self::HOST_MASS {
             hole.active_since = Some(a);
@@ -252,18 +319,35 @@ impl K08 {
     }
 }
 
+impl HoleBudget {
+    fn values(&self) -> [f64; 5] {
+        [
+            self.seeded,
+            self.accreted,
+            self.heat,
+            self.swallowed,
+            self.scaled_exchange,
+        ]
+    }
+}
+
+// Staging the 40 cells keeps both paths in the same arithmetic order. No
+// gas is written until the whole transfer is valid, including the last row.
+struct Donor {
+    name: usize,
+    square: f64,
+    volume: f64,
+    cell: Conserved,
+    share: f64,
+}
+
 struct Kernel {
-    shares: Vec<(usize, f64)>,
+    radius: f64,
+    donors: Vec<Donor>,
 }
 
 impl Kernel {
-    fn sample(
-        gas: &Gas,
-        x: Vec3,
-        a: f64,
-        units: StarConfig,
-        sample: &mut K08Sample,
-    ) -> Result<Self, CosmicError> {
+    fn nearest(gas: &Gas, x: Vec3) -> Self {
         // One nearest periodic image per physical cell, including small boxes.
         let mut distances: Vec<_> = (0..gas.len())
             .map(|i| {
@@ -275,21 +359,38 @@ impl Kernel {
         let (near, edge, _) = distances.select_nth_unstable_by(NEIGHBOURS, order);
         near.sort_unstable_by(order);
         let radius = edge.0.sqrt().next_up();
+        let donors = near
+            .iter()
+            .map(|&(square, name)| Donor {
+                name,
+                square,
+                volume: gas.mesh.shapes[name].volume,
+                cell: gas.cells[name],
+                share: 0.0,
+            })
+            .collect();
+        Self { radius, donors }
+    }
+
+    fn sample(
+        &mut self,
+        gamma: f64,
+        a: f64,
+        units: StarConfig,
+        sample: &mut K08Sample,
+    ) -> Result<(), CosmicError> {
         let (mut mass, mut volume, mut heat) = (0.0, 0.0, 0.0);
-        let mut shares = Vec::with_capacity(NEIGHBOURS);
-        for &(square, i) in near.iter() {
-            let weight = spline(square.sqrt() / radius);
-            let cell = &gas.cells[i];
-            let m = cell.mass * weight;
-            mass += m;
-            volume += gas.mesh.shapes[i].volume * weight;
-            heat += cell.thermal() * weight;
-            shares.push((i, m));
+        for donor in &mut self.donors {
+            let weight = spline(donor.square.sqrt() / self.radius);
+            donor.share = donor.cell.mass * weight;
+            mass += donor.share;
+            volume += donor.volume * weight;
+            heat += donor.cell.thermal() * weight;
         }
-        sample.radius_kpc_h = radius * a * 1000.0;
+        sample.radius_kpc_h = self.radius * a * 1000.0;
         sample.density_kg_m3 = mass / volume * units.mass_kg() / (a * units.length_m()).powi(3);
         // Use the *printed* K08 §2.3 c_s² = P/(γρ), not γP/ρ.
-        sample.sound_m_s = ((gas.gamma - 1.0) * heat / (gas.gamma * mass)).sqrt() * 1000.0 / a;
+        sample.sound_m_s = ((gamma - 1.0) * heat / (gamma * mass)).sqrt() * 1000.0 / a;
         if ![
             mass,
             volume,
@@ -303,15 +404,28 @@ impl Kernel {
         {
             return Err(CosmicError::BlackHole("invalid gas kernel"));
         }
-        for (_, m) in &mut shares {
-            *m /= mass;
+        for donor in &mut self.donors {
+            donor.share /= mass;
         }
-        Ok(Self { shares })
+        Ok(())
+    }
+
+    fn commit(self, gas: &mut Gas) {
+        for donor in self.donors {
+            // An owner and any local copy install the same final state.
+            let index = match gas.part() {
+                Some(part) => part.place(donor.name),
+                None => Some(donor.name),
+            };
+            if let Some(i) = index {
+                gas.cells[i] = donor.cell;
+            }
+        }
     }
 
     fn transfer(
-        self,
-        gas: &mut Gas,
+        &mut self,
+        gamma: f64,
         hole: &mut BlackHole,
         desired: f64,
         a: f64,
@@ -320,8 +434,8 @@ impl Kernel {
         // Mesh adaptation of K08's whole-particle draw: transfer the conditional
         // mean with one common reduction so no cell gives up more than half.
         let mut take = desired;
-        for &(i, share) in &self.shares {
-            take = take.min(0.5 * gas.cells[i].mass / share);
+        for donor in &self.donors {
+            take = take.min(0.5 * donor.cell.mass / donor.share);
         }
         if !(take.is_finite() && take > 0.0 && desired.is_finite()) {
             return Err(CosmicError::BlackHole("invalid requested gas mass"));
@@ -337,16 +451,16 @@ impl Kernel {
         };
         let mut momentum = scale(hole.mass, hole.velocity);
         let mut swallowed = 0.0;
-        for &(i, share) in &self.shares {
-            let q = &gas.cells[i];
-            momentum = shift(momentum, take * share, q.velocity());
+        for donor in &self.donors {
+            momentum = shift(momentum, take * donor.share, donor.cell.velocity());
         }
         let velocity = scale(1.0 / mass, momentum);
         // Positive, boost-invariant form of the kinetic energy lost to mixing.
         let relative = sub(hole.velocity, velocity);
         swallowed += 0.5 * hole.mass * dot(relative, relative);
-        for (i, share) in self.shares {
-            let q = &mut gas.cells[i];
+        for donor in &mut self.donors {
+            let q = &mut donor.cell;
+            let share = donor.share;
             let dm = take * share;
             let fraction = dm / q.mass;
             let relative = sub(q.velocity(), velocity);
@@ -358,7 +472,7 @@ impl Kernel {
             q.tracers[0] *= 1.0 - fraction;
             q.tracers[1] *= 1.0 - fraction;
             // Deferred gravity work stays in the gas.
-            q.tracers[ENTROPY] = entropy(q.thermal(), q.mass, gas.mesh.shapes[i].volume, gas.gamma);
+            q.tracers[ENTROPY] = entropy(q.thermal(), q.mass, donor.volume, gamma);
             if !(q.mass > q.tracers[1]
                 && q.tracers[1] >= 0.0
                 && q.thermal() > 0.0
@@ -367,7 +481,12 @@ impl Kernel {
                 return Err(CosmicError::BlackHole("invalid post-accretion cell"));
             }
         }
-        if !velocity.iter().all(|v| v.is_finite()) || !swallowed.is_finite() || !heat.is_finite() {
+        if !velocity.iter().all(|v| v.is_finite())
+            || !hole.metals.is_finite()
+            || !mass.is_finite()
+            || !swallowed.is_finite()
+            || !heat.is_finite()
+        {
             return Err(CosmicError::BlackHole("non-finite sink transfer"));
         }
         hole.mass = mass;
@@ -631,5 +750,69 @@ mod tests {
             }
             previous = Some(error);
         }
+    }
+
+    #[test]
+    fn divided_empty_owners_match_serial_including_cap() {
+        use mhd_parallel::peers::local;
+        let initial = uniform(1000.0, 3.0);
+        let mut serial = uniform(1000.0, 3.0);
+        let mut expected = active(3.0);
+        let intervals = [1e13, 1e44];
+        for seconds in intervals {
+            assert!(
+                expected
+                    .advance(&mut serial, &[], UNITS, A, seconds, None)
+                    .unwrap()
+            );
+        }
+        for size in [1, 3, 5] {
+            let outcomes = local::run(size, |_| {
+                let mut gas = initial.divide().unwrap();
+                let mut sink = active(3.0);
+                for seconds in intervals {
+                    assert!(
+                        sink.advance_divided(&mut gas, &[], UNITS, A, seconds, None)
+                            .unwrap()
+                    );
+                }
+                (sink, gas)
+            });
+            assert_eq!(
+                outcomes.iter().filter(|(_, g)| g.own().is_empty()).count(),
+                size - 1
+            );
+            for (sink, gas) in outcomes {
+                assert_eq!(sink, expected);
+                for (i, q) in gas.cells.iter().enumerate() {
+                    assert_eq!(*q, serial.cells[gas.name(i)]);
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn divided_rejection_is_collective_and_atomic() {
+        use mhd_parallel::peers::local;
+        let initial = uniform(1000.0, 0.0);
+        let results = local::run(3, |rank| {
+            let mut gas = initial.divide().unwrap();
+            let mut sink = active(0.0);
+            let before = sink.clone();
+            let cells = gas.cells.clone();
+            let different =
+                sink.advance_divided(&mut gas, &[], UNITS, A + 0.01 * rank as f64, 1e13, None);
+            let rejected = different.is_err() && gas.cells == cells && sink == before;
+            if let Some(i) = gas.own().next() {
+                gas.cells[i].tracers[1] = 2.0 * gas.cells[i].mass;
+            }
+            let cells = gas.cells.clone();
+            let invalid = sink.advance_divided(&mut gas, &[], UNITS, A, 1e13, None);
+            let rejected = rejected && invalid.is_err() && gas.cells == cells && sink == before;
+            // The serial API must not silently take a distributed path.
+            let denied = sink.advance(&mut gas, &[], UNITS, A, 1e13, None);
+            rejected && denied.is_err() && gas.cells == cells && sink == before
+        });
+        assert!(results.into_iter().all(|ok| ok));
     }
 }
