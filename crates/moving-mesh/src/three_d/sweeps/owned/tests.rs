@@ -123,3 +123,19 @@ fn reject_invalid_cut_before_product_and_replay() {
         }
     }
 }
+
+#[test]
+fn refuse_a_full_vector_even_on_one_rank_of_an_uneven_cut() {
+    let errors = peers::local::run(2, |rank| {
+        let (cells, faces) = case(rank, &[0, 1, 7]);
+        let team = Team::new(peers::current().unwrap());
+        solve(&team, &cells, &faces).err()
+    });
+    assert_eq!(
+        errors,
+        [
+            Some(SweepError3::ExchangeCatalog),
+            Some(SweepError3::ExchangeCatalog)
+        ]
+    );
+}

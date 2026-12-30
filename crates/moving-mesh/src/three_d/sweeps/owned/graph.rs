@@ -156,30 +156,7 @@ impl<'a> Graph<'a> {
             diagonal: vec![0.; n],
             norm: 0.,
         };
-        // Propagate the anchor flag over the same links used for products.
-        let mut reached = vec![0.; n];
-        if let Some(i) = anchor {
-            reached[i] = 1.;
-        }
-        loop {
-            let halo = graph.halo(&reached)?;
-            let mut changed = false;
-            for (i, known) in reached.iter_mut().enumerate() {
-                if *known == 0. && graph.row(i).iter().any(|e| halo[e.column] != 0.) {
-                    *known = 1.;
-                    changed = true;
-                }
-            }
-            let [missing, progress] = team
-                .layout
-                .maxima([f64::from(reached.contains(&0.)), f64::from(changed)]);
-            if missing == 0. {
-                break;
-            }
-            if progress == 0. {
-                return Err(SweepError3::SingularGraph);
-            }
-        }
+        graph.check_connected()?;
         let ground = if rank == dir.ranges[0].2 {
             anchor
         } else {
@@ -214,6 +191,51 @@ impl<'a> Graph<'a> {
 
     fn row(&self, i: usize) -> &[Entry] {
         &self.entries[self.ends[i]..self.ends[i + 1]]
+    }
+
+    // Flood each local component before crossing a rank boundary. This
+    // also checks connectivity on a stationary step with zero RHS.
+    fn check_connected(&self) -> Result<()> {
+        let n = self.diagonal.len();
+        let mut reached = vec![0.; n];
+        let mut pending = Vec::new();
+        if let Some(i) = self.anchor {
+            reached[i] = 1.;
+            pending.push(i);
+        }
+        loop {
+            let changed = !pending.is_empty();
+            while let Some(i) = pending.pop() {
+                for e in self.row(i) {
+                    if e.column < n && reached[e.column] == 0. {
+                        reached[e.column] = 1.;
+                        pending.push(e.column);
+                    }
+                }
+            }
+            let [missing, progress] = self
+                .team
+                .layout
+                .maxima([f64::from(reached.contains(&0.)), f64::from(changed)]);
+            if missing == 0. {
+                return Ok(());
+            }
+            if progress == 0. {
+                return Err(SweepError3::SingularGraph);
+            }
+            let halo = self.halo(&reached)?;
+            for (i, known) in reached.iter_mut().enumerate() {
+                if *known == 0.
+                    && self
+                        .row(i)
+                        .iter()
+                        .any(|e| e.column >= n && halo[e.column] != 0.)
+                {
+                    *known = 1.;
+                    pending.push(i);
+                }
+            }
+        }
     }
 
     pub(super) fn stats(&self) -> SweepStats3 {

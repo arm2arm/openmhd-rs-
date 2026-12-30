@@ -918,7 +918,7 @@ impl SharedSweeps3 {
             if modes == [1., 1.] {
                 return Err(SweepError3::Distribution("inconsistent sweep modes".into()));
             }
-            if enabled {
+            if enabled && peers.size() > 1 {
                 return owned::near::balance(
                     peers.clone(),
                     own.clone(),
@@ -932,6 +932,7 @@ impl SharedSweeps3 {
         let reason = match &own {
             None if mode == SolveMode::Owned => "sweep.fallback.full_geometry",
             None => "sweep.global.full_geometry",
+            Some(_) if mode == SolveMode::Owned => "sweep.fallback.single_rank",
             Some(_) if condition => "sweep.global.condition_reference",
             Some(_) => "sweep.global.near_reference",
         };

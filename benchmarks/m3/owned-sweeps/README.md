@@ -68,6 +68,7 @@ solve cannot erase a global path.
 | Peak suffix | Meaning |
 | --- | --- |
 | global.full_geometry, fallback.full_geometry | Both endpoints complete, respectively without and with the opt-in request |
+| fallback.single_rank | Near faces requested with no remote peer |
 | global.near_reference, global.condition_reference | Legacy near path selected by default or by the reference API |
 | global.shared_rows | Finished rows shared, Fourier solve repeated |
 | fallback.no_lattice, fallback.no_average | Unsupported cell count or unusable averaged Fourier operator |
