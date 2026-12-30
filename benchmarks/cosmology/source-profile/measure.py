@@ -20,6 +20,22 @@ def controls():
              "three_peers_count_remote_words_once_per_recipient",
              "rejected_message_and_unwinding_restore_scope"]
     require(len(runs) == len(tests), "control count")
+    others = json.loads((RECORDS / "parallel.json").read_bytes())
+    name = "prs30dc2f5c04list-inventory"
+    inventory = others.pop(name)
+    listing = verify_receipt(inventory, "dc2f5c04a", "om26-" + name + ".1",
+                             ["timeout", "420", "./solver", "--list"], 1, "3Gi")
+    available = set(re.findall(r"^([\w:]+): test$", listing, flags=re.MULTILINE))
+    require(len(available) == 34 and len(others) == 31, "parallel inventory")
+    for k, r in {**runs, **others}.items():
+        require(r["inputs"]["solver"] == inventory["inputs"]["solver"], "test binary")
+        test = r["args"][-2]
+        require(test in available, "duplicate or unknown control")
+        available.remove(test)
+        out = verify_receipt(r, "dc2f5c04a", "om26-" + k + ".1",
+                             ["timeout", "420", "./solver", "--exact", test, "--nocapture"], 1, "3Gi")
+        require(test in out and "test result: ok. 1 passed; 0 failed" in out, "parallel test")
+    require(not available, "missing library tests")
     for i, t in enumerate(tests):
         k = f"pr30dc2f5c04-c{i}"
         name = "peers::profile::tests::" + t
@@ -28,13 +44,21 @@ def controls():
         require(f"test {name} ... " in text and "test result: ok. 1 passed; 0 failed" in text, k)
 
 
-def files(key, r):
+def files(key, r, *, folder=RECORDS, source="2e17f6fb4", group="rp302e17f6fb", threads=1,
+          counted=False):
     ranks = int(key[-1])
-    text = verify_receipt(r, "2e17f6fb4", f"om26-rp302e17f6fb{key}-box.1",
-                          ["timeout", "900", "python3", "-B", "sample.py", key], ranks, "8Gi")
-    require("COMMAND " + json.dumps(sample.command(key)) in text, "unexpected solver arguments")
+    text = verify_receipt(r, source, f"om26-{group}{key}-box.1",
+                          ["timeout", "900", "python3", "-B", "sample.py", key],
+                          ranks * threads, "8Gi", threads=threads)
+    launcher = (HERE / "sample.py").read_bytes()
+    command = sample.command(key)
+    if counted:
+        require(launcher.count(b'"--mpi-profile"') == 1, "profile switch")
+        launcher = launcher.replace(b'"--mpi-profile"', b'"--mpi-profile-counted"')
+        command[command.index("--mpi-profile")] = "--mpi-profile-counted"
+    require("COMMAND " + json.dumps(command) in text, "unexpected solver arguments")
     require(text.splitlines()[-1] == "verified " + key, "incomplete run")
-    require(r["inputs"]["sample.py"] == sha((HERE / "sample.py").read_bytes()) and
+    require(r["inputs"]["sample.py"] == sha(launcher) and
             r["inputs"]["case.py"] == sha((PREVIOUS / "case.py").read_bytes()), "launcher")
     pids = re.findall(rf"SOURCE rank=(\d+) size={ranks} pid=(\d+)", text)
     require(sorted(int(i) for i, _ in pids) == list(range(ranks)) and
@@ -42,7 +66,7 @@ def files(key, r):
     if key == "resume3":
         seed = sha((PREVIOUS / "evidence/seed2.xz").read_bytes())
         require(r["inputs"]["previous.xz"] == seed and f"INPUT {seed}" in text, "seed checkpoint")
-    archive = (RECORDS / (key + ".xz")).read_bytes()
+    archive = (folder / (key + ".xz")).read_bytes()
     require(f"OUTPUT {sha(archive)} {len(archive)}" in text, "archive")
     digests = json.loads(next(s[6:] for s in text.splitlines() if s.startswith("FILES ")))
     require(digests["a-0.010101.bin"] == digests["restart.bin"], "snapshot")

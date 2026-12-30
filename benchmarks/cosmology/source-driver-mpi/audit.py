@@ -18,10 +18,10 @@ def sha(data):
     return sha256(data).hexdigest()
 
 
-def verify_receipt(entry, prefix, name, args, cpu, memory):
+def verify_receipt(entry, prefix, name, args, cpu, memory, *, threads=1):
     lines = entry["receipt"].splitlines()
     require(entry["source"].startswith(prefix) and entry["name"] == name, "workflow")
-    require((entry["cpu"], entry["threads"], entry["memory"]) == (cpu, 1, memory), "resources")
+    require((entry["cpu"], entry["threads"], entry["memory"]) == (cpu, threads, memory), "resources")
     require(entry["args"] == args, name + " command")
     for path, digest in entry["inputs"].items():
         require(digest + "  " + path in lines, path + " input")
