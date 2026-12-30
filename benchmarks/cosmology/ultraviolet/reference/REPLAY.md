@@ -128,3 +128,15 @@ workflow stage that output as `report.json`, together with
 and retain `history.csv` and `history.png`. The figure receipt
 records the Matplotlib version. A different rendering library
 can change the PNG without changing the observation table.
+
+## Locate the maxima
+
+After the comparison, a separate diagnostic used the same
+one-CPU workflow settings and inputs `runs.json`, `report.json`,
+`epochs.py`, `compare.py` and `reference.py`. Run
+`python3 -B epochs.py` on the worker. Compare the output
+[epochs.json](epochs.json) against the [receipt](epochs-receipt.json).
+This step retains the original integrated losses, initial
+normalization and state history across the switch. It checks
+that taking the larger of the two interval maxima exactly
+recovers each whole-history maximum. No new threshold applies.

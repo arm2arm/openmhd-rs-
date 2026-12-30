@@ -1,0 +1,35 @@
+{
+  "source": "debdc82f109720bce264b2fbd5089d1081c16e90",
+  "job": {
+    "name": "om26-uvr798447dc4e28d22udebdc-epochs.1",
+    "args": [
+      "timeout",
+      "900",
+      "python3",
+      "-B",
+      "epochs.py"
+    ],
+    "threads": 1,
+    "cpu": 1,
+    "memory": "3Gi",
+    "inputs": {
+      "report.json": "38877629c883053ec07c85e03cfb32c42e4f87b1e00c7511eefe84b63dc623c9",
+      "runs.json": "8bc320ff26c98b31e40ba0ead6ce6eea928f3e62730cd91ec9181e9dbdea9768",
+      "epochs.py": "478e600cf3e0f3a8f5ba070d6dea81ce14281cbedf5e06b81651162e4c418277",
+      "compare.py": "cb01fb4df572c5f66bdf53e7f1acafdf9048201c376e38b92284ebd6f932fe66",
+      "reference.py": "00592d15735b2eba97955288fb134418d3a81d952784970495b3675e27ea965f"
+    },
+    "command_sha256": "53458e3e1d36e52cf005613402c2fc321773e14acf1d83c446965af652643a64",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "output_sha256": "cc24b9dc2829bc0347b8de2dbe0bffa887b48abbd743417221966d5a269b1972",
+    "start": "Wed Dec 30 04:22:19 PM UTC 2026",
+    "end": "Wed Dec 30 04:22:19 PM UTC 2026",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "3221225472"
+    ],
+    "receipt": "Wed Dec 30 04:22:19 PM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\n38877629c883053ec07c85e03cfb32c42e4f87b1e00c7511eefe84b63dc623c9  report.json\n8bc320ff26c98b31e40ba0ead6ce6eea928f3e62730cd91ec9181e9dbdea9768  runs.json\n478e600cf3e0f3a8f5ba070d6dea81ce14281cbedf5e06b81651162e4c418277  epochs.py\ncb01fb4df572c5f66bdf53e7f1acafdf9048201c376e38b92284ebd6f932fe66  compare.py\n00592d15735b2eba97955288fb134418d3a81d952784970495b3675e27ea965f  reference.py\nWed Dec 30 04:22:19 PM UTC 2026\nstatus 0\ncc24b9dc2829bc0347b8de2dbe0bffa887b48abbd743417221966d5a269b1972  progress\n"
+  }
+}
