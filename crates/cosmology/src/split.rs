@@ -198,6 +198,10 @@ impl ShortRange {
         force
     }
 
+    pub(crate) fn positions(&self) -> &[Vec3] {
+        &self.positions
+    }
+
     /// Minimum-image comparison, also valid beyond the force cutoff.
     pub(crate) fn closer_than(&self, i: usize, j: usize, radius: f64) -> bool {
         self.positions[i]

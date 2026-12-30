@@ -1,4 +1,6 @@
 //! Optional one-interval delay at crossings of the comoving softening.
+mod checkpoint;
+
 use super::{ComovingSystem, Error, ParticleId, ShortRange};
 use std::sync::Arc;
 use std::time::{Duration, Instant};
