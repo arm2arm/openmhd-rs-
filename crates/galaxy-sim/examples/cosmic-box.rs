@@ -12,6 +12,11 @@
 //! lighter ones are joined to their neighbours, heavier ones split. It needs a single
 //! process, and `history.tsv` then ends with the number of cells.
 //!
+//! Append `--dark-blocks ETA MAX_BIN` to `gas`, `gas-angled`, `gas-collapsing` or
+//! `gas-flow` to subcycle short-range dark gravity. The outer step still
+//! satisfies the gas and total-gravity limits. The clock joins the motion in
+//! `motion.txt` and must match on restart. See [`Universe::step_dark_blocks`].
+//!
 //! `cosmic-box stars-zero-uv START.csv GROUP END HOURS FOLDER H TARGET SEED [--k08-bh SEED_A DARK_INDEX RADIUS_KPC_H] [--wind-fraction F --wind-loading ETA]`
 //!
 //! For a small manufactured source fixture, replace `START.csv GROUP` with
@@ -578,7 +583,7 @@ fn main() -> Result<()> {
 }
 
 pub fn run(args: &[String]) -> Result<()> {
-    const USAGE: &str = "expected {gas|gas-collapsing|gas-refined|gas-flow|dark} START.csv GROUP END HOURS FOLDER or stars-zero-uv {START.csv GROUP|--dense SIDE} END HOURS FOLDER H TARGET SEED [--k08-bh SEED_A DARK_INDEX RADIUS_KPC_H] [--wind-fraction F --wind-loading ETA]";
+    const USAGE: &str = "expected {gas|gas-collapsing|gas-refined|gas-flow|dark} START.csv GROUP END HOURS FOLDER [--dark-blocks ETA MAX_BIN] or stars-zero-uv {START.csv GROUP|--dense SIDE} END HOURS FOLDER H TARGET SEED [--k08-bh SEED_A DARK_INDEX RADIUS_KPC_H] [--wind-fraction F --wind-loading ETA]";
     let [kind, input, group, end, hours, folder, extra @ ..] = args else {
         return Err(USAGE.into());
     };
@@ -587,8 +592,21 @@ pub fn run(args: &[String]) -> Result<()> {
         kind => kind,
     };
     let mut k08 = None;
+    let mut dark_blocks = None;
     let stars = match (kind, extra) {
         ("gas-angled" | "gas-collapsing" | "gas-refined" | "gas-flow" | "dark", []) => None,
+        ("gas-angled" | "gas-collapsing" | "gas-flow", [flag, eta, maximum])
+            if flag == "--dark-blocks" =>
+        {
+            let (eta, maximum) = (eta.parse::<f64>()?, maximum.parse::<u8>()?);
+            if !(eta > 0. && eta.is_finite() && maximum <= 16) {
+                return Err(
+                    "dark blocks require a finite positive ETA and MAX_BIN in 0..=16".into(),
+                );
+            }
+            dark_blocks = Some((eta, maximum));
+            None
+        }
         ("stars-zero-uv", [h, target, seed, flags @ ..]) => {
             let mut flags = flags.to_vec();
             if let Some(i) = flags.iter().position(|f| f == "--k08-bh") {
@@ -653,7 +671,9 @@ pub fn run(args: &[String]) -> Result<()> {
     let background = FlatLambdaCdm::new(100.0, MATTER, GRAVITY)?;
     let resumed = restart.exists();
     if kind.starts_with("gas") {
-        keep_motion(folder, kind, resumed)?;
+        let word =
+            dark_blocks.map(|(eta, maximum)| format!("{kind} dark-blocks-v1 {eta} {maximum}"));
+        keep_motion(folder, word.as_deref().unwrap_or(kind), resumed)?;
     }
     let mut universe = if let Some(config) = stars {
         if resumed {
@@ -766,7 +786,21 @@ pub fn run(args: &[String]) -> Result<()> {
         let epoch = epoch.min(end);
         while universe.a < epoch {
             let begun = Instant::now();
-            universe.step(epoch)?;
+            if let Some((eta, maximum)) = dark_blocks {
+                let report = universe.step_dark_blocks(epoch, eta, maximum)?;
+                if writes() {
+                    println!(
+                        "dark-blocks step={} a={} bins={:?} kicks={:?} drifts={}",
+                        universe.steps,
+                        universe.a,
+                        report.particles_per_bin,
+                        report.pair_kicks_per_bin,
+                        report.finest_intervals
+                    );
+                }
+            } else {
+                universe.step(epoch)?;
+            }
             // Matter moves away from its neighbours in memory. The rule depends on the
             // state alone, so that restarts and the number of processes do not matter.
             if let Some(history) = &mut sources {
