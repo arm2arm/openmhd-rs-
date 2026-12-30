@@ -73,9 +73,10 @@ def stage(destination, phase, command, image, archives=ROWS, records=HERE/"rows"
         upload(HERE/"controls.py")
         outputs.append("frames.json.gz")
     elif phase == "decision":
-        upload(HERE/"jobs.py")
         for case in CASES:
             upload(records/(case+".json"))
+            if case.startswith("collision-"):
+                upload(records/(case+".frames.json.gz"))
         for step in ("controls", "cases"):
             upload(records/(step+".json"))
     steps += ["(date -u; uname -m; nproc; cat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max; "

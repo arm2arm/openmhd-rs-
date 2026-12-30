@@ -1,0 +1,209 @@
+{
+  "audit": {
+    "audit_error": {
+      "entropy": 5.551115123125783e-17,
+      "heat": 1.985038652549398e-16,
+      "internal": 8.881784197001252e-16,
+      "kinetic": 2.220446049250313e-16,
+      "max_drift": 0.0,
+      "max_impulse": 2.8715094538278585e-16,
+      "max_ratio_error": 6.319163942114514e-15,
+      "max_work": 1.4284702435675423e-16,
+      "min_pressure": 0.0,
+      "min_ratio": 4.440892098500626e-16,
+      "min_width": 0.0,
+      "momentum": 2.1639320110095062e-16
+    },
+    "dt": 0.0001220703125,
+    "final": {
+      "energy": 1.5064453125000135,
+      "entropy": 0.08989229629138883,
+      "internal": 1.3033175811206972,
+      "kinetic": 0.20312773137931625,
+      "max_density": 2.389226617965043,
+      "max_k": 0.7266800834872329,
+      "max_pressure": 2.8865421185398996,
+      "max_width": 0.061059383288040614,
+      "min_density": 0.2558984247562878,
+      "min_k": 0.6,
+      "min_pressure": 0.06188669228897124,
+      "min_width": 0.006539773114242364,
+      "momentum": -1.969504068296754e-16,
+      "reflection": 6.359357485052897e-13
+    },
+    "frames": 66,
+    "initial": {
+      "energy": 1.5064453125,
+      "entropy": 0.0,
+      "internal": 0.8999999999999999,
+      "kinetic": 0.6064453125,
+      "max_density": 1.0,
+      "max_k": 0.6,
+      "max_pressure": 0.6,
+      "max_width": 0.015625,
+      "min_density": 1.0,
+      "min_k": 0.6,
+      "min_pressure": 0.6,
+      "min_width": 0.015625,
+      "momentum": 0.0,
+      "reflection": 0.0
+    },
+    "minimum": {
+      "min_pressure": 0.06188669228897124,
+      "min_ratio": 0.9999999999999992,
+      "min_width": 0.006430154751716655
+    },
+    "n": 64,
+    "paired": {
+      "entropy_error": 1.3934708421869946e-16,
+      "excess_internal": 0.0035926920986776804,
+      "heat": 0.0035841993889498677,
+      "max_drift": 5.551115123125783e-17,
+      "max_impulse": 3.315761294003794e-16,
+      "max_ratio_error": 6.763253151964577e-15,
+      "max_work": 1.4631647130870784e-16,
+      "min_ratio": 0.9999999999999998,
+      "predicted_entropy_change": 0.0030358421223991767
+    },
+    "pairs": 33,
+    "passed": true,
+    "peak": {
+      "abs_energy_drift": 1.4210854715202004e-14,
+      "abs_momentum": 4.779163176316104e-16,
+      "delta": 4.972688927296076e-13,
+      "iterations": 10,
+      "max_drift": 5.551115123125783e-17,
+      "max_impulse": 2.5053201700708794e-16,
+      "max_ratio_error": 8.881784197001252e-16,
+      "max_work": 7.093975896497778e-18,
+      "reflection": 1.3988810110276972e-12
+    },
+    "rate": 16,
+    "signed": {
+      "cumulative_heat": 0.10956653341334335,
+      "energy_change": 1.354472090042691e-14,
+      "entropy_change": 0.08989229629138883,
+      "internal_change": 0.40331758112069727,
+      "kinetic_change": -0.4033175811206837,
+      "momentum_change": -1.969504068296754e-16
+    },
+    "steps": 1024
+  },
+  "digest": "b0b8a94d02ee9e8ebdc8334d9b19927feed55787a2978637e34173d4c5c2ecfe",
+  "sides": {
+    "minus": {
+      "away": {
+        "absolute_heat_change": 4.8100562002518474e-05,
+        "changed": 17,
+        "count": 608,
+        "parent": 0.003967319359259428,
+        "peak_abs_pressure_change": 0.21996589856300963,
+        "reasons": {
+          "corrected": 17,
+          "inner boundary": 30,
+          "pressure": 547,
+          "reversible": 14
+        },
+        "signed_heat_change": -2.5128078025825347e-05,
+        "split": 0.003942191281233603
+      },
+      "closure": 4.440892098500626e-16,
+      "end": {
+        "inner boundary": 32,
+        "pressure": 543,
+        "split": 65
+      },
+      "profile": {
+        "parent": {
+          "density": 0.4267317687842303,
+          "heat": 0.29697021153676173,
+          "pressure": 0.6940072102274272,
+          "velocity": 0.3490402428752688
+        },
+        "split": {
+          "density": 0.2910569177505641,
+          "heat": 0.25574585959170937,
+          "pressure": 0.48780820336020314,
+          "velocity": 0.3022411468290036
+        }
+      },
+      "residual": 6.884683795282953e-18,
+      "transition": {
+        "absolute_heat_change": 0.00020464531861922916,
+        "changed": 15,
+        "count": 32,
+        "parent": 0.0028584540750572415,
+        "peak_abs_pressure_change": 0.17097545241396817,
+        "reasons": {
+          "corrected": 15,
+          "inner boundary": 2,
+          "reversible": 15
+        },
+        "signed_heat_change": -0.00020464531861922916,
+        "split": 0.003063099393676471
+      },
+      "work": {
+        "parent": 0.00682577343431667,
+        "split": 0.007005290674910073
+      }
+    },
+    "plus": {
+      "away": {
+        "absolute_heat_change": 4.810056200250078e-05,
+        "changed": 17,
+        "count": 608,
+        "parent": 0.003967319359267878,
+        "peak_abs_pressure_change": 0.21996589856296833,
+        "reasons": {
+          "corrected": 17,
+          "inner boundary": 30,
+          "pressure": 547,
+          "reversible": 14
+        },
+        "signed_heat_change": -2.5128078025725354e-05,
+        "split": 0.003942191281242152
+      },
+      "closure": 4.440892098500626e-16,
+      "end": {
+        "inner boundary": 32,
+        "pressure": 543,
+        "split": 65
+      },
+      "profile": {
+        "parent": {
+          "density": 0.42673176878438307,
+          "heat": 0.29697021153681313,
+          "pressure": 0.6940072102277111,
+          "velocity": 0.3490402428753177
+        },
+        "split": {
+          "density": 0.29105691775070436,
+          "heat": 0.25574585959175766,
+          "pressure": 0.4878082033604781,
+          "velocity": 0.30224114682904996
+        }
+      },
+      "residual": 1.962998855261841e-17,
+      "transition": {
+        "absolute_heat_change": 0.00020464531861913278,
+        "changed": 15,
+        "count": 32,
+        "parent": 0.0028584540750569744,
+        "peak_abs_pressure_change": 0.1709754524139302,
+        "reasons": {
+          "corrected": 15,
+          "inner boundary": 2,
+          "reversible": 15
+        },
+        "signed_heat_change": -0.00020464531861913278,
+        "split": 0.003063099393676107
+      },
+      "work": {
+        "parent": 0.006825773434324852,
+        "split": 0.00700529067491826
+      }
+    }
+  },
+  "source": "om26-svc29r-collision-64-16.1",
+  "tag": "collision-64-16"
+}

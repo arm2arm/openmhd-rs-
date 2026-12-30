@@ -1,0 +1,73 @@
+{
+  "cpu": 1,
+  "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+  "launcher_revision": "b2fe8651cfa6f4563453bd8b871cd50f5e6baca1",
+  "memory": "2Gi",
+  "runs": {
+    "fallback": {
+      "args": [
+        "python3",
+        "-B",
+        "controls.py",
+        "fallback"
+      ],
+      "command_sha256": "fee8b1c54b0e3cab2313c2c563035c49192f0b88cd4b37447ff3eab347edb4ef",
+      "ended": "2026-12-30T16:25:02",
+      "name": "om26-pcs-b2fe8651-fallback.1",
+      "output_sha256": "1881be2f21b0084d584b9e964b699e11a4067910bb9cdb9208714dff1aba4a62",
+      "outputs": {},
+      "progress": "PASS fallback\n",
+      "receipt": "Wed Dec 30 04:24:56 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\nPython 3.11.6\nfee8b1c54b0e3cab2313c2c563035c49192f0b88cd4b37447ff3eab347edb4ef  execute.sh\nWed Dec 30 04:24:56 PM UTC 2026\nstatus 0\n1881be2f21b0084d584b9e964b699e11a4067910bb9cdb9208714dff1aba4a62  progress\n",
+      "started": "2026-12-30T16:24:55"
+    },
+    "flux": {
+      "args": [
+        "python3",
+        "-B",
+        "controls.py",
+        "flux"
+      ],
+      "command_sha256": "332698c4565585b35541b164db1a130468280c75cb1970be879ff4ef6e670ec5",
+      "ended": "2026-12-30T16:25:04",
+      "name": "om26-pcs-b2fe8651-flux.1",
+      "output_sha256": "867502ae66bcc5fdd81e2493dd17f51a18c44aece74457d864a7df25247c0100",
+      "outputs": {},
+      "progress": "PASS flux 0.0 entropy ratio 1.197632864929245\n",
+      "receipt": "Wed Dec 30 04:24:58 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\nPython 3.11.6\n332698c4565585b35541b164db1a130468280c75cb1970be879ff4ef6e670ec5  execute.sh\nWed Dec 30 04:24:58 PM UTC 2026\nstatus 0\n867502ae66bcc5fdd81e2493dd17f51a18c44aece74457d864a7df25247c0100  progress\n",
+      "started": "2026-12-30T16:24:57"
+    },
+    "fractional": {
+      "args": [
+        "python3",
+        "-B",
+        "controls.py",
+        "fractional"
+      ],
+      "command_sha256": "738db8786c14bc204009d3df7b56e4fd4fad6bde7dcc0b1b5b48fad35ed4377e",
+      "ended": "2026-12-30T16:24:59",
+      "name": "om26-pcs-b2fe8651-fractional.1",
+      "output_sha256": "ff81c79ac9bdfb52bf26ca2bdebb3e2521a92347f776015e8f2b542d0feb471b",
+      "outputs": {},
+      "progress": "PASS fractional 1.1102230246251565e-16\n",
+      "receipt": "Wed Dec 30 04:24:54 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\nPython 3.11.6\n738db8786c14bc204009d3df7b56e4fd4fad6bde7dcc0b1b5b48fad35ed4377e  execute.sh\nWed Dec 30 04:24:54 PM UTC 2026\nstatus 0\nff81c79ac9bdfb52bf26ca2bdebb3e2521a92347f776015e8f2b542d0feb471b  progress\n",
+      "started": "2026-12-30T16:24:53"
+    },
+    "sharp": {
+      "args": [
+        "python3",
+        "-B",
+        "controls.py",
+        "sharp"
+      ],
+      "command_sha256": "e8598bfa318980551f870ab17f06fa5cf85866ab972e1cd153230943cd0e594d",
+      "ended": "2026-12-30T16:25:06",
+      "name": "om26-pcs-b2fe8651-sharp.1",
+      "output_sha256": "85ab54f44c9de671a0bb1ed8211517851b9d8226189af88b1d3f937c83b93506",
+      "outputs": {},
+      "progress": "PASS sharp 1.7763568394002505e-15 accepted 9 reversible fallback 6\n",
+      "receipt": "Wed Dec 30 04:25:00 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\nPython 3.11.6\ne8598bfa318980551f870ab17f06fa5cf85866ab972e1cd153230943cd0e594d  execute.sh\nWed Dec 30 04:25:00 PM UTC 2026\nstatus 0\n85ab54f44c9de671a0bb1ed8211517851b9d8226189af88b1d3f937c83b93506  progress\n",
+      "started": "2026-12-30T16:24:59"
+    }
+  },
+  "threads": 1
+}
