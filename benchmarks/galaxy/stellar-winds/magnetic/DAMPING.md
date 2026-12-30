@@ -78,6 +78,11 @@ The shock, at the end in the inner 60% of the gas behind it:
 
 **The errors now fall with smaller cells**, also on the nearly regular mesh, where the other two schemes fail.
 
+A [separate comparison](shock/precision/README.md) measures signed and
+absolute cell errors with the automatic stop enabled. Changing how the
+field reverses far from the shock cuts the N = 192 pressure error from
+2.07% to 0.26%. In the core the error in Bz/ρ remains near 1.30%.
+
 ## Runs
 
 `damped_thermal` and `damped_kinetic` start from the same states and the same field as the runs without damping.

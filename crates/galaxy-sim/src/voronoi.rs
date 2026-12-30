@@ -21,6 +21,8 @@ use std::{
 };
 
 pub(crate) mod divided;
+#[cfg(test)]
+pub(crate) mod planar;
 
 /// Marks a face at the wall of the box.
 pub const WALL: u32 = u32::MAX;
@@ -164,6 +166,7 @@ pub struct Shape {
 }
 
 /// All cells and faces.
+#[cfg_attr(test, derive(Clone))]
 pub struct Mesh {
     pub shapes: Vec<Shape>,
     pub faces: Vec<Face>,

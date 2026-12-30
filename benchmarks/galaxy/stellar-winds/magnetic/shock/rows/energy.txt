@@ -1,0 +1,19 @@
+om26-ms-c9cbae887-energy.1
+862de1a19d3cdb6471c4c09815e04f26163e9ecbbc6c277ac70582a6b26fb280  execute.sh
+
+running 1 test
+test magnetic::carried::heat::tests::the_energy_of_gas_and_field_is_conserved ... sheet heat 0.0547 entropy 0.00497 change 2.4424906541753444e-15 without 0.00157
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 77 filtered out; finished in 3.41s
+
+--- REANA receipt ---
+Tue Dec 29 11:26:51 PM UTC 2026
+x86_64
+1
+max 100000
+4294967296
+b5e143cdb550ee4b118e7ff3d1cd56168605ecccad620d44a86b758ea10b040b  solver
+Tue Dec 29 11:26:54 PM UTC 2026
+status 0
+c8ae70ad2fb8dd376bfbeef725c5919a33c396cf8a5e31afc2541d02c47b931e  progress

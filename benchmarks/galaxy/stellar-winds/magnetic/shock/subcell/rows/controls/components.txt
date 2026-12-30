@@ -1,0 +1,18 @@
+om26-msj-c06a56995-components.1
+40200637214e271f1745d8d38941f63c575f573cc5b39b8981b4d5896d222188  execute.sh
+
+running 1 test
+test gas::planar::exchange::pressure::components ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 126 filtered out; finished in 0.00s
+
+--- REANA receipt ---
+Wed Dec 30 11:55:04 AM UTC 2026
+x86_64
+1
+max 100000
+4294967296
+0efbfe77a8bf234bd52d00721f2cb6bb2095a13837c8fe372fc6de145a377f9c  solver
+Wed Dec 30 11:55:04 AM UTC 2026
+status 0
+2e3ba3c27ed8b570ea9fe7e790db8da5ae59488980aa73ce4f17eaae4f7bccee  progress

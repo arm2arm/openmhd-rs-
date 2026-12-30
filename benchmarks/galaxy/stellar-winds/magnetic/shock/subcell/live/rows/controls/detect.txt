@@ -1,0 +1,18 @@
+om26-mst-c21670867-detect.1
+6fac7a4ac68cb6b0d1c2f80fd80e03d6b1f07db13c3aff373a0bf89ef9abfef3  execute.sh
+
+running 1 test
+test gas::planar::exchange::subcell::detect ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 129 filtered out; finished in 0.00s
+
+--- REANA receipt ---
+Wed Dec 30 12:01:47 PM UTC 2026
+x86_64
+1
+max 100000
+4294967296
+c7906d63b2482ba864a13eaf7011c9ecb43a1354adf6f4005856a3f4a3b127f6  solver
+Wed Dec 30 12:01:47 PM UTC 2026
+status 0
+8f9d5867ed71ad8bb2a2ae290c3503afe61ae1f8736e8e7ffb7c0bcde260dfc9  progress

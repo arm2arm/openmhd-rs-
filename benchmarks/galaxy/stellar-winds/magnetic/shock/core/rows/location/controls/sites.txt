@@ -1,0 +1,21 @@
+om26-msl-c84291a0e-sites.1
+ccce9d4ae2e431c608fafaad35423c7d83773e79fcff7d662691d7ea8ae78c3f  execute.sh
+
+running 1 test
+test magnetic::carried::heat::tests::core::the_two_site_groups_are_complementary ... GROUPS 96 512 5632
+GROUPS 144 512 8704
+GROUPS 192 512 11776
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 98 filtered out; finished in 4.45s
+
+--- REANA receipt ---
+Wed Dec 30 09:46:44 AM UTC 2026
+x86_64
+1
+max 100000
+4294967296
+c9b1ca0712deb1f2dd28c3b8427d963761a68572e857938136e4683630e0ec82  solver
+Wed Dec 30 09:46:49 AM UTC 2026
+status 0
+a885bb68a581a083ad6c7ec765c300b38e67a8992ca8dfe3174a19b7f330bc2c  progress

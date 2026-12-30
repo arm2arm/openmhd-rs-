@@ -1,0 +1,18 @@
+om26-msj-c06a56995-oblique.1
+c7569b8797a8b888f86b644c3472168999e793de7b8e2d32a3f15957c5e59c65  execute.sh
+
+running 1 test
+test gas::planar::exchange::subcell::geometry::oblique ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 126 filtered out; finished in 0.00s
+
+--- REANA receipt ---
+Wed Dec 30 11:55:15 AM UTC 2026
+x86_64
+1
+max 100000
+4294967296
+0efbfe77a8bf234bd52d00721f2cb6bb2095a13837c8fe372fc6de145a377f9c  solver
+Wed Dec 30 11:55:15 AM UTC 2026
+status 0
+296beb8e67e2e96aa02b6cd4030f30daf819ebf21ea6c7d6fd8ab83638b9bd5c  progress

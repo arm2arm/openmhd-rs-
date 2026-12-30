@@ -148,25 +148,39 @@ fn the_exact_shock_keeps_mass_and_becomes_that_of_a_gas() {
     assert!((speed - 1.0 / 3.0).abs() < 1e-6);
 }
 
-/// Two streams meet at x = 3, with the field b = 0.8 along z. Relative errors of density, thermal
-/// pressure and field in the inner 60% of the gas behind the shocks. `n` is the number of cells along x.
-pub(in crate::magnetic::carried) fn shock(n: usize, mode: fn(System) -> System) -> [f64; 3] {
-    let (u, p, b, time, wide) = (1.0, 0.6, 0.8, 0.6, 6.0);
+fn collision(n: usize, wide: f64, warm: bool) -> System {
+    let (u, p, b) = (1.0, 0.6, 0.8);
+    let middle = wide / 2.0;
     let side = 8.0 * wide / n as f64;
     let block = lattice(8);
     let sites = (0..n / 8).flat_map(|k| {
         let place = move |x: &Vec3| [x[0] + k as f64, x[1], x[2]].map(|x| x * side);
         block.iter().map(place)
     });
-    let start = |x: Vec3| state(1.0, [if x[0] < 3.0 { u } else { -u }, 0.0, 0.0], p);
-    // The field changes its sign far from there, at 1.5 and 4.5.
+    let start = |x: Vec3| state(1.0, [if x[0] < middle { u } else { -u }, 0.0, 0.0], p);
+    // Reverse the field at a quarter and three quarters of the box.
     let potential = |x: Vec3| {
-        let far = (x[0] - 3.0).abs();
-        let size = if far < 1.5 { far } else { 3.0 - far };
-        [0.0, b * size.copysign(x[0] - 3.0), 0.0]
+        let far = (x[0] - middle).abs();
+        let size = if far < middle / 2.0 {
+            far
+        } else {
+            middle - far
+        };
+        [0.0, b * size.copysign(x[0] - middle), 0.0]
     };
     let domain = Domain::cube(1.0, true).with_width([wide, side, side]);
-    let mut system = mode(boxed(domain, sites.collect(), true, start, potential));
+    let mut system = boxed(domain, sites.collect(), true, start, potential);
+    if warm {
+        system = warmed(system);
+    }
+    system
+}
+
+/// Two streams meet at x = 3, with the field b = 0.8 along z. Relative errors of density, thermal
+/// pressure and field in the inner 60% of the gas behind the shocks. `n` is the number of cells along x.
+pub(in crate::magnetic::carried) fn shock(n: usize, mode: fn(System) -> System) -> [f64; 3] {
+    let (u, p, b, time) = (1.0, 0.6, 0.8, 0.6);
+    let mut system = mode(collision(n, 6.0, false));
     run(&mut system, time);
     let [r, pressure, speed] = behind(u, p, b);
     let (field, _) = system.carried.as_ref().unwrap().field(&system.gas);
@@ -419,3 +433,21 @@ fn rest_study() {
         }
     }
 }
+
+mod convergence;
+
+mod stages;
+
+mod frozen;
+
+mod split;
+
+mod precision;
+
+mod core;
+
+mod crossing;
+
+mod entropy;
+
+mod planar;

@@ -166,6 +166,10 @@ impl Carried {
         let mut lost: Vec<f64> = cells.map(|(should, is)| should - is).collect();
         heat.energy = now;
         for _ in 0..RINGS {
+            #[cfg(test)]
+            if super::stages::crossing::keep_local() {
+                break;
+            }
             lost = spread(gas, &lost);
         }
         let floor = gas.floor;
@@ -203,3 +207,6 @@ fn spread(gas: &Gas, all: &[f64]) -> Vec<f64> {
 
 #[cfg(test)]
 pub(super) mod tests;
+
+#[cfg(test)]
+pub(crate) mod frozen;
