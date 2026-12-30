@@ -12,7 +12,7 @@ No production path or default was modified.
 
 From the repository root stage the existing archives for one
 REANA analysis job. The staging command copies the small files and
-writes their checksums. Submit with a fresh workflow name.
+writes their checksums. Set `WORKFLOW` to a fresh name.
 
 ```sh
 d=benchmarks/m2/planar-motion/perpendicular
@@ -30,7 +30,11 @@ The job retains the full per-step and cell tables in
 `primary/history.csv` and `primary/cells.csv`. The original job
 also used `--last-profile` with the final REANA download to
 compress that profile before replay. No solver runs during
-analysis.
+analysis. In the [analysis log](rows/analysis.txt), each profile's
+L1 values are fractions in this order — density, gas pressure, Bz,
+axial velocity, total energy, total pressure, and Bz/(0.8ρ).
+Regional entries give percentages in the order downstream,
+cut, next and farther, followed by the normalized field residual.
 
 [campaign.py](campaign.py) checks historical REANA workflow names,
 command script, executable and progress digests, test identity and
@@ -178,7 +182,10 @@ python3 -B "$d/campaign.py" profiles "$solver" results/perpendicular-profiles
 Submit each directory as a separate REANA job with a fresh name
 and caching disabled. Submit independent jobs concurrently. Each
 requests four CPUs and 4 GiB, four explicit Rayon workers and
-one thread each for BLAS, OpenMP and Rust tests. Keep fresh
+one thread each for BLAS, OpenMP and Rust tests. In all eleven
+historical receipts, `nproc` reported 1 and cgroup `cpu.max`
+reported `max 100000`. The requests do not establish effective
+parallelism, and these runs make no speedup claim. Keep fresh
 progress and receipt files separate from the archive. Staging
 uses the historical control verdict to select the original matrix.
 For a new executable also require its own jump and branch controls
