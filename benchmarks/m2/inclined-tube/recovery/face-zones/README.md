@@ -95,11 +95,12 @@ than 0.000036 millionths. The signs in the first table persisted.
 
 The largest single adverse change comes from **removing Local's
 correction on the rim**. Replacing the exterior or the core moves
-the response in the opposite direction. A targeted follow-up would
-retain Local only on the rim while restoring Drift in both the
-core and exterior, then check whether the sign survives feedback
-into the next step. This combination has not been measured. Adding
-the two isolated responses would omit the interaction.
+the response in the opposite direction. The [two-window
+replay](../rim-history/README.md) retains Local only on the rim
+and carries the resulting magnetic state through tick 13. It
+preserves positive axial separation at both endpoints, with
+smaller energy loss and translation error than Local but larger
+divergence under all three estimators.
 
 A radial cut depends on knowing this tube's geometry. Before
 considering a solver change, test whether an indicator derived
