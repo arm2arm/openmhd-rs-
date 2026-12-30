@@ -4942,3 +4942,20 @@ This approved merging PR #514 into the branch for #513, keeping both prompt hist
 > Limits: do not merge. Do not comment on, label or close any GitHub issue. Do not touch the main checkout or any other workspace; another agent is working on main.
 >
 > You own the pull request you open until it is ready to merge. Watch its checks, fix what fails, resolve any merge conflict with a merge commit from main (no rebase), then report the PR link, head commit and check results.
+
+**11:41 UTC · Orca (owner request relayed through the coordinator; time recorded when filed)**
+
+> The owner also wants the stale #104 row in docs/ISSUE_BACKLOG.md updated, in the same branch and pull request.
+>
+> The row currently says:
+>
+> | [#104](https://github.com/arm2arm/openmhd-rs-/issues/104) · Wave step ceilings | [All five reversals persist on matched synchronization times](../benchmarks/m4/mhd_local_steps/ISSUE_104.md). Two disappear against finer global references. [True time refinement](../benchmarks/m4/mhd_local_steps/ISSUE_104_NEWTON.md) passes 8/8. | Ready for owner disposition. Preserve each 3/8 historical result and the cap regression. Report convergence separately. |
+>
+> What changed: the owner closed #104 as completed on 2026-12-20. That was the owner disposition the row waited for.
+>
+> Update it:
+> - Keep the evidence column as it is unless a number is wrong. Verify every number against the committed files.
+> - Replace "Ready for owner disposition." with a statement that the owner closed the issue on 2026-12-20.
+> - Keep the requirements that each original 3/8 result and the cap regression stay recorded, and that convergence is reported separately, through true time refinement (8/8).
+>
+> This overrides step 3 of your spec ("leave #104 alone"); all other rows stay unchanged. Retitle the PR to cover both rows, for example "Update the #104 and #105 backlog rows after their close", and reference #104 in the body. All earlier limits still apply: do not merge, and do not comment on, label or close issues. Report the PR link, head commit and checks as before.
