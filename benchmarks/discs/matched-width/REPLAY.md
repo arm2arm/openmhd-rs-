@@ -9,6 +9,7 @@ python3 -B sheet.py sheet | diff -u sheet.json -
 python3 -B vertical.py | diff -u results.json -
 python3 -B tails.py | diff -u tails.json -
 python3 -B exterior.py | diff -u exterior.json -
+python3 -B guard/compare.py --originals | diff -u guard/originals.json -
 python3 -B guard/compare.py | diff -u guard/comparison.json -
 ```
 
@@ -120,12 +121,14 @@ workflow names including run numbers, commands, CPU and thread counts,
 memory, image digest, input, launch script and output SHA-256, UTC times
 and observed machine limits. For the five Rust observer logs, one final
 blank line was removed on publication. Both digests are recorded.
-The third resource line is cgroup cpu.max, not a count of physical
-cores. The requested thread counts are explicit. Do not infer scaling
-or pinning from them.
+The third resource line is cgroup cpu.max. The second reports nproc
+with OMP_NUM_THREADS=1. Neither gives the number of physical cores.
+The restart captures add the inherited process affinity count and
+effective cpuset when available. They do not measure scaling or pinning.
 
 To reconstruct the exact packages put the original disc solver and
-harness, guard executables and D/W restarts in a directory with each
+harness, guard executables, D/W restarts and the stopped parent
+restart.bin files in a directory with each
 file named by its 64-digit SHA-256. Then use
 `python3 -B recipes.py --package "$NEW" "$HASHED_INPUTS"`.
 This writes one workflow directory per measurement. It does not submit
@@ -149,3 +152,44 @@ receipts or overwrite the archives.
   history and solver output. Check the inner completion status and the
   registered endpoints as well as REANA status. A failed physics criterion
   must remain visible even if the command succeeded.
+
+### Guard continuations
+
+Follow [the runtime amendment](guard/EXTENSION.md) only for stopped
+prefixes. The original receipts and their logs stay in [guard/logs](guard/logs)
+with their original names. Stage inputs include the verified parent JSON
+and its history bytes, unmodified solver, complete restart.bin, sheet.py,
+resume.py and checkpoints.py. The packaging script recovers the first
+two directly from the logs. The original binary checkpoints remain
+outside Git. To repeat the original receipt audit, download run/restart.bin
+and run/history.tsv from each of the four original REANA workflows to
+`$STATE/conditional2/run`, `$STATE/unconditional2/run`,
+`$STATE/conditional53/run` and `$STATE/unconditional53/run` respectively.
+For example, from a client configured for the original workflows use
+
+```sh
+reana-client download -w dct29r1-gr1c2-conditional2.1 -o "$STATE/conditional2" run/restart.bin run/history.tsv
+python3 -B guard/checkpoints.py "$STATE" | diff -u guard/checkpoints.json -
+```
+
+The second command requires all four downloads. An independent second
+download of each parent is recorded in [retrievals.json](guard/retrievals.json).
+Compare the two copies with cmp, including the final 32 bytes, and verify
+each history byte against the capture. The driver places two little-endian
+u64 counters, a binary64 next step and a u64 hold count after the
+checksummed state. The outer digest covers all four. Before continuing
+require finite 0 < dt ≤ 1/64 and hold count ≤ 31, the source bounds.
+For a stop between output times require increasing steps, no decrease
+in halvings and at most 13 halvings per step since the last row, from
+the driver's rejection cutoff of 1/4096 of the cap. On a row require
+exact counts. Never infer the count of halvings from elapsed time.
+
+For each stopped case require an independent zero-step **pre** run
+before its matching **cont** run. The two use identical input bytes
+including the solver and saved state. Do not reuse stale receipts if
+the checkpoint digest changes in a new run. The preflight sets the
+end to the exact saved time. Its history and full checkpoint digest
+must remain unchanged, and the solver must report the same counters.
+The continuation restores the original end and must retain the complete
+history prefix byte for byte. Ignore only the wall clock in cross-run
+comparisons, since it restarts at zero in each process.

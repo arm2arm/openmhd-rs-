@@ -1,0 +1,66 @@
+[
+  {
+    "history": "ffdde2c87daec3b9c2f39dcbd9a3cb4d9d543669d0c26b55e5e0f13b5ed93eb8",
+    "original": "7469afd509e975069d55d3df12a4ab904c90cca1008e9b0589b6cbc594c394ec",
+    "second": {
+      "binary": "7fed3e9da69658b143211f55b7a676d59de83767231c3b0fac033071efa19ff3",
+      "halved": 2,
+      "held": 0,
+      "next_step": 0.0014974572819335212,
+      "sha256": "1104ca6df335630932014ecb68f410f820002caf09347eac178769fbd587565d",
+      "steps": 3469,
+      "time": 4.471796099682567,
+      "trailer": "8d0d00000000000002000000000000002b5c6583ca88583f0000000000000000"
+    },
+    "verified": "2026-12-30T00:39:13.816050+00:00",
+    "workflow": "dct29r1-gr1c2-conditional2.1"
+  },
+  {
+    "history": "1e5f087b99fd00260184a3e947d8c217ab05a610afe52439eea6863e5eb28e8c",
+    "original": "63a14512d26296bf33972c535f2b2c1ed1de353718dec2873aa120bd71244a9f",
+    "second": {
+      "binary": "7fed3e9da69658b143211f55b7a676d59de83767231c3b0fac033071efa19ff3",
+      "halved": 2,
+      "held": 0,
+      "next_step": 0.0029444771290800184,
+      "sha256": "9101f869133245e3acbe74c1cd3cb64043b4ea2de80febbfa1520df6ddf9636d",
+      "steps": 4949,
+      "time": 8.5,
+      "trailer": "55130000000000000200000000000000709b241f041f683f0000000000000000"
+    },
+    "verified": "2026-12-30T00:26:23.959491+00:00",
+    "workflow": "dct29r1-gr1c53-conditional53.1"
+  },
+  {
+    "history": "86ae771307b3329520efe7e48737f39789c0271aa647298d22915f7eb8607977",
+    "original": "2896ecd7d1c3e13a35c33118f3bb4ca6bbd0504ff3f28c8342a61dadc3aab44f",
+    "second": {
+      "binary": "9c4b3557854ab098dce2739bd3a9dbb3b8ed05b0f1f97ae308402f7399218eba",
+      "halved": 2,
+      "held": 0,
+      "next_step": 0.0014986374863079723,
+      "sha256": "5b92f7b011af00c265b7fdb73422ee618609372e238cf826e1f92eccacd06528",
+      "steps": 3472,
+      "time": 4.476289418250339,
+      "trailer": "900d00000000000002000000000000002a1081bfbd8d583f0000000000000000"
+    },
+    "verified": "2026-12-30T00:39:20.940735+00:00",
+    "workflow": "dct29r1-gr1u2-unconditional2.1"
+  },
+  {
+    "history": "4225a23d4f2e8a7f1be02aaa725c24bcbde4ea670589de4d9312581d53102258",
+    "original": "012d7a7b0b7e34a9d33cd228043994da36ddcfe75f05394498841ed8546fe675",
+    "second": {
+      "binary": "9c4b3557854ab098dce2739bd3a9dbb3b8ed05b0f1f97ae308402f7399218eba",
+      "halved": 2,
+      "held": 0,
+      "next_step": 0.0016489900880009836,
+      "sha256": "749fab74a8f76bc7076089abe677311b9e613f228f0ad7e586124323180b3ba3",
+      "steps": 3455,
+      "time": 5.748512305664455,
+      "trailer": "7f0d00000000000002000000000000007c0bf69f5d045b3f0000000000000000"
+    },
+    "verified": "2026-12-30T00:39:14.468750+00:00",
+    "workflow": "dct29r1-gr1u53-unconditional53.1"
+  }
+]

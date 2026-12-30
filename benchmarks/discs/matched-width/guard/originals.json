@@ -1,0 +1,540 @@
+{
+  "2": {
+    "builds": {
+      "conditional": {
+        "clock_matches": false,
+        "complete": false,
+        "differences": {
+          "1705bdae": {
+            "open": {
+              "count": 7,
+              "first": [
+                0.75,
+                1.818989404e-14,
+                6.543160111e-19
+              ],
+              "maximum": 1.818989403e-14
+            }
+          },
+          "533b933f": {
+            "open": {
+              "count": 7,
+              "first": [
+                0.75,
+                1.818989404e-14,
+                6.543160111e-19
+              ],
+              "maximum": 1.818989403e-14
+            },
+            "potential": {
+              "count": 1,
+              "first": [
+                1.75,
+                -0.1256496085,
+                -0.1256496086
+              ],
+              "maximum": 9.999998051846148e-11
+            }
+          }
+        },
+        "end": 4.25,
+        "final_matches": {
+          "1705bdae": null,
+          "533b933f": null
+        },
+        "last": [
+          3322,
+          2
+        ],
+        "observed_differences": {
+          "1705bdae": {},
+          "533b933f": {}
+        },
+        "observed_matches": {
+          "1705bdae": true,
+          "533b933f": true
+        },
+        "rc": 0,
+        "stages": [
+          {
+            "log": "STOPPED at t = 4.471796099682567 after 3469 steps",
+            "sha256": "7469afd509e975069d55d3df12a4ab904c90cca1008e9b0589b6cbc594c394ec",
+            "stage": "original",
+            "state": "1104ca6df335630932014ecb68f410f820002caf09347eac178769fbd587565d",
+            "workflow": "dct29r1-gr1c2-conditional2.1"
+          }
+        ],
+        "terminal": {
+          "halved": 2,
+          "steps": 3469,
+          "time": 4.471796099682567
+        },
+        "workflow": "dct29r1-gr1c2-conditional2.1"
+      },
+      "unconditional": {
+        "clock_matches": false,
+        "complete": false,
+        "differences": {
+          "1705bdae": {
+            "open": {
+              "count": 7,
+              "first": [
+                0.75,
+                1.818989404e-14,
+                6.543160111e-19
+              ],
+              "maximum": 1.818989403e-14
+            }
+          },
+          "533b933f": {
+            "open": {
+              "count": 7,
+              "first": [
+                0.75,
+                1.818989404e-14,
+                6.543160111e-19
+              ],
+              "maximum": 1.818989403e-14
+            },
+            "potential": {
+              "count": 1,
+              "first": [
+                1.75,
+                -0.1256496085,
+                -0.1256496086
+              ],
+              "maximum": 9.999998051846148e-11
+            }
+          }
+        },
+        "end": 4.25,
+        "final_matches": {
+          "1705bdae": null,
+          "533b933f": null
+        },
+        "last": [
+          3322,
+          2
+        ],
+        "observed_differences": {
+          "1705bdae": {},
+          "533b933f": {}
+        },
+        "observed_matches": {
+          "1705bdae": true,
+          "533b933f": true
+        },
+        "rc": 0,
+        "stages": [
+          {
+            "log": "STOPPED at t = 4.476289418250339 after 3472 steps",
+            "sha256": "2896ecd7d1c3e13a35c33118f3bb4ca6bbd0504ff3f28c8342a61dadc3aab44f",
+            "stage": "original",
+            "state": "5b92f7b011af00c265b7fdb73422ee618609372e238cf826e1f92eccacd06528",
+            "workflow": "dct29r1-gr1u2-unconditional2.1"
+          }
+        ],
+        "terminal": {
+          "halved": 2,
+          "steps": 3472,
+          "time": 4.476289418250339
+        },
+        "workflow": "dct29r1-gr1u2-unconditional2.1"
+      }
+    },
+    "common_prior_end": 4.25,
+    "common_prior_rows": 18,
+    "final_differences": null,
+    "prior_disagreements": {},
+    "sufficient": false,
+    "target_end": 8.25
+  },
+  "53": {
+    "builds": {
+      "conditional": {
+        "clock_matches": true,
+        "complete": true,
+        "differences": {
+          "1705bdae": {
+            "open": {
+              "count": 29,
+              "first": [
+                0.25,
+                8.881784197e-18,
+                2.664535259e-17
+              ],
+              "maximum": 1.8181012255803e-14
+            }
+          },
+          "533b933f": {
+            "gravity": {
+              "count": 1,
+              "first": [
+                8.5,
+                0.03123167675,
+                0.03123168116
+              ],
+              "maximum": 4.410000000593106e-09
+            },
+            "halved": {
+              "count": 1,
+              "first": [
+                8.5,
+                7.0,
+                2.0
+              ],
+              "maximum": 5.0
+            },
+            "kinetic": {
+              "count": 1,
+              "first": [
+                8.5,
+                0.292008771,
+                0.292009001
+              ],
+              "maximum": 2.2999999998996046e-07
+            },
+            "open": {
+              "count": 30,
+              "first": [
+                0.25,
+                8.881784197e-18,
+                2.664535259e-17
+              ],
+              "maximum": 3.61932706019e-14
+            },
+            "p_min": {
+              "count": 1,
+              "first": [
+                8.5,
+                0.1496453182,
+                0.1496451576
+              ],
+              "maximum": 1.6059999999318286e-07
+            },
+            "potential": {
+              "count": 1,
+              "first": [
+                8.5,
+                -0.1617187217,
+                -0.1617187438
+              ],
+              "maximum": 2.209999999669421e-08
+            },
+            "pressure": {
+              "count": 1,
+              "first": [
+                8.5,
+                1.60999623,
+                1.609996076
+              ],
+              "maximum": 1.5399999986343005e-07
+            },
+            "q": {
+              "count": 1,
+              "first": [
+                8.5,
+                2.454378364,
+                2.45437805
+              ],
+              "maximum": 3.140000002233023e-07
+            },
+            "reynolds": {
+              "count": 1,
+              "first": [
+                8.5,
+                0.07989631625,
+                0.07989639573
+              ],
+              "maximum": 7.947999999813327e-08
+            },
+            "rho_max": {
+              "count": 1,
+              "first": [
+                8.5,
+                4.407772343,
+                4.40777624
+              ],
+              "maximum": 3.896999999142281e-06
+            },
+            "rho_min": {
+              "count": 1,
+              "first": [
+                8.5,
+                0.2482079778,
+                0.2482068485
+              ],
+              "maximum": 1.1293000000134334e-06
+            },
+            "steps": {
+              "count": 1,
+              "first": [
+                8.5,
+                5027.0,
+                4949.0
+              ],
+              "maximum": 78.0
+            },
+            "viscous": {
+              "count": 1,
+              "first": [
+                8.5,
+                0.001467630695,
+                0.001467630936
+              ],
+              "maximum": 2.410000001212137e-10
+            }
+          }
+        },
+        "end": 8.5,
+        "final_matches": {
+          "1705bdae": true,
+          "533b933f": false
+        },
+        "last": [
+          4949,
+          2
+        ],
+        "observed_differences": {
+          "1705bdae": {
+            "open": {
+              "count": 1,
+              "first": [
+                8.5,
+                1.818989404e-14,
+                1.687538997e-16
+              ],
+              "maximum": 1.80211401403e-14
+            }
+          },
+          "533b933f": {
+            "gravity": {
+              "count": 1,
+              "first": [
+                8.5,
+                0.03123167675,
+                0.03123168116
+              ],
+              "maximum": 4.410000000593106e-09
+            },
+            "halved": {
+              "count": 1,
+              "first": [
+                8.5,
+                7.0,
+                2.0
+              ],
+              "maximum": 5.0
+            },
+            "kinetic": {
+              "count": 1,
+              "first": [
+                8.5,
+                0.292008771,
+                0.292009001
+              ],
+              "maximum": 2.2999999998996046e-07
+            },
+            "open": {
+              "count": 1,
+              "first": [
+                8.5,
+                1.818989404e-14,
+                1.687538997e-16
+              ],
+              "maximum": 1.80211401403e-14
+            },
+            "p_min": {
+              "count": 1,
+              "first": [
+                8.5,
+                0.1496453182,
+                0.1496451576
+              ],
+              "maximum": 1.6059999999318286e-07
+            },
+            "potential": {
+              "count": 1,
+              "first": [
+                8.5,
+                -0.1617187217,
+                -0.1617187438
+              ],
+              "maximum": 2.209999999669421e-08
+            },
+            "pressure": {
+              "count": 1,
+              "first": [
+                8.5,
+                1.60999623,
+                1.609996076
+              ],
+              "maximum": 1.5399999986343005e-07
+            },
+            "q": {
+              "count": 1,
+              "first": [
+                8.5,
+                2.454378364,
+                2.45437805
+              ],
+              "maximum": 3.140000002233023e-07
+            },
+            "reynolds": {
+              "count": 1,
+              "first": [
+                8.5,
+                0.07989631625,
+                0.07989639573
+              ],
+              "maximum": 7.947999999813327e-08
+            },
+            "rho_max": {
+              "count": 1,
+              "first": [
+                8.5,
+                4.407772343,
+                4.40777624
+              ],
+              "maximum": 3.896999999142281e-06
+            },
+            "rho_min": {
+              "count": 1,
+              "first": [
+                8.5,
+                0.2482079778,
+                0.2482068485
+              ],
+              "maximum": 1.1293000000134334e-06
+            },
+            "steps": {
+              "count": 1,
+              "first": [
+                8.5,
+                5027.0,
+                4949.0
+              ],
+              "maximum": 78.0
+            },
+            "viscous": {
+              "count": 1,
+              "first": [
+                8.5,
+                0.001467630695,
+                0.001467630936
+              ],
+              "maximum": 2.410000001212137e-10
+            }
+          }
+        },
+        "observed_matches": {
+          "1705bdae": true,
+          "533b933f": false
+        },
+        "rc": 0,
+        "stages": [
+          {
+            "log": "COMPLETE t = 8.5 in 4949 steps, 2 trials halved, 2225 s",
+            "sha256": "63a14512d26296bf33972c535f2b2c1ed1de353718dec2873aa120bd71244a9f",
+            "stage": "original",
+            "state": "9101f869133245e3acbe74c1cd3cb64043b4ea2de80febbfa1520df6ddf9636d",
+            "workflow": "dct29r1-gr1c53-conditional53.1"
+          }
+        ],
+        "terminal": {
+          "halved": 2,
+          "steps": 4949,
+          "time": 8.5
+        },
+        "workflow": "dct29r1-gr1c53-conditional53.1"
+      },
+      "unconditional": {
+        "clock_matches": false,
+        "complete": false,
+        "differences": {
+          "1705bdae": {
+            "open": {
+              "count": 18,
+              "first": [
+                0.25,
+                8.881784197e-18,
+                2.664535259e-17
+              ],
+              "maximum": 1.8181012255803e-14
+            }
+          },
+          "533b933f": {
+            "open": {
+              "count": 19,
+              "first": [
+                0.25,
+                8.881784197e-18,
+                2.664535259e-17
+              ],
+              "maximum": 1.8181012255803e-14
+            }
+          }
+        },
+        "end": 5.5,
+        "final_matches": {
+          "1705bdae": null,
+          "533b933f": null
+        },
+        "last": [
+          3314,
+          2
+        ],
+        "observed_differences": {
+          "1705bdae": {
+            "open": {
+              "count": 1,
+              "first": [
+                5.5,
+                3.552713679e-16,
+                1.818989404e-14
+              ],
+              "maximum": 1.78346226721e-14
+            }
+          },
+          "533b933f": {
+            "open": {
+              "count": 1,
+              "first": [
+                5.5,
+                3.552713679e-16,
+                1.818989404e-14
+              ],
+              "maximum": 1.78346226721e-14
+            }
+          }
+        },
+        "observed_matches": {
+          "1705bdae": true,
+          "533b933f": true
+        },
+        "rc": 0,
+        "stages": [
+          {
+            "log": "STOPPED at t = 5.748512305664455 after 3455 steps",
+            "sha256": "012d7a7b0b7e34a9d33cd228043994da36ddcfe75f05394498841ed8546fe675",
+            "stage": "original",
+            "state": "749fab74a8f76bc7076089abe677311b9e613f228f0ad7e586124323180b3ba3",
+            "workflow": "dct29r1-gr1u53-unconditional53.1"
+          }
+        ],
+        "terminal": {
+          "halved": 2,
+          "steps": 3455,
+          "time": 5.748512305664455
+        },
+        "workflow": "dct29r1-gr1u53-unconditional53.1"
+      }
+    },
+    "common_prior_end": 5.5,
+    "common_prior_rows": 23,
+    "final_differences": null,
+    "prior_disagreements": {},
+    "sufficient": false,
+    "target_end": 8.5
+  }
+}

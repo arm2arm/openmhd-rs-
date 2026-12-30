@@ -1,0 +1,29 @@
+[
+  {
+    "args": [
+      "python3",
+      "-B",
+      "prefix.py",
+      "2"
+    ],
+    "command_sha256": "c548bf6ab2ac6ad6c00fc401f7fc1a4ee4a984b8fa16cb445c901b0bca13b122",
+    "cpu": 48,
+    "end": "Wed Dec 30 12:38:48 AM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "prefix.py": "caeebfca581347df42d58f6d04dc2e1aaad66284d5c844985cb89bbae3603bd2",
+      "solver": "9c4b3557854ab098dce2739bd3a9dbb3b8ed05b0f1f97ae308402f7399218eba"
+    },
+    "memory": "16Gi",
+    "name": "dct29r1-gr1u2-unconditional2.1",
+    "output_sha256": "2896ecd7d1c3e13a35c33118f3bb4ca6bbd0504ff3f28c8342a61dadc3aab44f",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "17179869184"
+    ],
+    "start": "Tue Dec 29 11:44:48 PM UTC 2026",
+    "threads": 48
+  }
+]
