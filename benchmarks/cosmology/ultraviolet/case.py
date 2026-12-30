@@ -78,7 +78,7 @@ def main(checksum):
         single = launch+[str(n)]+args
         if case == "rank":
             invoke(launch+["1"]+args+[":", "-n", "1"]+args+["--uv-dex", "0.025"],
-                   "different UV histories across ranks")
+                   "different cosmic-box arguments across ranks")
             require(not folder.exists(), "rank failure before initialization")
         elif case == "missing":
             single[single.index("stars-test-uv")] = "stars-fg20-dark"

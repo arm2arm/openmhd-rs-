@@ -90,13 +90,15 @@ def stage(root, case, parent=None, method=None):
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("build_folder", type=Path)
-    cli.add_argument("group", choices=["units", "negative", "transfer", "evolve", "resume"])
+    cli.add_argument("group", choices=["units", "negative", *NEGATIVE, "transfer", "evolve", "resume"])
     cli.add_argument("--parent", type=Path)
     args = cli.parse_args()
     base = args.build_folder
     if args.group == "units":
         for i, method in enumerate(METHODS):
             stage(base, "unit-"+str(i), method=method)
+    elif args.group in NEGATIVE:
+        stage(base, args.group)
     elif args.group == "negative":
         for name in NEGATIVE:
             stage(base, name)
