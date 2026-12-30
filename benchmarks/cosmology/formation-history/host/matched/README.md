@@ -14,6 +14,11 @@ cannot establish how the same resolved galaxy responds to UV.
 [Registration](PROTOCOL.md) · [Measurements](evidence/comparison.json) ·
 [Observer records](evidence/observers.json) · [Replay and file digests](REPLAY.md)
 
+A [separate ID comparison](ancestry/README.md) traces the same grouped
+initial conditions through the AREPO reference runs. It finds 34
+matched pairs at the common mass cut by redshift zero. The native
+OpenMHD measurements below remain spatial.
+
 ## Which locations agree?
 
 At each epoch, take every member of one component and find the nearest

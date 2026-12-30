@@ -1,0 +1,35 @@
+{
+  "jobs": {
+    "summary": {
+      "args": [
+        "timeout",
+        "900",
+        "python3",
+        "-B",
+        "summary.py"
+      ],
+      "command_sha256": "45d74575f164835f5205e19e6fbc7e8ef68bf47efc8158baa3033156a7878ec3",
+      "cpu": 1,
+      "end": "Wed Dec 30 08:29:41 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "cosmic_groups.py": "4e37746e80ac82c734930db1a19da6c2953e97c6e32b93bed76d8b4e70384704",
+        "joined.json": "a35cca4d5ad5bcfda8dc4be6ed25db6cb20247b412e2d6a89270fc139d66c896",
+        "summary.py": "51909dbe4ed6cc0c6042449acb70ddfb18912268551fb6922f09dfb6815447f4"
+      },
+      "memory": "2Gi",
+      "name": "om26-c3p309f56986a-summary.1",
+      "output_sha256": "bfcfeb4ba22d322d3b162d4b3a4a6b943f7f623bb703597acefeb65bfcaae634",
+      "receipt": "Wed Dec 30 08:29:41 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n51909dbe4ed6cc0c6042449acb70ddfb18912268551fb6922f09dfb6815447f4  summary.py\n4e37746e80ac82c734930db1a19da6c2953e97c6e32b93bed76d8b4e70384704  cosmic_groups.py\na35cca4d5ad5bcfda8dc4be6ed25db6cb20247b412e2d6a89270fc139d66c896  joined.json\nWed Dec 30 08:29:41 PM UTC 2026\nstatus 0\nbfcfeb4ba22d322d3b162d4b3a4a6b943f7f623bb703597acefeb65bfcaae634  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "start": "Wed Dec 30 08:29:41 PM UTC 2026",
+      "threads": 1
+    }
+  },
+  "source": "9f56986a0a3b65511e8b11c2dcba58530c228194"
+}

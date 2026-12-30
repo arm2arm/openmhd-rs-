@@ -1,0 +1,31 @@
+{
+  "a": 0.9999999999999997,
+  "code": "351aa8111a32e2e7433866bf8367ab7eba155d39",
+  "components": 18428,
+  "ids_out_of_order": 32767,
+  "index": 11,
+  "mapping": {
+    "count": 32768,
+    "sha256": "3abcb795f6ecb7e0f0725178d457271ddafcde07007d56af40d54166d6c6b848",
+    "stride": 1,
+    "values_sha256": "b2cd2471d78712fc3e2f8243293bd04afdb0f1fbd6f7559338d6dc98b478ab01"
+  },
+  "native_counts": {
+    "64": 35,
+    "100": 29
+  },
+  "particle_mass": 27.49940221641363,
+  "side": 32,
+  "top": [
+    517,
+    515,
+    367,
+    327,
+    299,
+    295,
+    277,
+    275,
+    255,
+    228
+  ]
+}
