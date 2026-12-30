@@ -36,6 +36,7 @@ Independently implement and validate the vector-potential moving-Voronoi-mesh **
 - Record physical units, EOS, precision, mesh/stencil definitions and boundary conditions.
 
 ## Tests and evidence
+- Owner execution policy (2026-12-30). Keep heavy OpenMHD work off the laptop. Use REANA for builds, cross-compilation, workspace checks, all tests and simulations, large data reductions, compression, plotting and movie encoding. Keep editing, lightweight staging, submission, monitoring and small result checks local. Reuse verified artifacts. If a remote prerequisite fails, diagnose it on REANA and report any blocker. Do not silently fall back to local computation.
 - Owner execution policy (2026-11-11): run all new tests/evolutions on REANA. Give each independent benchmark case its own workflow and submit ready cases concurrently. Treat aggregate CPU time/resources as unconstrained for scheduling; the historical shared 24-core/64-GB cap no longer applies. Declare CPU threads and memory per job, avoid nested oversubscription, and preserve required preflight/build dependencies. Do not launch long validation while a required gate is known to fail. See `docs/REANA.md` for the policy and legacy-runner limitation.
 - Every numerical change should include unit tests and, where appropriate, convergence data plus conservation, Galilean-invariance and independent magnetic-divergence diagnostics.
 - Prefer small deterministic tests in CI; reserve large 3D/HPC simulations for Slurm.

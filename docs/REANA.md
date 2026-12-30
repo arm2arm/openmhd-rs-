@@ -1,6 +1,14 @@
 # Running the validation studies on REANA
 
-## Current execution policy, 2026-11-11
+## Current execution policy, 2026-12-30
+
+The laptop handles edits, source selection, small uploads, submission,
+monitoring and inspection of small results. Send compilation, Clippy,
+tests, simulations, large comparisons, compression, rendering and movie
+encoding to REANA. Keep large files in the workflow when possible and
+retrieve the small audit record first. On a submission timeout, look up
+the recorded workflow before retrying. On failure, diagnose the remote
+job. Do not move heavy work back to the laptop.
 
 The owner requests **one REANA workflow per independent test case**, with all
 ready workflows submitted concurrently. Treat aggregate CPU time and resources
@@ -23,12 +31,61 @@ still batches cases inside a single workflow and must not be reused for a new
 full campaign unchanged. The new per-case runner below passes its REANA
 preflight and six real case workflows; see the [execution evidence](../tests/reference/m1_pressure_campaign/fanout_execution/README.md).
 Its `jobs=24` argument does not create 24 REANA workflows. All intentionally
-launched tests/evolutions run on REANA; local read-only reduction and plotting
-of existing results remain allowed. No acceptance threshold changes.
+launched tests and evolutions run on REANA. The earlier allowance for
+local reductions and plotting has been narrowed to small inspections.
+No acceptance threshold changes.
 
 The pressure-reuse campaign is stopped after two verified standing-wave
 convergence failures. See the [current handoff](CODEX_HANDOFF.md#stopped-pressure-campaign-and-execution-policy-2026-11-11).
 The dated sections below describe historical campaigns and resource limits.
+
+### Linux builds on REANA
+
+[Stage a build](../scripts/prepare_linux_build.py) from a commit with
+Python 3.11 or newer. This command reads tracked Rust inputs and copies
+the original crates from the Cargo registry cache after checking their
+lockfile digests. It needs no local compiler. It excludes Git history,
+personal configuration, credentials and benchmark archives. The staging
+directory must be new. A missing registry file fails preparation.
+
+```sh
+rev=$(git rev-parse --short=9 HEAD)
+dest=results/linux-build/$rev
+python3 -B scripts/prepare_linux_build.py "$dest/root"
+python3 -B scripts/prepare_linux_build.py "$dest/mpi" --mpi --example cosmic-box-mpi
+for target in root mpi
+do
+  (
+    cd "$dest/$target" || exit 1
+    name=om-linux-$rev-$target
+    printf '%s\n' "$name" > intent
+    reana-client run -w "$name" -o CACHE=off
+  ) &
+done
+wait
+```
+
+Use fresh names for any further builds. For a root workspace example
+use `--package mhd-vector-pot --example inclined-tube`.
+The two submitted jobs are independent. If the
+client disconnects, check `reana-client status -w NAME --json` for the
+exact run number before deciding what remains to upload.
+
+The [Linux worker](../reana/compile_linux.py) verifies the staged archive
+digests, installs pinned Rust and materializes the locked Cargo registry
+offline. The MPI job also installs MPICH 5.0.3 and libclang. Each job
+requests four CPUs and 16 GiB and records the worker's actual CPU and
+memory limits. Each runs formatting and Clippy. The default then compiles
+the workspace tests with `--no-run`. A named example builds in release
+mode and records the executable SHA-256. Neither step runs simulations.
+
+Download `build.json` for the specific completed workflow. Check
+`status`, the input checksum printed at staging, revision, commands and
+return codes. For a release job compare the downloaded `solver` digest
+with `solver_sha256` before using it. Preserve the matching MPI runtime
+and executable for restarts. Apply the study's preflight conditions
+before submitting individual test cases. The build alone cannot qualify
+the physics.
 
 ### Independent case runner
 
