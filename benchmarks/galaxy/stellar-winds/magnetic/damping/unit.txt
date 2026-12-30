@@ -1,0 +1,135 @@
+RUN rest060
+REST crossings 0 steps 0 speed 0.0000e0 field 7.1416e-2 energy +0.0000e0
+REST crossings 10 steps 17 speed 7.0846e-4 field 7.2031e-2 energy +4.7159e-5
+REST crossings 20 steps 34 speed 6.6946e-4 field 7.2606e-2 energy +9.0029e-5
+REST crossings 30 steps 51 speed 6.0790e-4 field 7.3192e-2 energy +1.3347e-4
+REST crossings 40 steps 68 speed 5.6795e-4 field 7.3775e-2 energy +1.7685e-4
+REST crossings 50 steps 85 speed 5.5169e-4 field 7.4366e-2 energy +2.2094e-4
+REST crossings 60 steps 102 speed 5.3571e-4 field 7.4926e-2 energy +2.6270e-4
+REST crossings 70 steps 119 speed 5.2771e-4 field 7.5458e-2 energy +3.0245e-4
+REST crossings 80 steps 136 speed 5.2395e-4 field 7.5960e-2 energy +3.3993e-4
+REST crossings 90 steps 153 speed 5.2339e-4 field 7.6502e-2 energy +3.8040e-4
+REST crossings 100 steps 170 speed 5.2316e-4 field 7.7027e-2 energy +4.1947e-4
+REST crossings 110 steps 187 speed 5.1768e-4 field 7.7535e-2 energy +4.5721e-4
+REST crossings 120 steps 204 speed 5.1435e-4 field 7.8017e-2 energy +4.9298e-4
+REST crossings 130 steps 221 speed 5.1598e-4 field 7.8504e-2 energy +5.2915e-4
+REST crossings 140 steps 238 speed 5.1623e-4 field 7.9013e-2 energy +5.6687e-4
+REST crossings 150 steps 255 speed 5.2035e-4 field 7.9491e-2 energy +6.0222e-4
+REST crossings 160 steps 272 speed 5.2502e-4 field 7.9966e-2 energy +6.3732e-4
+REST crossings 170 steps 289 speed 5.2602e-4 field 8.0410e-2 energy +6.7018e-4
+REST crossings 180 steps 306 speed 5.2723e-4 field 8.0877e-2 energy +7.0471e-4
+REST crossings 190 steps 323 speed 5.3273e-4 field 8.1347e-2 energy +7.3935e-4
+REST crossings 200 steps 340 speed 5.3529e-4 field 8.1759e-2 energy +7.6974e-4
+RUN rest500
+REST crossings 0 steps 0 speed 0.0000e0 field 7.1416e-2 energy +0.0000e0
+REST crossings 5 steps 11 speed 2.5959e-3 field 7.2383e-2 energy +6.1484e-4
+REST crossings 10 steps 21 speed 2.2895e-3 field 7.3337e-2 energy +1.2048e-3
+REST crossings 15 steps 31 speed 2.1272e-3 field 7.4253e-2 energy +1.7713e-3
+REST crossings 20 steps 41 speed 1.9997e-3 field 7.5142e-2 energy +2.3236e-3
+REST crossings 25 steps 51 speed 1.9671e-3 field 7.5961e-2 energy +2.8335e-3
+REST crossings 30 steps 61 speed 1.9703e-3 field 7.6738e-2 energy +3.3171e-3
+REST crossings 35 steps 71 speed 1.9258e-3 field 7.7567e-2 energy +3.8298e-3
+REST crossings 40 steps 81 speed 1.8971e-3 field 7.8300e-2 energy +4.2836e-3
+REST crossings 45 steps 91 speed 1.8883e-3 field 7.9020e-2 energy +4.7280e-3
+REST crossings 50 steps 101 speed 1.8873e-3 field 7.9720e-2 energy +5.1599e-3
+REST crossings 55 steps 111 speed 1.8782e-3 field 8.0370e-2 energy +5.5600e-3
+REST crossings 60 steps 121 speed 1.8679e-3 field 8.1013e-2 energy +5.9546e-3
+REST crossings 65 steps 131 speed 1.8594e-3 field 8.1655e-2 energy +6.3500e-3
+REST crossings 70 steps 141 speed 1.8588e-3 field 8.2328e-2 energy +6.7636e-3
+REST crossings 75 steps 151 speed 1.8509e-3 field 8.2963e-2 energy +7.1541e-3
+REST crossings 80 steps 161 speed 1.8444e-3 field 8.3580e-2 energy +7.5333e-3
+REST crossings 85 steps 171 speed 1.8533e-3 field 8.4207e-2 energy +7.9169e-3
+REST crossings 90 steps 181 speed 1.8950e-3 field 8.4807e-2 energy +8.2835e-3
+REST crossings 95 steps 191 speed 1.9090e-3 field 8.5427e-2 energy +8.6616e-3
+REST crossings 100 steps 201 speed 1.9288e-3 field 8.6018e-2 energy +9.0225e-3
+RUN fine500
+REST crossings 0 steps 0 speed 0.0000e0 field 3.2257e-2 energy +0.0000e0
+REST crossings 5 steps 11 speed 1.2489e-3 field 3.2463e-2 energy +1.3786e-4
+REST crossings 10 steps 22 speed 1.0997e-3 field 3.2690e-2 energy +2.8270e-4
+REST crossings 15 steps 33 speed 1.0156e-3 field 3.2880e-2 energy +4.0539e-4
+REST crossings 20 steps 44 speed 9.6515e-4 field 3.3080e-2 energy +5.3538e-4
+REST crossings 25 steps 55 speed 9.4536e-4 field 3.3275e-2 energy +6.6213e-4
+REST crossings 30 steps 66 speed 9.3581e-4 field 3.3469e-2 energy +7.8760e-4
+REST crossings 35 steps 77 speed 9.2740e-4 field 3.3654e-2 energy +9.0805e-4
+REST crossings 40 steps 88 speed 9.1861e-4 field 3.3830e-2 energy +1.0214e-3
+REST crossings 45 steps 99 speed 9.1695e-4 field 3.4011e-2 energy +1.1388e-3
+REST crossings 50 steps 110 speed 9.1405e-4 field 3.4191e-2 energy +1.2559e-3
+REST crossings 55 steps 121 speed 9.0292e-4 field 3.4361e-2 energy +1.3657e-3
+REST crossings 60 steps 132 speed 8.9590e-4 field 3.4540e-2 energy +1.4815e-3
+REST crossings 65 steps 143 speed 8.8805e-4 field 3.4708e-2 energy +1.5902e-3
+REST crossings 70 steps 154 speed 8.8598e-4 field 3.4862e-2 energy +1.6901e-3
+REST crossings 75 steps 165 speed 8.8310e-4 field 3.5015e-2 energy +1.7887e-3
+REST crossings 80 steps 176 speed 8.8396e-4 field 3.5164e-2 energy +1.8848e-3
+REST crossings 85 steps 187 speed 8.8011e-4 field 3.5312e-2 energy +1.9806e-3
+REST crossings 90 steps 198 speed 8.7509e-4 field 3.5455e-2 energy +2.0727e-3
+REST crossings 95 steps 209 speed 8.7549e-4 field 3.5602e-2 energy +2.1682e-3
+REST crossings 100 steps 220 speed 8.7437e-4 field 3.5742e-2 energy +2.2591e-3
+RUN regular500
+REST crossings 0 steps 0 speed 0.0000e0 field 7.2570e-2 energy +0.0000e0
+REST crossings 5 steps 9 speed 1.9506e-3 field 7.3236e-2 energy +4.3039e-4
+REST crossings 10 steps 18 speed 1.9582e-3 field 7.3731e-2 energy +7.3430e-4
+REST crossings 15 steps 27 speed 1.9801e-3 field 7.4343e-2 energy +1.1130e-3
+REST crossings 20 steps 36 speed 1.9024e-3 field 7.4928e-2 energy +1.4724e-3
+REST crossings 25 steps 45 speed 1.8971e-3 field 7.5485e-2 energy +1.8193e-3
+REST crossings 30 steps 54 speed 1.8577e-3 field 7.6025e-2 energy +2.1541e-3
+REST crossings 35 steps 63 speed 1.8146e-3 field 7.6585e-2 energy +2.4974e-3
+REST crossings 40 steps 72 speed 1.7784e-3 field 7.7086e-2 energy +2.8060e-3
+REST crossings 45 steps 81 speed 1.8057e-3 field 7.7565e-2 energy +3.1024e-3
+REST crossings 50 steps 90 speed 1.7546e-3 field 7.8137e-2 energy +3.4529e-3
+REST crossings 55 steps 99 speed 1.7467e-3 field 7.8728e-2 energy +3.8169e-3
+REST crossings 60 steps 108 speed 1.8327e-3 field 7.9320e-2 energy +4.1836e-3
+REST crossings 65 steps 117 speed 1.8786e-3 field 7.9871e-2 energy +4.5215e-3
+REST crossings 70 steps 126 speed 1.9652e-3 field 8.0408e-2 energy +4.8507e-3
+REST crossings 75 steps 135 speed 2.0235e-3 field 8.0972e-2 energy +5.1982e-3
+REST crossings 80 steps 144 speed 2.0859e-3 field 8.1505e-2 energy +5.5251e-3
+REST crossings 85 steps 153 speed 2.1865e-3 field 8.2105e-2 energy +5.8937e-3
+REST crossings 90 steps 162 speed 2.2914e-3 field 8.2655e-2 energy +6.2304e-3
+REST crossings 95 steps 171 speed 2.4097e-3 field 8.3272e-2 energy +6.6086e-3
+REST crossings 100 steps 180 speed 2.5734e-3 field 8.3862e-2 energy +6.9700e-3
+RUN fixed500
+REST crossings 0 steps 0 speed 0.0000e0 field 7.1416e-2 energy +0.0000e0
+REST crossings 5 steps 11 speed 2.7388e-3 field 7.1997e-2 energy +3.6800e-4
+REST crossings 10 steps 21 speed 2.5408e-3 field 7.2593e-2 energy +7.2929e-4
+REST crossings 15 steps 31 speed 2.3870e-3 field 7.3171e-2 energy +1.0805e-3
+REST crossings 20 steps 41 speed 2.3162e-3 field 7.3735e-2 energy +1.4257e-3
+REST crossings 25 steps 51 speed 2.3231e-3 field 7.4292e-2 energy +1.7680e-3
+REST crossings 30 steps 61 speed 2.3510e-3 field 7.4843e-2 energy +2.1086e-3
+REST crossings 35 steps 71 speed 2.3835e-3 field 7.5392e-2 energy +2.4477e-3
+REST crossings 40 steps 81 speed 2.4222e-3 field 7.5942e-2 energy +2.7856e-3
+REST crossings 45 steps 91 speed 2.4768e-3 field 7.6491e-2 energy +3.1225e-3
+REST crossings 50 steps 101 speed 2.5394e-3 field 7.7039e-2 energy +3.4582e-3
+REST crossings 55 steps 111 speed 2.5970e-3 field 7.7586e-2 energy +3.7927e-3
+REST crossings 60 steps 121 speed 2.6597e-3 field 7.8131e-2 energy +4.1264e-3
+REST crossings 65 steps 131 speed 2.7323e-3 field 7.8676e-2 energy +4.4593e-3
+REST crossings 70 steps 141 speed 2.8055e-3 field 7.9218e-2 energy +4.7916e-3
+REST crossings 75 steps 151 speed 2.8785e-3 field 7.9759e-2 energy +5.1231e-3
+REST crossings 80 steps 161 speed 2.9550e-3 field 8.0300e-2 energy +5.4539e-3
+REST crossings 85 steps 171 speed 3.0380e-3 field 8.0841e-2 energy +5.7842e-3
+REST crossings 90 steps 181 speed 3.1251e-3 field 8.1381e-2 energy +6.1137e-3
+REST crossings 95 steps 191 speed 3.2157e-3 field 8.1922e-2 energy +6.4426e-3
+REST crossings 100 steps 201 speed 3.3122e-3 field 8.2461e-2 energy +6.7708e-3
+RUN shock96
+EXACT density 1.87534 pressure 1.93700 field 1.50027 speed 1.14241
+PLATEAU time 0.2 steps 12 density -0.0211 pressure -0.0048 field +0.0053 across_v 0.00750 plane_b 0.00927
+PLATEAU time 0.4 steps 24 density -0.0076 pressure -0.0012 field +0.0023 across_v 0.00391 plane_b 0.00422
+PLATEAU time 0.6 steps 36 density -0.0290 pressure -0.0402 field -0.0210 across_v 0.00237 plane_b 0.00211
+RUN shock192
+EXACT density 1.87534 pressure 1.93700 field 1.50027 speed 1.14241
+PLATEAU time 0.2 steps 24 density -0.0077 pressure -0.0014 field +0.0021 across_v 0.00392 plane_b 0.00422
+PLATEAU time 0.4 steps 48 density -0.0042 pressure -0.0011 field +0.0010 across_v 0.00180 plane_b 0.00209
+PLATEAU time 0.6 steps 72 density -0.0142 pressure -0.0195 field -0.0108 across_v 0.00116 plane_b 0.00126
+RUN shock288
+EXACT density 1.87534 pressure 1.93700 field 1.50027 speed 1.14241
+PLATEAU time 0.2 steps 36 density -0.0059 pressure -0.0018 field +0.0014 across_v 0.00229 plane_b 0.00216
+PLATEAU time 0.4 steps 72 density -0.0028 pressure -0.0008 field +0.0006 across_v 0.00117 plane_b 0.00125
+PLATEAU time 0.6 steps 108 density -0.0097 pressure -0.0132 field -0.0074 across_v 0.00086 plane_b 0.00071
+RUN shock384
+EXACT density 1.87534 pressure 1.93700 field 1.50027 speed 1.14241
+PLATEAU time 0.2 steps 48 density -0.0042 pressure -0.0011 field +0.0010 across_v 0.00179 plane_b 0.00208
+PLATEAU time 0.4 steps 96 density -0.0021 pressure -0.0006 field +0.0005 across_v 0.00091 plane_b 0.00099
+PLATEAU time 0.6 steps 144 density -0.0074 pressure -0.0103 field -0.0057 across_v 0.00062 plane_b 0.00056
+RUN regular384
+EXACT density 1.87534 pressure 1.93700 field 1.50027 speed 1.14241
+PLATEAU time 0.2 steps 41 density -0.0036 pressure -0.0004 field +0.0004 across_v 0.00074 plane_b 0.00056
+PLATEAU time 0.4 steps 83 density -0.0019 pressure -0.0002 field +0.0002 across_v 0.00072 plane_b 0.00069
+PLATEAU time 0.6 steps 124 density -0.0072 pressure -0.0100 field -0.0058 across_v 0.00125 plane_b 0.00096

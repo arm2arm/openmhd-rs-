@@ -903,14 +903,28 @@ fn settled_restart() {
     println!("SAME");
 }
 
+/// What the field does to the gas in [`carried`].
+#[derive(Clone, Copy, PartialEq)]
+enum Acts {
+    Not,
+    Pushes,
+    /// Pushes, and what it loses becomes heat.
+    Warms,
+    /// The same with damping between cells.
+    Damped,
+}
+
 /// The refined galaxy of `settled` carries the field for 5 Myr without feeling it.
 ///
 /// Reads refined.bin of a finished run of `settled`, and its last state as last.bin.
 /// Goes on from state.bin and field.bin if they are here. The limits are those of
-/// `benchmarks/galaxy/stellar-winds/magnetic/CARRIED.md`. With `force` the gas feels the
-/// field, see `FORCE.md` there. With `heat` the energy that the field loses warms it, see
-/// `HEAT.md`. Its last state is then compared with last.bin.
-fn carried(kinetic: bool, force: bool, heat: bool) {
+/// `benchmarks/galaxy/stellar-winds/magnetic/CARRIED.md`, and with `acts` those of `FORCE.md`,
+/// `HEAT.md` and `DAMPING.md` there. Then its last state is compared with last.bin.
+fn carried(kinetic: bool, acts: Acts) {
+    let (force, heat) = (
+        acts != Acts::Not,
+        acts == Acts::Warms || acts == Acts::Damped,
+    );
     const MYR: f64 = 1. / 977.792;
     let size: f64 = std::env::var("OPENMHD_CELL_PC").unwrap().parse().unwrap();
     let wind = kinetic.then(|| Wind::new(0.25, 2.).unwrap());
@@ -933,13 +947,16 @@ fn carried(kinetic: bool, force: bool, heat: bool) {
         let potential = |x: Vec3| seed.at(x.map(|x| x - 250.)).0;
         let mut field = Carried::new(&s.gas, potential);
         field.force = force;
-        if heat {
-            field = field.warming(&s.gas).unwrap();
+        match acts {
+            Acts::Warms => field = field.warming(&s.gas).unwrap(),
+            Acts::Damped => field = field.damped(&s.gas).unwrap(),
+            _ => {}
         }
         s.carried = Some(field);
     }
     let field = s.carried.as_ref().unwrap();
     assert_eq!((field.force, field.heat.is_some()), (force, heat));
+    assert_eq!(field.damped, acts == Acts::Damped);
     s.finest = Some(Finest {
         radius: 9.,
         height: 0.6,
@@ -995,6 +1012,9 @@ fn carried(kinetic: bool, force: bool, heat: bool) {
                 s.steps,
                 field.work * crate::system::ENERGY
             );
+        }
+        if force {
+            println!("GROWTH {} {:.4e}", s.steps, field.growth);
         }
         if let Some(heat) = &field.heat {
             // The part that waits belongs to cells that split or merged after the last step.
@@ -1070,37 +1090,49 @@ fn layer(name: &str, s: &System) {
 #[test]
 #[ignore = "carries a field in the thermal galaxy for 5 Myr"]
 fn carried_thermal() {
-    carried(false, false, false);
+    carried(false, Acts::Not);
 }
 
 #[test]
 #[ignore = "carries a field in the kinetic galaxy for 5 Myr"]
 fn carried_kinetic() {
-    carried(true, false, false);
+    carried(true, Acts::Not);
 }
 
 #[test]
 #[ignore = "the field pushes the gas of the thermal galaxy for 5 Myr"]
 fn forced_thermal() {
-    carried(false, true, false);
+    carried(false, Acts::Pushes);
 }
 
 #[test]
 #[ignore = "the field pushes the gas of the kinetic galaxy for 5 Myr"]
 fn forced_kinetic() {
-    carried(true, true, false);
+    carried(true, Acts::Pushes);
 }
 
 #[test]
 #[ignore = "the field pushes and warms the gas of the thermal galaxy for 5 Myr"]
 fn warmed_thermal() {
-    carried(false, true, true);
+    carried(false, Acts::Warms);
 }
 
 #[test]
 #[ignore = "the field pushes and warms the gas of the kinetic galaxy for 5 Myr"]
 fn warmed_kinetic() {
-    carried(true, true, true);
+    carried(true, Acts::Warms);
+}
+
+#[test]
+#[ignore = "the field acts on the gas of the thermal galaxy with damping for 5 Myr"]
+fn damped_thermal() {
+    carried(false, Acts::Damped);
+}
+
+#[test]
+#[ignore = "the field acts on the gas of the kinetic galaxy with damping for 5 Myr"]
+fn damped_kinetic() {
+    carried(true, Acts::Damped);
 }
 
 /// Where the field is lost in the saved states of `settled`. Takes no step. Saves
