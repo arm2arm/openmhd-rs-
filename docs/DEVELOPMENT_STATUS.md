@@ -1,5 +1,9 @@
 # OpenMHD-RS development review
 
+The [30 December progress report](DEVELOPMENT_PROGRESS_20261230.md)
+compares all 142 roadmap items with the measurements, identifies the
+ten outstanding items and records the local revisions used in the review.
+
 **27 December 2026 UTC · Milestones, disc results and cosmology**
 
 **30 December update on cosmology.** The [MPI source driver](galaxy/COSMIC_MPI.md)
