@@ -112,8 +112,9 @@ def check_snapshot(state, initial_metals):
             check(metals, initial_metals + state["total"][5], "snapshot metals"))
 
 
-def audit(data, ranks, cells, target, first, end, sink=False, dense=False, *, particle_eta=None):
-    state = decode(data["restart.bin"], ranks, cells, target, first, end, sink, particle_eta=particle_eta)
+def audit(data, ranks, cells, target, first, end, sink=False, dense=False, *, particle_eta=None, wind=None):
+    state = decode(data["restart.bin"], ranks, cells, target, first, end, sink,
+                   particle_eta=particle_eta, wind=wind)
     metals = BARYONS * 0.001 if dense else 0.
     mass_err, metal_err = check_snapshot(state, metals)
     sources = rows(data["sources.tsv"])
@@ -170,4 +171,6 @@ def audit(data, ranks, cells, target, first, end, sink=False, dense=False, *, pa
         check(before + h[19], h[24], "cumulative hole exchange")
     report = {k: state[k] for k in ("steps", "epoch", "repeated", "hashes", "stars", "pages", "gas", "dark")}
     report.update(baryon_error=mass_err, metal_error=metal_err, sfr_msun_yr=sources[-1]["expected_sfr_msun_yr"])
+    if wind is not None:
+        report.update({name: state[name] for name in ("positive_credits", "wind", "momentum")})
     return report, sources, holes, births

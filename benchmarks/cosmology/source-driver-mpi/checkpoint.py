@@ -1,4 +1,4 @@
-"""Independent, read-only decoder for MPI thermal checkpoints."""
+"""Independent decoder for MPI stellar and paired-wind checkpoints."""
 
 from hashlib import sha256
 from math import fsum, isfinite
@@ -10,20 +10,30 @@ def require(ok, label):
         raise ValueError(label)
 
 
-def decode(data, ranks, cells, target, first, end, sink=False, *, particle_eta=None):
+def decode(data, ranks, cells, target, first, end, sink=False, *, particle_eta=None, wind=None):
     key = sha256(data[:2016]).digest()
     magic = b"C3part01" if particle_eta is None else b"C3part02"
     expected = (1., 8.) if sink else (0., 0.)
     if particle_eta is not None:
         expected = (particle_eta, 8.)
+    if wind is not None:
+        magic = b"C3part03"
     require(data[:8] == magic and key == data[2016:2048], "header digest")
-    require(unpack_from("<2d", data, 8) == expected, "clock")
-    cursor = 24
+    cursor = 8
+    if wind is not None:
+        require(particle_eta is not None and unpack_from("<Q", data, cursor) == (2,), "wind clock tag")
+        cursor += 8
+    require(unpack_from("<2d", data, cursor) == expected, "clock")
+    cursor += 16
     if sink:
         require(unpack_from("<8s2dQ", data, cursor) == (b"C3k08v01", 0.0101, 245., 4095),
                 "sink settings")
         cursor += 32
-    require(data[cursor:cursor+8] == b"C3star01", "thermal model")
+    if wind is None:
+        require(data[cursor:cursor+8] == b"C3star01", "thermal model")
+    else:
+        require(unpack_from("<8s2d", data, cursor) == (b"C3wind01", *wind), "wind settings")
+        cursor += 16
     controls = unpack_from("<13d2Q", data, cursor + 8)
     require(controls[9:11] == (0.678, target) and controls[-2:] == (32, 4), "source settings")
     require(data[cursor+128:cursor+160] == (17).to_bytes(32, "little"), "stellar key")
@@ -45,6 +55,12 @@ def decode(data, ranks, cells, target, first, end, sink=False, *, particle_eta=N
         present, *hole = unpack_from("<Q25d", data, cursor)
         require(present == 1, "inactive K08 fixture")
         cursor += 208
+    extras = {}
+    if wind is not None:
+        budget = unpack_from("<Q6d", data, cursor)
+        require(all(isfinite(v) and v >= 0 for v in budget), "wind ledger")
+        extras["wind"] = budget
+        cursor += 56
     require(all(map(isfinite, [*state, *last, *total, *hole])), "nonfinite header")
     require(not any(data[cursor:2016]), "padding")
     cursor = 2048
@@ -73,11 +89,18 @@ def decode(data, ranks, cells, target, first, end, sink=False, *, particle_eta=N
         return min(gas, ((gas + 1023) // 1024 * r // ranks) * 1024)
 
     tables = {
-        "gas": records(gas, lambda r: range(edge(r), edge(r + 1)), 112),
+        "gas": records(gas, lambda r: range(edge(r), edge(r + 1)), 120 if wind else 112),
         "dark": records(dark, lambda r: range(dark*r // ranks, dark*(r + 1) // ranks), 56),
         "stars": records(stars, lambda r: range(r, stars, ranks), 112),
     }
     require(cursor == len(data), "trailing bytes")
+    if wind is not None:
+        tables["credits"] = [q[112:] for q in tables["gas"]]
+        tables["gas"] = [q[:112] for q in tables["gas"]]
+        credits = [unpack_from("<d", c)[0] for c in tables["credits"]]
+        require(all(isfinite(c) and c >= 0. for c in credits), "winds per cell")
+        require(fsum(credits) == budget[2], "global pending joules")
+        extras["positive_credits"] = sum(c > 0. for c in credits)
     hashes = {k: sha256(b"".join(rows)).hexdigest() for k, rows in tables.items()}
     material = [unpack_from("<14d", row) for row in tables["gas"]]
     particles = [unpack_from("<7d", row) for row in tables["dark"]]
@@ -95,7 +118,12 @@ def decode(data, ranks, cells, target, first, end, sink=False, *, particle_eta=N
                 0 < b[2] <= steps and first < b[3] <= end and 0 < b[4] <= total[0] and
                 b[5] > 0 and 0 <= b[6] <= b[5] and all(0 <= x < 50. for x in b[8:11]),
                 "stellar state or ID")
-    return dict(pages=pages, steps=steps, repeated=repeated, epoch=end, cells=gas,
+    if wind is not None:
+        extras["momentum"] = [
+            fsum(q[7+k] for q in material) + fsum(p[0]*p[4+k] for p in particles)
+            + fsum(b[5]*b[11+k] for b in births) + (hole[6]*hole[3+k] if hole else 0.)
+            for k in range(3)]
+    return dict(pages=pages, steps=steps, repeated=repeated, epoch=end, cells=gas, **extras,
                 gas=fsum(q[3] for q in material), gas_metals=fsum(q[10] for q in material),
                 volume=fsum(q[6] for q in material), dark=fsum(p[0] for p in particles),
                 birth_records=births, stars=stars, hashes=hashes, last=last, total=total,

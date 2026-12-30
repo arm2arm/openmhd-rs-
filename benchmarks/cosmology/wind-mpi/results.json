@@ -1,0 +1,503 @@
+{
+  "cases": {
+    "launch1": {
+      "baryon_error": 2.4546421346626578e-14,
+      "dark": 901100.4118274408,
+      "epoch": 0.010101,
+      "gas": 167156.98260761512,
+      "hashes": {
+        "credits": "9840d0ed953d7ab3a77fff70fe9b95f62465ece09b9d6082226b3e2873efb2ce",
+        "dark": "ba0ba061702538360b003932bca44a829295488ed3e55f03c538ddfcffc51eff",
+        "gas": "62a1ae44c92230f59f093c3f81cb4de0cae7efee5bed2aa013db6f6257fbad96",
+        "stars": "a7a91a70a55e95a15316070dfa4b94d1d2f89dc651d139ca70d128d56eadb778"
+      },
+      "max_relative_momentum_error": 1.945975455116893e-16,
+      "max_relative_wind_error": 5.2079984024835083e-14,
+      "metal_error": 9.241602467250397e-14,
+      "momentum": [
+        74779.54148960595,
+        -32048.374924116837,
+        21365.583282744552
+      ],
+      "pages": 64,
+      "positive_credits": 4096,
+      "repeated": 0,
+      "sfr_msun_yr": 1215315.4709717054,
+      "stars": 8192,
+      "steps": 2,
+      "traffic": {
+        "rounds": 919,
+        "sent_bytes": 0
+      },
+      "wind": {
+        "credited_j": 3.7326045208584055e+52,
+        "events": 4092,
+        "last_work": 0.009952389887377143,
+        "launched_kg": 9.795050844610653e+45,
+        "pending_j": 3.732031817313242e+52,
+        "spent_j": 5.727035451639749e+48,
+        "total_work": 0.01992229469402515
+      }
+    },
+    "launch2": {
+      "baryon_error": 2.4546421346626578e-14,
+      "dark": 901100.4118274408,
+      "epoch": 0.010101,
+      "gas": 167156.98260761512,
+      "hashes": {
+        "credits": "9840d0ed953d7ab3a77fff70fe9b95f62465ece09b9d6082226b3e2873efb2ce",
+        "dark": "ba0ba061702538360b003932bca44a829295488ed3e55f03c538ddfcffc51eff",
+        "gas": "62a1ae44c92230f59f093c3f81cb4de0cae7efee5bed2aa013db6f6257fbad96",
+        "stars": "a7a91a70a55e95a15316070dfa4b94d1d2f89dc651d139ca70d128d56eadb778"
+      },
+      "max_relative_momentum_error": 1.945975455116893e-16,
+      "max_relative_wind_error": 1.3484802142610487e-14,
+      "metal_error": 9.241602467250397e-14,
+      "momentum": [
+        74779.54148960595,
+        -32048.374924116837,
+        21365.583282744552
+      ],
+      "pages": 64,
+      "positive_credits": 4096,
+      "repeated": 0,
+      "sfr_msun_yr": 1215315.4709716588,
+      "stars": 8192,
+      "steps": 2,
+      "traffic": {
+        "rounds": 919,
+        "sent_bytes": 15220736
+      },
+      "wind": {
+        "credited_j": 3.7326045208584055e+52,
+        "events": 4092,
+        "last_work": 0.009952389887377143,
+        "launched_kg": 9.795050844610653e+45,
+        "pending_j": 3.732031817313242e+52,
+        "spent_j": 5.727035451639749e+48,
+        "total_work": 0.01992229469402515
+      }
+    },
+    "launch4": {
+      "baryon_error": 2.4546421346626578e-14,
+      "dark": 901100.4118274408,
+      "epoch": 0.010101,
+      "gas": 167156.98260761512,
+      "hashes": {
+        "credits": "9840d0ed953d7ab3a77fff70fe9b95f62465ece09b9d6082226b3e2873efb2ce",
+        "dark": "ba0ba061702538360b003932bca44a829295488ed3e55f03c538ddfcffc51eff",
+        "gas": "62a1ae44c92230f59f093c3f81cb4de0cae7efee5bed2aa013db6f6257fbad96",
+        "stars": "a7a91a70a55e95a15316070dfa4b94d1d2f89dc651d139ca70d128d56eadb778"
+      },
+      "max_relative_momentum_error": 1.945975455116893e-16,
+      "max_relative_wind_error": 1.1965387816682241e-14,
+      "metal_error": 9.241602467250397e-14,
+      "momentum": [
+        74779.54148960595,
+        -32048.374924116837,
+        21365.583282744552
+      ],
+      "pages": 64,
+      "positive_credits": 4096,
+      "repeated": 0,
+      "sfr_msun_yr": 1215315.4709716493,
+      "stars": 8192,
+      "steps": 2,
+      "traffic": {
+        "rounds": 919,
+        "sent_bytes": 30441472
+      },
+      "wind": {
+        "credited_j": 3.7326045208584055e+52,
+        "events": 4092,
+        "last_work": 0.009952389887377143,
+        "launched_kg": 9.795050844610653e+45,
+        "pending_j": 3.732031817313242e+52,
+        "spent_j": 5.727035451639749e+48,
+        "total_work": 0.01992229469402515
+      }
+    },
+    "resume3": {
+      "baryon_error": 2.4546421346626578e-14,
+      "dark": 901100.4118274408,
+      "epoch": 0.010101,
+      "gas": 167156.98260761512,
+      "hashes": {
+        "credits": "9840d0ed953d7ab3a77fff70fe9b95f62465ece09b9d6082226b3e2873efb2ce",
+        "dark": "ba0ba061702538360b003932bca44a829295488ed3e55f03c538ddfcffc51eff",
+        "gas": "62a1ae44c92230f59f093c3f81cb4de0cae7efee5bed2aa013db6f6257fbad96",
+        "stars": "a7a91a70a55e95a15316070dfa4b94d1d2f89dc651d139ca70d128d56eadb778"
+      },
+      "max_relative_momentum_error": 1.945975455116893e-16,
+      "max_relative_wind_error": 1.3427620190565271e-14,
+      "metal_error": 9.241602467250397e-14,
+      "momentum": [
+        74779.54148960595,
+        -32048.374924116837,
+        21365.583282744552
+      ],
+      "pages": 67,
+      "positive_credits": 4096,
+      "repeated": 0,
+      "sfr_msun_yr": 1215315.4709716544,
+      "stars": 8192,
+      "steps": 2,
+      "traffic": {
+        "rounds": 694,
+        "sent_bytes": 17178624
+      },
+      "wind": {
+        "credited_j": 3.7326045208584055e+52,
+        "events": 4092,
+        "last_work": 0.009952389887377143,
+        "launched_kg": 9.795050844610653e+45,
+        "pending_j": 3.732031817313242e+52,
+        "spent_j": 5.727035451639749e+48,
+        "total_work": 0.01992229469402515
+      }
+    },
+    "seed2": {
+      "baryon_error": 2.4546421346626578e-14,
+      "dark": 901100.4118274408,
+      "epoch": 0.0101,
+      "gas": 167157.1978022374,
+      "hashes": {
+        "credits": "14105e56725ba5c402d45f4bf3d1c6ea922d501686cd689d1a8bfd26ec348bad",
+        "dark": "06a346926de7ef5915d1193c30c62525c59a76339409f9be1789d19e5d2c321d",
+        "gas": "5e9ce3bb3f2eba9f2d6a406d3ea4bf6e70a37e3f3a6730fcdc273d550099c401",
+        "stars": "791f026993d2bac4d5767ef3423469b768fb3a521c75ee99a6e0b171c9ed83e4"
+      },
+      "max_relative_momentum_error": 1.945975455116893e-16,
+      "max_relative_wind_error": 1.3427620190565271e-14,
+      "metal_error": 9.241602467250397e-14,
+      "momentum": [
+        74779.54148960595,
+        -32048.374924116833,
+        21365.583282744552
+      ],
+      "pages": 48,
+      "positive_credits": 4096,
+      "repeated": 0,
+      "sfr_msun_yr": 1220237.867507815,
+      "stars": 4096,
+      "steps": 1,
+      "traffic": {
+        "rounds": 225,
+        "sent_bytes": 3768320
+      },
+      "wind": {
+        "credited_j": 3.6957041633859314e+52,
+        "events": 2048,
+        "last_work": 0.009969904806648009,
+        "launched_kg": 4.902316018363056e+45,
+        "pending_j": 3.695417531513594e+52,
+        "spent_j": 2.866318723373879e+48,
+        "total_work": 0.009969904806648009
+      }
+    },
+    "store1": {
+      "baryon_error": 2.6635478482509635e-14,
+      "dark": 901100.4118274408,
+      "epoch": 0.010101,
+      "gas": 167156.98260761512,
+      "hashes": {
+        "credits": "6da656084efab613e3e1eaf7fe944ddb1ab6b11cd21f587c43ef6a8d8e7bd826",
+        "dark": "7b218478c2741b29762bba85696a953c36bdb5b9febf7c7151b7acd9f795c0ed",
+        "gas": "063d9b1e7df3ce9c8a5ecd7103d903fe59a87bf259a8d2ea2f2dd4a1bf21f4fe",
+        "stars": "1f570b104b9c759737fa8690471b578343fb46d001ee91f0b14c7b0624fae0ef"
+      },
+      "max_relative_momentum_error": 1.7027285232272815e-16,
+      "max_relative_wind_error": 5.2079984024835083e-14,
+      "metal_error": 9.241602467250397e-14,
+      "momentum": [
+        74779.54148960594,
+        -32048.374924116837,
+        21365.583282744552
+      ],
+      "pages": 64,
+      "positive_credits": 4096,
+      "repeated": 0,
+      "sfr_msun_yr": 1215315.4709717436,
+      "stars": 8192,
+      "steps": 2,
+      "traffic": {
+        "rounds": 0,
+        "sent_bytes": 0
+      },
+      "wind": {
+        "credited_j": 3.7326045208584055e+52,
+        "events": 0,
+        "last_work": -0.0,
+        "launched_kg": 0.0,
+        "pending_j": 3.732604520858406e+52,
+        "spent_j": 0.0,
+        "total_work": 0.0
+      }
+    },
+    "store4": {
+      "baryon_error": 2.6809566577166557e-14,
+      "dark": 901100.4118274408,
+      "epoch": 0.010101,
+      "gas": 167156.98260761512,
+      "hashes": {
+        "credits": "6da656084efab613e3e1eaf7fe944ddb1ab6b11cd21f587c43ef6a8d8e7bd826",
+        "dark": "7b218478c2741b29762bba85696a953c36bdb5b9febf7c7151b7acd9f795c0ed",
+        "gas": "063d9b1e7df3ce9c8a5ecd7103d903fe59a87bf259a8d2ea2f2dd4a1bf21f4fe",
+        "stars": "1f570b104b9c759737fa8690471b578343fb46d001ee91f0b14c7b0624fae0ef"
+      },
+      "max_relative_momentum_error": 1.7027285232272815e-16,
+      "max_relative_wind_error": 1.1965387816682241e-14,
+      "metal_error": 9.241602467250397e-14,
+      "momentum": [
+        74779.54148960594,
+        -32048.374924116837,
+        21365.583282744552
+      ],
+      "pages": 64,
+      "positive_credits": 4096,
+      "repeated": 0,
+      "sfr_msun_yr": 1215315.4709716365,
+      "stars": 8192,
+      "steps": 2,
+      "traffic": {
+        "rounds": 0,
+        "sent_bytes": 327680
+      },
+      "wind": {
+        "credited_j": 3.7326045208584055e+52,
+        "events": 0,
+        "last_work": -0.0,
+        "launched_kg": 0.0,
+        "pending_j": 3.732604520858406e+52,
+        "spent_j": 0.0,
+        "total_work": 0.0
+      }
+    }
+  },
+  "clocks": {
+    "launch1": [
+      {
+        "dark": [
+          4096
+        ],
+        "drifts": 1,
+        "kicks": [
+          0
+        ],
+        "sink": null,
+        "stars": [
+          0
+        ],
+        "step": 1
+      },
+      {
+        "dark": [
+          4088,
+          8
+        ],
+        "drifts": 2,
+        "kicks": [
+          0,
+          41580
+        ],
+        "sink": 0,
+        "stars": [
+          4090,
+          6
+        ],
+        "step": 2
+      }
+    ],
+    "launch2": [
+      {
+        "dark": [
+          4096
+        ],
+        "drifts": 1,
+        "kicks": [
+          0
+        ],
+        "sink": null,
+        "stars": [
+          0
+        ],
+        "step": 1
+      },
+      {
+        "dark": [
+          4088,
+          8
+        ],
+        "drifts": 2,
+        "kicks": [
+          0,
+          41580
+        ],
+        "sink": 0,
+        "stars": [
+          4090,
+          6
+        ],
+        "step": 2
+      }
+    ],
+    "launch4": [
+      {
+        "dark": [
+          4096
+        ],
+        "drifts": 1,
+        "kicks": [
+          0
+        ],
+        "sink": null,
+        "stars": [
+          0
+        ],
+        "step": 1
+      },
+      {
+        "dark": [
+          4088,
+          8
+        ],
+        "drifts": 2,
+        "kicks": [
+          0,
+          41580
+        ],
+        "sink": 0,
+        "stars": [
+          4090,
+          6
+        ],
+        "step": 2
+      }
+    ],
+    "resume3": [
+      {
+        "dark": [
+          4096
+        ],
+        "drifts": 1,
+        "kicks": [
+          0
+        ],
+        "sink": null,
+        "stars": [
+          0
+        ],
+        "step": 1
+      },
+      {
+        "dark": [
+          4088,
+          8
+        ],
+        "drifts": 2,
+        "kicks": [
+          0,
+          41580
+        ],
+        "sink": 0,
+        "stars": [
+          4090,
+          6
+        ],
+        "step": 2
+      }
+    ],
+    "seed2": [
+      {
+        "dark": [
+          4096
+        ],
+        "drifts": 1,
+        "kicks": [
+          0
+        ],
+        "sink": null,
+        "stars": [
+          0
+        ],
+        "step": 1
+      }
+    ],
+    "store1": [
+      {
+        "dark": [
+          4096
+        ],
+        "drifts": 1,
+        "kicks": [
+          0
+        ],
+        "sink": null,
+        "stars": [
+          0
+        ],
+        "step": 1
+      },
+      {
+        "dark": [
+          4088,
+          8
+        ],
+        "drifts": 2,
+        "kicks": [
+          0,
+          41580
+        ],
+        "sink": 0,
+        "stars": [
+          4090,
+          6
+        ],
+        "step": 2
+      }
+    ],
+    "store4": [
+      {
+        "dark": [
+          4096
+        ],
+        "drifts": 1,
+        "kicks": [
+          0
+        ],
+        "sink": null,
+        "stars": [
+          0
+        ],
+        "step": 1
+      },
+      {
+        "dark": [
+          4088,
+          8
+        ],
+        "drifts": 2,
+        "kicks": [
+          0,
+          41580
+        ],
+        "sink": 0,
+        "stars": [
+          4090,
+          6
+        ],
+        "step": 2
+      }
+    ]
+  },
+  "controls": 52,
+  "refused": [
+    "mismatch3"
+  ],
+  "relative_source_difference": {
+    "launch2": 7.690943562760892e-14,
+    "launch4": 8.39101142593084e-14,
+    "resume3": 7.690943562760892e-14,
+    "store4": 8.812699141823907e-14
+  }
+}
