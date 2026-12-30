@@ -15,7 +15,7 @@
 //! This is for weak fields. The Riemann solver of the gas does not know the field, so
 //! there is no dissipation in magnetic shocks beyond that of the gas.
 
-use super::{Carried, Fits, damp::Signs};
+use super::{Carried, Fits, damp::Signs, divided};
 use crate::{
     gas::Gas,
     vector::{Vec3, add, dot, scale, shift, sub},
@@ -50,16 +50,15 @@ fn forces(gas: &Gas, stress: &[Vec3]) -> Vec<Vec3> {
             scale(face.area, stress[index])
         })
         .collect();
-    (0..gas.len())
-        .into_par_iter()
-        .map(|cell| {
+    gas.rows(|cell| signed(gas, cell, &through))
+}
+
+fn signed(gas: &Gas, cell: usize, through: &[Vec3]) -> Vec3 {
             let faces = gas.mesh.faces_of(cell).iter();
             faces.fold([0.0; 3], |sum, &index| {
                 let left = gas.mesh.faces[index as usize].left as usize == cell;
                 shift(sum, if left { -1.0 } else { 1.0 }, through[index as usize])
             })
-        })
-        .collect()
 }
 
 impl Carried {
@@ -69,7 +68,6 @@ impl Carried {
             fits[cell].as_ref().map(|fit| fit.field(offset))
         };
         let field = |face: &Face| {
-            // There is no field at a wall.
             if face.right == WALL {
                 return [0.0; 3];
             }
@@ -78,12 +76,25 @@ impl Carried {
             let none = [0.0; 3];
             scale(0.5, add(left.unwrap_or(none), right.unwrap_or(none)))
         };
-        let field: Vec<_> = gas.mesh.faces.par_iter().map(field).collect();
-        let faces = gas.mesh.faces.par_iter().zip(&field);
-        let mut stress: Vec<_> = faces.map(|(face, b)| stress(*b, face.normal)).collect();
-        let seep = self.damp(gas, fits, &field, &mut stress);
+        let turns = self.damped.then(|| divided::turns(gas, fits));
+        let flux = divided::faces(gas, |k| {
+            let face = &gas.mesh.faces[k];
+            let b = field(face);
+            let mut s = stress(b, face.normal);
+            let a = turns.as_ref().map_or([0.;3], |t| Self::damp_face(gas, fits, t, face, b, &mut s));
+            [b[0],b[1],b[2],s[0],s[1],s[2],a[0],a[1],a[2]]
+        });
+        let field = flux.iter().map(|r| [r[0],r[1],r[2]]).collect();
+        let stress:Vec<_> = flux.iter().map(|r| [r[3],r[4],r[5]]).collect();
+        let seep = if self.damped {
+            let across: Vec<_> = flux.iter().map(|r| [r[6],r[7],r[8]]).collect();
+            gas.rows(|cell| scale(1.0 / gas.mesh.shapes[cell].volume, signed(gas,cell,&across)))
+        } else {
+            Vec::new()
+        };
+        drop(flux);
         let forces = forces(gas, &stress);
-        let courant = (0..gas.len())
+        let courant = gas.own()
             .into_par_iter()
             .filter_map(|cell| {
                 let b = fits[cell].as_ref()?.field([0.0; 3]);
@@ -92,6 +103,7 @@ impl Carried {
                 Some(gas.thickness(cell) / fast)
             })
             .reduce(|| f64::INFINITY, f64::min);
+        let courant = -gas.most(-courant);
         Pushes {
             forces,
             field,
@@ -105,20 +117,21 @@ impl Carried {
     /// Lets the forces act for a time. The heat of the gas stays. Returns the work on
     /// every cell.
     pub(crate) fn push(&mut self, gas: &mut Gas, forces: &[Vec3], time: f64) -> Vec<f64> {
-        let work: Vec<f64> = gas
-            .cells
-            .par_iter_mut()
-            .zip(forces)
-            .map(|(cell, force)| {
+        let own = gas.own();
+        let mut work = vec![0.0;gas.len()];
+        gas.cells[own.clone()].par_iter_mut()
+            .zip(&forces[own.clone()]).zip(&mut work[own.clone()])
+            .for_each(|((cell, force), change)| {
                 if *force == [0.0; 3] {
-                    return 0.0;
+                    return;
                 }
                 let before = cell.energy;
                 cell.kick(scale(time / cell.mass, *force));
-                cell.energy - before
-            })
-            .collect();
-        self.work += work.iter().sum::<f64>();
+                *change = cell.energy - before;
+            });
+        gas.refresh();
+        let [total] = divided::totals(gas, [0.0], |[n]| [work[own].iter().fold(n, |sum,x| sum+x)]);
+        self.work += total;
         work
     }
 }
