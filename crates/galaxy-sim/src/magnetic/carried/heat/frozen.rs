@@ -179,9 +179,12 @@ impl Audit {
     pub(crate) fn finish(self, gas: &mut Gas, fits: &Fits, payment: Option<Payment>) {
         if let Some(p) = payment {
             p.check(gas);
-            for c in self.sample {
+            for c in &self.sample {
                 p.cell(gas, fits, c.i);
             }
+        }
+        if let Some(saved) = &self.saved {
+            saved.clear(gas, &self.sample);
         }
         // No inactive gas step or restart can retain the experimental tracer.
         for cell in &mut gas.cells {

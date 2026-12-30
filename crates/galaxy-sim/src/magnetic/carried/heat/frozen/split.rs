@@ -1,6 +1,6 @@
 //! Evaluate both potential arrays on both meshes, keeping the cell labels fixed.
 use super::{Carried, Fits, Gas, Sample, Vec3, field, rate};
-use crate::vector::add;
+use crate::{gas::ENTROPY, vector::add};
 use std::f64::consts::TAU;
 
 pub(super) struct Saved {
@@ -20,6 +20,15 @@ impl Saved {
         dt: f64,
         initial: f64,
     ) -> Self {
+        // The extra passive label is read before settling heat. All traces
+        // are removed before the next gas step, then checked by restart hash.
+        if carried.damped {
+            assert_eq!(gas.faint, 0.);
+            for cell in &mut gas.cells {
+                assert_eq!(cell.tracers[ENTROPY], 0.);
+                cell.tracers[ENTROPY] = cell.tracers[0];
+            }
+        }
         let mut source = 0.;
         for i in 0..gas.len() {
             let change = 0.5 * dt * gas.cells[i].mass * rate(gas, fits, i);
@@ -52,11 +61,63 @@ impl Saved {
             self.initial, self.source, total.tracers[0]
         );
         assert!((end - self.initial - self.source - last).abs() <= 1e-10 * mass);
+        if self.field.damped {
+            self.damped(gas, carried, fits, cells);
+            return;
+        }
         let rows = crossed(&self.old, gas, &self.field, carried, self.dt);
         for c in cells {
             rows[c.i].write(c.i);
         }
     }
+
+    /// Hold both gas states fixed, suppressing only the explicit potential
+    /// increment in a shadow copy. Neither replay supplies the next state.
+    fn damped(&self, gas: &Gas, carried: &Carried, fits: &Fits, cells: &[Sample]) {
+        assert!(carried.damped && carried.careful);
+        let total = gas.total();
+        let drift = (total.tracers[ENTROPY] - self.initial) / total.mass;
+        assert!(drift.abs() <= 1e-10);
+        let old = &self.old;
+        let mut before = self.field.before(old).unwrap();
+        let mut plain = self.field.clone();
+        plain.advance(&before, gas, self.dt).unwrap();
+        before.seep = self.field.pushes(old, &before.fits).seep;
+        let mut check = self.field.clone();
+        check.advance(&before, gas, self.dt).unwrap();
+        assert_eq!(check.potential, carried.potential);
+        assert_eq!(check.linear, 0);
+        let star = bz(gas, &plain);
+        println!("PASSIVE {drift:.16e}");
+        for c in cells {
+            let i = c.i;
+            let [b0, b1] = [&before.fits, fits].map(|f| field(f, i)[2]);
+            let (m0, m1) = (old.cells[i].mass, gas.cells[i].mass);
+            let v1 = gas.mesh.shapes[i].volume;
+            let label = gas.primitive(i).tracers[ENTROPY];
+            let [k0, k1] = [old, gas].map(|state| entropy(state, i));
+            println!(
+                "PART {i} {m0:.16e} {m1:.16e} {v1:.16e} {b0:.16e} {:.16e} {b1:.16e} {label:.16e} {k0:.16e} {k1:.16e}",
+                star[i]
+            );
+        }
+    }
+
+    pub(super) fn clear(&self, gas: &mut Gas, cells: &[Sample]) {
+        if self.field.damped {
+            for c in cells {
+                println!("PAID {} {:.16e}", c.i, entropy(gas, c.i));
+            }
+            for cell in &mut gas.cells {
+                cell.tracers[ENTROPY] = 0.;
+            }
+        }
+    }
+}
+
+fn entropy(gas: &Gas, i: usize) -> f64 {
+    let q = gas.primitive(i);
+    q.pressure / q.density.powf(gas.gamma)
 }
 
 fn bz(gas: &Gas, a: &Carried) -> Vec<f64> {

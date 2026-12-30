@@ -16,14 +16,20 @@ fn smooth(n: usize) -> System {
     ))
 }
 
-fn bytes(s: &System) -> (Vec<u8>, Vec<u8>) {
+pub(super) fn bytes(s: &System) -> (Vec<u8>, Vec<u8>) {
     let gas = s.to_bytes();
     let field = s.carried.as_ref().unwrap().to_bytes(&gas);
     (gas, field)
 }
 
 /// Step the original without observation. Discard the trial after checking it.
-fn checkpoint(s: &mut System, target: f64, end: f64, probe: Probe, mut previous: f64) -> f64 {
+pub(super) fn checkpoint(
+    s: &mut System,
+    target: f64,
+    end: f64,
+    probe: Probe,
+    mut previous: f64,
+) -> f64 {
     // The last ordinary interval of the preceding trial can already have
     // crossed this target. Its endpoint is then the requested checkpoint.
     assert!(previous < target && previous <= s.time);

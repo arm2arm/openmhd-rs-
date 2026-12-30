@@ -15,7 +15,7 @@ const END: f64 = 0.6;
 
 // Potential of a smooth turn from Bz=b to -b. Bx is zero, the magnetic
 // normal stress is b²/2 everywhere, and the two transverse fluxes vanish.
-fn rotation(x: f64, b: f64) -> Vec3 {
+pub(super) fn rotation(x: f64, b: f64) -> Vec3 {
     let z = x.abs();
     let (azimuth, vertical) = if z <= QUARTER - HALF {
         (z, 0.)
@@ -98,7 +98,7 @@ impl<const N: usize> Moments<N> {
     }
 }
 
-fn sample(s: &System, strength: f64, before: &Conserved, energy0: f64) {
+pub(super) fn sample(s: &System, strength: f64, before: &Conserved, energy0: f64) {
     let gas = &s.gas;
     let field = s.carried.as_ref().unwrap();
     let mid = gas.domain.width[0] * 0.5;
