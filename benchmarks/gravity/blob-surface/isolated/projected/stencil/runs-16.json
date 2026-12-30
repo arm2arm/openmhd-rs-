@@ -1,0 +1,186 @@
+{
+  "source": "24ceab22a93a8c8a77576167753e3526eeda0090",
+  "driver": "0d3f2a76eade9fc35a7e1c8ec48635a27f5aa771",
+  "preflight": {
+    "reader.json": "7a89dd746dc4c2dc76a22e83637008c0d6302ade67fbe46f2564ba16c3cfcb49",
+    "rust.json": "ecf04815ef2d92f9afca0c06b6535d69fae709bff8eebdfbdc3f856831560158",
+    "results.json": "633570c4e1dc9ad5e37f50d68ac2900928741c5ea24581101ef842c0da377b06",
+    "through-64.json": "efc76c3c7011cea47b605e39bc4d242db4e365d193ef3d840e51932799b6c2a8",
+    "paired.json.gz": "eb3772e4f1334924ea961cf0a821305087c0693854a380c1db8dd267981d7d59",
+    "coarse.json": "7f37ce9ba6babcb5bafccbf632165e6fd6d6369e26834f6370ba43b2a9071111"
+  },
+  "runs": {
+    "stencil-guide-plus-16": {
+      "name": "om26-cst24ceab22m16-stencil-guide-plus-16.1",
+      "args": [
+        "timeout",
+        "1800",
+        "python3",
+        "-B",
+        "measure.py",
+        "stencil",
+        "guide",
+        "plus",
+        "16"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "6Gi",
+      "inputs": {
+        "measure.py": "ac2a95b9f7e284d7c13d1cca88c43a0fdd5a154cf18bdf361c05d04499c47e33",
+        "check.py": "dc456e8da7ef6d05bccf437fd4850f3d0f7c6293b8316d7e534440a252abcb90",
+        "audit.py": "aecd68e8bb27ee35a5567c5ebf59b122de7a2bc23561705d01816d830db5ad29",
+        "seam.py": "e02f4eaf7e2e75aa4d6fc96d8cc3996f549facedabe8bb8ff81a6dd31b41047a",
+        "transport.py": "934a3730d7490f40f2bed5805184c847e519bf9d8c1bc1bcaec897f7965b6c79",
+        "isolated.py": "3c9d8085a085d90f3fc4a3bb98e048ee06fd293a90830a996d0dc7b480ecf214",
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "field.py": "d4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97",
+        "specific.py": "0f3c80e7c445db7a496b1b7791ac4691e022b7a3e346cc76cacb584c89001790",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24",
+        "solver": "fc6d7179e6bedbc93423e107101aa08c0c56af80344591c5b2857077931f4e44"
+      },
+      "command_sha256": "d4dbb7e67dc49e072b843038be0a96e5ea1f90b857dc4a4eaf6ee0b9b903565f",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "79da0c2c7e8d1e877e7c37c7a6582869a38ef806e10c64ff569ee4b305020f25",
+      "start": "Wed Dec 30 11:01:05 AM UTC 2026",
+      "end": "Wed Dec 30 11:01:37 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "6442450944"
+      ],
+      "receipt": "Wed Dec 30 11:01:05 AM UTC 2026\nx86_64\n1\nmax 100000\n6442450944\nac2a95b9f7e284d7c13d1cca88c43a0fdd5a154cf18bdf361c05d04499c47e33  measure.py\ndc456e8da7ef6d05bccf437fd4850f3d0f7c6293b8316d7e534440a252abcb90  check.py\naecd68e8bb27ee35a5567c5ebf59b122de7a2bc23561705d01816d830db5ad29  audit.py\ne02f4eaf7e2e75aa4d6fc96d8cc3996f549facedabe8bb8ff81a6dd31b41047a  seam.py\n934a3730d7490f40f2bed5805184c847e519bf9d8c1bc1bcaec897f7965b6c79  transport.py\n3c9d8085a085d90f3fc4a3bb98e048ee06fd293a90830a996d0dc7b480ecf214  isolated.py\nd7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846  check_surface.py\nd4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97  field.py\n0f3c80e7c445db7a496b1b7791ac4691e022b7a3e346cc76cacb584c89001790  specific.py\n6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c  spin.py\n92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24  spin_grid.py\nfc6d7179e6bedbc93423e107101aa08c0c56af80344591c5b2857077931f4e44  solver\nWed Dec 30 11:01:37 AM UTC 2026\nstatus 0\n79da0c2c7e8d1e877e7c37c7a6582869a38ef806e10c64ff569ee4b305020f25  progress\n"
+    },
+    "stencil-guide-minus-16": {
+      "name": "om26-cst24ceab22m16-stencil-guide-minus-16.1",
+      "args": [
+        "timeout",
+        "1800",
+        "python3",
+        "-B",
+        "measure.py",
+        "stencil",
+        "guide",
+        "minus",
+        "16"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "6Gi",
+      "inputs": {
+        "measure.py": "ac2a95b9f7e284d7c13d1cca88c43a0fdd5a154cf18bdf361c05d04499c47e33",
+        "check.py": "dc456e8da7ef6d05bccf437fd4850f3d0f7c6293b8316d7e534440a252abcb90",
+        "audit.py": "aecd68e8bb27ee35a5567c5ebf59b122de7a2bc23561705d01816d830db5ad29",
+        "seam.py": "e02f4eaf7e2e75aa4d6fc96d8cc3996f549facedabe8bb8ff81a6dd31b41047a",
+        "transport.py": "934a3730d7490f40f2bed5805184c847e519bf9d8c1bc1bcaec897f7965b6c79",
+        "isolated.py": "3c9d8085a085d90f3fc4a3bb98e048ee06fd293a90830a996d0dc7b480ecf214",
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "field.py": "d4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97",
+        "specific.py": "0f3c80e7c445db7a496b1b7791ac4691e022b7a3e346cc76cacb584c89001790",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24",
+        "solver": "fc6d7179e6bedbc93423e107101aa08c0c56af80344591c5b2857077931f4e44"
+      },
+      "command_sha256": "0f1b0785c61d9d364d06f0d9a6a96e40d613441b36564abc29ac8626722a347a",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "1297ad4420b610cc1681248c9fc466c9f8afc7b8e52ea1d2acbf4216c39caa18",
+      "start": "Wed Dec 30 11:00:59 AM UTC 2026",
+      "end": "Wed Dec 30 11:01:31 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "6442450944"
+      ],
+      "receipt": "Wed Dec 30 11:00:59 AM UTC 2026\nx86_64\n1\nmax 100000\n6442450944\nac2a95b9f7e284d7c13d1cca88c43a0fdd5a154cf18bdf361c05d04499c47e33  measure.py\ndc456e8da7ef6d05bccf437fd4850f3d0f7c6293b8316d7e534440a252abcb90  check.py\naecd68e8bb27ee35a5567c5ebf59b122de7a2bc23561705d01816d830db5ad29  audit.py\ne02f4eaf7e2e75aa4d6fc96d8cc3996f549facedabe8bb8ff81a6dd31b41047a  seam.py\n934a3730d7490f40f2bed5805184c847e519bf9d8c1bc1bcaec897f7965b6c79  transport.py\n3c9d8085a085d90f3fc4a3bb98e048ee06fd293a90830a996d0dc7b480ecf214  isolated.py\nd7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846  check_surface.py\nd4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97  field.py\n0f3c80e7c445db7a496b1b7791ac4691e022b7a3e346cc76cacb584c89001790  specific.py\n6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c  spin.py\n92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24  spin_grid.py\nfc6d7179e6bedbc93423e107101aa08c0c56af80344591c5b2857077931f4e44  solver\nWed Dec 30 11:01:31 AM UTC 2026\nstatus 0\n1297ad4420b610cc1681248c9fc466c9f8afc7b8e52ea1d2acbf4216c39caa18  progress\n"
+    },
+    "stencil-zero-plus-16": {
+      "name": "om26-cst24ceab22m16-stencil-zero-plus-16.1",
+      "args": [
+        "timeout",
+        "1800",
+        "python3",
+        "-B",
+        "measure.py",
+        "stencil",
+        "zero",
+        "plus",
+        "16"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "6Gi",
+      "inputs": {
+        "measure.py": "ac2a95b9f7e284d7c13d1cca88c43a0fdd5a154cf18bdf361c05d04499c47e33",
+        "check.py": "dc456e8da7ef6d05bccf437fd4850f3d0f7c6293b8316d7e534440a252abcb90",
+        "audit.py": "aecd68e8bb27ee35a5567c5ebf59b122de7a2bc23561705d01816d830db5ad29",
+        "seam.py": "e02f4eaf7e2e75aa4d6fc96d8cc3996f549facedabe8bb8ff81a6dd31b41047a",
+        "transport.py": "934a3730d7490f40f2bed5805184c847e519bf9d8c1bc1bcaec897f7965b6c79",
+        "isolated.py": "3c9d8085a085d90f3fc4a3bb98e048ee06fd293a90830a996d0dc7b480ecf214",
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "field.py": "d4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97",
+        "specific.py": "0f3c80e7c445db7a496b1b7791ac4691e022b7a3e346cc76cacb584c89001790",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24",
+        "solver": "fc6d7179e6bedbc93423e107101aa08c0c56af80344591c5b2857077931f4e44"
+      },
+      "command_sha256": "554ba46683091ed9456f0dd433e1da4428f5d1932fc84a9adffcc0ee5e11198e",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "da9614084f7a0f614a0b2c8bab984fc9894dc5915086964c58498ecf50c30019",
+      "start": "Wed Dec 30 11:01:01 AM UTC 2026",
+      "end": "Wed Dec 30 11:01:32 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "6442450944"
+      ],
+      "receipt": "Wed Dec 30 11:01:01 AM UTC 2026\nx86_64\n1\nmax 100000\n6442450944\nac2a95b9f7e284d7c13d1cca88c43a0fdd5a154cf18bdf361c05d04499c47e33  measure.py\ndc456e8da7ef6d05bccf437fd4850f3d0f7c6293b8316d7e534440a252abcb90  check.py\naecd68e8bb27ee35a5567c5ebf59b122de7a2bc23561705d01816d830db5ad29  audit.py\ne02f4eaf7e2e75aa4d6fc96d8cc3996f549facedabe8bb8ff81a6dd31b41047a  seam.py\n934a3730d7490f40f2bed5805184c847e519bf9d8c1bc1bcaec897f7965b6c79  transport.py\n3c9d8085a085d90f3fc4a3bb98e048ee06fd293a90830a996d0dc7b480ecf214  isolated.py\nd7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846  check_surface.py\nd4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97  field.py\n0f3c80e7c445db7a496b1b7791ac4691e022b7a3e346cc76cacb584c89001790  specific.py\n6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c  spin.py\n92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24  spin_grid.py\nfc6d7179e6bedbc93423e107101aa08c0c56af80344591c5b2857077931f4e44  solver\nWed Dec 30 11:01:32 AM UTC 2026\nstatus 0\nda9614084f7a0f614a0b2c8bab984fc9894dc5915086964c58498ecf50c30019  progress\n"
+    },
+    "stencil-zero-minus-16": {
+      "name": "om26-cst24ceab22m16-stencil-zero-minus-16.1",
+      "args": [
+        "timeout",
+        "1800",
+        "python3",
+        "-B",
+        "measure.py",
+        "stencil",
+        "zero",
+        "minus",
+        "16"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "6Gi",
+      "inputs": {
+        "measure.py": "ac2a95b9f7e284d7c13d1cca88c43a0fdd5a154cf18bdf361c05d04499c47e33",
+        "check.py": "dc456e8da7ef6d05bccf437fd4850f3d0f7c6293b8316d7e534440a252abcb90",
+        "audit.py": "aecd68e8bb27ee35a5567c5ebf59b122de7a2bc23561705d01816d830db5ad29",
+        "seam.py": "e02f4eaf7e2e75aa4d6fc96d8cc3996f549facedabe8bb8ff81a6dd31b41047a",
+        "transport.py": "934a3730d7490f40f2bed5805184c847e519bf9d8c1bc1bcaec897f7965b6c79",
+        "isolated.py": "3c9d8085a085d90f3fc4a3bb98e048ee06fd293a90830a996d0dc7b480ecf214",
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "field.py": "d4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97",
+        "specific.py": "0f3c80e7c445db7a496b1b7791ac4691e022b7a3e346cc76cacb584c89001790",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24",
+        "solver": "fc6d7179e6bedbc93423e107101aa08c0c56af80344591c5b2857077931f4e44"
+      },
+      "command_sha256": "aa8d5ba3345e4e2564c9a816f7e7ed925d0307d59445e7d0ac41dd8fddaf3506",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "fe17383e11fd2a4d157227ddd271d3648e2cde3126260315757ef39dfbd52dbc",
+      "start": "Wed Dec 30 11:01:03 AM UTC 2026",
+      "end": "Wed Dec 30 11:01:35 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "6442450944"
+      ],
+      "receipt": "Wed Dec 30 11:01:03 AM UTC 2026\nx86_64\n1\nmax 100000\n6442450944\nac2a95b9f7e284d7c13d1cca88c43a0fdd5a154cf18bdf361c05d04499c47e33  measure.py\ndc456e8da7ef6d05bccf437fd4850f3d0f7c6293b8316d7e534440a252abcb90  check.py\naecd68e8bb27ee35a5567c5ebf59b122de7a2bc23561705d01816d830db5ad29  audit.py\ne02f4eaf7e2e75aa4d6fc96d8cc3996f549facedabe8bb8ff81a6dd31b41047a  seam.py\n934a3730d7490f40f2bed5805184c847e519bf9d8c1bc1bcaec897f7965b6c79  transport.py\n3c9d8085a085d90f3fc4a3bb98e048ee06fd293a90830a996d0dc7b480ecf214  isolated.py\nd7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846  check_surface.py\nd4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97  field.py\n0f3c80e7c445db7a496b1b7791ac4691e022b7a3e346cc76cacb584c89001790  specific.py\n6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c  spin.py\n92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24  spin_grid.py\nfc6d7179e6bedbc93423e107101aa08c0c56af80344591c5b2857077931f4e44  solver\nWed Dec 30 11:01:35 AM UTC 2026\nstatus 0\nfe17383e11fd2a4d157227ddd271d3648e2cde3126260315757ef39dfbd52dbc  progress\n"
+    }
+  }
+}

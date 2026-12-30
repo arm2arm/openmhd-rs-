@@ -1,0 +1,995 @@
+{
+  "source": "24ceab22a93a8c8a77576167753e3526eeda0090",
+  "controls": [
+    {
+      "name": "om26-cst24ceab22t-case0.1",
+      "args": [
+        "timeout",
+        "240",
+        "./solver",
+        "--exact",
+        "tests::spin_grid_preserves_legacy_and_fixed_endpoint",
+        "--include-ignored"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "7a196b6489f864fff2761850daf207db466de96e58cdbb442b7708dbb4c398e0"
+      },
+      "command_sha256": "e6e30e806437a4531f0d6dbe54d146dcb1e290a172da3a6508b7d77e9ad15113",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "1793f6ff22edb5ecf655334c672d533d03d8a057a8b9df5da977990f2f300703",
+      "start": "Wed Dec 30 10:51:24 AM UTC 2026",
+      "end": "Wed Dec 30 10:51:24 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "receipt": "Wed Dec 30 10:51:24 AM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n7a196b6489f864fff2761850daf207db466de96e58cdbb442b7708dbb4c398e0  solver\nWed Dec 30 10:51:24 AM UTC 2026\nstatus 0\n1793f6ff22edb5ecf655334c672d533d03d8a057a8b9df5da977990f2f300703  progress\n",
+      "progress": "\nrunning 1 test\ntest tests::spin_grid_preserves_legacy_and_fixed_endpoint ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 32 filtered out; finished in 0.00s\n\n"
+    },
+    {
+      "name": "om26-cst24ceab22t-case1.1",
+      "args": [
+        "timeout",
+        "240",
+        "./solver",
+        "--exact",
+        "tests::spin_grid_rejects_invalid_requests",
+        "--include-ignored"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "7a196b6489f864fff2761850daf207db466de96e58cdbb442b7708dbb4c398e0"
+      },
+      "command_sha256": "9ab801fd03d7ea40ae3798187b0407dbb0b74952e49b69a29cb29b5b5ffd9d34",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "855c47aff9e2ae479985d282142a6acc714319f1cc87322f6968cae6bd22c56d",
+      "start": "Wed Dec 30 10:52:20 AM UTC 2026",
+      "end": "Wed Dec 30 10:52:20 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "receipt": "Wed Dec 30 10:52:20 AM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n7a196b6489f864fff2761850daf207db466de96e58cdbb442b7708dbb4c398e0  solver\nWed Dec 30 10:52:20 AM UTC 2026\nstatus 0\n855c47aff9e2ae479985d282142a6acc714319f1cc87322f6968cae6bd22c56d  progress\n",
+      "progress": "\nrunning 1 test\ntest tests::spin_grid_rejects_invalid_requests ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 32 filtered out; finished in 0.00s\n\n"
+    },
+    {
+      "name": "om26-cst24ceab22t-case2.1",
+      "args": [
+        "timeout",
+        "240",
+        "./solver",
+        "--exact",
+        "tests::spin_zero_restricts_grid_and_clock",
+        "--include-ignored"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "7a196b6489f864fff2761850daf207db466de96e58cdbb442b7708dbb4c398e0"
+      },
+      "command_sha256": "a1d3dbbc32d84f7e6626e33d1bce961c16515c9048281fde7d09ec7287e03bae",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "1af109144e810e4a329f77f956b968618aa0881cb7bd1ef9270fb9e8b60592af",
+      "start": "Wed Dec 30 10:51:44 AM UTC 2026",
+      "end": "Wed Dec 30 10:51:45 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "receipt": "Wed Dec 30 10:51:44 AM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n7a196b6489f864fff2761850daf207db466de96e58cdbb442b7708dbb4c398e0  solver\nWed Dec 30 10:51:45 AM UTC 2026\nstatus 0\n1af109144e810e4a329f77f956b968618aa0881cb7bd1ef9270fb9e8b60592af  progress\n",
+      "progress": "\nrunning 1 test\ntest tests::spin_zero_restricts_grid_and_clock ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 32 filtered out; finished in 0.00s\n\n"
+    },
+    {
+      "name": "om26-cst24ceab22t-case3.1",
+      "args": [
+        "timeout",
+        "240",
+        "./solver",
+        "--exact",
+        "tests::spin_zero_matches_rotating_material",
+        "--include-ignored"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "7a196b6489f864fff2761850daf207db466de96e58cdbb442b7708dbb4c398e0"
+      },
+      "command_sha256": "e191bd2c5adcca783cd0eadbd8e1134efe7a5eb1b5496240b4e5f1eed50dd663",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "e9f5305042d2b0a716cfff7dbf41f73e5f381d3b01b57fc1a29a99ceeaf85540",
+      "start": "Wed Dec 30 10:51:54 AM UTC 2026",
+      "end": "Wed Dec 30 10:51:54 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "receipt": "Wed Dec 30 10:51:54 AM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n7a196b6489f864fff2761850daf207db466de96e58cdbb442b7708dbb4c398e0  solver\nWed Dec 30 10:51:54 AM UTC 2026\nstatus 0\ne9f5305042d2b0a716cfff7dbf41f73e5f381d3b01b57fc1a29a99ceeaf85540  progress\n",
+      "progress": "\nrunning 1 test\ntest tests::spin_zero_matches_rotating_material ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 32 filtered out; finished in 0.29s\n\n"
+    },
+    {
+      "name": "om26-cst24ceab22t-case4.1",
+      "args": [
+        "timeout",
+        "240",
+        "./solver",
+        "--exact",
+        "tests::spin_pair_preserves_blob_density_pressure_and_guide",
+        "--include-ignored"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "7a196b6489f864fff2761850daf207db466de96e58cdbb442b7708dbb4c398e0"
+      },
+      "command_sha256": "e596945373e63e7a4b636b385971b374340ddb54c852ae76fd46cb0c4c8bf08f",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "7606483140d96e7006fcc8eb5d6e6bf45efbe76b3be6c09fa256e5ea5445c462",
+      "start": "Wed Dec 30 10:51:19 AM UTC 2026",
+      "end": "Wed Dec 30 10:51:20 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "receipt": "Wed Dec 30 10:51:19 AM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n7a196b6489f864fff2761850daf207db466de96e58cdbb442b7708dbb4c398e0  solver\nWed Dec 30 10:51:20 AM UTC 2026\nstatus 0\n7606483140d96e7006fcc8eb5d6e6bf45efbe76b3be6c09fa256e5ea5445c462  progress\n",
+      "progress": "\nrunning 1 test\ntest tests::spin_pair_preserves_blob_density_pressure_and_guide ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 32 filtered out; finished in 0.21s\n\n"
+    },
+    {
+      "name": "om26-cst24ceab22t-case5.1",
+      "args": [
+        "timeout",
+        "240",
+        "./solver",
+        "--exact",
+        "tests::spin_pair_reverses_angular_momentum_without_bulk_motion",
+        "--include-ignored"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "7a196b6489f864fff2761850daf207db466de96e58cdbb442b7708dbb4c398e0"
+      },
+      "command_sha256": "e35c3257724dc48f87e5b75ae256cb5a5c94fc987b672bec01b7542f30bbe94f",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "bcf454410f272d8217266b8edbb602c33dcb739848282e8be2fbd3d31e03faff",
+      "start": "Wed Dec 30 10:54:15 AM UTC 2026",
+      "end": "Wed Dec 30 10:54:16 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "receipt": "Wed Dec 30 10:54:15 AM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n7a196b6489f864fff2761850daf207db466de96e58cdbb442b7708dbb4c398e0  solver\nWed Dec 30 10:54:16 AM UTC 2026\nstatus 0\nbcf454410f272d8217266b8edbb602c33dcb739848282e8be2fbd3d31e03faff  progress\n",
+      "progress": "\nrunning 1 test\ntest tests::spin_pair_reverses_angular_momentum_without_bulk_motion ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 32 filtered out; finished in 0.20s\n\n"
+    },
+    {
+      "name": "om26-cst24ceab22t-case6.1",
+      "args": [
+        "timeout",
+        "240",
+        "./solver",
+        "--exact",
+        "tests::initial_frame_records_every_cell_and_its_density",
+        "--include-ignored"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "7a196b6489f864fff2761850daf207db466de96e58cdbb442b7708dbb4c398e0"
+      },
+      "command_sha256": "220ba76f872838a166c54ea38d1ae9bc48cf368ba144661b1a099c19faa29eab",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "536e0937cb121586c8def33dc5dee0d738151bab222b2a66ac87d0022837fd15",
+      "start": "Wed Dec 30 10:51:51 AM UTC 2026",
+      "end": "Wed Dec 30 10:51:52 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "receipt": "Wed Dec 30 10:51:51 AM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n7a196b6489f864fff2761850daf207db466de96e58cdbb442b7708dbb4c398e0  solver\nWed Dec 30 10:51:52 AM UTC 2026\nstatus 0\n536e0937cb121586c8def33dc5dee0d738151bab222b2a66ac87d0022837fd15  progress\n",
+      "progress": "\nrunning 1 test\ntest tests::initial_frame_records_every_cell_and_its_density ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 32 filtered out; finished in 0.07s\n\n"
+    },
+    {
+      "name": "om26-cst24ceab22t-case7.1",
+      "args": [
+        "timeout",
+        "240",
+        "./solver",
+        "--exact",
+        "tests::gas_kick_is_atomic_and_preserves_thermal_state",
+        "--include-ignored"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "7a196b6489f864fff2761850daf207db466de96e58cdbb442b7708dbb4c398e0"
+      },
+      "command_sha256": "cdb10a6423cf42bb988aab21d5f00426de6b659a4b6ed5797dcabe2923622545",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "c1c284bc0d65ce2abd330decf07a7d9499844e9bc98006f37e017c816a387e48",
+      "start": "Wed Dec 30 10:52:15 AM UTC 2026",
+      "end": "Wed Dec 30 10:52:15 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "receipt": "Wed Dec 30 10:52:15 AM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n7a196b6489f864fff2761850daf207db466de96e58cdbb442b7708dbb4c398e0  solver\nWed Dec 30 10:52:15 AM UTC 2026\nstatus 0\nc1c284bc0d65ce2abd330decf07a7d9499844e9bc98006f37e017c816a387e48  progress\n",
+      "progress": "\nrunning 1 test\ntest tests::gas_kick_is_atomic_and_preserves_thermal_state ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 32 filtered out; finished in 0.10s\n\n"
+    },
+    {
+      "name": "om26-cst24ceab22t-case8.1",
+      "args": [
+        "timeout",
+        "240",
+        "./solver",
+        "--exact",
+        "tests::fixed_mhd_impulse_preserves_field_pressure_and_restart",
+        "--include-ignored"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "7a196b6489f864fff2761850daf207db466de96e58cdbb442b7708dbb4c398e0"
+      },
+      "command_sha256": "a8c4995efecda1954e35065fe2177eaaee254218a19eb14f82f7e1321e8cdb82",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "97e80bbb1aed2489092e30b62dfeaff07e7b5eb54684e694debb2dfa077586df",
+      "start": "Wed Dec 30 10:51:57 AM UTC 2026",
+      "end": "Wed Dec 30 10:51:58 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "receipt": "Wed Dec 30 10:51:57 AM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n7a196b6489f864fff2761850daf207db466de96e58cdbb442b7708dbb4c398e0  solver\nWed Dec 30 10:51:58 AM UTC 2026\nstatus 0\n97e80bbb1aed2489092e30b62dfeaff07e7b5eb54684e694debb2dfa077586df  progress\n",
+      "progress": "\nrunning 1 test\ntest tests::fixed_mhd_impulse_preserves_field_pressure_and_restart ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 32 filtered out; finished in 0.43s\n\n"
+    },
+    {
+      "name": "om26-cst24ceab22t-case9.1",
+      "args": [
+        "timeout",
+        "240",
+        "./solver",
+        "--exact",
+        "isolated::live::tests::exact_saving",
+        "--include-ignored"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "7a196b6489f864fff2761850daf207db466de96e58cdbb442b7708dbb4c398e0"
+      },
+      "command_sha256": "3e52ecba27dad02e5306cc50410dc3a9f7854fc0c0bb82143faacc2f14da18e7",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "ce8acc429bdb5d80c8167fba1cdc6ac5cf4db54a3d1f6e14e7b3f5d70e728ce0",
+      "start": "Wed Dec 30 10:52:17 AM UTC 2026",
+      "end": "Wed Dec 30 10:52:17 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "receipt": "Wed Dec 30 10:52:17 AM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n7a196b6489f864fff2761850daf207db466de96e58cdbb442b7708dbb4c398e0  solver\nWed Dec 30 10:52:17 AM UTC 2026\nstatus 0\nce8acc429bdb5d80c8167fba1cdc6ac5cf4db54a3d1f6e14e7b3f5d70e728ce0  progress\n",
+      "progress": "\nrunning 1 test\ntest isolated::live::tests::exact_saving ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 32 filtered out; finished in 0.00s\n\n"
+    },
+    {
+      "name": "om26-cst24ceab22t-case10.1",
+      "args": [
+        "timeout",
+        "240",
+        "./solver",
+        "--exact",
+        "isolated::live::tests::rejects_missing_margin",
+        "--include-ignored"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "7a196b6489f864fff2761850daf207db466de96e58cdbb442b7708dbb4c398e0"
+      },
+      "command_sha256": "1b656101101063e859258499e8d75e36ce3840289b8565f0b1f02f70ed3c563f",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "26cd64c667a0964af5753c3adda014742ecf0a1a0c1a3c6c028ab5b7d7d83d1d",
+      "start": "Wed Dec 30 10:51:41 AM UTC 2026",
+      "end": "Wed Dec 30 10:51:41 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "receipt": "Wed Dec 30 10:51:41 AM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n7a196b6489f864fff2761850daf207db466de96e58cdbb442b7708dbb4c398e0  solver\nWed Dec 30 10:51:41 AM UTC 2026\nstatus 0\n26cd64c667a0964af5753c3adda014742ecf0a1a0c1a3c6c028ab5b7d7d83d1d  progress\n",
+      "progress": "\nrunning 1 test\ntest isolated::live::tests::rejects_missing_margin ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 32 filtered out; finished in 0.00s\n\n"
+    },
+    {
+      "name": "om26-cst24ceab22t-case11.1",
+      "args": [
+        "timeout",
+        "240",
+        "./solver",
+        "--exact",
+        "isolated::live::tests::guard_rejects_bad_energy_and_entropy",
+        "--include-ignored"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "7a196b6489f864fff2761850daf207db466de96e58cdbb442b7708dbb4c398e0"
+      },
+      "command_sha256": "302956f8aed4c701f63d7756e0f6b44d2d25e9898586483c2c4421909a83310b",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "8e3ae328ebe3b4b2652fcc4c283d7062fde07b3229bbbbc3b0b6444d799a2c6e",
+      "start": "Wed Dec 30 10:52:13 AM UTC 2026",
+      "end": "Wed Dec 30 10:52:14 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "receipt": "Wed Dec 30 10:52:13 AM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n7a196b6489f864fff2761850daf207db466de96e58cdbb442b7708dbb4c398e0  solver\nWed Dec 30 10:52:14 AM UTC 2026\nstatus 0\n8e3ae328ebe3b4b2652fcc4c283d7062fde07b3229bbbbc3b0b6444d799a2c6e  progress\n",
+      "progress": "\nrunning 1 test\ntest isolated::live::tests::guard_rejects_bad_energy_and_entropy ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 32 filtered out; finished in 0.11s\n\n"
+    },
+    {
+      "name": "om26-cst24ceab22t-case12.1",
+      "args": [
+        "timeout",
+        "240",
+        "./solver",
+        "--exact",
+        "isolated::opening::tests::reciprocal_opening",
+        "--include-ignored"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "7a196b6489f864fff2761850daf207db466de96e58cdbb442b7708dbb4c398e0"
+      },
+      "command_sha256": "36255f76dc132841b08e299e0ca0bb26258ec07d9292708aad2587ad1b2eed8c",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "2af05165c2ed3ca4a72b896e8c21686051c688755e586d7cd2bbd2582a579400",
+      "start": "Wed Dec 30 10:52:22 AM UTC 2026",
+      "end": "Wed Dec 30 10:52:22 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "receipt": "Wed Dec 30 10:52:22 AM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n7a196b6489f864fff2761850daf207db466de96e58cdbb442b7708dbb4c398e0  solver\nWed Dec 30 10:52:22 AM UTC 2026\nstatus 0\n2af05165c2ed3ca4a72b896e8c21686051c688755e586d7cd2bbd2582a579400  progress\n",
+      "progress": "\nrunning 1 test\ntest isolated::opening::tests::reciprocal_opening ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 32 filtered out; finished in 0.00s\n\n"
+    },
+    {
+      "name": "om26-cst24ceab22t-case13.1",
+      "args": [
+        "timeout",
+        "240",
+        "./solver",
+        "--exact",
+        "isolated::opening::tests::signed_transport",
+        "--include-ignored"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "7a196b6489f864fff2761850daf207db466de96e58cdbb442b7708dbb4c398e0"
+      },
+      "command_sha256": "9599ac0d3d3dacfdaa19db623ace54b725c4384541ad1e7dc1a2c5beac0edaaa",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "1e1f148d705178fd2279711184a10bdb230bcfa68b4f056a529d1f6c05d845be",
+      "start": "Wed Dec 30 10:52:26 AM UTC 2026",
+      "end": "Wed Dec 30 10:52:26 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "receipt": "Wed Dec 30 10:52:26 AM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n7a196b6489f864fff2761850daf207db466de96e58cdbb442b7708dbb4c398e0  solver\nWed Dec 30 10:52:26 AM UTC 2026\nstatus 0\n1e1f148d705178fd2279711184a10bdb230bcfa68b4f056a529d1f6c05d845be  progress\n",
+      "progress": "\nrunning 1 test\ntest isolated::opening::tests::signed_transport ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 32 filtered out; finished in 0.00s\n\n"
+    },
+    {
+      "name": "om26-cst24ceab22t-case14.1",
+      "args": [
+        "timeout",
+        "240",
+        "./solver",
+        "--exact",
+        "isolated::projected::tests::projected_root_keeps_small_work_and_identity",
+        "--include-ignored"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "7a196b6489f864fff2761850daf207db466de96e58cdbb442b7708dbb4c398e0"
+      },
+      "command_sha256": "6a4160d928bd4913494aaed1264c0c4a7ce53a5c72d2b077196bc4e71a7fe51e",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "bbbc7261a205599bd49b6fb97a9467d971365d0f24cde3652db92c4a0ea85ef7",
+      "start": "Wed Dec 30 10:52:30 AM UTC 2026",
+      "end": "Wed Dec 30 10:52:30 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "receipt": "Wed Dec 30 10:52:30 AM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n7a196b6489f864fff2761850daf207db466de96e58cdbb442b7708dbb4c398e0  solver\nWed Dec 30 10:52:30 AM UTC 2026\nstatus 0\nbbbc7261a205599bd49b6fb97a9467d971365d0f24cde3652db92c4a0ea85ef7  progress\n",
+      "progress": "\nrunning 1 test\ntest isolated::projected::tests::projected_root_keeps_small_work_and_identity ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 32 filtered out; finished in 0.00s\n\n"
+    },
+    {
+      "name": "om26-cst24ceab22t-case15.1",
+      "args": [
+        "timeout",
+        "240",
+        "./solver",
+        "--exact",
+        "isolated::projected::tests::projected_root_rejects_unsupported_work",
+        "--include-ignored"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "7a196b6489f864fff2761850daf207db466de96e58cdbb442b7708dbb4c398e0"
+      },
+      "command_sha256": "eef8674847dce1a66781a2df2d0da34c70fca1aa9c86812abe67458e6e5adb66",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "f97484e2d0f8b896af94fbbc72297cc2c9e43d58bca18edfcb75a333f298cb70",
+      "start": "Wed Dec 30 10:52:29 AM UTC 2026",
+      "end": "Wed Dec 30 10:52:29 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "receipt": "Wed Dec 30 10:52:29 AM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n7a196b6489f864fff2761850daf207db466de96e58cdbb442b7708dbb4c398e0  solver\nWed Dec 30 10:52:29 AM UTC 2026\nstatus 0\nf97484e2d0f8b896af94fbbc72297cc2c9e43d58bca18edfcb75a333f298cb70  progress\n",
+      "progress": "\nrunning 1 test\ntest isolated::projected::tests::projected_root_rejects_unsupported_work ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 32 filtered out; finished in 0.00s\n\n"
+    },
+    {
+      "name": "om26-cst24ceab22t-case16.1",
+      "args": [
+        "timeout",
+        "240",
+        "./solver",
+        "--exact",
+        "isolated::projected::tests::projected_options_keep_legacy_work_separate",
+        "--include-ignored"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "7a196b6489f864fff2761850daf207db466de96e58cdbb442b7708dbb4c398e0"
+      },
+      "command_sha256": "3774c33c637f89368685b5d6e5b836966fb0ac2b98ba3e308cb190afc2018c42",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "2d455a7ac2c0b491e2f15a3e50ebd42a2b7ed925c16f774158104f4f1ca300dc",
+      "start": "Wed Dec 30 10:52:32 AM UTC 2026",
+      "end": "Wed Dec 30 10:52:33 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "receipt": "Wed Dec 30 10:52:32 AM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n7a196b6489f864fff2761850daf207db466de96e58cdbb442b7708dbb4c398e0  solver\nWed Dec 30 10:52:33 AM UTC 2026\nstatus 0\n2d455a7ac2c0b491e2f15a3e50ebd42a2b7ed925c16f774158104f4f1ca300dc  progress\n",
+      "progress": "\nrunning 1 test\ntest isolated::projected::tests::projected_options_keep_legacy_work_separate ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 32 filtered out; finished in 0.00s\n\n"
+    },
+    {
+      "name": "om26-cst24ceab22t-case17.1",
+      "args": [
+        "timeout",
+        "240",
+        "./solver",
+        "--exact",
+        "isolated::projected::tests::projected_fine_lanes_preserve_direct_pairs",
+        "--include-ignored"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "7a196b6489f864fff2761850daf207db466de96e58cdbb442b7708dbb4c398e0"
+      },
+      "command_sha256": "75df49c569f9c4df5a4301408cd4d86e0bc624568c802a1681096607efac02a6",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "6386c73e4edc48bff8ef1e8a49344f8251116f2f21739e7848e3af4f93c30425",
+      "start": "Wed Dec 30 10:52:24 AM UTC 2026",
+      "end": "Wed Dec 30 10:52:24 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "receipt": "Wed Dec 30 10:52:24 AM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n7a196b6489f864fff2761850daf207db466de96e58cdbb442b7708dbb4c398e0  solver\nWed Dec 30 10:52:24 AM UTC 2026\nstatus 0\n6386c73e4edc48bff8ef1e8a49344f8251116f2f21739e7848e3af4f93c30425  progress\n",
+      "progress": "\nrunning 1 test\ntest isolated::projected::tests::projected_fine_lanes_preserve_direct_pairs ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 32 filtered out; finished in 0.08s\n\n"
+    },
+    {
+      "name": "om26-cst24ceab22t-case18.1",
+      "args": [
+        "timeout",
+        "240",
+        "./solver",
+        "--exact",
+        "isolated::projected::tests::projected_impulse_keeps_the_raw_field_and_matches_pair_energy",
+        "--include-ignored"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "7a196b6489f864fff2761850daf207db466de96e58cdbb442b7708dbb4c398e0"
+      },
+      "command_sha256": "b7f22411f775f886917cd0e9cdfe5bccdc7cb656c0264eb064f13e968ef2da35",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "d9b6577d542e2ce8bb2300c154d398897837bcd3ca0bfdd7520162aab9741e03",
+      "start": "Wed Dec 30 10:52:49 AM UTC 2026",
+      "end": "Wed Dec 30 10:52:49 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "receipt": "Wed Dec 30 10:52:49 AM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n7a196b6489f864fff2761850daf207db466de96e58cdbb442b7708dbb4c398e0  solver\nWed Dec 30 10:52:49 AM UTC 2026\nstatus 0\nd9b6577d542e2ce8bb2300c154d398897837bcd3ca0bfdd7520162aab9741e03  progress\n",
+      "progress": "\nrunning 1 test\ntest isolated::projected::tests::projected_impulse_keeps_the_raw_field_and_matches_pair_energy ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 32 filtered out; finished in 0.13s\n\n"
+    },
+    {
+      "name": "om26-cst24ceab22t-case19.1",
+      "args": [
+        "timeout",
+        "240",
+        "./solver",
+        "--exact",
+        "isolated::stencil::tests::closest_admissible_pair",
+        "--include-ignored"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "7a196b6489f864fff2761850daf207db466de96e58cdbb442b7708dbb4c398e0"
+      },
+      "command_sha256": "19fef13c70aecc79d9e501e3e67e0fbae209312c8ad7032423b310c624a372cc",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "b1d338b25517544f7127b24717eb74ba177fd39340a9712e7a34f00dbbbff853",
+      "start": "Wed Dec 30 10:52:34 AM UTC 2026",
+      "end": "Wed Dec 30 10:52:34 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "receipt": "Wed Dec 30 10:52:34 AM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n7a196b6489f864fff2761850daf207db466de96e58cdbb442b7708dbb4c398e0  solver\nWed Dec 30 10:52:34 AM UTC 2026\nstatus 0\nb1d338b25517544f7127b24717eb74ba177fd39340a9712e7a34f00dbbbff853  progress\n",
+      "progress": "\nrunning 1 test\ntest isolated::stencil::tests::closest_admissible_pair ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 32 filtered out; finished in 0.00s\n\n"
+    },
+    {
+      "name": "om26-cst24ceab22t-case20.1",
+      "args": [
+        "timeout",
+        "240",
+        "./solver",
+        "--exact",
+        "isolated::stencil::tests::reject_reversed_or_missing_saving",
+        "--include-ignored"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "7a196b6489f864fff2761850daf207db466de96e58cdbb442b7708dbb4c398e0"
+      },
+      "command_sha256": "53f48de757bef7e8f9bb6c6e100a209c34a3bede31dda61233925b5a313d60a6",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "06596249b526ea10bff852c97dd5722e8625e5d3e080691b2465786dca5831ea",
+      "start": "Wed Dec 30 10:52:47 AM UTC 2026",
+      "end": "Wed Dec 30 10:52:47 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "receipt": "Wed Dec 30 10:52:47 AM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n7a196b6489f864fff2761850daf207db466de96e58cdbb442b7708dbb4c398e0  solver\nWed Dec 30 10:52:47 AM UTC 2026\nstatus 0\n06596249b526ea10bff852c97dd5722e8625e5d3e080691b2465786dca5831ea  progress\n",
+      "progress": "\nrunning 1 test\ntest isolated::stencil::tests::reject_reversed_or_missing_saving ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 32 filtered out; finished in 0.00s\n\n"
+    },
+    {
+      "name": "om26-cst24ceab22t-case21.1",
+      "args": [
+        "timeout",
+        "240",
+        "./solver",
+        "--exact",
+        "isolated::stencil::tests::periodic_stencil_keeps_pair_force",
+        "--include-ignored"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "7a196b6489f864fff2761850daf207db466de96e58cdbb442b7708dbb4c398e0"
+      },
+      "command_sha256": "9325646d0b62434dd0466f895093e4c214edab7c31238266ebce16efa5e8eca7",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "93a0623b9539027fcc2566bb28d88845fda736e2963e19382bdfe154ff278ed5",
+      "start": "Wed Dec 30 10:52:39 AM UTC 2026",
+      "end": "Wed Dec 30 10:52:39 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "receipt": "Wed Dec 30 10:52:39 AM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n7a196b6489f864fff2761850daf207db466de96e58cdbb442b7708dbb4c398e0  solver\nWed Dec 30 10:52:39 AM UTC 2026\nstatus 0\n93a0623b9539027fcc2566bb28d88845fda736e2963e19382bdfe154ff278ed5  progress\n",
+      "progress": "\nrunning 1 test\ntest isolated::stencil::tests::periodic_stencil_keeps_pair_force ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 32 filtered out; finished in 0.08s\n\n"
+    },
+    {
+      "name": "om26-cst24ceab22t-case22.1",
+      "args": [
+        "timeout",
+        "240",
+        "./solver",
+        "--exact",
+        "isolated::torque::tests::torque_options_are_closed",
+        "--include-ignored"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "7a196b6489f864fff2761850daf207db466de96e58cdbb442b7708dbb4c398e0"
+      },
+      "command_sha256": "e745a8b395ec881c79c62a6643b4a6dd79189589b9cd1c3b80e123e1cabca137",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "8bf7d885755bfc455f4122697708da06ea394035a956abf08a2671312acb4c88",
+      "start": "Wed Dec 30 10:52:51 AM UTC 2026",
+      "end": "Wed Dec 30 10:52:51 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "receipt": "Wed Dec 30 10:52:51 AM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n7a196b6489f864fff2761850daf207db466de96e58cdbb442b7708dbb4c398e0  solver\nWed Dec 30 10:52:51 AM UTC 2026\nstatus 0\n8bf7d885755bfc455f4122697708da06ea394035a956abf08a2671312acb4c88  progress\n",
+      "progress": "\nrunning 1 test\ntest isolated::torque::tests::torque_options_are_closed ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 32 filtered out; finished in 0.00s\n\n"
+    },
+    {
+      "name": "om26-cst24ceab22t-case23.1",
+      "args": [
+        "timeout",
+        "240",
+        "./solver",
+        "--exact",
+        "isolated::torque::tests::torque_files_are_exclusive",
+        "--include-ignored"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "7a196b6489f864fff2761850daf207db466de96e58cdbb442b7708dbb4c398e0"
+      },
+      "command_sha256": "398d9df1e49935abecd5b9b1ca08241ff22f1514e7a27c8b2483189dfd1eda55",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "2ecbfe9e2ad80d48ccdcdd9f9355d487a4c7c5370c410d2f2da15278c56af0ff",
+      "start": "Wed Dec 30 10:52:53 AM UTC 2026",
+      "end": "Wed Dec 30 10:52:54 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "receipt": "Wed Dec 30 10:52:53 AM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n7a196b6489f864fff2761850daf207db466de96e58cdbb442b7708dbb4c398e0  solver\nWed Dec 30 10:52:54 AM UTC 2026\nstatus 0\n2ecbfe9e2ad80d48ccdcdd9f9355d487a4c7c5370c410d2f2da15278c56af0ff  progress\n",
+      "progress": "\nrunning 1 test\ntest isolated::torque::tests::torque_files_are_exclusive ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 32 filtered out; finished in 0.00s\n\n"
+    },
+    {
+      "name": "om26-cst24ceab22t-case24.1",
+      "args": [
+        "timeout",
+        "240",
+        "./solver",
+        "--exact",
+        "isolated::torque::tests::torque_ledger_preserves_kinetic_step",
+        "--include-ignored"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "7a196b6489f864fff2761850daf207db466de96e58cdbb442b7708dbb4c398e0"
+      },
+      "command_sha256": "9ab85fe3368737f9fd990dd1eca074f9c896cb77672f3da5dc417923cd4d0c23",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "4230e073f84d09cde7aad4c3f3e0ae90440c76becc17216bd7bd58c2f9aac5df",
+      "start": "Wed Dec 30 10:53:07 AM UTC 2026",
+      "end": "Wed Dec 30 10:53:07 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "receipt": "Wed Dec 30 10:53:07 AM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n7a196b6489f864fff2761850daf207db466de96e58cdbb442b7708dbb4c398e0  solver\nWed Dec 30 10:53:07 AM UTC 2026\nstatus 0\n4230e073f84d09cde7aad4c3f3e0ae90440c76becc17216bd7bd58c2f9aac5df  progress\n",
+      "progress": "\nrunning 1 test\ntest isolated::torque::tests::torque_ledger_preserves_kinetic_step ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 32 filtered out; finished in 0.51s\n\n"
+    },
+    {
+      "name": "om26-cst24ceab22t-case25.1",
+      "args": [
+        "timeout",
+        "240",
+        "./solver",
+        "--exact",
+        "isolated::tests::isolated_options_are_closed",
+        "--include-ignored"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "7a196b6489f864fff2761850daf207db466de96e58cdbb442b7708dbb4c398e0"
+      },
+      "command_sha256": "d1cfe602f08901c047b65b5bb363600df2b943e7b1b0f7e12603fb5408ec2fa2",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "b2630fdcb8ade23d1ac81d96de8575c484b96b74a1616bb77352db739858c980",
+      "start": "Wed Dec 30 10:53:44 AM UTC 2026",
+      "end": "Wed Dec 30 10:53:44 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "receipt": "Wed Dec 30 10:53:44 AM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n7a196b6489f864fff2761850daf207db466de96e58cdbb442b7708dbb4c398e0  solver\nWed Dec 30 10:53:44 AM UTC 2026\nstatus 0\nb2630fdcb8ade23d1ac81d96de8575c484b96b74a1616bb77352db739858c980  progress\n",
+      "progress": "\nrunning 1 test\ntest isolated::tests::isolated_options_are_closed ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 32 filtered out; finished in 0.00s\n\n"
+    },
+    {
+      "name": "om26-cst24ceab22t-case26.1",
+      "args": [
+        "timeout",
+        "240",
+        "./solver",
+        "--exact",
+        "isolated::tests::finite_cube_has_no_periodic_images_or_self_force",
+        "--include-ignored"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "7a196b6489f864fff2761850daf207db466de96e58cdbb442b7708dbb4c398e0"
+      },
+      "command_sha256": "dc42ac21969f04c8491558c9df9174a9605677e63c413fb61071532e2becd5ed",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "db56573f220e7c505f9970df2def5a8f27d7bff616e44122847c3e00963df324",
+      "start": "Wed Dec 30 10:53:14 AM UTC 2026",
+      "end": "Wed Dec 30 10:53:14 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "receipt": "Wed Dec 30 10:53:14 AM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n7a196b6489f864fff2761850daf207db466de96e58cdbb442b7708dbb4c398e0  solver\nWed Dec 30 10:53:14 AM UTC 2026\nstatus 0\ndb56573f220e7c505f9970df2def5a8f27d7bff616e44122847c3e00963df324  progress\n",
+      "progress": "\nrunning 1 test\ntest isolated::tests::finite_cube_has_no_periodic_images_or_self_force ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 32 filtered out; finished in 0.00s\n\n"
+    },
+    {
+      "name": "om26-cst24ceab22t-case27.1",
+      "args": [
+        "timeout",
+        "240",
+        "./solver",
+        "--exact",
+        "isolated::tests::heun_work_closes_the_pair_energy",
+        "--include-ignored"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "7a196b6489f864fff2761850daf207db466de96e58cdbb442b7708dbb4c398e0"
+      },
+      "command_sha256": "af55b77778e0894fbb27174ee1a45a1d5eb7338ed7ebfad82d83fdf7ec1bdc8b",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "6f1a251b504f2468a2b8fbc0004a8c006a2d99fed6d59b743462db7359216e19",
+      "start": "Wed Dec 30 10:53:16 AM UTC 2026",
+      "end": "Wed Dec 30 10:53:16 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "receipt": "Wed Dec 30 10:53:16 AM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n7a196b6489f864fff2761850daf207db466de96e58cdbb442b7708dbb4c398e0  solver\nWed Dec 30 10:53:16 AM UTC 2026\nstatus 0\n6f1a251b504f2468a2b8fbc0004a8c006a2d99fed6d59b743462db7359216e19  progress\n",
+      "progress": "\nrunning 1 test\ntest isolated::tests::heun_work_closes_the_pair_energy ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 32 filtered out; finished in 0.00s\n\n"
+    },
+    {
+      "name": "om26-cst24ceab22t-case28.1",
+      "args": [
+        "timeout",
+        "240",
+        "./solver",
+        "--exact",
+        "isolated::tests::magnetic_step_exchanges_gas_and_potential_energy",
+        "--include-ignored"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "7a196b6489f864fff2761850daf207db466de96e58cdbb442b7708dbb4c398e0"
+      },
+      "command_sha256": "2c91962028832630f2f7b7726f8c7174407a7c8c7a9c973f07ea2d04fe5d99f7",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "4504848b9567fd9530d202bb893bde7175174c8785b820f4378111580310eaa4",
+      "start": "Wed Dec 30 10:53:09 AM UTC 2026",
+      "end": "Wed Dec 30 10:53:10 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "receipt": "Wed Dec 30 10:53:09 AM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n7a196b6489f864fff2761850daf207db466de96e58cdbb442b7708dbb4c398e0  solver\nWed Dec 30 10:53:10 AM UTC 2026\nstatus 0\n4504848b9567fd9530d202bb893bde7175174c8785b820f4378111580310eaa4  progress\n",
+      "progress": "\nrunning 1 test\ntest isolated::tests::magnetic_step_exchanges_gas_and_potential_energy ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 32 filtered out; finished in 0.12s\n\n"
+    },
+    {
+      "name": "om26-cst24ceab22t-case29.1",
+      "args": [
+        "timeout",
+        "240",
+        "./solver",
+        "--exact",
+        "surface::tests::spin_headers_keep_legacy_baseline",
+        "--include-ignored"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "7a196b6489f864fff2761850daf207db466de96e58cdbb442b7708dbb4c398e0"
+      },
+      "command_sha256": "9d2274b48f1578a214d90a1fc54e9ba3d1bb00b4dd7b5a728c03322af5f7943d",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "f0ea910d332eafca36cc8c2e6fbfed25df6fd8c9d175f80a4a1d3e22c64c08f8",
+      "start": "Wed Dec 30 10:53:12 AM UTC 2026",
+      "end": "Wed Dec 30 10:53:12 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "receipt": "Wed Dec 30 10:53:12 AM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n7a196b6489f864fff2761850daf207db466de96e58cdbb442b7708dbb4c398e0  solver\nWed Dec 30 10:53:12 AM UTC 2026\nstatus 0\nf0ea910d332eafca36cc8c2e6fbfed25df6fd8c9d175f80a4a1d3e22c64c08f8  progress\n",
+      "progress": "\nrunning 1 test\ntest surface::tests::spin_headers_keep_legacy_baseline ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 32 filtered out; finished in 0.00s\n\n"
+    },
+    {
+      "name": "om26-cst24ceab22t-case30.1",
+      "args": [
+        "timeout",
+        "240",
+        "./solver",
+        "--exact",
+        "surface::tests::spin_grid_headers_follow_resolution_and_clock",
+        "--include-ignored"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "7a196b6489f864fff2761850daf207db466de96e58cdbb442b7708dbb4c398e0"
+      },
+      "command_sha256": "fb55d17cd0551a77258f24f5a506d5e8e922d1c6d06df523498acdc131e5268c",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "d3a09b073d4f794d00302070e69bb8dae8a375e2c9f8586b31333461630bd381",
+      "start": "Wed Dec 30 10:53:18 AM UTC 2026",
+      "end": "Wed Dec 30 10:53:18 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "receipt": "Wed Dec 30 10:53:18 AM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n7a196b6489f864fff2761850daf207db466de96e58cdbb442b7708dbb4c398e0  solver\nWed Dec 30 10:53:18 AM UTC 2026\nstatus 0\nd3a09b073d4f794d00302070e69bb8dae8a375e2c9f8586b31333461630bd381  progress\n",
+      "progress": "\nrunning 1 test\ntest surface::tests::spin_grid_headers_follow_resolution_and_clock ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 32 filtered out; finished in 0.00s\n\n"
+    },
+    {
+      "name": "om26-cst24ceab22t-case31.1",
+      "args": [
+        "timeout",
+        "240",
+        "./solver",
+        "--exact",
+        "surface::tests::spin_zero_headers_are_distinct",
+        "--include-ignored"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "7a196b6489f864fff2761850daf207db466de96e58cdbb442b7708dbb4c398e0"
+      },
+      "command_sha256": "cb3bd123500d81678c4cdf301abaeea827fecf299bc0af7423f9944c260a72e7",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "603210f033596fa27574568e6e00e7a01fa4cb1bd8d21a87e54281c09ab7ff23",
+      "start": "Wed Dec 30 10:53:29 AM UTC 2026",
+      "end": "Wed Dec 30 10:53:29 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "receipt": "Wed Dec 30 10:53:29 AM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n7a196b6489f864fff2761850daf207db466de96e58cdbb442b7708dbb4c398e0  solver\nWed Dec 30 10:53:29 AM UTC 2026\nstatus 0\n603210f033596fa27574568e6e00e7a01fa4cb1bd8d21a87e54281c09ab7ff23  progress\n",
+      "progress": "\nrunning 1 test\ntest surface::tests::spin_zero_headers_are_distinct ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 32 filtered out; finished in 0.00s\n\n"
+    },
+    {
+      "name": "om26-cst24ceab22t-case32.1",
+      "args": [
+        "timeout",
+        "240",
+        "./solver",
+        "--exact",
+        "surface::tests::ledger_preserves_the_kicked_magnetic_step",
+        "--include-ignored"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "7a196b6489f864fff2761850daf207db466de96e58cdbb442b7708dbb4c398e0"
+      },
+      "command_sha256": "a9d8a9bd995e5f3aece7b052284baf9157ca35d311431775002194ff9e793db6",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "6704024ef7854042ac6a65882a9417d726b019380f74a8269ced93e01cd78d0a",
+      "start": "Wed Dec 30 10:53:30 AM UTC 2026",
+      "end": "Wed Dec 30 10:53:30 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "receipt": "Wed Dec 30 10:53:30 AM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n7a196b6489f864fff2761850daf207db466de96e58cdbb442b7708dbb4c398e0  solver\nWed Dec 30 10:53:30 AM UTC 2026\nstatus 0\n6704024ef7854042ac6a65882a9417d726b019380f74a8269ced93e01cd78d0a  progress\n",
+      "progress": "\nrunning 1 test\ntest surface::tests::ledger_preserves_the_kicked_magnetic_step ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 32 filtered out; finished in 0.22s\n\n"
+    }
+  ]
+}

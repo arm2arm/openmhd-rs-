@@ -54,9 +54,10 @@ the entire restricted class**, even with independent choices on
 all seam pairs. This is separate from the [220 exclusions for
 redistributing energy without changing momentum](../entropy/RESULTS.md).
 
-No trajectory using this restricted correction was launched. An
-intervention at the opening stage could also change subsequent
-mass fluxes. The bound does not cover that case.
+No trajectory using this restricted correction was launched. The
+[opening experiment](opening/RESULTS.md) changes the initial impulse
+and recomputes mass transfer from each original state. Its capacity
+test applies to those new endpoints. The 204 exclusions here stand.
 
 ## Replay
 
