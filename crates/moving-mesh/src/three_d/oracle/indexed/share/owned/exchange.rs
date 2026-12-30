@@ -84,7 +84,7 @@ pub(super) struct Team {
     pub total: usize,
     pub ranges: Vec<Range<usize>>,
     bounds: Vec<Option<Bounds>>,
-    key: [u8; 32],
+    pub key: [u8; 32],
     pub domain: Domain3,
     pub generation: u64,
 }
@@ -168,7 +168,9 @@ impl Team {
                 } else {
                     None
                 });
-                d.take(32)?;
+                if d.bytes()?.len() != 32 {
+                    return Err("invalid generator digest".into());
+                }
                 d.finish()?;
             }
             if total == 0
@@ -200,6 +202,10 @@ impl Team {
 
     pub fn agree<T>(&self, stage: &str, value: Wire<T>) -> Wire<T> {
         collective(&*self.peers, stage, value)
+    }
+
+    pub fn agree_radius(&self, radius: f64) -> Wire<()> {
+        self.layout.agree(&radius.to_le_bytes())
     }
 
     pub fn send_to(&self, local: &[Generator3], reach: f64) -> Vec<Vec<usize>> {

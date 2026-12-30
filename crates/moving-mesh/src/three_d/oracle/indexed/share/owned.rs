@@ -41,6 +41,7 @@ impl OwnedGeometry3 {
         };
         let mut radius =
             0.9 * domain.width.into_iter().fold(0., f64::max) / (team.total as f64).cbrt();
+        team.agree_radius(radius)?;
         loop {
             if !radius.is_finite() || radius <= 0. || stats.rounds >= 32 {
                 return Err("unavailable owned geometry radius certificate".into());
@@ -85,6 +86,7 @@ impl OwnedGeometry3 {
                 domain,
                 rank: team.rank,
                 generation: team.generation,
+                certificate: team.key,
                 epoch,
                 owners: patch.owners,
                 cells,
@@ -108,6 +110,10 @@ impl OwnedGeometry3 {
         dt: f64,
         peers: Arc<dyn Peers>,
     ) -> Wire<Self> {
+        use mhd_parallel::layout::Layout;
+        // Never mix a rejected endpoint on one rank with the accepted
+        // parent on another, even if they have the same local ID ranges.
+        peers::PeerLayout::new(peers.clone()).agree(&self.certificate)?;
         let endpoints = || -> Wire<Vec<_>> {
             if peers.rank() != self.rank
                 || generation <= self.generation

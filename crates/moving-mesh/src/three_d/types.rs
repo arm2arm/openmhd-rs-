@@ -757,6 +757,7 @@ pub struct OwnedSlot3 {
 /// and trajectory images, independent of the current rank and local order.
 pub struct OwnedGeometry3 {
     pub(super) epoch: GeometryEpoch3,
+    pub(super) certificate: [u8; 32],
     pub(super) domain: Domain3,
     pub(super) rank: usize,
     pub(super) generation: u64,
