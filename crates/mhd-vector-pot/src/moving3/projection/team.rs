@@ -13,6 +13,15 @@
 //! The directions use the product in single precision ([`light`]). The
 //! accepted residual comes from the complete product.
 use super::*;
+mod owned;
+use owned::Compact;
+pub(in crate::moving3) use owned::OwnedStage;
+
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Schedule {
+    Reference,
+    Owned,
+}
 use light::{Light, Single, Triple};
 use one_pass::{Block, Private, block_rows};
 use parallel::peers::{self, Peers};
@@ -73,7 +82,7 @@ fn within(list: &[u32], range: &Range<usize>) -> Range<usize> {
 }
 
 struct Workspace<T> {
-    /// All cells. Only owned and imported entries are current.
+    /// Global ordinal layout in the reference, owned plus ghosts in the owner solve.
     x: Vec<T>,
     private: Vec<Private<T>>,
 }
@@ -96,19 +105,20 @@ struct LightBlocks {
 
 impl LightBlocks {
     /// `None` if the diagonal is out of range, for every process alike.
-    fn new(screen: &ScreenedCurl, blocks: &[Block]) -> Option<Self> {
+    fn new(screen: &ScreenedCurl, blocks: &[Block], length: usize) -> Option<Self> {
         let unit = Light::unit(screen)?;
         Some(Self {
             unit,
             blocks: parallel::map_indexed(blocks.len(), NonZeroUsize::MIN, |k| {
                 Light::new(&blocks[k], &screen.volumes, unit)
             }),
-            workspace: Workspace::new(screen.rows.len(), blocks),
+            workspace: Workspace::new(length, blocks),
         })
     }
 }
 
 pub(super) struct Share {
+    compact: Option<Compact>,
     rank: usize,
     size: usize,
     cells: Vec<Range<usize>>,
@@ -133,7 +143,7 @@ pub(super) struct Share {
 }
 
 impl Share {
-    fn new(screen: &ScreenedCurl, peers: Option<&dyn Peers>) -> Option<Self> {
+    fn new(screen: &ScreenedCurl, peers: Option<&dyn Peers>, schedule: Schedule) -> Option<Self> {
         let (rank, size) = peers.map_or((0, 1), |p| (p.rank(), p.size()));
         let count = screen.rows.len();
         let side = cube(count)?;
@@ -203,7 +213,11 @@ impl Share {
             let slots = owned.map(|(k, b)| (k, within(&lists[b], &cells[r])));
             slots.filter(|(_, s)| !s.is_empty()).collect()
         });
-        let (exports, imports, foreign) = (exports.collect(), imports.collect(), foreign.collect());
+        let (exports, imports, foreign) = (
+            exports.collect(),
+            imports.collect::<Vec<_>>(),
+            foreign.collect(),
+        );
         let mut parts = vec![Vec::new(); own.len()];
         let mut returned = vec![0; size];
         for (r, returned) in returned.iter_mut().enumerate() {
@@ -226,16 +240,24 @@ impl Share {
             merge.extend(list);
             merge_ends.push(merge.len());
         }
+        let compact = (schedule == Schedule::Owned)
+            .then(|| Compact::new(screen, own.clone(), &cells, &imports));
+        let length = compact.as_ref().map_or(count, |c| c.forward.len());
         let blocks = parallel::map_indexed(mine.len(), NonZeroUsize::MIN, |k| {
             let b = mine.start + k;
-            Block::new(&screen.rows, bounds[b].clone(), lists[b].clone())
+            let mut block = Block::new(&screen.rows, bounds[b].clone(), lists[b].clone());
+            if let Some(c) = &compact {
+                block.remap(|i| c.forward.slot(i));
+            }
+            block
         });
         Some(Self {
             rank,
             size,
             owned: own.collect(),
-            workspace: Workspace::new(count, &blocks),
-            light: LightBlocks::new(screen, &blocks),
+            compact,
+            workspace: Workspace::new(length, &blocks),
+            light: LightBlocks::new(screen, &blocks, length),
             blocks,
             block_counts: (0..size).map(|r| owner_blocks(r).len()).collect(),
             exports,
@@ -275,7 +297,7 @@ impl<'a> Team<'a> {
         if screen.divided.is_some() && screen.divided != own() {
             return None; // Another team divided this matrix.
         }
-        let build = || Share::new(screen, peers.as_deref()).map(Arc::new);
+        let build = || Share::new(screen, peers.as_deref(), Schedule::Reference).map(Arc::new);
         let kept = Arc::clone(screen.team.get_or_init(build).as_ref()?);
         let share = if (kept.rank, kept.size) == (rank, size) {
             kept
@@ -344,27 +366,40 @@ impl<'a> Team<'a> {
         // Every product overwrites the current values, also after a panic.
         let mut guard = workspace.lock().unwrap_or_else(|e| e.into_inner());
         let Workspace { x, private } = &mut *guard;
-        parallel::fill_indexed(&mut x[own.clone()], VECTOR_GRAIN, start);
+        let base = if share.compact.is_some() {
+            0
+        } else {
+            own.start
+        };
+        parallel::fill_indexed(&mut x[base..base + own.len()], VECTOR_GRAIN, start);
         if share.size > 1 {
             let sent = parallel::map_indexed(share.size, NonZeroUsize::MIN, |r| {
-                T::write(share.exports[r].iter().map(|&j| x[j as usize]))
+                T::write(
+                    share.exports[r]
+                        .iter()
+                        .map(|&j| x[base + (j as usize - own.start)]),
+                )
             });
             let counts: Vec<_> = share.imports.iter().map(|l| T::words(l.len())).collect();
             let found = self.swap(kernel, sent, &counts)?;
-            // The cells of the processes follow each other.
-            let (mut rest, mut parts) = (&mut x[..], Vec::with_capacity(share.size));
-            for (r, cells) in share.cells.iter().enumerate() {
-                let (part, more) = rest.split_at_mut(cells.len());
-                rest = more;
-                if !share.imports[r].is_empty() {
-                    parts.push((r, part));
+            if let Some(c) = &share.compact {
+                c.forward.unpack(&mut x[own.len()..], &found);
+            } else {
+                // The cells of the processes follow each other.
+                let (mut rest, mut parts) = (&mut x[..], Vec::with_capacity(share.size));
+                for (r, cells) in share.cells.iter().enumerate() {
+                    let (part, more) = rest.split_at_mut(cells.len());
+                    rest = more;
+                    if !share.imports[r].is_empty() {
+                        parts.push((r, part));
+                    }
                 }
+                parallel::update_indexed(&mut parts, NonZeroUsize::MIN, |_, (r, part)| {
+                    for (at, &j) in share.imports[*r].iter().enumerate() {
+                        part[j as usize - share.cells[*r].start] = T::read(&found[*r], at);
+                    }
+                });
             }
-            parallel::update_indexed(&mut parts, NonZeroUsize::MIN, |_, (r, part)| {
-                for (at, &j) in share.imports[*r].iter().enumerate() {
-                    part[j as usize - share.cells[*r].start] = T::read(&found[*r], at);
-                }
-            });
         }
         let x: &[T] = x;
         parallel::update_indexed(private, NonZeroUsize::MIN, |k, part| run(k, x, part));
@@ -441,6 +476,9 @@ impl Normal for Team<'_> {
     fn screen(&self) -> &ScreenedCurl {
         self.screen
     }
+    fn strict_residual(&self) -> bool {
+        self.share.compact.is_some() || self.screen.require_true_residual
+    }
     fn owners(&self) -> Option<&[usize]> {
         Some(&self.share.owned)
     }
@@ -462,6 +500,9 @@ impl Normal for Team<'_> {
         }))
     }
     fn direct(&self, x: &[Vec3]) -> Result<Vec<Vec3>> {
+        if let Some(c) = &self.share.compact {
+            return self.sparse_action(x, &c.forward, &self.share.exports, false);
+        }
         let (all, ids) = (self.gather(x)?, &self.share.owned);
         Ok(parallel::map_indexed(ids.len(), CELL_GRAIN, |k| {
             self.screen.curl_row(&all, ids[k])
@@ -472,6 +513,9 @@ impl Normal for Team<'_> {
         let weighted = parallel::map_indexed(ids.len(), CELL_GRAIN, |k| {
             x[k].map(|b| self.screen.volumes[ids[k]] * b)
         });
+        if let Some(c) = &self.share.compact {
+            return self.sparse_action(&weighted, &c.adjoint, &c.adjoint_exports, true);
+        }
         let all = self.gather(&weighted)?;
         Ok(parallel::map_indexed(ids.len(), CELL_GRAIN, |k| {
             self.screen.dual_column(&all, ids[k])

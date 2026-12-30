@@ -20,6 +20,8 @@ mod strips;
 mod team;
 pub(super) use distributed::Partitioned;
 use spectral::PeriodicScreen;
+#[allow(unused_imports, reason = "owner stage call site belongs to #557")]
+pub(super) use team::OwnedStage;
 pub(super) use team::follows_ranges;
 
 pub(super) struct ScreenedCurl {
@@ -670,6 +672,9 @@ pub(super) trait Normal {
     fn screen(&self) -> &ScreenedCurl;
     /// Global cell of each local entry, or `None` if they coincide.
     fn owners(&self) -> Option<&[usize]>;
+    fn strict_residual(&self) -> bool {
+        self.screen().require_true_residual
+    }
     fn global(&self, i: usize) -> usize {
         self.owners().map_or(i, |list| list[i])
     }
@@ -919,7 +924,7 @@ pub(super) trait Normal {
                 if !true_residual.is_finite() || (done && !light && true_residual > 1e-9) {
                     return Err("screened induction true residual exceeds tolerance".into());
                 }
-                let strict = light || self.screen().require_true_residual;
+                let strict = light || self.strict_residual();
                 if strict && true_residual > SOLVE_TOLERANCE {
                     // Recursive CG residuals can round below the target
                     // before the recomputed residual does. Restart from b-Hx.

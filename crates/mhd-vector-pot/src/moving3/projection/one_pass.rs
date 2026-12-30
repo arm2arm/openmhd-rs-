@@ -161,6 +161,14 @@ impl Block {
         }
     }
 
+    /// Remap only the gathered input ordinals. Column slots and the
+    /// order of all contributions stay fixed.
+    pub(super) fn remap(&mut self, slot: impl Fn(usize) -> usize) {
+        for j in &mut self.columns {
+            *j = slot(*j as usize) as u32;
+        }
+    }
+
     pub(super) fn slots(&self) -> &[u32] {
         &self.slots
     }
