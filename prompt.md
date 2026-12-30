@@ -4959,3 +4959,7 @@ This approved merging PR #514 into the branch for #513, keeping both prompt hist
 > - Keep the requirements that each original 3/8 result and the cap regression stay recorded, and that convergence is reported separately, through true time refinement (8/8).
 >
 > This overrides step 3 of your spec ("leave #104 alone"); all other rows stay unchanged. Retitle the PR to cover both rows, for example "Update the #104 and #105 backlog rows after their close", and reference #104 in the body. All earlier limits still apply: do not merge, and do not comment on, label or close issues. Report the PR link, head commit and checks as before.
+
+**13:29 UTC · Claude in Orca (user)**
+
+> Your decision, still open: can I close the item on matched 3D cosmological initial conditions, with its one missed halo count on record? I recommend yes. Yes

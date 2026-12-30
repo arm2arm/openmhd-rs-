@@ -25,7 +25,7 @@ the increase. Three disc items and seven cosmology items remain open.
 | --- | ---: | ---: | --- |
 | M6a · magnetic sheet | 8/10 | 2 | Measure saturated stress and mean Q, then compare the magnetised run series. |
 | M6b · stratified disc | 9/10 | 1 | Compare stratified turbulence and dust scale heights with the published results. |
-| C1 · dark matter | 9/10 | 1 | Decide on the full-history softening comparison, which missed one of 24 halo counts. |
+| C1 · dark matter | 10/10 | 0 | Closed by the owner on 30 December 2026 with one failed halo count on record. |
 | C2 · expanding gas and MHD | 14/18 | 4 | Reconcile gravitational work, resolve the shock, test comoving induction and flux freezing, then compare a matched box. |
 | C3 · galaxy formation | 0/2 | 2 | After C2, test cooling, star formation and feedback in an expanding volume. |
 
@@ -1169,7 +1169,7 @@ The [cosmological galaxy-formation slides (PowerPoint)](slides/cosmological-gala
 
 The companion [code internals slides (PowerPoint)](slides/code-internals.pptx) trace the Rust solvers for gas, magnetic fields and collisionless particles. Benchmark figures illustrate the code paths for mesh motion, field reconstruction, timestepping and MPI exchange. Embedded movies and stills show the 2D Orszag–Tang mesh replay and a prescribed 3D Voronoi deformation.
 
-The existing collisionless merger starts from two assembled galaxies in isolated, non-expanding coordinates. The cosmological target starts from small density fluctuations and follows the growth of haloes and galaxies. C1 is in progress. The C2 operator controls below can run independently. Matched C2 evolution and C3 depend on C1 validation. [Isolated merger setup](galaxy/NBODY_MERGER_100.md#initial-conditions-and-evolution)
+The existing collisionless merger starts from two assembled galaxies in isolated, non-expanding coordinates. The cosmological target starts from small density fluctuations and follows the growth of haloes and galaxies. C1 is closed with one failed halo count on record. The C2 operator controls below can run independently. C3 depends on C2. [Isolated merger setup](galaxy/NBODY_MERGER_100.md#initial-conditions-and-evolution)
 
 ### C1 — Periodic dark-matter cosmology
 
@@ -1193,7 +1193,7 @@ The existing collisionless merger starts from two assembled galaxies in isolated
   trees rebuild at each finest substep. An [opt-in import filter](../benchmarks/cosmology/treepm/distributed/active-imports/RESULTS.md)
   saved 1.09% to 17.97% of particle rows in two simulated eight-rank
   steps. Cluster speedup remains unmeasured. This covers dark matter only.
-- [ ] Verify on the matched 3D cosmological initial conditions.
+- [x] Verify on the matched 3D cosmological initial conditions.
   Require convergence in opening angle, local and coarse time limits,
   PM resolution and softening separately. At a = 1 the
   [spline difference check](../benchmarks/cosmology/nonlinear-clock/softening/RESULTS.md)
@@ -1222,7 +1222,9 @@ The existing collisionless merger starts from two assembled galaxies in isolated
   over a = 1 to 1.0048. The [full histories with three softenings](../benchmarks/cosmology/nonlinear-clock/softening/histories/RESULTS.md)
   passed all 144 power comparisons between clocks and 23 of 24 halo counts.
   One count at the largest softening and coarsest clock missed its limit.
-  Doubling ε changed the power by at most 0.34%.
+  Doubling ε changed the power by at most 0.34%. On 30 December 2026 the
+  owner [closed this item](../benchmarks/cosmology/nonlinear-clock/softening/histories/closure.json)
+  with that failed limit on record. No limit changed.
 
 - [x] [Planar 50 Mpc/h demonstration](../benchmarks/cosmology/planar/README.md).
   Six REANA workflows at 64² and 128² passed the registered controls
