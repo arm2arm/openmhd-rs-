@@ -17,7 +17,7 @@ def digest(data):
     return sha256(data).hexdigest()
 
 
-def records(path):
+def records(path, *, controls=14, paths=8):
     raw = Path(path).read_bytes()
     runs = json.loads(raw)
     build = runs["build"]
@@ -32,7 +32,7 @@ def records(path):
     require(compile_only["argv"][1] == "test" and "--no-run" in compile_only["argv"], "compile")
     require(listing["argv"][1:] == ["cooling_table::", "--list", "--format", "terse"], "list")
     require(sorted(job["test"] for job in runs["tests"]) == build["tests"], "test list")
-    require(len(set(build["tests"])) == 22, "coverage")
+    require(len(set(build["tests"])) == controls + paths, "coverage")
     controls_end, paths_start = [], []
     data = {}
     for job in runs["tests"]:
@@ -53,14 +53,14 @@ def records(path):
         require(lines[-2:] == ["status 0", digest(text.encode()) + "  progress"], "receipt")
         require("test " + name + " ... " in text and "1 passed; 0 failed" in text, "test result")
         data[leaf] = [line.split(" ... ")[-1].split() for line in text.splitlines()]
-    require(len(controls_end) == 14 and len(paths_start) == 8 and
+    require(len(controls_end) == controls and len(paths_start) == paths and
             max(controls_end) <= min(paths_start), "release order")
     return data, dict(revision=build["revision"], receipts=digest(raw),
                       tests=len(data), executable=build["executable"])
 
 
-def measure(path):
-    data, result = records(path)
+def measure(path, *, controls=14, paths=8):
+    data, result = records(path, controls=controls, paths=paths)
 
     def values(label, key):
         return [r[1:] for r in data[label] if r and r[0] == key]

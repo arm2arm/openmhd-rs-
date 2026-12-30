@@ -360,24 +360,52 @@ pub struct BoundCooling<'a> {
 impl BoundCooling<'_> {
     /// Interpolate at one temperature index before blending in T. The
     /// resulting piecewise-linear u(T) has the same knots in both directions.
-    fn column<T: Copy>(&self, rho: Location, temperature: usize, values: &[T], combine: fn(T, T, f64) -> T) -> T {
+    fn column<T: Copy>(
+        &self,
+        rho: Location,
+        temperature: usize,
+        values: &[T],
+        combine: fn(T, T, f64) -> T,
+    ) -> T {
         let axes = &self.table.axes;
-        self.z.blend(|i| {
-            self.metals.blend(|j| {
-                let slab = (i * axes.metallicities.len() + j) * axes.densities.len();
-                rho.blend(|k| {
-                    values[(slab + k) * axes.temperatures.len() + temperature]
-                }, combine)
-            }, combine)
-        }, combine)
+        self.z.blend(
+            |i| {
+                self.metals.blend(
+                    |j| {
+                        let slab = (i * axes.metallicities.len() + j) * axes.densities.len();
+                        rho.blend(
+                            |k| values[(slab + k) * axes.temperatures.len() + temperature],
+                            combine,
+                        )
+                    },
+                    combine,
+                )
+            },
+            combine,
+        )
     }
 
-    fn at(&self, density: f64, rho: Location, t: Location, temperature: f64) -> Result<Evaluation, TableError> {
-        let sample = t.blend(|index| self.column(rho, index, &self.table.samples, Sample::mix), Sample::mix);
+    fn at(
+        &self,
+        density: f64,
+        rho: Location,
+        t: Location,
+        temperature: f64,
+    ) -> Result<Evaluation, TableError> {
+        let sample = t.blend(
+            |index| self.column(rho, index, &self.table.samples, Sample::mix),
+            Sample::mix,
+        );
         let carbon_line = match &self.table.carbon {
             Some(values) if self.metallicity > 0. => {
                 let factor = t.blend(|index| self.column(rho, index, values, mix), mix);
-                carbon::loss(factor, density, self.metallicity, temperature, self.redshift)
+                carbon::loss(
+                    factor,
+                    density,
+                    self.metallicity,
+                    temperature,
+                    self.redshift,
+                )
             }
             _ => 0.,
         };
@@ -388,7 +416,10 @@ impl BoundCooling<'_> {
             microwave: microwave_loss(sample.electrons, self.redshift, temperature),
         };
         let rates = result.exchange();
-        if !result.microwave.is_finite() || !carbon_line.is_finite() || !rates.cooling.is_finite() || !rates.heating.is_finite()
+        if !result.microwave.is_finite()
+            || !carbon_line.is_finite()
+            || !rates.cooling.is_finite()
+            || !rates.heating.is_finite()
         {
             return Err(TableError::InvalidSample);
         }

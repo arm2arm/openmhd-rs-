@@ -4,7 +4,10 @@
 //! 6–10, 40 and 42. The joint range of the two collision fits is
 //! 100–2,000 K. Densities used with their coefficients are in cm⁻³.
 
-use super::{Axes, CoolingTable, Provenance, TableError, generate::{hydrogen_helium, storage}};
+use super::{
+    Axes, CoolingTable, Provenance, TableError,
+    generate::{hydrogen_helium, storage},
+};
 use crate::{
     constants::{BOLTZMANN, CMB_TEMPERATURE, GAMMA, PROTON},
     cooling::Primordial,
@@ -31,8 +34,7 @@ pub(super) fn loss(factor: f64, density: f64, metal: f64, t: f64, z: f64) -> f64
 // then multiply numerator and denominator by 1 - exp(-GAP/Tcmb). Remove
 // rho² Z analytically so the per-abundance factor is defined even at Z=0.
 fn factor(rho: f64, t: f64, z: f64, hi: f64, electrons: f64) -> f64 {
-    let down = hi * 7.6e-10 * pow(t / 100., 0.14)
-        + electrons * 8.7e-8 * pow(t / 2000., -0.37);
+    let down = hi * 7.6e-10 * pow(t / 100., 0.14) + electrons * 8.7e-8 * pow(t / 2000., -0.37);
     let gas = exp(-GAP / t);
     let bath = exp(-GAP / (CMB_TEMPERATURE * (1. + z)));
     let denominator = (1. - bath) * (1. + RATIO * gas) * down + (1. + RATIO * bath) * DECAY;
@@ -64,7 +66,8 @@ impl CoolingTable {
         let mut factors = storage(count)?;
         for &z in &axes.redshifts {
             let model = Primordial::new(PhotoRates::ZERO, z)
-                .map_err(|_| TableError::Generation)?.with_cold_gas();
+                .map_err(|_| TableError::Generation)?
+                .with_cold_gas();
             for &metal in &axes.metallicities {
                 for &rho in &axes.densities {
                     for &t in &axes.temperatures {
@@ -72,12 +75,13 @@ impl CoolingTable {
                         // independent of electron density. Add C+ electrons
                         // before computing *any* collision rate. This also
                         // works when primordial electrons underflow to zero.
-                        let mut s = model.species(rho * (1. - metal), t)
+                        let mut s = model
+                            .species(rho * (1. - metal), t)
                             .map_err(|_| TableError::Generation)?;
                         let carbon = rho * metal / MASS * 1e-6;
                         s.electrons += carbon;
-                        let energy = BOLTZMANN * t * ((s.particles() + carbon) * 1e6 / rho)
-                            / (GAMMA - 1.);
+                        let energy =
+                            BOLTZMANN * t * ((s.particles() + carbon) * 1e6 / rho) / (GAMMA - 1.);
                         samples.push(hydrogen_helium(&model.assemble(s, t, energy)));
                         let value = factor(rho, t, z, s.hi, s.electrons);
                         if !value.is_finite() || value <= 0. {
@@ -88,13 +92,19 @@ impl CoolingTable {
                 }
             }
         }
-        let mut table = Self::new(axes, samples, Provenance {
-            model: "OpenMHD extended cold KWH96 H/He + [C II] 158 um".into(),
-            version: "v1 Goldsmith et al. arXiv:1209.4536v2 eqs 40,42 H and e, escape=1, CMB only".into(),
-            usage: "MIT generator from published equations, fixed C+ control only".into(),
-            composition: "X=0.76(1-Z) Y=0.24(1-Z) Z=singly ionized C-12".into(),
-            uv_identity: [0; 32],
-        })?;
+        let mut table = Self::new(
+            axes,
+            samples,
+            Provenance {
+                model: "OpenMHD extended cold KWH96 H/He + [C II] 158 um".into(),
+                version:
+                    "v1 Goldsmith et al. arXiv:1209.4536v2 eqs 40,42 H and e, escape=1, CMB only"
+                        .into(),
+                usage: "MIT generator from published equations, fixed C+ control only".into(),
+                composition: "X=0.76(1-Z) Y=0.24(1-Z) Z=singly ionized C-12".into(),
+                uv_identity: [0; 32],
+            },
+        )?;
         // A caller cannot reproduce the line's identity by labeling a
         // four-field payload with the same model name and version.
         let mut digest = Sha256::new();
