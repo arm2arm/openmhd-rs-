@@ -1,4 +1,5 @@
-//! Area means and finite-window energy accounting for a cooled Keplerian sheet.
+//! Area means and finite-window energy accounting for a cooled Keplerian sheet, or for
+//! the vertical integrals of a disc with layers.
 //! See benchmarks/discs/sheet-stress/PROTOCOL.md for the stress conventions.
 //! Sampling performs a fresh gravity solve and leaves the evolution untouched.
 
@@ -21,8 +22,9 @@ impl Stress {
     }
 }
 
-/// One accepted step boundary. Energies, including cumulative cooling,
-/// are per unit area. Kinetic energy excludes the affine grid velocity.
+/// One accepted step boundary. Densities, stresses and energies, including cumulative
+/// cooling, are per unit area. The Q of a disc with layers uses the mean speed of sound
+/// by mass. Kinetic energy excludes the affine grid velocity.
 #[derive(Clone, Copy, Debug)]
 pub struct Sample {
     setup: (Config, Disc, Transport),
@@ -38,12 +40,15 @@ pub struct Sample {
 }
 
 impl Sample {
-    /// Riols & Latter (2016), Eqs. 9–10, with the physical outgoing viscous flux.
+    /// Riols & Latter (2016), Eqs. 9–10, with the physical outgoing viscous flux, and
+    /// Riols, Latter & Paardekooper (2017), Eqs. 12–14, for a disc with layers.
     pub fn measure(sim: &ShearingBox) -> Result<Self, String> {
         let s = sim.snapshot();
         let c = s.config;
-        let Gravity::Sheet(g) = s.disc.gravity else {
-            return Err("stress requires razor-thin sheet gravity".into());
+        let (g, layers) = match s.disc.gravity {
+            Gravity::Sheet(g) => (g, false),
+            Gravity::Stratified { g, .. } if g > 0. => (g, true),
+            _ => return Err("stress requires the gravity of a sheet or of layers".into()),
         };
         if c.orbit.shear != 1.5 || s.disc.beta.is_none() {
             return Err("stress requires a beta-cooled Keplerian sheet".into());
@@ -72,7 +77,7 @@ impl Sample {
             let values = [
                 rho,
                 p.pressure,
-                (c.gamma * p.pressure / rho).sqrt(),
+                (c.gamma * p.pressure / rho).sqrt() * if layers { rho } else { 1. },
                 rho * u[0] * u[1],
                 -b[0] * b[1],
                 viscous,
@@ -92,7 +97,8 @@ impl Sample {
             viscous,
             kinetic,
             magnetic,
-        ] = sums.map(|v| v.total() / gas.len() as f64);
+        ] = sums.map(|v| c.lengths[2] * v.total() / gas.len() as f64);
+        let sound = if layers { sound / density } else { sound };
         let sample = Self {
             setup: (c, s.disc, s.transport),
             time: s.time,

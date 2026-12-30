@@ -2,7 +2,7 @@
 //! Each generator is both a cell centre and a grid node. Deposit mass
 //! once at its own node, and gather with the identical weights.
 use super::{
-    Config, Mesh, Vec3, parallel,
+    Config, GRAIN, Mesh, Sum, Vec3, parallel,
     store::{Store, sums},
 };
 use rustfft::{Fft, FftPlanner, num_complex::Complex64 as C};
@@ -155,11 +155,7 @@ impl Mesh {
             Gravity::None => return Ok(none()),
             Gravity::Sheet(g) => (-2. * PI * g, 1.),
             Gravity::Periodic(g) => (-4. * PI * g, 2.),
-            Gravity::Stratified { g, nu } => {
-                let mut field = none();
-                self.layer(mass, g, nu, &mut field);
-                return field.checked();
-            }
+            Gravity::Stratified { g, nu } => return self.layer(mass, g, nu).checked(),
         };
         let store = &self.store;
         let volume = self.volume * n as f64;
@@ -227,69 +223,97 @@ impl Mesh {
     // Each plane deposits surface density. Two sweeps sum the vacuum
     // Green function and its first distance moment in O(nz) per mode.
     // No source ever wraps through z. The k=0 sheet remains gravitating.
-    fn layer(&self, mass: &[f64], g: f64, nu: f64, field: &mut Field) {
+    fn layer(&self, mass: &[f64], g: f64, nu: f64) -> Field {
         let [nx, ny, nz] = self.config.cells;
         let [lx, ly, lz] = self.config.lengths;
-        let area = lx * ly;
-        let dz = self.spacing[2];
-        let plane = nx * ny;
+        let (area, dz) = (lx * ly, self.spacing[2]);
+        let (n, plane, store) = (mass.len(), nx * ny, &self.store);
+        let tide = |i: usize| {
+            let z = (i / plane) as f64 * dz + 0.5 * (dz - lz);
+            (nu * nu * z, z)
+        };
+        let mut field = Field {
+            potential: vec![],
+            acceleration: vec![],
+            energy: 0.,
+            shear_power: 0.,
+        };
         if g > 0. {
             let shape = [nx, ny, 1];
-            let mut sigma: Vec<_> = mass.iter().map(|m| C::new(m / area, 0.)).collect();
-            transform(&self.store, &mut sigma, shape, false);
-            let mut xy = vec![C::default(); mass.len()];
-            let mut zp = vec![C::default(); mass.len()];
-            let mut below = vec![(C::default(), C::default()); nz];
-            for mode in 0..plane {
-                let iy = mode / nx;
-                if 2 * iy == ny {
-                    continue;
-                }
-                let [kx, ky, dx] = self.wavevector(mode % nx, iy);
-                let k = kx.hypot(ky);
-                let decay = (-k * dz).exp();
-                let advance = |(sum, moment): (C, C), local: C| {
-                    let next = (sum + local) * decay;
-                    (next, moment * decay + dz * next)
-                };
-                let mut lower = (C::default(), C::default());
-                for (j, slot) in below.iter_mut().enumerate() {
-                    *slot = lower;
-                    lower = advance(lower, sigma[mode + j * plane]);
-                }
-                let mut upper = (C::default(), C::default());
-                for (j, &(lo, moment)) in below.iter().enumerate().rev() {
-                    let i = mode + j * plane;
-                    let distance = moment + upper.1;
-                    let phi = if mode == 0 {
-                        TAU * g * distance
-                    } else {
-                        let sum = lo + sigma[i] + upper.0;
-                        let derivative = (TAU * g / k) * (distance + sum / k);
-                        let dk = self.config.shear() * dx * ky / k;
-                        field.shear_power += 0.5 * area * dk * (sigma[i].conj() * derivative).re;
-                        (-TAU * g / k) * sum
-                    };
-                    let gz = TAU * g * (upper.0 - lo);
-                    xy[i] = C::new(ky, -dx) * phi;
-                    zp[i] = gz + C::i() * phi;
-                    upper = advance(upper, sigma[i]);
-                }
-            }
-            transform(&self.store, &mut xy, shape, true);
-            transform(&self.store, &mut zp, shape, true);
-            for i in 0..mass.len() {
-                field.acceleration[i] = [xy[i].re, xy[i].im, zp[i].re];
-                field.potential[i] = zp[i].im;
-            }
+            let mut sigma = store.map(n, |i| C::new(mass[i] / area, 0.));
+            transform(store, &mut sigma, shape, false);
+            // The two spectra of all planes, one mode after the other.
+            let zero = [C::default(); 2];
+            let column = NonZeroUsize::new(nz).unwrap();
+            let (modes, power) = store.blocks(n, column, zero, |first, out| {
+                let mode = first / nz;
+                self.profile(g, mode, |j| sigma[mode + j * plane], out)
+            });
+            let at = |i: usize| i % plane * nz + i / plane;
+            let mut xy = store.map(n, |i| modes[at(i)][0]);
+            let mut zp = store.map(n, |i| modes[at(i)][1]);
+            transform(store, &mut xy, shape, true);
+            transform(store, &mut zp, shape, true);
+            let mut sheared = Sum::default();
+            power.into_iter().for_each(|x| sheared.add(x));
+            field.shear_power = sheared.total();
+            let pull = |i: usize| [xy[i].re, xy[i].im, zp[i].re - tide(i).0];
+            field.acceleration = store.map(n, pull).into_vec();
+            field.potential = store.map(n, |i| zp[i].im).into_vec();
+        } else {
+            field.acceleration = store.map(n, |i| [0., 0., -tide(i).0]).into_vec();
+            field.potential = store.map(n, |_| 0.).into_vec();
         }
-        for (i, &m) in mass.iter().enumerate() {
-            let z = (i / plane) as f64 * dz + 0.5 * (dz - lz);
-            let tide = nu * nu * z;
-            field.energy += 0.5 * m * (field.potential[i] + tide * z);
-            field.acceleration[i][2] -= tide;
-            field.potential[i] += 0.5 * tide * z;
+        let twice = |i: usize| field.potential[i] + tide(i).0 * tide(i).1;
+        [field.energy] = sums(n, |i| [0.5 * mass[i] * twice(i)]);
+        parallel::update_indexed(&mut field.potential, GRAIN, |i, phi| {
+            *phi += 0.5 * tide(i).0 * tide(i).1;
+        });
+        field
+    }
+
+    /// The spectra of the pull and the potential in all planes for one mode of the
+    /// surface densities `sigma`, and its part of the shear power.
+    fn profile(&self, g: f64, mode: usize, sigma: impl Fn(usize) -> C, out: &mut [[C; 2]]) -> f64 {
+        let [nx, ny, _] = self.config.cells;
+        let area = self.config.lengths[0] * self.config.lengths[1];
+        let dz = self.spacing[2];
+        let iy = mode / nx;
+        out.fill([C::default(); 2]);
+        if 2 * iy == ny {
+            return 0.;
         }
+        let [kx, ky, dx] = self.wavevector(mode % nx, iy);
+        let k = kx.hypot(ky);
+        let decay = (-k * dz).exp();
+        let advance = |(sum, moment): (C, C), local: C| {
+            let next = (sum + local) * decay;
+            (next, moment * decay + dz * next)
+        };
+        let mut lower = (C::default(), C::default());
+        for (j, slot) in out.iter_mut().enumerate() {
+            *slot = [lower.0, lower.1];
+            lower = advance(lower, sigma(j));
+        }
+        let mut upper = (C::default(), C::default());
+        let mut power = Sum::default();
+        for (j, slot) in out.iter_mut().enumerate().rev() {
+            let ([lo, moment], here) = (*slot, sigma(j));
+            let distance = moment + upper.1;
+            let phi = if mode == 0 {
+                TAU * g * distance
+            } else {
+                let sum = lo + here + upper.0;
+                let derivative = (TAU * g / k) * (distance + sum / k);
+                let dk = self.config.shear() * dx * ky / k;
+                power.add(0.5 * area * dk * (here.conj() * derivative).re);
+                (-TAU * g / k) * sum
+            };
+            let gz = TAU * g * (upper.0 - lo);
+            *slot = [C::new(ky, -dx) * phi, gz + C::i() * phi];
+            upper = advance(upper, here);
+        }
+        power.total()
     }
 }
 
