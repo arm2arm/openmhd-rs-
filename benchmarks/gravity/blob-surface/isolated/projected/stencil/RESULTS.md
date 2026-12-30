@@ -210,3 +210,8 @@ the rejected 32³ run at this clock. The present diagnostic leaves
 a sharper question. Can a joint adjustment of both kicks reduce the
 two-kick mismatch while recomputing the mass transfers that depend
 on the opening state? A closer fit at opening alone was insufficient.
+
+The [crossed replay](cross/RESULTS.md) found that holding transfers
+fixed and switching to the centered opening raised the minimum
+closing mismatch on all 256 archived steps. The changed transfers
+and later states offset a small part of this increase.
