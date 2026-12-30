@@ -262,3 +262,6 @@ impl Universe {
         Ok(())
     }
 }
+
+#[cfg(test)]
+mod tests;

@@ -299,3 +299,6 @@ fn one_reader_mismatch_and_damaged_records_are_collective() {
     assert_eq!(results, vec![vec![true; 6]; 2]);
     assert_eq!(fs::read(&path).unwrap(), data);
 }
+
+#[path = "cosmic_source_restart/particles.rs"]
+mod particles;
