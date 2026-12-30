@@ -1,3 +1,5 @@
+mod crossing;
+pub use crossing::CrossingReport;
 mod trace;
 pub use trace::BlockStepSample;
 
@@ -24,6 +26,7 @@ pub struct BlockStepReport {
 // masses. Keep the two terms separate: subtracting the PM field from a
 // rounded total would change the kick. Never reuse a partial bin as a total.
 pub(super) struct Endpoint {
+    history: Option<crossing::History>,
     long: Vec<Vec3>,
     tree: Option<Arc<TreeImpulse>>,
 }
@@ -76,6 +79,7 @@ impl Endpoint {
             Some(Self {
                 long,
                 tree: Some(tree),
+                history: None,
             }),
         ))
     }
@@ -160,6 +164,35 @@ impl ComovingSystem {
         maximum_bin: u8,
         ids: &[ParticleId],
     ) -> Result<(BlockStepReport, Vec<BlockStepSample>), Error> {
+        self.block_with_clock(scale_end, eta, maximum_bin, ids, None)
+    }
+
+    /// Experimental direct Gaussian-split clock. As [`Self::block_step_to_traced`],
+    /// but hold a slowing pair's previously fastest bin for one PM interval
+    /// if its distance crossed the softening radius in either direction.
+    /// Only consecutive calls with equal ln(a) widths, eta and maximum bin
+    /// share opening history. Restarting from particles starts a fresh history.
+    pub fn block_step_to_crossing(
+        &mut self,
+        scale_end: f64,
+        eta: f64,
+        maximum_bin: u8,
+        ids: &[ParticleId],
+    ) -> Result<(BlockStepReport, Vec<BlockStepSample>, CrossingReport), Error> {
+        let mut crossing = CrossingReport::default();
+        let (work, samples) =
+            self.block_with_clock(scale_end, eta, maximum_bin, ids, Some(&mut crossing))?;
+        Ok((work, samples, crossing))
+    }
+
+    fn block_with_clock(
+        &mut self,
+        scale_end: f64,
+        eta: f64,
+        maximum_bin: u8,
+        ids: &[ParticleId],
+        crossing: Option<&mut CrossingReport>,
+    ) -> Result<(BlockStepReport, Vec<BlockStepSample>), Error> {
         let selected = trace::select(&self.particles, ids)?;
         positive(eta, "block timestep accuracy")?;
         if maximum_bin > 16 {
@@ -179,9 +212,22 @@ impl ComovingSystem {
         let (start, end) = (self.scale_factor.ln(), scale_end.ln());
         let mut bins = vec![Vec::new(); usize::from(maximum_bin) + 1];
         let mut particle_bins = Vec::with_capacity(self.particles.len());
-        for (index, &force) in self.force.iter().enumerate() {
-            let bin = rule.bin(force)?;
-            particle_bins.push(bin);
+        for &force in &self.force {
+            particle_bins.push(rule.bin(force)?);
+        }
+        let history = crossing
+            .map(|report| {
+                crossing::History::prepare(
+                    self,
+                    &mut particle_bins,
+                    eta,
+                    maximum_bin,
+                    end - start,
+                    report,
+                )
+            })
+            .transpose()?;
+        for (index, &bin) in particle_bins.iter().enumerate() {
             bins[usize::from(bin)].push(index);
         }
         let finest = particle_bins.iter().copied().max().unwrap_or(0);
@@ -214,7 +260,10 @@ impl ComovingSystem {
             particle_bins: &particle_bins,
             bins: &bins,
             pair_kicks: vec![0; bins.len()],
-            short_range: self.block_short_range.clone(),
+            short_range: history
+                .as_ref()
+                .map(|h| Arc::clone(&h.index))
+                .or_else(|| self.block_short_range.clone()),
             tree: self.block_mesh_force.as_ref().and_then(|e| e.tree.clone()),
             pending_kicks: vec![(0.0, 0); bins.len()],
         };
@@ -265,6 +314,7 @@ impl ComovingSystem {
         self.force = force;
         self.block_mesh_force = Some(Endpoint {
             long: mesh_at_end,
+            history,
             tree,
         });
         self.block_short_range = short_range;
