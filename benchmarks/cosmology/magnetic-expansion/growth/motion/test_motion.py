@@ -96,6 +96,19 @@ class Motion(unittest.TestCase):
             with self.assertRaises(ValueError):
                 m.history(raw, "planes" if moving else "fixed-linear", "warm-zero", 8, 32)
 
+    def test_product_pair(self):
+        cases = m.inventory("n16", "product")
+        self.assertEqual(len(cases), 20)
+        for profile in ("linear", "compact"):
+            self.assertTrue(cases.keys().isdisjoint(m.inventory("n16", profile)))
+        for grid, moving in (("fixed-product", False), ("planes-product", True)):
+            self.assertEqual(cases[grid+"-warm-zero-8-32"], (grid, "warm-zero", 8, 32))
+            raw = mock(grid)
+            report = m.history(raw, grid, "warm-zero", 8, 32)
+            self.assertEqual(any(v["check"] == "missing_motion" for v in report["failures"]), moving)
+            with self.assertRaises(ValueError):
+                m.history(raw, "planes-compact" if moving else "fixed-compact", "warm-zero", 8, 32)
+
     def test_periodic_planes(self):
         coords = [.98, .23, .42, .69]*3
         centers, widths, peak = m.planes(coords, 4)

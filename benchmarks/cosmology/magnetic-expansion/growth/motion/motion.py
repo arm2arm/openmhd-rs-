@@ -13,7 +13,8 @@ sys.path.append(str(HERE.parent))
 import growth as g
 from growth import j, require, vector, GAS, GUIDE, GAMMA, DM, BUDGET, START
 
-PROFILES = {"linear": ("fixed-linear", "planes"), "compact": ("fixed-compact", "planes-compact")}
+PROFILES = {"linear": ("fixed-linear", "planes"), "compact": ("fixed-compact", "planes-compact"),
+            "product": ("fixed-product", "planes-product")}
 GRIDS = {name: "EXPANDING_"+name.replace("-", "_").upper()+"_V1"
          for pair in PROFILES.values() for name in pair}
 
@@ -153,7 +154,7 @@ def history(raw, grid, name, n, steps):
     guide = j.SCALES[name.removeprefix("warm-")]
     require(len(header) == 6 and header[:5] == [GRIDS[grid], name, str(n), str(4*n), str(steps)]
             and float(header[5]) == guide, "header")
-    moving = grid in ("planes", "planes-compact") and warm
+    moving = grid in {moving_grid for _, moving_grid in PROFILES.values()} and warm
     audit, clocks = j.Audit(), []
     rows, intervals, cumulative = [], [], {}
     reference, _ = g.reference(guide, steps)
