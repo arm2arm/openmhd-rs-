@@ -59,6 +59,7 @@ struct Track {
     last: Record,
     first: Option<Record>,
     two: Option<Record>,
+    split: [Terms; 3],
 }
 
 struct Trial {
@@ -66,6 +67,7 @@ struct Trial {
     mode: String,
     time: f64,
     count: usize,
+    audit: bool,
     ids: Vec<(usize, u64)>,
     tracks: Vec<Track>,
     handoff: exchange::pressure::History,
@@ -84,6 +86,7 @@ impl Observer {
             mode: mode.into(),
             time: 0.,
             count: 0,
+            audit: false,
             ids: Vec::new(),
             handoff: Default::default(),
             tracker: None,
@@ -97,6 +100,14 @@ impl Observer {
         };
         assert!(ACTIVE.replace(Some(trial)).is_none());
         Self
+    }
+
+    pub(crate) fn audit_integration(&self) {
+        ACTIVE.with_borrow_mut(|slot| {
+            let trial = slot.as_mut().unwrap();
+            assert_eq!(trial.count, 0);
+            trial.audit = true;
+        });
     }
 
     pub(crate) fn report(&self) {
@@ -192,12 +203,30 @@ pub(crate) fn record(gas: &Gas, stage: Stage<'_>) {
                 *w = w.max(x);
             }
         }
+        let mut audit = trial
+            .audit
+            .then(|| budget::clock::Audit::new(gas, &stage, &trial.ids, reference, t));
         let mut summary = [[0.; 5]; 4];
         for &(i, name) in &trial.ids {
             let slot = (column(name) - 44) * 64 + (name as usize % 512) / 8;
             let track = &mut trial.tracks[slot];
             assert_eq!(*track.name.get_or_insert(name), name);
             let delta = Transfer::new(gas, &stage, &sections, reference, i, t);
+            if let Some(audit) = &mut audit
+                && matches!(column(name), 47 | 48)
+            {
+                let parts = audit.split(gas, &stage, &sections, &delta, i);
+                for (sum, v) in track.split.iter_mut().zip(parts) {
+                    accumulate(sum, v, 1.);
+                }
+                if track.two.is_none() && reference.s * end >= 2. * H {
+                    print!("QUAD {name}");
+                    for v in track.split.into_iter().flatten() {
+                        print!(" {v:.16e}");
+                    }
+                    println!();
+                }
+            }
             let initial = *track.initial.get_or_insert(delta.start);
             let last = &mut track.last;
             if trial.count > 0 {
@@ -230,6 +259,9 @@ pub(crate) fn record(gas: &Gas, stage: Stage<'_>) {
             }
             let band = (column(name) as isize * 2 - 95).unsigned_abs() / 2;
             accumulate(&mut summary[band], last.now.observables(), 1. / 128.);
+        }
+        if let Some(audit) = audit {
+            audit.report(trial.count);
         }
         assert!(worst[4] <= 1e-10);
         trial.count += 1;
