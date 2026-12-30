@@ -1,0 +1,323 @@
+{
+  "cases": {
+    "2-10-512-1": {
+      "first_clock_mismatch": {
+        "candidate": "15574",
+        "field": "steps",
+        "line": 94,
+        "reference": "15575",
+        "time": 23.0
+      },
+      "first_later_mismatch": {
+        "candidate": "0.1678637959",
+        "field": "p_min",
+        "line": 55,
+        "reference": "0.1678637958",
+        "time": 13.25
+      },
+      "history_sha256": "d61d4c1a26ded1d5939fa3fb4d427403f2e0b0863477412ecffb08b1cec22e8b",
+      "last": {
+        "cooled": 8.780307682,
+        "divergence": 0.0,
+        "gravity": 0.03033796512,
+        "halved": 526.0,
+        "kinetic": 0.2026207749,
+        "magnetic": 0.0,
+        "maxwell": 0.0,
+        "ohmic": 0.0,
+        "open": 5.456968211e-14,
+        "p_min": 0.1293425801,
+        "potential": -0.1977383582,
+        "pressure": 1.397417703,
+        "q": 2.519964255,
+        "reynolds": 0.08852979032,
+        "rho_max": 2.905125623,
+        "rho_min": 0.2209109589,
+        "seconds": 26093.1,
+        "steps": 46969.0,
+        "t": 77.5,
+        "viscous": 0.001477356297
+      },
+      "matched_counts": [
+        5580,
+        4
+      ],
+      "matched_next": [
+        5794,
+        11
+      ],
+      "max_open": "1.273292582E-13",
+      "original_split": 8.25,
+      "periodic_checkpoint": {
+        "halvings": 498,
+        "hold": 0,
+        "native_seal": true,
+        "next_dt": 0.001997958770695645,
+        "sha256": "6990acf6b8af82a0e7c7985540b8eca16b8ac25e15ed1e730017feedf50f1060",
+        "steps": 45392,
+        "time": 74.96910896341817
+      },
+      "physical_checks": true,
+      "rows": 311,
+      "workflow": "sh30restore1-full-2-10-512-1.1",
+      "workflow_end_utc": "2026-12-30T08:28:22",
+      "workflow_status": "failed",
+      "wrapper_end": "Wed Dec 30 08:28:22 AM UTC 2026",
+      "wrapper_exit": 143
+    },
+    "2-20-512-1": {
+      "first_clock_mismatch": {
+        "candidate": "30428",
+        "field": "steps",
+        "line": 184,
+        "reference": "30429",
+        "time": 45.5
+      },
+      "first_later_mismatch": {
+        "candidate": "0.4006079906",
+        "field": "rho_min",
+        "line": 110,
+        "reference": "0.4006079905",
+        "time": 27.0
+      },
+      "history_sha256": "949e4a54fc83c7918dfaa61c1fce83d930c91559af839407e608e2d5f6bb5534",
+      "last": {
+        "cooled": 4.62034939,
+        "divergence": 0.0,
+        "gravity": 0.0304910284,
+        "halved": 1027.0,
+        "kinetic": 0.1758050464,
+        "magnetic": 0.0,
+        "maxwell": 0.0,
+        "ohmic": 0.0,
+        "open": 9.094947018e-14,
+        "p_min": 0.07028300232,
+        "potential": -0.1782082559,
+        "pressure": 1.544170987,
+        "q": 2.608522469,
+        "reynolds": 0.02143021645,
+        "rho_max": 3.22159865,
+        "rho_min": 0.1762681652,
+        "seconds": 26048.1,
+        "steps": 46581.0,
+        "t": 73.5,
+        "viscous": 0.001456887203
+      },
+      "matched_counts": [
+        5580,
+        4
+      ],
+      "matched_next": [
+        5794,
+        11
+      ],
+      "max_open": "9.094947018E-14",
+      "original_split": 8.25,
+      "periodic_checkpoint": {
+        "halvings": 1020,
+        "hold": 0,
+        "native_seal": true,
+        "next_dt": 0.0023086727376138826,
+        "sha256": "fd88ed8b063e13a23820262e25611480a5cd01b8f66f6189c8f7af02907ded6b",
+        "steps": 45091,
+        "time": 70.52315287113018
+      },
+      "physical_checks": true,
+      "rows": 295,
+      "workflow": "sh30restore1-full-2-20-512-1.1",
+      "workflow_end_utc": "2026-12-30T08:28:23",
+      "workflow_status": "failed",
+      "wrapper_end": "Wed Dec 30 08:28:22 AM UTC 2026",
+      "wrapper_exit": 143
+    },
+    "2-50-512-1": {
+      "first_clock_mismatch": null,
+      "first_later_mismatch": {
+        "candidate": "0.5712390583",
+        "field": "rho_min",
+        "line": 146,
+        "reference": "0.5712390584",
+        "time": 36.0
+      },
+      "history_sha256": "d8d410eab52a4a1cf5675c21a32068b92b62d1487f9c46dae5d7860323c43674",
+      "last": {
+        "cooled": 2.307633125,
+        "divergence": 0.0,
+        "gravity": 0.003736292735,
+        "halved": 1213.0,
+        "kinetic": 0.02899612094,
+        "magnetic": 0.0,
+        "maxwell": 0.0,
+        "ohmic": 0.0,
+        "open": 1.818989404e-14,
+        "p_min": 0.6649809975,
+        "potential": -0.02177473753,
+        "pressure": 1.341707828,
+        "q": 2.579579808,
+        "reynolds": 0.005811097981,
+        "rho_max": 1.645337279,
+        "rho_min": 0.6771459972,
+        "seconds": 26076.6,
+        "steps": 46875.0,
+        "t": 72.75,
+        "viscous": 0.001496489418
+      },
+      "matched_counts": [
+        5580,
+        4
+      ],
+      "matched_next": [
+        5794,
+        11
+      ],
+      "max_open": "3.637978807E-14",
+      "original_split": 8.25,
+      "periodic_checkpoint": {
+        "halvings": 1167,
+        "hold": 4,
+        "native_seal": true,
+        "next_dt": 0.0017196824519963797,
+        "sha256": "1eb66a666aac9906c040b05485d77061f233caef784d6e5045f7934c1cb9bd1a",
+        "steps": 45328,
+        "time": 69.71989151799744
+      },
+      "physical_checks": true,
+      "rows": 292,
+      "workflow": "sh30restore1-full-2-50-512-1.1",
+      "workflow_end_utc": "2026-12-30T08:28:23",
+      "workflow_status": "failed",
+      "wrapper_end": "Wed Dec 30 08:28:22 AM UTC 2026",
+      "wrapper_exit": 143
+    },
+    "53-20-512-1": {
+      "first_clock_mismatch": null,
+      "first_later_mismatch": {
+        "candidate": "0.3756465076",
+        "field": "rho_min",
+        "line": 169,
+        "reference": "0.3756465077",
+        "time": 41.75
+      },
+      "history_sha256": "1e889456054acf921fdd59dcd9bf617a1132cc7faf2d8bce9be4a3fec875ad09",
+      "last": {
+        "cooled": 10.87481026,
+        "divergence": 0.0,
+        "gravity": 0.03338991234,
+        "halved": 1316.0,
+        "kinetic": 0.194056117,
+        "magnetic": 0.0,
+        "maxwell": 0.0,
+        "ohmic": 0.0,
+        "open": 1.818989404e-13,
+        "p_min": 0.1294343498,
+        "potential": -0.2575136225,
+        "pressure": 1.290717077,
+        "q": 2.188700153,
+        "reynolds": 0.04770197327,
+        "rho_max": 3.782403472,
+        "rho_min": 0.1669625201,
+        "seconds": 26745.7,
+        "steps": 64244.0,
+        "t": 123.5,
+        "viscous": 0.001444764345
+      },
+      "matched_counts": [
+        5027,
+        7
+      ],
+      "matched_next": [
+        5214,
+        12
+      ],
+      "max_open": "2.000888344E-13",
+      "original_split": 8.5,
+      "periodic_checkpoint": {
+        "halvings": 1299,
+        "hold": 0,
+        "native_seal": true,
+        "next_dt": 0.0025157146944693094,
+        "sha256": "e45d1b6d835c67762a063ad8e4c0d75337c05d6a09e2b3f2945cd8399e5cfacf",
+        "steps": 62759,
+        "time": 120.73358264323898
+      },
+      "physical_checks": true,
+      "rows": 495,
+      "workflow": "sh30restore1-full-53-20-512-1.1",
+      "workflow_end_utc": "2026-12-30T08:28:23",
+      "workflow_status": "failed",
+      "wrapper_end": "Wed Dec 30 08:39:09 AM UTC 2026",
+      "wrapper_exit": 143
+    },
+    "53-50-512-1": {
+      "first_clock_mismatch": {
+        "candidate": "33960",
+        "field": "steps",
+        "line": 238,
+        "reference": "33959",
+        "time": 59.0
+      },
+      "first_later_mismatch": {
+        "candidate": "-0.00005494645952",
+        "field": "gravity",
+        "line": 126,
+        "one_digit": "1E-14",
+        "reference": "-0.00005494645954",
+        "time": 31.0
+      },
+      "history_sha256": "e66954991e4d684e09a97fbeb40046c17eda549a469e7daaafae0461dd2d52e2",
+      "last": {
+        "cooled": 4.937609905,
+        "divergence": 0.0,
+        "gravity": 0.01291228161,
+        "halved": 1738.0,
+        "kinetic": 0.1252388178,
+        "magnetic": 0.0,
+        "maxwell": 0.0,
+        "ohmic": 0.0,
+        "open": 9.094947018e-14,
+        "p_min": 0.2355931787,
+        "potential": -0.1100682953,
+        "pressure": 1.447716431,
+        "q": 2.376115907,
+        "reynolds": 0.02816928885,
+        "rho_max": 2.982623788,
+        "rho_min": 0.3578400443,
+        "seconds": 26732.0,
+        "steps": 64142.0,
+        "t": 117.5,
+        "viscous": 0.001460837477
+      },
+      "matched_counts": [
+        5027,
+        7
+      ],
+      "matched_next": [
+        5214,
+        12
+      ],
+      "max_open": "1.091393642E-13",
+      "original_split": 8.5,
+      "periodic_checkpoint": {
+        "halvings": 1696,
+        "hold": 25,
+        "native_seal": true,
+        "next_dt": 0.0019060104374838786,
+        "sha256": "a7b46680e626aa868f9007228e81b81b24c01dc24f38573e18bf9d7f676c47e4",
+        "steps": 62682,
+        "time": 114.96184259303006
+      },
+      "physical_checks": true,
+      "rows": 471,
+      "workflow": "sh30restore1-full-53-50-512-1.1",
+      "workflow_end_utc": "2026-12-30T08:28:23",
+      "workflow_status": "failed",
+      "wrapper_end": "Wed Dec 30 08:39:09 AM UTC 2026",
+      "wrapper_exit": 143
+    }
+  },
+  "checked_utc": "2026-12-30T08:51:54Z",
+  "service": "REANA workflow and workspace queries returned data",
+  "status": "All five workflows failed with exit status 143. No clean solver stop. No restart attempted.",
+  "target": 600,
+  "verification": "Read-only audit of captured tables and periodic checkpoints. State seal does not cover the separate 32-byte driver trailer. No native restart or full-duration validation."
+}
