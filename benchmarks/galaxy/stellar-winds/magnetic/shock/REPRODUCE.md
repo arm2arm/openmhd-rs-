@@ -50,7 +50,6 @@ measures cover the entire box. `steps` counts outer intervals.
 `gas_steps = 4` sets the target number of gas steps per outer interval.
 [The gas clock](../../../../../crates/galaxy-sim/src/system.rs)
 chooses the substeps adaptively within that interval.
-
 `linear` counts cumulative substitutions of linear fits in the evolution.
 `missed` counts failed magnetic reconstructions at the measurement.
 
@@ -101,5 +100,6 @@ from the archived rows.
 
 Each workflow declares four CPUs and 4 GiB. Rayon has four workers,
 with the Rust harness, OpenMP, MKL and OpenBLAS limited to one each.
-The receipts show `nproc` under that environment and actual cgroup
-limits. A CPU request does not establish a reservation.
+With those settings, `nproc` reported 1. The recorded CPU and memory
+cgroup limits were `max 100000` and 4294967296 bytes. No CPU reservation
+can be inferred from these measurements.

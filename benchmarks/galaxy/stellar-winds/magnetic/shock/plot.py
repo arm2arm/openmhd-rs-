@@ -49,6 +49,19 @@ def plot(rows, path):
             if row:
                 ax.set_ylim(bottom=0)
                 ax.set_xlabel('Nominal resolution N', labelpad=8)
+    # The force-only pressure excursion stretches this scale. Give exact endpoint labels.
+    pressure = grid[0, 0]
+    pressure.add_patch(plt.Rectangle((.016, .51), .54, .49, transform=pressure.transAxes,
+                                     facecolor='white', edgecolor='none', zorder=2))
+    pressure.text(.033, .966, 'At N = 384', transform=pressure.transAxes,
+                  va='top', fontsize=10, weight='bold')
+    for j, (mode, (color, _, _, label)) in enumerate(STYLE.items()):
+        if (mode, 384) in rows:
+            y = .85 - .093 * j
+            value = rows[mode, 384][-1].windows['primary'].bias[1]
+            pressure.text(.033, y, label, transform=pressure.transAxes, va='center', color=color, size=9.6)
+            pressure.text(.54, y, f'{100 * value:+.2f}%'.replace('-', '−'), transform=pressure.transAxes,
+                          va='center', ha='right', color=color, size=9.6, weight='bold')
     grid[0, 0].set_ylabel('Bias of mean (%)', labelpad=10)
     grid[1, 0].set_ylabel('Mean absolute error (%)', labelpad=10)
     fig.legend(*grid[0, 0].get_legend_handles_labels(), loc='upper left', bbox_to_anchor=(.045, .876),

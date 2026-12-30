@@ -59,6 +59,10 @@ With the force alone the gas behind the shock gets energy from nowhere, and more
 prevents that. **But the errors with heat do not converge either:** those of the pressure and the field stop falling at about 2 to 4%. Why is open. Neither
 scheme should be used where magnetic shocks matter.
 
+The [shock convergence study](shock/README.md) compares a shorter step and a longer periodic box.
+It measures both signed biases and absolute cell errors and records six discrepancies with the rounded
+shock values in [the original log](heat/unit.txt).
+
 ## Runs
 
 `warmed_thermal` and `warmed_kinetic` start from the same states and the same field as the runs with the force alone.
