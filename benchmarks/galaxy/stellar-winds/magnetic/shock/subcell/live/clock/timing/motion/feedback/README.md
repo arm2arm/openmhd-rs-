@@ -5,7 +5,8 @@ after seven live gas steps on quiet seed 104729.** Central pressure
 MAE fell from 5.633% to 0.03295% with Area and from 5.605% to
 0.00895% with Margin. Native pressure MAE was 3.225% at the same
 time. This test stopped after **0.636 cell spacings** of shock travel.
-The two-spacing screen, wider meshes and magnetic shock remain open.
+The [two-spacing comparison](two/README.md) extends both methods to
+all three quiet tiles. Wider meshes and the magnetic shock remain open.
 
 ![Central log entropy history and final pressure and density errors for the native and two tracked methods, with and without live feedback](feedback.png)
 
