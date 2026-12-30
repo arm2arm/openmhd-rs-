@@ -64,6 +64,8 @@ pub(in crate::magnetic::carried) fn boxed(
     let mut system = System::new(settings, None, gas, Vec::new()).unwrap();
     let mut field = Carried::new(&system.gas, potential);
     field.force = force;
+    // These tests are about the force as it is.
+    field.careful = false;
     system.carried = Some(field);
     system
 }
@@ -339,5 +341,5 @@ fn a_pushed_gas_goes_on_from_its_files_to_the_last_bit() {
     let mut quiet = field.clone();
     quiet.force = false;
     assert_eq!(&quiet.to_bytes(&state)[..8], b"carryA01");
-    assert_eq!(&field.to_bytes(&state)[..8], b"carryA02");
+    assert_eq!(&field.to_bytes(&state)[..8], b"carryA04");
 }

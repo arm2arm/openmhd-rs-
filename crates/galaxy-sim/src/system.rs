@@ -753,6 +753,7 @@ impl System {
             // Equal steps to the end, up to 10% longer than wanted.
             let count = (left / (1.1 * safe)).ceil().max(1.0);
             let dt = left / count;
+            let signs = pushes.map(|pushes| pushes.signs);
             let (mut rest, mut work) = (None, Vec::new());
             if let (Some(field), Some(pushes)) = (&mut self.carried, pushes) {
                 rest = Some((self.gas.cells.clone(), field.work));
@@ -793,6 +794,9 @@ impl System {
                 cell.tracers[OWED] += dot(moved.lags[place], pull[name]);
                 settle(floor, cell);
             });
+            if let (Some(field), Some(signs)) = (&mut self.carried, signs) {
+                field.watch(signs, dt).map_err(SystemError::Field)?;
+            }
             if let (Some(field), Some(before)) = (&mut self.carried, &before) {
                 noted("magnetic field", || field.advance(before, &self.gas, dt))
                     .map_err(SystemError::Field)?;

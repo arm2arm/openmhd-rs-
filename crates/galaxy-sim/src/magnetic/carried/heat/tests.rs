@@ -9,8 +9,9 @@ use crate::{
     system::{Finest, System},
     voronoi::Domain,
 };
+use sha2::Digest;
 
-fn warmed(mut system: System) -> System {
+pub(in crate::magnetic::carried) fn warmed(mut system: System) -> System {
     let field = system.carried.take().unwrap();
     system.carried = Some(field.warming(&system.gas).unwrap());
     system
@@ -58,10 +59,13 @@ fn the_energy_of_gas_and_field_is_conserved() {
     assert!(entropy < 0.01);
 }
 
-/// Splits, mergers and a new order of the cells, and a run that goes on from its files.
 #[test]
 fn heat_survives_splits_and_a_restart_to_the_last_bit() {
-    let mut system = warmed(turning(16, true));
+    survives(warmed(turning(16, true)));
+}
+
+/// Splits, mergers and a new order of the cells, and a run that goes on from its files.
+pub(in crate::magnetic::carried) fn survives(mut system: System) {
     system.settings.cell_mass = 1.2 / 4096.0;
     system.finest = Some(Finest {
         radius: 0.25,
@@ -87,7 +91,7 @@ fn heat_survives_splits_and_a_restart_to_the_last_bit() {
     );
     assert!(split > 50 && change.abs() < 1e-12 && field(&system).1.given > 0.0);
     let (state, bytes) = saved.unwrap();
-    assert_eq!(&bytes[..8], b"carryA03");
+    assert_eq!(&bytes[..8], b"carryA05");
     let mut again = System::from_bytes(&state, None).unwrap();
     again.carried = Some(Carried::from_bytes(&bytes, &state).unwrap());
     run(&mut again, end);
@@ -99,6 +103,15 @@ fn heat_survives_splits_and_a_restart_to_the_last_bit() {
     let (merged, change) = (system.ledger.merged, energy(&system) - before);
     println!("merged {merged} change {change:e}");
     assert!(merged > 50 && change.abs() < 1e-12);
+    // A file of the older kind, without the last three numbers before the count.
+    let mut old = bytes[..bytes.len() - 32].to_vec();
+    old[7] = b'3';
+    old.drain(72..96);
+    old.extend(sha2::Sha256::digest(&old));
+    let old = Carried::from_bytes(&old, &state).unwrap();
+    let new = Carried::from_bytes(&bytes, &state).unwrap();
+    assert!(old.potential == new.potential && old.heat == new.heat && old.work == new.work);
+    assert!(!old.damped && old.careful && old.growth == 0.0);
     let mut damaged = bytes.clone();
     damaged[200] ^= 1;
     assert!(Carried::from_bytes(&damaged, &state).is_err());
@@ -137,7 +150,7 @@ fn the_exact_shock_keeps_mass_and_becomes_that_of_a_gas() {
 
 /// Two streams meet at x = 3, with the field b = 0.8 along z. Relative errors of density, thermal
 /// pressure and field in the inner 60% of the gas behind the shocks. `n` is the number of cells along x.
-fn shock(n: usize, warm: bool) -> [f64; 3] {
+pub(in crate::magnetic::carried) fn shock(n: usize, mode: fn(System) -> System) -> [f64; 3] {
     let (u, p, b, time, wide) = (1.0, 0.6, 0.8, 0.6, 6.0);
     let side = 8.0 * wide / n as f64;
     let block = lattice(8);
@@ -153,10 +166,7 @@ fn shock(n: usize, warm: bool) -> [f64; 3] {
         [0.0, b * size.copysign(x[0] - 3.0), 0.0]
     };
     let domain = Domain::cube(1.0, true).with_width([wide, side, side]);
-    let mut system = boxed(domain, sites.collect(), true, start, potential);
-    if warm {
-        system = warmed(system);
-    }
+    let mut system = mode(boxed(domain, sites.collect(), true, start, potential));
     run(&mut system, time);
     let [r, pressure, speed] = behind(u, p, b);
     let (field, _) = system.carried.as_ref().unwrap().field(&system.gas);
@@ -176,7 +186,8 @@ fn shock(n: usize, warm: bool) -> [f64; 3] {
 
 #[test]
 fn a_magnetic_shock_heats_the_gas_as_the_exact_one() {
-    let [with, without] = [true, false].map(|warm| shock(96, warm));
+    let [with, without] =
+        [warmed as fn(System) -> System, |system| system].map(|mode| shock(96, mode));
     println!("shock {with:.4?} without heat {without:.4?}");
     assert!(with.iter().all(|x| x.abs() < 0.05));
     assert!(with[1].abs() < without[1].abs());
@@ -209,27 +220,30 @@ fn finer_heat() {
     let n: usize = std::env::var("CELLS").unwrap().parse().unwrap();
     for warm in [false, true] {
         match std::env::var("CASE").unwrap().as_str() {
-            "shock" => println!("shock {n} heat {warm} {:.4?}", shock(n, warm)),
+            "shock" => println!(
+                "shock {n} heat {warm} {:.4?}",
+                shock(n, if warm { warmed } else { |system| system })
+            ),
             _ => println!("sheet {n} heat {warm} {:.6?}", sheet_heat(n, warm)),
         }
     }
 }
 
 /// A variable of the environment, or its usual value.
-fn chosen(name: &str, usual: f64) -> f64 {
+pub(in crate::magnetic::carried) fn chosen(name: &str, usual: f64) -> f64 {
     std::env::var(name).map_or(usual, |x| x.parse().unwrap())
 }
 
 /// The shock of [`shock`] with one thing changed at a time, for
 /// `benchmarks/galaxy/stellar-winds/magnetic/SHOCK.md`. CELLS along x, FIELD, COURANT, SIDE cells
-/// across, JITTER of the first mesh, WIDE box and HEAT.
+/// across, JITTER of the first mesh, WIDE box, and HEAT or DAMPED.
 #[test]
 #[ignore = "takes minutes: a study of one shock"]
 fn shock_study() {
     let (u, p) = (1.0, 0.6);
     let (n, b) = (chosen("CELLS", 192.0) as usize, chosen("FIELD", 0.8));
     let (wide, side) = (chosen("WIDE", 6.0), chosen("SIDE", 8.0) as usize);
-    let (jitter, warm) = (chosen("JITTER", 0.4) / 0.4, chosen("HEAT", 0.0) > 0.0);
+    let jitter = chosen("JITTER", 0.4) / 0.4;
     let (h, middle) = (wide / n as f64, 0.5 * wide);
     let block = lattice(8);
     let mut sites = Vec::new();
@@ -254,9 +268,7 @@ fn shock_study() {
     let domain = Domain::cube(1.0, true).with_width([wide, across, across]);
     let mut system = boxed(domain, sites, true, start, potential);
     system.settings.courant = chosen("COURANT", 0.3);
-    if warm {
-        system = warmed(system);
-    }
+    system = choice(system);
     let [r, pressure, speed] = behind(u, p, b);
     println!(
         "EXACT density {r:.5} pressure {pressure:.5} field {:.5} speed {speed:.5}",
@@ -324,57 +336,82 @@ fn shock_study() {
     );
 }
 
-/// Gas at rest in a field of constant strength that turns with x, B = b (0, sin kx, cos kx). It has no
-/// force, so nothing should happen. RATIO of magnetic to gas pressure, CELLS, STEPS per crossing time
-/// COURANT, JITTER, HEAT, and FOLLOW = 0 for a mesh that stays.
+/// With HEAT or DAMPED.
+fn choice(system: System) -> System {
+    if chosen("DAMPED", 0.0) > 0.0 {
+        damped(system)
+    } else if chosen("HEAT", 0.0) > 0.0 {
+        warmed(system)
+    } else {
+        system
+    }
+}
+
+pub(in crate::magnetic::carried) fn damped(mut system: System) -> System {
+    let field = system.carried.take().unwrap();
+    system.carried = Some(field.damped(&system.gas).unwrap());
+    system
+}
+
+/// Gas at rest in a field of constant strength that turns with x, B = b (0, sin kx, cos kx). It has
+/// no force, so nothing should happen. `ratio` is that of magnetic to gas pressure, and `jitter`
+/// that of the first mesh.
+pub(in crate::magnetic::carried) fn resting(n: usize, ratio: f64, jitter: f64) -> System {
+    let (k, b) = (std::f64::consts::TAU, (2.0 * ratio).sqrt());
+    let sites = lattice(n).into_iter().map(|x| {
+        x.map(|x| {
+            let cell = (n as f64 * x).floor() + 0.5;
+            (cell + jitter / 0.4 * (n as f64 * x - cell)) / n as f64
+        })
+    });
+    boxed(
+        Domain::cube(1.0, true),
+        sites.collect(),
+        true,
+        |_| state(1.0, [0.0; 3], 1.0),
+        |x: Vec3| [0.0, b / k * (k * x[0]).sin(), b / k * (k * x[0]).cos()],
+    )
+}
+
+/// Mean speed of gas at rest over that of sound, and error of the field of [`resting`].
+pub(in crate::magnetic::carried) fn unrest(system: &System, ratio: f64) -> [f64; 2] {
+    let (k, b) = (std::f64::consts::TAU, (2.0 * ratio).sqrt());
+    let (field, _) = system.carried.as_ref().unwrap().field(&system.gas);
+    let speed = sum(system, |i| {
+        let v = system.gas.primitive(i).velocity;
+        dot(v, v)
+    });
+    let wrong = sum(system, |i| {
+        let x = k * system.gas.center(i)[0];
+        let off = sub(field[i], [0.0, b * x.sin(), b * x.cos()]);
+        dot(off, off)
+    });
+    [(speed / GAMMA).sqrt(), wrong.sqrt() / b]
+}
+
+/// [`resting`] with the RATIO, CELLS, COURANT, JITTER, HEAT or DAMPED, FORCE = 0 for none, and FOLLOW = 0
+/// for a mesh that stays, over 20 times SPAN crossings of a cell.
 #[test]
 #[ignore = "takes minutes: a study of gas at rest"]
 fn rest_study() {
     let (n, ratio) = (chosen("CELLS", 16.0) as usize, chosen("RATIO", 0.5));
-    let (jitter, warm) = (chosen("JITTER", 0.4) / 0.4, chosen("HEAT", 0.0) > 0.0);
-    let k = std::f64::consts::TAU;
-    let b = (2.0 * ratio).sqrt();
-    let sites = lattice(n).into_iter().map(|x| {
-        x.map(|x| {
-            let cell = (n as f64 * x).floor() + 0.5;
-            (cell + jitter * (n as f64 * x - cell)) / n as f64
-        })
-    });
-    let mut system = boxed(
-        Domain::cube(1.0, true),
-        sites.collect(),
-        chosen("FORCE", 1.0) > 0.0,
-        |_| state(1.0, [0.0; 3], 1.0),
-        |x: Vec3| [0.0, b / k * (k * x[0]).sin(), b / k * (k * x[0]).cos()],
-    );
+    let mut system = resting(n, ratio, chosen("JITTER", 0.4));
+    system.carried.as_mut().unwrap().force = chosen("FORCE", 1.0) > 0.0;
     if chosen("FOLLOW", 1.0) == 0.0 {
         system.gas.motion = crate::gas::Motion::Fixed;
     }
     system.settings.courant = chosen("COURANT", 0.3);
-    if warm {
-        system = warmed(system);
-    }
+    system = choice(system);
     let before = system.gas.total().energy;
     // Time in units of the cell size over the speed of sound.
     let unit = 1.0 / n as f64 / GAMMA.sqrt();
     for part in 0..=20 {
         run(&mut system, part as f64 * chosen("SPAN", 5.0) * unit);
-        let (field, _) = system.carried.as_ref().unwrap().field(&system.gas);
-        let speed = (sum(&system, |i| {
-            let v = system.gas.primitive(i).velocity;
-            dot(v, v)
-        }) / GAMMA)
-            .sqrt();
-        let wrong = sum(&system, |i| {
-            let x = k * system.gas.center(i)[0];
-            let off = sub(field[i], [0.0, b * x.sin(), b * x.cos()]);
-            dot(off, off)
-        });
+        let [speed, wrong] = unrest(&system, ratio);
         println!(
-            "REST crossings {:.0} steps {} speed {speed:.4e} field {:.4e} energy {:+.4e}",
+            "REST crossings {:.0} steps {} speed {speed:.4e} field {wrong:.4e} energy {:+.4e}",
             system.time / unit,
             system.steps,
-            wrong.sqrt() / b,
             (system.gas.total().energy - before) * (GAMMA - 1.0)
         );
         if speed > 0.5 {

@@ -202,4 +202,4 @@ fn spread(gas: &Gas, all: &[f64]) -> Vec<f64> {
 }
 
 #[cfg(test)]
-mod tests;
+pub(super) mod tests;
