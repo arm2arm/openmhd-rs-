@@ -3,6 +3,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import sys
+import tarfile
 
 HERE = Path(__file__).resolve().parent
 TESTS = sorted(("exact_node_once", "multiple_roots_are_not_selected",
@@ -84,11 +85,20 @@ def stage(base, stage_name):
         raw = (json.dumps(plan, sort_keys=True, indent=2)+"\n").encode()
         checksum = digest(raw)
         (folder/"plan.json").write_bytes(raw)
+        # A single upload avoids independent transfers for each small driver.
+        with tarfile.open(folder/"inputs.tar", "x") as archive:
+            for filename in [*plan["inputs"], "plan.json"]:
+                archive.add(folder/filename, arcname=filename, recursive=False)
+        packed = (folder/"inputs.tar").read_bytes()
+        if len(packed) > 2_500_000:
+            raise ValueError("the REANA packet needs splitting")
+        prepare = (f"echo '{digest(packed)}  inputs.tar' | sha256sum -c - && "
+                   "python3 -m tarfile -e inputs.tar .")
         step = dict(name="onset-"+name, environment=inputs["image"], compute_backend="kubernetes",
                     kubernetes_cpu_request="1", kubernetes_cpu_limit="1",
                     kubernetes_memory_limit=plan["memory"],
-                    commands=[f"timeout 900 python3 -Bu {command} {checksum}"])
-        spec = dict(version="0.9.0", inputs=dict(files=[*plan["inputs"], "plan.json"]),
+                    commands=[f"{prepare} && timeout 900 python3 -Bu {command} {checksum}"])
+        spec = dict(version="0.9.0", inputs=dict(files=["inputs.tar"]),
                     workflow=dict(type="serial", specification=dict(steps=[step])),
                     outputs=dict(files=outputs))
         (folder/"reana.yaml").write_text(json.dumps(spec, indent=2)+"\n")
