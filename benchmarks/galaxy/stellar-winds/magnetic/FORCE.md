@@ -20,6 +20,9 @@ it, and heat stays. Half of the push comes before a step of the gas and half aft
 and the energy that the fits lose does not turn into heat. This is a scheme of this project and not the one of
 [Springel, Mayer & Pakmor (2026)](https://arxiv.org/abs/2609.35989).
 
+**The force alone fails in magnetic shocks.** Later [tests](HEAT.md#tests-with-known-answers) found that the gas behind a shock gets energy
+from nowhere, up to 18% of its pressure, and more with smaller cells.
+
 ## Tests with known answers
 
 They run in CI as `magnetic::carried::force::tests`, in a periodic box with a jittered mesh that follows the gas. Their limits were set
