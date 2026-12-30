@@ -1661,8 +1661,14 @@ zero-field subset of steps 1 and 2. Register each extension before running.
   improved all eight dark matter results at 16³ and worsened
   all 16 gas results, with all original physical limits still met.
   [Integrating the force from dark particles over the gas volume](../benchmarks/cosmology/magnetic-expansion/growth/motion/half/force/README.md)
-  restored the expected sign of the initial gas response. The
-  live calculations still use centroids.
+  restored the expected sign of the initial gas response.
+  [Integrating both gas interactions during evolution](../benchmarks/cosmology/magnetic-expansion/growth/motion/volume/RESULTS.md)
+  recovered the sign for all 16 matched softening comparisons.
+  All 40 histories passed the planar limits, including 936 exact
+  restart comparisons. Against centroid gravity at the same
+  softening, absolute gas growth errors improved in 24 of 32 cases
+  and dark matter errors improved in eight. The method requires
+  transverse symmetry.
   The [synchronized moving-volume cases](../benchmarks/cosmology/volume-expansion/magnetic/RESULTS.md)
   passed all 32 intervals and four restart comparisons with 27 live
   gas cells and 27 particles. With a transverse guide field the

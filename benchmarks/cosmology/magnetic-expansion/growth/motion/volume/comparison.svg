@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="528" viewBox="0 0 1020 528" role="img" aria-labelledby="title description">
+<title id="title">Growth response to halving the gravitational softening</title>
+<desc id="description">Integrated volume forces give positive gas growth changes at both resolutions, closer to the dotted two-fluid prediction. Dark matter growth changes are positive for both methods.</desc>
+<rect width="1020" height="528" fill="white"/>
+<g font-family="Helvetica,Arial,sans-serif">
+<text x="38.00" y="44" text-anchor="start" font-weight="700" font-size="27" fill="#132D44">Halving the softening raises gas growth with volume forces</text>
+<text x="38.00" y="76" text-anchor="start" font-weight="400" font-size="19" fill="#485D70">Change in growth factor in thousandths as ε falls from 1/16 to 1/32 of the box</text>
+<circle cx="48.00" cy="115" r="6.5" fill="#AD472A"/>
+<text x="65.00" y="121" text-anchor="start" font-weight="400" font-size="17" fill="#132D44">Centroid force</text>
+<path d="M239.00,107l8,8 -8,8 -8,-8Z" fill="#007470"/>
+<text x="256.00" y="121" text-anchor="start" font-weight="400" font-size="17" fill="#132D44">Volume force</text>
+<line x1="420.00" x2="420.00" y1="103" y2="126" stroke="#485D70" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="436.00" y="121" text-anchor="start" font-weight="400" font-size="17" fill="#132D44">Two-fluid prediction</text>
+<line x1="178.00" x2="178.00" y1="153" y2="429" stroke="#E1E9EB" stroke-width="1" stroke-dasharray="none"/>
+<text x="178.00" y="455" text-anchor="middle" font-weight="400" font-size="15" fill="#485D70">−8</text>
+<line x1="243.00" x2="243.00" y1="153" y2="429" stroke="#E1E9EB" stroke-width="1" stroke-dasharray="none"/>
+<text x="243.00" y="455" text-anchor="middle" font-weight="400" font-size="15" fill="#485D70">−7</text>
+<line x1="308.00" x2="308.00" y1="153" y2="429" stroke="#E1E9EB" stroke-width="1" stroke-dasharray="none"/>
+<text x="308.00" y="455" text-anchor="middle" font-weight="400" font-size="15" fill="#485D70">−6</text>
+<line x1="373.00" x2="373.00" y1="153" y2="429" stroke="#E1E9EB" stroke-width="1" stroke-dasharray="none"/>
+<text x="373.00" y="455" text-anchor="middle" font-weight="400" font-size="15" fill="#485D70">−5</text>
+<line x1="438.00" x2="438.00" y1="153" y2="429" stroke="#E1E9EB" stroke-width="1" stroke-dasharray="none"/>
+<text x="438.00" y="455" text-anchor="middle" font-weight="400" font-size="15" fill="#485D70">−4</text>
+<line x1="503.00" x2="503.00" y1="153" y2="429" stroke="#E1E9EB" stroke-width="1" stroke-dasharray="none"/>
+<text x="503.00" y="455" text-anchor="middle" font-weight="400" font-size="15" fill="#485D70">−3</text>
+<line x1="568.00" x2="568.00" y1="153" y2="429" stroke="#E1E9EB" stroke-width="1" stroke-dasharray="none"/>
+<text x="568.00" y="455" text-anchor="middle" font-weight="400" font-size="15" fill="#485D70">−2</text>
+<line x1="633.00" x2="633.00" y1="153" y2="429" stroke="#E1E9EB" stroke-width="1" stroke-dasharray="none"/>
+<text x="633.00" y="455" text-anchor="middle" font-weight="400" font-size="15" fill="#485D70">−1</text>
+<line x1="698.00" x2="698.00" y1="153" y2="429" stroke="#8BA1AF" stroke-width="2" stroke-dasharray="none"/>
+<text x="698.00" y="455" text-anchor="middle" font-weight="400" font-size="15" fill="#485D70">0</text>
+<line x1="763.00" x2="763.00" y1="153" y2="429" stroke="#E1E9EB" stroke-width="1" stroke-dasharray="none"/>
+<text x="763.00" y="455" text-anchor="middle" font-weight="400" font-size="15" fill="#485D70">1</text>
+<line x1="828.00" x2="828.00" y1="153" y2="429" stroke="#E1E9EB" stroke-width="1" stroke-dasharray="none"/>
+<text x="828.00" y="455" text-anchor="middle" font-weight="400" font-size="15" fill="#485D70">2</text>
+<line x1="893.00" x2="893.00" y1="153" y2="429" stroke="#E1E9EB" stroke-width="1" stroke-dasharray="none"/>
+<text x="893.00" y="455" text-anchor="middle" font-weight="400" font-size="15" fill="#485D70">3</text>
+<text x="38.00" y="169" text-anchor="start" font-weight="700" font-size="18" fill="#132D44">Gas</text>
+<text x="56.00" y="207" text-anchor="start" font-weight="400" font-size="18" fill="#132D44">8³</text>
+<line x1="214.39" x2="715.26" y1="201" y2="201" stroke="#9DABB6" stroke-width="3" stroke-dasharray="none"/>
+<line x1="780.59" x2="780.59" y1="178" y2="190" stroke="#485D70" stroke-width="2" stroke-dasharray="4 3"/>
+<line x1="780.59" x2="780.59" y1="212" y2="224" stroke="#485D70" stroke-width="2" stroke-dasharray="4 3"/>
+<circle cx="214.39" cy="201" r="6.5" fill="#AD472A"/>
+<text x="201.39" y="207" text-anchor="end" font-weight="700" font-size="16" fill="#AD472A">−7.440</text>
+<path d="M715.26,193l8,8 -8,8 -8,-8Z" fill="#007470"/>
+<text x="728.26" y="207" text-anchor="start" font-weight="700" font-size="16" fill="#007470">+0.265</text>
+<text x="56.00" y="258" text-anchor="start" font-weight="400" font-size="18" fill="#132D44">16³</text>
+<line x1="650.10" x2="774.51" y1="252" y2="252" stroke="#9DABB6" stroke-width="3" stroke-dasharray="none"/>
+<line x1="780.59" x2="780.59" y1="229" y2="241" stroke="#485D70" stroke-width="2" stroke-dasharray="4 3"/>
+<line x1="780.59" x2="780.59" y1="263" y2="275" stroke="#485D70" stroke-width="2" stroke-dasharray="4 3"/>
+<circle cx="650.10" cy="252" r="6.5" fill="#AD472A"/>
+<text x="637.10" y="258" text-anchor="end" font-weight="700" font-size="16" fill="#AD472A">−0.737</text>
+<path d="M774.51,244l8,8 -8,8 -8,-8Z" fill="#007470"/>
+<text x="787.51" y="258" text-anchor="start" font-weight="700" font-size="16" fill="#007470">+1.177</text>
+<text x="38.00" y="317" text-anchor="start" font-weight="700" font-size="18" fill="#132D44">Dark matter</text>
+<text x="56.00" y="355" text-anchor="start" font-weight="400" font-size="18" fill="#132D44">8³</text>
+<line x1="783.05" x2="879.46" y1="349" y2="349" stroke="#9DABB6" stroke-width="3" stroke-dasharray="none"/>
+<line x1="782.07" x2="782.07" y1="326" y2="338" stroke="#485D70" stroke-width="2" stroke-dasharray="4 3"/>
+<line x1="782.07" x2="782.07" y1="360" y2="372" stroke="#485D70" stroke-width="2" stroke-dasharray="4 3"/>
+<circle cx="879.46" cy="349" r="6.5" fill="#AD472A"/>
+<text x="892.46" y="355" text-anchor="start" font-weight="700" font-size="16" fill="#AD472A">+2.792</text>
+<path d="M783.05,341l8,8 -8,8 -8,-8Z" fill="#007470"/>
+<text x="770.05" y="355" text-anchor="end" font-weight="700" font-size="16" fill="#007470">+1.308</text>
+<text x="56.00" y="406" text-anchor="start" font-weight="400" font-size="18" fill="#132D44">16³</text>
+<line x1="797.15" x2="820.04" y1="400" y2="400" stroke="#9DABB6" stroke-width="3" stroke-dasharray="none"/>
+<line x1="782.07" x2="782.07" y1="377" y2="389" stroke="#485D70" stroke-width="2" stroke-dasharray="4 3"/>
+<line x1="782.07" x2="782.07" y1="411" y2="423" stroke="#485D70" stroke-width="2" stroke-dasharray="4 3"/>
+<circle cx="820.04" cy="400" r="6.5" fill="#AD472A"/>
+<text x="833.04" y="406" text-anchor="start" font-weight="700" font-size="16" fill="#AD472A">+1.878</text>
+<path d="M797.15,392l8,8 -8,8 -8,-8Z" fill="#007470"/>
+<text x="784.15" y="406" text-anchor="end" font-weight="700" font-size="16" fill="#007470">+1.525</text>
+<line x1="38.00" x2="974.00" y1="280" y2="280" stroke="#CEDADD" stroke-width="1" stroke-dasharray="none"/>
+<text x="38.00" y="502" text-anchor="start" font-weight="400" font-size="16" fill="#485D70">Moving Voronoi planes   ·   Transverse guide field   ·   64 synchronized steps   ·   a = 0.25 to 0.3125</text>
+</g></svg>

@@ -36,6 +36,13 @@ but gas errors increased at both resolutions. The [opening force
 comparison](half/force/README.md) isolates the effect of replacing
 gas volumes by centroids when summing forces from dark particles.
 
+The [live volume calculation](volume/RESULTS.md) then integrated
+gas forces throughout all 40 histories at both softenings. Gas
+growth increased with reduced softening in all 16 paired tests.
+With moving planes, the guide field, ε = 1/32 and 64 steps, gas
+growth error at 16³ fell from 0.392% to 0.255% while dark matter
+error rose from 0.0063% to 0.0240%.
+
 ## Why a moving centroid sum differs from the volume integral
 
 Normalize each current cell mass to a fraction pᵢ of the gas mass.
