@@ -1,6 +1,7 @@
 //! Three face rules on one archived state and one common predictor.
 //! See benchmarks/m2/inclined-tube/recovery/{same-state,reciprocal}/PROTOCOL.md.
 use super::*;
+mod reversal;
 
 struct Sample {
     sim: PeriodicMhd3,
@@ -119,6 +120,7 @@ fn probe(
     field: &[Vec3],
     op: &Symbol,
     pairing: Pairing,
+    regions: Option<&[usize]>,
 ) -> Result<(Vec<Vec3>, History)> {
     let sim = s.old;
     let dt = s.dt;
@@ -198,7 +200,10 @@ fn probe(
             predicted_native.raw_error,
             solve.true_residual
         );
-        if pairing != Pairing::Local {
+        if let Some(bins) = regions {
+            reversal::grouped(name, bins, [field, &t, &wave.range, &y, &native])?;
+        }
+        if pairing != Pairing::Local || regions.is_some() {
             let mut effect = format!("EMF {name}");
             for f in [&native_raw, &native] {
                 for x in metrics(f)?.into_iter().chain([distance(f, &endpoint)]) {
@@ -282,7 +287,7 @@ fn run(mut sample: Sample, n: usize, dt: f64, pairing: Pairing) -> Result<()> {
         dt,
         None,
         |_| {},
-        |s| probe(s, &sample.gauge, &sample.field, &op, pairing),
+        |s| probe(s, &sample.gauge, &sample.field, &op, pairing, None),
     )?;
     assert_eq!(report.face_reconstruction_fallbacks, [0, 0]);
     if pairing == Pairing::Drift {
@@ -291,6 +296,11 @@ fn run(mut sample: Sample, n: usize, dt: f64, pairing: Pairing) -> Result<()> {
     if initial {
         assert_eq!(opening, report.predictor.target_field);
     }
+    gas_stages(&report);
+    Ok(())
+}
+
+fn gas_stages(report: &StepReport3) {
     for stage in [&report.predictor, &report.corrector] {
         assert!(stage.min_density > 0. && stage.min_pressure > 0. && stage.max_gcl_residual == 0.);
         assert!((0. ..=1e-9).contains(&stage.solve.true_residual));
@@ -299,7 +309,6 @@ fn run(mut sample: Sample, n: usize, dt: f64, pairing: Pairing) -> Result<()> {
             stage.min_density, stage.min_pressure, stage.solve.true_residual
         );
     }
-    Ok(())
 }
 
 #[test]

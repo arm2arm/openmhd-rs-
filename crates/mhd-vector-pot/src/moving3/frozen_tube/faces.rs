@@ -464,6 +464,47 @@ fn altered_exchange() -> Result<()> {
     Ok(())
 }
 
+fn record_stages(
+    stages: &mut impl Write,
+    flux: &mut impl Write,
+    step: u32,
+    sim: &PeriodicMhd3,
+    report: &StepReport3,
+    h: &History,
+) -> Result<()> {
+    let pair = &h.pair;
+    for (j, a) in h.stage.iter().enumerate() {
+        let (r, field) = if j == 0 {
+            (&report.predictor, pair.reference_predictor.as_slice())
+        } else {
+            (&report.corrector, sim.field())
+        };
+        stage_row(stages, step, j, r, field, pair)?;
+        write!(flux, "{step} {j} {}", a.faces)?;
+        for v in metrics(&r.target_field)?
+            .into_iter()
+            .chain(metrics(&a.target)?)
+            .chain(a.raw)
+            .chain([
+                a.cfl_fraction,
+                a.pressure_error,
+                a.target_error,
+                a.residual,
+                a.initial_to_target,
+                distance(&a.target, &pair.shadow[j]),
+                distance(&r.target_field, field),
+            ])
+        {
+            if !v.is_finite() {
+                return Err("nonfinite face comparison".into());
+            }
+            write!(flux, " {v:.17e}")?;
+        }
+        writeln!(flux)?;
+    }
+    Ok(())
+}
+
 fn run_faces(n: u32, full: bool, mode: Mode, observe: bool) -> Result<()> {
     let mut sim = tube_with(
         n,
@@ -500,36 +541,8 @@ fn run_faces(n: u32, full: bool, mode: Mode, observe: bool) -> Result<()> {
         if let Some(audit) = &mut audit {
             audit.observe(&sim, step, &h.stage[1], &h.pair.shadow[1])?;
         }
+        record_stages(&mut stages, &mut flux, step, &sim, &report, &h)?;
         let pair = h.pair;
-        for (j, a) in h.stage.iter().enumerate() {
-            let (r, field) = if j == 0 {
-                (&report.predictor, pair.reference_predictor.as_slice())
-            } else {
-                (&report.corrector, sim.field())
-            };
-            stage_row(&mut stages, step, j, r, field, &pair)?;
-            write!(flux, "{step} {j} {}", a.faces)?;
-            for v in metrics(&r.target_field)?
-                .into_iter()
-                .chain(metrics(&a.target)?)
-                .chain(a.raw)
-                .chain([
-                    a.cfl_fraction,
-                    a.pressure_error,
-                    a.target_error,
-                    a.residual,
-                    a.initial_to_target,
-                    distance(&a.target, &pair.shadow[j]),
-                    distance(&r.target_field, field),
-                ])
-            {
-                if !v.is_finite() {
-                    return Err("nonfinite face comparison".into());
-                }
-                write!(flux, " {v:.17e}")?;
-            }
-            writeln!(flux)?;
-        }
         if sim.time() != dt * f64::from(step) {
             return Err("time mismatch".into());
         }
