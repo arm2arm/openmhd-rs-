@@ -32,7 +32,7 @@ At 12:14 UTC the repeated `50-256-2` had stopped again, at Ωt = 166.89. One cel
 
 - `50-256-2` starts again with this program.
 - B uses this program too, after `10-256-1` has been repeated with it.
-- The other runs go on. One that stops, or whose table shows steps shorter than 1e-5, starts again as well.
+- The other runs go on. One that stops starts again as well.
 
 ## Limits
 
