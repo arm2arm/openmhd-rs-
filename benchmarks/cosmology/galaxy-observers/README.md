@@ -1,9 +1,14 @@
 # Galaxy observers for an expanding periodic cube
 
+**Follow-up, 30 December 2026 UTC.** The [native integration controls](native/README.md)
+now preserve full histories and coeval carrier catalogues for the short
+manufactured 4³ fixture. The archive-only results below are unchanged.
+No qualifying DM halo or resolved galaxy is present in that fixture.
+
 **Item 10 measurement preparation · 29–30 December 2026 UTC.**
 The gas-mass replay reproduces all three archived endpoint drifts exactly.
 The short K08 log supplies three aperture inventories, and the DM parent
-catalogue supplies 294 halo masses. **No available run supplies both a
+catalogue supplies 294 halo masses. **No original archive here supplies both a
 coeval halo and stellar catalogue, or a full archived source history.**
 The cosmic star-formation-rate density and the stellar-to-halo mass
 relation are therefore still unmeasured.

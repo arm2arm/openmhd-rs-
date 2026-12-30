@@ -1,0 +1,34 @@
+[
+  {
+    "args": [
+      "python3",
+      "-B",
+      "run.py",
+      "launch",
+      "snapshots"
+    ],
+    "command_sha256": "144a5b9e415f86607e6cab3310cadc8a113653ac76b9ee19cced3f3f7f1f5169",
+    "cpu": 1,
+    "end": "Wed Dec 30 12:11:18 AM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "measure.py": "82f36c277b1d9cccbb12c1debd52cd87d463f8964d8a830bc945b7d179098cbe",
+      "observers.py": "ff4991aef70caa43f4be325f5ce507e943191d1a9f8b6e4aa2bc41ed5c3057b8",
+      "parent_halo.py": "31518a14084135acd2ab3d2a727ac58232d20dd4869ebd017d6fe151c6e5544d",
+      "run.py": "def5eeed0686c5ee4933e74fb38dbac2ae88569eb8be5873f7f3f2010b405417",
+      "solver": "8c34031277ceaaa79bb2d10f8c7b7244259fa69bb2bea95610e6877b1a839513"
+    },
+    "memory": "4Gi",
+    "name": "c1a30-densecases02-launch.1",
+    "output_sha256": "f178e1a2b10ac29860e1a18f4e65b8d13db384ae556299df26ee23a6e18cbd9e",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "4294967296"
+    ],
+    "snapshots_sha256": "62c8b03b943382091c4dc4d513a50c2ccd6d178b0159743d2d1aa1244831e5c3",
+    "start": "Wed Dec 30 12:11:17 AM UTC 2026",
+    "threads": 1
+  }
+]

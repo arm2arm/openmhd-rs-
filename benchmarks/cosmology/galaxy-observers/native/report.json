@@ -215,6 +215,101 @@
     "steps": 2,
     "wind_events": 0
   },
+  "launch": {
+    "accreted": 0.0,
+    "case": "launch",
+    "duration_s": 16401258453.365347,
+    "epochs": [
+      {
+        "a": 0.0100001,
+        "aperture_stars": null,
+        "drawn": 0.021925750508288815,
+        "elapsed": 8200608725.38168,
+        "formed": 0.024361945009209792,
+        "fractional_residual": 0.0,
+        "largest_dm_group": 1,
+        "masses": {
+          "gas": 167178.73038403646,
+          "holes": 0.0,
+          "stars": 0.021925750508288797
+        },
+        "metal_residual": -5.985554933640724e-15,
+        "repeated": 0,
+        "retained": 0,
+        "stars": 64,
+        "step": 1
+      },
+      {
+        "a": 0.0100002,
+        "aperture_stars": null,
+        "drawn": 0.04385109588435075,
+        "elapsed": 16401258453.365347,
+        "formed": 0.04872343987150082,
+        "fractional_residual": 0.0,
+        "largest_dm_group": 1,
+        "masses": {
+          "gas": 167178.70845869108,
+          "holes": 0.0,
+          "stars": 0.04385109588435074
+        },
+        "metal_residual": -2.731083588447536e-14,
+        "repeated": 0,
+        "retained": 0,
+        "stars": 128,
+        "step": 2
+      }
+    ],
+    "excess_if_kicks_added_over_initial": 1.9999996065478083,
+    "initial_gas": 167178.75230978697,
+    "inputs": {
+      "audit.json": "0bfe468a0fff1d6f376507fdd21da1140488f5f85361d9c9a3e4736942a67a94",
+      "box/a-0.01.bin": "64ca8c57cf809fdd238c7034dc962fa3a1a8040ab60b5c40f81541138d70f172",
+      "box/a-0.0100001.bin": "398de76a1589f654a7981e66789fcd4e3a0284f4091485fd1e58e75a426c2e71",
+      "box/a-0.0100002.bin": "9a5378a9bc3b161e53e28667bc4d49bbbc4027a8a4ad23929d4c02c4445c15e4",
+      "box/births.tsv": "ca1fbccb4711656613915980bfcc89de0d1b01863539e66ce3fd34accd1ccaba",
+      "box/history.tsv": "7b366f4826b12c309d7ea7085830e12261b3e529fd8d658476bc5f6089eeb8d7",
+      "box/restart.bin": "9a5378a9bc3b161e53e28667bc4d49bbbc4027a8a4ad23929d4c02c4445c15e4",
+      "box/sources.tsv": "9f37a3793dea089d3a9cee8df5e0d16124f5bbfe6e6c1a7eeeb4b06fa48b72ef",
+      "box/winds.tsv": "6ecc4fbacf5f6506aeb84139eb51be09f5adde7f0ce0fea1356f6fc155e1f0d3",
+      "commands.json": "46cf08affa80ed5cd74285875f5cc31976c446fa137d97dfed0ac41b1f810a23",
+      "halos-0.0100001.json": "d5eba6b5500b53922b09f3d6733406b550150db3deb985ca4aa28b8664249642",
+      "halos-0.0100002.json": "7bf82e8d0fe763912ccd9f3ac6aa6362fe47e03c8f74a997fe120599ed139b0a",
+      "live-0.01.tsv": "65b3264f60bc898854bea3b2c10eae7d7d71b0b232c627b72bac89573c8cc88f",
+      "live-0.0100001.tsv": "c9c71a3f96fcb26c2555035e870cb5fea42b1d6aefddea8f074f047286dba459",
+      "live-0.0100002.tsv": "fd3a86d664e4e1f96965c745e3444f6bd49fee2b9c0ed526c1fa0897ffe10eed",
+      "manifest.json": "54cf39659f6ef6009b2bcd69d27b3ea4af40d6857400a4e91e0776be7ec4d240",
+      "observed.json": "9733767a9bb33b60ba80739dfee710d71e341a71f01174aeb2dc88acac728454",
+      "part-1/births.tsv": "44be2dd93190656869fdb600cc2c4b491651461c1aaebcbd0c1ca291fe35bcc2",
+      "part-1/history.tsv": "c5078b6ff234f34596e282c0462ef5759e0eee9e3b1212f45b5dffee54cabcca",
+      "part-1/sources.tsv": "9249f0742c432c8cac7ec6ebe28c7b7f7c6448093abb3a67d83b895c1ca6c922",
+      "part-1/winds.tsv": "6ce1e3f1f048b600d553b663891dbaba6a46c9a7dd1b8f695789be1b4e65e1da",
+      "part-2/births.tsv": "ca1fbccb4711656613915980bfcc89de0d1b01863539e66ce3fd34accd1ccaba",
+      "part-2/history.tsv": "7b366f4826b12c309d7ea7085830e12261b3e529fd8d658476bc5f6089eeb8d7",
+      "part-2/sources.tsv": "9f37a3793dea089d3a9cee8df5e0d16124f5bbfe6e6c1a7eeeb4b06fa48b72ef",
+      "part-2/winds.tsv": "6ecc4fbacf5f6506aeb84139eb51be09f5adde7f0ce0fea1356f6fc155e1f0d3",
+      "particles-0.0100001.json": "0f6d6871e80bc709b4079f09e6948fa394991e9cd690197a44f8f5e50ff6c4b7",
+      "particles-0.0100002.json": "3935f3e139b1df0fcc3b1fff6da232dfa935ffdf5f90875755b114cbba95fd12"
+    },
+    "kicked_msun": 4931525646647897.0,
+    "max_interval_discrepancy": {
+      "drawn": 8.587361638426996e-16,
+      "expected": 0,
+      "formed": 5.152537950688999e-16,
+      "returned": 1.932156368646072e-15,
+      "time": 1.1629311290691575e-16
+    },
+    "max_transfer_residual": 1.566792851912373e-15,
+    "mean_density": {
+      "drawn": 3.1028202760952346,
+      "expected": 3.1028202760952346,
+      "formed": 3.4475780845502597,
+      "returned": 0.3447578084550258
+    },
+    "seed": 0.0,
+    "spent_j": 5.7333754596756455e+48,
+    "steps": 2,
+    "wind_events": 64
+  },
   "seed": {
     "accreted": 0.0,
     "case": "seed",
