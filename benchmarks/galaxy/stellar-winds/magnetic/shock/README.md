@@ -1,10 +1,13 @@
 # Convergence of the carried magnetic shock
 
 Measured at `9cbae8879` before damping was added. The [merged interface
-checks](integration/README.md) cover damping separately at one resolution.
+checks](integration/README.md) cover damping at one resolution. The
+[guarded damping study](precision/README.md) measures signed bias and
+absolute cell errors at N = 96, 144 and 192 and checks sensitivity to
+the distant field reversal.
 
 The [heating option](../HEAT.md) conserves energy in this collision.
-**Downstream pressure and magnetic field still fail to converge.**
+**Without damping, downstream pressure and magnetic field fail to converge.**
 This is the carried-field model in `galaxy-sim`. Its Riemann solver
 uses the gas alone. These results do not qualify it for strong shocks
 or test the separate vector-potential MHD solver.
