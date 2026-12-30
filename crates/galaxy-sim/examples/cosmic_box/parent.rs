@@ -34,6 +34,9 @@ impl Parent {
     }
 
     fn read(path: &Path, motion: Motion) -> Result<Self> {
+        if super::magnetic(path).try_exists()? {
+            return Err("stellar sources cannot import a magnetic C2 snapshot".into());
+        }
         let file = File::open(path)?;
         let head: [f64; HEAD] = read_at(&file, 0, HEAD)?
             .try_into()

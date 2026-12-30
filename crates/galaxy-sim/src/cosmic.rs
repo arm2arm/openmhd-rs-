@@ -930,21 +930,21 @@ impl Universe {
             .step_factors(self.a, next)
             .map_err(|error| CosmicError::Gravity(error.to_string()))?;
         let adapting = self.adapts()?;
+        if adapting && self.carried.is_some() {
+            return Err(CosmicError::Setup(
+                "a magnetic field needs the same cells at all times",
+            ));
+        }
         self.gas.cool = self.accuracy.cool * self.a * self.a;
         self.kick(first, &drifted);
         let strength = (first + last) / drift;
         if self.carried.is_some() {
-            if adapting {
-                return Err(CosmicError::Setup(
-                    "a magnetic field needs the same cells at all times",
-                ));
-            }
             noted("gas", || self.flow_magnetic(drift, strength, next))?;
         } else {
             noted("gas", || self.flow(drift, strength))?;
         }
         if adapting {
-            noted("adapt", || self.adapt((first + last) / drift))?;
+            noted("adapt", || self.adapt(strength))?;
         }
         let domain = self.gas.domain;
         let move_stars = !matches!(drifted, Drift::Particles);

@@ -12,8 +12,9 @@
 //! lighter ones are joined to their neighbours, heavier ones split. It needs a single
 //! process, and `history.tsv` then ends with the number of cells.
 //!
-//! Append `--dark-blocks ETA MAX_BIN` to `gas`, `gas-angled`, `gas-collapsing` or
-//! `gas-flow` to subcycle short-range dark gravity. The outer step still
+//! Append `--dark-blocks ETA MAX_BIN` to `gas`, `gas-angled`, `gas-collapsing`,
+//! `gas-flow` or the seed of `gas-magnetic` to subcycle short-range dark gravity.
+//! The magnetic field follows the gas substeps. The outer step still
 //! satisfies the gas and total-gravity limits. The clock joins the motion in
 //! `motion.txt` and must match on restart. See [`Universe::step_dark_blocks`].
 //!
@@ -22,6 +23,8 @@
 //! everywhere, along z, and `SEED` is the comoving field a² B in units of h gauss. It needs a
 //! single process. `history.tsv` then has more columns, see [`Seen`], and next to every
 //! `a-N.NNNN.bin` the file `b-N.NNNN.bin` has the comoving field of the cells in h gauss.
+//! Keep the matching `.field` file with each snapshot or restart. The gas bytes alone
+//! cannot distinguish a magnetic box from a hydrodynamic one.
 //!
 //! `cosmic-box stars-zero-uv START.csv GROUP END HOURS FOLDER H TARGET SEED [--k08-bh SEED_A DARK_INDEX RADIUS_KPC_H] [--wind-fraction F --wind-loading ETA]`
 //!
@@ -940,7 +943,7 @@ pub fn run(args: &[String]) -> Result<()> {
             return Err("different cosmic-box arguments across ranks".into());
         }
     }
-    const USAGE: &str = "expected {gas|gas-collapsing|gas-refined|gas-flow|dark} START.csv GROUP END HOURS FOLDER [--dark-blocks ETA MAX_BIN], gas-magnetic START.csv GROUP END HOURS FOLDER SEED or {stars-zero-uv|stars-test-uv|stars-fg20|stars-fg20-dark} {START.csv GROUP|--dense SIDE|--c2-{flow,collapsing,angled} SNAPSHOT} END HOURS FOLDER H TARGET SEED [--uv-dex D] [--source-stops A1,A2,...] [--cooling-grid z4|z4-fine] [--k08-bh SEED_A DARK_INDEX RADIUS_KPC_H] [--wind-fraction F --wind-loading ETA] [--dark-blocks ETA MAX_BIN | --particle-blocks ETA MAX_BIN]";
+    const USAGE: &str = "expected {gas|gas-collapsing|gas-refined|gas-flow|dark} START.csv GROUP END HOURS FOLDER [--dark-blocks ETA MAX_BIN], gas-magnetic START.csv GROUP END HOURS FOLDER SEED [--dark-blocks ETA MAX_BIN] or {stars-zero-uv|stars-test-uv|stars-fg20|stars-fg20-dark} {START.csv GROUP|--dense SIDE|--c2-{flow,collapsing,angled} SNAPSHOT} END HOURS FOLDER H TARGET SEED [--uv-dex D] [--source-stops A1,A2,...] [--cooling-grid z4|z4-fine] [--k08-bh SEED_A DARK_INDEX RADIUS_KPC_H] [--wind-fraction F --wind-loading ETA] [--dark-blocks ETA MAX_BIN | --particle-blocks ETA MAX_BIN]";
     let [kind, input, group, end, hours, folder, extra @ ..] = args else {
         return Err(USAGE.into());
     };
@@ -954,8 +957,22 @@ pub fn run(args: &[String]) -> Result<()> {
     let mut gravity = GravityClock::Shared;
     let mut seed = None;
     let stars = match (kind, extra) {
-        ("gas-magnetic", [value]) => {
-            seed = Some(value.parse::<f64>()?);
+        ("gas-magnetic", [value, flags @ ..]) => {
+            if peers::current().is_some_and(|p| p.size() > 1) {
+                return Err("gas-magnetic requires a single process".into());
+            }
+            let field = value.parse::<f64>()?;
+            if !(FIRST.sqrt() * field * gauss()).is_finite() {
+                return Err("invalid magnetic seed".into());
+            }
+            seed = Some(field);
+            match flags {
+                [] => {}
+                [flag, eta, maximum] if flag == "--dark-blocks" => {
+                    gravity = Some(block_clock(eta, maximum)?).into();
+                }
+                _ => return Err(USAGE.into()),
+            }
             None
         }
         ("gas-angled" | "gas-collapsing" | "gas-refined" | "gas-flow" | "dark", []) => None,
@@ -1077,6 +1094,12 @@ pub fn run(args: &[String]) -> Result<()> {
     let resumed = collectively(restart.try_exists().map_err(Into::into))?;
     if !peers::alike(&[f64::from(resumed)]) {
         return Err("inconsistent restart file visibility".into());
+    }
+    if seed.is_none() {
+        let field = collectively(magnetic(&restart).try_exists().map_err(Into::into))?;
+        if !peers::agree(!field) {
+            return Err("a magnetic restart requires gas-magnetic".into());
+        }
     }
     let divided = match stars {
         Some(_) => divided_sources(&restart, resumed)?,
