@@ -2,6 +2,7 @@
 //! benchmarks/m2/inclined-tube/face-replay/PROTOCOL.md.
 use super::*;
 use stage::tube::{Part, Replay};
+mod recovery;
 
 const COMPACT: FaceReconstruction3 = FaceReconstruction3::CompactCellAveragesHlld;
 const DRIFT: FaceReconstruction3 = FaceReconstruction3::CartesianDriftHlld;
@@ -97,7 +98,7 @@ fn evaluate(
     let mut physical = Vec::with_capacity(b.len());
     let mut stage = epoch.stage_geometry(side);
     if let Mode::Trace(part) = mode {
-        stage.tube = Some(Replay::new(part, epoch, &sim.model, reference, closed)?);
+        stage.tube = Some(Replay::new(part, epoch, &sim.model, reference, closed, b)?);
     }
     let rates = stage.rates_observing::<true>(
         &cells,
@@ -211,6 +212,7 @@ struct Stage {
     faces: String,
     target: Vec<Vec3>,
     raw: [f64; 3],
+    raw_field: Vec<Vec3>,
     cfl_fraction: f64,
     pressure_error: f64,
     target_error: f64,
@@ -234,6 +236,7 @@ impl Stage {
         Ok(Self {
             faces: flux.digest.clone(),
             raw: metrics(raw)?,
+            raw_field: raw.to_vec(),
             cfl_fraction: dt / flux.rates.timestep_limit,
             pressure_error: flux.pressure_error,
             target_error,
@@ -461,7 +464,7 @@ fn altered_exchange() -> Result<()> {
     Ok(())
 }
 
-fn run_faces(n: u32, full: bool, mode: Mode) -> Result<()> {
+fn run_faces(n: u32, full: bool, mode: Mode, observe: bool) -> Result<()> {
     let mut sim = tube_with(
         n,
         if mode == Mode::Coupled {
@@ -480,6 +483,9 @@ fn run_faces(n: u32, full: bool, mode: Mode) -> Result<()> {
     let mut stages = BufWriter::new(std::fs::File::create_new("stages.txt")?);
     let mut fields = BufWriter::new(std::fs::File::create_new("pairs.bin")?);
     let mut flux = BufWriter::new(std::fs::File::create_new("flux.txt")?);
+    let mut audit = observe
+        .then(|| recovery::Audit::new(&sim, n as usize))
+        .transpose()?;
     writeln!(fields, "PAIRED_TUBE_1 {n}")?;
     frame(&mut fields, 0, &sim, &shadow, &b)?;
     let dt = 1. / f64::from(64 * n);
@@ -491,6 +497,9 @@ fn run_faces(n: u32, full: bool, mode: Mode) -> Result<()> {
             |s| replay_faces(s, &other, mode, &shadow, &b),
         )?;
         check(mode, &sim, &report, &h)?;
+        if let Some(audit) = &mut audit {
+            audit.observe(&sim, step, &h.stage[1], &h.pair.shadow[1])?;
+        }
         let pair = h.pair;
         for (j, a) in h.stage.iter().enumerate() {
             let (r, field) = if j == 0 {
@@ -557,5 +566,24 @@ fn trajectory() -> Result<()> {
         "projected" if n == 16 && !full => Mode::Trace(Part::Projected),
         _ => return Err("unregistered face inputs".into()),
     };
-    parallel::with_threads(4, || run_faces(n, full, mode))?
+    parallel::with_threads(4, || run_faces(n, full, mode, false))?
+}
+
+#[test]
+fn derived_opening() -> Result<()> {
+    unique_openings([Part::Line, Part::Local, Part::Global, Part::Jump])
+}
+
+#[test]
+#[ignore = "one registered frozen-target analysis per REANA workflow"]
+fn frozen_targets() -> Result<()> {
+    let part = match std::env::var("FACE_INPUTS")?.as_str() {
+        "jump" => Part::Jump,
+        "transverse" => Part::Transverse,
+        "projected" => Part::Projected,
+        "local" => Part::Local,
+        "global" => Part::Global,
+        _ => return Err("unregistered frozen-target input".into()),
+    };
+    parallel::with_threads(4, || run_faces(16, false, Mode::Trace(part), true))?
 }

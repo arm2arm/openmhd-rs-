@@ -1,6 +1,7 @@
 //! Test-only intervention at Riemann input for the inclined tube.
 //! See benchmarks/m2/inclined-tube/magnetic-traces/PROTOCOL.md.
 use super::*;
+mod moments;
 
 #[derive(Clone, Copy, PartialEq)]
 pub(in crate::moving3) enum Part {
@@ -10,15 +11,31 @@ pub(in crate::moving3) enum Part {
     Both,
     Transverse,
     Projected,
+    Local,
+    Global,
 }
 
 impl Part {
-    fn select(self, line: [Vec3; 2], compact: [Vec3; 2], normal: Vec3) -> [Vec3; 2] {
+    fn select(
+        self,
+        line: [Vec3; 2],
+        compact: [Vec3; 2],
+        normal: Vec3,
+        moment: Option<Tensor3>,
+    ) -> [Vec3; 2] {
         let ([a, b], [c, d]) = match self {
             Self::Line => return line,
             Self::Both => return compact,
             Self::Mean => (compact, line),
             Self::Jump => (line, compact),
+            Self::Local | Self::Global => {
+                let delta = sub(sub(compact[1], compact[0]), sub(line[1], line[0]));
+                let direction = moments::project(moment.expect("field moment"), normal, delta);
+                return [
+                    axpy(line[0], -0.5, direction),
+                    axpy(line[1], 0.5, direction),
+                ];
+            }
             Self::Transverse | Self::Projected => {
                 // Tube-specific diagnostic. The Riemann fan already removes
                 // the normal jump. Resolve its tangent plane using the known
@@ -46,6 +63,7 @@ impl Part {
 pub(in crate::moving3) struct Replay {
     part: Part,
     material: Vec<[Primitive; 2]>,
+    moments: moments::Moments,
 }
 
 impl Replay {
@@ -58,6 +76,7 @@ impl Replay {
         model: &Model3,
         reference: &Rates,
         closed: &Closure,
+        field: &[Vec3],
     ) -> Result<Self> {
         let g = epoch.support.geometry();
         let mesh = epoch.magnetic.samples().mesh();
@@ -68,6 +87,7 @@ impl Replay {
             || epoch.translation.is_some()
             || reference.average_rows.len() != mesh.cell_count()
             || closed.gas.len() != mesh.cell_count()
+            || field.len() != mesh.cell_count()
         {
             return Err("unmatched Drift reference".into());
         }
@@ -94,7 +114,11 @@ impl Replay {
         })
         .into_iter()
         .collect::<Result<_>>()?;
-        Ok(Self { part, material })
+        Ok(Self {
+            part,
+            material,
+            moments: moments::Moments::new(part, mesh, field),
+        })
     }
 
     pub(super) fn replace(
@@ -108,6 +132,7 @@ impl Replay {
             line.map(|s| s.magnetic),
             compact.map(|s| [s[5], s[6], s[7]]),
             normal,
+            self.moments.at(face),
         );
         std::array::from_fn(|i| Primitive {
             magnetic: b[i],
@@ -128,21 +153,21 @@ fn trace_parts() {
     let normal = [1., 0., 0.];
     let line = [[1., 3., 5.], [3., 7., 1.]];
     let compact = [[7., 1., 3.], [1., 3., 5.]];
-    assert_eq!(Part::Line.select(line, compact, normal), line);
-    assert_eq!(Part::Both.select(line, compact, normal), compact);
+    assert_eq!(Part::Line.select(line, compact, normal, None), line);
+    assert_eq!(Part::Both.select(line, compact, normal, None), compact);
     assert_eq!(
-        Part::Mean.select(line, compact, normal),
+        Part::Mean.select(line, compact, normal, None),
         [[3., 0., 6.], [5., 4., 2.]]
     );
     assert_eq!(
-        Part::Jump.select(line, compact, normal),
+        Part::Jump.select(line, compact, normal, None),
         [[5., 4., 2.], [-1., 6., 4.]]
     );
     let flipped = |[l, r]: [Vec3; 2]| [r, l];
     for part in [Part::Line, Part::Both, Part::Mean, Part::Jump] {
         assert_eq!(
-            flipped(part.select(line, compact, normal)),
-            part.select(flipped(line), flipped(compact), normal)
+            flipped(part.select(line, compact, normal, None)),
+            part.select(flipped(line), flipped(compact), normal, None)
         );
     }
 }
@@ -171,7 +196,7 @@ fn tangent_components() {
             let mut n = [0.; 3];
             n[i] = sign;
             let [t, p] = [Part::Transverse, Part::Projected].map(|part| {
-                let [l, r] = part.select(line, compact, n);
+                let [l, r] = part.select(line, compact, n, None);
                 assert_eq!([l[i], r[i]], [line[0][i], line[1][i]]);
                 let sum_error = sub(add(l, r), add(line[0], line[1]));
                 assert!(dot(sum_error, sum_error) < 1e-27);
