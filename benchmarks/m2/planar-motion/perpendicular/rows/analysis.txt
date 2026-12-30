@@ -1,0 +1,91 @@
+campaign.py: OK
+reduction.py: OK
+localize.py: OK
+figure.py: OK
+replay.py: OK
+prepare.py: OK
+jump.txt: OK
+jump.txt.xz: OK
+fixed-uniform.txt.xz: OK
+fixed-probe.txt.xz: OK
+fixed-16.txt.xz: OK
+fixed-32.txt.xz: OK
+fixed-64.txt.xz: OK
+moving-uniform.txt.xz: OK
+moving-probe.txt.xz: OK
+moving-16.txt.xz: OK
+moving-32.txt.xz: OK
+meta.json: OK
+status.last: OK
+execute.sh: OK
+progress: OK
+receipt: OK
+Wed Dec 30 02:59:32 PM UTC 2026
+3.11.6 | packaged by conda-forge | (main, Oct  3 2023, 10:40:35) [GCC 12.3.0] 1.26.4 3.8.0
+Eligible branches ['fixed', 'moving']
+controls 5 receipts and recorded failures []
+profiles 6 receipts and recorded failures []
+Identical CSV and plot bytes
+Identical replay logs
+Shock speed, density, pressure and Bz 1.1424086558357338 1.8753435076771594 1.9369964088639346 1.5002748061417275
+Eligible ['fixed', 'moving']
+fixed-16 L1 0.04744582 0.12806736 0.05785507 0.11753957 0.10336263 0.12079132 0.01091448 front errors in h -0.7136129837536007 -0.7136129837536007 peak Bz 1.5476148346107135
+fixed-32 L1 0.01381017 0.02745868 0.00652233 0.04534934 0.01541256 0.01701744 0.00818697 front errors in h -0.42722596750720143 -0.42722596750720143 peak Bz 1.5019316010665322
+fixed-64 L1 0.01966233 0.03261606 0.02226097 0.03824931 0.02497639 0.03228807 0.00915130 front errors in h 0.14554806498559714 0.14554806498559714 peak Bz 1.5128814188310464
+moving-16 L1 0.06697216 0.09879616 0.07715753 0.12108364 0.08496365 0.10820055 0.02108123 front errors in h -0.02576666730515864 -0.025766667305157753 peak Bz 1.485668608885176
+moving-32 L1 0.03190807 0.03197231 0.03383414 0.03053261 0.02968042 0.03829078 0.00878379 front errors in h -0.16262641580196657 -0.16262641580195591 peak Bz 1.5344921814385206
+moving-64 L1 0.01367647 0.02132233 0.01683844 0.01893373 0.01577187 0.02029995 0.00942420 front errors in h 0.2621996206509216 0.2621996206509607 peak Bz 1.5304802090588367
+fixed FAIL ['rho_l1_64', 'p_l1_64', 'bz_l1_64']
+moving PASS []
+min rho_min 0.33919132815217495
+min p_min 0.13243196313973712
+max gcl 7.504875049376791e-15
+max solve 9.989219261170154e-12
+max volume 8.770761894538737e-15
+max faces 2.7755575615628914e-17
+max uniform 3.552713678800501e-15
+max symmetry 3.597122599785507e-14
+max field 1.2101430968414206e-14
+max peak 1.5791882051175874
+max mass 8.326672684688674e-15
+max px 2.0014372104082412e-16
+max py 5.729641584552027e-33
+max pz 1.6286145092224563e-32
+max energy 2.207536479196503e-14
+max fit 3.4577651256234463e-14
+max face 3.463434068960201e-14
+max limited 5.113711073505924e-14
+increase fixed rho_l1 64 0.005852162415745923
+increase fixed p_l1 64 0.005157386372430121
+increase fixed p_bias 64 0.005996464762765982
+increase fixed bz_l1 64 0.015738639420170474
+increase fixed ux_bias 32 2.399700808434583e-16
+increase fixed energy_l1 64 0.009563829056415446
+increase fixed total_l1 64 0.015270628919225746
+increase fixed total_bias 64 0.0009015019047656089
+increase fixed flux_l1 64 0.0009643328601098063
+increase moving ux_bias 32 1.8938364975361593e-16
+increase moving flux_l1 64 0.000640405676663354
+increase moving flux_bias 64 6.553999541387875e-05
+fixed-16 Bz L1 (%) by region and total |Bz−0.8ρ| (% of reference Bz) 1.31500 2.63947 1.83103 0.00000 1.04092
+fixed-32 Bz L1 (%) by region and total |Bz−0.8ρ| (% of reference Bz) 0.28428 0.07962 0.24549 0.04285 0.86595
+fixed-64 Bz L1 (%) by region and total |Bz−0.8ρ| (% of reference Bz) 0.60905 0.47489 0.92770 0.21445 0.90951
+moving-16 Bz L1 (%) by region and total |Bz−0.8ρ| (% of reference Bz) 3.51483 3.99892 0.20201 0.00000 2.07599
+moving-32 Bz L1 (%) by region and total |Bz−0.8ρ| (% of reference Bz) 1.91251 1.23958 0.17692 0.05441 1.01815
+moving-64 Bz L1 (%) by region and total |Bz−0.8ρ| (% of reference Bz) 0.75422 0.16499 0.58457 0.18006 0.90723
+35a8fab1208eacb7129cc9886ba12aa41a320c0dddc124c8f876ca28cacb2cb9  primary/cells.csv
+483b0c4d3880f66fb8e3dea1cf7dcf00c60e8706f20eec1c31f367fe56a7e60a  primary/changes.csv
+91d4f9d266f8e937694c982890a7027def732ea4434a9bbcaf223df7e0b50d98  primary/decisions.csv
+ff19fc520fb128e73c30b900984b19b4f1722950b39c5725f63ccee464643861  primary/history.csv
+8abd75aade670d14e38509faadb1b63febc7bd44cb49f97b6b100c038ae1ccd5  primary/perpendicular.png
+ef6f2cb31a4a0a8990472151a98e924375eeed93e118321a306c1ed15ac72a0b  primary/regions.csv
+7400e91e9cab705b58a787e216b546a3c7a3880d8aceafa56696be63f6addd33  primary/runs.csv
+d7c252313bbdf4b55e11d9f793cb4bf32c7fd6c18137fe447b3e2725db64a617  primary/snapshots.csv
+Wed Dec 30 02:59:42 PM UTC 2026
+c95ef32f67f7717bff296382a8a833370d47fbb3ad36efb513ae6cab3a278116  moving-64.txt.xz
+8abd75aade670d14e38509faadb1b63febc7bd44cb49f97b6b100c038ae1ccd5  perpendicular.png
+7400e91e9cab705b58a787e216b546a3c7a3880d8aceafa56696be63f6addd33  runs.csv
+d7c252313bbdf4b55e11d9f793cb4bf32c7fd6c18137fe447b3e2725db64a617  snapshots.csv
+ef6f2cb31a4a0a8990472151a98e924375eeed93e118321a306c1ed15ac72a0b  regions.csv
+483b0c4d3880f66fb8e3dea1cf7dcf00c60e8706f20eec1c31f367fe56a7e60a  changes.csv
+91d4f9d266f8e937694c982890a7027def732ea4434a9bbcaf223df7e0b50d98  decisions.csv
