@@ -9,6 +9,8 @@ use mhd_vector_pot::moving3::{
 use moving_mesh::three_d::FaceKey3;
 use std::{collections::BTreeMap, fs::File, num::NonZeroUsize};
 
+#[path = "isolated/opening.rs"]
+pub(super) mod opening;
 #[path = "isolated/projected.rs"]
 mod projected;
 #[path = "isolated/torque.rs"]
@@ -302,6 +304,10 @@ pub(super) fn run_torque(args: &[String]) -> Result<()> {
 }
 
 fn evolve(opts: Options<'_>, label: &str, momentum: Option<&str>) -> Result<()> {
+    evolve_inner(opts, label, momentum, false)
+}
+
+fn evolve_inner(opts: Options<'_>, label: &str, momentum: Option<&str>, save: bool) -> Result<()> {
     let grid = opts.grid;
     println!("case isolated-{}", label.replace(' ', "-"));
     print_parameters(grid);
@@ -345,6 +351,9 @@ fn evolve(opts: Options<'_>, label: &str, momentum: Option<&str>) -> Result<()> 
     )?;
     Work::initial(gas.cells().len()).write(&mut out, 0, gas.time(), &old)?;
     for j in 1..=grid.steps {
+        if save {
+            File::create_new(format!("parent-{j}.bin"))?.write_all(&gas.checkpoint_bytes(&[])?)?;
+        }
         let next = advance(&mut gas, &mut budget, &old, opts.rule, trace.is_some())
             .map_err(|e| format!("isolated step {j}: {e}"))?;
         surface.faces(j, &next.report, &next.ledger)?;
