@@ -1,0 +1,30 @@
+{
+  "args": [
+    "./solver",
+    "--exact",
+    "rejected_owner_keeps_the_collective_source_step_atomic",
+    "--nocapture"
+  ],
+  "command_sha256": "2a7bff18859276c69299a6ddad8d91b8b356e7fa39927e044d93c6cce68bafd8",
+  "cpu": 1,
+  "end": "Wed Dec 30 02:16:36 PM UTC 2026",
+  "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+  "inputs": {
+    "solver": "7a795cc4065a9e455c316aa60179bb47389237a3ad276cf0eedf9a8b9b7d141e"
+  },
+  "memory": "2Gi",
+  "name": "om26-c3h30ecbe85e0rejected-owner-keeps-the-collective-source-step-atomic-test.1",
+  "output_sha256": "aa101798f8b826e25f09bf0123c02d1585a95f41586f039e1bf306783abca2b4",
+  "progress": "\nrunning 1 test\ntest rejected_owner_keeps_the_collective_source_step_atomic ... rejected source rank=1 step=1 a=1.00001e-2 m=2.6121680048404214e3 volume=1.9531249999999998e3 thermal=4.400744274761918e1 metals=7.836504014521265e1 cold=1.5673008029042528e3: source in cell 63: metal fraction 0.030000000000000002 out of range\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 13 filtered out; finished in 0.03s\n\n",
+  "receipt": "Wed Dec 30 02:16:36 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n7a795cc4065a9e455c316aa60179bb47389237a3ad276cf0eedf9a8b9b7d141e  solver\nWed Dec 30 02:16:36 PM UTC 2026\nstatus 0\naa101798f8b826e25f09bf0123c02d1585a95f41586f039e1bf306783abca2b4  progress\n",
+  "resources": [
+    "x86_64",
+    "1",
+    "max 100000",
+    "2147483648"
+  ],
+  "resumed": false,
+  "source": "ecbe85e0531b91efa613f7f67d9d6dd637fce831",
+  "start": "Wed Dec 30 02:16:36 PM UTC 2026",
+  "threads": 1
+}

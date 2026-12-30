@@ -1,5 +1,10 @@
 # Star formation and accretion per comoving volume
 
+The [two 64³ host studies](host/README.md) apply these measurements
+to sources started in an evolved gas box. They distinguish expected
+stellar mass, discrete births, seeding and accretion. Histories that
+stopped at a failed step are labelled separately.
+
 The [reader](../../../scripts/cosmic_formation.py) measures a complete
 `cosmic-box` or `cosmic-box-mpi` history. It reads `sources.tsv`,
 optional `holes.tsv` and every birth file, including files written

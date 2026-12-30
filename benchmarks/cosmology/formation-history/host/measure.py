@@ -191,6 +191,37 @@ def continuity(results, tables):
                 common_steps=sorted(common), extra_samples=sorted(continued.keys()-first.keys()))
 
 
+def restart_payload(data):
+    """Hash native rows separately from page digests, which also bind the header."""
+    cursor = 2048
+    states = {}
+    for kind, width in (("gas", 120), ("dark", 56)):
+        sha = sha256()
+        for _ in range(COUNT//256):
+            sha.update(data[cursor:cursor+256*width])
+            cursor += 256*width+32
+        states[kind] = sha.hexdigest()
+    require(len(data) == cursor, "restart comparison requires the star-free 64³ layout")
+    return states
+
+
+def compare_restart(folder, results, tables):
+    pair = {}
+    for k in ("adaptive", "resume"):
+        with zipfile.ZipFile(folder/k/"state.zip") as z:
+            data = z.read("restart.bin")
+        require(digest(data) == results[k]["snapshot"], "restart digest")
+        pair[k] = data
+    left, right = pair.values()
+    header = {str(i): [unpack_from("<d", p, i)[0] for p in (left, right)]
+              for i in range(0, 2016, 8) if left[i:i+8] != right[i:i+8]}
+    a, b = [table(tables[k]["sources.tsv"]) for k in pair]
+    changes = {x["step"]: {field: [x[field], y[field]] for field in x if x[field] != y[field]}
+               for x, y in zip(a, b, strict=True)}
+    return dict(native_rows={k: restart_payload(p) for k, p in pair.items()},
+                differing_header_offsets=header, differing_source_fields=changes)
+
+
 def trajectory(left, right, n):
     """Compare by unchanged identity, using minimum-image positions and canonical velocities."""
     output = {}
@@ -232,6 +263,7 @@ def archive(folder, records, parent):
     output = dict(cases=results, tables=tables, versus_refined=diff)
     if not prefix:
         output["restart"] = continuity(results, tables)
+        output["restart_payload"] = compare_restart(folder, results, tables)
     return output
 
 

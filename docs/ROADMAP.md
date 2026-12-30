@@ -1689,8 +1689,12 @@ zero-field subset of steps 1 and 2. Register each extension before running.
   gas cells and 27 particles. With a transverse guide field the
   expanding offset case retained a positive energy defect of
   1.304 × 10⁻¹⁰ in code units. Halving the time step changed that
-  defect by only 0.027%. General cosmological gauge cleaning and energy
-  convergence remain open. The separate gas solver without a magnetic field has run the
+  defect by only 0.027%. [Integrating the work over both cell volumes](../benchmarks/cosmology/volume-expansion/magnetic/transport/RESULTS.md)
+  reduced the four-step residual to −1.092 × 10⁻¹³. A separate
+  calculation attributes almost all the remainder to dark self-gravity
+  on the particle mesh. The update costs about twice as much and nine
+  cells in the guide case lost log entropy. General cosmological gauge
+  cleaning and energy convergence remain open. The separate gas solver without a magnetic field has run the
   [matched box against AREPO](../benchmarks/cosmology/gas-box/arepo/README.md). Two of its seven limits failed.
 
 - [x] [Gas and dark matter in a box to today](../benchmarks/cosmology/gas-box/README.md) with the separate
@@ -1779,3 +1783,15 @@ background. See [the source model](galaxy/COSMIC_STARS.md#radiation-and-cooling-
     No group in any of the six source checkpoints contained more
     than one dark particle. The 65,536 stars in the artificial
     case therefore supply no resolved stellar mass relation.
+    A [later transfer from two non-radiative snapshots](../benchmarks/cosmology/formation-history/host/README.md)
+    selected haloes with 1,265 and 203 dark particles. At redshift one
+    three clocks retained 98.34% of the original dark members.
+    No star formed. The MPI restart repeated all gas and particle
+    rows but failed exact identity of two cumulative energy sums.
+    At redshift four the original runs produced a positive expected
+    formation rate before a negative metal mass stopped the solver.
+    With conservative face retries all three clocks advanced 57.93 Myr.
+    They drew one star particle in a different halo from the inactive
+    black hole. The [full ledgers](../benchmarks/cosmology/formation-history/host/dense/evidence/results.json)
+    distinguish the expected rate from the single birth.
+    These short starts omit the earlier history of radiative sources.

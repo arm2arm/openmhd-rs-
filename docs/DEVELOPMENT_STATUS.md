@@ -33,8 +33,15 @@ local pairs before exchanging offers cut four-rank wind traffic by
 no launches. The [32³ box](../benchmarks/cosmology/wind-mpi/owners/README.md)
 used four levels of short gravitational steps. A four-to-eight rank
 restart reproduced its 65,536 stars, 32,766 launches and active sink.
-C3 still needs resolved hosts, convergence and multi-node scaling
-measurements.
+Two [source starts on cosmological haloes](../benchmarks/cosmology/formation-history/host/README.md)
+now separate a resolved dark group from the presence of star-forming
+gas. At redshift one no gas crossed the threshold at either endpoint.
+The redshift-four start contained eleven dense cells. All three clocks
+produced one [stellar particle in a different halo from the black hole](../benchmarks/cosmology/formation-history/host/hosts.png).
+The original negative metal mass failure is kept with the completed
+replays. C3 still needs
+a radiation history, cooling tables, convergence of galaxy populations
+and multi-node scaling measurements.
 
 OpenMHD-RS evolves a cell-centred vector potential on a moving Voronoi mesh.
 Its strongest results are for periodic ideal MHD. The [2.5D reference](M1_FINAL_OUTPUT_ARCHIVE_REVIEW.md)
