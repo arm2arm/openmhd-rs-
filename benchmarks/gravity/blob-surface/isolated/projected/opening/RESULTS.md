@@ -98,9 +98,9 @@ parent. Even the unperturbed probe uses kinetic work at closing
 so that the cost of the missing energy correction can be measured.
 
 These sums describe sampled states. No branch accumulated altered
-momentum over 32 steps. A future live test would have to measure
-the modified force and infall, angular momentum, entropy and magnetic
-diagnostics and stop if a step lacks closing capacity. The
+momentum over 32 steps in this experiment. A [subsequent live
+control](live/RESULTS.md) measured the altered trajectories on 8³
+with a hard stop for insufficient closing capacity. The
 [prior kinetic and face-work failures](../../RESULTS.md), the
 [closing-only exclusions](../BOUNDARY.md), the
 [global projection's force changes](../RESULTS.md) and the remaining

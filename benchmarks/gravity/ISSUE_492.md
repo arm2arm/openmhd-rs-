@@ -65,7 +65,12 @@ escape from the domain.
   A [30 December opening-kick experiment](blob-surface/isolated/projected/opening/RESULTS.md)
   halved the opposing normal impulse at each seam and recomputed
   mass transport. All 256 resulting single steps had enough closing
-  capacity. A live evolution with these changes remains untested.
+  capacity. The [live 8³ pilot](blob-surface/isolated/projected/opening/live/RESULTS.md)
+  then completed all four 32-step histories. Its largest joint energy
+  error was below 9.57 × 10⁻¹⁴. The magnetic case still changed
+  23.01% of the summed gravitational impulse magnitude. The limited
+  shared-face divergence RMS rose from 0.001855 under the global
+  correction to 0.002245 in this pilot.
 * **Remaining physics.** The [5× slab trials](../m4/magnetic-collapse/README.md)
   still fail positivity. The [published rotation rate and softening](../../docs/MHD_METHOD_COMPARISON.md#a-separate-constraint-on-gravity)
   require clarification. This independent adiabatic cloud does not use
