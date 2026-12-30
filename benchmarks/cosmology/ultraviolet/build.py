@@ -80,6 +80,8 @@ def main(checksum, tmp):
         need("libmpi" in linked and "not found" not in linked, "MPI dynamic linkage")
     else:
         targets = {"tests": ("cosmic_uv", 5), "cooling": ("cosmic_cooling", 6)}
+        if plan.get("magnetic"):
+            targets.update(blocks=("cosmic_blocks", 6), magnetic=("cosmic_magnetic", 5))
         selection = [arg for test, _ in targets.values() for arg in ("--test", test)]
         output = run("compile", ["cargo", "test", "--release", *frozen, *package,
                                  *selection, "--no-run", "--message-format=json"])

@@ -29,7 +29,7 @@ def collect(base, label):
         assert report["plan"] == digest(path/"build-input.json")
         assert report["status"] == "finished"
         assert all(c["status"] == 0 for c in report["commands"])
-        for key in ("tests", "solver", "cooling"):
+        for key in ("tests", "solver", "cooling", "blocks", "magnetic"):
             if key in report:
                 assert report[key]["gz"] == digest(path/"out"/(key+".gz"))
     else:

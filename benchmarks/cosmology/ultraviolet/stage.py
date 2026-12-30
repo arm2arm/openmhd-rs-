@@ -22,6 +22,22 @@ COUPLED = [
     "primordial_zero_uv_matches_direct",
     "serial_restart_requires_original_table",
 ]
+BLOCKS = [
+    "a_magnetic_step_subcycles_only_the_dark_pairs",
+    "bin_zero_is_a_shared_step",
+    "fine_pairs_move_and_synchronize",
+    "magnetic_bin_zero_matches_the_shared_solver",
+    "magnetic_rejections_leave_the_box_unchanged",
+    "rejection_leaves_the_synchronized_state_untouched",
+]
+MAGNETIC = [
+    "a_field_in_uniform_gas_only_expands",
+    "a_field_is_frozen_into_collapsing_gas",
+    "a_uniform_field_survives_in_a_file",
+    "an_alfven_wave_feels_the_expansion",
+    "compression_works_against_the_field",
+]
+SUITES = {"tests": METHODS, "cooling": COUPLED, "blocks": BLOCKS, "magnetic": MAGNETIC}
 NEGATIVE = ("rank", "missing", "changed", "receipt")
 GRIDCHECK = ("gridtransfer", "finetransfer")
 GRIDBOX = ("direct", "grid", "gridfine")
@@ -39,10 +55,10 @@ def stage(root, case, parent=None, method=None, pair=None):
     build = json.loads((base/"out/build.json").read_bytes())
     assert build["plan"] == sha256((base/"build-input.json").read_bytes()).hexdigest()
     assert build["status"] == "finished" and not any(c["status"] for c in build["commands"])
-    binary = "solver" if mpi else "cooling" if method in COUPLED else "tests"
+    binary = "solver"
     if not mpi:
-        choices = COUPLED if binary == "cooling" else METHODS
-        assert method in choices
+        binary, = [name for name, methods in SUITES.items() if method in methods]
+        choices = SUITES[binary]
         if "methods" in build:
             assert build["methods"][binary] == choices
         else:
@@ -115,7 +131,9 @@ def stage(root, case, parent=None, method=None, pair=None):
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("build_folder", type=Path)
-    cli.add_argument("group", choices=["units", "coupled", "negative", *NEGATIVE, "transfer", "evolve", "resume", "gridcheck", "gridbox", "lowcheck", "lowbox"])
+    cli.add_argument("group", choices=["units", "coupled", "blocks", "magnetic", "negative",
+                                      *NEGATIVE, "transfer", "evolve", "resume",
+                                      "gridcheck", "gridbox", "lowcheck", "lowbox"])
     cli.add_argument("--parent", type=Path)
     args = cli.parse_args()
     base = args.build_folder
@@ -125,6 +143,9 @@ if __name__ == "__main__":
     elif args.group == "coupled":
         for i, method in enumerate(COUPLED):
             stage(base, "lookup-"+str(i), method=method)
+    elif args.group in ("blocks", "magnetic"):
+        for i, method in enumerate(SUITES[args.group]):
+            stage(base, args.group+"-"+str(i), method=method)
     elif args.group in NEGATIVE:
         stage(base, args.group)
     elif args.group == "negative":
