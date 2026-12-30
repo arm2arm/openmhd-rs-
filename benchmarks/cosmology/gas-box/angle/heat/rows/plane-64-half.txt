@@ -1,0 +1,10 @@
+a = 0.50: heat 1.561228948e-7, owed -1.7e-9, energy open 2.87e-4 of kinetic, momentum 1.8e-17, 109 steps, 0 repeated, 363 s
+a = 0.80: heat 1.901249452e-7, owed -8.4e-9, energy open 2.61e-4 of kinetic, momentum 1.3e-16, 161 steps, 0 repeated, 518 s
+a = 0.90: heat 2.239268486e-7, owed -1.2e-8, energy open 2.77e-4 of kinetic, momentum 7.4e-17, 176 steps, 0 repeated, 568 s
+a = 0.95: heat 2.642554253e-7, owed -8.4e-9, energy open 3.40e-4 of kinetic, momentum 2.4e-16, 185 steps, 0 repeated, 601 s
+a = 1.00: heat 2.518529514e-6, owed 8.0e-6, energy open 1.83e-3 of kinetic, momentum 9.0e-17, 202 steps, 0 repeated, 667 s
+a = 1.05: heat 4.888152621e-5, owed 5.1e-6, energy open 1.94e-3 of kinetic, momentum 9.2e-17, 281 steps, 0 repeated, 1045 s
+a = 1.10: heat 1.316921520e-4, owed -5.3e-8, energy open 1.84e-3 of kinetic, momentum 9.3e-17, 308 steps, 2 repeated, 1174 s
+a = 1.20: heat 3.402568234e-4, owed -8.1e-8, energy open 1.18e-3 of kinetic, momentum 1.0e-16, 335 steps, 2 repeated, 1297 s
+a = 1.35: heat 6.979150809e-4, owed -8.8e-8, energy open 7.68e-4 of kinetic, momentum 1.2e-16, 369 steps, 2 repeated, 1419 s
+a = 1.50: heat 1.048620523e-3, owed -3.5e-7, energy open 4.62e-4 of kinetic, momentum 1.4e-16, 401 steps, 2 repeated, 1516 s

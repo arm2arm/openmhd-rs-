@@ -4,7 +4,7 @@ The rules are in [PROTOCOL.md](PROTOCOL.md) and were written before the first ru
 
 **All three rules hold at 32³ and 64³, so `cosmic-box gas` now moves its mesh with `Angled`.** Runs that began with another motion keep it.
 
-**Against AREPO five of seven limits hold at 64³, so the two codes are still not in agreement by the registered rule.** The mean temperature is much closer: 2.3% apart instead of 7.4%.
+**Against AREPO five of seven limits hold at 64³, so the two codes are still not in agreement by the registered rule.** The [cause](heat/README.md) is an energy that AREPO gains from nowhere. The mean temperature is much closer: 2.3% apart instead of 7.4%.
 The mass of the largest halo and its temperature still miss their limits, by less than before.
 
 ## Rules at z = 0
@@ -86,7 +86,9 @@ Above 1 000 times the mean density this program still has 11.4% of its gas and A
 | 1000 to 10000 | 11.3% at 7.7 | 10.0% at 10 | 3.8% at 18 |
 | 10000 to 100000 | 2.3% at 9.6 | 1.4% at 14 |  |
 
-The largest halo has 1.33e14 Msun/h in this program's run with dark matter alone, 1.36e14 with gas and 1.26e14 in AREPO. AREPO has not yet run with dark matter alone, so it is open how much of the difference comes from gravity.
+The largest halo has 1.33e14 Msun/h in this program's run with dark matter alone, 1.36e14 with gas and 1.26e14 in AREPO. With dark matter alone AREPO has 1.28e14, so gravity itself already makes 3.7% of the difference.
+
+**The rest has a cause.** This program takes the work that gravity does on gas moving between the cells from the heat. AREPO gains that energy from nowhere. Without this work all seven limits hold at 32³ and 64³. See [where AREPO's extra heat comes from](heat/README.md).
 
 ## Reported without a limit
 

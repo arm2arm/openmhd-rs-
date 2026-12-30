@@ -1,16 +1,21 @@
 """Does the energy equation of a comoving box close? Heat plus kinetic energy plus the integral of a dW stays the same.
 
-energy.py    prints the table of README.md. Needs only the standard library.
+energy.py           prints the energies of README.md. Needs only the standard library.
+energy.py limits    prints the limits against AREPO with and without the work on moved mass.
 
 All energies are those of the clock s with ds = dt / a^2: velocities are a^2 dx/dt, W is the potential
 energy for comoving distances. Units are 1e10 Msun/h (km/s)^2.
 """
 
+import json
+import sys
 from pathlib import Path
 
 ROWS = Path(__file__).resolve().parent / "rows"
 REGISTERED = ROWS.parent.parent / "rows"
 G = 43.0187083681447
+sys.path.insert(0, str(ROWS.parent.parent.parent / "arepo"))
+from tables import LIMITS  # noqa: E402
 
 
 def ours(path):
@@ -48,10 +53,13 @@ def table():
         ("AREPO, 32³", arepo(ROWS / "arepo-32-energy.tsv")),
         ("AREPO, 32³, dark matter alone", arepo(ROWS / "arepo-dark-32-energy.tsv")),
         ("This program, 64³", ours(REGISTERED / "angled-64-history.tsv")),
+        ("Without the work on moved mass, 64³", ours(ROWS / "no-work-64-history.tsv")),
         ("AREPO, 64³", arepo(ROWS / "arepo-64-energy.tsv")),
     ]
     yield ["Run", "Heat at z = 0", "Energy from nowhere", "Over the heat", *(f"Over the kinetic energy, z = {z}" for z in (3, 1, 0))]
     for name, rows in runs:
+        if name.endswith("64³") and not (ROWS / "arepo-64-energy.tsv").exists():
+            continue
         rows = open_part(rows)
         at = [min(rows, key=lambda row: abs(row[0] - 1 / (1 + z))) for z in (3, 1, 0)]
         _, heat, _, lost = at[-1]
@@ -59,8 +67,17 @@ def table():
                *(f"{lost / kinetic:+.2%}" for _, _, kinetic, lost in at)]
 
 
+def limits():
+    names = (ROWS / "no-work-64.json", REGISTERED / "arepo-64.json", ROWS / "no-work-32.json", REGISTERED / "arepo-32.json")
+    runs = [json.loads(name.read_text())["checks"] for name in names]
+    yield ["Difference from AREPO at z = 0", "Without the work, 64³", "Limit", "With it, 64³", "Without, 32³", "With, 32³"]
+    for name, words in LIMITS.items():
+        first, *others = (f"{run[name]['value']:.1%}" for run in runs)
+        yield [words, first if runs[0][name]["passed"] else f"**{first}**", f"{runs[0][name]['limit']:.0%}", *others]
+
+
 if __name__ == "__main__":
-    head, *rows = table()
+    head, *rows = limits() if "limits" in sys.argv else table()
     print("| " + " | ".join(head) + " |")
     print("|---|" + "---:|" * (len(head) - 1))
     for row in rows:
