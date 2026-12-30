@@ -7,6 +7,8 @@ on three ranks gave the same result. Settling local pairs between
 boundary exchanges reduced the four-rank wind payload by **88.8%**.
 The [original comparison](results.json) and [repeat](batches/results.json)
 cover two short steps of a deliberately dense, nonmagnetic box.
+The [larger 32³ comparison](owners/README.md) activated four gravity
+levels, reached 65,536 stars and continued from four ranks on eight.
 
 This tests distributed feedback, clocks and restart. The loading of
 10⁸ makes the cost of kicking two entire gas cells small enough to
@@ -119,6 +121,11 @@ rank can change with resolution and clustering.
   four-owner result agreed with a separate greedy scan. Another test
   distinguishes invalid costs on retired and live edges. Rehashed
   one- and two-step headers with inconsistent credits or work failed.
+- The [five subsequent restart controls](batches/last/controls.json)
+  at `e4e7b91f2` include a rehashed two-step checkpoint with the final
+  debit set to zero. The event count exceeded the capacity of the first
+  step alone and the reader rejected it. The [history checks](../resume-audit/README.md)
+  guard interrupted appends separately.
 - The [first eight MPI jobs](evidence/runs.json) and
   [second eight](batches/evidence/runs.json) include one deliberate
   changed-loading refusal each. Both readers left their input files
@@ -145,6 +152,7 @@ d=benchmarks/cosmology/wind-mpi
 python3.12 -B "$d/verify.py" | cmp - "$d/results.json"
 python3.12 -B "$d/batches/replay.py" | cmp - "$d/batches/results.json"
 python3.12 -B "$d/batches/payload.py" | cmp - "$d/batches/payload.svg"
+python3.12 -B "$d/batches/last/check.py"
 ```
 
 The repeat stores the changed [elapsed columns](batches/evidence/wall.json)

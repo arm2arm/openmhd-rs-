@@ -78,6 +78,12 @@ two substeps and 1,024 dark particles used four. A separate direct
 six-body test resolved a change in the orbits and measured a fourfold
 drop in position and velocity error on each of two clock halvings.
 
+In the [32³ comparison](../../benchmarks/cosmology/wind-mpi/owners/README.md)
+eight dark particles used eight substeps, 26 stars used four and the
+hole used one. All four bins and the complete final physical records
+agreed on four ranks, eight ranks and across a four-to-eight restart.
+The choice depends on the evolving system and the force criterion.
+
 The [MPI example](../../apps/openmhd-mpi/examples/cosmic-stars-mpi.rs)
 is a benchmark driver. The [file-based driver](../../apps/openmhd-mpi/examples/cosmic-box-mpi.rs)
 accepts the same thermal and K08 controls, plus paired winds.
@@ -133,6 +139,9 @@ newer history or duplicate birth stops the job before append. Restore
 the matching histories and checkpoint together. This check assumes one
 writer group on shared storage. It cannot reconstruct old positions,
 velocities or all intermediate values.
+For [stationary initial conditions](../../benchmarks/cosmology/resume-audit/stationary/README.md)
+with both total momentum and sum of momentum norms zero, the driver
+records zero drift. Histories with a nonfinite drift remain invalid.
 
 ## Paired stellar winds
 

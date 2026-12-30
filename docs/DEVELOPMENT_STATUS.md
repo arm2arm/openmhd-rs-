@@ -18,8 +18,11 @@ comparisons. The counted-work diagnostic repeated it. In a separate
 [wind comparison](../benchmarks/cosmology/wind-mpi/README.md), resolving
 local pairs before exchanging offers cut four-rank wind traffic by
 88.8%. Loading 10⁸ drove 4,092 launches in that test. Loading 2 gave
-no launches. C3 still needs resolved hosts, convergence and multi-node
-scaling measurements.
+no launches. The [32³ box](../benchmarks/cosmology/wind-mpi/owners/README.md)
+used four levels of short gravitational steps. A four-to-eight rank
+restart reproduced its 65,536 stars, 32,766 launches and active sink.
+C3 still needs resolved hosts, convergence and multi-node scaling
+measurements.
 
 OpenMHD-RS evolves a cell-centred vector potential on a moving Voronoi mesh.
 Its strongest results are for periodic ideal MHD. The [2.5D reference](M1_FINAL_OUTPUT_ARCHIVE_REVIEW.md)
@@ -129,13 +132,13 @@ The counts measure neither general scientific validity nor time remaining.
 | M6b · stratified gas and dust | 9/10 | 1 | [Joint vacuum gravity](../benchmarks/discs/joint-gravity/RESULTS.md) and [prescribed support](../benchmarks/discs/dust-support/RESULTS.md) pass. The [joint vertical profiles](../benchmarks/discs/joint-vertical/RESULTS.md) pass. Resolved turbulent settling remains open. |
 | C1 · dark matter | 9/10 | 1 | [Analytic tests and matched inputs](../benchmarks/cosmology/nonlinear-clock/FOUNDATION.md) and [distributed dark matter](../benchmarks/cosmology/treepm/distributed/README.md) are in place. With adaptive steps the 64³ history [matches GADGET-4](../benchmarks/cosmology/nonlinear-clock/MATCHED.md) in power and halo counts. The [softening histories](../benchmarks/cosmology/nonlinear-clock/softening/histories/RESULTS.md) missed one of 24 halo counts. |
 | C2 · gas plus dark matter | 14/18 | 4 | Gas work and shock heating, magnetic expansion and a matched 3D box. |
-| C3 · galaxy formation | 0/2 | 2 | Check the single-process stellar and black hole sources in resolved haloes and measure convergence. |
+| C3 · galaxy formation | 0/2 | 2 | Validate stellar sources, winds and black holes in resolved haloes and measure convergence across resolutions. |
 
 ## What changed since the 25 December snapshot?
 
 The [earlier inventory](https://github.com/arm2arm/openmhd-rs-/blob/cb8a0cadc1d5cf2c44f0b51c21d5b8f0089839a4/docs/ROADMAP.md)
-had 101 items checked. The increase of 29 comprises three in M2, one
-in M3, two in M4, two in M5, eight in M6a, nine in M6b, three in
+had 101 items checked. The increase of 31 comprises three in M2, one
+in M3, two in M4, two in M5, eight in M6a, nine in M6b, five in
 C1 and one in C2. The 128³ gas box reached
 redshift zero, but its five endpoint checks do not resolve the
 matched-box and magnetic tests.
@@ -297,7 +300,7 @@ from the isolated growing wave.
 
 ## Manuscript
 
-[Version 22](../paper/final/main.pdf) is a methods and verification draft.
+[Version 25](../paper/final/main.pdf) is a methods and verification draft.
 The [change log](../paper/final/CHANGES.md) lists its evidence. The final author and
 contribution list, BMFTR grant number and ErUM-Data-Hub reference still need confirmation
 before submission. See the [editorial review](../paper/final/REVIEW.md).
