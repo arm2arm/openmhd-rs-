@@ -2,7 +2,8 @@
 
 **30 December 2026.** A short, nonmagnetic, expanding box now exercises
 moving gas cells, dark matter, stellar births, stellar gravity, one
-gas-funded black hole and thermal feedback in a common MPI run. The
+gas-funded black hole, thermal feedback and optional paired stellar
+winds in a common MPI run. The
 [activated case](../../benchmarks/cosmology/active-k08-clocks/README.md)
 uses artificial initial conditions. It tests the coupling and rank
 ownership. Resolved galaxy formation and large-scale performance of
@@ -28,7 +29,10 @@ flowchart TD
     G --> H
     H --> I["On seeding, retain the potential minimum before new births"]
     I --> J["Threaded thermal G3 and draws, ordered births and owner transfer"]
-    J --> K["Update the stellar aperture, gas donors and sink"]
+    J --> W{"Kinetic feedback enabled?"}
+    W -->|Yes| Pairs["Match funded neighbours, kick the remaining gas and refresh copies"]
+    Pairs --> K["Update the stellar aperture, gas donors and sink"]
+    W -->|No| K
     K --> L["Refresh gravity after any mass transfer and book binding once"]
     L --> M["Publish the accepted trial and synchronized clock report"]
     M --> N["Write source histories and local births"]
@@ -49,6 +53,7 @@ failed transfers out of the accepted state.
 | Gas | Each rank advances its own Voronoi cells, exchanging boundary data. G3 cooling, stellar draws, supernova heating and enrichment run on owners. | [Thermal control](../../benchmarks/cosmology/stellar-mpi/README.md) |
 | Dark matter | The integrator uses slices of the global catalogue. TreePM redistributes work by position and uses distributed FFT slabs. Adaptive short-range pairs use the faster particle clock. | [Dark clocks and restart](../../benchmarks/cosmology/dark-blocks/README.md) |
 | Stars | Birth order gives a consecutive global ID. Star n is sent once to rank n modulo P. Existing stars can take short steps on the joint clock. | [Stellar clock test](../../benchmarks/cosmology/stars-clocks/README.md) and [joint clock](../../benchmarks/cosmology/particle-blocks/README.md) |
+| Stellar winds | A cell owner stores its energy reserve and applies its side of a matched impulse. Only the initiating owner counts an event. | [Distributed pairs](../../benchmarks/cosmology/wind-mpi/README.md) |
 | Black hole | A [distributed potential query](../../benchmarks/cosmology/seed-mpi/README.md) locates one seed. Every rank holds the same orbit. Rank zero supplies the single gravity row and counts the sink once in global sums. | [Coupled seed and drift](../../benchmarks/cosmology/live-k08-mpi/README.md) |
 | Accretion and feedback | Owners select the nearest 40 gas donors with the 41st distance defining the kernel. Once the host qualifies, the next interval uses the smaller of the Bondi and Eddington rates. | [Source controls](../../benchmarks/cosmology/k08/mpi/README.md) and [active feedback](../../benchmarks/cosmology/active-k08-clocks/README.md) |
 
@@ -58,7 +63,7 @@ rank. The default `step` uses the ordinary gravity clock.
 `step_dark_blocks` adds short dark–dark substeps. The new
 [`step_particle_blocks(end, eta, maximum_bin)`](../../crates/galaxy-sim/src/cosmic/particle_clock.rs)
 also subcycles short pairs involving stars and the sink. It requires
-thermal G3, dark matter, fixed cell count and no winds. Bin b advances
+G3, dark matter and a fixed gas catalogue. Bin b advances
 on 2ᵇ equal intervals in ln(a). Each short pair follows the faster
 partner. The component acceleration at the start sets the bins.
 The long force, interactions with gas and source transfers keep the
@@ -75,7 +80,7 @@ drop in position and velocity error on each of two clock halvings.
 
 The [MPI example](../../apps/openmhd-mpi/examples/cosmic-stars-mpi.rs)
 is a benchmark driver. The [file-based driver](../../apps/openmhd-mpi/examples/cosmic-box-mpi.rs)
-accepts the same thermal and K08 controls.
+accepts the same thermal and K08 controls, plus paired winds.
 
 ## Run and resume on a different rank count
 
@@ -122,6 +127,34 @@ those of earlier layouts, and sort by step and ID. Histories append
 independently of checkpoint publication. If rolling a job back to an
 earlier boundary, restore the matching histories too.
 
+## Paired stellar winds
+
+Append `--wind-fraction 0.25 --wind-loading 2` to **both** MPI
+commands in a new directory. Wind parameters are dimensionless.
+They split the original supernova budget before the gas model is
+calibrated. The [pair impulse](KINETIC_WINDS.md#pair-impulse)
+uses physical SI units at the synchronized endpoint. Newborn stars
+keep their pre-kick velocities. The optional K08 sink acts on the
+updated gas. The same order applies for all three gravity clocks.
+
+The [MPI implementation](../../crates/galaxy-sim/src/cosmic/stars/wind_mpi.rs)
+uses existing face-neighbour copies. An exchange of available credits
+determines which pairs can afford to launch. Each rank visits incident
+edges in the serial priority order and settles a local pair when neither
+endpoint depends on an earlier unresolved edge. Otherwise the pair
+waits. Across a rank boundary both owners must select each other in
+the same pass. The ranks exchange the decisions and retire matched
+cells before the next pass. A cell can launch at most once per source
+interval. No process needs a catalogue of all available pairs. The
+[comparison](../../benchmarks/cosmology/wind-mpi/README.md)
+measures how much data the local decisions save.
+
+The [wind budget](COSMIC_STARS.md#records-and-restart) is global on
+every rank. `wind_credits_j()` returns the unspent joules of owned
+cells in `Gas::own()` order. Only rank zero writes `winds.tsv`.
+Reserves and launches measure energy held and spent, independent
+of whether gas subsequently leaves a halo.
+
 ## Distributed checkpoint
 
 All ranks call `Universe::write_divided_checkpoint(path, dark_clock)` at
@@ -137,11 +170,19 @@ even with a single reader.
 For an explicit `GravityClock` use `write_divided_checkpoint_with_clock`
 and `from_divided_checkpoint_with_clock` with the same arguments,
 passing `GravityClock::Shared`, `GravityClock::Dark(eta, maximum_bin)`
-or `GravityClock::Particles(eta, maximum_bin)` last. Shared and
-dark-only runs retain `C3part01`. Joint particle clocks use `C3part02`,
-so the two choices remain distinct even at identical η and depth.
+or `GravityClock::Particles(eta, maximum_bin)` last. Without winds,
+shared and dark-only runs retain `C3part01` and joint particle clocks
+use `C3part02`. Wind runs use `C3part03`. This layout records the clock
+type explicitly, the two wind controls and cumulative budgets, and
+adds one binary64 reserve to each gas row. A collective check compares
+the exact sum of reserves, rounded once, with the global pending
+amount before publication and after reading. The credited energy must
+also agree with the integrated smooth stellar mass. Scaled work must
+lie within the bounds set by the start and end scale factors and the
+known work of the last step. On a one-step checkpoint it must equal
+the final debit times a² in box energy units.
 
-Both [layouts](../../crates/galaxy-sim/src/cosmic/stars/checkpoint/divided.rs)
+All [layouts](../../crates/galaxy-sim/src/cosmic/stars/checkpoint/divided.rs)
 have a 2,048-byte header with a SHA-256 digest. It stores common controls,
 clocks, budgets and the optional K08 state. Every page of at most 256
 records has a digest covering the header digest, page offset and data.
@@ -155,7 +196,7 @@ destination. The [recovery tests](../../benchmarks/cosmology/source-restart-guar
 cover bad settings, failed writes and data corruption. The design assumes
 a shared filesystem with consistent reads and rename, and live peers.
 A process failure may leave a `.part` file to inspect before retrying.
-Restarts inside a substep and distributed winds remain unsupported.
+Restarts inside a substep remain unsupported.
 
 ## Profile a run
 
@@ -212,8 +253,9 @@ refresh after mass exchange.
    file on multiple nodes, including interrupted jobs and large uneven
    writer ranges. Measure strong and weak scaling, memory, load imbalance
    and time in exchange, gravity, mesh updates, sources and I/O.
-   Distributed stellar winds
-   and cell refinement still need ownership and transfer tests.
+   Test wind pairing on clustered meshes with extended chains of
+   competing offers. Distributed cell refinement still needs rules
+   for transferring and validating the per-cell wind reserves.
 3. **Close the physical prerequisites.** Complete the [dark matter
    checks](../ROADMAP.md#c1--periodic-dark-matter-cosmology) and
    [gas and magnetic checks](../ROADMAP.md#c2--gas-and-magnetic-fields-in-an-expanding-box).

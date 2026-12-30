@@ -1,7 +1,7 @@
 # Star formation in the expanding gas box
 
 Star formation is opt-in and nonmagnetic. The file-based driver supports
-a single process or [rank-owned thermal sources](COSMIC_MPI.md), with
+a single process or [rank-owned sources](COSMIC_MPI.md), with
 a choice of gravity clocks and an optional central sink.
 Use the existing `gas` and `dark` modes for the source-free controls.
 The [G3 one-cell results](../../benchmarks/g3/one-zone/README.md) and
@@ -26,9 +26,10 @@ combines those options. The [joint particle clock](../../benchmarks/cosmology/pa
 uses `step_particle_blocks` to include all existing stars and the sink
 in short-range gravity. Births, gas transfers and feedback always occur
 at synchronized outer boundaries. The [distributed restart](COSMIC_MPI.md#distributed-checkpoint)
-resumes at a common endpoint with a different number of ranks. Distributed
-winds, sorting during evolution, splitting, merging and magnetic fields
-remain unsupported in this path.
+resumes at a common endpoint with a different number of ranks.
+[Paired winds](COSMIC_MPI.md#paired-stellar-winds) now run on cell
+owners. Sorting during evolution, splitting, merging and magnetic
+fields remain unsupported in this path.
 
 ### Threaded cooling and births
 
@@ -66,14 +67,15 @@ recommended stellar mass resolution.
 
 For MPI use [the two-command example](COSMIC_MPI.md#run-and-resume-on-a-different-rank-count).
 The divided driver can [read the cold input by byte range](../../benchmarks/cosmology/source-catalogue/README.md).
-Append `--dark-blocks ETA MAX_BIN` to thermal runs for adaptive
+Append `--dark-blocks ETA MAX_BIN` to MPI runs for adaptive
 dark–dark gravity or `--particle-blocks ETA MAX_BIN` to include pairs
 with existing stars and the optional black hole. Select at most one
 flag. Omitting both gives the shared gravity clock.
 
-For [kinetic feedback](KINETIC_WINDS.md) use one process, the ordinary
-gravity clock and both options
-`--wind-fraction 0.25 --wind-loading 2` and use a separate output directory.
+For [kinetic feedback](KINETIC_WINDS.md) add both options
+`--wind-fraction 0.25 --wind-loading 2` in a fresh directory.
+An undivided box requires a shared clock. A [divided box](COSMIC_MPI.md#paired-stellar-winds)
+also accepts either block clock.
 These example settings reserve 25% of the smooth supernova energy. G3 uses
 the reduced thermal energy for cooling, pressure and the threshold. Only
 cells with a new positive smooth source can contribute their reserve to
@@ -82,7 +84,7 @@ a pair at this step. Both neighbours continue to interact with the gas.
 To include one central black hole, append
 `--k08-bh SEED_A DARK_INDEX RADIUS_KPC_H`. See [the K08 source and
 restart rules](COSMIC_BLACK_HOLE.md) before choosing the dark tracer and
-stellar aperture. K08 can accompany serial winds or the thermal MPI mode.
+stellar aperture. K08 can accompany winds in both the serial and MPI modes.
 
 ## Source and clock
 
@@ -145,6 +147,10 @@ and after births make this a small-box implementation.
   changes above. It accumulates a² times each debit divided by MV² at the
   epoch of the kick, even if some energy was reserved at an earlier epoch.
   An event mass is independent of whether the gas ever leaves a galaxy.
+- Distributed wind runs use `C3part03` for all clocks. The writer
+  adds the local unspent joules to each gas record and the global
+  wind budgets to the header. All readers must specify the original
+  wind controls and next clock. Only rank zero writes `winds.tsv`.
 - Thermal MPI runs use `C3part02` with `--particle-blocks` and `C3part01`
   otherwise for `restart.bin` and all epoch files, including one-rank
   runs. Repeat with the same arguments and directory

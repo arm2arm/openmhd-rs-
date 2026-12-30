@@ -153,6 +153,16 @@ rounds to the reversal alone. In extreme frames subtraction of total
 kinetic energies can lose precision. Check the actual state changes and
 the work identity before accepting an event.
 
+## Expanding gas on multiple ranks
+
+The [distributed expanding box](COSMIC_MPI.md#paired-stellar-winds)
+assigns the reserve to the owner of the moving cell. Every eligible
+pair has a common priority on both owners. Mutually selected pairs
+receive opposite impulses from the same [two-cell kernel](../../crates/galaxy-sim/src/system/wind.rs)
+as the undivided model. The ordered pair rule and restart checks
+are covered by the [comparison with serial winds](../../benchmarks/cosmology/wind-mpi/README.md).
+The gas catalogue stays fixed in this path.
+
 ## Deterministic checks
 
 The [source and pair tests](../../crates/galaxy-ism/tests/wind.rs) use the

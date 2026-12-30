@@ -1637,6 +1637,13 @@ zero-field subset of steps 1 and 2. Register each extension before running.
     In a separate [cold start](../benchmarks/cosmology/source-catalogue/README.md)
     the one- and three-rank readers agreed before and after two steps
     from the original 128³ catalogue grouped to 16³ gas and 16³ dark
-    elements. No stars formed by a = 0.016. Distributed winds, refinement,
-    general individual clocks and multi-node source scaling remain open.
+    elements. No stars formed by a = 0.016.
+  - [Distributed kinetic winds](../benchmarks/cosmology/wind-mpi/README.md)
+    produced 4,092 pair launches and 8,192 births with one, two and
+    four MPI ranks and across a two-to-three rank restart. The two-step
+    16³ control uses artificially high loading. Loading 2 stored the
+    energy without launching a pair. Settling available local pairs
+    reduced four-rank wind traffic by 88.8% with the same physical
+    records. Refinement with reserves, general individual clocks,
+    physical validation and multi-node source scaling remain open.
 - [ ] Demonstrate galaxy formation in a periodic volume with haloes resolved well enough to host the modelled galaxies. Measure cosmic star-formation-rate density, stellar mass versus halo mass, and baryon accounting across resolution. A subsequent zoom-in should reproduce its target halo in the parent dark-matter volume and quantify contamination by coarse particles.

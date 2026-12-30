@@ -19,6 +19,9 @@ With the [joint particle clock](../../benchmarks/cosmology/particle-blocks/READM
 the one sink can take substeps with dark matter and existing stars.
 Pair scheduling starts on the interval after seeding. The rate limit,
 gas transfer and thermal energy deposition stay at outer boundaries.
+With [distributed stellar winds](COSMIC_MPI.md#paired-stellar-winds),
+the gas supplied to the sink already includes the accepted paired
+impulses. The sink's thermal feedback is accounted for separately.
 
 [The small seed control](../../benchmarks/cosmology/live-k08-mpi/README.md)
 exercises assembly and drift. [A larger aperture](../../benchmarks/cosmology/active-k08-clocks/README.md)

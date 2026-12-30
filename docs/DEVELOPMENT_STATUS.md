@@ -3,8 +3,8 @@
 **27 December 2026 UTC · Milestones, disc results and cosmology**
 
 **30 December update on cosmology.** The [MPI source driver](galaxy/COSMIC_MPI.md)
-now supports synchronized restart across rank counts for thermal stars
-and one black hole. A [dense box](../benchmarks/cosmology/source-driver-mpi/README.md)
+now supports synchronized restart across rank counts for stellar
+sources, paired winds and one black hole. A [dense box](../benchmarks/cosmology/source-driver-mpi/README.md)
 repeated all 8,192 stellar records. A [cold catalogue](../benchmarks/cosmology/source-catalogue/README.md)
 gave identical gas and dark records on one and three ranks through
 a = 0.016 with no stars. These results extend the single-process
@@ -14,8 +14,12 @@ The gas retains its Courant clock and sources synchronize at the outer
 boundaries. In the [MPI and Rayon study](../benchmarks/cosmology/source-profile/README.md),
 the thermal update preserved physical records through eight ranks.
 The normal gravity partition varied the source payload in four
-comparisons. The counted-work diagnostic repeated it. C3 still needs
-resolved hosts, convergence and multi-node scaling measurements.
+comparisons. The counted-work diagnostic repeated it. In a separate
+[wind comparison](../benchmarks/cosmology/wind-mpi/README.md), resolving
+local pairs before exchanging offers cut four-rank wind traffic by
+88.8%. Loading 10⁸ drove 4,092 launches in that test. Loading 2 gave
+no launches. C3 still needs resolved hosts, convergence and multi-node
+scaling measurements.
 
 OpenMHD-RS evolves a cell-centred vector potential on a moving Voronoi mesh.
 Its strongest results are for periodic ideal MHD. The [2.5D reference](M1_FINAL_OUTPUT_ARCHIVE_REVIEW.md)
@@ -514,7 +518,7 @@ solver as equal amounts of work.
 | C2 · fixed 3D gas and dark matter | [17 controls](../benchmarks/cosmology/coupled-box/RESULTS.md) and [3/3 fixed 64³ + 64³ growth tests](../benchmarks/cosmology/coupled-box/RESULTS.md#fixed-grid-growth-at-64-cells-per-axis) passed. [All three restarts](../benchmarks/cosmology/coupled-box/RESULTS.md#restart-from-a-saved-large-grid) were byte exact. The [8³ sheet](../benchmarks/cosmology/coupled-box/RESULTS.md#two-node-first-crossing) restarted on 96 ranks. [Rolling saves](../benchmarks/cosmology/coupled-box/RESULTS.md#rolling-mpi-restart) passed across 2 → 4 ranks. | Resolve the default energy error. The [face-work alternative](../benchmarks/cosmology/coupled-box/RESULTS.md#gravitational-work-and-positivity) failed four collapse runs and four additional smoothing diagnostics. |
 | C2 · gas heating during collapse | [Four 32³ plane-symmetric cases](../benchmarks/cosmology/coupled-box/RESULTS.md#spatial-comparison-at-fixed-softening) passed pressure, central heating and time refinement. Both 192-step restarts were exact. | Local entropy loss reached 15%. Both gas reconstructions lost pressure at 8³ and failed central heating at 16³. Resolve the [work and impulse mismatch](../benchmarks/cosmology/coupled-box/RESULTS.md#local-heat-loss-during-first-crossing). Keep 3D TreePM separate. |
 | C2 · adaptive 3D collapse | [Moving 3D gas and 64 live particles](../benchmarks/m4/adaptation/GRAVITY.md#measurements-at-fixed-scale-factor) passed short nonexpanding PM, kick-work and restart comparisons. The [planar pilot](../benchmarks/cosmology/planar-gas/README.md) includes expansion. | Force resolution and work through collapse, moving 64³ + 64³, gravity clocks during expansion, distributed storage and FFTs, magnetic expansion and matched 3D boxes. |
-| C3 · galaxy formation | [Single-process stellar, wind and BH controls](../benchmarks/cosmology/k08/README.md) on synthetic data. | Validate C2, add a radiation history, test resolved haloes, and check convergence of the stellar and feedback observables. |
+| C3 · galaxy formation | [Serial controls](../benchmarks/cosmology/k08/README.md) and [distributed stellar, wind and BH controls](../benchmarks/cosmology/wind-mpi/README.md) on synthetic data. | Validate C2, add a radiation history, test resolved haloes, and check convergence of the stellar and feedback observables. |
 | Isolated pair · side experiment | [Two disks and live halos](../benchmarks/galaxy/isolated-merger/README.md) with 10,000 gas cells and 10,000 halo particles each. Original centers stayed together through 10 Gyr. The strongest secondary aperture ended at 1.15% of gas. | The isolated gas disk contracted by 72% in radius over 7.70 Gyr. Stabilize the control and check resolution before interpreting central densities. Gas stays in the plane and there are no stars. |
 | G3–G5 · galaxy physics | [Cooling and interstellar-medium design](galaxy/ISM_STAR_FORMATION_SPEC.md) and [galaxy plan](GALAXY_MERGER_PLAN.md). | One-zone controls, star formation and feedback budgets, isolated galaxies, then a resolved merger. |
 | M5 · release | The [two-node wave results](M3_PARALLEL_RESULTS.md#moving-mhd-on-two-nodes) include phases, input hashes, resource use and a reproduced figure. Weak efficiency was 14.5–36.2%. | Unified release matrix, reproducible archives, scientific review and tag checks. |

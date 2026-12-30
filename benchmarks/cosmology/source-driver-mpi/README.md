@@ -19,6 +19,10 @@ within the [registered](PROTOCOL.md) 10⁻¹¹ limit.
 | [gas1](evidence/gas1.xz) | 1 | 0.0100002 | 128 | Restored gas2 and retained both birth histories |
 | wind2 | 2 | — | — | Refused winds before creating a directory |
 
+The `wind2` refusal describes the revision tested here. A later
+[distributed wind comparison](../wind-mpi/README.md) exercises the
+paired kicks and their own version of the checkpoint.
+
 The active fixture used 4,096 moving cells and 4,096 dark particles in
 a periodic 50 comoving Mpc/h cube. At a = 0.0101 the aperture contained
 6.23955 units of stellar mass against the 1.2 threshold. Each mass unit
