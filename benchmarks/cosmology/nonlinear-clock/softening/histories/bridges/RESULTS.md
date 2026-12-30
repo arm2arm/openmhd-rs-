@@ -116,3 +116,7 @@ The [original halo failure](../RESULTS.md) and [separate joint match
 at ε = 0.01](../../../MATCHED.md) stand. All 24 diagnostic REANA jobs
 verified on archived inputs. No trajectories were rerun. See the
 [registration](PROTOCOL.md) and [reproduction instructions](REPLAY.md).
+
+The [subsequent clock traces](../link-traces/RESULTS.md) follow these
+IDs at both earlier output epochs. They separate inherited differences
+in position and velocity from the response to a single clock change.
