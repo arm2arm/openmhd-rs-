@@ -54,3 +54,6 @@ steps. Neither force performance nor trajectory convergence follows.
 The [softening sensitivity](../../softening/RESULTS.md) and
 [matched-history differences](../../HISTORY.md) still limit
 [issue 66](https://github.com/arm2arm/openmhd-rs-/issues/66).
+
+The subsequent [short trajectories](trajectories/RESULTS.md) use the
+same three meshes and Gaussian length at two shared step sizes.
