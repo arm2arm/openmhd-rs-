@@ -1,0 +1,20 @@
+om26-mse-c97c77645-balance.1
+f109afdefe3a8ba5a65b1205d86eb07754eb9ac7189f0325e1c6e1b3ab3f7a43  execute.sh
+
+running 1 test
+test magnetic::carried::heat::tests::precision::periodic_rotation_has_flat_magnetic_pressure ... BALANCE 0.8 1.8753435076771594e0 1.9369964088639346e0 1.1424086558357338e0
+BALANCE 0.4 2.0588392748784354e0 2.2853248673032436e0 9.4443040008580081e-1
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 105 filtered out; finished in 0.00s
+
+--- REANA receipt ---
+Wed Dec 30 10:26:12 AM UTC 2026
+x86_64
+1
+max 100000
+4294967296
+24dc113fde084c27689083bcfe9da7897f4236c79d69b6014f1aa983df843d62  solver
+Wed Dec 30 10:26:13 AM UTC 2026
+status 0
+f4bc8596cb8c464da40995dd14fb8abab44dc536d70ca185afbc57583cb90979  progress
