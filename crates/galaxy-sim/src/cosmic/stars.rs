@@ -20,6 +20,7 @@ use mhd_parallel::peers::current;
 
 mod checkpoint;
 pub(super) mod k08;
+mod stellar_mpi;
 
 /// Explicit choices for the zero-UV, evolving-CMB profile. Box units are Mpc/h,
 /// 10^10 solar masses/h and km/s. The profile uses the ionized G3 threshold
@@ -130,10 +131,15 @@ impl SourceBudget {
 pub struct StellarSources {
     pub config: StarConfig,
     pub start_a: f64,
+    /// Here in increasing ID order. For a divided box these are only the
+    /// local stars, with ownership described by [`Universe::enable_divided_stars`].
     pub stars: Vec<Star>,
+    /// Global count on a divided box. A serial box has its full catalogue here.
+    divided_stars: Option<usize>,
     pub last: SourceBudget,
     pub total: SourceBudget,
-    /// Smooth locked mass in each cell in the last step, before random sampling.
+    /// Smooth locked mass before random sampling, in [`Gas::own`] order.
+    /// No entries for copies. The last and total budgets are global.
     pub expected_by_cell: Vec<f64>,
     pub(super) k08: Option<k08::K08>,
     wind: Option<wind::State>,
@@ -167,9 +173,24 @@ impl StellarSources {
         Some(&self.wind.as_ref()?.credits_j)
     }
 
+    /// Number of stars in the entire box, including those held by other ranks.
+    pub fn star_count(&self) -> usize {
+        self.divided_stars.unwrap_or(self.stars.len())
+    }
+
     fn new(config: StarConfig, a: f64, cells: usize) -> Result<Self, CosmicError> {
         single_process()?;
-        if !(cells > 0 && a > 0.0 && a <= 1.0) {
+        if cells == 0 {
+            return Err(CosmicError::Setup(
+                "star formation needs gas and 0 < a <= 1",
+            ));
+        }
+        Self::local(config, a, cells)
+    }
+
+    // Some ranks can own no cells, even when the box contains gas.
+    fn local(config: StarConfig, a: f64, cells: usize) -> Result<Self, CosmicError> {
+        if !(a > 0.0 && a <= 1.0) {
             return Err(CosmicError::Setup(
                 "star formation needs gas and 0 < a <= 1",
             ));
@@ -197,6 +218,7 @@ impl StellarSources {
             config,
             start_a: a,
             stars: Vec::new(),
+            divided_stars: None,
             last: SourceBudget::default(),
             total: SourceBudget::default(),
             expected_by_cell: vec![0.0; cells],
@@ -218,6 +240,11 @@ impl StellarSources {
     pub fn threshold(&self) -> f64 {
         self.closure.threshold()
     }
+}
+
+struct CellTransfers {
+    budget: SourceBudget,
+    active: Vec<(usize, f64)>,
 }
 
 impl Universe {
@@ -253,20 +280,28 @@ impl Universe {
     // Work on a private copy through the last gravity solve. Gas::restore
     // rebuilds the same periodic tessellation without changing the live mesh.
     pub(super) fn step_with_sources(&mut self, end: f64) -> Result<(), CosmicError> {
-        single_process()?;
+        if self.divided.is_some() {
+            self.check_divided_step(end)?;
+        } else {
+            single_process()?;
+        }
         if !(end > self.a && end <= 1.0) || self.steps == u64::MAX {
             return Err(CosmicError::Setup(
                 "star formation needs an advancing step through a <= 1",
             ));
         }
         let old = &self.gas;
-        let mut gas = Gas::restore(
-            old.domain,
-            old.gamma,
-            old.motion,
-            old.sites.clone(),
-            old.cells.clone(),
-        )?;
+        let mut gas = if self.divided.is_some() {
+            self.divided_trial()?
+        } else {
+            Gas::restore(
+                old.domain,
+                old.gamma,
+                old.motion,
+                old.sites.clone(),
+                old.cells.clone(),
+            )?
+        };
         (gas.floor, gas.added, gas.faint, gas.cool) = (old.floor, old.added, old.faint, old.cool);
         let mut trial = Self {
             background: self.background,
@@ -287,7 +322,7 @@ impl Universe {
             potential: self.potential,
             weighed: self.weighed,
             loads: self.loads.clone(),
-            divided: None,
+            divided: self.divided,
         };
         let end = match self.k08() {
             Some(model) => model.limit(self, end)?,
@@ -299,7 +334,10 @@ impl Universe {
         Ok(())
     }
 
-    fn form_stars(&mut self, start_a: f64, seed_site: Option<Vec3>) -> Result<(), CosmicError> {
+    // Each gas owner advances the same physical cell model. Newborn stars
+    // initially follow local cell order and are numbered across ranks below.
+    fn source_cells(&mut self, start_a: f64) -> Result<CellTransfers, CosmicError> {
+        let first = self.gas.count() + self.particles();
         let sources = self.sources.as_mut().expect("enabled stellar sources");
         let config = sources.config;
         let (mass, length, energy) = (config.mass_kg(), config.length_m(), config.joules());
@@ -324,10 +362,10 @@ impl Universe {
             seconds,
             ..SourceBudget::default()
         };
-        let first = self.gas.len() + self.dark.len();
         let mut active = Vec::new();
-        for i in 0..self.gas.len() {
-            let fail = |error| CosmicError::Source { cell: i, error };
+        for (local, i) in self.gas.own().enumerate() {
+            let name = self.gas.name(i);
+            let fail = |error| CosmicError::Source { cell: name, error };
             let mut q = self.gas.cells[i];
             let volume = self.gas.mesh.shapes[i].volume;
             let cell = Cell {
@@ -341,7 +379,7 @@ impl Universe {
             if !(0.0..=parameters.largest_metal_fraction).contains(&fraction) {
                 return Err(fail(IsmError::TracerRange(fraction)));
             }
-            let parent = CellId::new(EntityId::new(0, i as u64));
+            let parent = CellId::new(EntityId::new(0, name as u64));
             let out = sources
                 .draws
                 .advance(
@@ -355,7 +393,7 @@ impl Universe {
                 .map_err(fail)?;
             let t = out.smooth.transfers;
             let expected = out.expected / mass;
-            sources.expected_by_cell[i] = expected;
+            sources.expected_by_cell[local] = expected;
             if sources.wind.is_some() && out.expected > 0.0 {
                 active.push((i, out.expected));
             }
@@ -409,6 +447,22 @@ impl Universe {
             }
             self.gas.cells[i] = q;
         }
+        Ok(CellTransfers { budget, active })
+    }
+
+    fn form_stars(&mut self, start_a: f64, seed_site: Option<Vec3>) -> Result<(), CosmicError> {
+        let old = self.stars().len();
+        let transfers = self.source_cells(start_a);
+        let CellTransfers { mut budget, active } = if self.divided.is_some() {
+            self.share_births(old, transfers)?
+        } else {
+            transfers?
+        };
+        let sources = self.sources.as_mut().expect("enabled stellar sources");
+        let config = sources.config;
+        let (mass, length, energy) = (config.mass_kg(), config.length_m(), config.joules());
+        let a = self.a;
+        let seconds = budget.seconds;
         budget.scaled_thermal =
             a * a * (budget.supernovae + budget.heated - budget.cooled - budget.stellar_thermal);
         if let Some(reserve) = &mut sources.wind {

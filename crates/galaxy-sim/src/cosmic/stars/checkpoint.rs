@@ -273,6 +273,11 @@ impl Universe {
 
     /// Little-endian state at a common endpoint. The payload ends in SHA-256.
     pub fn stellar_checkpoint(&self) -> Result<Vec<u8>, CosmicError> {
+        if self.divided.is_some() {
+            return Err(CosmicError::Setup(
+                "stellar checkpoints require an undivided box",
+            ));
+        }
         let s = self
             .sources()
             .ok_or(CosmicError::Setup("stellar sources are disabled"))?;

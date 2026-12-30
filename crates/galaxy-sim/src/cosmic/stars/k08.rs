@@ -109,6 +109,9 @@ impl Universe {
     /// disabled preserves the source-only evolution and checkpoint format.
     pub fn enable_k08(&mut self, config: K08Config) -> Result<(), CosmicError> {
         single_process()?;
+        if self.divided.is_some() {
+            return Err(CosmicError::Setup("K08 requires an undivided box"));
+        }
         let s = self
             .sources
             .as_mut()

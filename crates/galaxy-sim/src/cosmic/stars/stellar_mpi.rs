@@ -1,0 +1,282 @@
+//! Thermal G3 on rank-owned cells. Communicate one summary per rank and
+//! send each new particle once to its permanent owner. No global cell table.
+
+use super::{CellTransfers, CosmicError, SourceBudget, Star, StarConfig, StellarSources, Universe};
+use crate::gas::Gas;
+use galaxy_types::{CellId, EntityId, ParticleId};
+use mhd_parallel::peers::{Peers, agree, alike, current, exchange_sized};
+
+const INCONSISTENT: CosmicError = CosmicError::Setup("inconsistent divided stellar source");
+const LOST: CosmicError = CosmicError::Setup("lost communication in divided stellar source");
+
+// IDs also travel as binary64 in the divided gravity solver.
+const MAX_COUNT: usize = 1 << 53;
+
+impl Universe {
+    /// Enable thermal-only G3 on an initial [`Universe::divided`] box. Call
+    /// collectively with the same configuration. Advance with [`Universe::step`].
+    /// The standard source driver, checkpoints, winds and K08 remain serial.
+    ///
+    /// Stars receive consecutive IDs after all gas and dark matter, in order
+    /// of step then global parent ID. For P ranks the nth star (from zero)
+    /// belongs to rank n % P, at local index n / P. Expected masses follow
+    /// [`Gas::own`] order, while both source budgets describe the full box.
+    pub fn enable_divided_stars(&mut self, config: StarConfig) -> Result<(), CosmicError> {
+        let peers = current().ok_or(INCONSISTENT)?;
+        let ready = self.divided.is_some()
+            && self
+                .gas
+                .part()
+                .is_some_and(|p| p.bounds().len() == peers.size() + 1)
+            && self.gas.count() > 0
+            && self.gas.domain.shear == Default::default()
+            && self.steps == 0
+            && self.sources.is_none()
+            && self.adapts().is_ok_and(|adapts| !adapts)
+            && config.wind.is_none();
+        if !agree(ready) {
+            return Err(CosmicError::Setup(
+                "divided stars need an initial unsheared fixed catalogue without winds",
+            ));
+        }
+        let mut profile = vec![self.a, config.h, config.target_mass];
+        profile.extend(config.seed.map(f64::from));
+        if !alike(&profile) {
+            return Err(INCONSISTENT);
+        }
+        let mut sources = StellarSources::local(config, self.a, self.gas.own().len())?;
+        sources.divided_stars = Some(0);
+        self.sources = Some(Box::new(sources));
+        Ok(())
+    }
+
+    pub(super) fn check_divided_step(&self, end: f64) -> Result<(), CosmicError> {
+        let peers = current().ok_or(INCONSISTENT)?;
+        let sources = self.sources().expect("enabled stellar sources");
+        let count = sources.star_count();
+        let same_partition = self.gas.part().is_some_and(|p| {
+            let r = peers.rank();
+            p.bounds().len() == peers.size() + 1
+                && p.own().len() == p.bounds()[r + 1] - p.bounds()[r]
+                && self.gas.own().len() == sources.expected_by_cell.len()
+        });
+        // Reserve room for the largest possible number of new IDs. All
+        // ranks must reject bad inputs before any begins the trial flow.
+        let ready = same_partition
+            && self.gas.domain.shear == Default::default()
+            && self.adapts().is_ok_and(|adapts| !adapts)
+            && sources.k08.is_none()
+            && sources.wind.is_none()
+            && sources.divided_stars.is_some()
+            && self
+                .particles()
+                .saturating_add(count)
+                .saturating_add(2 * self.gas.count())
+                <= MAX_COUNT;
+        let clock = [
+            self.a,
+            end,
+            f64::from_bits(self.steps),
+            sources.total.seconds,
+            count as f64,
+        ];
+        if !agree(ready) || !alike(&clock) {
+            return Err(INCONSISTENT);
+        }
+        Ok(())
+    }
+
+    pub(super) fn divided_trial(&self) -> Result<Gas, CosmicError> {
+        let old = &self.gas;
+        let own = old.own();
+        let volumes = old.mesh.shapes[own.clone()]
+            .iter()
+            .map(|s| s.volume)
+            .collect::<Vec<_>>();
+        let rows = (old.sites[own.clone()].to_vec(), old.cells[own].to_vec());
+        Ok(Gas::divided(
+            old.domain,
+            old.gamma,
+            old.motion,
+            old.count(),
+            rows,
+            &volumes,
+        )?)
+    }
+
+    pub(super) fn share_births(
+        &mut self,
+        old: usize,
+        transfers: Result<CellTransfers, CosmicError>,
+    ) -> Result<CellTransfers, CosmicError> {
+        // The rejected cells and provisional births are in the trial, never
+        // in the live universe. All ranks leave the trial together on error.
+        if !agree(transfers.is_ok()) {
+            return Err(transfers
+                .err()
+                .unwrap_or(CosmicError::Setup("another rank rejected a stellar source")));
+        }
+        let mut transfers = transfers?;
+        let peers = current().ok_or(INCONSISTENT)?;
+        let (rank, size) = (peers.rank(), peers.size());
+        let base = self.gas.count() + self.particles();
+        let s = self.sources.as_mut().expect("enabled stellar sources");
+        let prior = s.star_count();
+        let (skip, added) = transfers.budget.combine(&*peers, s.stars.len() - old)?;
+        if added > 0 {
+            let mut out = vec![Vec::new(); size];
+            for (i, p) in s.stars.drain(old..).enumerate() {
+                let n = prior + skip + i;
+                let row = &mut out[n % size];
+                row.extend([
+                    n as f64,
+                    p.parent.entity().counter() as f64,
+                    p.mass,
+                    p.metals,
+                    p.thermal,
+                ]);
+                row.extend(p.position);
+                row.extend(p.velocity);
+            }
+            let home = std::mem::take(&mut out[rank]);
+            let mut rows = exchange_sized(&*peers, out).map_err(|_| LOST)?;
+            rows[rank] = home;
+            // Each sender owns a consecutive range of global cells. Visiting
+            // senders in rank order preserves global birth order without a sort.
+            let mut valid = true;
+            for words in rows {
+                let (particles, tail) = words.as_chunks::<11>();
+                valid &= tail.is_empty();
+                for &[n, parent, mass, metals, thermal, x, y, z, u, v, w] in particles {
+                    valid &= n as usize == rank + size * s.stars.len();
+                    s.stars.push(Star {
+                        id: ParticleId::new(EntityId::new(0, (base + n as usize) as u64)),
+                        parent: CellId::new(EntityId::new(0, parent as u64)),
+                        step: self.steps,
+                        birth_a: self.a,
+                        birth_seconds: s.total.seconds + transfers.budget.seconds,
+                        mass,
+                        metals,
+                        thermal,
+                        position: [x, y, z],
+                        velocity: [u, v, w],
+                    });
+                }
+            }
+            let total = prior + added;
+            if !agree(valid && s.stars.len() == total.saturating_sub(rank).div_ceil(size)) {
+                return Err(CosmicError::Setup("inconsistent stellar transfer"));
+            }
+            s.divided_stars = Some(total);
+            // Old TreePM work estimates have no rows for new particles.
+            self.loads.clear();
+        }
+        self.gas.refresh();
+        Ok(transfers)
+    }
+}
+
+impl SourceBudget {
+    // All-gather just the count and extensive quantities, before the scaled
+    // energy and refreshed binding are computed. Duration is common to all.
+    fn combine(&mut self, peers: &dyn Peers, births: usize) -> Result<(usize, usize), CosmicError> {
+        let row = [
+            births as f64,
+            self.formed,
+            self.returned,
+            self.expected,
+            self.drawn,
+            self.new_metals,
+            self.stellar_metals,
+            self.cooled,
+            self.heated,
+            self.supernovae,
+            self.stellar_thermal,
+            self.stellar_kinetic,
+            self.stellar_momentum[0],
+            self.stellar_momentum[1],
+            self.stellar_momentum[2],
+        ];
+        let mut counts = vec![row.len(); peers.size()];
+        counts[peers.rank()] = 0;
+        let rows = peers.broadcast(row.to_vec(), &counts).map_err(|_| LOST)?;
+        let mut total = Self {
+            seconds: self.seconds,
+            ..Self::default()
+        };
+        let (mut skip, mut added) = (0, 0);
+        for (r, row) in rows.iter().enumerate() {
+            let &[
+                n,
+                formed,
+                returned,
+                expected,
+                drawn,
+                new_metals,
+                stellar_metals,
+                cooled,
+                heated,
+                supernovae,
+                stellar_thermal,
+                stellar_kinetic,
+                x,
+                y,
+                z,
+            ] = row.as_slice()
+            else {
+                return Err(LOST);
+            };
+            if r < peers.rank() {
+                skip += n as usize;
+            }
+            added += n as usize;
+            total.add(&Self {
+                formed,
+                returned,
+                expected,
+                drawn,
+                new_metals,
+                stellar_metals,
+                cooled,
+                heated,
+                supernovae,
+                stellar_thermal,
+                stellar_kinetic,
+                stellar_momentum: [x, y, z],
+                ..Self::default()
+            });
+        }
+        *self = total;
+        Ok((skip, added))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use mhd_parallel::peers::local;
+
+    #[test]
+    fn empty_owners_keep_time_and_share_the_birth_prefix() {
+        let answers = local::run(4, |rank| {
+            let peers = current().unwrap();
+            let n = [0, 3, 0, 2][rank];
+            let mut budget = SourceBudget {
+                seconds: 2.5,
+                expected: (rank + 1) as f64,
+                drawn: n as f64,
+                stellar_momentum: [n as f64, -2.0 * n as f64, 0.0],
+                ..SourceBudget::default()
+            };
+            let counts = budget.combine(&*peers, n).unwrap();
+            (counts, budget)
+        });
+        for (rank, (counts, budget)) in answers.into_iter().enumerate() {
+            assert_eq!(counts, ([0, 0, 3, 3][rank], 5));
+            assert_eq!(budget.seconds, 2.5);
+            assert_eq!(budget.expected, 10.0);
+            assert_eq!(budget.drawn, 5.0);
+            assert_eq!(budget.stellar_momentum, [5.0, -10.0, 0.0]);
+        }
+    }
+}

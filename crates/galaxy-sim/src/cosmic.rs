@@ -9,6 +9,7 @@
 //! in the comoving box.
 //!
 //! [`Universe::enable_stars`] adds the opt-in single-process G3 source.
+//! [`Universe::enable_divided_stars`] adds thermal-only G3 to a divided box.
 //! [`Universe::enable_k08`] adds one gas-funded central black hole to that box.
 //! See `docs/galaxy/COSMIC_STARS.md` for units, splitting and restart.
 
@@ -324,21 +325,27 @@ impl Universe {
         let part = gas.part().ok_or("the gas is not divided")?;
         let (cells, own) = (gas.count(), gas.own());
         let mine = range(rank, size, dark);
+        let stars = self.stars();
+        let all = cells + dark + self.sources().map_or(0, StellarSources::star_count);
         let matter = |k: usize| -> Result<ComovingParticle, String> {
             let (name, mass, position) = match k.checked_sub(own.len()) {
                 None => {
                     let cell = own.start + k;
                     (gas.name(cell), gas.cells[cell].mass, gas.home(cell))
                 }
-                Some(k) => {
+                Some(k) if k < self.dark.len() => {
                     let p = &self.dark[k];
                     (cells + mine.start + k, p.mass, p.position)
+                }
+                Some(k) => {
+                    let p = &stars[k - self.dark.len()];
+                    (p.id.entity().counter() as usize, p.mass, p.position)
                 }
             };
             let id = ParticleId::new(EntityId::new(0, name as u64));
             ComovingParticle::from_canonical_momentum(id, mass, position, [0.0; 3]).map_err(failed)
         };
-        let count = own.len() + self.dark.len();
+        let count = own.len() + self.dark.len() + stars.len();
         let matter: Result<Vec<_>, _> = (0..count).into_par_iter().map(matter).collect();
         if !peers::agree(matter.is_ok()) {
             return Err(matter.err().unwrap_or("another process failed".into()));
@@ -381,7 +388,9 @@ impl Universe {
             let owner = match name.checked_sub(cells) {
                 None => part.bounds().partition_point(|&first| first <= name) - 1,
                 // The inverse of `range`.
-                Some(k) => ((k + 1) * size - 1) / dark,
+                Some(k) if k < dark => ((k + 1) * size - 1) / dark,
+                // Round-robin by global birth order. Old stars never migrate.
+                Some(k) => (k - dark) % size,
             };
             out[owner].push(name as f64);
             out[owner].extend(force);
@@ -398,7 +407,9 @@ impl Universe {
                 let name = row[0] as usize;
                 let place = match name.checked_sub(cells) {
                     None => name.checked_sub(part.bounds()[rank]),
-                    Some(k) => k.checked_sub(mine.start).map(|k| own.len() + k),
+                    Some(k) if k < dark => mine.contains(&k).then(|| own.len() + k - mine.start),
+                    Some(k) => ((k - dark) % size == rank)
+                        .then(|| own.len() + self.dark.len() + (k - dark) / size),
                 };
                 let place = place
                     .filter(|&k| k < count)
@@ -418,7 +429,7 @@ impl Universe {
                     let rows = field.particles().zip(near);
                     [rows.fold(sum, |sum, (p, near)| sum + p.mass() * near)]
                 })?;
-                let matter = by_name(&*peers, &matter, cells + dark)?;
+                let matter = by_name(&*peers, &matter, all)?;
                 let constant = self.background.gravitational_constant();
                 let mesh = self.mesh()?;
                 let long = mesh.distributed_mesh_energy(&layout, &matter, constant)?;
