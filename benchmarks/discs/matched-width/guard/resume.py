@@ -1,6 +1,7 @@
 """Run one preflight or continuation on copies of a sealed, stopped prefix."""
 import hashlib
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -12,6 +13,19 @@ from sheet import read
 
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def visibility():
+    """Observe the launcher's inherited CPU set without changing thread settings."""
+    try:
+        count = len(os.sched_getaffinity(0))
+    except (AttributeError, OSError):
+        count = None
+    try:
+        cpus = Path("/sys/fs/cgroup/cpuset.cpus.effective").read_text().strip()
+    except OSError:
+        cpus = None
+    return dict(affinity_count=count, cpuset_effective=cpus)
 
 
 def run(stage):
@@ -39,9 +53,11 @@ def run(stage):
     args[8] = "6"
     if check_only:
         args[7] = str(before["time"])
+    observed = visibility()
     result = subprocess.run(args, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
     data = dict(args=args, rc=result.returncode, log=result.stdout, binary=before["binary"], before=before,
-                parent=digest(Path("parent")), input_history=digest(table), history=new_table.read_text())
+                parent=digest(Path("parent")), input_history=digest(table), history=new_table.read_text(),
+                visibility=observed)
     if data["rc"] != 0:
         print(json.dumps(data, sort_keys=True))
         raise ValueError("native command failed")
