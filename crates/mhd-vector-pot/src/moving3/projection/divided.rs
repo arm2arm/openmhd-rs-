@@ -15,7 +15,24 @@ type Entries = Vec<(usize, Vec3)>;
 /// A held row, or the copy of a foreign one.
 pub(super) type RowView<'a> = Cow<'a, [(usize, Vec3)]>;
 
+/// Indices relative to a block, sorted within each dependency class.
+pub(super) struct Rows {
+    pub(super) interior: Vec<usize>,
+    pub(super) boundary: Vec<usize>,
+}
+
 impl ScreenedCurl {
+    /// Classify each row separately, including structural zero weights.
+    /// Two rows in the same plane can depend on different peers.
+    pub(super) fn row_plan(&self, block: Range<usize>, own: &Range<usize>) -> Rows {
+        let (interior, boundary) = (0..block.len()).partition(|&k| {
+            self.rows[block.start + k]
+                .iter()
+                .all(|(j, _)| own.contains(j))
+        });
+        Rows { interior, boundary }
+    }
+
     /// The part of one process. `mine` holds the area-weighted rows of the
     /// cells in `own`, or `None` after an error. If one process had an error,
     /// every process gets `None`.

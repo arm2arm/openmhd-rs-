@@ -67,13 +67,8 @@ impl ScreenedCurl {
 
         // A plan lives for both solves and all their products, never across
         // changes of operator, generation, trial, partition or restart.
-        let share = Share::new(self, peers.as_deref(), Schedule::Owned)
-            .ok_or("cannot build owner projection")?;
-        let team = Team {
-            screen: self,
-            share: Arc::new(share),
-            peers,
-        };
+        let team =
+            Team::with_schedule(self, Schedule::Owned).ok_or("cannot build owner projection")?;
         peers::timed(team.peers.as_deref(), "solve", || {
             team.parts(defect, interval, earlier.map(|old| (old, 0..defect.len())))
         })
