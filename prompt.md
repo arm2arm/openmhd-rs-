@@ -4964,6 +4964,10 @@ This approved merging PR #514 into the branch for #513, keeping both prompt hist
 
 > Your decision, still open: can I close the item on matched 3D cosmological initial conditions, with its one missed halo count on record? I recommend yes. Yes
 
+**17:31 UTC · Orca coordinator (owner request relayed)**
+
+> The owner now asks to publish the 4K Orszag–Tang movie on GitHub and embed it on the blog.
+
 **18:15 UTC · Claude in Orca (user)**
 
 > this agent should merge his work and stop working on goal , remove from this agent goals
