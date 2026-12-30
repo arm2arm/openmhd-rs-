@@ -294,9 +294,17 @@ fn sampled_stages_retry_and_restart_on_new_planes() {
         let first = full.advance().unwrap().unwrap();
         let mut saved = Vec::new();
         let mut restart = None;
-        for size in [1, 2] {
+        // Nine ranks on eight planes exercise the actual idle solve and
+        // all stage collectives. The three-rank idle face case is separate.
+        for size in [1, 2, 9] {
             let results = peers::local::run_divided(size, |rank| -> Result<_> {
                 let mut local = OwnedWave3::start(&control, clock, 3, 7)?;
+                if size == 9 {
+                    assert_eq!(local.rows().is_empty(), rank == 0);
+                    assert_eq!(local.accepted.earlier.is_some(), reuse);
+                    let trial = if rank == 0 { 8 } else { 9 };
+                    assert!(local.advance(trial, |_, _| Ok(())).is_err());
+                }
                 if size == 2 {
                     let before = state_bits(local.cells());
                     let rejected = local.advance(8, |_, _| {
@@ -309,6 +317,14 @@ fn sampled_stages_retry_and_restart_on_new_planes() {
                     assert!(rejected.is_err());
                     assert_eq!(before, state_bits(local.cells()));
                     assert_eq!(local.generation(), 7);
+                    assert_eq!(local.accepted.earlier.is_some(), reuse);
+                    assert!(
+                        local
+                            .accepted
+                            .earlier
+                            .as_ref()
+                            .is_none_or(|h| h.0.is_empty())
+                    );
                     assert!(local.advance(8, |_, _| Ok(())).is_err());
                 }
                 let step = local.advance(9, |_, _| Ok(()))?.unwrap();
