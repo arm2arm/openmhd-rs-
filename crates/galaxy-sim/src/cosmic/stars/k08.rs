@@ -233,7 +233,15 @@ impl K08 {
                 "serial K08 needs at least 41 undivided cells",
             ));
         }
-        self.update(
+        if !stars.iter().all(|s| {
+            s.mass.is_finite() && s.mass >= 0.0 && s.position.iter().all(|v| v.is_finite())
+        }) {
+            return Err(CosmicError::BlackHole("invalid stellar aperture input"));
+        }
+        // The kernel stages its gas donors. Stage the sink too, so a failed
+        // seed or transfer cannot change the direct caller's orbit or budget.
+        let mut next = self.clone();
+        let changed = next.update(
             Source {
                 gas,
                 stars,
@@ -243,7 +251,9 @@ impl K08 {
             a,
             seconds,
             seed_site,
-        )
+        )?;
+        *self = next;
+        Ok(changed)
     }
 
     fn update(
@@ -275,10 +285,9 @@ impl K08 {
             .iter()
             .filter(|s| norm(gas.domain.nearest_image(sub(s.position, hole.position))) <= r)
             .map(|s| s.mass);
-        let host = match peers {
-            Some(p) => divided::host_mass(p, masses)?,
-            None => masses.sum(),
-        };
+        // A single final rounding keeps the activation decision independent
+        // of both the ownership layout and the order of local star births.
+        let host = divided::host_mass(peers, masses)?;
         self.sample.host_stars = host;
         let active = hole.active_since.is_some();
         if hole.mass < Self::SEED_MASS || active {
@@ -787,6 +796,78 @@ mod tests {
                 for (i, q) in gas.cells.iter().enumerate() {
                     assert_eq!(*q, serial.cells[gas.name(i)]);
                 }
+            }
+        }
+    }
+
+    #[test]
+    fn rejected_serial_seed_preserves_the_sink_and_can_retry() {
+        let mut model = K08::new(active(0.).config);
+        let mut gas = uniform(1000., 0.);
+        let good = gas.cells.clone();
+        for cell in &mut gas.cells {
+            cell.energy = -1.;
+        }
+        let rejected = gas.cells.clone();
+        let before = model.clone();
+        let error = model
+            .advance(&mut gas, &[], UNITS, A, 1e10, Some(X))
+            .unwrap_err();
+        assert_eq!(error, CosmicError::BlackHole("invalid gas kernel"));
+        assert_eq!(gas.cells, rejected);
+        assert_eq!(model, before);
+        gas.cells = good;
+        assert!(
+            model
+                .advance(&mut gas, &[], UNITS, A, 1e10, Some(X))
+                .unwrap()
+        );
+        assert_eq!(model.hole.unwrap().mass, K08::SEED_MASS);
+    }
+
+    #[test]
+    fn host_rounding_activates_at_the_same_boundary_on_every_layout() {
+        use mhd_parallel::peers::local;
+        let config = active(0.).config;
+        let tiny = f64::EPSILON / 4.;
+        let masses = [K08::HOST_MASS.next_down(), tiny, tiny, tiny];
+        assert!(masses.iter().sum::<f64>() < K08::HOST_MASS);
+        let stars: Vec<_> = masses
+            .into_iter()
+            .enumerate()
+            .map(|(i, mass)| Star {
+                position: X,
+                velocity: [0.; 3],
+                mass,
+                metals: 0.,
+                thermal: 0.,
+                birth_a: A,
+                birth_seconds: 1.,
+                step: 1,
+                id: ParticleId::new(EntityId::new(0, 128 + i as u64)),
+                parent: CellId::new(EntityId::new(0, i as u64)),
+            })
+            .collect();
+        let initial = uniform(1000., 0.);
+        let mut gas = uniform(1000., 0.);
+        let mut serial = K08::new(config);
+        serial
+            .advance(&mut gas, &stars, UNITS, A, 1e10, Some(X))
+            .unwrap();
+        assert_eq!(serial.sample.host_stars, K08::HOST_MASS);
+        assert_eq!(serial.hole.unwrap().active_since, Some(A));
+        assert_eq!(serial.last.heat, 0.);
+        for size in [1, 3, 5] {
+            for sink in local::run(size, |rank| {
+                let mut gas = initial.divide().unwrap();
+                let mut model = K08::new(config);
+                let local_stars: Vec<_> = stars.iter().copied().skip(rank).step_by(size).collect();
+                model
+                    .advance_divided(&mut gas, &local_stars, UNITS, A, 1e10, Some(X))
+                    .unwrap();
+                model
+            }) {
+                assert_eq!(sink, serial);
             }
         }
     }

@@ -119,7 +119,7 @@ const DIGITS: usize = 68;
 const MASK: i64 = 0xffff_ffff;
 
 pub(super) fn host_mass(
-    p: &dyn Peers,
+    p: Option<&dyn Peers>,
     masses: impl Iterator<Item = f64>,
 ) -> Result<f64, CosmicError> {
     // Rust sums an empty f64 iterator to -0. Only an explicit +0 can
@@ -142,7 +142,9 @@ pub(super) fn host_mass(
             carry >>= 32;
         }
     }
-    p.sum(&mut words).map_err(|_| LOST)?;
+    if let Some(peers) = p {
+        peers.sum(&mut words).map_err(|_| LOST)?;
+    }
     let digits = &mut words[..DIGITS];
     for i in 1..DIGITS {
         digits[i] += digits[i - 1] >> 32;
@@ -307,8 +309,12 @@ fn exact_host_mass_rounds_once_under_repartition() {
     for size in [1, 2, 3, 5] {
         let answers = local::run(size, |rank| {
             let peers = peers::current().unwrap();
-            let mass =
-                |parts: &[f64]| host_mass(&*peers, parts.iter().copied().skip(rank).step_by(size));
+            let mass = |parts: &[f64]| {
+                host_mass(
+                    Some(&*peers),
+                    parts.iter().copied().skip(rank).step_by(size),
+                )
+            };
             [
                 mass(&[]),
                 mass(&[-0.0, -0.0]),
