@@ -23,9 +23,10 @@ fn bytes(s: &System) -> (Vec<u8>, Vec<u8>) {
 }
 
 /// Step the original without observation. Discard the trial after checking it.
-fn checkpoint(s: &mut System, target: f64, end: f64, probe: Probe) {
-    assert!(s.time <= target);
-    let mut previous = s.time;
+fn checkpoint(s: &mut System, target: f64, end: f64, probe: Probe, mut previous: f64) -> f64 {
+    // The last ordinary interval of the preceding trial can already have
+    // crossed this target. Its endpoint is then the requested checkpoint.
+    assert!(previous < target && previous <= s.time);
     while s.time < target {
         previous = s.time;
         s.step(end).unwrap();
@@ -43,6 +44,7 @@ fn checkpoint(s: &mut System, target: f64, end: f64, probe: Probe) {
     trial.carried = Some(Carried::from_bytes(&field, &gas).unwrap());
     assert!(bytes(&trial) == (gas, field));
     let retries = s.ledger.repeated;
+    let start = s.time;
     s.step(end).unwrap();
     replay(probe, || {
         trial.step(end).unwrap();
@@ -63,19 +65,20 @@ fn checkpoint(s: &mut System, target: f64, end: f64, probe: Probe) {
         Sha256::digest(tg),
         Sha256::digest(tf)
     );
+    start
 }
 
 #[test]
 fn the_passive_tracer_preserves_a_heated_restart() {
-    checkpoint(
-        &mut smooth(8),
-        0.02,
-        0.1,
-        Probe {
-            skip: false,
-            shock: None,
-        },
-    );
+    let mut s = smooth(8);
+    let probe = Probe {
+        skip: false,
+        shock: None,
+    };
+    let previous = checkpoint(&mut s, 0.02, 0.2, probe, 0.);
+    let crossed = s.time;
+    let target = 0.5 * (previous + crossed);
+    assert_eq!(checkpoint(&mut s, target, 0.2, probe, previous), crossed);
 }
 
 #[test]
@@ -108,8 +111,9 @@ fn trial() {
     assert_eq!(start.failed, 0);
     let e0 = initial.energy + initial.tracers[OWED] + start.energy;
     println!("CASE {case} {branch} {:.16e} {e0:.16e}", initial.mass);
+    let mut previous = 0.;
     for target in targets {
-        checkpoint(&mut s, target, end, Probe { skip, shock });
+        previous = checkpoint(&mut s, target, end, Probe { skip, shock }, previous);
         let field = s.carried.as_ref().unwrap();
         let summary = field.summary(&s.gas, middle);
         let now = s.gas.total();
