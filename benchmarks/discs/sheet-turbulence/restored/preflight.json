@@ -1,0 +1,168 @@
+[
+  {
+    "meta": {
+      "args": [
+        "python3",
+        "-B",
+        "run.py",
+        "pre",
+        "2-20-512-1"
+      ],
+      "command_sha256": "27e02466601f885f32df4f4212976b60882f5f1cf292da34851b9532a9d98ff0",
+      "cpu": 16,
+      "end": "Wed Dec 30 01:12:04 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "checkpoints.py": "ae806befb84bdec53198b8371285929b27eda0068f0d86a7e6ada31e71a884e4",
+        "run.py": "026f93358f878885c900b9d6d765a070476acdfca739d38db18c663e8b9f0daf",
+        "sheet.py": "f0017dd9b019fd172ad9614d956d7f5eb992315fa98b034e5ede24b186a84032",
+        "solver": "9c4b3557854ab098dce2739bd3a9dbb3b8ed05b0f1f97ae308402f7399218eba"
+      },
+      "memory": "16Gi",
+      "name": "sh30restore1-pre-2-20-512-1.1",
+      "output_sha256": "523dd27bb7f4d033b675381cc0ecbac14e0a12b7c524ccee06ac1afc6f396fe5",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "17179869184"
+      ],
+      "start": "Wed Dec 30 01:11:49 AM UTC 2026",
+      "threads": 16
+    },
+    "run": {
+      "args": [
+        "timeout",
+        "900",
+        "./solver",
+        "2",
+        "20",
+        "512",
+        "1",
+        "0.25",
+        "0.2",
+        "16",
+        "run"
+      ],
+      "binary": "9c4b3557854ab098dce2739bd3a9dbb3b8ed05b0f1f97ae308402f7399218eba",
+      "case": "2-20-512-1",
+      "checkpoint": {
+        "binary": "9c4b3557854ab098dce2739bd3a9dbb3b8ed05b0f1f97ae308402f7399218eba",
+        "halved": 2,
+        "held": 0,
+        "next_step": 0.003592436982356729,
+        "sha256": "ef19fe6535b0896dc11f616bed97f4635ccac1a5b3e5290b834d88cd4f6ccbc6",
+        "steps": 64,
+        "time": 0.25,
+        "trailer": "4000000000000000020000000000000082eb44ebe26d6d3f0000000000000000"
+      },
+      "cpus": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "history": "t\tsteps\thalved\tpressure\tq\treynolds\tgravity\tviscous\tmaxwell\tkinetic\tmagnetic\tpotential\tcooled\tohmic\trho_min\trho_max\tp_min\topen\tdivergence\tseconds\n0\t0\t0\t5.000000000e-1\t1.591549431e0\t1.033568577e-3\t-0.000000000e0\t1.500000000e-3\t0.000000000e0\t2.500000000e-1\t0.000000000e0\t0.000000000e0\t0.000000000e0\t0.000000000e0\t1.000000000e0\t1.000000000e0\t5.000000000e-1\t0.000000000e0\t0.000000000e0\t2.4\n0.25\t64\t2\t5.406401940e-1\t1.582869512e0\t8.041932209e-2\t2.539214720e-3\t1.637982310e-3\t0.000000000e0\t2.465131422e-1\t0.000000000e0\t-1.964332146e-2\t1.283282554e-10\t0.000000000e0\t4.210054644e-1\t3.340782800e0\t9.225731513e-2\t1.818989404e-14\t0.000000000e0\t14.8\n",
+      "history_sha256": "d1bb71eef5665f067f58f206719827d6a36fa966d1f48b3274d3ee6eb34410dc",
+      "log": "COMPLETE t = 0.25 in 64 steps, 2 trials halved, 15 s\n",
+      "maps": {},
+      "rc": 0,
+      "stage": "pre"
+    }
+  },
+  {
+    "meta": {
+      "args": [
+        "python3",
+        "-B",
+        "run.py",
+        "pre",
+        "53-20-512-1"
+      ],
+      "command_sha256": "7dbe885bd785d85b905a6f1f5c9200fef7babd99be1ef63ffada5c8a114f8773",
+      "cpu": 16,
+      "end": "Wed Dec 30 01:12:06 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "checkpoints.py": "ae806befb84bdec53198b8371285929b27eda0068f0d86a7e6ada31e71a884e4",
+        "run.py": "026f93358f878885c900b9d6d765a070476acdfca739d38db18c663e8b9f0daf",
+        "sheet.py": "f0017dd9b019fd172ad9614d956d7f5eb992315fa98b034e5ede24b186a84032",
+        "solver": "9c4b3557854ab098dce2739bd3a9dbb3b8ed05b0f1f97ae308402f7399218eba"
+      },
+      "memory": "16Gi",
+      "name": "sh30restore1-pre-53-20-512-1.1",
+      "output_sha256": "11d2a97dea2e3a2bfadd3f9b8ba3cfb2c3f125c173029e84ce3343859c7d4c52",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "17179869184"
+      ],
+      "start": "Wed Dec 30 01:11:51 AM UTC 2026",
+      "threads": 16
+    },
+    "run": {
+      "args": [
+        "timeout",
+        "900",
+        "./solver",
+        "5/3",
+        "20",
+        "512",
+        "1",
+        "0.25",
+        "0.2",
+        "16",
+        "run"
+      ],
+      "binary": "9c4b3557854ab098dce2739bd3a9dbb3b8ed05b0f1f97ae308402f7399218eba",
+      "case": "53-20-512-1",
+      "checkpoint": {
+        "binary": "9c4b3557854ab098dce2739bd3a9dbb3b8ed05b0f1f97ae308402f7399218eba",
+        "halved": 2,
+        "held": 0,
+        "next_step": 0.0042356605584853305,
+        "sha256": "4e9048ed4ebac430f5c34256e806dd95e5d915368a37822dda1f7b96a56d2574",
+        "steps": 60,
+        "time": 0.25,
+        "trailer": "3c00000000000000020000000000000071de35796959713f0000000000000000"
+      },
+      "cpus": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "history": "t\tsteps\thalved\tpressure\tq\treynolds\tgravity\tviscous\tmaxwell\tkinetic\tmagnetic\tpotential\tcooled\tohmic\trho_min\trho_max\tp_min\topen\tdivergence\tseconds\n0\t0\t0\t6.000000000e-1\t1.591549431e0\t1.033568577e-3\t-0.000000000e0\t1.500000000e-3\t0.000000000e0\t2.500000000e-1\t0.000000000e0\t0.000000000e0\t0.000000000e0\t0.000000000e0\t1.000000000e0\t1.000000000e0\t6.000000000e-1\t0.000000000e0\t0.000000000e0\t2.4\n0.25\t60\t2\t6.266974983e-1\t1.581555829e0\t8.075388270e-2\t2.554480774e-3\t1.640215504e-3\t0.000000000e0\t2.471981462e-1\t0.000000000e0\t-1.970887334e-2\t2.282958980e-10\t0.000000000e0\t4.221822447e-1\t3.563692074e0\t1.451109759e-1\t2.664535259e-17\t0.000000000e0\t14.2\n",
+      "history_sha256": "b5fefbe59ec853ee9503f9d9d4de4cec56a19f83ef10014571a981d37bcaaaaf",
+      "log": "COMPLETE t = 0.25 in 60 steps, 2 trials halved, 14 s\n",
+      "maps": {},
+      "rc": 0,
+      "stage": "pre"
+    }
+  }
+]
