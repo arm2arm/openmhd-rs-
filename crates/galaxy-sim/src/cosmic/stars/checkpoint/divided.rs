@@ -254,6 +254,18 @@ impl State {
             let close = |x: f64, y: f64| {
                 x.is_finite() && y.is_finite() && (x - y).abs() <= 1e-10 * x.abs().max(y.abs())
             };
+            let model_credit = w
+                .model
+                .credit(
+                    StellarSources::original(),
+                    sources.total.expected * settings.config.mass_kg(),
+                )
+                .map_err(|_| BAD)?;
+            // Each debit enters the work at its own epoch. The last
+            // debit has the known weight a². Earlier debits lie between
+            // start² and a², so their sum has the same bounds.
+            let maximum = a * a * spent / settings.config.joules();
+            let minimum = last + (start / a).powi(2) * (maximum - last);
             if !(earned >= 0.
                 && pending >= 0.
                 && spent >= 0.
@@ -265,7 +277,13 @@ impl State {
                 && (events == 0) == (spent == 0.)
                 && (events == 0) == (total == 0.)
                 && (steps > 0 || earned == 0.)
-                && close(earned, spent + pending))
+                && close(earned, spent + pending)
+                && close(earned, model_credit)
+                && maximum.is_finite()
+                && (total >= minimum || close(total, minimum))
+                && (total <= maximum || close(total, maximum))
+                && (steps != 1 || (last == total && close(total, maximum)))
+                && (events != 1 || last == 0. || last == total))
             {
                 return Err(BAD);
             }
