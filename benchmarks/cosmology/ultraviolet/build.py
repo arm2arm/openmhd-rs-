@@ -87,8 +87,8 @@ def main(checksum, tmp):
         files["tests"] = binary
         names = sp.check_output([str(binary), "--list", "--format", "terse"],
                                 cwd=root, env=env, text=True)
-        record["tests"] = sorted(row[:-6] for row in names.splitlines() if row.endswith(": test"))
-        need(len(record["tests"]) == 5, "incomplete UV suite")
+        record["methods"] = sorted(row[:-6] for row in names.splitlines() if row.endswith(": test"))
+        need(len(record["methods"]) == 5, "incomplete UV suite")
     for key, path in files.items():
         data = path.read_bytes()
         encoded = gzip.compress(data, compresslevel=3, mtime=0)

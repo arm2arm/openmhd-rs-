@@ -7,6 +7,13 @@ import shutil
 
 HERE = Path(__file__).resolve().parent
 PART = 2_500_000
+METHODS = [
+    "bounded_clock_visits_every_knot",
+    "knots_midpoints_and_pre_history",
+    "malformed_inputs_are_rejected",
+    "onset_stops_particle_clock_before_heat",
+    "thermal_response_and_serial_restart",
+]
 NEGATIVE = ("rank", "missing", "changed", "receipt")
 VOLUMES = ("transfer", "zero", "public", "fine", "prefix", "resume")
 PARENT = "ad00da80139ff88a8ec16dd4b2630e0c45b5b96e21e17953e176166f99f173f8"
@@ -20,7 +27,7 @@ def stage(root, case, parent=None, method=None):
     build = json.loads((base/"out/build.json").read_bytes())
     assert build["plan"] == sha256((base/"build-input.json").read_bytes()).hexdigest()
     assert build["status"] == "finished" and not any(c["status"] for c in build["commands"])
-    assert mpi or method in build["tests"]
+    assert mpi or (method in METHODS and build.get("methods", METHODS) == METHODS)
     binary = "solver" if mpi else "tests"
     ranks = (16 if case == "resume" else 8) if large else (2 if mpi else 1)
     memory = "24Gi" if large else "4Gi"
@@ -88,8 +95,8 @@ if __name__ == "__main__":
     args = cli.parse_args()
     base = args.build_folder
     if args.group == "units":
-        for i, method in enumerate(json.loads((base/"root/out/build.json").read_bytes())["tests"]):
-            stage(base, "unit"+str(i), method=method)
+        for i, method in enumerate(METHODS):
+            stage(base, "unit-"+str(i), method=method)
     elif args.group == "negative":
         for name in NEGATIVE:
             stage(base, name)
