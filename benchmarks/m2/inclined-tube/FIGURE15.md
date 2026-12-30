@@ -129,3 +129,10 @@ exceeded the published 0.001117. The [separate N = 16 diagnostic](magnetic-trace
 used the known tube direction to isolate which part of that jump
 contributes most to the axial excess. Neither experiment establishes
 general agreement with Figure 15.
+
+The [frozen induction targets](recovery/README.md) isolate the
+N = 16 axial change during curl recovery. Two jump rules inferred
+directions from the field alone. Each reduced the energy and axial
+discrepancies against Drift and reached the printed axial stroke.
+Energy retention of 97.4223% exceeded the printed 96.7453%. The
+mean vector error against the translated seed rose by a factor of 3.2.
