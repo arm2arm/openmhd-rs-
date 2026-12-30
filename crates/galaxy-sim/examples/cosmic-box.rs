@@ -399,19 +399,21 @@ fn save_native(universe: &Universe, path: &Path, clock: GravityClock) -> Result<
     let (cells, particles) = (gas.count(), universe.particles());
     in_step(if writes() {
         (|| {
-        let file = File::create(&part)?;
-        file.set_len(8 * (HEAD + CELL * cells + PARTICLE * particles) as u64)?;
-        let head = [
-            universe.a,
-            universe.steps as f64,
-            universe.repeated as f64,
-            released,
-            cells as f64,
-            particles as f64,
-        ];
-        write_at(&file, 0, head.into_iter())
+            let file = File::create(&part)?;
+            file.set_len(8 * (HEAD + CELL * cells + PARTICLE * particles) as u64)?;
+            let head = [
+                universe.a,
+                universe.steps as f64,
+                universe.repeated as f64,
+                released,
+                cells as f64,
+                particles as f64,
+            ];
+            write_at(&file, 0, head.into_iter())
         })()
-    }else{Ok(())})?;
+    } else {
+        Ok(())
+    })?;
     // No process opens the file before it exists, or moves it before all have written.
     let written = (|| {
         let file = OpenOptions::new().write(true).open(&part)?;
@@ -440,8 +442,15 @@ fn save_native(universe: &Universe, path: &Path, clock: GravityClock) -> Result<
         file.sync_all()
     })();
     in_step(written)?;
-    in_step(if writes(){fs::rename(part,path)}else{Ok(())})?;
-    if let Some(field) = universe.carried().filter(|_| universe.field_ids().is_none()) {
+    in_step(if writes() {
+        fs::rename(part, path)
+    } else {
+        Ok(())
+    })?;
+    if let Some(field) = universe
+        .carried()
+        .filter(|_| universe.field_ids().is_none())
+    {
         fs::write(magnetic(path), field.to_bytes(&fs::read(path)?))?;
     }
     in_step(Ok(()))
@@ -475,17 +484,22 @@ impl Seen {
         let sum = field.summary(gas, [0.0; 3]);
         let (b, _) = field.field(gas);
         let size = |b: &Vec3| b.iter().map(|x| x * x).sum::<f64>().sqrt();
-        let accumulate = |mut sums: [f64;2]| {
+        let accumulate = |mut sums: [f64; 2]| {
             for i in gas.own() {
-                sums[0]+=gas.cells[i].mass*size(&b[i]);
-                sums[1]+=gas.cells[i].mass;
+                sums[0] += gas.cells[i].mass * size(&b[i]);
+                sums[1] += gas.cells[i].mass;
             }
             sums
         };
-        let [weighted,mass] = if gas.part().is_some() {
-            peers::ordered(&*peers::current().expect("divided box"),[0.;2],accumulate).expect("lost field sums")
+        let [weighted, mass] = if gas.part().is_some() {
+            peers::ordered(
+                &*peers::current().expect("divided box"),
+                [0.; 2],
+                accumulate,
+            )
+            .expect("lost field sums")
         } else {
-            accumulate([0.;2])
+            accumulate([0.; 2])
         };
         let heat = field.heat.as_ref();
         let volume = BOX.volume();
@@ -513,17 +527,19 @@ impl Seen {
         };
         let unit = 1.0 / (gauss() * universe.a.sqrt());
         let (b, _) = field.field(&universe.gas);
-        let path=folder.join(format!("b-{:.4}.bin", universe.a));
-        let gas=&universe.gas;
+        let path = folder.join(format!("b-{:.4}.bin", universe.a));
+        let gas = &universe.gas;
         in_step(if writes() {
-            File::create(&path).and_then(|file|file.set_len(24 * gas.count() as u64))
-        }else{ Ok(()) })?;
-        let own=gas.own();
-        let first=own.clone().next().map_or(0,|i|gas.name(i));
-        in_step((||{
-            let file=OpenOptions::new().write(true).open(&path)?;
-            let numbers=b[own].iter().flat_map(|b|scale(unit,*b));
-            write_at(&file,3*first,numbers)?;
+            File::create(&path).and_then(|file| file.set_len(24 * gas.count() as u64))
+        } else {
+            Ok(())
+        })?;
+        let own = gas.own();
+        let first = own.clone().next().map_or(0, |i| gas.name(i));
+        in_step((|| {
+            let file = OpenOptions::new().write(true).open(&path)?;
+            let numbers = b[own].iter().flat_map(|b| scale(unit, *b));
+            write_at(&file, 3 * first, numbers)?;
             file.sync_all()
         })())
     }
@@ -1012,7 +1028,7 @@ pub fn run(args: &[String]) -> Result<()> {
     let mut k08 = None;
     let mut gravity = GravityClock::Shared;
     let mut seed = None;
-    let mpi_field=kind=="gas-magnetic-mpi";
+    let mpi_field = kind == "gas-magnetic-mpi";
     let stars = match (kind, extra) {
         ("gas-magnetic" | "gas-magnetic-mpi", [value, flags @ ..]) => {
             if mpi_field && (peers::current().is_none() || !flags.is_empty()) {
@@ -1259,19 +1275,19 @@ pub fn run(args: &[String]) -> Result<()> {
         }
     } else {
         let (head, gas, dark) = if resumed {
-            let (head,mut gas,dark)=load(&restart,motion(kind))?;
+            let (head, mut gas, dark) = load(&restart, motion(kind))?;
             if mpi_field && gas.part().is_none() {
-                gas=gas.divide()?;
+                gas = gas.divide()?;
             }
-            if mpi_field && (gas.count()!=side.pow(3) || head[5]!=side.pow(3) as f64) {
+            if mpi_field && (gas.count() != side.pow(3) || head[5] != side.pow(3) as f64) {
                 return Err("different magnetic catalogue size".into());
             }
-            (head,gas,dark)
+            (head, gas, dark)
         } else if mpi_field {
-            let (mut gas,dark)=start(kind,Path::new(input),group,true)?;
-            gas.motion=motion(kind);
-            let count=gas.count() as f64;
-            ([FIRST,0.,0.,0.,count,count],gas,dark)
+            let (mut gas, dark) = start(kind, Path::new(input), group, true)?;
+            gas.motion = motion(kind);
+            let count = gas.count() as f64;
+            ([FIRST, 0., 0., 0., count, count], gas, dark)
         } else {
             let (gas, dark) = start(kind, Path::new(input), group, false)?;
             let head = [FIRST, 0.0, 0.0, 0.0, gas.len() as f64, dark.len() as f64];
@@ -1295,15 +1311,19 @@ pub fn run(args: &[String]) -> Result<()> {
         }
         if let Some(seed) = seed {
             if mpi_field && resumed {
-                run.read_divided_field(&restart,seed)?;
+                run.read_divided_field(&restart, seed)?;
             } else {
-            let field = if resumed {
-                Carried::from_bytes(&fs::read(magnetic(&restart))?, &fs::read(&restart)?)?
-            } else {
-                let mean = [0.0, 0.0, FIRST.sqrt() * seed * gauss()];
-                Carried::uniform(&run.gas, mean)?.damped(&run.gas)?
-            };
-            if mpi_field {run.carry_divided(field)?;} else {run.carry(field)?;}
+                let field = if resumed {
+                    Carried::from_bytes(&fs::read(magnetic(&restart))?, &fs::read(&restart)?)?
+                } else {
+                    let mean = [0.0, 0.0, FIRST.sqrt() * seed * gauss()];
+                    Carried::uniform(&run.gas, mean)?.damped(&run.gas)?
+                };
+                if mpi_field {
+                    run.carry_divided(field)?;
+                } else {
+                    run.carry(field)?;
+                }
             }
         }
         run
@@ -1390,10 +1410,10 @@ pub fn run(args: &[String]) -> Result<()> {
             folder.join(format!("a-{a:.4}.bin"))
         }
     };
-    let checkpoint = |run:&Universe,path:&Path,labels:&mut Option<DarkIds>| -> Result<()> {
-        save(run,path,gravity,labels)?;
+    let checkpoint = |run: &Universe, path: &Path, labels: &mut Option<DarkIds>| -> Result<()> {
+        save(run, path, gravity, labels)?;
         if mpi_field {
-            run.write_divided_field(path,seed.expect("magnetic seed"))?;
+            run.write_divided_field(path, seed.expect("magnetic seed"))?;
         }
         Ok(())
     };
@@ -1412,6 +1432,9 @@ pub fn run(args: &[String]) -> Result<()> {
             let next = stops.partition_point(|&a| a <= universe.a);
             let boundary = stops.get(next).copied().unwrap_or(epoch).min(epoch);
             match gravity {
+                GravityClock::Shared if mpi_field => {
+                    peers::profile::phase("magnetic step", || universe.step(boundary))?
+                }
                 GravityClock::Shared => universe.step(boundary)?,
                 GravityClock::Particles(eta, maximum) => {
                     let p = universe.step_particle_blocks(boundary, eta, maximum)?;

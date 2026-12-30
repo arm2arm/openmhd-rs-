@@ -66,6 +66,16 @@ impl Stencil {
         let copies = near.iter().flatten().copied().collect();
         let outer =
             Part::new(&*peers, local.bounds(), copies).map_err(|_| "invalid second ring")?;
+        if peers.profiler().is_some() {
+            println!(
+                "MPI_FIELD {} {} {} {} {}",
+                peers.rank(),
+                gas.count(),
+                own.len(),
+                gas.len(),
+                outer.len()
+            );
+        }
         let start = outer.own().start;
         let samples = outer.rows(NonZeroUsize::MIN, |place| {
             let i = own.start + (place - start);

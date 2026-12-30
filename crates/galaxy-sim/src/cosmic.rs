@@ -1018,8 +1018,10 @@ impl Universe {
     /// The fits of the magnetic field and, if it acts on the gas, its force.
     fn magnetic(&self) -> Result<(Fits, Option<Pushes>), CosmicError> {
         let field = self.carried.as_ref().ok_or(CosmicError::Field("none"))?;
-        let fits = field.fits(&self.gas).map_err(CosmicError::Field)?;
-        let pushes = field.force.then(|| field.pushes(&self.gas, &fits));
+        let fits = noted("field fits", || field.fits(&self.gas)).map_err(CosmicError::Field)?;
+        let pushes = field
+            .force
+            .then(|| noted("field forces", || field.pushes(&self.gas, &fits)));
         Ok((fits, pushes))
     }
 
