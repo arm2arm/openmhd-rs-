@@ -1,0 +1,155 @@
+{
+  "revision": "fc350bfa94bcffcc401d321f83784730251706bd",
+  "runs": {
+    "mode": {
+      "args": [
+        "python3",
+        "-B",
+        "test_opening.py",
+        "Opening.test_mode",
+        "-v"
+      ],
+      "command_sha256": "c5e02355f5a18df19ffdc120c3a37a57d17af521bf37da10ee8a15deba5187fc",
+      "cpu": 1,
+      "end": "Wed Dec 30 01:10:01 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "opening.py": "194b47f84170b0a067fd1b69e9459bf12c3cc4a2db7d132d58e39799f1f5f031",
+        "test_opening.py": "4532e6253562ca3d5414138d91fcd981486fd3b6ea06bca5d89ccc2d1f03dbbc"
+      },
+      "memory": "1Gi",
+      "name": "om26-c2shell30fc350bfa-mode.1",
+      "output_sha256": "e6bfaefe493e7422e5ed79a1067b4659ec9bec38aadd82fa8a8a1d29e4d52ed5",
+      "progress": "test_mode (__main__.Opening.test_mode) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+      "receipt": "Wed Dec 30 01:10:01 PM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\n194b47f84170b0a067fd1b69e9459bf12c3cc4a2db7d132d58e39799f1f5f031  opening.py\n4532e6253562ca3d5414138d91fcd981486fd3b6ea06bca5d89ccc2d1f03dbbc  test_opening.py\nWed Dec 30 01:10:01 PM UTC 2026\nstatus 0\ne6bfaefe493e7422e5ed79a1067b4659ec9bec38aadd82fa8a8a1d29e4d52ed5  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "start": "Wed Dec 30 01:10:01 PM UTC 2026",
+      "threads": 1
+    },
+    "periodic": {
+      "args": [
+        "python3",
+        "-B",
+        "test_opening.py",
+        "Opening.test_periodic",
+        "-v"
+      ],
+      "command_sha256": "b77887b22ff7824d9b6f53b8939826df3a23377749163678a26e56d55ce68e77",
+      "cpu": 1,
+      "end": "Wed Dec 30 01:09:57 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "opening.py": "194b47f84170b0a067fd1b69e9459bf12c3cc4a2db7d132d58e39799f1f5f031",
+        "test_opening.py": "4532e6253562ca3d5414138d91fcd981486fd3b6ea06bca5d89ccc2d1f03dbbc"
+      },
+      "memory": "1Gi",
+      "name": "om26-c2shell30fc350bfa-periodic.1",
+      "output_sha256": "5701ecb48bd3bbe867cb36caf253ef191d66bf129e4ab0fddb30772211d0754a",
+      "progress": "test_periodic (__main__.Opening.test_periodic) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+      "receipt": "Wed Dec 30 01:09:57 PM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\n194b47f84170b0a067fd1b69e9459bf12c3cc4a2db7d132d58e39799f1f5f031  opening.py\n4532e6253562ca3d5414138d91fcd981486fd3b6ea06bca5d89ccc2d1f03dbbc  test_opening.py\nWed Dec 30 01:09:57 PM UTC 2026\nstatus 0\n5701ecb48bd3bbe867cb36caf253ef191d66bf129e4ab0fddb30772211d0754a  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "start": "Wed Dec 30 01:09:57 PM UTC 2026",
+      "threads": 1
+    },
+    "quadrature": {
+      "args": [
+        "python3",
+        "-B",
+        "test_opening.py",
+        "Opening.test_quadrature",
+        "-v"
+      ],
+      "command_sha256": "36eac356a12cf692532034565ef4dab5b5b3b5d7e12a79e3a3849b48eaa357f8",
+      "cpu": 1,
+      "end": "Wed Dec 30 01:10:03 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "opening.py": "194b47f84170b0a067fd1b69e9459bf12c3cc4a2db7d132d58e39799f1f5f031",
+        "test_opening.py": "4532e6253562ca3d5414138d91fcd981486fd3b6ea06bca5d89ccc2d1f03dbbc"
+      },
+      "memory": "1Gi",
+      "name": "om26-c2shell30fc350bfa-quadrature.1",
+      "output_sha256": "240ad1a701dc535d92fbff119c57d97af413644230cffc65ff9fcda9ab2b0a40",
+      "progress": "test_quadrature (__main__.Opening.test_quadrature) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+      "receipt": "Wed Dec 30 01:10:03 PM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\n194b47f84170b0a067fd1b69e9459bf12c3cc4a2db7d132d58e39799f1f5f031  opening.py\n4532e6253562ca3d5414138d91fcd981486fd3b6ea06bca5d89ccc2d1f03dbbc  test_opening.py\nWed Dec 30 01:10:03 PM UTC 2026\nstatus 0\n240ad1a701dc535d92fbff119c57d97af413644230cffc65ff9fcda9ab2b0a40  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "start": "Wed Dec 30 01:10:03 PM UTC 2026",
+      "threads": 1
+    },
+    "search": {
+      "args": [
+        "python3",
+        "-B",
+        "test_opening.py",
+        "Opening.test_search",
+        "-v"
+      ],
+      "command_sha256": "928b610be22ed509fbea7c6537113bd1f7282d1a5f3fbe686ea47297065d4a1c",
+      "cpu": 1,
+      "end": "Wed Dec 30 01:09:59 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "opening.py": "194b47f84170b0a067fd1b69e9459bf12c3cc4a2db7d132d58e39799f1f5f031",
+        "test_opening.py": "4532e6253562ca3d5414138d91fcd981486fd3b6ea06bca5d89ccc2d1f03dbbc"
+      },
+      "memory": "1Gi",
+      "name": "om26-c2shell30fc350bfa-search.1",
+      "output_sha256": "7fb3c4a44a1d297d7113ddc3947d1afdaca44f8ea33e87ff5f113e6ce3ec3069",
+      "progress": "test_search (__main__.Opening.test_search) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.004s\n\nOK\n",
+      "receipt": "Wed Dec 30 01:09:59 PM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\n194b47f84170b0a067fd1b69e9459bf12c3cc4a2db7d132d58e39799f1f5f031  opening.py\n4532e6253562ca3d5414138d91fcd981486fd3b6ea06bca5d89ccc2d1f03dbbc  test_opening.py\nWed Dec 30 01:09:59 PM UTC 2026\nstatus 0\n7fb3c4a44a1d297d7113ddc3947d1afdaca44f8ea33e87ff5f113e6ce3ec3069  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "start": "Wed Dec 30 01:09:59 PM UTC 2026",
+      "threads": 1
+    },
+    "symmetry": {
+      "args": [
+        "python3",
+        "-B",
+        "test_opening.py",
+        "Opening.test_symmetry",
+        "-v"
+      ],
+      "command_sha256": "940d9417cdca53f2ed09267fa83c056c32a04057f2fa07c3d3300d18ba2a2ee7",
+      "cpu": 1,
+      "end": "Wed Dec 30 01:10:05 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "opening.py": "194b47f84170b0a067fd1b69e9459bf12c3cc4a2db7d132d58e39799f1f5f031",
+        "test_opening.py": "4532e6253562ca3d5414138d91fcd981486fd3b6ea06bca5d89ccc2d1f03dbbc"
+      },
+      "memory": "1Gi",
+      "name": "om26-c2shell30fc350bfa-symmetry.1",
+      "output_sha256": "90b8c3c101aa1cd00c4ae5b77bca3ef1fe211e18d912981833c78bc316f3cd17",
+      "progress": "test_symmetry (__main__.Opening.test_symmetry) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+      "receipt": "Wed Dec 30 01:10:05 PM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\n194b47f84170b0a067fd1b69e9459bf12c3cc4a2db7d132d58e39799f1f5f031  opening.py\n4532e6253562ca3d5414138d91fcd981486fd3b6ea06bca5d89ccc2d1f03dbbc  test_opening.py\nWed Dec 30 01:10:05 PM UTC 2026\nstatus 0\n90b8c3c101aa1cd00c4ae5b77bca3ef1fe211e18d912981833c78bc316f3cd17  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "start": "Wed Dec 30 01:10:05 PM UTC 2026",
+      "threads": 1
+    }
+  }
+}
