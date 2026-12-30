@@ -42,6 +42,27 @@ def physical(raw):
     return [r for r in rows if not r.startswith(b"RESTART ")]
 
 
+def slice_controls():
+    meta = read(HERE/"slice-controls.json")
+    revision = meta["revision"]
+    files = [HERE/"slices.py", HERE/"test_slices.py", HERE/"rows/planes-volume-zero.xz"]
+    inputs = {p.name: digest(p.read_bytes()) for p in files}
+    expected = {"native_records", "wrong_indices_and_width"}
+    require(revision.startswith("a53218267") and set(meta["runs"]) == expected, "slice controls")
+    for key, row in meta["runs"].items():
+        name = "om26-c2slicer30"+revision[:8]+"-"+key.replace("_", "-")+".1"
+        out = row["progress"]
+        proof = row["receipt"].splitlines()
+        require(row["name"] == name and row["inputs"] == inputs
+                and row["args"] == ["python3", "-B", files[1].name, "Slices.test_"+key, "-v"]
+                and row["cpu"] == row["threads"] == 1 and row["memory"] == "1Gi"
+                and row["output_sha256"] == digest(out.encode())
+                and proof[-2:] == ["status 0", digest(out.encode())+"  progress"]
+                and all(h+"  "+p in proof for p, h in inputs.items())
+                and "Ran 1 test" in out and out.rstrip().endswith("OK"), key)
+    return len(expected)
+
+
 def controls():
     folder = HERE/"controls"
     meta = read(folder/"provenance.json")
@@ -94,7 +115,7 @@ def controls():
     original = m.authenticate(base, key, prior["runs"][key], prior["solver"], case)
     require(m.history(current, *case)["passed"] and physical(original) == physical(current),
             "centroid replay")
-    return dict(controls_verified=len(expected), physical_rows=len(physical(current)),
+    return dict(controls_verified=len(expected)+slice_controls(), physical_rows=len(physical(current)),
                 physical_sha256=digest(b"".join(physical(current))),
                 full_cross_build_equality=original == current)
 
