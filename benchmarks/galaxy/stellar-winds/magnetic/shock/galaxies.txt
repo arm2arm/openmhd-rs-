@@ -1,0 +1,90 @@
+UNSTABLE forced-a25af7221/thermal-40 cells 5544431 mean ratio 1.146e-4 crossings 5.072 growth 1.601e-4
+  growth times above 0.01: cells 143 energy 5.981e-4
+  growth times above 0.1: cells 0 energy 0.000e0
+  growth times above 0.5: cells 0 energy 0.000e0
+  growth times above 1: cells 0 energy 0.000e0
+  growth times above 2: cells 0 energy 0.000e0
+  most ratio: ratio 6.073e-2 crossings 1.56 growth times 3.797e-2
+  most ratio: ratio 6.043e-2 crossings 1.33 growth times 3.213e-2
+  most ratio: ratio 4.538e-2 crossings 2.11 growth times 3.836e-2
+  most crossings: ratio 5.110e-6 crossings 29.92 growth times 6.115e-5
+  most crossings: ratio 2.789e-6 crossings 29.34 growth times 3.273e-5
+  most crossings: ratio 2.568e-5 crossings 28.84 growth times 2.963e-4
+  most growth: ratio 4.538e-2 crossings 2.11 growth times 3.836e-2
+  most growth: ratio 6.073e-2 crossings 1.56 growth times 3.797e-2
+  most growth: ratio 3.809e-2 crossings 2.25 growth times 3.435e-2
+UNSTABLE forced-a25af7221/kinetic-40 cells 5400184 mean ratio 6.630e-5 crossings 6.205 growth 1.419e-4
+  growth times above 0.01: cells 2 energy 1.694e-5
+  growth times above 0.1: cells 0 energy 0.000e0
+  growth times above 0.5: cells 0 energy 0.000e0
+  growth times above 1: cells 0 energy 0.000e0
+  growth times above 2: cells 0 energy 0.000e0
+  most ratio: ratio 3.260e-2 crossings 1.39 growth times 1.808e-2
+  most ratio: ratio 2.760e-2 crossings 0.87 growth times 9.622e-3
+  most ratio: ratio 2.019e-2 crossings 0.85 growth times 6.866e-3
+  most crossings: ratio 2.521e-5 crossings 25.81 growth times 2.602e-4
+  most crossings: ratio 2.883e-10 crossings 25.68 growth times 2.962e-9
+  most crossings: ratio 1.736e-5 crossings 25.49 growth times 1.770e-4
+  most growth: ratio 3.260e-2 crossings 1.39 growth times 1.808e-2
+  most growth: ratio 9.532e-3 crossings 2.75 growth times 1.050e-2
+  most growth: ratio 8.659e-3 crossings 2.87 growth times 9.937e-3
+UNSTABLE forced-a25af7221/thermal-48 cells 3279822 mean ratio 9.977e-5 crossings 4.166 growth 1.118e-4
+  growth times above 0.01: cells 30 energy 2.048e-4
+  growth times above 0.1: cells 0 energy 0.000e0
+  growth times above 0.5: cells 0 energy 0.000e0
+  growth times above 1: cells 0 energy 0.000e0
+  growth times above 2: cells 0 energy 0.000e0
+  most ratio: ratio 2.578e-2 crossings 1.80 growth times 1.854e-2
+  most ratio: ratio 2.566e-2 crossings 1.71 growth times 1.757e-2
+  most ratio: ratio 2.332e-2 crossings 1.69 growth times 1.579e-2
+  most crossings: ratio 7.994e-5 crossings 22.44 growth times 7.177e-4
+  most crossings: ratio 1.334e-4 crossings 22.24 growth times 1.187e-3
+  most crossings: ratio 1.064e-4 crossings 21.97 growth times 9.347e-4
+  most growth: ratio 2.578e-2 crossings 1.80 growth times 1.854e-2
+  most growth: ratio 2.566e-2 crossings 1.71 growth times 1.757e-2
+  most growth: ratio 2.312e-2 crossings 1.85 growth times 1.713e-2
+UNSTABLE forced-a25af7221/kinetic-48 cells 3219892 mean ratio 6.623e-5 crossings 5.168 growth 1.154e-4
+  growth times above 0.01: cells 3 energy 3.499e-5
+  growth times above 0.1: cells 0 energy 0.000e0
+  growth times above 0.5: cells 0 energy 0.000e0
+  growth times above 1: cells 0 energy 0.000e0
+  growth times above 2: cells 0 energy 0.000e0
+  most ratio: ratio 3.990e-2 crossings 0.90 growth times 1.437e-2
+  most ratio: ratio 2.721e-2 crossings 0.85 growth times 9.283e-3
+  most ratio: ratio 2.694e-2 crossings 0.88 growth times 9.498e-3
+  most crossings: ratio 1.664e-8 crossings 23.13 growth times 1.540e-7
+  most crossings: ratio 2.789e-8 crossings 20.77 growth times 2.317e-7
+  most crossings: ratio 1.471e-10 crossings 20.51 growth times 1.207e-9
+  most growth: ratio 3.990e-2 crossings 0.90 growth times 1.437e-2
+  most growth: ratio 2.649e-2 crossings 1.35 growth times 1.432e-2
+  most growth: ratio 2.411e-2 crossings 1.06 growth times 1.025e-2
+UNSTABLE warmed-75c023ef7/thermal-48 cells 3280425 mean ratio 9.551e-5 crossings 4.167 growth 1.094e-4
+  growth times above 0.01: cells 14 energy 9.198e-5
+  growth times above 0.1: cells 0 energy 0.000e0
+  growth times above 0.5: cells 0 energy 0.000e0
+  growth times above 1: cells 0 energy 0.000e0
+  growth times above 2: cells 0 energy 0.000e0
+  most ratio: ratio 2.606e-2 crossings 1.62 growth times 1.686e-2
+  most ratio: ratio 2.395e-2 crossings 1.62 growth times 1.553e-2
+  most ratio: ratio 2.386e-2 crossings 1.54 growth times 1.472e-2
+  most crossings: ratio 1.406e-4 crossings 24.36 growth times 1.371e-3
+  most crossings: ratio 1.019e-4 crossings 23.65 growth times 9.640e-4
+  most crossings: ratio 4.564e-5 crossings 23.12 growth times 4.220e-4
+  most growth: ratio 2.606e-2 crossings 1.62 growth times 1.686e-2
+  most growth: ratio 2.395e-2 crossings 1.62 growth times 1.553e-2
+  most growth: ratio 1.840e-2 crossings 2.09 growth times 1.536e-2
+UNSTABLE warmed-75c023ef7/kinetic-48 cells 3219313 mean ratio 6.655e-5 crossings 5.167 growth 1.154e-4
+  growth times above 0.01: cells 4 energy 3.655e-5
+  growth times above 0.1: cells 0 energy 0.000e0
+  growth times above 0.5: cells 0 energy 0.000e0
+  growth times above 1: cells 0 energy 0.000e0
+  growth times above 2: cells 0 energy 0.000e0
+  most ratio: ratio 3.594e-2 crossings 1.07 growth times 1.538e-2
+  most ratio: ratio 2.677e-2 crossings 0.86 growth times 9.200e-3
+  most ratio: ratio 2.536e-2 crossings 0.66 growth times 6.671e-3
+  most crossings: ratio 4.412e-5 crossings 27.93 growth times 4.928e-4
+  most crossings: ratio 2.657e-8 crossings 22.69 growth times 2.412e-7
+  most crossings: ratio 2.020e-8 crossings 22.48 growth times 1.817e-7
+  most growth: ratio 3.594e-2 crossings 1.07 growth times 1.538e-2
+  most growth: ratio 2.270e-2 crossings 1.53 growth times 1.394e-2
+  most growth: ratio 1.294e-2 crossings 2.65 growth times 1.374e-2

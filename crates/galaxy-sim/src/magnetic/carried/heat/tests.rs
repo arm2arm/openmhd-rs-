@@ -214,3 +214,171 @@ fn finer_heat() {
         }
     }
 }
+
+/// A variable of the environment, or its usual value.
+fn chosen(name: &str, usual: f64) -> f64 {
+    std::env::var(name).map_or(usual, |x| x.parse().unwrap())
+}
+
+/// The shock of [`shock`] with one thing changed at a time, for
+/// `benchmarks/galaxy/stellar-winds/magnetic/SHOCK.md`. CELLS along x, FIELD, COURANT, SIDE cells
+/// across, JITTER of the first mesh, WIDE box and HEAT.
+#[test]
+#[ignore = "takes minutes: a study of one shock"]
+fn shock_study() {
+    let (u, p) = (1.0, 0.6);
+    let (n, b) = (chosen("CELLS", 192.0) as usize, chosen("FIELD", 0.8));
+    let (wide, side) = (chosen("WIDE", 6.0), chosen("SIDE", 8.0) as usize);
+    let (jitter, warm) = (chosen("JITTER", 0.4) / 0.4, chosen("HEAT", 0.0) > 0.0);
+    let (h, middle) = (wide / n as f64, 0.5 * wide);
+    let block = lattice(8);
+    let mut sites = Vec::new();
+    for i in 0..n * side * side / 512 {
+        let (blocks, across) = (n / 8, side / 8);
+        let corner = [i % blocks, i / blocks % across, i / blocks / across];
+        sites.extend(block.iter().map(|x| -> Vec3 {
+            std::array::from_fn(|k| {
+                let cell = (8.0 * x[k]).floor() + 0.5;
+                (8.0 * corner[k] as f64 + cell + jitter * (8.0 * x[k] - cell)) * h
+            })
+        }));
+    }
+    let start = |x: Vec3| state(1.0, [if x[0] < middle { u } else { -u }, 0.0, 0.0], p);
+    let quarter = 0.25 * wide;
+    let potential = |x: Vec3| {
+        let far = (x[0] - middle).abs();
+        let size = if far < quarter { far } else { middle - far };
+        [0.0, b * size.copysign(x[0] - middle), 0.0]
+    };
+    let across = side as f64 * h;
+    let domain = Domain::cube(1.0, true).with_width([wide, across, across]);
+    let mut system = boxed(domain, sites, true, start, potential);
+    system.settings.courant = chosen("COURANT", 0.3);
+    if warm {
+        system = warmed(system);
+    }
+    let [r, pressure, speed] = behind(u, p, b);
+    println!(
+        "EXACT density {r:.5} pressure {pressure:.5} field {:.5} speed {speed:.5}",
+        b * r
+    );
+    for time in [0.2, 0.4, 0.6] {
+        run(&mut system, time);
+        let (field, _) = system.carried.as_ref().unwrap().field(&system.gas);
+        // By distance from the middle over that of the shock: volume, density, velocity along x,
+        // square of the velocity across, gas pressure, |Bz|, square of the field in the plane.
+        const BINS: usize = 40;
+        let mut rows = [[0.0; 7]; BINS];
+        let mut whole = [0.0; 7];
+        for (i, b) in field.iter().enumerate() {
+            let x = system.gas.center(i)[0] - middle;
+            let place = x.abs() / (speed * time);
+            let q = system.gas.primitive(i);
+            let volume = system.gas.mesh.shapes[i].volume;
+            let v = q.velocity;
+            let parts = [
+                1.0,
+                q.density,
+                -v[0] * x.signum(),
+                v[1] * v[1] + v[2] * v[2],
+                q.pressure,
+                b[2].abs(),
+                b[0] * b[0] + b[1] * b[1],
+            ];
+            let add = |sums: &mut [f64; 7]| {
+                for (sum, part) in sums.iter_mut().zip(parts) {
+                    *sum += volume * part;
+                }
+            };
+            if place < 0.6 {
+                add(&mut whole);
+            }
+            if let Some(row) = rows.get_mut((place * 10.0) as usize) {
+                add(row);
+            }
+        }
+        let mean = |sums: [f64; 7]| sums.map(|x| x / sums[0]);
+        let m = mean(whole);
+        println!(
+            "PLATEAU time {time} steps {} density {:+.4} pressure {:+.4} field {:+.4} across_v {:.5} plane_b {:.5}",
+            system.steps,
+            m[1] / r - 1.0,
+            m[4] / pressure - 1.0,
+            if b > 0.0 { m[5] / (b * r) - 1.0 } else { 0.0 },
+            m[3].sqrt(),
+            m[6].sqrt()
+        );
+        for (k, row) in rows.iter().enumerate().filter(|(_, row)| row[0] > 0.0) {
+            println!(
+                "PROFILE {time} {:.2} {:.4?}",
+                (k as f64 + 0.5) / 10.0,
+                &mean(*row)[1..]
+            );
+        }
+    }
+    let carried = system.carried.as_ref().unwrap();
+    println!(
+        "WORK {:.6e} HEAT {:?}",
+        carried.work,
+        carried.heat.as_ref().map(|x| (x.given, x.taken))
+    );
+}
+
+/// Gas at rest in a field of constant strength that turns with x, B = b (0, sin kx, cos kx). It has no
+/// force, so nothing should happen. RATIO of magnetic to gas pressure, CELLS, STEPS per crossing time
+/// COURANT, JITTER, HEAT, and FOLLOW = 0 for a mesh that stays.
+#[test]
+#[ignore = "takes minutes: a study of gas at rest"]
+fn rest_study() {
+    let (n, ratio) = (chosen("CELLS", 16.0) as usize, chosen("RATIO", 0.5));
+    let (jitter, warm) = (chosen("JITTER", 0.4) / 0.4, chosen("HEAT", 0.0) > 0.0);
+    let k = std::f64::consts::TAU;
+    let b = (2.0 * ratio).sqrt();
+    let sites = lattice(n).into_iter().map(|x| {
+        x.map(|x| {
+            let cell = (n as f64 * x).floor() + 0.5;
+            (cell + jitter * (n as f64 * x - cell)) / n as f64
+        })
+    });
+    let mut system = boxed(
+        Domain::cube(1.0, true),
+        sites.collect(),
+        chosen("FORCE", 1.0) > 0.0,
+        |_| state(1.0, [0.0; 3], 1.0),
+        |x: Vec3| [0.0, b / k * (k * x[0]).sin(), b / k * (k * x[0]).cos()],
+    );
+    if chosen("FOLLOW", 1.0) == 0.0 {
+        system.gas.motion = crate::gas::Motion::Fixed;
+    }
+    system.settings.courant = chosen("COURANT", 0.3);
+    if warm {
+        system = warmed(system);
+    }
+    let before = system.gas.total().energy;
+    // Time in units of the cell size over the speed of sound.
+    let unit = 1.0 / n as f64 / GAMMA.sqrt();
+    for part in 0..=20 {
+        run(&mut system, part as f64 * chosen("SPAN", 5.0) * unit);
+        let (field, _) = system.carried.as_ref().unwrap().field(&system.gas);
+        let speed = (sum(&system, |i| {
+            let v = system.gas.primitive(i).velocity;
+            dot(v, v)
+        }) / GAMMA)
+            .sqrt();
+        let wrong = sum(&system, |i| {
+            let x = k * system.gas.center(i)[0];
+            let off = sub(field[i], [0.0, b * x.sin(), b * x.cos()]);
+            dot(off, off)
+        });
+        println!(
+            "REST crossings {:.0} steps {} speed {speed:.4e} field {:.4e} energy {:+.4e}",
+            system.time / unit,
+            system.steps,
+            wrong.sqrt() / b,
+            (system.gas.total().energy - before) * (GAMMA - 1.0)
+        );
+        if speed > 0.5 {
+            break;
+        }
+    }
+}

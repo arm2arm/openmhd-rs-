@@ -1142,3 +1142,65 @@ fn settled_where() {
         std::fs::write(format!("{}.table", name.replace('/', "-")), table).unwrap();
     }
 }
+
+/// How far the instability of the magnetic force could have grown in the last states of `carried`.
+/// Takes no step. OPENMHD_STATES lists folders with state.bin and field.bin. At rest a disturbance grows
+/// by at most exp(0.4 r) while sound crosses a cell, with the ratio r of magnetic to gas pressure. See
+/// `benchmarks/galaxy/stellar-winds/magnetic/SHOCK.md`.
+#[test]
+#[ignore = "reads saved states of the galaxies on the cluster"]
+fn unstable_where() {
+    const MYR: f64 = 1. / 977.792;
+    for name in std::env::var("OPENMHD_STATES").unwrap().split(' ') {
+        let [state, field] =
+            ["state", "field"].map(|f| std::fs::read(format!("{name}/{f}.bin")).unwrap());
+        let wind = name
+            .contains("kinetic")
+            .then(|| Wind::new(0.25, 2.).unwrap());
+        let stars = Stars::with_wind(SEED, 0.5 / 100_000., wind).unwrap();
+        let s = System::from_bytes(&state, Some(stars)).unwrap();
+        let field = Carried::from_bytes(&field, &state).unwrap();
+        let (b, _) = field.field(&s.gas);
+        // Ratio, crossings in 5 Myr, growth times, energy.
+        let mut rows: Vec<[f64; 4]> = (0..b.len())
+            .filter(|&i| b[i] != [0.; 3])
+            .map(|i| {
+                let volume = s.gas.mesh.shapes[i].volume;
+                let ratio = 0.5 * dot(b[i], b[i]) / s.gas.primitive(i).pressure;
+                let crossings = 5. * MYR * s.gas.sound(i) / volume.cbrt();
+                [
+                    ratio,
+                    crossings,
+                    0.4 * ratio * crossings,
+                    0.5 * volume * dot(b[i], b[i]),
+                ]
+            })
+            .collect();
+        let whole: f64 = rows.iter().map(|x| x[3]).sum();
+        let mean = |k: usize| rows.iter().map(|x| x[3] * x[k]).sum::<f64>() / whole;
+        println!(
+            "UNSTABLE {name} cells {} mean ratio {:.3e} crossings {:.3} growth {:.3e}",
+            rows.len(),
+            mean(0),
+            mean(1),
+            mean(2)
+        );
+        for least in [0.01, 0.1, 0.5, 1., 2.] {
+            let far = rows.iter().filter(|x| x[2] > least);
+            let (count, part) = far.fold((0, 0.), |(n, e), x| (n + 1, e + x[3]));
+            println!(
+                "  growth times above {least}: cells {count} energy {:.3e}",
+                part / whole
+            );
+        }
+        for (k, what) in [(0, "ratio"), (1, "crossings"), (2, "growth")] {
+            rows.sort_by(|a, b| b[k].total_cmp(&a[k]));
+            for row in &rows[..3] {
+                println!(
+                    "  most {what}: ratio {:.3e} crossings {:.2} growth times {:.3e}",
+                    row[0], row[1], row[2]
+                );
+            }
+        }
+    }
+}
