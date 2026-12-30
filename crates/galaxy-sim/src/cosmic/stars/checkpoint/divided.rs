@@ -1,0 +1,370 @@
+//! Synchronized, rank-owned thermal source checkpoint. No process assembles
+//! a global particle or mesh table. Only metadata and one K08 orbit are common.
+use super::{
+    Accuracy, BAD, Conserved, CosmicError as Error, Dark, Domain, FlatLambdaCdm, GAMMA, Gas, Input,
+    K08Config, Motion, Output, Star, StarConfig, StellarSources, Universe, header,
+};
+use crate::gas::bounds;
+use mhd_parallel::peers::{self, Peers, current, range};
+use pages::Layout;
+use sha2::{Digest, Sha256};
+use std::fs::{self, File, OpenOptions};
+use std::io::{Read, Write};
+use std::path::Path;
+
+mod pages;
+mod rows;
+
+const HEADER: usize = 2048;
+const END: usize = HEADER - 32;
+const MAGIC: &[u8; 8] = b"C3part01";
+const MISMATCH: Error = Error::Setup("different distributed checkpoint settings or paths");
+type Clock = Option<(f64, u8)>;
+
+// A rank with a local error stays in the same vote as all other ranks.
+// Never start an exchange, mesh rebuild or publication after a failed vote.
+fn together<T>(local: Result<T, Error>) -> Result<T, Error> {
+    if peers::agree(local.is_ok()) {
+        local
+    } else {
+        Err(local.err().unwrap_or(Error::Setup(
+            "another rank rejected the distributed checkpoint",
+        )))
+    }
+}
+
+fn consistent(bytes: &[u8]) -> Result<(), Error> {
+    let digest: [u8; 32] = Sha256::digest(bytes).into();
+    if peers::alike(&digest.map(f64::from)) {
+        Ok(())
+    } else {
+        Err(MISMATCH)
+    }
+}
+
+fn team(path: &Path, write: bool) -> Result<std::sync::Arc<dyn Peers>, Error> {
+    let peers = current().ok_or(Error::Setup("distributed checkpoint requires peers"))?;
+    let mut name = vec![u8::from(write)];
+    name.extend(path.as_os_str().as_encoded_bytes());
+    consistent(&name)?;
+    Ok(peers)
+}
+
+#[derive(Clone, Copy)]
+struct Settings {
+    background: FlatLambdaCdm,
+    accuracy: Accuracy,
+    config: StarConfig,
+    k08: Option<K08Config>,
+    clock: Clock,
+}
+
+impl Settings {
+    fn key(self) -> Result<Output, Error> {
+        if self.config.wind.is_some() {
+            return Err(BAD);
+        }
+        let mut out = Output(MAGIC.to_vec());
+        let (eta, depth) = self.clock.unwrap_or_default();
+        if self.clock.is_some() && !(eta.is_finite() && eta > 0. && depth <= 16) {
+            return Err(BAD);
+        }
+        out.put(&[eta, f64::from(depth)]);
+        out.0
+            .extend(header(self.background, self.accuracy, self.config, self.k08)?.0);
+        Ok(out)
+    }
+}
+
+struct State {
+    sources: Box<StellarSources>,
+    a: f64,
+    width: f64,
+    motion: Motion,
+    floor: [f64; 2],
+    faint: f64,
+    added: f64,
+    cool: f64,
+    released: f64,
+    pace: f64,
+    steps: u64,
+    repeated: u64,
+    writers: usize,
+    counts: [usize; 3],
+}
+
+impl State {
+    fn encode(run: &Universe, peers: &dyn Peers, clock: Clock) -> Result<Vec<u8>, Error> {
+        let s = run.sources().ok_or(BAD)?;
+        let gas = &run.gas;
+        let part = gas.part().ok_or(BAD)?;
+        let (rank, size) = (peers.rank(), peers.size());
+        let stars = s.divided_stars.ok_or(BAD)?;
+        let dark = run.divided.ok_or(BAD)?;
+        let cells = gas.count();
+        if part.bounds() != bounds(cells, size)
+            || gas.own().len() != s.expected_by_cell.len()
+            || gas.own().end
+                > gas
+                    .cells
+                    .len()
+                    .min(gas.sites.len())
+                    .min(gas.mesh.shapes.len())
+            || run.dark.len() != range(rank, size, dark).len()
+            || s.stars.len() != stars.saturating_sub(rank).div_ceil(size)
+            || !matches!(gas.motion, Motion::Fixed | Motion::Flow)
+            || gas.domain.shear != Default::default()
+            || gas.gamma != GAMMA
+            || gas.domain.width != [gas.domain.width[0]; 3]
+            || gas.domain.periodic != [true; 3]
+            || run.weighed != run.a
+            || run.lightest != 0.0
+            || run.heaviest != 0.0
+            || s.wind.is_some()
+            || s.last.scaled_wind != 0.
+            || s.total.scaled_wind != 0.
+        {
+            return Err(BAD);
+        }
+        let settings = Settings {
+            background: run.background,
+            accuracy: run.accuracy,
+            config: s.config,
+            k08: run.k08().map(|m| m.config),
+            clock,
+        };
+        let mut out = settings.key()?;
+        for n in [size, cells, dark, stars] {
+            out.number(n as u64);
+        }
+        out.put(&[
+            run.a,
+            s.start_a,
+            s.threshold(),
+            run.released,
+            run.pace,
+            gas.domain.width[0],
+            gas.faint,
+            gas.cool,
+            gas.added,
+        ]);
+        out.put(&gas.floor);
+        out.number(u64::from(gas.motion == Motion::Flow));
+        out.number(run.steps);
+        out.number(run.repeated);
+        out.budget(&s.last);
+        out.budget(&s.total);
+        if let Some(model) = run.k08() {
+            out.k08(model);
+        }
+        if out.0.len() > END {
+            return Err(BAD);
+        }
+        out.0.resize(END, 0);
+        out.0.extend(Sha256::digest(&out.0));
+        // Apply the same control and common-state checks before writing.
+        Self::decode(&out.0, settings)?;
+        Ok(out.0)
+    }
+
+    fn decode(bytes: &[u8], settings: Settings) -> Result<Self, Error> {
+        if bytes.len() != HEADER || Sha256::digest(&bytes[..END]).as_slice() != &bytes[END..] {
+            return Err(BAD);
+        }
+        let key = settings.key()?;
+        let mut input = Input(
+            bytes[..END]
+                .strip_prefix(key.0.as_slice())
+                .ok_or(MISMATCH)?,
+        );
+        let mut dims = [0; 4];
+        for dim in &mut dims {
+            *dim = usize::try_from(input.number()?).map_err(|_| BAD)?;
+        }
+        let [writers, cells, dark, stars] = dims;
+        let [
+            a,
+            start,
+            threshold,
+            released,
+            pace,
+            width,
+            faint,
+            cool,
+            added,
+        ] = input.get()?;
+        let floor = input.get()?;
+        let motion = match input.number()? {
+            0 => Motion::Fixed,
+            1 => Motion::Flow,
+            _ => return Err(BAD),
+        };
+        let steps = input.number()?;
+        let repeated = input.number()?;
+        // Never allocate the global gas count on a reader.
+        let mut sources = Box::new(StellarSources::local(settings.config, start, 0)?);
+        sources.divided_stars = Some(stars);
+        sources.last = input.budget()?;
+        sources.total = input.budget()?;
+        if !(start <= a
+            && a <= 1.0
+            && sources.threshold() == threshold
+            && width > 0.
+            && pace > 0.
+            && faint > 0.
+            && sources.last.seconds >= 0.
+            && sources.total.seconds >= sources.last.seconds
+            && (steps == 0) == (a == start)
+            && (steps == 0) == (sources.total.seconds == 0.)
+            && (steps != 0 || stars == 0)
+            && (settings.clock.is_none() || dark != 0))
+        {
+            return Err(BAD);
+        }
+        if let Some(bh) = settings.k08 {
+            bh.validate(start, width, dark, cells)?;
+            sources.k08 = Some(input.k08(bh, a, width)?);
+        }
+        if input.0.iter().any(|&v| v != 0) {
+            return Err(BAD);
+        }
+        Ok(Self {
+            sources,
+            a,
+            width,
+            motion,
+            floor,
+            faint,
+            added,
+            cool,
+            released,
+            pace,
+            steps,
+            repeated,
+            writers,
+            counts: [cells, dark, stars],
+        })
+    }
+}
+
+impl Universe {
+    /// Collectively replace a file on a shared filesystem at a synchronized
+    /// endpoint of a divided thermal G3 run, with or without one K08 sink.
+    /// The caller records the *next* short-range dark clock as (eta, depth)
+    /// or None for the ordinary step. The clock is checked on reopening.
+    /// Only a successful collective write is renamed onto the destination.
+    pub fn write_divided_checkpoint(
+        &self,
+        path: &Path,
+        dark_clock: Option<(f64, u8)>,
+    ) -> Result<(), Error> {
+        let peers = team(path, true)?;
+        let meta = together(State::encode(self, &*peers, dark_clock))?;
+        consistent(&meta)?;
+        let size = peers.size();
+        let rank = peers.rank();
+        let s = self.sources().ok_or(BAD)?;
+        let layout = Layout::new(size, [self.gas.count(), self.particles(), s.star_count()])?;
+        let mut name = path.as_os_str().to_os_string();
+        name.push(".part");
+        let temp = Path::new(&name);
+        let root = rank == 0;
+        let mut created = false;
+        let mut publish = || -> Result<(), Error> {
+            together(if root {
+                (|| {
+                    let mut file = File::create_new(temp)?;
+                    created = true;
+                    file.set_len(layout.length)?;
+                    file.write_all(&meta)?;
+                    Ok(())
+                })()
+            } else {
+                Ok(())
+            })?;
+            let write = || -> Result<(), Error> {
+                let mut file = OpenOptions::new().read(true).write(true).open(temp)?;
+                let mut prefix = [0; HEADER];
+                file.read_exact(&mut prefix)?;
+                if prefix.as_slice() != meta || file.metadata()?.len() != layout.length {
+                    return Err(BAD);
+                }
+                layout.write_rows(&mut file, &meta[END..], self, s, rank, size)?;
+                file.sync_all()?;
+                Ok(())
+            };
+            together(write())?;
+            together(if root {
+                fs::rename(temp, path).map_err(Error::from)
+            } else {
+                Ok(())
+            })
+        };
+        let result = publish();
+        if result.is_err() && created {
+            let _ = fs::remove_file(temp);
+        }
+        result
+    }
+
+    /// Restore a synchronized source checkpoint under the current peer
+    /// layout. The rank count can change. All ranks must specify the same
+    /// original controls, random key, optional sink and next clock. The
+    /// returned box is divided even for one reader. This function rebuilds
+    /// the moving mesh and recomputes forces including stars and the sink.
+    pub fn from_divided_checkpoint(
+        path: &Path,
+        background: FlatLambdaCdm,
+        accuracy: Accuracy,
+        config: StarConfig,
+        k08: Option<K08Config>,
+        dark_clock: Option<(f64, u8)>,
+    ) -> Result<Self, Error> {
+        let peers = team(path, false)?;
+        let settings = Settings {
+            background,
+            accuracy,
+            config,
+            k08,
+            clock: dark_clock,
+        };
+        let mut bytes = [0; HEADER];
+        let mut open = || -> Result<_, Error> {
+            let mut file = File::open(path)?;
+            file.read_exact(&mut bytes)?;
+            let state = State::decode(&bytes, settings)?;
+            let layout = Layout::new(state.writers, state.counts)?;
+            if file.metadata()?.len() != layout.length {
+                return Err(BAD);
+            }
+            Ok((file, state, layout))
+        };
+        let (mut file, mut state, layout) = together(open())?;
+        consistent(&bytes[END..])?;
+        let mut rows = together(layout.read_rows(&mut file, &bytes[END..], &mut state, &*peers))?;
+        state.sources.stars = rows.distribute_stars(&state, &*peers)?;
+        let [cells, dark, _] = state.counts;
+        let mut gas = Gas::divided(
+            Domain::cube(state.width, true),
+            GAMMA,
+            state.motion,
+            cells,
+            (rows.sites, rows.gas),
+            &rows.volumes,
+        )?;
+        (gas.floor, gas.added, gas.faint, gas.cool) =
+            (state.floor, state.added, state.faint, state.cool);
+        let mut run = Self::with(
+            background,
+            accuracy,
+            state.a,
+            gas,
+            rows.dark,
+            Some(dark),
+            Some(state.sources),
+        )?;
+        (run.steps, run.repeated, run.released, run.pace) =
+            (state.steps, state.repeated, state.released, state.pace);
+        Ok(run)
+    }
+}

@@ -14,6 +14,8 @@ use cosmology::FlatLambdaCdm;
 use galaxy_types::{CellId, EntityId, ParticleId};
 use sha2::{Digest, Sha256};
 
+mod divided;
+
 const BAD: CosmicError = CosmicError::Setup("invalid stellar checkpoint");
 
 struct Output(Vec<u8>);
