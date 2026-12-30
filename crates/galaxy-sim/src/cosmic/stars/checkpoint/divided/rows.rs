@@ -137,6 +137,13 @@ impl Layout {
             out.put(&q.momentum);
             out.put(&q.tracers);
             cell(&mut Input(&out.0[at..]), width)?;
+            if let Some(wind) = &s.wind {
+                let pending = wind.credits_j[j];
+                if !pending.is_finite() || pending < 0. {
+                    return Err(BAD);
+                }
+                out.put(&[pending]);
+            }
             Ok(())
         })?;
         self.dark.write(file, rank, key, |out, i| {
@@ -194,7 +201,18 @@ impl Layout {
         };
         self.gas
             .read(file, bounds[rank]..bounds[rank + 1], key, |_, _, bytes| {
-                let (site, q, locked, volume) = cell(&mut Input(bytes), state.width)?;
+                let mut input = Input(bytes);
+                let (site, q, locked, volume) = cell(&mut input, state.width)?;
+                if let Some(wind) = &mut state.sources.wind {
+                    let [credit] = input.get()?;
+                    if credit < 0. {
+                        return Err(BAD);
+                    }
+                    wind.credits_j.push(credit);
+                }
+                if !input.0.is_empty() {
+                    return Err(BAD);
+                }
                 rows.sites.push(site);
                 rows.gas.push(q);
                 rows.volumes.push(volume);

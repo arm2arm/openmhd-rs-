@@ -11,7 +11,7 @@ const HASH: usize = 32;
 
 #[derive(Clone, Copy)]
 enum Order {
-    Gas,
+    Gas { wind: bool },
     Dark,
     Births,
 }
@@ -31,6 +31,7 @@ impl Table {
     fn new(order: Order, count: usize, writers: usize, next: &mut u64) -> Self {
         let width = match order {
             Order::Dark => 7 * 8,
+            Order::Gas { wind: true } => 15 * 8,
             _ => 14 * 8,
         };
         let table = Self {
@@ -47,7 +48,7 @@ impl Table {
     fn bound(&self, rank: usize) -> usize {
         let (n, p) = (self.count, self.writers);
         match self.order {
-            Order::Gas => (n.div_ceil(1024) * rank / p * 1024).min(n),
+            Order::Gas { .. } => (n.div_ceil(1024) * rank / p * 1024).min(n),
             Order::Dark => n * rank / p,
             Order::Births => n / p * rank + rank.min(n % p),
         }
@@ -55,7 +56,7 @@ impl Table {
 
     fn offset(&self, rank: usize) -> u64 {
         let end = self.bound(rank);
-        let pages = if matches!(self.order, Order::Gas) {
+        let pages = if matches!(self.order, Order::Gas { .. }) {
             end.div_ceil(ROWS)
         } else {
             // Each run has m or m+1 rows. One extra row needs another
@@ -167,7 +168,7 @@ pub(super) struct Layout {
 }
 
 impl Layout {
-    pub(super) fn new(writers: usize, counts: [usize; 3]) -> Result<Self, Error> {
+    pub(super) fn new(writers: usize, counts: [usize; 3], wind: bool) -> Result<Self, Error> {
         let [cells, dark, stars] = counts;
         // Gas names in the distributed mesh are u32, and all gravity
         // catalogue indices must survive the f64 exchanges exactly.
@@ -184,7 +185,7 @@ impl Layout {
         }
         let mut length = super::HEADER as u64;
         Ok(Self {
-            gas: Table::new(Order::Gas, cells, writers, &mut length),
+            gas: Table::new(Order::Gas { wind }, cells, writers, &mut length),
             dark: Table::new(Order::Dark, dark, writers, &mut length),
             stars: Table::new(Order::Births, stars, writers, &mut length),
             length,
@@ -201,13 +202,13 @@ mod tests {
     fn page_prefixes_cover_empty_partial_and_split_runs() {
         let writers = 7;
         for count in [1, 255, 256, 257, 1024, 1025, 1791, 1792, 1793, 7183] {
-            let layout = Layout::new(writers, [count; 3]).unwrap();
+            let layout = Layout::new(writers, [count; 3], false).unwrap();
             let gas = crate::gas::bounds(count, writers);
             let mut cursor = super::super::HEADER as u64;
             for table in [&layout.gas, &layout.dark, &layout.stars] {
                 for rank in 0..writers {
                     let expected = match table.order {
-                        Order::Gas => gas[rank + 1] - gas[rank],
+                        Order::Gas { .. } => gas[rank + 1] - gas[rank],
                         Order::Dark => mhd_parallel::peers::range(rank, writers, count).len(),
                         Order::Births => (rank..count).step_by(writers).count(),
                     };
@@ -220,7 +221,7 @@ mod tests {
             assert_eq!(layout.length, cursor);
         }
         let count = 1793;
-        let layout = Layout::new(writers, [64, 0, count]).unwrap();
+        let layout = Layout::new(writers, [64, 0, count], false).unwrap();
         let table = layout.stars;
         let mut file = Cursor::new(Vec::new());
         for r in 0..writers {
@@ -236,7 +237,7 @@ mod tests {
 
     #[test]
     fn new_reader_checks_even_the_unused_prefix_of_a_partial_page() {
-        let layout = Layout::new(1, [64, 513, 0]).unwrap();
+        let layout = Layout::new(1, [64, 513, 0], false).unwrap();
         let mut file = Cursor::new(Vec::new());
         layout
             .dark

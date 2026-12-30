@@ -1,4 +1,4 @@
-//! Synchronized, rank-owned thermal source checkpoint. No process assembles
+//! Synchronized, rank-owned stellar source checkpoint. No process assembles
 //! a global particle or mesh table. Only metadata and one K08 orbit are common.
 use super::{
     Accuracy, BAD, Conserved, CosmicError as Error, Dark, Domain, FlatLambdaCdm, GAMMA, Gas, Input,
@@ -21,6 +21,8 @@ const MAGIC: &[u8; 8] = b"C3part01";
 // Distinct from a dark-only clock at the same accuracy and depth.
 // Preserve every byte of the original shared and dark-only layouts.
 const PARTICLES: &[u8; 8] = b"C3part02";
+// Adds a clock tag, wind budgets and one credit per gas row.
+const WIND: &[u8; 8] = b"C3part03";
 const MISMATCH: Error = Error::Setup("different distributed checkpoint settings or paths");
 
 // A rank with a local error stays in the same vote as all other ranks.
@@ -63,15 +65,16 @@ struct Settings {
 
 impl Settings {
     fn key(self) -> Result<Output, Error> {
-        if self.config.wind.is_some() {
-            return Err(BAD);
-        }
-        let magic = match self.clock {
-            GravityClock::Particles(..) => PARTICLES,
+        let (mode, eta, depth) = self.clock.settings();
+        let magic = match (self.config.wind, self.clock) {
+            (Some(_), _) => WIND,
+            (_, GravityClock::Particles(..)) => PARTICLES,
             _ => MAGIC,
         };
         let mut out = Output(magic.to_vec());
-        let (_, eta, depth) = self.clock.settings();
+        if self.config.wind.is_some() {
+            out.number(mode as u64);
+        }
         if self.clock != GravityClock::Shared && !(eta.is_finite() && eta > 0. && depth <= 16) {
             return Err(BAD);
         }
@@ -126,9 +129,12 @@ impl State {
             || run.weighed != run.a
             || run.lightest != 0.0
             || run.heaviest != 0.0
-            || s.wind.is_some()
-            || s.last.scaled_wind != 0.
-            || s.total.scaled_wind != 0.
+            || s.config.wind != s.wind.as_ref().map(|w| w.model)
+            || s.wind.as_ref().is_some_and(|w| {
+                w.credits_j.len() != gas.own().len()
+                    || w.credits_j.iter().any(|&v| v < 0. || !v.is_finite())
+            })
+            || (s.wind.is_none() && (s.last.scaled_wind != 0. || s.total.scaled_wind != 0.))
         {
             return Err(BAD);
         }
@@ -162,6 +168,17 @@ impl State {
         out.budget(&s.total);
         if let Some(model) = run.k08() {
             out.k08(model);
+        }
+        if let Some(w) = &s.wind {
+            out.number(w.launched.events);
+            out.put(&[
+                w.credited_j,
+                s.divided_pending,
+                w.launched.spent_j,
+                w.launched.launched_kg,
+                s.last.scaled_wind,
+                s.total.scaled_wind,
+            ]);
         }
         if out.0.len() > END {
             return Err(BAD);
@@ -231,6 +248,44 @@ impl State {
             bh.validate(start, width, dark, cells)?;
             sources.k08 = Some(input.k08(bh, a, width)?);
         }
+        if let Some(w) = &mut sources.wind {
+            let events = input.number()?;
+            let [earned, pending, spent, mass, last, total] = input.get()?;
+            let close = |x: f64, y: f64| {
+                x.is_finite() && y.is_finite() && (x - y).abs() <= 1e-10 * x.abs().max(y.abs())
+            };
+            if !(earned >= 0.
+                && pending >= 0.
+                && spent >= 0.
+                && mass >= 0.
+                && last >= 0.
+                && total >= last
+                && events <= steps.saturating_mul((cells / 2) as u64)
+                && (events == 0) == (mass == 0.)
+                && (events == 0) == (spent == 0.)
+                && (events == 0) == (total == 0.)
+                && (steps > 0 || earned == 0.)
+                && close(earned, spent + pending))
+            {
+                return Err(BAD);
+            }
+            if mass > 0. {
+                let expected = w
+                    .model
+                    .event_energy(StellarSources::original(), mass)
+                    .map_err(|_| BAD)?;
+                if !close(expected, spent) {
+                    return Err(BAD);
+                }
+            }
+            w.launched.events = events;
+            w.credited_j = earned;
+            sources.divided_pending = pending;
+            w.launched.spent_j = spent;
+            w.launched.launched_kg = mass;
+            sources.last.scaled_wind = last;
+            sources.total.scaled_wind = total;
+        }
         if input.0.iter().any(|&v| v != 0) {
             return Err(BAD);
         }
@@ -253,6 +308,18 @@ impl State {
     }
 }
 
+// All ranks have agreed on the header and checked their local rows.
+// A valid page digest by itself cannot establish a valid total reserve.
+fn check_reserve(s: &StellarSources, p: &dyn Peers) -> Result<(), Error> {
+    if let Some(w) = &s.wind {
+        let pending = super::super::wind_mpi::total(p, w.credits_j.iter().copied())?;
+        if pending != s.divided_pending {
+            return Err(BAD);
+        }
+    }
+    Ok(())
+}
+
 impl Universe {
     /// Identifies the block-checksummed distributed stellar restart format.
     pub const DIVIDED_STELLAR_MAGIC: [u8; 8] = *MAGIC;
@@ -260,8 +327,11 @@ impl Universe {
     /// Same page layout, binding the next step to all collisionless pairs.
     pub const PARTICLE_BLOCK_MAGIC: [u8; 8] = *PARTICLES;
 
+    /// Per-cell wind reserves, global budgets and an explicit clock tag.
+    pub const DIVIDED_WIND_MAGIC: [u8; 8] = *WIND;
+
     /// Collectively replace a file on a shared filesystem at a synchronized
-    /// endpoint of a divided thermal G3 run, with or without one K08 sink.
+    /// endpoint of a divided G3 run, with optional winds and one K08 sink.
     /// The caller records the *next* short-range dark clock as (eta, depth)
     /// or None for the ordinary step. The clock is checked on reopening.
     /// Only a successful collective write is renamed onto the destination.
@@ -286,7 +356,12 @@ impl Universe {
         let size = peers.size();
         let rank = peers.rank();
         let s = self.sources().ok_or(BAD)?;
-        let layout = Layout::new(size, [self.gas.count(), self.particles(), s.star_count()])?;
+        check_reserve(s, &*peers)?;
+        let layout = Layout::new(
+            size,
+            [self.gas.count(), self.particles(), s.star_count()],
+            s.wind.is_some(),
+        )?;
         let mut name = path.as_os_str().to_os_string();
         name.push(".part");
         let temp = Path::new(&name);
@@ -375,7 +450,7 @@ impl Universe {
             let mut file = File::open(path)?;
             file.read_exact(&mut bytes)?;
             let state = State::decode(&bytes, settings)?;
-            let layout = Layout::new(state.writers, state.counts)?;
+            let layout = Layout::new(state.writers, state.counts, state.sources.wind.is_some())?;
             if file.metadata()?.len() != layout.length {
                 return Err(BAD);
             }
@@ -384,6 +459,7 @@ impl Universe {
         let (mut file, mut state, layout) = together(open())?;
         consistent(&bytes[END..])?;
         let mut rows = together(layout.read_rows(&mut file, &bytes[END..], &mut state, &*peers))?;
+        check_reserve(&state.sources, &*peers)?;
         state.sources.stars = rows.distribute_stars(&state, &*peers)?;
         let [cells, dark, _] = state.counts;
         let mut gas = Gas::divided(

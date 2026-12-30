@@ -21,10 +21,10 @@
 //!
 //! For a small manufactured source fixture, replace `START.csv GROUP` with
 //! `--dense SIDE`. See `docs/galaxy/COSMIC_STARS.md`. The MPI driver
-//! divides thermal sources and resumes across rank counts. Select either
+//! divides thermal sources and paired winds and resumes across rank counts. Select either
 //! `--dark-blocks ETA MAX_BIN` for dark pairs or `--particle-blocks ETA MAX_BIN`
-//! for all short dark, stellar and K08 pairs. Winds require a shared clock
-//! and one process.
+//! for all short dark, stellar and K08 pairs. Winds on an undivided
+//! mesh still require a shared clock.
 //!
 //! `START.csv` holds the 128³ dark matter particles at z = 63. `GROUP` joins that
 //! many neighbours along each axis. `END` is the last scale factor. The run
@@ -440,6 +440,8 @@ fn load(path: &Path, motion: Motion) -> Result<([f64; HEAD], Gas, Vec<Dark>)> {
             | Universe::WIND_MAGIC
             | Universe::K08_MAGIC
             | Universe::DIVIDED_STELLAR_MAGIC
+            | Universe::PARTICLE_BLOCK_MAGIC
+            | Universe::DIVIDED_WIND_MAGIC
     ) {
         return Err("stellar checkpoint requires stars-zero-uv and its original settings".into());
     }
@@ -533,7 +535,7 @@ impl SourceHistory {
                 &birth_path,
                 "step a elapsed_s id parent mass metals thermal x y z u v w",
             )?,
-            winds: with_winds.then(|| table(
+            winds: (with_winds && writes()).then(|| table(
                 "winds.tsv",
                 "step a fraction loading earned_J pending_J spent_J events launched_kg scaled_wind",
             )).transpose()?,
@@ -691,8 +693,8 @@ fn block_clock(eta: &str, maximum: &str) -> Result<(f64, u8)> {
 }
 
 // One-rank MPI can still read older single-process source files. A new
-// thermal MPI run always uses the divided schema, including with one rank.
-fn divided_sources(restart: &Path, resumed: bool, config: StarConfig) -> Result<bool> {
+// MPI source run always uses the divided schema, including with one rank.
+fn divided_sources(restart: &Path, resumed: bool) -> Result<bool> {
     let Some(team) = peers::current() else {
         return Ok(false);
     };
@@ -704,10 +706,12 @@ fn divided_sources(restart: &Path, resumed: bool, config: StarConfig) -> Result<
         File::open(restart)?.read_exact(&mut magic)?;
         return Ok(matches!(
             magic,
-            Universe::DIVIDED_STELLAR_MAGIC | Universe::PARTICLE_BLOCK_MAGIC
+            Universe::DIVIDED_STELLAR_MAGIC
+                | Universe::PARTICLE_BLOCK_MAGIC
+                | Universe::DIVIDED_WIND_MAGIC
         ));
     }
-    Ok(config.wind.is_none())
+    Ok(true)
 }
 
 pub fn run(args: &[String]) -> Result<()> {
@@ -770,10 +774,10 @@ pub fn run(args: &[String]) -> Result<()> {
                 return Err(USAGE.into());
             }
             if options.wind.is_some()
-                && (gravity != GravityClock::Shared
-                    || peers::current().is_some_and(|p| p.size() > 1))
+                && gravity != GravityClock::Shared
+                && peers::current().is_none()
             {
-                return Err("winds require a single process and the ordinary gravity clock".into());
+                return Err("wind subcycling requires the divided MPI driver".into());
             }
             let mut key = [0; 32];
             key[..8].copy_from_slice(&seed.parse::<u64>()?.to_le_bytes());
@@ -824,9 +828,12 @@ pub fn run(args: &[String]) -> Result<()> {
         return Err("inconsistent restart file visibility".into());
     }
     let divided = match stars {
-        Some(config) => divided_sources(&restart, resumed, config)?,
+        Some(_) => divided_sources(&restart, resumed)?,
         None => false,
     };
+    if !divided && gravity != GravityClock::Shared && stars.is_some_and(|s| s.wind.is_some()) {
+        return Err("wind subcycling requires a divided source checkpoint".into());
+    }
     if kind.starts_with("gas")
         || (!divided
             && stars.is_some()

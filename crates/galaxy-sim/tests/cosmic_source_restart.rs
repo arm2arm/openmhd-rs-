@@ -302,3 +302,6 @@ fn one_reader_mismatch_and_damaged_records_are_collective() {
 
 #[path = "cosmic_source_restart/particles.rs"]
 mod particles;
+
+#[path = "cosmic_source_restart/winds.rs"]
+mod winds;

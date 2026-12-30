@@ -14,8 +14,9 @@ impl Universe {
     /// accuracy `eta` (fraction of the softening), up to `maximum_bin` ≤ 16.
     /// If this depth is insufficient, the box is unchanged.
     ///
-    /// For gas and dark matter with optional thermal G3 and one K08 sink,
-    /// either one process or an explicitly [divided](Self::divided) box.
+    /// For gas and dark matter with optional G3 and one K08 sink, either
+    /// one process or an explicitly [divided](Self::divided) box. Paired
+    /// winds with this clock require a divided box.
     /// Gas, stars, the sink and all source transfers use the outer clock.
     /// The seed epoch and Eddington bound still apply. Call on every rank with
     /// identical arguments. The global report covers only the additional

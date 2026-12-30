@@ -2,7 +2,7 @@
 //!
 //! Arguments and results are those of `cosmic-box`. Every rank holds its own
 //! cells and particles with copies of their neighbours, and writes its own part
-//! of the files. See benchmarks/cosmology/gas-box-ranks. Thermal
+//! of the files. See benchmarks/cosmology/gas-box-ranks. Thermal and wind
 //! stars-zero-uv runs use distributed restart and per-rank birth histories.
 //! See benchmarks/cosmology/source-driver-mpi for examples.
 //! Prefix the normal arguments with `--mpi-profile` to print one
