@@ -1,0 +1,257 @@
+{
+  "jobs": {
+    "assignment": {
+      "args": [
+        "timeout",
+        "900",
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_observer.Control.test_assignment"
+      ],
+      "command_sha256": "03cf60158ca50998a79951bbbee32d0dae0b3473e453d4d8f751e1596ecab5a7",
+      "cpu": 1,
+      "end": "Wed Dec 30 07:09:57 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "compare.py": "513163167358ffb91a12fda0898296e1df93e7aeb4a51bab072e0f4d35e378a2",
+        "cosmic_groups.py": "4e37746e80ac82c734930db1a19da6c2953e97c6e32b93bed76d8b4e70384704",
+        "observe.py": "406bf87f4d83ab81238fe443be3d50cb8c39d9bff11d5b6cabd59bfcc2d70b1d",
+        "records.py": "afbc0a16aea1be75354bc083b55b784d7e9724c98f56bf6a74c32bca21d15c41",
+        "test_observer.py": "06354711ae7dd0ca46fda715a4caa15f44aedb5ca16400f1cd6e8bfea388a72d"
+      },
+      "memory": "1Gi",
+      "name": "om26-c3m3078b00f5du-assignment.1",
+      "output_sha256": "1122058d82326d51e233179c7c7a48f74013e3cf5b902065befe66d7ca289dd6",
+      "progress": "test_assignment (test_observer.Control.test_assignment) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+      "receipt": "Wed Dec 30 07:09:57 PM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\nafbc0a16aea1be75354bc083b55b784d7e9724c98f56bf6a74c32bca21d15c41  records.py\n406bf87f4d83ab81238fe443be3d50cb8c39d9bff11d5b6cabd59bfcc2d70b1d  observe.py\n513163167358ffb91a12fda0898296e1df93e7aeb4a51bab072e0f4d35e378a2  compare.py\n4e37746e80ac82c734930db1a19da6c2953e97c6e32b93bed76d8b4e70384704  cosmic_groups.py\n06354711ae7dd0ca46fda715a4caa15f44aedb5ca16400f1cd6e8bfea388a72d  test_observer.py\nWed Dec 30 07:09:57 PM UTC 2026\nstatus 0\n1122058d82326d51e233179c7c7a48f74013e3cf5b902065befe66d7ca289dd6  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "start": "Wed Dec 30 07:09:57 PM UTC 2026",
+      "threads": 1
+    },
+    "components": {
+      "args": [
+        "timeout",
+        "900",
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_observer.Control.test_components"
+      ],
+      "command_sha256": "835edffef4d6f9055d143adb8cc5efc78dc89e83fd8236a91973b04be12990db",
+      "cpu": 1,
+      "end": "Wed Dec 30 07:09:54 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "compare.py": "513163167358ffb91a12fda0898296e1df93e7aeb4a51bab072e0f4d35e378a2",
+        "cosmic_groups.py": "4e37746e80ac82c734930db1a19da6c2953e97c6e32b93bed76d8b4e70384704",
+        "observe.py": "406bf87f4d83ab81238fe443be3d50cb8c39d9bff11d5b6cabd59bfcc2d70b1d",
+        "records.py": "afbc0a16aea1be75354bc083b55b784d7e9724c98f56bf6a74c32bca21d15c41",
+        "test_observer.py": "06354711ae7dd0ca46fda715a4caa15f44aedb5ca16400f1cd6e8bfea388a72d"
+      },
+      "memory": "1Gi",
+      "name": "om26-c3m3078b00f5du-components.1",
+      "output_sha256": "8456e8b2d72c16b674a38cdf1ad3d99211609e32fde1a8c1b12f755e74a77990",
+      "progress": "test_components (test_observer.Control.test_components) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+      "receipt": "Wed Dec 30 07:09:54 PM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\nafbc0a16aea1be75354bc083b55b784d7e9724c98f56bf6a74c32bca21d15c41  records.py\n406bf87f4d83ab81238fe443be3d50cb8c39d9bff11d5b6cabd59bfcc2d70b1d  observe.py\n513163167358ffb91a12fda0898296e1df93e7aeb4a51bab072e0f4d35e378a2  compare.py\n4e37746e80ac82c734930db1a19da6c2953e97c6e32b93bed76d8b4e70384704  cosmic_groups.py\n06354711ae7dd0ca46fda715a4caa15f44aedb5ca16400f1cd6e8bfea388a72d  test_observer.py\nWed Dec 30 07:09:54 PM UTC 2026\nstatus 0\n8456e8b2d72c16b674a38cdf1ad3d99211609e32fde1a8c1b12f755e74a77990  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "start": "Wed Dec 30 07:09:54 PM UTC 2026",
+      "threads": 1
+    },
+    "floors": {
+      "args": [
+        "timeout",
+        "900",
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_observer.Control.test_floors"
+      ],
+      "command_sha256": "5293a46e9014b69415b3c1a049b342cd3b9fb6a6f66e081ca7153d5e80376d80",
+      "cpu": 1,
+      "end": "Wed Dec 30 07:09:50 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "compare.py": "513163167358ffb91a12fda0898296e1df93e7aeb4a51bab072e0f4d35e378a2",
+        "cosmic_groups.py": "4e37746e80ac82c734930db1a19da6c2953e97c6e32b93bed76d8b4e70384704",
+        "observe.py": "406bf87f4d83ab81238fe443be3d50cb8c39d9bff11d5b6cabd59bfcc2d70b1d",
+        "records.py": "afbc0a16aea1be75354bc083b55b784d7e9724c98f56bf6a74c32bca21d15c41",
+        "test_observer.py": "06354711ae7dd0ca46fda715a4caa15f44aedb5ca16400f1cd6e8bfea388a72d"
+      },
+      "memory": "1Gi",
+      "name": "om26-c3m3078b00f5du-floors.1",
+      "output_sha256": "622ee1a08b1e05a7ce151fe671f2f3af7e8e21843414e8176355a4575b211584",
+      "progress": "test_floors (test_observer.Control.test_floors) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+      "receipt": "Wed Dec 30 07:09:50 PM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\nafbc0a16aea1be75354bc083b55b784d7e9724c98f56bf6a74c32bca21d15c41  records.py\n406bf87f4d83ab81238fe443be3d50cb8c39d9bff11d5b6cabd59bfcc2d70b1d  observe.py\n513163167358ffb91a12fda0898296e1df93e7aeb4a51bab072e0f4d35e378a2  compare.py\n4e37746e80ac82c734930db1a19da6c2953e97c6e32b93bed76d8b4e70384704  cosmic_groups.py\n06354711ae7dd0ca46fda715a4caa15f44aedb5ca16400f1cd6e8bfea388a72d  test_observer.py\nWed Dec 30 07:09:50 PM UTC 2026\nstatus 0\n622ee1a08b1e05a7ce151fe671f2f3af7e8e21843414e8176355a4575b211584  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "start": "Wed Dec 30 07:09:50 PM UTC 2026",
+      "threads": 1
+    },
+    "spatial": {
+      "args": [
+        "timeout",
+        "900",
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_observer.Control.test_spatial"
+      ],
+      "command_sha256": "6610057ef1158b91595c6e5b00f09c723ac6279c1b44aea4017f26920b286020",
+      "cpu": 1,
+      "end": "Wed Dec 30 07:09:59 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "compare.py": "513163167358ffb91a12fda0898296e1df93e7aeb4a51bab072e0f4d35e378a2",
+        "cosmic_groups.py": "4e37746e80ac82c734930db1a19da6c2953e97c6e32b93bed76d8b4e70384704",
+        "observe.py": "406bf87f4d83ab81238fe443be3d50cb8c39d9bff11d5b6cabd59bfcc2d70b1d",
+        "records.py": "afbc0a16aea1be75354bc083b55b784d7e9724c98f56bf6a74c32bca21d15c41",
+        "test_observer.py": "06354711ae7dd0ca46fda715a4caa15f44aedb5ca16400f1cd6e8bfea388a72d"
+      },
+      "memory": "1Gi",
+      "name": "om26-c3m3078b00f5du-spatial.1",
+      "output_sha256": "4b8fe6e3d93d7043bd4e777f0a486e18a8f1b718eabc0b2508b8eec1d020ed7f",
+      "progress": "test_spatial (test_observer.Control.test_spatial) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+      "receipt": "Wed Dec 30 07:09:59 PM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\nafbc0a16aea1be75354bc083b55b784d7e9724c98f56bf6a74c32bca21d15c41  records.py\n406bf87f4d83ab81238fe443be3d50cb8c39d9bff11d5b6cabd59bfcc2d70b1d  observe.py\n513163167358ffb91a12fda0898296e1df93e7aeb4a51bab072e0f4d35e378a2  compare.py\n4e37746e80ac82c734930db1a19da6c2953e97c6e32b93bed76d8b4e70384704  cosmic_groups.py\n06354711ae7dd0ca46fda715a4caa15f44aedb5ca16400f1cd6e8bfea388a72d  test_observer.py\nWed Dec 30 07:09:59 PM UTC 2026\nstatus 0\n4b8fe6e3d93d7043bd4e777f0a486e18a8f1b718eabc0b2508b8eec1d020ed7f  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "start": "Wed Dec 30 07:09:59 PM UTC 2026",
+      "threads": 1
+    },
+    "thermal": {
+      "args": [
+        "timeout",
+        "900",
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_observer.Control.test_thermal"
+      ],
+      "command_sha256": "29412de6de0093453fd615f5cb92fefa7bbdefdc197ec525f398d5d1670a2404",
+      "cpu": 1,
+      "end": "Wed Dec 30 07:10:01 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "compare.py": "513163167358ffb91a12fda0898296e1df93e7aeb4a51bab072e0f4d35e378a2",
+        "cosmic_groups.py": "4e37746e80ac82c734930db1a19da6c2953e97c6e32b93bed76d8b4e70384704",
+        "observe.py": "406bf87f4d83ab81238fe443be3d50cb8c39d9bff11d5b6cabd59bfcc2d70b1d",
+        "records.py": "afbc0a16aea1be75354bc083b55b784d7e9724c98f56bf6a74c32bca21d15c41",
+        "test_observer.py": "06354711ae7dd0ca46fda715a4caa15f44aedb5ca16400f1cd6e8bfea388a72d"
+      },
+      "memory": "1Gi",
+      "name": "om26-c3m3078b00f5du-thermal.1",
+      "output_sha256": "32314dc5f927cb27ca8ec104e6b16af23b54cc3eded7fda28d25359e7408b6ee",
+      "progress": "test_thermal (test_observer.Control.test_thermal) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+      "receipt": "Wed Dec 30 07:10:01 PM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\nafbc0a16aea1be75354bc083b55b784d7e9724c98f56bf6a74c32bca21d15c41  records.py\n406bf87f4d83ab81238fe443be3d50cb8c39d9bff11d5b6cabd59bfcc2d70b1d  observe.py\n513163167358ffb91a12fda0898296e1df93e7aeb4a51bab072e0f4d35e378a2  compare.py\n4e37746e80ac82c734930db1a19da6c2953e97c6e32b93bed76d8b4e70384704  cosmic_groups.py\n06354711ae7dd0ca46fda715a4caa15f44aedb5ca16400f1cd6e8bfea388a72d  test_observer.py\nWed Dec 30 07:10:01 PM UTC 2026\nstatus 0\n32314dc5f927cb27ca8ec104e6b16af23b54cc3eded7fda28d25359e7408b6ee  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "start": "Wed Dec 30 07:10:01 PM UTC 2026",
+      "threads": 1
+    },
+    "time": {
+      "args": [
+        "timeout",
+        "900",
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_observer.Control.test_time"
+      ],
+      "command_sha256": "0f382e31efb3acc7b2758608a45b49b95127d3a0efc54572986265872f89fbd7",
+      "cpu": 1,
+      "end": "Wed Dec 30 07:09:48 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "compare.py": "513163167358ffb91a12fda0898296e1df93e7aeb4a51bab072e0f4d35e378a2",
+        "cosmic_groups.py": "4e37746e80ac82c734930db1a19da6c2953e97c6e32b93bed76d8b4e70384704",
+        "observe.py": "406bf87f4d83ab81238fe443be3d50cb8c39d9bff11d5b6cabd59bfcc2d70b1d",
+        "records.py": "afbc0a16aea1be75354bc083b55b784d7e9724c98f56bf6a74c32bca21d15c41",
+        "test_observer.py": "06354711ae7dd0ca46fda715a4caa15f44aedb5ca16400f1cd6e8bfea388a72d"
+      },
+      "memory": "1Gi",
+      "name": "om26-c3m3078b00f5du-time.1",
+      "output_sha256": "947d7f1b0b4c865e44fb18ba26036c0e2292afa9692b738316adfeffa764040a",
+      "progress": "test_time (test_observer.Control.test_time) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+      "receipt": "Wed Dec 30 07:09:48 PM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\nafbc0a16aea1be75354bc083b55b784d7e9724c98f56bf6a74c32bca21d15c41  records.py\n406bf87f4d83ab81238fe443be3d50cb8c39d9bff11d5b6cabd59bfcc2d70b1d  observe.py\n513163167358ffb91a12fda0898296e1df93e7aeb4a51bab072e0f4d35e378a2  compare.py\n4e37746e80ac82c734930db1a19da6c2953e97c6e32b93bed76d8b4e70384704  cosmic_groups.py\n06354711ae7dd0ca46fda715a4caa15f44aedb5ca16400f1cd6e8bfea388a72d  test_observer.py\nWed Dec 30 07:09:48 PM UTC 2026\nstatus 0\n947d7f1b0b4c865e44fb18ba26036c0e2292afa9692b738316adfeffa764040a  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "start": "Wed Dec 30 07:09:48 PM UTC 2026",
+      "threads": 1
+    },
+    "transfer": {
+      "args": [
+        "timeout",
+        "900",
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_observer.Control.test_transfer"
+      ],
+      "command_sha256": "df29574c5d07894fae4894f1b2127da40febab595f377cee1003a94495e8f9f1",
+      "cpu": 1,
+      "end": "Wed Dec 30 07:09:52 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "compare.py": "513163167358ffb91a12fda0898296e1df93e7aeb4a51bab072e0f4d35e378a2",
+        "cosmic_groups.py": "4e37746e80ac82c734930db1a19da6c2953e97c6e32b93bed76d8b4e70384704",
+        "observe.py": "406bf87f4d83ab81238fe443be3d50cb8c39d9bff11d5b6cabd59bfcc2d70b1d",
+        "records.py": "afbc0a16aea1be75354bc083b55b784d7e9724c98f56bf6a74c32bca21d15c41",
+        "test_observer.py": "06354711ae7dd0ca46fda715a4caa15f44aedb5ca16400f1cd6e8bfea388a72d"
+      },
+      "memory": "1Gi",
+      "name": "om26-c3m3078b00f5du-transfer.1",
+      "output_sha256": "476176049a009145c4e6df0b8523ee1be06d3f3e038aba39ab5fab6aaf70b409",
+      "progress": "test_transfer (test_observer.Control.test_transfer) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+      "receipt": "Wed Dec 30 07:09:52 PM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\nafbc0a16aea1be75354bc083b55b784d7e9724c98f56bf6a74c32bca21d15c41  records.py\n406bf87f4d83ab81238fe443be3d50cb8c39d9bff11d5b6cabd59bfcc2d70b1d  observe.py\n513163167358ffb91a12fda0898296e1df93e7aeb4a51bab072e0f4d35e378a2  compare.py\n4e37746e80ac82c734930db1a19da6c2953e97c6e32b93bed76d8b4e70384704  cosmic_groups.py\n06354711ae7dd0ca46fda715a4caa15f44aedb5ca16400f1cd6e8bfea388a72d  test_observer.py\nWed Dec 30 07:09:52 PM UTC 2026\nstatus 0\n476176049a009145c4e6df0b8523ee1be06d3f3e038aba39ab5fab6aaf70b409  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "start": "Wed Dec 30 07:09:52 PM UTC 2026",
+      "threads": 1
+    }
+  },
+  "source": "78b00f5d4fbd1fc0fef6fc6ff22bb106f5498acc"
+}
