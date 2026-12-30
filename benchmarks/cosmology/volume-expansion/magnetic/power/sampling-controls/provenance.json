@@ -1,0 +1,71 @@
+{
+  "revision": "a096f7390932611e74074acbb483b6343a5415b7",
+  "runs": {
+    "inventory": {
+      "archived_sha256": "d0833519ea6b1c842f7ebab94de7e81def38a679d030494570550b75df5fee0e",
+      "args": [
+        "python3",
+        "-B",
+        "test_sampling.py",
+        "Sampling.test_inventory",
+        "-v"
+      ],
+      "command_sha256": "d78be8be3f4550bb177e6d393659a991076c3752ba966126ecddea62b9259531",
+      "cpu": 1,
+      "end": "Tue Dec 29 11:45:48 PM UTC 2026",
+      "group": "powd2sam",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "power.py": "8df17b258a2132a0548e3f21517b17b9042be60dc9016f4d3922ce027c00f4c9",
+        "sampling.py": "ecba45c09aff2e97fa1471db47e55e837118c025781800e9471eb47c671547cd",
+        "test_sampling.py": "44530ff3c0252d91d768cadfc92c1b21fc27dd24bfc9a794f9d98305a879c801"
+      },
+      "memory": "1Gi",
+      "name": "c2d29-powd2sam-inventory.1",
+      "output_sha256": "d0833519ea6b1c842f7ebab94de7e81def38a679d030494570550b75df5fee0e",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Tue Dec 29 11:45:48 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "reversal": {
+      "archived_sha256": "1cb4f9d620c5b615adedc3b16ee251523e663d81f49f6c09c5241a9e72d7438b",
+      "args": [
+        "python3",
+        "-B",
+        "test_sampling.py",
+        "Sampling.test_reversal",
+        "-v"
+      ],
+      "command_sha256": "4facab0a4f0a3c76e59588efe6f5e9a317e397e5a4c60257ccbbc6b42e3ad45f",
+      "cpu": 1,
+      "end": "Tue Dec 29 11:45:46 PM UTC 2026",
+      "group": "powd2sam",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "power.py": "8df17b258a2132a0548e3f21517b17b9042be60dc9016f4d3922ce027c00f4c9",
+        "sampling.py": "ecba45c09aff2e97fa1471db47e55e837118c025781800e9471eb47c671547cd",
+        "test_sampling.py": "44530ff3c0252d91d768cadfc92c1b21fc27dd24bfc9a794f9d98305a879c801"
+      },
+      "memory": "1Gi",
+      "name": "c2d29-powd2sam-reversal.1",
+      "output_sha256": "1cb4f9d620c5b615adedc3b16ee251523e663d81f49f6c09c5241a9e72d7438b",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Tue Dec 29 11:45:46 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    }
+  }
+}

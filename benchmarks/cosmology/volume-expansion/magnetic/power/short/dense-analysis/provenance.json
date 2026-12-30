@@ -1,0 +1,77 @@
+{
+  "revision": "ed788ac72a6b9caeedb95c3e63d25a54029dc66b",
+  "runs": {
+    "r3d15": {
+      "archived_sha256": "929fe60091374e9ec901d37941d79be6b8945225a0aaa573b294680aa7117b45",
+      "args": [
+        "timeout",
+        "900",
+        "python3",
+        "-B",
+        "probe.py",
+        "3",
+        "15"
+      ],
+      "command_sha256": "78b6e2909bad3a7e556b50633430361b924858e7b6fee43aa4c2db36f0539fdc",
+      "cpu": 1,
+      "end": "Wed Dec 30 12:25:54 AM UTC 2026",
+      "group": "sread3x15",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "power.py": "8df17b258a2132a0548e3f21517b17b9042be60dc9016f4d3922ce027c00f4c9",
+        "probe.py": "94306f01af3087dda5e3f7f3468aa0278611a40509f048f9030998828b3dff2b",
+        "slab.py": "686e05fa372c2b2b869a169993aa9368b630b32d146ed629c1ba10fce75bfe05",
+        "trace.txt": "7869a1d251571b3213bf0ad7408a303ceab0c4fee3f824351cb4659a8cb1ab69"
+      },
+      "memory": "1Gi",
+      "name": "c2d30x-sread3x15-r3d15.1",
+      "output_sha256": "929fe60091374e9ec901d37941d79be6b8945225a0aaa573b294680aa7117b45",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Wed Dec 30 12:25:54 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "r6d15": {
+      "archived_sha256": "c5f8ae082613df17001031f7f3e49994ba51c29e8db0df1c87b33e00b252fe5f",
+      "args": [
+        "timeout",
+        "900",
+        "python3",
+        "-B",
+        "probe.py",
+        "6",
+        "15"
+      ],
+      "command_sha256": "cd665de298c045d8b0a6448d4f70308cf5b529887f4b727c4a8e1acab4841d15",
+      "cpu": 1,
+      "end": "Wed Dec 30 12:25:52 AM UTC 2026",
+      "group": "sread6x15",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "power.py": "8df17b258a2132a0548e3f21517b17b9042be60dc9016f4d3922ce027c00f4c9",
+        "probe.py": "94306f01af3087dda5e3f7f3468aa0278611a40509f048f9030998828b3dff2b",
+        "slab.py": "686e05fa372c2b2b869a169993aa9368b630b32d146ed629c1ba10fce75bfe05",
+        "trace.txt": "d32cbebddec05f3160c76cedd51590c9a3819499ac070e4db7ed6560762e4527"
+      },
+      "memory": "1Gi",
+      "name": "c2d30x-sread6x15-r6d15.1",
+      "output_sha256": "c5f8ae082613df17001031f7f3e49994ba51c29e8db0df1c87b33e00b252fe5f",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Wed Dec 30 12:25:52 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    }
+  }
+}

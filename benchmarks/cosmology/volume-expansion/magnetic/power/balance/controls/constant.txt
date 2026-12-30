@@ -1,0 +1,6 @@
+test_constant (__main__.Balance.test_constant) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

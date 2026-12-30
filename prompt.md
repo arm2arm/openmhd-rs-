@@ -4907,6 +4907,10 @@ This approved merging PR #514 into the branch for #513, keeping both prompt hist
 
 > show me the 100 pc trial results once they finish
 
+**01:23 UTC · Codex in Orca (user)**
+
+> Continue with the registered control comparing long binding energy changes against the spectral force on the same gas states.
+
 **01:26 UTC · Claude in Orca (user)**
 
 > show me the 48 pc results once they finish
@@ -4914,6 +4918,10 @@ This approved merging PR #514 into the branch for #513, keeping both prompt hist
 **01:26 UTC · Claude in Orca (user)**
 
 > show me the damping PR once it's open
+
+**01:49 UTC · Codex in Orca (user)**
+
+> Continue with a registered control testing whether centroid motion and mass transfer explain the full energy defect.
 
 **01:54 UTC · Claude in Orca (user)**
 

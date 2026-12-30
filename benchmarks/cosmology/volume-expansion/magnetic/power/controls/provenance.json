@@ -1,0 +1,133 @@
+{
+  "revision": "54e1ebf8b63b89a77db65753f4c613e6578e7188",
+  "runs": {
+    "integrated_flux": {
+      "archived_sha256": "c1bb0d10fff683791ac558f36c2d18099d1be677ce46c769e2d4735eeb426787",
+      "args": [
+        "python3",
+        "-B",
+        "test_power.py",
+        "Power.test_integrated_flux",
+        "-v"
+      ],
+      "command_sha256": "bb0f61cf8c95e6078eaf8a25b33d9e01227d9872cabc78d2103619f52b15e1b0",
+      "cpu": 1,
+      "end": "Tue Dec 29 11:35:55 PM UTC 2026",
+      "group": "powd1p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "power.py": "8df17b258a2132a0548e3f21517b17b9042be60dc9016f4d3922ce027c00f4c9",
+        "test_power.py": "06712a6db43ae30885c7a8bab044030501381c0055b37c590ab08cd5121afe23"
+      },
+      "memory": "1Gi",
+      "name": "c2d29-powd1p-integrated-flux.1",
+      "output_sha256": "c1bb0d10fff683791ac558f36c2d18099d1be677ce46c769e2d4735eeb426787",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Tue Dec 29 11:35:55 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "partition": {
+      "archived_sha256": "760647ebb60706188edf6ae81b091abd47355cd1b54184a5dcf6623ebd4178f1",
+      "args": [
+        "python3",
+        "-B",
+        "test_power.py",
+        "Power.test_partition",
+        "-v"
+      ],
+      "command_sha256": "f12feb751e5ff2e63c3eb93ee6190a4457f66058281ef0423deff50acaff0231",
+      "cpu": 1,
+      "end": "Tue Dec 29 11:36:11 PM UTC 2026",
+      "group": "powd1p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "power.py": "8df17b258a2132a0548e3f21517b17b9042be60dc9016f4d3922ce027c00f4c9",
+        "test_power.py": "06712a6db43ae30885c7a8bab044030501381c0055b37c590ab08cd5121afe23"
+      },
+      "memory": "1Gi",
+      "name": "c2d29-powd1p-partition.1",
+      "output_sha256": "760647ebb60706188edf6ae81b091abd47355cd1b54184a5dcf6623ebd4178f1",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Tue Dec 29 11:36:10 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "records": {
+      "archived_sha256": "4320fd6ce510725547d447dae5e53b8eb0a2c321eb017819faebd56547cfc02b",
+      "args": [
+        "python3",
+        "-B",
+        "test_power.py",
+        "Power.test_records",
+        "-v"
+      ],
+      "command_sha256": "a124469b73665069ccc75a5cf9d097272bf93385eb407c6b5f1ea6b57f31520e",
+      "cpu": 1,
+      "end": "Tue Dec 29 11:38:20 PM UTC 2026",
+      "group": "powd1p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "power.py": "8df17b258a2132a0548e3f21517b17b9042be60dc9016f4d3922ce027c00f4c9",
+        "test_power.py": "06712a6db43ae30885c7a8bab044030501381c0055b37c590ab08cd5121afe23"
+      },
+      "memory": "1Gi",
+      "name": "c2d29-powd1p-records.1",
+      "output_sha256": "4320fd6ce510725547d447dae5e53b8eb0a2c321eb017819faebd56547cfc02b",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Tue Dec 29 11:38:20 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "scalar_is_not_a_physical_field": {
+      "archived_sha256": "306d1fdd286268eceec8408b789484b7d1c8bc18821fc697dd3cb45bd1b2efb9",
+      "args": [
+        "python3",
+        "-B",
+        "test_power.py",
+        "Power.test_scalar_is_not_a_physical_field",
+        "-v"
+      ],
+      "command_sha256": "07bc627fec0dec8df1103802d3f7af3fb52eb90abb4ea81b05bedc39e4b5353d",
+      "cpu": 1,
+      "end": "Tue Dec 29 11:36:20 PM UTC 2026",
+      "group": "powd1p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "power.py": "8df17b258a2132a0548e3f21517b17b9042be60dc9016f4d3922ce027c00f4c9",
+        "test_power.py": "06712a6db43ae30885c7a8bab044030501381c0055b37c590ab08cd5121afe23"
+      },
+      "memory": "1Gi",
+      "name": "c2d29-powd1p-scalar-is-not-a-physical-field.1",
+      "output_sha256": "306d1fdd286268eceec8408b789484b7d1c8bc18821fc697dd3cb45bd1b2efb9",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Tue Dec 29 11:36:20 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    }
+  }
+}

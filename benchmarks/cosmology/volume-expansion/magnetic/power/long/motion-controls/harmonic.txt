@@ -1,0 +1,6 @@
+test_harmonic (__main__.Motion.test_harmonic) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

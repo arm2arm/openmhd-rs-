@@ -1,0 +1,83 @@
+{
+  "revision": "7632ad71dff13b1513ac02f26d95d158a50cdaa4",
+  "runs": {
+    "boost": {
+      "archived_sha256": "7b6129814d0bbc9677954d21f7fd67c6065dfa577554bc83ddd29d5b265e3a25",
+      "args": [
+        "timeout",
+        "300",
+        "python3",
+        "-B",
+        "test_centroids.py",
+        "Motion.test_boost",
+        "-v"
+      ],
+      "command_sha256": "14c40840136c8c41615552489d8dce2110dd45ab483a6ab1847f38adaae48614",
+      "cpu": 1,
+      "end": "Wed Dec 30 01:29:44 AM UTC 2026",
+      "group": "centchecks1",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "centroids.py": "3fb34c2324210fae0f688fa62681bbffb24dec3a769c0d8e655395f9d17890ea",
+        "long_work.py": "f16e3e9a6dff48393a9b0b06c56fb4f568e00350168b1376830b30dc18d4236c",
+        "planar.py": "0f430e7f8e5114ed0856e899c0aa27001fb1f15da7b1af76f7cfa03b046eaa1f",
+        "power.py": "8df17b258a2132a0548e3f21517b17b9042be60dc9016f4d3922ce027c00f4c9",
+        "probe.py": "94306f01af3087dda5e3f7f3468aa0278611a40509f048f9030998828b3dff2b",
+        "slab.py": "686e05fa372c2b2b869a169993aa9368b630b32d146ed629c1ba10fce75bfe05",
+        "test_centroids.py": "515a77af549c33a85a415d8a3b9ea294934892168bbc338f415b411af4f0d7a9"
+      },
+      "memory": "1Gi",
+      "name": "c2d30x-centchecks1-boost.1",
+      "output_sha256": "7b6129814d0bbc9677954d21f7fd67c6065dfa577554bc83ddd29d5b265e3a25",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Wed Dec 30 01:29:44 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "harmonic": {
+      "archived_sha256": "f3d3bea8e4bb1d7e7d99beed28e090ae7e27611e75232773b8d1106feea96904",
+      "args": [
+        "timeout",
+        "300",
+        "python3",
+        "-B",
+        "test_centroids.py",
+        "Motion.test_harmonic",
+        "-v"
+      ],
+      "command_sha256": "68bca045907a35cd8f1e5e7af332421bba7198ba87d095377e580c7c415bdc5b",
+      "cpu": 1,
+      "end": "Wed Dec 30 01:29:46 AM UTC 2026",
+      "group": "centchecks1",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "centroids.py": "3fb34c2324210fae0f688fa62681bbffb24dec3a769c0d8e655395f9d17890ea",
+        "long_work.py": "f16e3e9a6dff48393a9b0b06c56fb4f568e00350168b1376830b30dc18d4236c",
+        "planar.py": "0f430e7f8e5114ed0856e899c0aa27001fb1f15da7b1af76f7cfa03b046eaa1f",
+        "power.py": "8df17b258a2132a0548e3f21517b17b9042be60dc9016f4d3922ce027c00f4c9",
+        "probe.py": "94306f01af3087dda5e3f7f3468aa0278611a40509f048f9030998828b3dff2b",
+        "slab.py": "686e05fa372c2b2b869a169993aa9368b630b32d146ed629c1ba10fce75bfe05",
+        "test_centroids.py": "515a77af549c33a85a415d8a3b9ea294934892168bbc338f415b411af4f0d7a9"
+      },
+      "memory": "1Gi",
+      "name": "c2d30x-centchecks1-harmonic.1",
+      "output_sha256": "f3d3bea8e4bb1d7e7d99beed28e090ae7e27611e75232773b8d1106feea96904",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Wed Dec 30 01:29:46 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    }
+  }
+}

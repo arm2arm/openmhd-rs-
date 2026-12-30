@@ -1,0 +1,271 @@
+{
+  "revision": "744779848afa8f3921a1a7d98b8e6fb66d5c2b4d",
+  "runs": {
+    "crossing": {
+      "archived_sha256": "97a14412300db0b5b44cfb933634359f68464021b071da058db9d365d61979b5",
+      "args": [
+        "timeout",
+        "300",
+        "python3",
+        "-B",
+        "test_long.py",
+        "Long.test_crossing",
+        "-v"
+      ],
+      "command_sha256": "2687f01aa065c106e918a5ca83aa9ebb244f7ceb39c66c3fd3558bc900017963",
+      "cpu": 1,
+      "end": "Wed Dec 30 01:27:16 AM UTC 2026",
+      "group": "longchecks1",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "long_work.py": "f16e3e9a6dff48393a9b0b06c56fb4f568e00350168b1376830b30dc18d4236c",
+        "planar.py": "0f430e7f8e5114ed0856e899c0aa27001fb1f15da7b1af76f7cfa03b046eaa1f",
+        "power.py": "8df17b258a2132a0548e3f21517b17b9042be60dc9016f4d3922ce027c00f4c9",
+        "probe.py": "94306f01af3087dda5e3f7f3468aa0278611a40509f048f9030998828b3dff2b",
+        "slab.py": "686e05fa372c2b2b869a169993aa9368b630b32d146ed629c1ba10fce75bfe05",
+        "test_long.py": "d79bb55a206e5409a8d1be287bd0175827fefc17d96f17c0a5368665bfe501cc"
+      },
+      "memory": "1Gi",
+      "name": "c2d30x-longchecks1-crossing.1",
+      "output_sha256": "97a14412300db0b5b44cfb933634359f68464021b071da058db9d365d61979b5",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Wed Dec 30 01:27:16 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "rejection": {
+      "archived_sha256": "cdc77298a569b88eb6a99138602a6eb240f2fd551013002455455ea1ffbf1e3c",
+      "args": [
+        "timeout",
+        "300",
+        "python3",
+        "-B",
+        "test_long.py",
+        "Long.test_rejection",
+        "-v"
+      ],
+      "command_sha256": "c94ef0a7027a683234effdae4015bd66e7c83854c00d0a5f7e6a9ba4df8c7dd7",
+      "cpu": 1,
+      "end": "Wed Dec 30 01:27:20 AM UTC 2026",
+      "group": "longchecks1",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "long_work.py": "f16e3e9a6dff48393a9b0b06c56fb4f568e00350168b1376830b30dc18d4236c",
+        "planar.py": "0f430e7f8e5114ed0856e899c0aa27001fb1f15da7b1af76f7cfa03b046eaa1f",
+        "power.py": "8df17b258a2132a0548e3f21517b17b9042be60dc9016f4d3922ce027c00f4c9",
+        "probe.py": "94306f01af3087dda5e3f7f3468aa0278611a40509f048f9030998828b3dff2b",
+        "slab.py": "686e05fa372c2b2b869a169993aa9368b630b32d146ed629c1ba10fce75bfe05",
+        "test_long.py": "d79bb55a206e5409a8d1be287bd0175827fefc17d96f17c0a5368665bfe501cc"
+      },
+      "memory": "1Gi",
+      "name": "c2d30x-longchecks1-rejection.1",
+      "output_sha256": "cdc77298a569b88eb6a99138602a6eb240f2fd551013002455455ea1ffbf1e3c",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Wed Dec 30 01:27:20 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "rigid": {
+      "archived_sha256": "1b0201f9b85ea240bc6c2983211008c0c6a6f3566de6ee6cc3c3b54714247b0a",
+      "args": [
+        "timeout",
+        "300",
+        "python3",
+        "-B",
+        "test_long.py",
+        "Long.test_rigid",
+        "-v"
+      ],
+      "command_sha256": "7ff521f017dee34f6506e94df3d53d7ef92453c8611213977bf767761edd03b9",
+      "cpu": 1,
+      "end": "Wed Dec 30 01:27:18 AM UTC 2026",
+      "group": "longchecks1",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "long_work.py": "f16e3e9a6dff48393a9b0b06c56fb4f568e00350168b1376830b30dc18d4236c",
+        "planar.py": "0f430e7f8e5114ed0856e899c0aa27001fb1f15da7b1af76f7cfa03b046eaa1f",
+        "power.py": "8df17b258a2132a0548e3f21517b17b9042be60dc9016f4d3922ce027c00f4c9",
+        "probe.py": "94306f01af3087dda5e3f7f3468aa0278611a40509f048f9030998828b3dff2b",
+        "slab.py": "686e05fa372c2b2b869a169993aa9368b630b32d146ed629c1ba10fce75bfe05",
+        "test_long.py": "d79bb55a206e5409a8d1be287bd0175827fefc17d96f17c0a5368665bfe501cc"
+      },
+      "memory": "1Gi",
+      "name": "c2d30x-longchecks1-rigid.1",
+      "output_sha256": "1b0201f9b85ea240bc6c2983211008c0c6a6f3566de6ee6cc3c3b54714247b0a",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Wed Dec 30 01:27:17 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "shape": {
+      "archived_sha256": "15e2eb6834306ae347d473b110379a29b6bc26467d4a54ceb626e736ddbc2f82",
+      "args": [
+        "timeout",
+        "300",
+        "python3",
+        "-B",
+        "test_long.py",
+        "Long.test_shape",
+        "-v"
+      ],
+      "command_sha256": "40641b65083f2940f9ab0bc10c6f44780e289c10c5c5f437df1acec97596489f",
+      "cpu": 1,
+      "end": "Wed Dec 30 01:27:33 AM UTC 2026",
+      "group": "longchecks1",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "long_work.py": "f16e3e9a6dff48393a9b0b06c56fb4f568e00350168b1376830b30dc18d4236c",
+        "planar.py": "0f430e7f8e5114ed0856e899c0aa27001fb1f15da7b1af76f7cfa03b046eaa1f",
+        "power.py": "8df17b258a2132a0548e3f21517b17b9042be60dc9016f4d3922ce027c00f4c9",
+        "probe.py": "94306f01af3087dda5e3f7f3468aa0278611a40509f048f9030998828b3dff2b",
+        "slab.py": "686e05fa372c2b2b869a169993aa9368b630b32d146ed629c1ba10fce75bfe05",
+        "test_long.py": "d79bb55a206e5409a8d1be287bd0175827fefc17d96f17c0a5368665bfe501cc"
+      },
+      "memory": "1Gi",
+      "name": "c2d30x-longchecks1-shape.1",
+      "output_sha256": "15e2eb6834306ae347d473b110379a29b6bc26467d4a54ceb626e736ddbc2f82",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Wed Dec 30 01:27:33 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "uniform": {
+      "archived_sha256": "925efb2c696c97e29a4f3f23656014a71e95e48ca65fe0c5197812f060db956c",
+      "args": [
+        "timeout",
+        "300",
+        "python3",
+        "-B",
+        "test_long.py",
+        "Long.test_uniform",
+        "-v"
+      ],
+      "command_sha256": "c770916a70bcf2cb0b31cc1ed30eeb062597d63e4fbfa925863251dacc6d0839",
+      "cpu": 1,
+      "end": "Wed Dec 30 01:27:26 AM UTC 2026",
+      "group": "longchecks1",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "long_work.py": "f16e3e9a6dff48393a9b0b06c56fb4f568e00350168b1376830b30dc18d4236c",
+        "planar.py": "0f430e7f8e5114ed0856e899c0aa27001fb1f15da7b1af76f7cfa03b046eaa1f",
+        "power.py": "8df17b258a2132a0548e3f21517b17b9042be60dc9016f4d3922ce027c00f4c9",
+        "probe.py": "94306f01af3087dda5e3f7f3468aa0278611a40509f048f9030998828b3dff2b",
+        "slab.py": "686e05fa372c2b2b869a169993aa9368b630b32d146ed629c1ba10fce75bfe05",
+        "test_long.py": "d79bb55a206e5409a8d1be287bd0175827fefc17d96f17c0a5368665bfe501cc"
+      },
+      "memory": "1Gi",
+      "name": "c2d30x-longchecks1-uniform.1",
+      "output_sha256": "925efb2c696c97e29a4f3f23656014a71e95e48ca65fe0c5197812f060db956c",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Wed Dec 30 01:27:26 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "wave": {
+      "archived_sha256": "1e7a3dcf5ea6163f04c850431098a03a191631be9e782d23e10e21637a2201ce",
+      "args": [
+        "timeout",
+        "300",
+        "python3",
+        "-B",
+        "test_long.py",
+        "Long.test_wave",
+        "-v"
+      ],
+      "command_sha256": "c2f0fdef900569faf3841e15a432bbd71c284cd35797f0dacb521d6517927147",
+      "cpu": 1,
+      "end": "Wed Dec 30 01:27:23 AM UTC 2026",
+      "group": "longchecks1",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "long_work.py": "f16e3e9a6dff48393a9b0b06c56fb4f568e00350168b1376830b30dc18d4236c",
+        "planar.py": "0f430e7f8e5114ed0856e899c0aa27001fb1f15da7b1af76f7cfa03b046eaa1f",
+        "power.py": "8df17b258a2132a0548e3f21517b17b9042be60dc9016f4d3922ce027c00f4c9",
+        "probe.py": "94306f01af3087dda5e3f7f3468aa0278611a40509f048f9030998828b3dff2b",
+        "slab.py": "686e05fa372c2b2b869a169993aa9368b630b32d146ed629c1ba10fce75bfe05",
+        "test_long.py": "d79bb55a206e5409a8d1be287bd0175827fefc17d96f17c0a5368665bfe501cc"
+      },
+      "memory": "1Gi",
+      "name": "c2d30x-longchecks1-wave.1",
+      "output_sha256": "1e7a3dcf5ea6163f04c850431098a03a191631be9e782d23e10e21637a2201ce",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Wed Dec 30 01:27:23 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "wrap": {
+      "archived_sha256": "a0d643074304bf4cd0578be46449e9365d0484761fc03fb580248fbe1f30b9ca",
+      "args": [
+        "timeout",
+        "300",
+        "python3",
+        "-B",
+        "test_long.py",
+        "Long.test_wrap",
+        "-v"
+      ],
+      "command_sha256": "e44a8f4c1b0dd81452c62686269c3c087d3743cb096f682f6b284c7c75a49d46",
+      "cpu": 1,
+      "end": "Wed Dec 30 01:27:24 AM UTC 2026",
+      "group": "longchecks1",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "long_work.py": "f16e3e9a6dff48393a9b0b06c56fb4f568e00350168b1376830b30dc18d4236c",
+        "planar.py": "0f430e7f8e5114ed0856e899c0aa27001fb1f15da7b1af76f7cfa03b046eaa1f",
+        "power.py": "8df17b258a2132a0548e3f21517b17b9042be60dc9016f4d3922ce027c00f4c9",
+        "probe.py": "94306f01af3087dda5e3f7f3468aa0278611a40509f048f9030998828b3dff2b",
+        "slab.py": "686e05fa372c2b2b869a169993aa9368b630b32d146ed629c1ba10fce75bfe05",
+        "test_long.py": "d79bb55a206e5409a8d1be287bd0175827fefc17d96f17c0a5368665bfe501cc"
+      },
+      "memory": "1Gi",
+      "name": "c2d30x-longchecks1-wrap.1",
+      "output_sha256": "a0d643074304bf4cd0578be46449e9365d0484761fc03fb580248fbe1f30b9ca",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Wed Dec 30 01:27:24 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    }
+  }
+}

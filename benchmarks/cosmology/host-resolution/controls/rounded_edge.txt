@@ -1,0 +1,6 @@
+test_rounded_edge (__main__.Sampling.test_rounded_edge) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

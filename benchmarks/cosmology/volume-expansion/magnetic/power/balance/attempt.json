@@ -1,0 +1,210 @@
+{
+  "revision": "5d64ac4f1627732107b4cae0a9bedcef5b522a34",
+  "runs": {
+    "guide-3-2": {
+      "args": [
+        "timeout",
+        "300",
+        "python3",
+        "-B",
+        "balance.py",
+        "guide",
+        "3",
+        "2"
+      ],
+      "command_sha256": "e2ac621c5d5890196ceabf8bb97e83707c453aa01d016df3dec9d8ceea4d3bde",
+      "cpu": 1,
+      "end": "Wed Dec 30 08:57:12 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "balance.py": "faa4ae67ca0df0c03459ccc7cf79ed9d0765f326f726515142eab7ac969b41ea",
+        "centroids.py": "3fb34c2324210fae0f688fa62681bbffb24dec3a769c0d8e655395f9d17890ea",
+        "layers.py": "cf7d8b6053437ddf2d36392eeb7bf65d1b0cf387768e0cc37f96ac99dcffb6ea",
+        "long_work.py": "f16e3e9a6dff48393a9b0b06c56fb4f568e00350168b1376830b30dc18d4236c",
+        "original.txt": "86371c152d429ecc98605bace6f6f168c97a5c209eb643a8f2c8921064fd6904",
+        "planar.py": "0f430e7f8e5114ed0856e899c0aa27001fb1f15da7b1af76f7cfa03b046eaa1f",
+        "power.py": "8df17b258a2132a0548e3f21517b17b9042be60dc9016f4d3922ce027c00f4c9",
+        "probe.py": "94306f01af3087dda5e3f7f3468aa0278611a40509f048f9030998828b3dff2b",
+        "slab.py": "686e05fa372c2b2b869a169993aa9368b630b32d146ed629c1ba10fce75bfe05",
+        "trace.txt": "c30f99b1773b79a11fe06a19ba1227d45f85f156ed0ee6695718362b91247676"
+      },
+      "memory": "1Gi",
+      "name": "c2d30x-balread1guide-3-2-guide-3-2.1",
+      "output_sha256": "157196756bd823970471e269744dbe179d08ba6ae29f4626fdca143b870d26f6",
+      "reason": "ValueError: archived physical rows",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 1,
+      "start": "Wed Dec 30 08:57:12 AM UTC 2026",
+      "threads": 1
+    },
+    "guide-3-4": {
+      "args": [
+        "timeout",
+        "300",
+        "python3",
+        "-B",
+        "balance.py",
+        "guide",
+        "3",
+        "4"
+      ],
+      "command_sha256": "1f4137d959fa13bdf3a36f086631ae7cecd490fd4212af28725188bfa823d87e",
+      "cpu": 1,
+      "end": "Wed Dec 30 08:57:10 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "balance.py": "faa4ae67ca0df0c03459ccc7cf79ed9d0765f326f726515142eab7ac969b41ea",
+        "centroids.py": "3fb34c2324210fae0f688fa62681bbffb24dec3a769c0d8e655395f9d17890ea",
+        "layers.py": "cf7d8b6053437ddf2d36392eeb7bf65d1b0cf387768e0cc37f96ac99dcffb6ea",
+        "long_work.py": "f16e3e9a6dff48393a9b0b06c56fb4f568e00350168b1376830b30dc18d4236c",
+        "original.txt": "66d184e3a228c2057ae82ace5487b16c28e03fb5874615bed403a63f2b1caa67",
+        "planar.py": "0f430e7f8e5114ed0856e899c0aa27001fb1f15da7b1af76f7cfa03b046eaa1f",
+        "power.py": "8df17b258a2132a0548e3f21517b17b9042be60dc9016f4d3922ce027c00f4c9",
+        "probe.py": "94306f01af3087dda5e3f7f3468aa0278611a40509f048f9030998828b3dff2b",
+        "slab.py": "686e05fa372c2b2b869a169993aa9368b630b32d146ed629c1ba10fce75bfe05",
+        "trace.txt": "051e993c869600508009fbf21906b3518f9394e05fd861f79bf3510183d5672c"
+      },
+      "memory": "1Gi",
+      "name": "c2d30x-balread1guide-3-4-guide-3-4.1",
+      "output_sha256": "30c6bba689357cf6aec9c0c91177098917d28939319c0f3e633169b653b15365",
+      "reason": "ValueError: archived physical rows",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 1,
+      "start": "Wed Dec 30 08:57:10 AM UTC 2026",
+      "threads": 1
+    },
+    "guide-6-2": {
+      "args": [
+        "timeout",
+        "300",
+        "python3",
+        "-B",
+        "balance.py",
+        "guide",
+        "6",
+        "2"
+      ],
+      "command_sha256": "fa6fa380d7f985f28084dffae8d64cdb47ef491c71ac9b1f1c589bd7ebbe343e",
+      "cpu": 1,
+      "end": "Wed Dec 30 08:57:06 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "balance.py": "faa4ae67ca0df0c03459ccc7cf79ed9d0765f326f726515142eab7ac969b41ea",
+        "centroids.py": "3fb34c2324210fae0f688fa62681bbffb24dec3a769c0d8e655395f9d17890ea",
+        "layers.py": "cf7d8b6053437ddf2d36392eeb7bf65d1b0cf387768e0cc37f96ac99dcffb6ea",
+        "long_work.py": "f16e3e9a6dff48393a9b0b06c56fb4f568e00350168b1376830b30dc18d4236c",
+        "original.txt": "7363e1f3e3a5c8e019d32e5597b8717629f5c9a49817a529a3697c982d5c95ff",
+        "planar.py": "0f430e7f8e5114ed0856e899c0aa27001fb1f15da7b1af76f7cfa03b046eaa1f",
+        "power.py": "8df17b258a2132a0548e3f21517b17b9042be60dc9016f4d3922ce027c00f4c9",
+        "probe.py": "94306f01af3087dda5e3f7f3468aa0278611a40509f048f9030998828b3dff2b",
+        "slab.py": "686e05fa372c2b2b869a169993aa9368b630b32d146ed629c1ba10fce75bfe05",
+        "trace.txt": "432aab443ef05d7265291b6fe699b61e92ffb9fbf74ee15b3a918bab43cacb59"
+      },
+      "memory": "1Gi",
+      "name": "c2d30x-balread1guide-6-2-guide-6-2.1",
+      "output_sha256": "086ba481ac2f60af0e6d88104eab00060fae3d7480c854e657684a2fc3dce1ce",
+      "reason": "ValueError: archived physical rows",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 1,
+      "start": "Wed Dec 30 08:57:06 AM UTC 2026",
+      "threads": 1
+    },
+    "guide-6-4": {
+      "args": [
+        "timeout",
+        "300",
+        "python3",
+        "-B",
+        "balance.py",
+        "guide",
+        "6",
+        "4"
+      ],
+      "command_sha256": "2eba2ec221ecee91e49034094e184d9a8ecd49a1d1b7025b5f2b0e4e44dc5fbc",
+      "cpu": 1,
+      "end": "Wed Dec 30 08:57:09 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "balance.py": "faa4ae67ca0df0c03459ccc7cf79ed9d0765f326f726515142eab7ac969b41ea",
+        "centroids.py": "3fb34c2324210fae0f688fa62681bbffb24dec3a769c0d8e655395f9d17890ea",
+        "layers.py": "cf7d8b6053437ddf2d36392eeb7bf65d1b0cf387768e0cc37f96ac99dcffb6ea",
+        "long_work.py": "f16e3e9a6dff48393a9b0b06c56fb4f568e00350168b1376830b30dc18d4236c",
+        "original.txt": "e5431c0c5df479a1180c70c003aff295df598df9a007f79b80f60dd74af58b5d",
+        "planar.py": "0f430e7f8e5114ed0856e899c0aa27001fb1f15da7b1af76f7cfa03b046eaa1f",
+        "power.py": "8df17b258a2132a0548e3f21517b17b9042be60dc9016f4d3922ce027c00f4c9",
+        "probe.py": "94306f01af3087dda5e3f7f3468aa0278611a40509f048f9030998828b3dff2b",
+        "slab.py": "686e05fa372c2b2b869a169993aa9368b630b32d146ed629c1ba10fce75bfe05",
+        "trace.txt": "cf2944a983ebe25373650074b24bb157a573508cdf6e902303bdc0cd971f99c4"
+      },
+      "memory": "1Gi",
+      "name": "c2d30x-balread1guide-6-4-guide-6-4.1",
+      "output_sha256": "3c64f43f6dfb5eb26a872beea586ddab746ed6c433790bab0b6e93042ad77688",
+      "reason": "ValueError: archived physical rows",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 1,
+      "start": "Wed Dec 30 08:57:08 AM UTC 2026",
+      "threads": 1
+    },
+    "zero-3-4": {
+      "args": [
+        "timeout",
+        "300",
+        "python3",
+        "-B",
+        "balance.py",
+        "zero",
+        "3",
+        "4"
+      ],
+      "command_sha256": "459c8d0001bf378013e96f4f30472eb90b98e47dee82885c813650d6396ab9a5",
+      "cpu": 1,
+      "end": "Wed Dec 30 08:57:23 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "balance.py": "faa4ae67ca0df0c03459ccc7cf79ed9d0765f326f726515142eab7ac969b41ea",
+        "centroids.py": "3fb34c2324210fae0f688fa62681bbffb24dec3a769c0d8e655395f9d17890ea",
+        "layers.py": "cf7d8b6053437ddf2d36392eeb7bf65d1b0cf387768e0cc37f96ac99dcffb6ea",
+        "long_work.py": "f16e3e9a6dff48393a9b0b06c56fb4f568e00350168b1376830b30dc18d4236c",
+        "original.txt": "3667dbbc7a5ae131cc0f2f9303ff5ad054385397b37799e97850f3655abee82b",
+        "planar.py": "0f430e7f8e5114ed0856e899c0aa27001fb1f15da7b1af76f7cfa03b046eaa1f",
+        "power.py": "8df17b258a2132a0548e3f21517b17b9042be60dc9016f4d3922ce027c00f4c9",
+        "probe.py": "94306f01af3087dda5e3f7f3468aa0278611a40509f048f9030998828b3dff2b",
+        "slab.py": "686e05fa372c2b2b869a169993aa9368b630b32d146ed629c1ba10fce75bfe05",
+        "trace.txt": "982ada96bc537b70b43392ecdb4a7cd93670b96cb4f310a6d5bb7d98f662ad17"
+      },
+      "memory": "1Gi",
+      "name": "c2d30x-balread1zero-3-4-zero-3-4.1",
+      "output_sha256": "2dd8786060944cebfcca53644ef4db65310d64574f72d168d6cb06db59936653",
+      "reason": "ValueError: archived physical rows",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 1,
+      "start": "Wed Dec 30 08:57:23 AM UTC 2026",
+      "threads": 1
+    }
+  }
+}

@@ -1,0 +1,328 @@
+{
+  "revision": "4aadcb308980942e8d90bd208614b810f878faf6",
+  "runs": {
+    "absence": {
+      "archived_sha256": "e9d0e64aff7bba3d2a487119717984a6fbbb3c7956f360379875f62ab3310207",
+      "args": [
+        "python3",
+        "-B",
+        "test_sampling.py",
+        "Sampling.test_absence",
+        "-v"
+      ],
+      "command_sha256": "ac92045879621def2a52f91939429a9ab5dfff7e38e8d8d986e5a77855c18285",
+      "cpu": 1,
+      "end": "Wed Dec 30 12:10:32 AM UTC 2026",
+      "group": "hctrl1",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "sampling.py": "da9d6894523e22098d6ac8425f5be132513574dd88c5e1e3bd0eaf8a8fab0900",
+        "test_sampling.py": "9d1f162da37c7ff85c6897301a796b759d50e32d77dc64ee934e8896bbde0623"
+      },
+      "memory": "1Gi",
+      "name": "c3d30r-hctrl1-absence.1",
+      "output_sha256": "e9d0e64aff7bba3d2a487119717984a6fbbb3c7956f360379875f62ab3310207",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Wed Dec 30 12:10:32 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "compile": {
+      "archived_sha256": "c83a26e23e666e2fe50d2adfb2b055f819a2cad80396a8c25d0c247b299392ce",
+      "args": [
+        "python3",
+        "-B",
+        "-c",
+        "import sys,py_compile; [py_compile.compile(p,doraise=True) for p in sys.argv[1:]]; print(sys.version)",
+        "sampling.py",
+        "extract.py",
+        "test_sampling.py"
+      ],
+      "command_sha256": "02d319aa38112477265302a97fbfa8575b4c3cd4b721d9d719f97d6f11387d90",
+      "cpu": 1,
+      "end": "Wed Dec 30 12:10:04 AM UTC 2026",
+      "group": "hpre1",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "extract.py": "6a99bc501551040b271cc781d452e3e61a834d3e17607ed5825379045a93465d",
+        "sampling.py": "da9d6894523e22098d6ac8425f5be132513574dd88c5e1e3bd0eaf8a8fab0900",
+        "test_sampling.py": "9d1f162da37c7ff85c6897301a796b759d50e32d77dc64ee934e8896bbde0623"
+      },
+      "memory": "1Gi",
+      "name": "c3d30r-hpre1-compile.1",
+      "output_sha256": "c83a26e23e666e2fe50d2adfb2b055f819a2cad80396a8c25d0c247b299392ce",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Wed Dec 30 12:10:04 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "exact_ratio": {
+      "archived_sha256": "4bf4240a86cbabf6068fc10f59bc96dc0e78a98dc0672ad85ebe102662379144",
+      "args": [
+        "python3",
+        "-B",
+        "test_sampling.py",
+        "Sampling.test_exact_ratio",
+        "-v"
+      ],
+      "command_sha256": "8c8174a8c1cb6703abc7cc2e3616fab1c28c3b4afa41428bbe1c2997fb12786b",
+      "cpu": 1,
+      "end": "Wed Dec 30 12:10:40 AM UTC 2026",
+      "group": "hctrl1",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "sampling.py": "da9d6894523e22098d6ac8425f5be132513574dd88c5e1e3bd0eaf8a8fab0900",
+        "test_sampling.py": "9d1f162da37c7ff85c6897301a796b759d50e32d77dc64ee934e8896bbde0623"
+      },
+      "memory": "1Gi",
+      "name": "c3d30r-hctrl1-exact-ratio.1",
+      "output_sha256": "4bf4240a86cbabf6068fc10f59bc96dc0e78a98dc0672ad85ebe102662379144",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Wed Dec 30 12:10:40 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "half_open": {
+      "archived_sha256": "8ce7fb320a8e79b8207ce64cdbd1926fa482d580d20ca633af07e006391e4b82",
+      "args": [
+        "python3",
+        "-B",
+        "test_sampling.py",
+        "Sampling.test_half_open",
+        "-v"
+      ],
+      "command_sha256": "a03e92574591b660f4d1d81f9eac5df757a2571fb7fd7b699f16a82178f07690",
+      "cpu": 1,
+      "end": "Wed Dec 30 12:10:34 AM UTC 2026",
+      "group": "hctrl1",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "sampling.py": "da9d6894523e22098d6ac8425f5be132513574dd88c5e1e3bd0eaf8a8fab0900",
+        "test_sampling.py": "9d1f162da37c7ff85c6897301a796b759d50e32d77dc64ee934e8896bbde0623"
+      },
+      "memory": "1Gi",
+      "name": "c3d30r-hctrl1-half-open.1",
+      "output_sha256": "8ce7fb320a8e79b8207ce64cdbd1926fa482d580d20ca633af07e006391e4b82",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Wed Dec 30 12:10:34 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "incomplete": {
+      "archived_sha256": "da8fc27b176ea36a3df0d85a4faf73f31de15a3f451fae4398e6dec145f3f93b",
+      "args": [
+        "python3",
+        "-B",
+        "test_sampling.py",
+        "Sampling.test_incomplete",
+        "-v"
+      ],
+      "command_sha256": "9bcf1dc611447b9929dbfa09cbeb9793ec5989a5ea4310aa66918b94ad09a97b",
+      "cpu": 1,
+      "end": "Wed Dec 30 12:10:42 AM UTC 2026",
+      "group": "hctrl1",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "sampling.py": "da9d6894523e22098d6ac8425f5be132513574dd88c5e1e3bd0eaf8a8fab0900",
+        "test_sampling.py": "9d1f162da37c7ff85c6897301a796b759d50e32d77dc64ee934e8896bbde0623"
+      },
+      "memory": "1Gi",
+      "name": "c3d30r-hctrl1-incomplete.1",
+      "output_sha256": "da8fc27b176ea36a3df0d85a4faf73f31de15a3f451fae4398e6dec145f3f93b",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Wed Dec 30 12:10:42 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "mismatch": {
+      "archived_sha256": "a57c095ae1b2e3b4f353219e4d5c5fb449536f0b2388d547efce6f5fc4b92d86",
+      "args": [
+        "python3",
+        "-B",
+        "test_sampling.py",
+        "Sampling.test_mismatch",
+        "-v"
+      ],
+      "command_sha256": "f87fc65370b74fb658c475112cb86590e1bccd102a0693635601396b45129328",
+      "cpu": 1,
+      "end": "Wed Dec 30 12:10:28 AM UTC 2026",
+      "group": "hctrl1",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "sampling.py": "da9d6894523e22098d6ac8425f5be132513574dd88c5e1e3bd0eaf8a8fab0900",
+        "test_sampling.py": "9d1f162da37c7ff85c6897301a796b759d50e32d77dc64ee934e8896bbde0623"
+      },
+      "memory": "1Gi",
+      "name": "c3d30r-hctrl1-mismatch.1",
+      "output_sha256": "a57c095ae1b2e3b4f353219e4d5c5fb449536f0b2388d547efce6f5fc4b92d86",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Wed Dec 30 12:10:27 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "occupancy": {
+      "archived_sha256": "3a34c56dbb1d489532d8685166c4b0b502bf0265664a34188922e689daa497b5",
+      "args": [
+        "python3",
+        "-B",
+        "test_sampling.py",
+        "Sampling.test_occupancy",
+        "-v"
+      ],
+      "command_sha256": "49552781ffd8c077a173329235d11a2c4c3c339b739b648eb446b546695d7b5c",
+      "cpu": 1,
+      "end": "Wed Dec 30 12:10:44 AM UTC 2026",
+      "group": "hctrl1",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "sampling.py": "da9d6894523e22098d6ac8425f5be132513574dd88c5e1e3bd0eaf8a8fab0900",
+        "test_sampling.py": "9d1f162da37c7ff85c6897301a796b759d50e32d77dc64ee934e8896bbde0623"
+      },
+      "memory": "1Gi",
+      "name": "c3d30r-hctrl1-occupancy.1",
+      "output_sha256": "3a34c56dbb1d489532d8685166c4b0b502bf0265664a34188922e689daa497b5",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Wed Dec 30 12:10:44 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "rounded_edge": {
+      "archived_sha256": "51f970cd7a11e82b3735cdc73bd64f364e8fbced0f5ba23b8ea4612dd80e3432",
+      "args": [
+        "python3",
+        "-B",
+        "test_sampling.py",
+        "Sampling.test_rounded_edge",
+        "-v"
+      ],
+      "command_sha256": "6fb19b6e12e9ea42aa6f50adc03d19301e48d7b86708d713a743462bfed4c1a0",
+      "cpu": 1,
+      "end": "Wed Dec 30 12:10:38 AM UTC 2026",
+      "group": "hctrl1",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "sampling.py": "da9d6894523e22098d6ac8425f5be132513574dd88c5e1e3bd0eaf8a8fab0900",
+        "test_sampling.py": "9d1f162da37c7ff85c6897301a796b759d50e32d77dc64ee934e8896bbde0623"
+      },
+      "memory": "1Gi",
+      "name": "c3d30r-hctrl1-rounded-edge.1",
+      "output_sha256": "51f970cd7a11e82b3735cdc73bd64f364e8fbced0f5ba23b8ea4612dd80e3432",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Wed Dec 30 12:10:38 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "tiles": {
+      "archived_sha256": "4b3504ed4ce5bea380b591ddf2cb03ec27edb4511da86fe59d94fc1ea3a02c7c",
+      "args": [
+        "python3",
+        "-B",
+        "test_sampling.py",
+        "Sampling.test_tiles",
+        "-v"
+      ],
+      "command_sha256": "757a4b899f5ffe0aec2b7532d0cf36f33ff0ecb8ef8c4f8749235c49631cd65a",
+      "cpu": 1,
+      "end": "Wed Dec 30 12:10:30 AM UTC 2026",
+      "group": "hctrl1",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "sampling.py": "da9d6894523e22098d6ac8425f5be132513574dd88c5e1e3bd0eaf8a8fab0900",
+        "test_sampling.py": "9d1f162da37c7ff85c6897301a796b759d50e32d77dc64ee934e8896bbde0623"
+      },
+      "memory": "1Gi",
+      "name": "c3d30r-hctrl1-tiles.1",
+      "output_sha256": "4b3504ed4ce5bea380b591ddf2cb03ec27edb4511da86fe59d94fc1ea3a02c7c",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Wed Dec 30 12:10:30 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "units": {
+      "archived_sha256": "6a6672e7c9183bcd6ee9820e8c4e5407e55a7c25ba783ca852d5e09e99647d8c",
+      "args": [
+        "python3",
+        "-B",
+        "test_sampling.py",
+        "Sampling.test_units",
+        "-v"
+      ],
+      "command_sha256": "2c22dbe2ee1ac542fdded0ad5d8e79d80744aaa12dcafcb40495fbc93b104b61",
+      "cpu": 1,
+      "end": "Wed Dec 30 12:10:36 AM UTC 2026",
+      "group": "hctrl1",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "sampling.py": "da9d6894523e22098d6ac8425f5be132513574dd88c5e1e3bd0eaf8a8fab0900",
+        "test_sampling.py": "9d1f162da37c7ff85c6897301a796b759d50e32d77dc64ee934e8896bbde0623"
+      },
+      "memory": "1Gi",
+      "name": "c3d30r-hctrl1-units.1",
+      "output_sha256": "6a6672e7c9183bcd6ee9820e8c4e5407e55a7c25ba783ca852d5e09e99647d8c",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Wed Dec 30 12:10:36 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    }
+  }
+}

@@ -1,0 +1,6 @@
+test_reciprocal (__main__.Slab.test_reciprocal) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK

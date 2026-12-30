@@ -1,0 +1,6 @@
+test_scalar_is_not_a_physical_field (__main__.Power.test_scalar_is_not_a_physical_field) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
