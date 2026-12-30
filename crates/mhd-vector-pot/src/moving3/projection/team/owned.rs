@@ -15,7 +15,6 @@ impl ScreenedCurl {
     /// Collective, including empty cuts. None disables reuse, whereas an
     /// empty history retains the reference second-solve residual floor.
     /// The caller commits both returned increments or neither.
-    #[allow(dead_code, reason = "owner stage call site belongs to #557")]
     pub(in crate::moving3) fn owned_parts(
         &self,
         cut: OwnedStage,

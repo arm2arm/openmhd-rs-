@@ -19,6 +19,7 @@ pub mod local_steps;
 mod magnetic;
 pub mod midpoint;
 mod orbit;
+pub mod owned;
 pub use orbit::OrbitalShear3;
 mod profile;
 mod projection;

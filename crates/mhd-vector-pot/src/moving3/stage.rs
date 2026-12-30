@@ -7,6 +7,7 @@ pub(super) mod routing;
 pub(super) mod stencil;
 #[cfg(test)]
 pub(super) mod tube;
+mod wave;
 use super::*;
 use crate::auxiliary3::{SmoothVelocity3, VelocitySample3};
 use mhd_core::{FaceCompletion, Primitive, cross, riemann_with_pressure_blend};

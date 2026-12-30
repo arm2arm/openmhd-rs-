@@ -478,6 +478,31 @@ fn totals(sim: &PeriodicMhd3) -> [f64; 5] {
     })
 }
 
+fn use_owned_wave(case: &Case, sim: &PeriodicMhd3, first: usize, trace: bool) -> Result<bool> {
+    let requested = std::env::var_os("OPENMHD_OWNED_WAVE").is_some_and(|s| s == "1");
+    let enabled = requested
+        && peers::current().is_some()
+        && case.sampled
+        && !case.flow
+        && !trace
+        && case.jitter
+        && matches!(case.wave, ObliqueWave3::Standing)
+        && case.methods.correction == InductionCorrection3::MeshScaledResidualLattice
+        && case.stop.checked_sub(first) == Some(1)
+        && !sim.has_fourier_candidate();
+    if !peers::alike(&[u8::from(requested) as f64, u8::from(enabled) as f64]) {
+        return Err("inconsistent owned-wave request".into());
+    }
+    if requested {
+        if enabled {
+            eprintln!("WAVE state=owned geometry=certified-cut+epoch sweeps=shared output=full");
+        } else {
+            eprintln!("WAVE state=reference fallback=unsupported-owned-wave-profile");
+        }
+    }
+    Ok(enabled)
+}
+
 fn execute(
     case: &Case,
     identity: &[u8],
@@ -500,6 +525,7 @@ fn execute(
     if case.reuse {
         sim.reuse_projections()?;
     }
+    let owned = use_owned_wave(case, &sim, first, trace.is_some())?;
     println!("START {first} {:.3}", clock.elapsed().as_secs_f64());
     profile::window(1);
     if first == 0 {
@@ -522,7 +548,41 @@ fn execute(
         let mut planning = 0.;
         let mut intervals = 0;
         let mut witnesses = 0;
-        if case.deforming {
+        let mut step_stop = None;
+        if owned {
+            use mhd_vector_pot::moving3::owned::OwnedWave3;
+            let macro_clock = DyadicClock3::new(sim.time(), end - sim.time(), 1.)?;
+            let generation = (index as u64)
+                .checked_mul(256)
+                .ok_or("wave generation overflow")?;
+            let mut branch = OwnedWave3::start(&sim, macro_clock, case.level, generation)?;
+            drop(sim);
+            planning = clock.elapsed().as_secs_f64();
+            for k in 0..(1usize << case.level) {
+                profile::window(3 + k);
+                let step = branch
+                    .advance(generation + k as u64 + 1, |trial, _| {
+                        checks.add(&trial.report, &model)
+                    })?
+                    .ok_or("short owned branch")?;
+                if profile::active() {
+                    profile::metric(
+                        "iterations",
+                        step.report.predictor.solve.iterations
+                            + step.report.corrector.solve.iterations,
+                    );
+                    profile::metric("endpoint", branch.time().to_bits() as usize);
+                }
+                drop(step);
+                intervals += 1;
+            }
+            profile::window(11);
+            let stop = Instant::now();
+            profile::window_at(12, stop);
+            step_stop = Some(stop);
+            let _output = profile::stage("full_output");
+            sim = branch.reference_for_output()?;
+        } else if case.deforming {
             let macro_clock = DyadicClock3::new(sim.time(), end - sim.time(), 1.)?;
             if case.flow {
                 sim = follow(&sim, case, macro_clock, index)?;
@@ -589,8 +649,11 @@ fn execute(
                 intervals += 1;
             }
         }
-        let stop = Instant::now();
-        profile::window_at(12, stop);
+        let stop = step_stop.unwrap_or_else(|| {
+            let stop = Instant::now();
+            profile::window_at(12, stop);
+            stop
+        });
         let elapsed = stop.duration_since(clock).as_secs_f64();
         println!(
             "MACRO {} {:.17e} {intervals} {witnesses} {} {:.3} {:.3} {:.3e} {:.3e} {:.6e} {:.6e}",
