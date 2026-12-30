@@ -590,8 +590,6 @@ pub fn run(args: &[String]) -> Result<()> {
     let [kind, input, group, end, hours, folder, extra @ ..] = args else {
         return Err(USAGE.into());
     };
-    let tracked = kind == "gas" && matches!(extra, [flag] if flag == "--dark-ids");
-    let extra = if tracked { &extra[..0] } else { extra };
     let mut k08 = None;
     let stars = match (kind.as_str(), extra) {
         ("gas" | "gas-refined" | "gas-flow" | "dark", []) => None,
@@ -622,8 +620,10 @@ pub fn run(args: &[String]) -> Result<()> {
                 wind: options.wind,
             })
         }
+        (_, [flag]) if args[0] == "gas" && flag == "--dark-ids" => None,
         _ => return Err(USAGE.into()),
     };
+    let tracked = args[0] == "gas" && !extra.is_empty();
     let (group, end, hours): (usize, f64, f64) = (group.parse()?, end.parse()?, hours.parse()?);
     if tracked && end > FIRST && format!("{end:.4}") == "0.0156" {
         return Err("end would overwrite the dark ID origin snapshot".into());
@@ -664,7 +664,7 @@ pub fn run(args: &[String]) -> Result<()> {
     if kind.starts_with("gas") {
         keep_motion(folder, kind, resumed)?;
     }
-    let mut ids = if kind == "gas" {
+    let mut ids = if args[0] == "gas" {
         DarkIds::begin(&restart, side.pow(3), resumed, tracked)?
     } else {
         None

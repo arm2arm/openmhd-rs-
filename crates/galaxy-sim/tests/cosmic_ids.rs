@@ -19,7 +19,7 @@ use std::{
     path::{Path, PathBuf},
 };
 
-const N: usize = 8 * 8 * 8;
+const N: usize = 16 * 16 * 16;
 const FIRST: f64 = 1. / 64.;
 
 fn folder(case: &str) -> PathBuf {
@@ -31,8 +31,8 @@ fn folder(case: &str) -> PathBuf {
 fn build(gas: Gas, dark: Vec<Dark>) -> Universe {
     let model = FlatLambdaCdm::new(100., 0.308, 43.018_708_368_144_7).unwrap();
     let settings = Accuracy {
-        mesh: 16,
-        softening: 0.25,
+        mesh: 32,
+        softening: 0.125,
         opening: 0.3,
         longest: 0.02,
         fall: 0.01,
@@ -48,7 +48,7 @@ fn build(gas: Gas, dark: Vec<Dark>) -> Universe {
 }
 
 fn seed() -> (Gas, Vec<Dark>) {
-    let (mut gas, mut dark) = dense_box(8).unwrap();
+    let (mut gas, mut dark) = dense_box(16).unwrap();
     gas.motion = Motion::Collapsing;
     for (i, p) in dark.iter_mut().enumerate() {
         p.velocity[2] = (i + 1) as f64 / 1024.;
@@ -65,8 +65,8 @@ fn key(p: &Dark) -> u64 {
 
 // Steps below are controlled row permutations, not time integrations. Put
 // two records from opposite ranks in the same Hilbert cell on each pass.
-fn place(i: usize, p: &mut Dark, round: usize) {
-    if i == 0 || i == N - 1 {
+fn place(i: usize, p: &mut Dark, round: usize, tied: [usize; 2]) {
+    if tied.contains(&i) {
         p.position = [2.4 + (i as f64) * 1e-10, 7.3, 5.1];
     } else {
         let shift = if round == 1 { -9. } else { 23. };
@@ -89,13 +89,27 @@ fn reorder(folder: &Path) {
         if round == 2 {
             ids = DarkIds::begin(&path, N, true, true).unwrap();
         }
+        let tag = |&i: &usize| (expected[i].velocity[2] * 1024.) as u32;
+        let tied = if round == 1 {
+            [0, N - 1]
+        } else {
+            // With ties broken by ID instead of old row, these two would flip.
+            let left = (0..N / 3).max_by_key(tag).unwrap();
+            let right = (N - N / 3..N).min_by_key(tag).unwrap();
+            assert!(tag(&left) > tag(&right));
+            [left, right]
+        };
+        let mut crossed = false;
         for (i, p) in own.clone().zip(&mut dark) {
-            place(i, p, round);
+            place(i, p, round, tied);
         }
         for (i, p) in expected.iter_mut().enumerate() {
-            place(i, p, round);
+            let old = p.position[0];
+            place(i, p, round, tied);
+            crossed |= !tied.contains(&i) && (p.position[0] - old).abs() > 25.;
         }
-        assert_eq!(key(&expected[0]), key(&expected[N - 1]));
+        assert!(crossed);
+        assert_eq!(key(&expected[tied[0]]), key(&expected[tied[1]]));
         let before = expected.clone();
         expected.sort_by_key(key);
         assert_ne!(before, expected);
@@ -243,8 +257,7 @@ fn reject_bad_mapping() {
 #[test]
 fn reject_incompatible_modes() {
     for mode in ["gas-flow", "gas-refined", "dark", "stars-zero-uv"] {
-        let args =
-            [mode, "unused", "16", "0.0157", "1", "unused", "--dark-ids"].map(str::to_string);
+        let args = [mode, "unused", "8", "0.0157", "1", "unused", "--dark-ids"].map(str::to_string);
         assert!(
             driver::run(&args)
                 .unwrap_err()
