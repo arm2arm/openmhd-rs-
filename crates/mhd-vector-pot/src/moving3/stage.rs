@@ -152,6 +152,7 @@ impl CellAverageFaceFits {
             reconstruction,
             FaceReconstruction3::CompactCellAverages
                 | FaceReconstruction3::CompactCellAveragesHlld
+                | FaceReconstruction3::ProductHlld
                 | FaceReconstruction3::CartesianAdaptiveHlld
                 | FaceReconstruction3::CartesianColdHlld
                 | FaceReconstruction3::CartesianResolvedHlld

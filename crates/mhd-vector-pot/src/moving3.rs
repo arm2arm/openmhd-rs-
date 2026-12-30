@@ -228,6 +228,9 @@ pub enum FaceReconstruction3 {
     CartesianCenteredHlld,
     /// Isolate the normal bulk speed in a conservative ALE transport term.
     CartesianDriftHlld,
+    /// Smooth fifth-order line averages on periodic rectangular products.
+    /// Requires six distinct owners and a maximum 2:1 width range per stencil.
+    ProductHlld,
     /// Average the wide quadratic and compact refitted gradients.
     BlendedCellAverages,
     /// Combine the wide face-pair mean with the compact conserved jump.
@@ -1024,7 +1027,8 @@ impl Epoch {
             .transpose()?;
         let lines = matches!(
             methods.face,
-            FaceReconstruction3::CartesianAdaptiveHlld
+            FaceReconstruction3::ProductHlld
+                | FaceReconstruction3::CartesianAdaptiveHlld
                 | FaceReconstruction3::CartesianColdHlld
                 | FaceReconstruction3::CartesianResolvedHlld
                 | FaceReconstruction3::CartesianGuideHlld
@@ -1033,6 +1037,9 @@ impl Epoch {
                 | FaceReconstruction3::CartesianDriftHlld
         )
         .then(|| {
+            if methods.face == FaceReconstruction3::ProductHlld {
+                return cartesian::Lines::product(mesh);
+            }
             cartesian::Lines::build(
                 mesh,
                 matches!(

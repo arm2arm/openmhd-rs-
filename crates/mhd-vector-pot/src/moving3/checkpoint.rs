@@ -39,6 +39,7 @@ const MESH_SCALED_LATTICE_FORMAT: u64 = 0x4d32_4333_0000_001b;
 const EARLIER_PROJECTIONS_FORMAT: u64 = 0x4d32_4333_0000_001c;
 const RECTANGULAR_RESIDUAL_FORMAT: u64 = 0x4d32_4333_0000_001e;
 const LONGEST_SIDE_RESIDUAL_FORMAT: u64 = 0x4d32_4333_0000_001d;
+const PRODUCT_HLLD_FORMAT: u64 = 0x4d32_4333_0000_001f;
 pub(super) const RECORD_BYTES: usize = 20 * 8;
 
 /// The small, common sections of an accepted native image. Metadata
@@ -65,7 +66,8 @@ impl ParentHeader {
     }
 }
 
-const CELL_AVERAGE_FORMATS: [(u64, FaceReconstruction3); 12] = [
+const CELL_AVERAGE_FORMATS: [(u64, FaceReconstruction3); 13] = [
+    (PRODUCT_HLLD_FORMAT, FaceReconstruction3::ProductHlld),
     (
         QUADRATIC_CELL_AVERAGES_FORMAT,
         FaceReconstruction3::QuadraticCellAverages,
