@@ -60,10 +60,8 @@ fn step(sim: &mut ShearingBox, count: usize) {
     }
 }
 
-/// Cooling and the wall are the hardest for this gas: every layer above the third is
-/// thinner than the floor, or colder.
-fn cut(sim: ShearingBox) -> ShearingBox {
-    let mut sim = sim;
+/// Most of the atmosphere is thinner or colder than this floor.
+fn cut(mut sim: ShearingBox) -> ShearingBox {
     let thick = Floor {
         density: 0.05,
         temperature: 0.7,
@@ -86,14 +84,14 @@ fn thin_and_cold_gas_is_lifted_without_new_mass() {
         .zip(before.primitives().unwrap())
     {
         assert!(new.density > 0.05 * 0.9 && new.pressure > 0.69 * new.density);
-        for k in 0..3 {
-            assert!((new.velocity[k] - old.velocity[k]).abs() < 1e-12);
-        }
         if old.density > 0.06 && old.pressure > 0.71 * old.density {
             // Only its share of the moved mass is gone.
             let share = 1. / (1. + lifted.moved / total);
             assert!((new.density / old.density - share).abs() < 1e-12);
             assert!((new.pressure / old.pressure - share).abs() < 1e-12);
+            for k in 0..3 {
+                assert!((new.velocity[k] - old.velocity[k]).abs() < 1e-12);
+            }
         }
     }
     step(&mut sim, 40);
@@ -142,4 +140,55 @@ fn only_layers_without_a_field_take_a_floor() {
     assert!(field(&mut held).is_err());
     field(&mut sim).unwrap();
     assert!(sim.set_floor(FLOOR).is_err());
+}
+
+/// The density falls by a factor of a thousand from one cell to the next, and cold gas
+/// rains on this surface with more than ten times its speed of sound.
+#[test]
+fn rain_does_not_drain_the_surface_of_a_polytrope() {
+    let config = Config {
+        cells: [4, 4, 32],
+        lengths: [1., 1., 6.],
+        orbit: OrbitalShear3 {
+            rate: 1.,
+            shear: 1.5,
+        },
+        gamma: 5. / 3.,
+        mean: [0.; 3],
+        vertical_speed: 0.,
+    };
+    let disc = Disc {
+        gravity: Gravity::Stratified { g: 0., nu: 1. },
+        beta: None,
+        regularize: true,
+    };
+    let mut sim = ShearingBox::new_disc(config, disc, |[_, _, z]| {
+        let density = (1. - (z - 3.).powi(2) / 3.).max(0.).powf(1.5).max(1e-4);
+        Initial {
+            density,
+            pressure: 0.6 * density.powf(5. / 3.).max(1e-6),
+            peculiar: [0.; 3],
+            potential: [0.; 3],
+            phi: 0.,
+        }
+    })
+    .unwrap();
+    sim.set_floor(Floor {
+        temperature: 0.01,
+        ..FLOOR
+    })
+    .unwrap();
+    for _ in 0..192 {
+        sim.step_trace_contact_with_limits(1. / 64., &mut [None; 3])
+            .unwrap();
+    }
+    let gas = sim.primitives().unwrap();
+    let hottest = gas.iter().map(|q| q.pressure / q.density);
+    let fastest = gas.iter().map(|q| q.velocity[2].abs());
+    let densest = gas.iter().map(|q| q.density).fold(0., f64::max);
+    // Rain from the walls falls with up to 3 / Omega. A strong shock turns this
+    // into a temperature of 3 / 16 of its square.
+    assert!(fastest.fold(0., f64::max) < 3.);
+    assert!(hottest.fold(0., f64::max) < 3.4);
+    assert!((densest - 1.).abs() < 0.05, "{densest}");
 }

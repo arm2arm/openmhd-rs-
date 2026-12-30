@@ -21,8 +21,8 @@ use crate::moving3::{CellState3, OrbitalShear3};
 pub use dyadic::{ContactRejection, ContactRejectionReason, ContactStep};
 pub use floor::Floor;
 pub use gravity::{Disc, Field, Gravity};
-use mesh::BACK;
 pub use mesh::Mesh;
+use mesh::{BACK, Face};
 use mhd_core::{Conservative, IdealGas, Primitive, Vec3, dot, riemann, riemann_rusanov};
 use moving_mesh::parallel::{self, peers};
 pub use stage_work::{StageLimit, StageWork};
@@ -637,16 +637,6 @@ fn pressure_slope(i: usize, plane: usize, dz: f64, q: &[Primitive], field: &Fiel
     source(i) + slope
 }
 
-/// The centred difference, but at most twice the smaller one-sided difference, and
-/// zero at an extremum.
-fn monotone(below: f64, above: f64) -> f64 {
-    if below * above <= 0. {
-        return 0.;
-    }
-    let most = 2. * below.abs().min(above.abs());
-    (0.5 * (below + above)).clamp(-most, most)
-}
-
 /// Low-order side of the regularized blend, selected afresh for each step.
 #[derive(Clone, Copy, PartialEq)]
 enum AverageFlux {
@@ -735,13 +725,21 @@ impl Config {
                     if i < plane || i >= n - plane {
                         let lo = if i < plane { i } else { i - plane };
                         grad[2][0] = (values[lo + plane][0] - values[lo][0]) / mesh.spacing[2];
-                    } else if averages == AverageFlux::TraceContact {
-                        // Across the surface of the disc the density falls by orders of
-                        // magnitude. A centred slope would let a thin cell lose the
-                        // density of the thick one below it.
-                        for (k, slope) in grad[2].iter_mut().enumerate().take(4) {
-                            let [a, b, c] = [i - plane, i, i + plane].map(|j| values[j][k]);
-                            *slope = monotone(b - a, c - b) / mesh.spacing[2];
+                    }
+                    // Across the surface of the disc the density falls by orders of
+                    // magnitude. The centred slope of a thin cell would let it lose the
+                    // density of its thick neighbour. No trace may differ from the cell
+                    // by more than nine tenths, which leaves smooth flows alone.
+                    if averages == AverageFlux::TraceContact {
+                        for k in [0, 4] {
+                            let along = |f: &Face| dot(grad.map(|d| d[k]), f.offset).abs();
+                            let most = mesh.faces.iter().map(along).fold(0., f64::max);
+                            let part = 0.9 * values[i][k] / most;
+                            if part < 1. {
+                                for slope in &mut grad {
+                                    slope[k] *= part;
+                                }
+                            }
                         }
                     }
                 }
