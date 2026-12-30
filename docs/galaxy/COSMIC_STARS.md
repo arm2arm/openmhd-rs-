@@ -8,6 +8,31 @@ The [G3 one-cell results](../../benchmarks/g3/one-zone/README.md) and
 [nonradiative boxes](../../benchmarks/cosmology/gas-box/README.md) have separate
 validation records. Neither establishes the accuracy of this coupling.
 
+## Radiation and cooling in cosmological runs
+
+| Model | What sets the thermal evolution |
+| --- | --- |
+| C1 dark matter | No gas. |
+| C2 non-radiative gas and dark matter | Expansion, gravity and hydrodynamics. Radiative source terms are disabled. |
+| C3 `stars-zero-uv` | Primordial hydrogen and helium in ionization equilibrium, direct atomic rate fits and Compton exchange with the evolving microwave background. Stellar and black hole feedback depend on the enabled sources. |
+
+The [source step](../../crates/galaxy-sim/src/cosmic/stars.rs)
+sets the six external UV rates to zero at every redshift. The
+[atomic coefficients](../../crates/galaxy-ism/src/rates.rs) are functions
+of temperature. Metals are transported and produced, but their abundance
+does not yet change the cooling rate. The [FG20 reader](../../crates/galaxy-ism/src/photo.rs)
+accepts a separate table of photoionization and photoheating rates.
+The cosmological runs do not load it.
+
+The [UV background issue](https://github.com/arm2arm/openmhd-rs-/issues/546)
+must cover the interval from the initial redshift to the first
+supported table epoch. The [registered table](COOLING_RATES_SPEC.md#6-selected-fg20-history-bytes-interpretation-and-license-audit)
+only covers 0 ≤ log₁₀(1 + z) ≤ 0.970. An initial z = 63 lies outside
+that range. The [cooling table issue](https://github.com/arm2arm/openmhd-rs-/issues/547)
+must state which radiative terms the tables include and test the
+temperature evolution under the same background. These are open
+[C3 tasks](https://github.com/arm2arm/openmhd-rs-/milestone/2).
+
 ## Measure completed source runs
 
 The [formation history](../../benchmarks/cosmology/formation-history/README.md)

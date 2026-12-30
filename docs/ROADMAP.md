@@ -17,11 +17,12 @@ memory limitation remain on record. The [scientific release](M5_RELEASE.md)
 replays offline. This checklist covers engineering decisions.
 It does not establish a general solution for magnetized galaxies or discs.
 
-**Across all milestones, 134 of 142 items are checked (94.4%).** The
+**Across all milestones, 134 of 144 items are checked (93.1%).** The
 [25 December graph](https://github.com/arm2arm/openmhd-rs-/blob/cb8a0cadc1d5cf2c44f0b51c21d5b8f0089839a4/docs/ROADMAP.md)
 recorded 101. Eight core and release decisions, seventeen disc items,
 six dark matter items and two gas items account for
-the increase. Three disc items and five cosmology items remain open.
+the increase. Adding UV reionization and cooling tables to C3 brings
+the total to 144. Three disc items and seven cosmology items remain open.
 
 | Active milestone | Checked | Open | Next comparison |
 | --- | ---: | ---: | --- |
@@ -29,14 +30,16 @@ the increase. Three disc items and five cosmology items remain open.
 | M6b · stratified disc | 9/10 | 1 | Compare stratified turbulence and dust scale heights with the published results. |
 | C1 · dark matter | 10/10 | 0 | Closed by the owner on 30 December 2026 with one failed halo count on record. |
 | C2 · expanding gas and MHD | 15/18 | 3 | Resolve the shock, extend the [planar flux check](../benchmarks/cosmology/magnetic-expansion/growth/motion/flux/README.md) to general motion and compare a matched box. |
-| C3 · galaxy formation | 0/2 | 2 | Measure [MPI source scaling](galaxy/COSMIC_MPI.md) and, after C2, validate star formation and feedback in resolved haloes across mass resolutions. |
+| [C3 · galaxy formation](https://github.com/arm2arm/openmhd-rs-/milestone/2) | 0/4 | 4 | Validate the UV background and cooling tables, measure [MPI source scaling](galaxy/COSMIC_MPI.md) and test star formation and feedback in resolved haloes across mass resolutions. |
 
 The [27 December evidence](../benchmarks/roadmap-20261227/README.md) links three issues to measurements and replay commands.
-Five GitHub issues were open on 30 December. The scientific work covers
+Seven GitHub issues were open at 14:23 UTC on 30 December. The scientific work covers
 [published MHD benchmarks](https://github.com/arm2arm/openmhd-rs-/issues/9),
 [matched dark matter](https://github.com/arm2arm/openmhd-rs-/issues/66),
-[magnetic disc initial conditions](https://github.com/arm2arm/openmhd-rs-/issues/486)
-and [rotating collapse](https://github.com/arm2arm/openmhd-rs-/issues/492).
+[magnetic disc initial conditions](https://github.com/arm2arm/openmhd-rs-/issues/486),
+[rotating collapse](https://github.com/arm2arm/openmhd-rs-/issues/492),
+[UV reionization](https://github.com/arm2arm/openmhd-rs-/issues/546)
+and [cooling tables](https://github.com/arm2arm/openmhd-rs-/issues/547).
 [Workflow and branch maintenance](https://github.com/arm2arm/openmhd-rs-/issues/488)
 is tracked separately. An issue may span several checks.
 The [development overview](DEVELOPMENT_STATUS.md) distinguishes the moving
@@ -1704,6 +1707,15 @@ zero-field subset of steps 1 and 2. Register each extension before running.
   term that prevents this, all seven limits hold at 32³ and 64³ and both programs gain the same energy within 2%.
 
 ### C3 — Galaxy formation in large-scale structure
+
+The [C3 milestone](https://github.com/arm2arm/openmhd-rs-/milestone/2)
+tracks two new physical inputs requested on 30 December. Keep the
+non-radiative C2 box and the direct primordial `stars-zero-uv` model as
+separate controls. The latter already includes the evolving microwave
+background. See [the source model](galaxy/COSMIC_STARS.md#radiation-and-cooling-in-cosmological-runs).
+
+- [ ] [#546](https://github.com/arm2arm/openmhd-rs-/issues/546) Couple the evolving ultraviolet background to H I, He I and He II ionization and heating. Specify the treatment before the table begins, resolve the reionization transitions in time and check the thermal history, energy budget and star formation threshold. Verify that serial, MPI and restarted runs use the same rates. Use a matched zero-UV control.
+- [ ] [#547](https://github.com/arm2arm/openmhd-rs-/issues/547) Add cooling and heating tables that depend on physical density, temperature, redshift and metallicity. Record composition, radiation, units, provenance and input hashes. Test interpolation and bounds, recover the matched primordial limit and measure enriched gas cooling times, equilibrium, energy conservation and convergence in a matched expanding volume. Count each UV and microwave term once.
 
 - [ ] Combine the validated C2 solver with the cooling, multiphase interstellar medium, star formation and feedback model after its one-zone and isolated-galaxy tests pass. [Galaxy physics stages G3 and G4](GALAXY_MERGER_PLAN.md#dependency-order-and-acceptance)
   - The one-cell part exists since 24 December: primordial cooling, the two-phase gas of Springel & Hernquist (2003), star formation, supernova heating and metals. It passes its [registered checks](../benchmarks/g3/one-zone/README.md). A separate gas solver without a magnetic field now uses it in three-dimensional galaxies with gravity and star particles. One galaxy [keeps its disk for 1 Gyr](../benchmarks/galaxy/merger-3d/README.md) at two resolutions. Two of them [merge within 2.5 Gyr](../benchmarks/galaxy/merger-3d/README.md#two-galaxies-merge) at both resolutions. The starburst peak increases from 13.8 to 16.8 solar masses per year. In isolated galaxies, black holes that grow, heat the gas and merge exist since 25 December ([plan](galaxy/BLACK_HOLES.md), [results](../benchmarks/galaxy/black-holes/README.md)). The heated bubble failed on 32³ and passed on 64³ under its registered amendment.

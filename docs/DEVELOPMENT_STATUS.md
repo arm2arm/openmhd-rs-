@@ -1,11 +1,13 @@
 # OpenMHD-RS development review
 
 The [30 December progress report](DEVELOPMENT_PROGRESS_20261230.md)
-compares all 142 roadmap items with the measurements, identifies the
+compares the original 142 roadmap items with the measurements, identifies the
 ten items outstanding at that review and records the local revisions.
 Two have since closed. The [gravity work comparison](../benchmarks/cosmology/gas-box/angle/heat/README.md)
 passed. The owner [closed the matched C1 comparison](../benchmarks/cosmology/nonlinear-clock/softening/histories/closure.json)
 with one failed halo count on record.
+The [C3 milestone](https://github.com/arm2arm/openmhd-rs-/milestone/2)
+adds two items for the radiation background and cooling tables.
 The [follow-up measurements](DEVELOPMENT_UPDATE_20261230.md)
 cover the paired expansion study, direct clock restart, MPI placement,
 stellar inventory, Figure 15 and the gas shock over two cell spacings.
@@ -41,8 +43,8 @@ face exchange, changes of neighbours, individual gas clocks, refinement and grav
 Each test below has its own scope. No one experiment combines these features in
 a magnetized cosmological volume or a galaxy merger.
 
-**134 of 142 items checked.** The [full breakdown](#roadmap-at-a-glance)
-separates the 92 closed core and release items from 8 open application
+**134 of 144 items checked.** The [full breakdown](#roadmap-at-a-glance)
+separates the 92 closed core and release items from ten open application
 items. [Roadmap measurements and replay](../benchmarks/roadmap-20261227/README.md) · [Release evidence](M5_RELEASE.md) · [Knowledge graph](KNOWLEDGE_GRAPH.md)
 · [Manuscript](../paper/final/main.pdf)
 
@@ -126,7 +128,7 @@ difference fails (26.4% against 10%).
 
 ## Roadmap at a glance
 
-The [roadmap](ROADMAP.md) has **134 of 142 items checked**, including **92 of 92**
+The [roadmap](ROADMAP.md) has **134 of 144 items checked**, including **92 of 92**
 for M0–M5. A checked item may record a scoped decision with failed limits.
 The counts measure neither general scientific validity nor time remaining.
 
@@ -142,7 +144,7 @@ The counts measure neither general scientific validity nor time remaining.
 | M6b · stratified gas and dust | 9/10 | 1 | [Joint vacuum gravity](../benchmarks/discs/joint-gravity/RESULTS.md) and [prescribed support](../benchmarks/discs/dust-support/RESULTS.md) pass. The [joint vertical profiles](../benchmarks/discs/joint-vertical/RESULTS.md) pass. Resolved turbulent settling remains open. |
 | C1 · dark matter | 10/10 | 0 | [Analytic tests and matched inputs](../benchmarks/cosmology/nonlinear-clock/FOUNDATION.md) and [distributed dark matter](../benchmarks/cosmology/treepm/distributed/README.md) are in place. With adaptive steps the 64³ history [matches GADGET-4](../benchmarks/cosmology/nonlinear-clock/MATCHED.md) in power and halo counts. The [softening histories](../benchmarks/cosmology/nonlinear-clock/softening/histories/RESULTS.md) missed one of 24 halo counts. The owner closed the item with that failure on record. |
 | C2 · gas plus dark matter | 15/18 | 3 | The [energy equation](../benchmarks/cosmology/gas-box/angle/heat/README.md) of the gas box closes. Open are shock heating, magnetic expansion and a matched 3D box. |
-| C3 · galaxy formation | 0/2 | 2 | Validate stellar sources, winds and black holes in resolved haloes and measure convergence across resolutions. |
+| C3 · galaxy formation | 0/4 | 4 | Validate the [UV history](https://github.com/arm2arm/openmhd-rs-/issues/546) and [cooling tables](https://github.com/arm2arm/openmhd-rs-/issues/547), couple sources to C2 and measure galaxy formation across resolutions. |
 
 ## What changed since the 25 December snapshot?
 

@@ -2,9 +2,9 @@
 
 Use the [GitHub Issues tab](https://github.com/arm2arm/openmhd-rs-/issues) to track tasks. This file is a version-controlled map of milestone dependencies and proposed acceptance criteria.
 
-## Five open issues on 30 December 2026
+## Seven open issues on 30 December 2026
 
-The GitHub list at 13:03 UTC spans several [roadmap items](ROADMAP.md).
+The GitHub list at 14:23 UTC spans several [roadmap items](ROADMAP.md).
 The following links include local results under review.
 
 | Issue | What the latest comparisons leave open |
@@ -14,6 +14,12 @@ The following links include local results under review.
 | [#486](https://github.com/arm2arm/openmhd-rs-/issues/486) · magnetic discs | The [static field check](../benchmarks/galaxy/stellar-winds/magnetic/COLUMNS.md) passed. The [48 pc pilots](../benchmarks/galaxy/stellar-winds/magnetic/DAMPING.md) leave a matched damped 40 pc control and magnetic boundary checks open. |
 | [#488](https://github.com/arm2arm/openmhd-rs-/issues/488) · maintenance | The [repository and workflow review](MAINTENANCE_REVIEW_20261230.md) identifies archived work, unique histories and outstanding cluster checks. |
 | [#492](https://github.com/arm2arm/openmhd-rs-/issues/492) · rotating collapse | A [centered opening kick](../benchmarks/gravity/blob-surface/isolated/projected/stencil/cross/RESULTS.md) raised the minimum closing error on all 256 recorded steps. The combined error, isolated boundary force and outflow still need verification. |
+| [#546](https://github.com/arm2arm/openmhd-rs-/issues/546) · UV reionization | The FG20 reader exists. Connect it to expanding gas, define the pre-table history, and verify ionization, heating, time refinement and restart. |
+| [#547](https://github.com/arm2arm/openmhd-rs-/issues/547) · Cooling tables | Compare tabulated cooling and heating with the direct primordial rates. Validate enriched gas and the energy budget under the same radiation model. |
+
+Both additions belong to [C3](https://github.com/arm2arm/openmhd-rs-/milestone/2).
+The [current controls](galaxy/COSMIC_STARS.md#radiation-and-cooling-in-cosmological-runs)
+remain reproducible.
 
 ## Update on 27 December 2026
 
