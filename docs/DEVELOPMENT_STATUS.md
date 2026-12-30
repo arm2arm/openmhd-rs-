@@ -2,7 +2,9 @@
 
 The [30 December progress report](DEVELOPMENT_PROGRESS_20261230.md)
 compares all 142 roadmap items with the measurements, identifies the
-ten outstanding items and records the local revisions used in the review.
+ten items outstanding at that review and records the local revisions.
+The [gravity work comparison](../benchmarks/cosmology/gas-box/angle/heat/README.md)
+has since closed one of them.
 The [follow-up measurements](DEVELOPMENT_UPDATE_20261230.md)
 cover the paired expansion study, direct clock restart, MPI placement,
 stellar inventory, Figure 15 and the gas shock over two cell spacings.
@@ -38,8 +40,8 @@ face exchange, changes of neighbours, individual gas clocks, refinement and grav
 Each test below has its own scope. No one experiment combines these features in
 a magnetized cosmological volume or a galaxy merger.
 
-**132 of 142 items checked.** The [full breakdown](#roadmap-at-a-glance)
-separates the 92 closed core and release items from 10 open application
+**133 of 142 items checked.** The [full breakdown](#roadmap-at-a-glance)
+separates the 92 closed core and release items from nine open application
 items. [Roadmap measurements and replay](../benchmarks/roadmap-20261227/README.md) · [Release evidence](M5_RELEASE.md) · [Knowledge graph](KNOWLEDGE_GRAPH.md)
 · [Manuscript](../paper/final/main.pdf)
 
@@ -123,7 +125,7 @@ difference fails (26.4% against 10%).
 
 ## Roadmap at a glance
 
-The [roadmap](ROADMAP.md) has **132 of 142 items checked**, including **92 of 92**
+The [roadmap](ROADMAP.md) has **133 of 142 items checked**, including **92 of 92**
 for M0–M5. A checked item may record a scoped decision with failed limits.
 The counts measure neither general scientific validity nor time remaining.
 
@@ -138,15 +140,15 @@ The counts measure neither general scientific validity nor time remaining.
 | M6a · razor-thin discs | 8/10 | 2 | Linear gravitational modes and explicit transport pass. Saturated stress and quantitative magnetised run comparisons remain open. |
 | M6b · stratified gas and dust | 9/10 | 1 | [Joint vacuum gravity](../benchmarks/discs/joint-gravity/RESULTS.md) and [prescribed support](../benchmarks/discs/dust-support/RESULTS.md) pass. The [joint vertical profiles](../benchmarks/discs/joint-vertical/RESULTS.md) pass. Resolved turbulent settling remains open. |
 | C1 · dark matter | 9/10 | 1 | [Analytic tests and matched inputs](../benchmarks/cosmology/nonlinear-clock/FOUNDATION.md) and [distributed dark matter](../benchmarks/cosmology/treepm/distributed/README.md) are in place. With adaptive steps the 64³ history [matches GADGET-4](../benchmarks/cosmology/nonlinear-clock/MATCHED.md) in power and halo counts. The [softening histories](../benchmarks/cosmology/nonlinear-clock/softening/histories/RESULTS.md) missed one of 24 halo counts. |
-| C2 · gas plus dark matter | 14/18 | 4 | Gas work and shock heating, magnetic expansion and a matched 3D box. |
+| C2 · gas plus dark matter | 15/18 | 3 | Shock heating, magnetic expansion and a matched 3D box. |
 | C3 · galaxy formation | 0/2 | 2 | Validate stellar sources, winds and black holes in resolved haloes and measure convergence across resolutions. |
 
 ## What changed since the 25 December snapshot?
 
 The [earlier inventory](https://github.com/arm2arm/openmhd-rs-/blob/cb8a0cadc1d5cf2c44f0b51c21d5b8f0089839a4/docs/ROADMAP.md)
-had 101 items checked. The increase of 31 comprises three in M2, one
+had 101 items checked. The increase of 32 comprises three in M2, one
 in M3, two in M4, two in M5, eight in M6a, nine in M6b, five in
-C1 and one in C2. The 128³ gas box reached
+C1 and two in C2. The 128³ gas box reached
 redshift zero, but its five endpoint checks do not resolve the
 matched-box and magnetic tests.
 

@@ -17,18 +17,18 @@ memory limitation remain on record. The [scientific release](M5_RELEASE.md)
 replays offline. This checklist covers engineering decisions.
 It does not establish a general solution for magnetized galaxies or discs.
 
-**Across all milestones, 132 of 142 items are checked (93.0%).** The
+**Across all milestones, 133 of 142 items are checked (93.7%).** The
 [25 December graph](https://github.com/arm2arm/openmhd-rs-/blob/cb8a0cadc1d5cf2c44f0b51c21d5b8f0089839a4/docs/ROADMAP.md)
 recorded 101. Eight core and release decisions, seventeen disc items,
-five dark matter items and one gas sampling measurement account for
-the increase. Three disc items and seven cosmology items remain open.
+five dark matter items and two gas measurements account for
+the increase. Three disc items and six cosmology items remain open.
 
 | Active milestone | Checked | Open | Next comparison |
 | --- | ---: | ---: | --- |
 | M6a · magnetic sheet | 8/10 | 2 | Resolve [six failed mean Q checks](../benchmarks/discs/sheet-turbulence/README.md) with longer histories and finer grids, then compare the magnetised series. |
 | M6b · stratified disc | 9/10 | 1 | Compare stratified turbulence and dust scale heights with the published results. |
 | C1 · dark matter | 9/10 | 1 | Resolve the [coarse halo count](../benchmarks/cosmology/nonlinear-clock/softening/histories/matched-objects/RESULTS.md) at the largest softening while keeping the independent clock checks. |
-| C2 · expanding gas and MHD | 14/18 | 4 | Reconcile gravitational work, resolve the shock, extend the [planar flux check](../benchmarks/cosmology/magnetic-expansion/growth/motion/flux/README.md) to general motion and compare a matched box. |
+| C2 · expanding gas and MHD | 15/18 | 3 | Resolve the shock, extend the [planar flux check](../benchmarks/cosmology/magnetic-expansion/growth/motion/flux/README.md) to general motion and compare a matched box. |
 | C3 · galaxy formation | 0/2 | 2 | Measure [MPI source scaling](galaxy/COSMIC_MPI.md) and, after C2, validate star formation and feedback in resolved haloes across mass resolutions. |
 
 The [27 December evidence](../benchmarks/roadmap-20261227/README.md) links three issues to measurements and replay commands.
