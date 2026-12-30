@@ -2,6 +2,17 @@
 
 *Prepared November 3, 2026. This is a curated, faithful project-context summary of the ChatGPT discussion, **not** a verbatim export of the ChatGPT conversation or a transferable Codex chat session.*
 
+## Magnetic box and dark gravity clocks, 30 December 2026 UTC
+
+The [serial driver checks](../benchmarks/cosmology/gas-box/magnetic/clocks/README.md)
+cover a shared step, a short multirate dark pair and a uniform-field
+restart. Preserve each magnetic gas file with its `.field` companion.
+The [29 controls](../benchmarks/cosmology/gas-box/magnetic/clocks/evidence/receipts.json)
+include regression tests for the separate serial and MPI source drivers.
+The MPI and stellar paths cannot yet carry this field. The three
+[matched-box failures](../benchmarks/cosmology/gas-box/magnetic/README.md)
+remain open.
+
 ## Thermal histories and the expanding shock, 30 December 2026 UTC
 
 The [serial and MPI source](galaxy/COSMIC_STARS.md) has explicit

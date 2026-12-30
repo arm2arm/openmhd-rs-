@@ -1714,6 +1714,11 @@ zero-field subset of steps 1 and 2. Register each extension before running.
   [matched box against AREPO](../benchmarks/cosmology/gas-box/arepo/README.md). Two of its seven limits failed.
   With a [magnetic field](../benchmarks/cosmology/gas-box/magnetic/README.md) the 64³ box keeps its own limits, but three of
   thirteen against AREPO fail. In the thinnest gas the field is 1.6 to 1.7 times too strong.
+  The [serial dark gravity controls](../benchmarks/cosmology/gas-box/magnetic/clocks/README.md)
+  give an exact shared-step match at bin zero. In a 4³ box two dark
+  particles used eight substeps while 62 stayed on the outer clock.
+  The field still advances with the gas. Distributed magnetic evolution
+  and a magnetic box with stellar sources remain open.
 
 - [x] [Gas and dark matter in a box to today](../benchmarks/cosmology/gas-box/README.md) with the separate
   gas solver that has no magnetic field. The 32³, 64³ and 128³ boxes of 50 Mpc/h passed all five

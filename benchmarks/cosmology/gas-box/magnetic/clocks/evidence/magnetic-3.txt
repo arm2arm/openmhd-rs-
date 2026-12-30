@@ -1,0 +1,7 @@
+running 1 test
+test an_alfven_wave_feels_the_expansion ... alfven: 0.0059 2.5267, wanted -0.0418 2.6683 of the first speed, energy open 6.6e-9, 35 steps
+alfven: -0.0293 2.6349, wanted -0.0418 2.6683 of the first speed, energy open 4.7e-9, 35 steps
+alfven: errors [0.048, 0.063] [0.012, 0.015]
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 774.20s

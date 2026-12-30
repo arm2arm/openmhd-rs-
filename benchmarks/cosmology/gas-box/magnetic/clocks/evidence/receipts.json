@@ -1,0 +1,2204 @@
+{
+  "builds": {
+    "mpi": {
+      "commands": [
+        {
+          "argv": [
+            "cargo",
+            "fmt",
+            "--all",
+            "--",
+            "--check"
+          ],
+          "name": "fmt",
+          "seconds": 3.0386363419966074,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": 0,
+          "warnings": 0
+        },
+        {
+          "argv": [
+            "cargo",
+            "clippy",
+            "--locked",
+            "--offline",
+            "--all-targets",
+            "--all-features"
+          ],
+          "name": "clippy",
+          "seconds": 35.126199307000206,
+          "sha256": "3b60ea2cce31897ba5556e5fc582dec0d2b3af1b3c4c83435e3c5dad7819c9cb",
+          "status": 0,
+          "warnings": 0
+        },
+        {
+          "argv": [
+            "cargo",
+            "build",
+            "--release",
+            "--locked",
+            "--offline",
+            "--example",
+            "cosmic-box-mpi"
+          ],
+          "name": "solver",
+          "seconds": 190.26072022599692,
+          "sha256": "09cf9c0ca3a96a11457557a961f807e7c9bf30acb2c1ad520a695462ea3aa097",
+          "status": 0,
+          "warnings": 0
+        },
+        {
+          "argv": [
+            "ldd",
+            "/tmp/uv-8j6hcxpd/source/apps/openmhd-mpi/target/release/examples/cosmic-box-mpi"
+          ],
+          "name": "linked",
+          "seconds": 0.041374775995791424,
+          "sha256": "eda87c8354e9b44a125fb43290f34800b992c29c98c7030d4c6e7360dcbd6ce2",
+          "status": 0,
+          "warnings": 0
+        }
+      ],
+      "cpu": 4,
+      "crates": 111,
+      "format_diff": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "memory": "16Gi",
+      "mpi": true,
+      "plan": "d46cb32fb5e48ee190d6fedc44f4cef1d9e6063464da499eeb646a90dfe592d5",
+      "profile": {
+        "CARGO_PROFILE_RELEASE_CODEGEN_UNITS": "16",
+        "CARGO_PROFILE_RELEASE_LTO": "off"
+      },
+      "receipt_sha256": "42b8b7052833e2d5fc519e58da0cdaf83cfc2acb670111868ea7b98fdcb7eb84",
+      "revision": "acc862ae9f8e9dd3dbb0ad331ec7825741f3d18d",
+      "run": {
+        "ended": "2026-12-30T18:44:58",
+        "name": "om26-uv-d46cb32fb5-mpi",
+        "run_number": "1",
+        "started": "2026-12-30T18:36:14",
+        "status": "finished"
+      },
+      "rust": {
+        "cargo": {
+          "sha256": "3e345d27736d3fd84da125f6d9023c493bceaa3a8a6d5007cb3988a28fbca20e",
+          "url": "https://static.rust-lang.org/dist/2026-12-24/cargo-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+        },
+        "clippy-preview": {
+          "sha256": "f5c4516c2e69d95a10ee2103d723470654b9b8ab17c499827736df52299ea40f",
+          "url": "https://static.rust-lang.org/dist/2026-12-24/clippy-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+        },
+        "rust-std": {
+          "sha256": "6114df92459b012144a6cdefd7779549344a115cb145d55541a51cba7719b3b4",
+          "url": "https://static.rust-lang.org/dist/2026-12-24/rust-std-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+        },
+        "rustc": {
+          "sha256": "e4b015cbd2cc8abd44ab79e97f813e9f6053069ef1cb3093829d2f25e1a6baed",
+          "url": "https://static.rust-lang.org/dist/2026-12-24/rustc-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+        },
+        "rustfmt-preview": {
+          "sha256": "e7e9e6336f64abfb6931ebf86fe53f0f5a335d9f839b7e0f8e0a50ad2ea98e05",
+          "url": "https://static.rust-lang.org/dist/2026-12-24/rustfmt-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+        }
+      },
+      "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)\nbinary: rustc\ncommit-hash: 4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25\ncommit-date: 2026-12-22\nhost: x86_64-unknown-linux-gnu\nrelease: 1.101.0\nLLVM version: 23.1.8\n",
+      "solver": {
+        "gz": "0787948e18318e106c656981c1f4e95234435ae51202b7a24e4553e76d494029",
+        "raw": "d57f94ed1b9caa72d441684908fb33c825f6426ed6028e45af1f9979deeddc23"
+      },
+      "status": "finished",
+      "wheels": {
+        "libclang": [
+          "https://files.pythonhosted.org/packages/1d/fc/716c1e62e512ef1c160e7984a73a5fc7df45166f2ff3f254e71c58076f7c/libclang-18.1.1-py2.py3-none-manylinux2010_x86_64.whl",
+          "c533091d8a3bbf7460a00cb6c1a71da93bffe148f172c7d03b1c31fbf8aa2a0b"
+        ],
+        "mpich": [
+          "https://files.pythonhosted.org/packages/37/08/1db028ca5a84ce9413c7ff6d9cf7f55b9b2d9aa2fe7caaa40a8ef20edc15/mpich-5.0.3-py3-none-manylinux_2_28_x86_64.whl",
+          "6d92a4fc3783b23b661edb0237da274bf7818287c81cde6a24184113d6278b1c"
+        ]
+      }
+    },
+    "root": {
+      "blocks": {
+        "gz": "9b884c52a22ad12a660fd41cd70d4144e7aab0946d540b7ca21e0e6f6eac3556",
+        "raw": "6976b6f571e0e5d9b943157c962ea0cf62d1f1051bb2e7ea117e06f3afbdbf86"
+      },
+      "commands": [
+        {
+          "argv": [
+            "cargo",
+            "fmt",
+            "--all",
+            "--",
+            "--check"
+          ],
+          "name": "fmt",
+          "seconds": 2.879242349001288,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": 0,
+          "warnings": 0
+        },
+        {
+          "argv": [
+            "cargo",
+            "clippy",
+            "--locked",
+            "--offline",
+            "-p",
+            "galaxy-ism",
+            "-p",
+            "galaxy-sim",
+            "--all-targets",
+            "--all-features"
+          ],
+          "name": "clippy",
+          "seconds": 11.165095772004861,
+          "sha256": "128700a8ee73bf8322e84761da0b81ab48c84fb3b177e030c012e6f2b3b62177",
+          "status": 0,
+          "warnings": 0
+        },
+        {
+          "argv": [
+            "cargo",
+            "build",
+            "--release",
+            "--locked",
+            "--offline",
+            "-p",
+            "galaxy-sim",
+            "--example",
+            "cosmic-box"
+          ],
+          "name": "solver",
+          "seconds": 59.42067622600007,
+          "sha256": "429c1bc04abb25576fa2ff536ea71e0e0f81572decc07cb321de0f27710c580f",
+          "status": 0,
+          "warnings": 0
+        },
+        {
+          "argv": [
+            "cargo",
+            "test",
+            "--release",
+            "--locked",
+            "--offline",
+            "-p",
+            "galaxy-sim",
+            "--test",
+            "cosmic_uv",
+            "--test",
+            "cosmic_cooling",
+            "--test",
+            "cosmic_blocks",
+            "--test",
+            "cosmic_magnetic",
+            "--no-run",
+            "--message-format=json"
+          ],
+          "name": "compile",
+          "seconds": 2.114081256004283,
+          "sha256": "68824b6c433a6161cf7dc69d18f82618e09d985ec4174cb6d3b8d90b4c26ae2c",
+          "status": 0,
+          "warnings": 0
+        }
+      ],
+      "cooling": {
+        "gz": "eaa384b5b1df4602cc59ebc334e459de73029b93871311ff25ac35142154dcd4",
+        "raw": "bc848aab857e2e4129d149019fefaec2f0ecc99466ed54ad9394acf5debd3185"
+      },
+      "cpu": 4,
+      "crates": 85,
+      "format_diff": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "magnetic": {
+        "gz": "f868f1dd2c7abea37b9a4a0ec1c754af52b9c58ea6b020297a26d817d7829a8e",
+        "raw": "0d325357760fe6084a183aa2d7b782e1d1141d8e98bd082f89d104ee14688ed8"
+      },
+      "memory": "16Gi",
+      "methods": {
+        "blocks": [
+          "a_magnetic_step_subcycles_only_the_dark_pairs",
+          "bin_zero_is_a_shared_step",
+          "fine_pairs_move_and_synchronize",
+          "magnetic_bin_zero_matches_the_shared_solver",
+          "magnetic_rejections_leave_the_box_unchanged",
+          "rejection_leaves_the_synchronized_state_untouched"
+        ],
+        "cooling": [
+          "divided_restart_requires_all_readers",
+          "failed_lookup_rolls_back_trial",
+          "local_metal_fraction_drives_hot_energy",
+          "peers_require_identical_table_and_uv",
+          "primordial_zero_uv_matches_direct",
+          "serial_restart_requires_original_table"
+        ],
+        "magnetic": [
+          "a_field_in_uniform_gas_only_expands",
+          "a_field_is_frozen_into_collapsing_gas",
+          "a_uniform_field_survives_in_a_file",
+          "an_alfven_wave_feels_the_expansion",
+          "compression_works_against_the_field"
+        ],
+        "tests": [
+          "bounded_clock_visits_every_knot",
+          "knots_midpoints_and_pre_history",
+          "malformed_inputs_are_rejected",
+          "onset_stops_particle_clock_before_heat",
+          "thermal_response_and_serial_restart"
+        ]
+      },
+      "mpi": false,
+      "plan": "9cfae10acd8bbdee7547c360c58bf04b1d34ad077d3d4da99a11b2937961d288",
+      "profile": {
+        "CARGO_PROFILE_RELEASE_CODEGEN_UNITS": "16",
+        "CARGO_PROFILE_RELEASE_LTO": "off"
+      },
+      "receipt_sha256": "0814a11d13f13046910b71c5fc7ff9e5787ed278ea48b3f68381e4f6f1b5e7f6",
+      "revision": "acc862ae9f8e9dd3dbb0ad331ec7825741f3d18d",
+      "run": {
+        "ended": "2026-12-30T18:42:18",
+        "name": "om26-uv-9cfae10acd-root",
+        "run_number": "1",
+        "started": "2026-12-30T18:36:11",
+        "status": "finished"
+      },
+      "rust": {
+        "cargo": {
+          "sha256": "3e345d27736d3fd84da125f6d9023c493bceaa3a8a6d5007cb3988a28fbca20e",
+          "url": "https://static.rust-lang.org/dist/2026-12-24/cargo-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+        },
+        "clippy-preview": {
+          "sha256": "f5c4516c2e69d95a10ee2103d723470654b9b8ab17c499827736df52299ea40f",
+          "url": "https://static.rust-lang.org/dist/2026-12-24/clippy-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+        },
+        "rust-std": {
+          "sha256": "6114df92459b012144a6cdefd7779549344a115cb145d55541a51cba7719b3b4",
+          "url": "https://static.rust-lang.org/dist/2026-12-24/rust-std-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+        },
+        "rustc": {
+          "sha256": "e4b015cbd2cc8abd44ab79e97f813e9f6053069ef1cb3093829d2f25e1a6baed",
+          "url": "https://static.rust-lang.org/dist/2026-12-24/rustc-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+        },
+        "rustfmt-preview": {
+          "sha256": "e7e9e6336f64abfb6931ebf86fe53f0f5a335d9f839b7e0f8e0a50ad2ea98e05",
+          "url": "https://static.rust-lang.org/dist/2026-12-24/rustfmt-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+        }
+      },
+      "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)\nbinary: rustc\ncommit-hash: 4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25\ncommit-date: 2026-12-22\nhost: x86_64-unknown-linux-gnu\nrelease: 1.101.0\nLLVM version: 23.1.8\n",
+      "solver": {
+        "gz": "a2aac1d7a39c94640dd3e2fcb3818d6ed55aa8c71440848c8365f378c94c47ce",
+        "raw": "8bb243b79d1956243e3c9ba658c65b3e16aafea978aef0f374ab19112833a40f"
+      },
+      "status": "finished",
+      "tests": {
+        "gz": "044260388de72acad2bbb2d5d352a5e8c9f03214059d70087e43aa2b2f337b83",
+        "raw": "8a05138fcd31011ef3d36032b1095818c5bc389e1b102167c941f6d55f987083"
+      }
+    }
+  },
+  "results": {
+    "blocks-0": {
+      "commands": [
+        {
+          "args": [
+            "./solver",
+            "--exact",
+            "a_magnetic_step_subcycles_only_the_dark_pairs",
+            "--nocapture"
+          ],
+          "rejection": null,
+          "seconds": 0.19301932500093244,
+          "status": 0
+        }
+      ],
+      "passed": true,
+      "plan": {
+        "binary": {
+          "gz": "9b884c52a22ad12a660fd41cd70d4144e7aab0946d540b7ca21e0e6f6eac3556",
+          "raw": "6976b6f571e0e5d9b943157c962ea0cf62d1f1051bb2e7ea117e06f3afbdbf86"
+        },
+        "build": "9cfae10acd8bbdee7547c360c58bf04b1d34ad077d3d4da99a11b2937961d288",
+        "case": "blocks-0",
+        "inputs": {
+          "case.py": "54099495fe6b976a0318803049e4c620f79e73daa16c2e6faf0a34d01074287c"
+        },
+        "memory": "4Gi",
+        "program.gz": {
+          "parts": [
+            "program.gz.part000",
+            "program.gz.part001"
+          ],
+          "sha256": "9b884c52a22ad12a660fd41cd70d4144e7aab0946d540b7ca21e0e6f6eac3556"
+        },
+        "ranks": 1,
+        "revision": "acc862ae9f8e9dd3dbb0ad331ec7825741f3d18d",
+        "test": "a_magnetic_step_subcycles_only_the_dark_pairs"
+      },
+      "plan_sha256": "212bcf3269341e7774523ccccee4a9a04c24ec0f566fd20d330b8e24d23018b7",
+      "progress": "794a0d0d25edf153480d7c2d19f9e30d153608283ff0b7fcbf8c44e43dbb3e08",
+      "receipt_sha256": "b9d48dc9290b97833117a50ca6c9c7ba87664aa932628058b62e37428e2a615c",
+      "run": {
+        "ended": "2026-12-30T18:45:45",
+        "name": "om26-uv-212bcf3269-blocks-0",
+        "run_number": "1",
+        "started": "2026-12-30T18:45:35",
+        "status": "finished"
+      },
+      "test_stdout": "\nrunning 1 test\ntest a_magnetic_step_subcycles_only_the_dark_pairs ... BlockStepReport { particles_per_bin: [62, 0, 0, 2], pair_kicks_per_bin: [0, 0, 0, 144], finest_intervals: 8, mesh_evaluations: 1 }, total momentum [2.574186066265022e-21, 2.5808035111654463e-22, -8.07328277851755e-22], absolute sum 3.8827265024004044e-5\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.10s\n\n"
+    },
+    "blocks-1": {
+      "commands": [
+        {
+          "args": [
+            "./solver",
+            "--exact",
+            "bin_zero_is_a_shared_step",
+            "--nocapture"
+          ],
+          "rejection": null,
+          "seconds": 0.0572227529992233,
+          "status": 0
+        }
+      ],
+      "passed": true,
+      "plan": {
+        "binary": {
+          "gz": "9b884c52a22ad12a660fd41cd70d4144e7aab0946d540b7ca21e0e6f6eac3556",
+          "raw": "6976b6f571e0e5d9b943157c962ea0cf62d1f1051bb2e7ea117e06f3afbdbf86"
+        },
+        "build": "9cfae10acd8bbdee7547c360c58bf04b1d34ad077d3d4da99a11b2937961d288",
+        "case": "blocks-1",
+        "inputs": {
+          "case.py": "54099495fe6b976a0318803049e4c620f79e73daa16c2e6faf0a34d01074287c"
+        },
+        "memory": "4Gi",
+        "program.gz": {
+          "parts": [
+            "program.gz.part000",
+            "program.gz.part001"
+          ],
+          "sha256": "9b884c52a22ad12a660fd41cd70d4144e7aab0946d540b7ca21e0e6f6eac3556"
+        },
+        "ranks": 1,
+        "revision": "acc862ae9f8e9dd3dbb0ad331ec7825741f3d18d",
+        "test": "bin_zero_is_a_shared_step"
+      },
+      "plan_sha256": "b0e371ed729429427b321e2cec47ea8afa94a823a9334e982cb343b644a820fa",
+      "progress": "03aaf57129c77e68104feeff79ac03f0400bf2a433c2160e9bce263d6030ab5c",
+      "receipt_sha256": "55ae34575f967a6242bc6dfa585cfe433e7b554efa192e701395a62b55555e4c",
+      "run": {
+        "ended": "2026-12-30T18:45:41",
+        "name": "om26-uv-b0e371ed72-blocks-1",
+        "run_number": "1",
+        "started": "2026-12-30T18:45:35",
+        "status": "finished"
+      },
+      "test_stdout": "\nrunning 1 test\ntest bin_zero_is_a_shared_step ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.04s\n\n"
+    },
+    "blocks-2": {
+      "commands": [
+        {
+          "args": [
+            "./solver",
+            "--exact",
+            "fine_pairs_move_and_synchronize",
+            "--nocapture"
+          ],
+          "rejection": null,
+          "seconds": 0.07137014799809549,
+          "status": 0
+        }
+      ],
+      "passed": true,
+      "plan": {
+        "binary": {
+          "gz": "9b884c52a22ad12a660fd41cd70d4144e7aab0946d540b7ca21e0e6f6eac3556",
+          "raw": "6976b6f571e0e5d9b943157c962ea0cf62d1f1051bb2e7ea117e06f3afbdbf86"
+        },
+        "build": "9cfae10acd8bbdee7547c360c58bf04b1d34ad077d3d4da99a11b2937961d288",
+        "case": "blocks-2",
+        "inputs": {
+          "case.py": "54099495fe6b976a0318803049e4c620f79e73daa16c2e6faf0a34d01074287c"
+        },
+        "memory": "4Gi",
+        "program.gz": {
+          "parts": [
+            "program.gz.part000",
+            "program.gz.part001"
+          ],
+          "sha256": "9b884c52a22ad12a660fd41cd70d4144e7aab0946d540b7ca21e0e6f6eac3556"
+        },
+        "ranks": 1,
+        "revision": "acc862ae9f8e9dd3dbb0ad331ec7825741f3d18d",
+        "test": "fine_pairs_move_and_synchronize"
+      },
+      "plan_sha256": "addc73c510aaf55d6b8ff2e383fc22044a1f7edade5f02dd9d4a31e0ac447d7c",
+      "progress": "74fb98584a5514128ad0abd6911fe33c935d30a51e00f2283f59e0739746a4b2",
+      "receipt_sha256": "fbbbcc838d7d8ffecbc6829fb215871496fc5dafa42545222d13b8f01378adbd",
+      "run": {
+        "ended": "2026-12-30T18:45:47",
+        "name": "om26-uv-addc73c510-blocks-2",
+        "run_number": "1",
+        "started": "2026-12-30T18:45:38",
+        "status": "finished"
+      },
+      "test_stdout": "\nrunning 1 test\ntest fine_pairs_move_and_synchronize ... BlockStepReport { particles_per_bin: [62, 0, 0, 2], pair_kicks_per_bin: [0, 0, 0, 144], finest_intervals: 8, mesh_evaluations: 1 }, total momentum [2.4426643488690907e-21, -6.154223757394526e-22, 5.227781471335135e-22], absolute sum 3.882727642729242e-5\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.04s\n\n"
+    },
+    "blocks-3": {
+      "commands": [
+        {
+          "args": [
+            "./solver",
+            "--exact",
+            "magnetic_bin_zero_matches_the_shared_solver",
+            "--nocapture"
+          ],
+          "rejection": null,
+          "seconds": 0.06767359100194881,
+          "status": 0
+        }
+      ],
+      "passed": true,
+      "plan": {
+        "binary": {
+          "gz": "9b884c52a22ad12a660fd41cd70d4144e7aab0946d540b7ca21e0e6f6eac3556",
+          "raw": "6976b6f571e0e5d9b943157c962ea0cf62d1f1051bb2e7ea117e06f3afbdbf86"
+        },
+        "build": "9cfae10acd8bbdee7547c360c58bf04b1d34ad077d3d4da99a11b2937961d288",
+        "case": "blocks-3",
+        "inputs": {
+          "case.py": "54099495fe6b976a0318803049e4c620f79e73daa16c2e6faf0a34d01074287c"
+        },
+        "memory": "4Gi",
+        "program.gz": {
+          "parts": [
+            "program.gz.part000",
+            "program.gz.part001"
+          ],
+          "sha256": "9b884c52a22ad12a660fd41cd70d4144e7aab0946d540b7ca21e0e6f6eac3556"
+        },
+        "ranks": 1,
+        "revision": "acc862ae9f8e9dd3dbb0ad331ec7825741f3d18d",
+        "test": "magnetic_bin_zero_matches_the_shared_solver"
+      },
+      "plan_sha256": "0d99d9d19e9f0be3883a923b1b041f387515807529f119554cfb47640e1b2124",
+      "progress": "5d9ad13bf6b2f3dee0ca4044de4032a8507a16f3074e595ecd23ce3d0bcdc875",
+      "receipt_sha256": "5b2f2ea718350a154005129000582e8aa84d537dea9590496ed47de428ac56c7",
+      "run": {
+        "ended": "2026-12-30T18:45:50",
+        "name": "om26-uv-0d99d9d19e-blocks-3",
+        "run_number": "1",
+        "started": "2026-12-30T18:45:42",
+        "status": "finished"
+      },
+      "test_stdout": "\nrunning 1 test\ntest magnetic_bin_zero_matches_the_shared_solver ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.04s\n\n"
+    },
+    "blocks-4": {
+      "commands": [
+        {
+          "args": [
+            "./solver",
+            "--exact",
+            "magnetic_rejections_leave_the_box_unchanged",
+            "--nocapture"
+          ],
+          "rejection": null,
+          "seconds": 0.06965573500201572,
+          "status": 0
+        }
+      ],
+      "passed": true,
+      "plan": {
+        "binary": {
+          "gz": "9b884c52a22ad12a660fd41cd70d4144e7aab0946d540b7ca21e0e6f6eac3556",
+          "raw": "6976b6f571e0e5d9b943157c962ea0cf62d1f1051bb2e7ea117e06f3afbdbf86"
+        },
+        "build": "9cfae10acd8bbdee7547c360c58bf04b1d34ad077d3d4da99a11b2937961d288",
+        "case": "blocks-4",
+        "inputs": {
+          "case.py": "54099495fe6b976a0318803049e4c620f79e73daa16c2e6faf0a34d01074287c"
+        },
+        "memory": "4Gi",
+        "program.gz": {
+          "parts": [
+            "program.gz.part000",
+            "program.gz.part001"
+          ],
+          "sha256": "9b884c52a22ad12a660fd41cd70d4144e7aab0946d540b7ca21e0e6f6eac3556"
+        },
+        "ranks": 1,
+        "revision": "acc862ae9f8e9dd3dbb0ad331ec7825741f3d18d",
+        "test": "magnetic_rejections_leave_the_box_unchanged"
+      },
+      "plan_sha256": "48d631c293716ab8e6ea4e450d9dc06d9c256251a69eded441e49b8d31c9b21f",
+      "progress": "9cf14a4f2b3357b57ef9a25cd83a8eaf0f5cb16f9d88d59b082db0f913eb0041",
+      "receipt_sha256": "3bf9fae24779b8dd26f065791d585fb238238041b756bee981f698c7a7713c5b",
+      "run": {
+        "ended": "2026-12-30T18:45:49",
+        "name": "om26-uv-48d631c293-blocks-4",
+        "run_number": "1",
+        "started": "2026-12-30T18:45:43",
+        "status": "finished"
+      },
+      "test_stdout": "\nrunning 1 test\ntest magnetic_rejections_leave_the_box_unchanged ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.04s\n\n"
+    },
+    "blocks-5": {
+      "commands": [
+        {
+          "args": [
+            "./solver",
+            "--exact",
+            "rejection_leaves_the_synchronized_state_untouched",
+            "--nocapture"
+          ],
+          "rejection": null,
+          "seconds": 0.06648844300070778,
+          "status": 0
+        }
+      ],
+      "passed": true,
+      "plan": {
+        "binary": {
+          "gz": "9b884c52a22ad12a660fd41cd70d4144e7aab0946d540b7ca21e0e6f6eac3556",
+          "raw": "6976b6f571e0e5d9b943157c962ea0cf62d1f1051bb2e7ea117e06f3afbdbf86"
+        },
+        "build": "9cfae10acd8bbdee7547c360c58bf04b1d34ad077d3d4da99a11b2937961d288",
+        "case": "blocks-5",
+        "inputs": {
+          "case.py": "54099495fe6b976a0318803049e4c620f79e73daa16c2e6faf0a34d01074287c"
+        },
+        "memory": "4Gi",
+        "program.gz": {
+          "parts": [
+            "program.gz.part000",
+            "program.gz.part001"
+          ],
+          "sha256": "9b884c52a22ad12a660fd41cd70d4144e7aab0946d540b7ca21e0e6f6eac3556"
+        },
+        "ranks": 1,
+        "revision": "acc862ae9f8e9dd3dbb0ad331ec7825741f3d18d",
+        "test": "rejection_leaves_the_synchronized_state_untouched"
+      },
+      "plan_sha256": "4b7e3d50ca6e8dbe4f6e128f7ab73791c95e3e2b91fd6285e76d6b545451152e",
+      "progress": "e10025e7a8c98765c7330100ddfd6328287bba7c182f0481d39623d0b2bc7762",
+      "receipt_sha256": "f0afc09cfd0054b77ae1cb0a71724a5f488b6ee984552eab020034475f4c0392",
+      "run": {
+        "ended": "2026-12-30T18:46:00",
+        "name": "om26-uv-4b7e3d50ca-blocks-5",
+        "run_number": "1",
+        "started": "2026-12-30T18:45:52",
+        "status": "finished"
+      },
+      "test_stdout": "\nrunning 1 test\ntest rejection_leaves_the_synchronized_state_untouched ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.03s\n\n"
+    },
+    "field-cycle": {
+      "commands": [
+        {
+          "argv": [
+            "./solver",
+            "gas-magnetic",
+            "uniform.csv",
+            "8",
+            "0.0157",
+            "0.25",
+            "box",
+            "1e-14",
+            "--dark-blocks",
+            "1",
+            "0"
+          ],
+          "rejection": null,
+          "status": 0
+        },
+        {
+          "argv": [
+            "./solver",
+            "gas-magnetic",
+            "uniform.csv",
+            "8",
+            "0.0158",
+            "0.25",
+            "box",
+            "1e-14"
+          ],
+          "rejection": "this run began with gas-magnetic dark-blocks-v1",
+          "status": 1
+        },
+        {
+          "argv": [
+            "./solver",
+            "dark",
+            "uniform.csv",
+            "8",
+            "0.0158",
+            "0.25",
+            "box"
+          ],
+          "rejection": "a magnetic restart requires gas-magnetic",
+          "status": 1
+        },
+        {
+          "argv": [
+            "./solver",
+            "gas-magnetic",
+            "uniform.csv",
+            "8",
+            "0.0158",
+            "0.25",
+            "box",
+            "1e-14",
+            "--dark-blocks",
+            "1",
+            "0"
+          ],
+          "rejection": null,
+          "status": 0
+        }
+      ],
+      "field_errors": [
+        0.0,
+        1.5777218105009446e-16,
+        1.5777218121625835e-16
+      ],
+      "history": [
+        [
+          0.015625,
+          0.0,
+          0.0,
+          33.564607984,
+          0.0,
+          0.0,
+          -9387880222.2,
+          0.0,
+          167178.7523098,
+          0.0,
+          40.815,
+          40.815,
+          1.7,
+          5e-29,
+          1e-14,
+          1e-14,
+          1e-14,
+          0.0,
+          1.3517093e-16,
+          5.13151454e-08,
+          1.14824849e-06,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0157,
+          1.0,
+          0.0,
+          33.564607984,
+          -7.147060721e-16,
+          2.2461456919e-26,
+          -9387880222.2,
+          0.0,
+          167178.7523098,
+          0.0244,
+          40.815,
+          40.815,
+          3.0,
+          5e-29,
+          1e-14,
+          1e-14,
+          1e-14,
+          1.52211269e-22,
+          1.05336483e-16,
+          5.15614581e-08,
+          1.15376009e-06,
+          5.51159277e-09,
+          0.0,
+          2.14136381e-22,
+          0.0,
+          0.0
+        ],
+        [
+          0.0158,
+          2.0,
+          0.0,
+          33.564607984,
+          -7.147060721e-16,
+          1.2190176536e-25,
+          -9387880222.2,
+          0.0,
+          167178.7523098,
+          0.0244,
+          40.815,
+          40.815,
+          2.3,
+          5e-29,
+          1e-14,
+          1e-14,
+          1e-14,
+          8.22520043e-22,
+          1.35006385e-16,
+          5.18898751e-08,
+          1.16110888e-06,
+          1.28603831e-08,
+          0.0,
+          2.14136381e-22,
+          2.53582557e-22,
+          0.0
+        ]
+      ],
+      "outputs": {
+        "a-0.0156.bin": "fd140157fbf542c047da6c11177bd1fb01eef899126235e4690b6b6d9fb5eb19",
+        "a-0.0156.field": "22c0de802bccd9b12f80e28313d791088027452655bd673bbe322de806e1f57f",
+        "a-0.0157.bin": "7b74a0f991381b83eebee5c3e21e93ec39175ab559b8e761e82d9aa0ab38820b",
+        "a-0.0157.field": "5054bc29cd719a2cd58d060abf6d2225d93ff2414dac86607a9f995dab691021",
+        "a-0.0158.bin": "d989ada6cdb65536fcc3c6bc786a6c3c775d2ed9690116abe9b0035684e8b425",
+        "a-0.0158.field": "1bd0fb93f135d942a543b74c06ed1de4807c522d663e75cb46610b623c043f06",
+        "b-0.0156.bin": "6cca68f89212e2be642e79710b5423b9acb5b3581fa1f4066feac3286adff251",
+        "b-0.0157.bin": "2d77858a04f184d99be1f6024040920335e59299c789904a01efc16810ee83b0",
+        "b-0.0158.bin": "dc6c65de60ea7caf43be451948d1e6fb703d32b1e9dfa85615bb2025417ffd10",
+        "history.tsv": "3d498b86b859c756a39a21af0729945c2aacf5c91dcca925403e994a9a718ceb",
+        "motion.txt": "a159a8504ebf8939adb9f4d8b2841a299e62f129ee8d62141fb5453ec87671c7",
+        "restart.bin": "d989ada6cdb65536fcc3c6bc786a6c3c775d2ed9690116abe9b0035684e8b425",
+        "restart.field": "1bd0fb93f135d942a543b74c06ed1de4807c522d663e75cb46610b623c043f06"
+      },
+      "passed": true,
+      "plan": {
+        "binary": {
+          "gz": "a2aac1d7a39c94640dd3e2fcb3818d6ed55aa8c71440848c8365f378c94c47ce",
+          "raw": "8bb243b79d1956243e3c9ba658c65b3e16aafea978aef0f374ab19112833a40f"
+        },
+        "build": "9cfae10acd8bbdee7547c360c58bf04b1d34ad077d3d4da99a11b2937961d288",
+        "inputs": {
+          "control.py": "ff2520c44c512598e259ac7b829eb4819cc085b892b3aafce39330a04dc29946",
+          "driver.py": "5f6ee16edd08d7b93fa7bf94edac516d7f83cc5276f26952e0592e4872cbfbc1"
+        },
+        "label": "field-cycle",
+        "memory": "4Gi",
+        "parts": [
+          "solver.gz.part000",
+          "solver.gz.part001"
+        ],
+        "ranks": 1,
+        "revision": "acc862ae9f8e9dd3dbb0ad331ec7825741f3d18d"
+      },
+      "plan_sha256": "e499823b1dac3626f7aa44a7c08e68ff1eeac480324c01267b5bd71b3bce8cf8",
+      "progress": "ce11ccb5436b3b02e944e257ab248b0ededed80375f6f47f3a926ba98e5229ab",
+      "receipt_sha256": "9186a621d66a857875ad55b480d487e04deca299f48910102dd5babc9688609d",
+      "run": {
+        "ended": "2026-12-30T18:45:48",
+        "name": "om26-stops-e499823b1d-field-cycle",
+        "run_number": "1",
+        "started": "2026-12-30T18:45:30",
+        "status": "finished"
+      }
+    },
+    "field-flags": {
+      "commands": [
+        {
+          "argv": [
+            "./solver",
+            "gas-magnetic",
+            "uniform.csv",
+            "8",
+            "0.0157",
+            "0.25",
+            "box",
+            "1e-14",
+            "--source-stops",
+            "0.0157"
+          ],
+          "rejection": "expected {gas",
+          "status": 1
+        }
+      ],
+      "passed": true,
+      "plan": {
+        "binary": {
+          "gz": "a2aac1d7a39c94640dd3e2fcb3818d6ed55aa8c71440848c8365f378c94c47ce",
+          "raw": "8bb243b79d1956243e3c9ba658c65b3e16aafea978aef0f374ab19112833a40f"
+        },
+        "build": "9cfae10acd8bbdee7547c360c58bf04b1d34ad077d3d4da99a11b2937961d288",
+        "inputs": {
+          "control.py": "ff2520c44c512598e259ac7b829eb4819cc085b892b3aafce39330a04dc29946",
+          "driver.py": "5f6ee16edd08d7b93fa7bf94edac516d7f83cc5276f26952e0592e4872cbfbc1"
+        },
+        "label": "field-flags",
+        "memory": "4Gi",
+        "parts": [
+          "solver.gz.part000",
+          "solver.gz.part001"
+        ],
+        "ranks": 1,
+        "revision": "acc862ae9f8e9dd3dbb0ad331ec7825741f3d18d"
+      },
+      "plan_sha256": "d98b5c4a4c085994e73c94cc48a962c121f0c9e75f9f2f8a603f4863b122ffe2",
+      "progress": "0fbfd5a6aff6c1379b905597481c940060ca2841ff49dc7282d2a662b1adad08",
+      "receipt_sha256": "626f8deaa87229dbeb76053d594bed0c9e544acc4ece3df4005f92925d8b0346",
+      "run": {
+        "ended": "2026-12-30T18:45:32",
+        "name": "om26-stops-d98b5c4a4c-field-flags",
+        "run_number": "1",
+        "started": "2026-12-30T18:45:23",
+        "status": "finished"
+      }
+    },
+    "field-mpi": {
+      "commands": [
+        {
+          "argv": [
+            "mpiexec",
+            "-launcher",
+            "fork",
+            "-iface",
+            "lo",
+            "-n",
+            "2",
+            "./solver",
+            "gas-magnetic",
+            "uniform.csv",
+            "8",
+            "0.0157",
+            "0.25",
+            "box",
+            "1e-14",
+            "--dark-blocks",
+            "1",
+            "0"
+          ],
+          "rejection": "gas-magnetic requires a single process",
+          "status": 1
+        }
+      ],
+      "passed": true,
+      "plan": {
+        "binary": {
+          "gz": "0787948e18318e106c656981c1f4e95234435ae51202b7a24e4553e76d494029",
+          "raw": "d57f94ed1b9caa72d441684908fb33c825f6426ed6028e45af1f9979deeddc23"
+        },
+        "build": "d46cb32fb5e48ee190d6fedc44f4cef1d9e6063464da499eeb646a90dfe592d5",
+        "inputs": {
+          "control.py": "ff2520c44c512598e259ac7b829eb4819cc085b892b3aafce39330a04dc29946",
+          "driver.py": "5f6ee16edd08d7b93fa7bf94edac516d7f83cc5276f26952e0592e4872cbfbc1",
+          "mpi_runtime.py": "5f0df32083a16b12851275ae2e6c2d7715bbf8030edefca53e2f2daeea30c527"
+        },
+        "label": "field-mpi",
+        "memory": "4Gi",
+        "parts": [
+          "solver.gz.part000",
+          "solver.gz.part001"
+        ],
+        "ranks": 2,
+        "revision": "acc862ae9f8e9dd3dbb0ad331ec7825741f3d18d",
+        "wheels": {
+          "libclang": [
+            "https://files.pythonhosted.org/packages/1d/fc/716c1e62e512ef1c160e7984a73a5fc7df45166f2ff3f254e71c58076f7c/libclang-18.1.1-py2.py3-none-manylinux2010_x86_64.whl",
+            "c533091d8a3bbf7460a00cb6c1a71da93bffe148f172c7d03b1c31fbf8aa2a0b"
+          ],
+          "mpich": [
+            "https://files.pythonhosted.org/packages/37/08/1db028ca5a84ce9413c7ff6d9cf7f55b9b2d9aa2fe7caaa40a8ef20edc15/mpich-5.0.3-py3-none-manylinux_2_28_x86_64.whl",
+            "6d92a4fc3783b23b661edb0237da274bf7818287c81cde6a24184113d6278b1c"
+          ]
+        }
+      },
+      "plan_sha256": "70116ed8c7e62fc0a43caf4d1fe32b175858d57fcbcb192ee79ddf5f1ca76298",
+      "progress": "b9fc87d68c0b0f5525922301357ffc5118d80dfe8c6e766987b773c50b638c78",
+      "receipt_sha256": "06f50c669f3b309f4cf0591a2a278b17122e39174d71d70302b3afac40ecfa97",
+      "run": {
+        "ended": "2026-12-30T18:46:37",
+        "name": "om26-stops-70116ed8c7-field-mpi",
+        "run_number": "1",
+        "started": "2026-12-30T18:46:23",
+        "status": "finished"
+      }
+    },
+    "field-parent": {
+      "commands": [
+        {
+          "argv": [
+            "mpiexec",
+            "-launcher",
+            "fork",
+            "-iface",
+            "lo",
+            "-n",
+            "2",
+            "./solver",
+            "stars-test-uv",
+            "--c2-angled",
+            "c2.bin",
+            "0.2",
+            "0.25",
+            "box",
+            "0.678",
+            "0.1",
+            "17"
+          ],
+          "rejection": "stellar sources cannot import a magnetic C2 snapshot",
+          "status": 1
+        }
+      ],
+      "passed": true,
+      "plan": {
+        "binary": {
+          "gz": "0787948e18318e106c656981c1f4e95234435ae51202b7a24e4553e76d494029",
+          "raw": "d57f94ed1b9caa72d441684908fb33c825f6426ed6028e45af1f9979deeddc23"
+        },
+        "build": "d46cb32fb5e48ee190d6fedc44f4cef1d9e6063464da499eeb646a90dfe592d5",
+        "inputs": {
+          "control.py": "ff2520c44c512598e259ac7b829eb4819cc085b892b3aafce39330a04dc29946",
+          "driver.py": "5f6ee16edd08d7b93fa7bf94edac516d7f83cc5276f26952e0592e4872cbfbc1",
+          "mpi_runtime.py": "5f0df32083a16b12851275ae2e6c2d7715bbf8030edefca53e2f2daeea30c527"
+        },
+        "label": "field-parent",
+        "memory": "4Gi",
+        "parts": [
+          "solver.gz.part000",
+          "solver.gz.part001"
+        ],
+        "ranks": 2,
+        "revision": "acc862ae9f8e9dd3dbb0ad331ec7825741f3d18d",
+        "wheels": {
+          "libclang": [
+            "https://files.pythonhosted.org/packages/1d/fc/716c1e62e512ef1c160e7984a73a5fc7df45166f2ff3f254e71c58076f7c/libclang-18.1.1-py2.py3-none-manylinux2010_x86_64.whl",
+            "c533091d8a3bbf7460a00cb6c1a71da93bffe148f172c7d03b1c31fbf8aa2a0b"
+          ],
+          "mpich": [
+            "https://files.pythonhosted.org/packages/37/08/1db028ca5a84ce9413c7ff6d9cf7f55b9b2d9aa2fe7caaa40a8ef20edc15/mpich-5.0.3-py3-none-manylinux_2_28_x86_64.whl",
+            "6d92a4fc3783b23b661edb0237da274bf7818287c81cde6a24184113d6278b1c"
+          ]
+        }
+      },
+      "plan_sha256": "549989fcd4db01c33763d4b0e83246e5b9a0cdce789cf5ef32920ddf2b679782",
+      "progress": "aa81bd85eac76a228ed6bf9c3112b4ce0975e6066723b238d0e3ff150813768a",
+      "receipt_sha256": "fcd59005fe59bcd3ba23f9199cdac370eb0f8f04683f81fe3268219fcfa357c7",
+      "run": {
+        "ended": "2026-12-30T18:46:30",
+        "name": "om26-stops-549989fcd4-field-parent",
+        "run_number": "1",
+        "started": "2026-12-30T18:46:16",
+        "status": "finished"
+      }
+    },
+    "field-seed": {
+      "commands": [
+        {
+          "argv": [
+            "./solver",
+            "gas-magnetic",
+            "uniform.csv",
+            "8",
+            "0.0157",
+            "0.25",
+            "box",
+            "NaN"
+          ],
+          "rejection": "invalid magnetic seed",
+          "status": 1
+        }
+      ],
+      "passed": true,
+      "plan": {
+        "binary": {
+          "gz": "a2aac1d7a39c94640dd3e2fcb3818d6ed55aa8c71440848c8365f378c94c47ce",
+          "raw": "8bb243b79d1956243e3c9ba658c65b3e16aafea978aef0f374ab19112833a40f"
+        },
+        "build": "9cfae10acd8bbdee7547c360c58bf04b1d34ad077d3d4da99a11b2937961d288",
+        "inputs": {
+          "control.py": "ff2520c44c512598e259ac7b829eb4819cc085b892b3aafce39330a04dc29946",
+          "driver.py": "5f6ee16edd08d7b93fa7bf94edac516d7f83cc5276f26952e0592e4872cbfbc1"
+        },
+        "label": "field-seed",
+        "memory": "4Gi",
+        "parts": [
+          "solver.gz.part000",
+          "solver.gz.part001"
+        ],
+        "ranks": 1,
+        "revision": "acc862ae9f8e9dd3dbb0ad331ec7825741f3d18d"
+      },
+      "plan_sha256": "560c0c8a9f6e403600fed99a30d3b56929386ee867fff2211d537037e0f4f116",
+      "progress": "016668140757ddac9c236985c4b7f3e15dcd3dcf3d45fb60cf7314b5386190af",
+      "receipt_sha256": "f0a21878b176329f4575bf7217d27d2d521e87c1e59aba5a3d3f0c26db7b8e5f",
+      "run": {
+        "ended": "2026-12-30T18:45:30",
+        "name": "om26-stops-560c0c8a9f-field-seed",
+        "run_number": "1",
+        "started": "2026-12-30T18:45:20",
+        "status": "finished"
+      }
+    },
+    "lookup-0": {
+      "commands": [
+        {
+          "args": [
+            "./solver",
+            "--exact",
+            "divided_restart_requires_all_readers",
+            "--nocapture"
+          ],
+          "rejection": null,
+          "seconds": 0.25840550500288373,
+          "status": 0
+        }
+      ],
+      "passed": true,
+      "plan": {
+        "binary": {
+          "gz": "eaa384b5b1df4602cc59ebc334e459de73029b93871311ff25ac35142154dcd4",
+          "raw": "bc848aab857e2e4129d149019fefaec2f0ecc99466ed54ad9394acf5debd3185"
+        },
+        "build": "9cfae10acd8bbdee7547c360c58bf04b1d34ad077d3d4da99a11b2937961d288",
+        "case": "lookup-0",
+        "inputs": {
+          "case.py": "54099495fe6b976a0318803049e4c620f79e73daa16c2e6faf0a34d01074287c"
+        },
+        "memory": "4Gi",
+        "program.gz": {
+          "parts": [
+            "program.gz.part000",
+            "program.gz.part001"
+          ],
+          "sha256": "eaa384b5b1df4602cc59ebc334e459de73029b93871311ff25ac35142154dcd4"
+        },
+        "ranks": 3,
+        "revision": "acc862ae9f8e9dd3dbb0ad331ec7825741f3d18d",
+        "test": "divided_restart_requires_all_readers"
+      },
+      "plan_sha256": "f88ca1b1c80acf27abc11afc57b1bb8498872507d85b622c3a89da2119b5bb32",
+      "progress": "fef2999a21c6382152ef9b4225b83a9797e43f0669ec33a913e3d88389246592",
+      "receipt_sha256": "d10cdc94c8dd1ed7579329ec7d6781c08d7732c5051fe37dabe177ccc375b87a",
+      "run": {
+        "ended": "2026-12-30T18:46:42",
+        "name": "om26-uv-f88ca1b1c8-lookup-0",
+        "run_number": "1",
+        "started": "2026-12-30T18:46:31",
+        "status": "finished"
+      },
+      "test_stdout": "\nrunning 1 test\ntest divided_restart_requires_all_readers ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.21s\n\n"
+    },
+    "lookup-1": {
+      "commands": [
+        {
+          "args": [
+            "./solver",
+            "--exact",
+            "failed_lookup_rolls_back_trial",
+            "--nocapture"
+          ],
+          "rejection": null,
+          "seconds": 0.09263109500170685,
+          "status": 0
+        }
+      ],
+      "passed": true,
+      "plan": {
+        "binary": {
+          "gz": "eaa384b5b1df4602cc59ebc334e459de73029b93871311ff25ac35142154dcd4",
+          "raw": "bc848aab857e2e4129d149019fefaec2f0ecc99466ed54ad9394acf5debd3185"
+        },
+        "build": "9cfae10acd8bbdee7547c360c58bf04b1d34ad077d3d4da99a11b2937961d288",
+        "case": "lookup-1",
+        "inputs": {
+          "case.py": "54099495fe6b976a0318803049e4c620f79e73daa16c2e6faf0a34d01074287c"
+        },
+        "memory": "4Gi",
+        "program.gz": {
+          "parts": [
+            "program.gz.part000",
+            "program.gz.part001"
+          ],
+          "sha256": "eaa384b5b1df4602cc59ebc334e459de73029b93871311ff25ac35142154dcd4"
+        },
+        "ranks": 1,
+        "revision": "acc862ae9f8e9dd3dbb0ad331ec7825741f3d18d",
+        "test": "failed_lookup_rolls_back_trial"
+      },
+      "plan_sha256": "fbf56639f65d7d4a4cf522a2bdac210856012cde64be66f1b957ae630013209d",
+      "progress": "7236797470d8abaa26643de107d25f60db29c85f4843cbffc10eaed948de5d9c",
+      "receipt_sha256": "fa0224d7e7b1b525414cea2be7bf6a6a157ebebd0e7832200d48f58fc4572f42",
+      "run": {
+        "ended": "2026-12-30T18:46:40",
+        "name": "om26-uv-fbf56639f6-lookup-1",
+        "run_number": "1",
+        "started": "2026-12-30T18:46:33",
+        "status": "finished"
+      },
+      "test_stdout": "\nrunning 1 test\ntest failed_lookup_rolls_back_trial ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.04s\n\n"
+    },
+    "lookup-2": {
+      "commands": [
+        {
+          "args": [
+            "./solver",
+            "--exact",
+            "local_metal_fraction_drives_hot_energy",
+            "--nocapture"
+          ],
+          "rejection": null,
+          "seconds": 0.16714170500199543,
+          "status": 0
+        }
+      ],
+      "passed": true,
+      "plan": {
+        "binary": {
+          "gz": "eaa384b5b1df4602cc59ebc334e459de73029b93871311ff25ac35142154dcd4",
+          "raw": "bc848aab857e2e4129d149019fefaec2f0ecc99466ed54ad9394acf5debd3185"
+        },
+        "build": "9cfae10acd8bbdee7547c360c58bf04b1d34ad077d3d4da99a11b2937961d288",
+        "case": "lookup-2",
+        "inputs": {
+          "case.py": "54099495fe6b976a0318803049e4c620f79e73daa16c2e6faf0a34d01074287c"
+        },
+        "memory": "4Gi",
+        "program.gz": {
+          "parts": [
+            "program.gz.part000",
+            "program.gz.part001"
+          ],
+          "sha256": "eaa384b5b1df4602cc59ebc334e459de73029b93871311ff25ac35142154dcd4"
+        },
+        "ranks": 1,
+        "revision": "acc862ae9f8e9dd3dbb0ad331ec7825741f3d18d",
+        "test": "local_metal_fraction_drives_hot_energy"
+      },
+      "plan_sha256": "41bcc3804c67f73428432c221af811ab8acdcf713d5ea31ce8a93a83093427e1",
+      "progress": "8bd1e872a9f8e7410ad6e5e415e1e17f1fbf1b619945c0ac107d5ecb2f23a231",
+      "receipt_sha256": "9f947c142723cd4249ce8a1ab02499a9f96520e97b11b0d6c98bab4061e45510",
+      "run": {
+        "ended": "2026-12-30T18:46:44",
+        "name": "om26-uv-41bcc3804c-lookup-2",
+        "run_number": "1",
+        "started": "2026-12-30T18:46:34",
+        "status": "finished"
+      },
+      "test_stdout": "\nrunning 1 test\ntest local_metal_fraction_drives_hot_energy ... HOT_CELLS 1.9523271888033378e-12 2.220446049250313e-16 3.4730374518761042e-3\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.09s\n\n"
+    },
+    "lookup-3": {
+      "commands": [
+        {
+          "args": [
+            "./solver",
+            "--exact",
+            "peers_require_identical_table_and_uv",
+            "--nocapture"
+          ],
+          "rejection": null,
+          "seconds": 0.13180677399941487,
+          "status": 0
+        }
+      ],
+      "passed": true,
+      "plan": {
+        "binary": {
+          "gz": "eaa384b5b1df4602cc59ebc334e459de73029b93871311ff25ac35142154dcd4",
+          "raw": "bc848aab857e2e4129d149019fefaec2f0ecc99466ed54ad9394acf5debd3185"
+        },
+        "build": "9cfae10acd8bbdee7547c360c58bf04b1d34ad077d3d4da99a11b2937961d288",
+        "case": "lookup-3",
+        "inputs": {
+          "case.py": "54099495fe6b976a0318803049e4c620f79e73daa16c2e6faf0a34d01074287c"
+        },
+        "memory": "4Gi",
+        "program.gz": {
+          "parts": [
+            "program.gz.part000",
+            "program.gz.part001"
+          ],
+          "sha256": "eaa384b5b1df4602cc59ebc334e459de73029b93871311ff25ac35142154dcd4"
+        },
+        "ranks": 3,
+        "revision": "acc862ae9f8e9dd3dbb0ad331ec7825741f3d18d",
+        "test": "peers_require_identical_table_and_uv"
+      },
+      "plan_sha256": "e5a9eb5b49ee13cb120fafe1628c8436b5cfeeaf47e21a721f2bf7ed33ce747d",
+      "progress": "7e497f84b3ad8777d7fe131e9e8d27de0cfd4e012f7670ff41f9bab652484a1a",
+      "receipt_sha256": "23617527a5a19bafc9629a576aa88fcfc14ceeaac53ec45cb490c4f16c3571f5",
+      "run": {
+        "ended": "2026-12-30T18:46:46",
+        "name": "om26-uv-e5a9eb5b49-lookup-3",
+        "run_number": "1",
+        "started": "2026-12-30T18:46:36",
+        "status": "finished"
+      },
+      "test_stdout": "\nrunning 1 test\ntest peers_require_identical_table_and_uv ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.09s\n\n"
+    },
+    "lookup-4": {
+      "commands": [
+        {
+          "args": [
+            "./solver",
+            "--exact",
+            "primordial_zero_uv_matches_direct",
+            "--nocapture"
+          ],
+          "rejection": null,
+          "seconds": 0.2017551290045958,
+          "status": 0
+        }
+      ],
+      "passed": true,
+      "plan": {
+        "binary": {
+          "gz": "eaa384b5b1df4602cc59ebc334e459de73029b93871311ff25ac35142154dcd4",
+          "raw": "bc848aab857e2e4129d149019fefaec2f0ecc99466ed54ad9394acf5debd3185"
+        },
+        "build": "9cfae10acd8bbdee7547c360c58bf04b1d34ad077d3d4da99a11b2937961d288",
+        "case": "lookup-4",
+        "inputs": {
+          "case.py": "54099495fe6b976a0318803049e4c620f79e73daa16c2e6faf0a34d01074287c"
+        },
+        "memory": "4Gi",
+        "program.gz": {
+          "parts": [
+            "program.gz.part000",
+            "program.gz.part001"
+          ],
+          "sha256": "eaa384b5b1df4602cc59ebc334e459de73029b93871311ff25ac35142154dcd4"
+        },
+        "ranks": 1,
+        "revision": "acc862ae9f8e9dd3dbb0ad331ec7825741f3d18d",
+        "test": "primordial_zero_uv_matches_direct"
+      },
+      "plan_sha256": "426f62b47d0afdc60c1427c5eae6bd915ce426f9ed32ae1acc1828a200650667",
+      "progress": "1a11f3545a52ad027dcc7d4bf70319c8f01154285f3c651ca0bf1f89bd019285",
+      "receipt_sha256": "8919c461dff917403287fd3a1072ee50d70a03da76acf756cd98693009a8b213",
+      "run": {
+        "ended": "2026-12-30T18:46:52",
+        "name": "om26-uv-426f62b47d-lookup-4",
+        "run_number": "1",
+        "started": "2026-12-30T18:46:41",
+        "status": "finished"
+      },
+      "test_stdout": "\nrunning 1 test\ntest primordial_zero_uv_matches_direct ... PRIMORDIAL false 7.887352992952401e-10 1.1657341758564144e-14\nPRIMORDIAL true 7.887352992952401e-10 1.1657341758564144e-14\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.16s\n\n"
+    },
+    "lookup-5": {
+      "commands": [
+        {
+          "args": [
+            "./solver",
+            "--exact",
+            "serial_restart_requires_original_table",
+            "--nocapture"
+          ],
+          "rejection": null,
+          "seconds": 0.15574799900059588,
+          "status": 0
+        }
+      ],
+      "passed": true,
+      "plan": {
+        "binary": {
+          "gz": "eaa384b5b1df4602cc59ebc334e459de73029b93871311ff25ac35142154dcd4",
+          "raw": "bc848aab857e2e4129d149019fefaec2f0ecc99466ed54ad9394acf5debd3185"
+        },
+        "build": "9cfae10acd8bbdee7547c360c58bf04b1d34ad077d3d4da99a11b2937961d288",
+        "case": "lookup-5",
+        "inputs": {
+          "case.py": "54099495fe6b976a0318803049e4c620f79e73daa16c2e6faf0a34d01074287c"
+        },
+        "memory": "4Gi",
+        "program.gz": {
+          "parts": [
+            "program.gz.part000",
+            "program.gz.part001"
+          ],
+          "sha256": "eaa384b5b1df4602cc59ebc334e459de73029b93871311ff25ac35142154dcd4"
+        },
+        "ranks": 1,
+        "revision": "acc862ae9f8e9dd3dbb0ad331ec7825741f3d18d",
+        "test": "serial_restart_requires_original_table"
+      },
+      "plan_sha256": "b46bac362a080c2f1a8f89880f0a4d305d2eac9bf46600324eb1da32b1b16ad0",
+      "progress": "d5648895687ea7fcb5742e9ba743ff0437ca0fcd2bf1d890e33dbde20efa2dfe",
+      "receipt_sha256": "56523c986812e43f2f9ea44c53d647dbe174d448d23c7589c79c49bf2b7cf868",
+      "run": {
+        "ended": "2026-12-30T18:46:52",
+        "name": "om26-uv-b46bac362a-lookup-5",
+        "run_number": "1",
+        "started": "2026-12-30T18:46:42",
+        "status": "finished"
+      },
+      "test_stdout": "\nrunning 1 test\ntest serial_restart_requires_original_table ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.12s\n\n"
+    },
+    "magnetic-0": {
+      "commands": [
+        {
+          "args": [
+            "./solver",
+            "--exact",
+            "a_field_in_uniform_gas_only_expands",
+            "--nocapture"
+          ],
+          "rejection": null,
+          "seconds": 6.753222813997127,
+          "status": 0
+        }
+      ],
+      "passed": true,
+      "plan": {
+        "binary": {
+          "gz": "f868f1dd2c7abea37b9a4a0ec1c754af52b9c58ea6b020297a26d817d7829a8e",
+          "raw": "0d325357760fe6084a183aa2d7b782e1d1141d8e98bd082f89d104ee14688ed8"
+        },
+        "build": "9cfae10acd8bbdee7547c360c58bf04b1d34ad077d3d4da99a11b2937961d288",
+        "case": "magnetic-0",
+        "inputs": {
+          "case.py": "54099495fe6b976a0318803049e4c620f79e73daa16c2e6faf0a34d01074287c"
+        },
+        "memory": "4Gi",
+        "program.gz": {
+          "parts": [
+            "program.gz.part000",
+            "program.gz.part001"
+          ],
+          "sha256": "f868f1dd2c7abea37b9a4a0ec1c754af52b9c58ea6b020297a26d817d7829a8e"
+        },
+        "ranks": 1,
+        "revision": "acc862ae9f8e9dd3dbb0ad331ec7825741f3d18d",
+        "test": "a_field_in_uniform_gas_only_expands"
+      },
+      "plan_sha256": "a32c3b2dc069ef5cdf4d4a0b8074d5f47031cc3067967ce877cae4fa76342f7e",
+      "progress": "20d9dc77e434111a0e6bfb5ad99524776cf4feb7bdc80525cbe83ac771effd74",
+      "receipt_sha256": "999b4d7650b8504335f859fc4bbff777af458a8ae514912533d02d6f1b61a1c2",
+      "run": {
+        "ended": "2026-12-30T18:46:00",
+        "name": "om26-uv-a32c3b2dc0-magnetic-0",
+        "run_number": "1",
+        "started": "2026-12-30T18:45:45",
+        "status": "finished"
+      },
+      "test_stdout": "\nrunning 1 test\ntest a_field_in_uniform_gas_only_expands ... uniform: potential changes by 3.4e-4, energies 0.997071529220465 0.9999999993764312\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 6.71s\n\n"
+    },
+    "magnetic-1": {
+      "commands": [
+        {
+          "args": [
+            "./solver",
+            "--exact",
+            "a_field_is_frozen_into_collapsing_gas",
+            "--nocapture"
+          ],
+          "rejection": null,
+          "seconds": 511.6302795559968,
+          "status": 0
+        }
+      ],
+      "passed": true,
+      "plan": {
+        "binary": {
+          "gz": "f868f1dd2c7abea37b9a4a0ec1c754af52b9c58ea6b020297a26d817d7829a8e",
+          "raw": "0d325357760fe6084a183aa2d7b782e1d1141d8e98bd082f89d104ee14688ed8"
+        },
+        "build": "9cfae10acd8bbdee7547c360c58bf04b1d34ad077d3d4da99a11b2937961d288",
+        "case": "magnetic-1",
+        "inputs": {
+          "case.py": "54099495fe6b976a0318803049e4c620f79e73daa16c2e6faf0a34d01074287c"
+        },
+        "memory": "4Gi",
+        "program.gz": {
+          "parts": [
+            "program.gz.part000",
+            "program.gz.part001"
+          ],
+          "sha256": "f868f1dd2c7abea37b9a4a0ec1c754af52b9c58ea6b020297a26d817d7829a8e"
+        },
+        "ranks": 1,
+        "revision": "acc862ae9f8e9dd3dbb0ad331ec7825741f3d18d",
+        "test": "a_field_is_frozen_into_collapsing_gas"
+      },
+      "plan_sha256": "fc88624fbfa727696dc7ffe27563c3ea136204610b32d87cdf1e7db83de423e9",
+      "progress": "d36654a3aa33ed6411bd1de0cec4459ac6f79a2a524edc0f67cf548b770f53d4",
+      "receipt_sha256": "6f8202a0dd214e2b16d8410c509b2c7f1527c4a9a7d69d386928c505ab4faec1",
+      "run": {
+        "ended": "2026-12-30T18:54:28",
+        "name": "om26-uv-fc88624fbf-magnetic-1",
+        "run_number": "1",
+        "started": "2026-12-30T18:45:49",
+        "status": "finished"
+      },
+      "test_stdout": "\nrunning 1 test\ntest a_field_is_frozen_into_collapsing_gas ... frozen: 16 cells to a = 0.6: error 4.91e-2, peak 2.23, divergence 2.0e-3 2.0e-3, 90 steps\nfrozen: 32 cells to a = 0.6: error 1.48e-2, peak 2.41, divergence 3.0e-4 2.9e-4, 100 steps\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 511.61s\n\n"
+    },
+    "magnetic-2": {
+      "commands": [
+        {
+          "args": [
+            "./solver",
+            "--exact",
+            "a_uniform_field_survives_in_a_file",
+            "--nocapture"
+          ],
+          "rejection": null,
+          "seconds": 0.18349666400172282,
+          "status": 0
+        }
+      ],
+      "passed": true,
+      "plan": {
+        "binary": {
+          "gz": "f868f1dd2c7abea37b9a4a0ec1c754af52b9c58ea6b020297a26d817d7829a8e",
+          "raw": "0d325357760fe6084a183aa2d7b782e1d1141d8e98bd082f89d104ee14688ed8"
+        },
+        "build": "9cfae10acd8bbdee7547c360c58bf04b1d34ad077d3d4da99a11b2937961d288",
+        "case": "magnetic-2",
+        "inputs": {
+          "case.py": "54099495fe6b976a0318803049e4c620f79e73daa16c2e6faf0a34d01074287c"
+        },
+        "memory": "4Gi",
+        "program.gz": {
+          "parts": [
+            "program.gz.part000",
+            "program.gz.part001"
+          ],
+          "sha256": "f868f1dd2c7abea37b9a4a0ec1c754af52b9c58ea6b020297a26d817d7829a8e"
+        },
+        "ranks": 1,
+        "revision": "acc862ae9f8e9dd3dbb0ad331ec7825741f3d18d",
+        "test": "a_uniform_field_survives_in_a_file"
+      },
+      "plan_sha256": "0f98495ff6b8492b3e83f217b7d790a7079567bfdfa5f5195ebfc885b6bfb7a4",
+      "progress": "09d53696dff1e1abc0fb67b5946cb13f6d8a1e2472729c18f8863fdaf6f7c3e2",
+      "receipt_sha256": "cef63523c0defeae77816d041fd1608f12c9f5d3beb158e6857e1f3259e06b58",
+      "run": {
+        "ended": "2026-12-30T18:46:10",
+        "name": "om26-uv-0f98495ff6-magnetic-2",
+        "run_number": "1",
+        "started": "2026-12-30T18:45:59",
+        "status": "finished"
+      },
+      "test_stdout": "\nrunning 1 test\ntest a_uniform_field_survives_in_a_file ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.16s\n\n"
+    },
+    "magnetic-3": {
+      "commands": [
+        {
+          "args": [
+            "./solver",
+            "--exact",
+            "an_alfven_wave_feels_the_expansion",
+            "--nocapture"
+          ],
+          "rejection": null,
+          "seconds": 774.2304861820012,
+          "status": 0
+        }
+      ],
+      "passed": true,
+      "plan": {
+        "binary": {
+          "gz": "f868f1dd2c7abea37b9a4a0ec1c754af52b9c58ea6b020297a26d817d7829a8e",
+          "raw": "0d325357760fe6084a183aa2d7b782e1d1141d8e98bd082f89d104ee14688ed8"
+        },
+        "build": "9cfae10acd8bbdee7547c360c58bf04b1d34ad077d3d4da99a11b2937961d288",
+        "case": "magnetic-3",
+        "inputs": {
+          "case.py": "54099495fe6b976a0318803049e4c620f79e73daa16c2e6faf0a34d01074287c"
+        },
+        "memory": "4Gi",
+        "program.gz": {
+          "parts": [
+            "program.gz.part000",
+            "program.gz.part001"
+          ],
+          "sha256": "f868f1dd2c7abea37b9a4a0ec1c754af52b9c58ea6b020297a26d817d7829a8e"
+        },
+        "ranks": 1,
+        "revision": "acc862ae9f8e9dd3dbb0ad331ec7825741f3d18d",
+        "test": "an_alfven_wave_feels_the_expansion"
+      },
+      "plan_sha256": "edefc2d86e7a03b8d95fcea69b486e9a23aebdb8ca55a1d8bc8b8cc608fef374",
+      "progress": "281c8523e014d5ddffbf0f97276effdc34a6b11b13105af8cf96128376e25693",
+      "receipt_sha256": "ac07d926eb09ac3a4eb7c1cd77d3a5313f9ed70c2cb47dfc064f2944ece15c58",
+      "run": {
+        "ended": "2026-12-30T18:59:01",
+        "name": "om26-uv-edefc2d86e-magnetic-3",
+        "run_number": "1",
+        "started": "2026-12-30T18:45:59",
+        "status": "finished"
+      },
+      "test_stdout": "\nrunning 1 test\ntest an_alfven_wave_feels_the_expansion ... alfven: 0.0059 2.5267, wanted -0.0418 2.6683 of the first speed, energy open 6.6e-9, 35 steps\nalfven: -0.0293 2.6349, wanted -0.0418 2.6683 of the first speed, energy open 4.7e-9, 35 steps\nalfven: errors [0.048, 0.063] [0.012, 0.015]\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 774.20s\n\n"
+    },
+    "magnetic-4": {
+      "commands": [
+        {
+          "args": [
+            "./solver",
+            "--exact",
+            "compression_works_against_the_field",
+            "--nocapture"
+          ],
+          "rejection": null,
+          "seconds": 48.12356133999856,
+          "status": 0
+        }
+      ],
+      "passed": true,
+      "plan": {
+        "binary": {
+          "gz": "f868f1dd2c7abea37b9a4a0ec1c754af52b9c58ea6b020297a26d817d7829a8e",
+          "raw": "0d325357760fe6084a183aa2d7b782e1d1141d8e98bd082f89d104ee14688ed8"
+        },
+        "build": "9cfae10acd8bbdee7547c360c58bf04b1d34ad077d3d4da99a11b2937961d288",
+        "case": "magnetic-4",
+        "inputs": {
+          "case.py": "54099495fe6b976a0318803049e4c620f79e73daa16c2e6faf0a34d01074287c"
+        },
+        "memory": "4Gi",
+        "program.gz": {
+          "parts": [
+            "program.gz.part000",
+            "program.gz.part001"
+          ],
+          "sha256": "f868f1dd2c7abea37b9a4a0ec1c754af52b9c58ea6b020297a26d817d7829a8e"
+        },
+        "ranks": 1,
+        "revision": "acc862ae9f8e9dd3dbb0ad331ec7825741f3d18d",
+        "test": "compression_works_against_the_field"
+      },
+      "plan_sha256": "f56c88bb859afd158eae414262ebb66826d53675fdee515db9bd7e958721f3a8",
+      "progress": "1b538fd49f2201811fcadf60e17b30d706a02403b488fb14183c6d3fa97915d8",
+      "receipt_sha256": "610866ea9d2822a3e9abec78ad5fcf163825807803390ea7248efec446c6c0e0",
+      "run": {
+        "ended": "2026-12-30T18:46:55",
+        "name": "om26-uv-f56c88bb85-magnetic-4",
+        "run_number": "1",
+        "started": "2026-12-30T18:45:57",
+        "status": "finished"
+      },
+      "test_stdout": "\nrunning 1 test\ntest compression_works_against_the_field ... field false: gas 0.00962 -> 0.01865, wanted 0.01860, dark 0.02000, wanted 0.01997, 35 steps\nenergy open -1.3e-6, grown 2.28e-4 of 1.37e-4\nfield true: gas 0.00962 -> 0.01579, wanted 0.01575, dark 0.01998, wanted 0.01994, 35 steps\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 48.10s\n\n"
+    },
+    "mpi-resume": {
+      "commands": [
+        {
+          "argv": [
+            "mpiexec",
+            "-launcher",
+            "fork",
+            "-iface",
+            "lo",
+            "-n",
+            "2",
+            "./solver",
+            "stars-test-uv",
+            "--dense",
+            "4",
+            "0.0100001",
+            "0.2",
+            "box",
+            "0.678",
+            "0.1",
+            "17",
+            "--particle-blocks",
+            "0.001",
+            "8",
+            "--wind-fraction",
+            "0.25",
+            "--wind-loading",
+            "2",
+            "--source-stops",
+            "0.0100001,0.0100002,0.0100003"
+          ],
+          "rejection": null,
+          "status": 0
+        },
+        {
+          "argv": [
+            "mpiexec",
+            "-launcher",
+            "fork",
+            "-iface",
+            "lo",
+            "-n",
+            "2",
+            "./solver",
+            "stars-test-uv",
+            "--dense",
+            "4",
+            "0.0100003",
+            "0.2",
+            "box",
+            "0.678",
+            "0.1",
+            "17",
+            "--particle-blocks",
+            "0.001",
+            "8",
+            "--wind-fraction",
+            "0.25",
+            "--wind-loading",
+            "2",
+            "--source-stops",
+            "0.0100001,0.0100002,0.0100003"
+          ],
+          "rejection": null,
+          "status": 0
+        }
+      ],
+      "outputs": {
+        "births-rank-000000.tsv": "93965e02e3b1ced957766a6f00f027785035caa35334883d29ca7cac19b45e58",
+        "births-rank-000001.tsv": "93965e02e3b1ced957766a6f00f027785035caa35334883d29ca7cac19b45e58",
+        "history.tsv": "0b9598d1fde759fb58fcb186b5636f40262071d639bbf56b15f03aefd1777703",
+        "radiation.txt": "02bc46f634df06e0dcba48e917523e2a0bcc14c83db7a899fd1151e8fc9f1bdf",
+        "restart.bin": "ecb4dd6af03c1012f49d27a391279d8983aa44642bec6ac1a809b37d89554bf8",
+        "sources.tsv": "2b0d90357ffd85e2d214973a3a7e95b5c7ed2d2413c58809d0e538aa23efccc3",
+        "winds.tsv": "c4ca9a5a21e82638d9b67cf6487d46bc3f120b386662eb62c8983ad6a62cd680"
+      },
+      "passed": true,
+      "plan": {
+        "binary": {
+          "gz": "0787948e18318e106c656981c1f4e95234435ae51202b7a24e4553e76d494029",
+          "raw": "d57f94ed1b9caa72d441684908fb33c825f6426ed6028e45af1f9979deeddc23"
+        },
+        "build": "d46cb32fb5e48ee190d6fedc44f4cef1d9e6063464da499eeb646a90dfe592d5",
+        "inputs": {
+          "control.py": "ff2520c44c512598e259ac7b829eb4819cc085b892b3aafce39330a04dc29946",
+          "mpi_runtime.py": "5f0df32083a16b12851275ae2e6c2d7715bbf8030edefca53e2f2daeea30c527"
+        },
+        "label": "mpi-resume",
+        "memory": "4Gi",
+        "parts": [
+          "solver.gz.part000",
+          "solver.gz.part001"
+        ],
+        "ranks": 2,
+        "revision": "acc862ae9f8e9dd3dbb0ad331ec7825741f3d18d",
+        "wheels": {
+          "libclang": [
+            "https://files.pythonhosted.org/packages/1d/fc/716c1e62e512ef1c160e7984a73a5fc7df45166f2ff3f254e71c58076f7c/libclang-18.1.1-py2.py3-none-manylinux2010_x86_64.whl",
+            "c533091d8a3bbf7460a00cb6c1a71da93bffe148f172c7d03b1c31fbf8aa2a0b"
+          ],
+          "mpich": [
+            "https://files.pythonhosted.org/packages/37/08/1db028ca5a84ce9413c7ff6d9cf7f55b9b2d9aa2fe7caaa40a8ef20edc15/mpich-5.0.3-py3-none-manylinux_2_28_x86_64.whl",
+            "6d92a4fc3783b23b661edb0237da274bf7818287c81cde6a24184113d6278b1c"
+          ]
+        }
+      },
+      "plan_sha256": "069987024e134cb04d70b951b6e33c43a55a1a72fc2df2decf4fcb8e8ca522c5",
+      "progress": "6273ff688aabd19eafd06d1d95152d036ac2464d48dcb37688b5bb1f2c4488c4",
+      "receipt_sha256": "fb9a1f6500218e43db7731b00b3bf774632ebf82b30441b9d66a128df151880f",
+      "run": {
+        "ended": "2026-12-30T18:46:45",
+        "name": "om26-stops-069987024e-mpi-resume",
+        "run_number": "1",
+        "started": "2026-12-30T18:46:21",
+        "status": "finished"
+      }
+    },
+    "serial-resume": {
+      "commands": [
+        {
+          "argv": [
+            "./solver",
+            "stars-test-uv",
+            "--dense",
+            "4",
+            "0.0100001",
+            "0.2",
+            "box",
+            "0.678",
+            "0.1",
+            "17",
+            "--source-stops",
+            "0.0100001,0.0100002,0.0100003"
+          ],
+          "rejection": null,
+          "status": 0
+        },
+        {
+          "argv": [
+            "./solver",
+            "stars-test-uv",
+            "--dense",
+            "4",
+            "0.0100003",
+            "0.2",
+            "box",
+            "0.678",
+            "0.1",
+            "17",
+            "--source-stops",
+            "0.0100001,0.0100002,0.0100003"
+          ],
+          "rejection": null,
+          "status": 0
+        }
+      ],
+      "outputs": {
+        "births.tsv": "93965e02e3b1ced957766a6f00f027785035caa35334883d29ca7cac19b45e58",
+        "history.tsv": "e942bf67602f442448ae6055da2079953a001e5616ec33666c73c025b94cb29f",
+        "radiation.txt": "02bc46f634df06e0dcba48e917523e2a0bcc14c83db7a899fd1151e8fc9f1bdf",
+        "restart.bin": "d7726189fa0a7966ab1613bc34d209fe15e976f120509af694e1eeb2b0117d72",
+        "sources.tsv": "5d8e655288100a94c85f9017a2bcd57272c4398b7161a4ca5deed898bec3dfad"
+      },
+      "passed": true,
+      "plan": {
+        "binary": {
+          "gz": "a2aac1d7a39c94640dd3e2fcb3818d6ed55aa8c71440848c8365f378c94c47ce",
+          "raw": "8bb243b79d1956243e3c9ba658c65b3e16aafea978aef0f374ab19112833a40f"
+        },
+        "build": "9cfae10acd8bbdee7547c360c58bf04b1d34ad077d3d4da99a11b2937961d288",
+        "inputs": {
+          "control.py": "ff2520c44c512598e259ac7b829eb4819cc085b892b3aafce39330a04dc29946"
+        },
+        "label": "serial-resume",
+        "memory": "4Gi",
+        "parts": [
+          "solver.gz.part000",
+          "solver.gz.part001"
+        ],
+        "ranks": 1,
+        "revision": "acc862ae9f8e9dd3dbb0ad331ec7825741f3d18d"
+      },
+      "plan_sha256": "347b0fd3b3e1445af3045c91f7783aca2512b327973e52b7d0c142ba60290c50",
+      "progress": "07c1415be36de48c38c13b953c6a471663d89c27cb88dc336d2cf060fa1ad57f",
+      "receipt_sha256": "67f4c4089389f60460f868fe8a55a9062391825d7e60645fd23eb3c1ac68dcd7",
+      "run": {
+        "ended": "2026-12-30T18:45:34",
+        "name": "om26-stops-347b0fd3b3-serial-resume",
+        "run_number": "1",
+        "started": "2026-12-30T18:45:28",
+        "status": "finished"
+      }
+    },
+    "unit-0": {
+      "commands": [
+        {
+          "args": [
+            "./solver",
+            "--exact",
+            "bounded_clock_visits_every_knot",
+            "--nocapture"
+          ],
+          "rejection": null,
+          "seconds": 0.03791859599732561,
+          "status": 0
+        }
+      ],
+      "passed": true,
+      "plan": {
+        "binary": {
+          "gz": "044260388de72acad2bbb2d5d352a5e8c9f03214059d70087e43aa2b2f337b83",
+          "raw": "8a05138fcd31011ef3d36032b1095818c5bc389e1b102167c941f6d55f987083"
+        },
+        "build": "9cfae10acd8bbdee7547c360c58bf04b1d34ad077d3d4da99a11b2937961d288",
+        "case": "unit-0",
+        "inputs": {
+          "case.py": "54099495fe6b976a0318803049e4c620f79e73daa16c2e6faf0a34d01074287c"
+        },
+        "memory": "4Gi",
+        "program.gz": {
+          "parts": [
+            "program.gz.part000",
+            "program.gz.part001"
+          ],
+          "sha256": "044260388de72acad2bbb2d5d352a5e8c9f03214059d70087e43aa2b2f337b83"
+        },
+        "ranks": 1,
+        "revision": "acc862ae9f8e9dd3dbb0ad331ec7825741f3d18d",
+        "test": "bounded_clock_visits_every_knot"
+      },
+      "plan_sha256": "55bf021060d80c7594323736ecff4229b67ee364cf399ed882f1d15e51b035cf",
+      "progress": "3fe6633094a3124d77a208bf3693575144c19be982fd14014d7b0b1fd5386810",
+      "receipt_sha256": "0bd4b3aafd4484ee4b5f97d19dfd5fff6685c4ade966e911c8229d79114c7bd2",
+      "run": {
+        "ended": "2026-12-30T18:46:17",
+        "name": "om26-uv-55bf021060-unit-0",
+        "run_number": "1",
+        "started": "2026-12-30T18:46:05",
+        "status": "finished"
+      },
+      "test_stdout": "\nrunning 1 test\ntest bounded_clock_visits_every_knot ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s\n\n"
+    },
+    "unit-1": {
+      "commands": [
+        {
+          "args": [
+            "./solver",
+            "--exact",
+            "knots_midpoints_and_pre_history",
+            "--nocapture"
+          ],
+          "rejection": null,
+          "seconds": 0.03734548900683876,
+          "status": 0
+        }
+      ],
+      "passed": true,
+      "plan": {
+        "binary": {
+          "gz": "044260388de72acad2bbb2d5d352a5e8c9f03214059d70087e43aa2b2f337b83",
+          "raw": "8a05138fcd31011ef3d36032b1095818c5bc389e1b102167c941f6d55f987083"
+        },
+        "build": "9cfae10acd8bbdee7547c360c58bf04b1d34ad077d3d4da99a11b2937961d288",
+        "case": "unit-1",
+        "inputs": {
+          "case.py": "54099495fe6b976a0318803049e4c620f79e73daa16c2e6faf0a34d01074287c"
+        },
+        "memory": "4Gi",
+        "program.gz": {
+          "parts": [
+            "program.gz.part000",
+            "program.gz.part001"
+          ],
+          "sha256": "044260388de72acad2bbb2d5d352a5e8c9f03214059d70087e43aa2b2f337b83"
+        },
+        "ranks": 1,
+        "revision": "acc862ae9f8e9dd3dbb0ad331ec7825741f3d18d",
+        "test": "knots_midpoints_and_pre_history"
+      },
+      "plan_sha256": "c8fb91596c6f868f8352725af2736404e3329fa1aaf9caeff8a6bf9d0dd9fa8c",
+      "progress": "5b0cbd4b99b24f86bdbac724f50d21307838466e6f4290eeda733be329214cbe",
+      "receipt_sha256": "ddbc00f434fcd407e3c7d32068b38e5f02c68fe0b2177d69c8db3e53d9c96036",
+      "run": {
+        "ended": "2026-12-30T18:46:29",
+        "name": "om26-uv-c8fb91596c-unit-1",
+        "run_number": "1",
+        "started": "2026-12-30T18:46:19",
+        "status": "finished"
+      },
+      "test_stdout": "\nrunning 1 test\ntest knots_midpoints_and_pre_history ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s\n\n"
+    },
+    "unit-2": {
+      "commands": [
+        {
+          "args": [
+            "./solver",
+            "--exact",
+            "malformed_inputs_are_rejected",
+            "--nocapture"
+          ],
+          "rejection": null,
+          "seconds": 0.04123821599932853,
+          "status": 0
+        }
+      ],
+      "passed": true,
+      "plan": {
+        "binary": {
+          "gz": "044260388de72acad2bbb2d5d352a5e8c9f03214059d70087e43aa2b2f337b83",
+          "raw": "8a05138fcd31011ef3d36032b1095818c5bc389e1b102167c941f6d55f987083"
+        },
+        "build": "9cfae10acd8bbdee7547c360c58bf04b1d34ad077d3d4da99a11b2937961d288",
+        "case": "unit-2",
+        "inputs": {
+          "case.py": "54099495fe6b976a0318803049e4c620f79e73daa16c2e6faf0a34d01074287c"
+        },
+        "memory": "4Gi",
+        "program.gz": {
+          "parts": [
+            "program.gz.part000",
+            "program.gz.part001"
+          ],
+          "sha256": "044260388de72acad2bbb2d5d352a5e8c9f03214059d70087e43aa2b2f337b83"
+        },
+        "ranks": 1,
+        "revision": "acc862ae9f8e9dd3dbb0ad331ec7825741f3d18d",
+        "test": "malformed_inputs_are_rejected"
+      },
+      "plan_sha256": "c07fce80c9371026e064fe9c49cdf4bfd7da851da3a9523979120cb09a7ead9f",
+      "progress": "60128e49c399f7084e9dd61b5092a1975979995821b4009b4db271b41c508b10",
+      "receipt_sha256": "6fd83f45359e0e7e878b2b7ed612fe338a29aa6fd48ea796779a2d123ed84e70",
+      "run": {
+        "ended": "2026-12-30T18:46:29",
+        "name": "om26-uv-c07fce80c9-unit-2",
+        "run_number": "1",
+        "started": "2026-12-30T18:46:17",
+        "status": "finished"
+      },
+      "test_stdout": "\nrunning 1 test\ntest malformed_inputs_are_rejected ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s\n\n"
+    },
+    "unit-3": {
+      "commands": [
+        {
+          "args": [
+            "./solver",
+            "--exact",
+            "onset_stops_particle_clock_before_heat",
+            "--nocapture"
+          ],
+          "rejection": null,
+          "seconds": 0.18795432100159815,
+          "status": 0
+        }
+      ],
+      "passed": true,
+      "plan": {
+        "binary": {
+          "gz": "044260388de72acad2bbb2d5d352a5e8c9f03214059d70087e43aa2b2f337b83",
+          "raw": "8a05138fcd31011ef3d36032b1095818c5bc389e1b102167c941f6d55f987083"
+        },
+        "build": "9cfae10acd8bbdee7547c360c58bf04b1d34ad077d3d4da99a11b2937961d288",
+        "case": "unit-3",
+        "inputs": {
+          "case.py": "54099495fe6b976a0318803049e4c620f79e73daa16c2e6faf0a34d01074287c"
+        },
+        "memory": "4Gi",
+        "program.gz": {
+          "parts": [
+            "program.gz.part000",
+            "program.gz.part001"
+          ],
+          "sha256": "044260388de72acad2bbb2d5d352a5e8c9f03214059d70087e43aa2b2f337b83"
+        },
+        "ranks": 1,
+        "revision": "acc862ae9f8e9dd3dbb0ad331ec7825741f3d18d",
+        "test": "onset_stops_particle_clock_before_heat"
+      },
+      "plan_sha256": "e4b59dc7005669ff91bd357078f04e4268a342812581e53e977e50f76d0e9573",
+      "progress": "39b8006dba188bd70ac8c20b1dafb76050d733c80685e28023d750df17f59b1a",
+      "receipt_sha256": "5eda3574098ce26a44d7810f66ffefe7a1fe0b78184e5d83e92bbcb1316b24bb",
+      "run": {
+        "ended": "2026-12-30T18:46:37",
+        "name": "om26-uv-e4b59dc700-unit-3",
+        "run_number": "1",
+        "started": "2026-12-30T18:46:26",
+        "status": "finished"
+      },
+      "test_stdout": "\nrunning 1 test\ntest onset_stops_particle_clock_before_heat ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.14s\n\n"
+    },
+    "unit-4": {
+      "commands": [
+        {
+          "args": [
+            "./solver",
+            "--exact",
+            "thermal_response_and_serial_restart",
+            "--nocapture"
+          ],
+          "rejection": null,
+          "seconds": 0.22659921499871416,
+          "status": 0
+        }
+      ],
+      "passed": true,
+      "plan": {
+        "binary": {
+          "gz": "044260388de72acad2bbb2d5d352a5e8c9f03214059d70087e43aa2b2f337b83",
+          "raw": "8a05138fcd31011ef3d36032b1095818c5bc389e1b102167c941f6d55f987083"
+        },
+        "build": "9cfae10acd8bbdee7547c360c58bf04b1d34ad077d3d4da99a11b2937961d288",
+        "case": "unit-4",
+        "inputs": {
+          "case.py": "54099495fe6b976a0318803049e4c620f79e73daa16c2e6faf0a34d01074287c"
+        },
+        "memory": "4Gi",
+        "program.gz": {
+          "parts": [
+            "program.gz.part000",
+            "program.gz.part001"
+          ],
+          "sha256": "044260388de72acad2bbb2d5d352a5e8c9f03214059d70087e43aa2b2f337b83"
+        },
+        "ranks": 1,
+        "revision": "acc862ae9f8e9dd3dbb0ad331ec7825741f3d18d",
+        "test": "thermal_response_and_serial_restart"
+      },
+      "plan_sha256": "36c4ab41d044a27a2e68206c09622b266347066dcc1969320250e6a67ab4f5be",
+      "progress": "20708d8ec2edc6d1b0ae0ee110dfcb7a7dc5d7b30afb20e232735df7379d7dc3",
+      "receipt_sha256": "d18a50835005b1190b3453641b33ac24177e532d27a353997d6285ccd0c86d89",
+      "run": {
+        "ended": "2026-12-30T18:46:40",
+        "name": "om26-uv-36c4ab41d0-unit-4",
+        "run_number": "1",
+        "started": "2026-12-30T18:46:29",
+        "status": "finished"
+      },
+      "test_stdout": "\nrunning 1 test\ntest thermal_response_and_serial_restart ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.19s\n\n"
+    }
+  },
+  "workspace": {
+    "mpi": {
+      "commands": [
+        {
+          "argv": [
+            "cargo",
+            "fmt",
+            "--all",
+            "--",
+            "--check"
+          ],
+          "log": "build-0.log",
+          "seconds": 2.8702451689969166,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": 0,
+          "warnings": 0
+        },
+        {
+          "argv": [
+            "cargo",
+            "clippy",
+            "--locked",
+            "--offline",
+            "--all-targets",
+            "--all-features"
+          ],
+          "log": "build-1.log",
+          "seconds": 35.95412981199479,
+          "sha256": "3c2196c0929c1d6c846fcf2ef45f3620ce1d8a7c1ac8cb3eab0a4a33a6dc77e5",
+          "status": 0,
+          "warnings": 0
+        },
+        {
+          "argv": [
+            "cargo",
+            "test",
+            "--workspace",
+            "--locked",
+            "--offline",
+            "--no-run"
+          ],
+          "log": "build-2.log",
+          "seconds": 83.76928377299919,
+          "sha256": "515ef4bd80ca494d0ab2871baccfb5957073b448654ac2bdb1bdac56b681cb87",
+          "status": 0,
+          "warnings": 0
+        }
+      ],
+      "cpu.max": "max 100000",
+      "input_sha256": "2b4e1c34cc6190c04578d6ee440fe045c4109be939f4420609ef46cc88b6c56b",
+      "jobs": 4,
+      "memory.max": "17179869184",
+      "mpi_wheels": {
+        "libclang": [
+          "https://files.pythonhosted.org/packages/1d/fc/716c1e62e512ef1c160e7984a73a5fc7df45166f2ff3f254e71c58076f7c/libclang-18.1.1-py2.py3-none-manylinux2010_x86_64.whl",
+          "c533091d8a3bbf7460a00cb6c1a71da93bffe148f172c7d03b1c31fbf8aa2a0b"
+        ],
+        "mpich": [
+          "https://files.pythonhosted.org/packages/37/08/1db028ca5a84ce9413c7ff6d9cf7f55b9b2d9aa2fe7caaa40a8ef20edc15/mpich-5.0.3-py3-none-manylinux_2_28_x86_64.whl",
+          "6d92a4fc3783b23b661edb0237da274bf7818287c81cde6a24184113d6278b1c"
+        ]
+      },
+      "nproc": 16,
+      "platform": "Linux-5.14.0-741.33.1.el9_9.x86_64-x86_64-with-glibc2.35",
+      "profile": {
+        "CARGO_PROFILE_DEV_DEBUG": "0",
+        "CARGO_PROFILE_TEST_DEBUG": "0"
+      },
+      "receipt_sha256": "1c60ee7855292cb2e243a9332019fa18c017e7636f58faa4bff1926424d90038",
+      "registry_archives": 111,
+      "revision": "acc862ae9f8e9dd3dbb0ad331ec7825741f3d18d",
+      "run": {
+        "ended": "2026-12-30T18:44:58",
+        "name": "om26-preflight-2b4e1c34cc-mpi",
+        "run_number": "1",
+        "started": "2026-12-30T18:37:26",
+        "status": "finished"
+      },
+      "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)\nbinary: rustc\ncommit-hash: 4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25\ncommit-date: 2026-12-22\nhost: x86_64-unknown-linux-gnu\nrelease: 1.101.0\nLLVM version: 23.1.8\n",
+      "status": "finished",
+      "test_programs": 2,
+      "toolchain": {
+        "cargo": {
+          "sha256": "3e345d27736d3fd84da125f6d9023c493bceaa3a8a6d5007cb3988a28fbca20e",
+          "url": "https://static.rust-lang.org/dist/2026-12-24/cargo-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+        },
+        "clippy-preview": {
+          "sha256": "f5c4516c2e69d95a10ee2103d723470654b9b8ab17c499827736df52299ea40f",
+          "url": "https://static.rust-lang.org/dist/2026-12-24/clippy-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+        },
+        "rust-std": {
+          "sha256": "6114df92459b012144a6cdefd7779549344a115cb145d55541a51cba7719b3b4",
+          "url": "https://static.rust-lang.org/dist/2026-12-24/rust-std-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+        },
+        "rustc": {
+          "sha256": "e4b015cbd2cc8abd44ab79e97f813e9f6053069ef1cb3093829d2f25e1a6baed",
+          "url": "https://static.rust-lang.org/dist/2026-12-24/rustc-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+        },
+        "rustfmt-preview": {
+          "sha256": "e7e9e6336f64abfb6931ebf86fe53f0f5a335d9f839b7e0f8e0a50ad2ea98e05",
+          "url": "https://static.rust-lang.org/dist/2026-12-24/rustfmt-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+        }
+      }
+    },
+    "root": {
+      "commands": [
+        {
+          "argv": [
+            "cargo",
+            "fmt",
+            "--all",
+            "--",
+            "--check"
+          ],
+          "log": "build-0.log",
+          "seconds": 2.422600637997675,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": 0,
+          "warnings": 0
+        },
+        {
+          "argv": [
+            "cargo",
+            "clippy",
+            "--locked",
+            "--offline",
+            "--all-targets",
+            "--all-features"
+          ],
+          "log": "build-1.log",
+          "seconds": 38.26916748499934,
+          "sha256": "a907d8fb982840780ec226b7515ac1adfd5006335360d41acec30c8a38d123fd",
+          "status": 0,
+          "warnings": 0
+        },
+        {
+          "argv": [
+            "cargo",
+            "test",
+            "--workspace",
+            "--locked",
+            "--offline",
+            "--no-run"
+          ],
+          "log": "build-2.log",
+          "seconds": 187.95478701300453,
+          "sha256": "94db1406aeb477e904c288407edb790fdb3886f4d17496f3aaf98e99a57999ce",
+          "status": 0,
+          "warnings": 0
+        }
+      ],
+      "cpu.max": "max 100000",
+      "input_sha256": "a35111652791f663322b3e92ec02469986ebffe079518a5a8631bf734d04a9d9",
+      "jobs": 4,
+      "memory.max": "17179869184",
+      "nproc": 16,
+      "platform": "Linux-5.14.0-741.33.1.el9_9.x86_64-x86_64-with-glibc2.35",
+      "profile": {
+        "CARGO_PROFILE_DEV_DEBUG": "0",
+        "CARGO_PROFILE_TEST_DEBUG": "0"
+      },
+      "receipt_sha256": "ee3386a056ed3e52931cb31c9bd2df827003629589df92baa8d28578587cdc91",
+      "registry_archives": 85,
+      "revision": "acc862ae9f8e9dd3dbb0ad331ec7825741f3d18d",
+      "run": {
+        "ended": "2026-12-30T18:49:16",
+        "name": "om26-preflight-a351116527-root",
+        "run_number": "1",
+        "started": "2026-12-30T18:37:29",
+        "status": "finished"
+      },
+      "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)\nbinary: rustc\ncommit-hash: 4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25\ncommit-date: 2026-12-22\nhost: x86_64-unknown-linux-gnu\nrelease: 1.101.0\nLLVM version: 23.1.8\n",
+      "status": "finished",
+      "test_programs": 118,
+      "toolchain": {
+        "cargo": {
+          "sha256": "3e345d27736d3fd84da125f6d9023c493bceaa3a8a6d5007cb3988a28fbca20e",
+          "url": "https://static.rust-lang.org/dist/2026-12-24/cargo-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+        },
+        "clippy-preview": {
+          "sha256": "f5c4516c2e69d95a10ee2103d723470654b9b8ab17c499827736df52299ea40f",
+          "url": "https://static.rust-lang.org/dist/2026-12-24/clippy-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+        },
+        "rust-std": {
+          "sha256": "6114df92459b012144a6cdefd7779549344a115cb145d55541a51cba7719b3b4",
+          "url": "https://static.rust-lang.org/dist/2026-12-24/rust-std-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+        },
+        "rustc": {
+          "sha256": "e4b015cbd2cc8abd44ab79e97f813e9f6053069ef1cb3093829d2f25e1a6baed",
+          "url": "https://static.rust-lang.org/dist/2026-12-24/rustc-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+        },
+        "rustfmt-preview": {
+          "sha256": "e7e9e6336f64abfb6931ebf86fe53f0f5a335d9f839b7e0f8e0a50ad2ea98e05",
+          "url": "https://static.rust-lang.org/dist/2026-12-24/rustfmt-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+        }
+      }
+    }
+  }
+}
