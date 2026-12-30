@@ -7,6 +7,7 @@
 //! of black holes, the change of the mesh, and a half kick with the new gravity.
 //! All matter takes the same step.
 
+mod divided_field;
 pub mod wind;
 
 #[cfg(test)]
@@ -295,8 +296,9 @@ pub struct System {
     pub gas: Gas,
     /// Used when cells split and merge. Restart files hold it.
     pub finest: Option<Finest>,
-    /// A magnetic field that the gas carries along without feeling it. Not part of the
-    /// restart file, see [`Carried::to_bytes`]. For one process.
+    /// A transported magnetic field, optionally with force and heat.
+    /// Save its companion with [`Carried::to_bytes`]. For several processes
+    /// use [`System::step_divided_field`] within its fixed-count restrictions.
     pub carried: Option<Carried>,
     /// Identity of each gas cell.
     pub names: Vec<u64>,
@@ -319,7 +321,7 @@ pub struct System {
 
 /// Which bodies this process moves. All processes know every body, but they keep only
 /// some of them up to date between two calls of [`System::unite`].
-#[derive(Default)]
+#[derive(Clone, Default)]
 pub(crate) struct Deal {
     /// The bodies of this process.
     own: Range<usize>,
@@ -675,6 +677,10 @@ impl System {
     /// Gravity kicks all matter at both ends of the step. In between, the gas
     /// takes up to [`Settings::gas_steps`] steps of its own.
     pub fn step(&mut self, end: f64) -> Result<f64, SystemError> {
+        self.advance_interval(end, false)
+    }
+
+    fn advance_interval(&mut self, end: f64, divided_field: bool) -> Result<f64, SystemError> {
         if self.steps.is_multiple_of(SORT) {
             noted("sort", || self.sort())?;
         }
@@ -688,7 +694,13 @@ impl System {
         }
         self.kick_gas(0.5 * dt);
         self.kick_bodies(0.5 * dt);
-        noted("gas", || self.flow(dt))?;
+        noted("gas", || {
+            if divided_field {
+                self.flow_divided_field(dt)
+            } else {
+                self.flow(dt)
+            }
+        })?;
         self.time = if last { end } else { self.time + dt };
         self.move_bodies(|body, _| body.position = shift(body.position, dt, body.velocity));
         noted("stars", || self.form_stars(dt))?;
@@ -779,9 +791,14 @@ impl System {
             let mut audit = known.as_ref().and_then(|(fits, _)| {
                 Audit::begin(&mut self.gas, fits, self.time + (whole - left), dt)
             });
+            // A rejected moving step can enlarge the halo. Restore the
+            // original layout before using the potential or gas again.
+            let divided = self.gas.part().is_some() && self.carried.is_some();
+            let saved = divided.then(|| self.gas.clone());
+            let first = self.gas.own().start;
             let (mut rest, mut work) = (None, Vec::new());
             if let (Some(field), Some(pushes)) = (&mut self.carried, pushes) {
-                rest = Some((self.gas.cells.clone(), field.work));
+                rest = Some((if divided {Vec::new()} else { self.gas.cells.clone() }, field.work));
                 work = field.push(&mut self.gas, &pushes.forces, 0.5 * dt);
                 #[cfg(test)]
                 if let (Some(a), Some((fits, _))) = (&mut audit, &known) {
@@ -819,7 +836,11 @@ impl System {
                 Ok(moved) => moved,
                 Err(error) => {
                     if let (Some(field), Some((cells, work))) = (&mut self.carried, rest) {
-                        self.gas.cells = cells;
+                        if let Some(gas) = saved {
+                            self.gas = gas;
+                        } else {
+                            self.gas.cells = cells;
+                        }
                         field.work = work;
                     }
                     self.ledger.repeated += 1;
@@ -837,10 +858,21 @@ impl System {
             // The kicks do the work of the momentum. The rest is that of the
             // mass that moved between the cells (Springel 2010 has a similar term).
             let (floor, pull) = (self.gas.floor, &self.pull);
-            self.gas.each(|place, name, cell| {
+            let settle_cell = |place: usize, name: usize, cell: &mut Conserved| {
                 cell.tracers[OWED] += dot(moved.lags[place], pull[name]);
                 settle(floor, cell);
-            });
+            };
+            if divided {
+                let own = self.gas.own();
+                change = self.gas.rows(|i| [change[first + (i - own.start)]]).into_flattened();
+                let begin = own.clone().next().map_or(0, |i| self.gas.name(i));
+                self.gas.cells[own.clone()].par_iter_mut().enumerate().for_each(|(i, cell)| {
+                    settle_cell(i + own.start, begin + i, cell);
+                });
+                self.gas.refresh();
+            } else {
+                self.gas.each(settle_cell);
+            }
             if let (Some(field), Some(signs)) = (&mut self.carried, signs) {
                 field.watch(signs, dt).map_err(SystemError::Field)?;
             }
@@ -905,8 +937,8 @@ impl System {
         let Some(field) = &self.carried else {
             return Ok(None);
         };
-        let fits = field.fits(&self.gas).map_err(SystemError::Field)?;
-        let pushes = field.force.then(|| field.pushes(&self.gas, &fits));
+        let fits = noted("field fits", || field.fits(&self.gas)).map_err(SystemError::Field)?;
+        let pushes = field.force.then(|| noted("field forces", || field.pushes(&self.gas, &fits)));
         Ok(Some((fits, pushes)))
     }
 

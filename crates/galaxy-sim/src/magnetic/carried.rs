@@ -470,7 +470,7 @@ impl Carried {
     }
 
     fn touches_wall(&self, gas: &Gas) -> bool {
-        let most = WALLED * self.largest();
+        let most = WALLED * gas.most(self.largest());
         let strong = |cell: u32| norm(self.potential[cell as usize]) > most;
         let mut walled = vec![false; gas.len()];
         let faces = gas.mesh.faces.iter();
