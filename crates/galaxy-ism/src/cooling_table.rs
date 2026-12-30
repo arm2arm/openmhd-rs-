@@ -77,10 +77,10 @@ impl Axes {
 
     fn count(&self) -> Result<usize, TableError> {
         let mut count = 1_usize;
-        for (axis, name) in self
-            .ordered()
-            .into_iter()
-            .zip(["redshift", "metallicity", "density", "temperature"])
+        for (axis, name) in
+            self.ordered()
+                .into_iter()
+                .zip(["redshift", "metallicity", "density", "temperature"])
         {
             if axis.is_empty()
                 || (axis.len() == 1 && name != "metallicity")
@@ -180,7 +180,9 @@ impl CoolingTable {
             return Err(TableError::WrongSize);
         }
         let mut digest = Sha256::new();
-        digest.update(b"openmhd-cooling-v1/linear-z-Z-rho-T/optically-thin/SI/u-ne-C-Huv/CMB-Cen-2.72548");
+        digest.update(
+            b"openmhd-cooling-v1/linear-z-Z-rho-T/optically-thin/SI/u-ne-C-Huv/CMB-Cen-2.72548",
+        );
         digest.update(provenance.uv_identity);
         for label in [
             &provenance.model,
@@ -292,7 +294,11 @@ impl Location {
             return Err(TableError::Outside(field));
         }
         if left == right {
-            return Ok(Self { left, right, weight: 0. });
+            return Ok(Self {
+                left,
+                right,
+                weight: 0.,
+            });
         }
         while right - left > 1 {
             let middle = left + (right - left) / 2;
@@ -303,10 +309,14 @@ impl Location {
             }
         }
         let (a, b) = (at(left), at(right));
-        if b <= a {
+        if b <= a || (left > 0 && x == a && at(left - 1) >= x) {
             return Err(TableError::UnresolvedEnergy);
         }
-        Ok(Self { left, right, weight: (x - a) / (b - a) })
+        Ok(Self {
+            left,
+            right,
+            weight: (x - a) / (b - a),
+        })
     }
 
     fn blend(self, at: impl Fn(usize) -> Sample) -> Sample {
@@ -361,7 +371,8 @@ impl BoundCooling<'_> {
             microwave: microwave_loss(sample.electrons, self.redshift, temperature),
         };
         let rates = result.exchange();
-        if !result.microwave.is_finite() || !rates.cooling.is_finite() || !rates.heating.is_finite() {
+        if !result.microwave.is_finite() || !rates.cooling.is_finite() || !rates.heating.is_finite()
+        {
             return Err(TableError::InvalidSample);
         }
         Ok(result)

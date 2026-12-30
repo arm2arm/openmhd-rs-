@@ -2,11 +2,7 @@
 //! constants and profiles here do not represent a radiation measurement.
 
 use super::*;
-use crate::{
-    constants::CMB_TEMPERATURE,
-    cooling::Primordial,
-    photo::PhotoRates,
-};
+use crate::{constants::CMB_TEMPERATURE, cooling::Primordial, photo::PhotoRates};
 
 mod zones;
 
@@ -85,8 +81,14 @@ fn exact_knots() {
                 for &t in &axes.temperatures {
                     let node = expected.next().unwrap();
                     let got = at.evaluate(rho, t).unwrap().sample;
-                    assert_eq!(got.fields().map(f64::to_bits), node.fields().map(f64::to_bits));
-                    assert_eq!(at.exchange(rho, node.energy).unwrap().temperature.to_bits(), t.to_bits());
+                    assert_eq!(
+                        got.fields().map(f64::to_bits),
+                        node.fields().map(f64::to_bits)
+                    );
+                    assert_eq!(
+                        at.exchange(rho, node.energy).unwrap().temperature.to_bits(),
+                        t.to_bits()
+                    );
                 }
             }
         }
@@ -172,7 +174,12 @@ fn sign_and_stable_root() {
 fn microwave_changes_sign_once() {
     let mut axes = grid();
     axes.temperatures = vec![1., 12.];
-    let row = |energy| Sample { energy, electrons: 1e5, cooling: 0., heating: 0. };
+    let row = |energy| Sample {
+        energy,
+        electrons: 1e5,
+        cooling: 0.,
+        heating: 0.,
+    };
     let samples = [row(1.), row(12.)].repeat(27);
     let law = CoolingTable::new(axes, samples, metadata()).unwrap();
     let z = 1.;
@@ -216,7 +223,11 @@ fn invalid_axes() {
 
 #[test]
 fn invalid_samples() {
-    let bad = |samples| CoolingTable::new(grid(), samples, metadata()).err().unwrap();
+    let bad = |samples| {
+        CoolingTable::new(grid(), samples, metadata())
+            .err()
+            .unwrap()
+    };
     assert_eq!(bad(Vec::new()), TableError::WrongSize);
     for v in [f64::NAN, f64::INFINITY, -1.] {
         let mut a = manufactured();
@@ -270,8 +281,22 @@ fn provenance_and_uv_are_bound() {
     for other in [
         CoolingTable::new(grid(), changed, metadata()),
         CoolingTable::new(axes, manufactured(), metadata()),
-        CoolingTable::new(grid(), manufactured(), Provenance { version: "v2".into(), ..metadata() }),
-        CoolingTable::new(grid(), manufactured(), Provenance { uv_identity: [82; 32], ..metadata() }),
+        CoolingTable::new(
+            grid(),
+            manufactured(),
+            Provenance {
+                version: "v2".into(),
+                ..metadata()
+            },
+        ),
+        CoolingTable::new(
+            grid(),
+            manufactured(),
+            Provenance {
+                uv_identity: [82; 32],
+                ..metadata()
+            },
+        ),
     ] {
         assert_eq!(other.unwrap().verify(key), Err(TableError::WrongTable));
     }
@@ -304,7 +329,12 @@ fn direct_primordial_with_synthetic_uv() {
     assert!(CoolingTable::primordial(axes.clone(), NONE, |z| Ok(synthetic_uv(z))).is_err());
     assert!(CoolingTable::primordial(axes.clone(), uv, |_| Err(IsmError::UvOutOfRange)).is_err());
     assert!(law.bind(uv, 1.25, 1e-12).is_err());
-    let direct = |rho, t, z| Primordial::new(synthetic_uv(z), z).unwrap().evaluate(rho, t).unwrap();
+    let direct = |rho, t, z| {
+        Primordial::new(synthetic_uv(z), z)
+            .unwrap()
+            .evaluate(rho, t)
+            .unwrap()
+    };
     for &z in &axes.redshifts {
         for &rho in &axes.densities {
             for &t in &axes.temperatures {
@@ -320,12 +350,42 @@ fn direct_primordial_with_synthetic_uv() {
     let sampled = law.bind(uv, z, 0.).unwrap().evaluate(rho, t).unwrap();
     let reference = direct(rho, t, z);
     for (field, actual, expected) in [
-        ("cooling", sampled.exchange().cooling, reference.exchange().cooling),
-        ("heating", sampled.exchange().heating, reference.exchange().heating),
+        (
+            "cooling",
+            sampled.exchange().cooling,
+            reference.exchange().cooling,
+        ),
+        (
+            "heating",
+            sampled.exchange().heating,
+            reference.exchange().heating,
+        ),
         ("energy", sampled.sample.energy, reference.energy),
-        ("electrons", sampled.sample.electrons, reference.species.electrons * 1e6),
+        (
+            "electrons",
+            sampled.sample.electrons,
+            reference.species.electrons * 1e6,
+        ),
     ] {
         let relative = error(actual, expected, 0.01);
         println!("SYNTHETIC_UV {field} {relative:e}");
     }
+}
+
+#[test]
+fn ambiguous_interpolated_energy() {
+    // At fixed redshift and abundance each density column is strictly
+    // increasing. The first interval collapses in binary64 at its midpoint.
+    let mut axes = grid();
+    axes.densities = vec![1., 3., 5.];
+    let mut nodes = manufactured();
+    for (i, sample) in nodes.iter_mut().enumerate() {
+        let offset = 1 + (i / 3 % 3) + i % 3;
+        sample.energy = f64::from_bits(1_f64.to_bits() + offset as u64);
+    }
+    let law = CoolingTable::new(axes, nodes, metadata()).unwrap();
+    let at = law.bind(UV, 0., 0.).unwrap();
+    let u = at.energy(2., 5000.).unwrap();
+    assert_eq!(u, at.energy(2., 20000.).unwrap());
+    assert_eq!(at.from_energy(2., u).err(), Some(TableError::UnresolvedEnergy));
 }

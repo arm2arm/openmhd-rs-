@@ -147,7 +147,11 @@ fn advance(
         }
     }
     assert!(balance <= 1e-10);
-    History { last: cell, halfway, balance }
+    History {
+        last: cell,
+        halfway,
+        balance,
+    }
 }
 
 fn trajectory(m: f64, n: usize) {
@@ -170,7 +174,10 @@ fn trajectory(m: f64, n: usize) {
     if n == 32 {
         assert!(relative <= 1e-3);
     }
-    println!("PATH {m} {n} {energy:e} {exact:e} {relative:e} {:e}", path.balance);
+    println!(
+        "PATH {m} {n} {energy:e} {exact:e} {relative:e} {:e}",
+        path.balance
+    );
 }
 
 #[test]
@@ -216,7 +223,13 @@ fn hot_path(metal: f64) {
         let relative = error(path.last.thermal, control.last.thermal, 0.002);
         println!("DIRECT {relative:e} {:e}", control.balance);
     }
-    println!("HOT_PATH {metal} {:e} {:e} {:e} {:e}", dt * 8., u, path.last.thermal / path.last.gas, path.balance);
+    println!(
+        "HOT_PATH {metal} {:e} {:e} {:e} {:e}",
+        dt * 8.,
+        u,
+        path.last.thermal / path.last.gas,
+        path.balance
+    );
 }
 
 #[test]

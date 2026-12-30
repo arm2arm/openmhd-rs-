@@ -37,9 +37,7 @@ impl CoolingTable {
         let mut samples = storage(count)?;
         for &z in &axes.redshifts {
             let photo = rates(z).map_err(|_| TableError::Generation)?;
-            if uv_identity == [0; 32]
-                && (photo.ionization != [0.; 3] || photo.heating != [0.; 3])
-            {
+            if uv_identity == [0; 32] && (photo.ionization != [0.; 3] || photo.heating != [0.; 3]) {
                 return Err(TableError::IncompatibleUv);
             }
             let model = Primordial::new(photo, z)
@@ -99,12 +97,14 @@ impl CoolingTable {
                             let remaining = 1. - metal;
                             let carbon = rho * metal / (12. * PROTON);
                             let electrons = remaining * node.electrons + 6. * carbon;
-                            let particles = remaining * state.species.particles() * 1e6 + 7. * carbon;
+                            let particles =
+                                remaining * state.species.particles() * 1e6 + 7. * carbon;
                             node.energy = BOLTZMANN * t * (particles / rho) / (GAMMA - 1.);
                             node.cooling *= remaining * (electrons / node.electrons);
                             // KWH uses cm^-3 and erg cm^3/s. Convert the
                             // two number densities and erg/cm³ to SI.
-                            node.cooling += 1e-13 * cooling_coefficients(t)[9] * electrons * (36. * carbon);
+                            node.cooling +=
+                                1e-13 * cooling_coefficients(t)[9] * electrons * (36. * carbon);
                             node.electrons = electrons;
                         }
                         samples.push(node);
