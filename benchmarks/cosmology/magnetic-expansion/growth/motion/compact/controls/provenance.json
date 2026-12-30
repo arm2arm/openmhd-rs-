@@ -1,0 +1,696 @@
+{
+  "codegen_units": 16,
+  "compiler": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+  "lto": "off",
+  "platform": "x86_64-unknown-linux-gnu",
+  "profile": "compact",
+  "revision": "758a2d3a36fcda1fb7e758909767c4c7517b9d3c",
+  "runs": {
+    "compact_catalogue_and_geometry": {
+      "args": [
+        "./solver",
+        "--exact",
+        "tests::compact_catalogue_and_geometry",
+        "--nocapture"
+      ],
+      "command_sha256": "a0a7665873850deedfd67881db08f6f753e5ac605ff6f9bcdf5ea23df6900cdf",
+      "cpu": 1,
+      "end": "Wed Dec 30 12:12:14 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "e83b85eff0a69f7dbea20fce6aee98b0017e36f57f78a0d41b798c75636ced8b"
+      },
+      "memory": "2Gi",
+      "name": "om26-cmcp30758a2d3aunit-compact-catalogue-and-geometry.1",
+      "output": "\nrunning 1 test\ntest tests::compact_catalogue_and_geometry ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 12 filtered out; finished in 0.96s\n\n",
+      "output_sha256": "099edd45f9e5c40e6193ecc8adc41fb73318c547880948093cd6ea5394373727",
+      "receipt": "Wed Dec 30 12:12:13 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\ne83b85eff0a69f7dbea20fce6aee98b0017e36f57f78a0d41b798c75636ced8b  solver\nWed Dec 30 12:12:14 PM UTC 2026\nstatus 0\n099edd45f9e5c40e6193ecc8adc41fb73318c547880948093cd6ea5394373727  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "start": "Wed Dec 30 12:12:13 PM UTC 2026",
+      "threads": 1,
+      "transfer_recovered": false
+    },
+    "compact_motion_and_restart": {
+      "args": [
+        "./solver",
+        "--exact",
+        "tests::compact_motion_and_restart",
+        "--nocapture"
+      ],
+      "command_sha256": "67ea7baad4c2c1271d6f864ed8a5da4601bd25a29c89177eb11ee87cdc94e36a",
+      "cpu": 1,
+      "end": "Wed Dec 30 12:12:16 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "e83b85eff0a69f7dbea20fce6aee98b0017e36f57f78a0d41b798c75636ced8b"
+      },
+      "memory": "2Gi",
+      "name": "om26-cmcp30758a2d3aunit-compact-motion-and-restart.1",
+      "output": "\nrunning 1 test\ntest tests::compact_motion_and_restart ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 12 filtered out; finished in 1.49s\n\n",
+      "output_sha256": "82d32e9b96ff4ac27222479ab56a6e2b008bad81dc0e2f7b3a0fa543f32ba833",
+      "receipt": "Wed Dec 30 12:12:15 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\ne83b85eff0a69f7dbea20fce6aee98b0017e36f57f78a0d41b798c75636ced8b  solver\nWed Dec 30 12:12:16 PM UTC 2026\nstatus 0\n82d32e9b96ff4ac27222479ab56a6e2b008bad81dc0e2f7b3a0fa543f32ba833  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "start": "Wed Dec 30 12:12:15 PM UTC 2026",
+      "threads": 1,
+      "transfer_recovered": false
+    },
+    "compact_pair": {
+      "args": [
+        "python3",
+        "-B",
+        "test_motion.py",
+        "Motion.test_compact_pair",
+        "-v"
+      ],
+      "command_sha256": "6af4fe49a1e9c2758424317d07da84765b3c804b786cd53935b07e30d16a415e",
+      "cpu": 1,
+      "end": "Wed Dec 30 12:10:47 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "growth.py": "a9830f6eb198cc242c0aa476e1b67baaab1fdaed5b9b4d5e557121b76e493f50",
+        "joint.py": "e007db694b6b22825a157c69b2e03c2cc019d960a491b56c215b4ba860241b77",
+        "motion.py": "f228456ae6566cf482493c8c3e883b3bbb8ce8016af0cef1052ec8f56f9be4f0",
+        "test_growth.py": "df6761478ae8260a93e82805090ba0b86ce5be05082cfb83f207388a76f08746",
+        "test_motion.py": "f67ce6b22ad80ea830a08ea19df501b7c514d103d3ec74d24755e5c974656c4f"
+      },
+      "memory": "1Gi",
+      "name": "om26-cmcp30758a2d3apy-compact-pair.1",
+      "output": "test_compact_pair (__main__.Motion.test_compact_pair) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.104s\n\nOK\n",
+      "output_sha256": "a270be207086494f1803fd97f7e65436bf8a023e4a999af299a6eb10916c35d8",
+      "receipt": "Wed Dec 30 12:10:46 PM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\nf228456ae6566cf482493c8c3e883b3bbb8ce8016af0cef1052ec8f56f9be4f0  motion.py\nf67ce6b22ad80ea830a08ea19df501b7c514d103d3ec74d24755e5c974656c4f  test_motion.py\na9830f6eb198cc242c0aa476e1b67baaab1fdaed5b9b4d5e557121b76e493f50  growth.py\ne007db694b6b22825a157c69b2e03c2cc019d960a491b56c215b4ba860241b77  joint.py\ndf6761478ae8260a93e82805090ba0b86ce5be05082cfb83f207388a76f08746  test_growth.py\nWed Dec 30 12:10:47 PM UTC 2026\nstatus 0\na270be207086494f1803fd97f7e65436bf8a023e4a999af299a6eb10916c35d8  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "start": "Wed Dec 30 12:10:46 PM UTC 2026",
+      "threads": 1,
+      "transfer_recovered": false
+    },
+    "divergence": {
+      "args": [
+        "python3",
+        "-B",
+        "test_motion.py",
+        "Motion.test_divergence",
+        "-v"
+      ],
+      "command_sha256": "e9cfe67786067b082f950909f4e07cfc60177f5f00ee62fd54f32f6a01fc3e11",
+      "cpu": 1,
+      "end": "Wed Dec 30 12:10:36 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "growth.py": "a9830f6eb198cc242c0aa476e1b67baaab1fdaed5b9b4d5e557121b76e493f50",
+        "joint.py": "e007db694b6b22825a157c69b2e03c2cc019d960a491b56c215b4ba860241b77",
+        "motion.py": "f228456ae6566cf482493c8c3e883b3bbb8ce8016af0cef1052ec8f56f9be4f0",
+        "test_growth.py": "df6761478ae8260a93e82805090ba0b86ce5be05082cfb83f207388a76f08746",
+        "test_motion.py": "f67ce6b22ad80ea830a08ea19df501b7c514d103d3ec74d24755e5c974656c4f"
+      },
+      "memory": "1Gi",
+      "name": "om26-cmcp30758a2d3apy-divergence.1",
+      "output": "test_divergence (__main__.Motion.test_divergence) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.010s\n\nOK\n",
+      "output_sha256": "4a1c111b92100a1549a633d0f58ba671ee66f175058551b6d911cdb27bef0a3e",
+      "receipt": "Wed Dec 30 12:10:36 PM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\nf228456ae6566cf482493c8c3e883b3bbb8ce8016af0cef1052ec8f56f9be4f0  motion.py\nf67ce6b22ad80ea830a08ea19df501b7c514d103d3ec74d24755e5c974656c4f  test_motion.py\na9830f6eb198cc242c0aa476e1b67baaab1fdaed5b9b4d5e557121b76e493f50  growth.py\ne007db694b6b22825a157c69b2e03c2cc019d960a491b56c215b4ba860241b77  joint.py\ndf6761478ae8260a93e82805090ba0b86ce5be05082cfb83f207388a76f08746  test_growth.py\nWed Dec 30 12:10:36 PM UTC 2026\nstatus 0\n4a1c111b92100a1549a633d0f58ba671ee66f175058551b6d911cdb27bef0a3e  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "start": "Wed Dec 30 12:10:36 PM UTC 2026",
+      "threads": 1,
+      "transfer_recovered": false
+    },
+    "endpoint_geometry": {
+      "args": [
+        "python3",
+        "-B",
+        "test_motion.py",
+        "Motion.test_endpoint_geometry",
+        "-v"
+      ],
+      "command_sha256": "439d654111e1ad014cf1349951b728b5fdd91926eff0513474b404c3178c410d",
+      "cpu": 1,
+      "end": "Wed Dec 30 12:10:29 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "growth.py": "a9830f6eb198cc242c0aa476e1b67baaab1fdaed5b9b4d5e557121b76e493f50",
+        "joint.py": "e007db694b6b22825a157c69b2e03c2cc019d960a491b56c215b4ba860241b77",
+        "motion.py": "f228456ae6566cf482493c8c3e883b3bbb8ce8016af0cef1052ec8f56f9be4f0",
+        "test_growth.py": "df6761478ae8260a93e82805090ba0b86ce5be05082cfb83f207388a76f08746",
+        "test_motion.py": "f67ce6b22ad80ea830a08ea19df501b7c514d103d3ec74d24755e5c974656c4f"
+      },
+      "memory": "1Gi",
+      "name": "om26-cmcp30758a2d3apy-endpoint-geometry.1",
+      "output": "test_endpoint_geometry (__main__.Motion.test_endpoint_geometry) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.025s\n\nOK\n",
+      "output_sha256": "1e62c35994fa6e646c6e455d8a34b962c661939b32cd0b0b0dafc7af9b249528",
+      "receipt": "Wed Dec 30 12:10:29 PM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\nf228456ae6566cf482493c8c3e883b3bbb8ce8016af0cef1052ec8f56f9be4f0  motion.py\nf67ce6b22ad80ea830a08ea19df501b7c514d103d3ec74d24755e5c974656c4f  test_motion.py\na9830f6eb198cc242c0aa476e1b67baaab1fdaed5b9b4d5e557121b76e493f50  growth.py\ne007db694b6b22825a157c69b2e03c2cc019d960a491b56c215b4ba860241b77  joint.py\ndf6761478ae8260a93e82805090ba0b86ce5be05082cfb83f207388a76f08746  test_growth.py\nWed Dec 30 12:10:29 PM UTC 2026\nstatus 0\n1e62c35994fa6e646c6e455d8a34b962c661939b32cd0b0b0dafc7af9b249528  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "start": "Wed Dec 30 12:10:29 PM UTC 2026",
+      "threads": 1,
+      "transfer_recovered": false
+    },
+    "fixed_and_moving_flux_limits": {
+      "args": [
+        "./solver",
+        "--exact",
+        "tests::fixed_and_moving_flux_limits",
+        "--nocapture"
+      ],
+      "command_sha256": "258b84f9a003e6712675ff8d1cc2f2d35e13af6cb6d7949e3ff2066401199e94",
+      "cpu": 1,
+      "end": "Wed Dec 30 12:12:50 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "e83b85eff0a69f7dbea20fce6aee98b0017e36f57f78a0d41b798c75636ced8b"
+      },
+      "memory": "2Gi",
+      "name": "om26-cmcp30758a2d3aunit-fixed-and-moving-flux-limits.1",
+      "output": "\nrunning 1 test\ntest tests::fixed_and_moving_flux_limits ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 12 filtered out; finished in 0.42s\n\n",
+      "output_sha256": "307df366c2858008aa4d8318bfb866e50608fb4d8aa24e8e7e2fe189e483ccd5",
+      "receipt": "Wed Dec 30 12:12:50 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\ne83b85eff0a69f7dbea20fce6aee98b0017e36f57f78a0d41b798c75636ced8b  solver\nWed Dec 30 12:12:50 PM UTC 2026\nstatus 0\n307df366c2858008aa4d8318bfb866e50608fb4d8aa24e8e7e2fe189e483ccd5  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "start": "Wed Dec 30 12:12:50 PM UTC 2026",
+      "threads": 1,
+      "transfer_recovered": false
+    },
+    "framing": {
+      "args": [
+        "python3",
+        "-B",
+        "test_motion.py",
+        "Motion.test_framing",
+        "-v"
+      ],
+      "command_sha256": "0fbe1f652527e6ca80b9075143f848d2c34dc0734af3a45315bd8e7e29d13740",
+      "cpu": 1,
+      "end": "Wed Dec 30 12:10:32 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "growth.py": "a9830f6eb198cc242c0aa476e1b67baaab1fdaed5b9b4d5e557121b76e493f50",
+        "joint.py": "e007db694b6b22825a157c69b2e03c2cc019d960a491b56c215b4ba860241b77",
+        "motion.py": "f228456ae6566cf482493c8c3e883b3bbb8ce8016af0cef1052ec8f56f9be4f0",
+        "test_growth.py": "df6761478ae8260a93e82805090ba0b86ce5be05082cfb83f207388a76f08746",
+        "test_motion.py": "f67ce6b22ad80ea830a08ea19df501b7c514d103d3ec74d24755e5c974656c4f"
+      },
+      "memory": "1Gi",
+      "name": "om26-cmcp30758a2d3apy-framing.1",
+      "output": "test_framing (__main__.Motion.test_framing) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.140s\n\nOK\n",
+      "output_sha256": "bbd579fd842ace29b7d011432e197ed2a103e231a8dc8a2d87f6409e251ea268",
+      "receipt": "Wed Dec 30 12:10:32 PM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\nf228456ae6566cf482493c8c3e883b3bbb8ce8016af0cef1052ec8f56f9be4f0  motion.py\nf67ce6b22ad80ea830a08ea19df501b7c514d103d3ec74d24755e5c974656c4f  test_motion.py\na9830f6eb198cc242c0aa476e1b67baaab1fdaed5b9b4d5e557121b76e493f50  growth.py\ne007db694b6b22825a157c69b2e03c2cc019d960a491b56c215b4ba860241b77  joint.py\ndf6761478ae8260a93e82805090ba0b86ce5be05082cfb83f207388a76f08746  test_growth.py\nWed Dec 30 12:10:32 PM UTC 2026\nstatus 0\nbbd579fd842ace29b7d011432e197ed2a103e231a8dc8a2d87f6409e251ea268  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "start": "Wed Dec 30 12:10:32 PM UTC 2026",
+      "threads": 1,
+      "transfer_recovered": false
+    },
+    "integrated_modes": {
+      "args": [
+        "python3",
+        "-B",
+        "test_motion.py",
+        "Motion.test_integrated_modes",
+        "-v"
+      ],
+      "command_sha256": "7d1831069031fbfb34edbcab4a3f708690b9e042a4e58e7e2401ff6d95cd655d",
+      "cpu": 1,
+      "end": "Wed Dec 30 12:10:34 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "growth.py": "a9830f6eb198cc242c0aa476e1b67baaab1fdaed5b9b4d5e557121b76e493f50",
+        "joint.py": "e007db694b6b22825a157c69b2e03c2cc019d960a491b56c215b4ba860241b77",
+        "motion.py": "f228456ae6566cf482493c8c3e883b3bbb8ce8016af0cef1052ec8f56f9be4f0",
+        "test_growth.py": "df6761478ae8260a93e82805090ba0b86ce5be05082cfb83f207388a76f08746",
+        "test_motion.py": "f67ce6b22ad80ea830a08ea19df501b7c514d103d3ec74d24755e5c974656c4f"
+      },
+      "memory": "1Gi",
+      "name": "om26-cmcp30758a2d3apy-integrated-modes.1",
+      "output": "test_integrated_modes (__main__.Motion.test_integrated_modes) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+      "output_sha256": "1e6ae5989b374e0f46287d43627fe68feba053fd15608df3f0606e83fc710e8d",
+      "receipt": "Wed Dec 30 12:10:34 PM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\nf228456ae6566cf482493c8c3e883b3bbb8ce8016af0cef1052ec8f56f9be4f0  motion.py\nf67ce6b22ad80ea830a08ea19df501b7c514d103d3ec74d24755e5c974656c4f  test_motion.py\na9830f6eb198cc242c0aa476e1b67baaab1fdaed5b9b4d5e557121b76e493f50  growth.py\ne007db694b6b22825a157c69b2e03c2cc019d960a491b56c215b4ba860241b77  joint.py\ndf6761478ae8260a93e82805090ba0b86ce5be05082cfb83f207388a76f08746  test_growth.py\nWed Dec 30 12:10:34 PM UTC 2026\nstatus 0\n1e6ae5989b374e0f46287d43627fe68feba053fd15608df3f0606e83fc710e8d  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "start": "Wed Dec 30 12:10:34 PM UTC 2026",
+      "threads": 1,
+      "transfer_recovered": false
+    },
+    "inventory": {
+      "args": [
+        "python3",
+        "-B",
+        "test_motion.py",
+        "Motion.test_inventory",
+        "-v"
+      ],
+      "command_sha256": "45a87886f3dbcd41701ba58924e18937ca0260a25572b8346f1127816e71c9f6",
+      "cpu": 1,
+      "end": "Wed Dec 30 12:10:38 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "growth.py": "a9830f6eb198cc242c0aa476e1b67baaab1fdaed5b9b4d5e557121b76e493f50",
+        "joint.py": "e007db694b6b22825a157c69b2e03c2cc019d960a491b56c215b4ba860241b77",
+        "motion.py": "f228456ae6566cf482493c8c3e883b3bbb8ce8016af0cef1052ec8f56f9be4f0",
+        "test_growth.py": "df6761478ae8260a93e82805090ba0b86ce5be05082cfb83f207388a76f08746",
+        "test_motion.py": "f67ce6b22ad80ea830a08ea19df501b7c514d103d3ec74d24755e5c974656c4f"
+      },
+      "memory": "1Gi",
+      "name": "om26-cmcp30758a2d3apy-inventory.1",
+      "output": "test_inventory (__main__.Motion.test_inventory) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.011s\n\nOK\n",
+      "output_sha256": "4c03f329d2c62208ab713977f6c7755934533d65bb3a173352b9ca6e37a22b88",
+      "receipt": "Wed Dec 30 12:10:38 PM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\nf228456ae6566cf482493c8c3e883b3bbb8ce8016af0cef1052ec8f56f9be4f0  motion.py\nf67ce6b22ad80ea830a08ea19df501b7c514d103d3ec74d24755e5c974656c4f  test_motion.py\na9830f6eb198cc242c0aa476e1b67baaab1fdaed5b9b4d5e557121b76e493f50  growth.py\ne007db694b6b22825a157c69b2e03c2cc019d960a491b56c215b4ba860241b77  joint.py\ndf6761478ae8260a93e82805090ba0b86ce5be05082cfb83f207388a76f08746  test_growth.py\nWed Dec 30 12:10:38 PM UTC 2026\nstatus 0\n4c03f329d2c62208ab713977f6c7755934533d65bb3a173352b9ca6e37a22b88  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "start": "Wed Dec 30 12:10:38 PM UTC 2026",
+      "threads": 1,
+      "transfer_recovered": false
+    },
+    "kick_matches_mean_velocity": {
+      "args": [
+        "./solver",
+        "--exact",
+        "tests::kick_matches_mean_velocity",
+        "--nocapture"
+      ],
+      "command_sha256": "5cf14af35e2a86a0454f070aec67c233863f404464e8d59f040c251adc9c6129",
+      "cpu": 1,
+      "end": "Wed Dec 30 12:11:54 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "e83b85eff0a69f7dbea20fce6aee98b0017e36f57f78a0d41b798c75636ced8b"
+      },
+      "memory": "2Gi",
+      "name": "om26-cmcp30758a2d3aunit-kick-matches-mean-velocity.1",
+      "output": "\nrunning 1 test\ntest tests::kick_matches_mean_velocity ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 12 filtered out; finished in 0.12s\n\n",
+      "output_sha256": "8f75c6289e8902bdf589029778d35ac6faf0661ef6f62b1bf3fc1d69f9dd50fe",
+      "receipt": "Wed Dec 30 12:11:54 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\ne83b85eff0a69f7dbea20fce6aee98b0017e36f57f78a0d41b798c75636ced8b  solver\nWed Dec 30 12:11:54 PM UTC 2026\nstatus 0\n8f75c6289e8902bdf589029778d35ac6faf0661ef6f62b1bf3fc1d69f9dd50fe  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "start": "Wed Dec 30 12:11:54 PM UTC 2026",
+      "threads": 1,
+      "transfer_recovered": false
+    },
+    "matched_grid_selection": {
+      "args": [
+        "./solver",
+        "--exact",
+        "tests::matched_grid_selection",
+        "--nocapture"
+      ],
+      "command_sha256": "42d871ed1959e705f189d2fe26d42f1d1c0019236c2bbc401130e260feb9a33e",
+      "cpu": 1,
+      "end": "Wed Dec 30 12:12:23 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "e83b85eff0a69f7dbea20fce6aee98b0017e36f57f78a0d41b798c75636ced8b"
+      },
+      "memory": "2Gi",
+      "name": "om26-cmcp30758a2d3aunit-matched-grid-selection.1",
+      "output": "\nrunning 1 test\ntest tests::matched_grid_selection ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 12 filtered out; finished in 0.00s\n\n",
+      "output_sha256": "c476f36987827715fa0c78a1a4286c83cef8bd83301e98d1b820f4fd97a75e23",
+      "receipt": "Wed Dec 30 12:12:22 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\ne83b85eff0a69f7dbea20fce6aee98b0017e36f57f78a0d41b798c75636ced8b  solver\nWed Dec 30 12:12:23 PM UTC 2026\nstatus 0\nc476f36987827715fa0c78a1a4286c83cef8bd83301e98d1b820f4fd97a75e23  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "start": "Wed Dec 30 12:12:22 PM UTC 2026",
+      "threads": 1,
+      "transfer_recovered": false
+    },
+    "matched_initial_catalogue_and_policy": {
+      "args": [
+        "./solver",
+        "--exact",
+        "tests::matched_initial_catalogue_and_policy",
+        "--nocapture"
+      ],
+      "command_sha256": "53b4fc16d073083e6e08c22e5f60a79631e99d7d891cf4f908ac1c909afa164e",
+      "cpu": 1,
+      "end": "Wed Dec 30 12:11:53 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "e83b85eff0a69f7dbea20fce6aee98b0017e36f57f78a0d41b798c75636ced8b"
+      },
+      "memory": "2Gi",
+      "name": "om26-cmcp30758a2d3aunit-matched-initial-catalogue-and-policy.1",
+      "output": "\nrunning 1 test\ntest tests::matched_initial_catalogue_and_policy ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 12 filtered out; finished in 0.55s\n\n",
+      "output_sha256": "cd5f7a329a11d9d826a0d6905213b8817a2ceaafedbe2cba8699e72111a0bb15",
+      "receipt": "Wed Dec 30 12:11:52 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\ne83b85eff0a69f7dbea20fce6aee98b0017e36f57f78a0d41b798c75636ced8b  solver\nWed Dec 30 12:11:53 PM UTC 2026\nstatus 0\ncd5f7a329a11d9d826a0d6905213b8817a2ceaafedbe2cba8699e72111a0bb15  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "start": "Wed Dec 30 12:11:52 PM UTC 2026",
+      "threads": 1,
+      "transfer_recovered": false
+    },
+    "missing_motion": {
+      "args": [
+        "python3",
+        "-B",
+        "test_motion.py",
+        "Motion.test_missing_motion",
+        "-v"
+      ],
+      "command_sha256": "f33a95c956c5be5a6a0d0c7bbca703f3cb3fdc13031c1ef09195921524968191",
+      "cpu": 1,
+      "end": "Wed Dec 30 12:10:44 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "growth.py": "a9830f6eb198cc242c0aa476e1b67baaab1fdaed5b9b4d5e557121b76e493f50",
+        "joint.py": "e007db694b6b22825a157c69b2e03c2cc019d960a491b56c215b4ba860241b77",
+        "motion.py": "f228456ae6566cf482493c8c3e883b3bbb8ce8016af0cef1052ec8f56f9be4f0",
+        "test_growth.py": "df6761478ae8260a93e82805090ba0b86ce5be05082cfb83f207388a76f08746",
+        "test_motion.py": "f67ce6b22ad80ea830a08ea19df501b7c514d103d3ec74d24755e5c974656c4f"
+      },
+      "memory": "1Gi",
+      "name": "om26-cmcp30758a2d3apy-missing-motion.1",
+      "output": "test_missing_motion (__main__.Motion.test_missing_motion) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.051s\n\nOK\n",
+      "output_sha256": "d61ace4260e395c8511723768c2fd2cba41657d779f6cf630313681914b6999f",
+      "receipt": "Wed Dec 30 12:10:44 PM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\nf228456ae6566cf482493c8c3e883b3bbb8ce8016af0cef1052ec8f56f9be4f0  motion.py\nf67ce6b22ad80ea830a08ea19df501b7c514d103d3ec74d24755e5c974656c4f  test_motion.py\na9830f6eb198cc242c0aa476e1b67baaab1fdaed5b9b4d5e557121b76e493f50  growth.py\ne007db694b6b22825a157c69b2e03c2cc019d960a491b56c215b4ba860241b77  joint.py\ndf6761478ae8260a93e82805090ba0b86ce5be05082cfb83f207388a76f08746  test_growth.py\nWed Dec 30 12:10:44 PM UTC 2026\nstatus 0\nd61ace4260e395c8511723768c2fd2cba41657d779f6cf630313681914b6999f  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "start": "Wed Dec 30 12:10:44 PM UTC 2026",
+      "threads": 1,
+      "transfer_recovered": false
+    },
+    "moving_gas_kicks_and_restart": {
+      "args": [
+        "./solver",
+        "--exact",
+        "tests::moving_gas_kicks_and_restart",
+        "--nocapture"
+      ],
+      "command_sha256": "2d033d63ac641cce16265c706bdb3d3d2562449dab9ff834991badbad7f29fe4",
+      "cpu": 1,
+      "end": "Wed Dec 30 12:12:09 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "e83b85eff0a69f7dbea20fce6aee98b0017e36f57f78a0d41b798c75636ced8b"
+      },
+      "memory": "2Gi",
+      "name": "om26-cmcp30758a2d3aunit-moving-gas-kicks-and-restart.1",
+      "output": "\nrunning 1 test\ntest tests::moving_gas_kicks_and_restart ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 12 filtered out; finished in 1.08s\n\n",
+      "output_sha256": "3ed66eaf036784e3920ed7f64e4406047898e2b1634ec978698e8bb747f860b8",
+      "receipt": "Wed Dec 30 12:12:08 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\ne83b85eff0a69f7dbea20fce6aee98b0017e36f57f78a0d41b798c75636ced8b  solver\nWed Dec 30 12:12:09 PM UTC 2026\nstatus 0\n3ed66eaf036784e3920ed7f64e4406047898e2b1634ec978698e8bb747f860b8  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "start": "Wed Dec 30 12:12:08 PM UTC 2026",
+      "threads": 1,
+      "transfer_recovered": false
+    },
+    "periodic_planes": {
+      "args": [
+        "python3",
+        "-B",
+        "test_motion.py",
+        "Motion.test_periodic_planes",
+        "-v"
+      ],
+      "command_sha256": "b5396e6318a32ebb4035b498c661fdb381cc6bc5e71b1df6b10f91e60add1743",
+      "cpu": 1,
+      "end": "Wed Dec 30 12:10:40 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "growth.py": "a9830f6eb198cc242c0aa476e1b67baaab1fdaed5b9b4d5e557121b76e493f50",
+        "joint.py": "e007db694b6b22825a157c69b2e03c2cc019d960a491b56c215b4ba860241b77",
+        "motion.py": "f228456ae6566cf482493c8c3e883b3bbb8ce8016af0cef1052ec8f56f9be4f0",
+        "test_growth.py": "df6761478ae8260a93e82805090ba0b86ce5be05082cfb83f207388a76f08746",
+        "test_motion.py": "f67ce6b22ad80ea830a08ea19df501b7c514d103d3ec74d24755e5c974656c4f"
+      },
+      "memory": "1Gi",
+      "name": "om26-cmcp30758a2d3apy-periodic-planes.1",
+      "output": "test_periodic_planes (__main__.Motion.test_periodic_planes) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+      "output_sha256": "cba9b7cdf7a5fafe052ec4e3718a1b55a6792d94961a35e6968a3ea3b3ddfcc9",
+      "receipt": "Wed Dec 30 12:10:40 PM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\nf228456ae6566cf482493c8c3e883b3bbb8ce8016af0cef1052ec8f56f9be4f0  motion.py\nf67ce6b22ad80ea830a08ea19df501b7c514d103d3ec74d24755e5c974656c4f  test_motion.py\na9830f6eb198cc242c0aa476e1b67baaab1fdaed5b9b4d5e557121b76e493f50  growth.py\ne007db694b6b22825a157c69b2e03c2cc019d960a491b56c215b4ba860241b77  joint.py\ndf6761478ae8260a93e82805090ba0b86ce5be05082cfb83f207388a76f08746  test_growth.py\nWed Dec 30 12:10:40 PM UTC 2026\nstatus 0\ncba9b7cdf7a5fafe052ec4e3718a1b55a6792d94961a35e6968a3ea3b3ddfcc9  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "start": "Wed Dec 30 12:10:40 PM UTC 2026",
+      "threads": 1,
+      "transfer_recovered": false
+    },
+    "registered_cases": {
+      "args": [
+        "./solver",
+        "--exact",
+        "tests::registered_cases",
+        "--nocapture"
+      ],
+      "command_sha256": "30d478b424cee23acd566104bed8d0904af782815d7582145209c054d278bdc1",
+      "cpu": 1,
+      "end": "Wed Dec 30 12:12:03 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "e83b85eff0a69f7dbea20fce6aee98b0017e36f57f78a0d41b798c75636ced8b"
+      },
+      "memory": "2Gi",
+      "name": "om26-cmcp30758a2d3aunit-registered-cases.1",
+      "output": "\nrunning 1 test\ntest tests::registered_cases ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 12 filtered out; finished in 0.00s\n\n",
+      "output_sha256": "3a0241b25c61db1efba358e262939c2b68e2f861a76d8718994c33ca1d231194",
+      "receipt": "Wed Dec 30 12:12:03 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\ne83b85eff0a69f7dbea20fce6aee98b0017e36f57f78a0d41b798c75636ced8b  solver\nWed Dec 30 12:12:03 PM UTC 2026\nstatus 0\n3a0241b25c61db1efba358e262939c2b68e2f861a76d8718994c33ca1d231194  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "start": "Wed Dec 30 12:12:03 PM UTC 2026",
+      "threads": 1,
+      "transfer_recovered": false
+    },
+    "restart_seals_clock_and_species": {
+      "args": [
+        "./solver",
+        "--exact",
+        "tests::restart_seals_clock_and_species",
+        "--nocapture"
+      ],
+      "command_sha256": "2645c6349152291bb8fecf967c561342fbda9e6973a458a8ec6c5f337c474610",
+      "cpu": 1,
+      "end": "Wed Dec 30 12:12:10 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "e83b85eff0a69f7dbea20fce6aee98b0017e36f57f78a0d41b798c75636ced8b"
+      },
+      "memory": "2Gi",
+      "name": "om26-cmcp30758a2d3aunit-restart-seals-clock-and-species.1",
+      "output": "\nrunning 1 test\ntest tests::restart_seals_clock_and_species ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 12 filtered out; finished in 0.54s\n\n",
+      "output_sha256": "d1fb7ff93956d01593149c5ba63980c7f2bbf99eb5283712e0b31047d8e7b78b",
+      "receipt": "Wed Dec 30 12:12:10 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\ne83b85eff0a69f7dbea20fce6aee98b0017e36f57f78a0d41b798c75636ced8b  solver\nWed Dec 30 12:12:10 PM UTC 2026\nstatus 0\nd1fb7ff93956d01593149c5ba63980c7f2bbf99eb5283712e0b31047d8e7b78b  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "start": "Wed Dec 30 12:12:10 PM UTC 2026",
+      "threads": 1,
+      "transfer_recovered": false
+    },
+    "source_preserves_uniform_material": {
+      "args": [
+        "./solver",
+        "--exact",
+        "tests::source_preserves_uniform_material",
+        "--nocapture"
+      ],
+      "command_sha256": "0add9a46690698fe7bdc14814d2448141e9de2b7e59ca2d7a92bdc3312e63bf9",
+      "cpu": 1,
+      "end": "Wed Dec 30 12:12:05 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "e83b85eff0a69f7dbea20fce6aee98b0017e36f57f78a0d41b798c75636ced8b"
+      },
+      "memory": "2Gi",
+      "name": "om26-cmcp30758a2d3aunit-source-preserves-uniform-material.1",
+      "output": "\nrunning 1 test\ntest tests::source_preserves_uniform_material ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 12 filtered out; finished in 0.23s\n\n",
+      "output_sha256": "b2ffd7eedc5e4e0e4c4f0112c131139b4aca1c8b693ae6a2a85c57760dd0516d",
+      "receipt": "Wed Dec 30 12:12:05 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\ne83b85eff0a69f7dbea20fce6aee98b0017e36f57f78a0d41b798c75636ced8b  solver\nWed Dec 30 12:12:05 PM UTC 2026\nstatus 0\nb2ffd7eedc5e4e0e4c4f0112c131139b4aca1c8b693ae6a2a85c57760dd0516d  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "start": "Wed Dec 30 12:12:05 PM UTC 2026",
+      "threads": 1,
+      "transfer_recovered": false
+    },
+    "velocity_and_residual": {
+      "args": [
+        "python3",
+        "-B",
+        "test_motion.py",
+        "Motion.test_velocity_and_residual",
+        "-v"
+      ],
+      "command_sha256": "7c79f2beb993e42d5e4f6ac79bf28591f26b61befc9400fa6e1c9216ffc6004e",
+      "cpu": 1,
+      "end": "Wed Dec 30 12:10:42 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "growth.py": "a9830f6eb198cc242c0aa476e1b67baaab1fdaed5b9b4d5e557121b76e493f50",
+        "joint.py": "e007db694b6b22825a157c69b2e03c2cc019d960a491b56c215b4ba860241b77",
+        "motion.py": "f228456ae6566cf482493c8c3e883b3bbb8ce8016af0cef1052ec8f56f9be4f0",
+        "test_growth.py": "df6761478ae8260a93e82805090ba0b86ce5be05082cfb83f207388a76f08746",
+        "test_motion.py": "f67ce6b22ad80ea830a08ea19df501b7c514d103d3ec74d24755e5c974656c4f"
+      },
+      "memory": "1Gi",
+      "name": "om26-cmcp30758a2d3apy-velocity-and-residual.1",
+      "output": "test_velocity_and_residual (__main__.Motion.test_velocity_and_residual) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.054s\n\nOK\n",
+      "output_sha256": "70c54d508aca40256dc606eb41ef36054b32dc4507f4d854c83c953689754925",
+      "receipt": "Wed Dec 30 12:10:42 PM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\nf228456ae6566cf482493c8c3e883b3bbb8ce8016af0cef1052ec8f56f9be4f0  motion.py\nf67ce6b22ad80ea830a08ea19df501b7c514d103d3ec74d24755e5c974656c4f  test_motion.py\na9830f6eb198cc242c0aa476e1b67baaab1fdaed5b9b4d5e557121b76e493f50  growth.py\ne007db694b6b22825a157c69b2e03c2cc019d960a491b56c215b4ba860241b77  joint.py\ndf6761478ae8260a93e82805090ba0b86ce5be05082cfb83f207388a76f08746  test_growth.py\nWed Dec 30 12:10:42 PM UTC 2026\nstatus 0\n70c54d508aca40256dc606eb41ef36054b32dc4507f4d854c83c953689754925  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "start": "Wed Dec 30 12:10:42 PM UTC 2026",
+      "threads": 1,
+      "transfer_recovered": false
+    },
+    "warm_cases_and_clocks": {
+      "args": [
+        "./solver",
+        "--exact",
+        "tests::warm_cases_and_clocks",
+        "--nocapture"
+      ],
+      "command_sha256": "d4872f0426ddb8eca36ff99082cba0ca787a4678fde29e9592057b18570eb956",
+      "cpu": 1,
+      "end": "Wed Dec 30 12:11:49 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "e83b85eff0a69f7dbea20fce6aee98b0017e36f57f78a0d41b798c75636ced8b"
+      },
+      "memory": "2Gi",
+      "name": "om26-cmcp30758a2d3aunit-warm-cases-and-clocks.1",
+      "output": "\nrunning 1 test\ntest tests::warm_cases_and_clocks ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 12 filtered out; finished in 0.00s\n\n",
+      "output_sha256": "129ce2d225daa3ac70aef73b5ca2290e35ef81133da09c280c5093ec631699ae",
+      "receipt": "Wed Dec 30 12:11:49 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\ne83b85eff0a69f7dbea20fce6aee98b0017e36f57f78a0d41b798c75636ced8b  solver\nWed Dec 30 12:11:49 PM UTC 2026\nstatus 0\n129ce2d225daa3ac70aef73b5ca2290e35ef81133da09c280c5093ec631699ae  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "start": "Wed Dec 30 12:11:49 PM UTC 2026",
+      "threads": 1,
+      "transfer_recovered": false
+    },
+    "warm_restart_identity": {
+      "args": [
+        "./solver",
+        "--exact",
+        "tests::warm_restart_identity",
+        "--nocapture"
+      ],
+      "command_sha256": "7b8bbe11cae80ab1f825307377f5eccffcc8e5c27e3827afe263440ba59bc8b6",
+      "cpu": 1,
+      "end": "Wed Dec 30 12:12:18 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "e83b85eff0a69f7dbea20fce6aee98b0017e36f57f78a0d41b798c75636ced8b"
+      },
+      "memory": "2Gi",
+      "name": "om26-cmcp30758a2d3aunit-warm-restart-identity.1",
+      "output": "\nrunning 1 test\ntest tests::warm_restart_identity ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 12 filtered out; finished in 0.65s\n\n",
+      "output_sha256": "1f6e1daa2abd36ce272da1257eadeed3df2599fa70e729213fb3e2e12012d75e",
+      "receipt": "Wed Dec 30 12:12:17 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\ne83b85eff0a69f7dbea20fce6aee98b0017e36f57f78a0d41b798c75636ced8b  solver\nWed Dec 30 12:12:18 PM UTC 2026\nstatus 0\n1f6e1daa2abd36ce272da1257eadeed3df2599fa70e729213fb3e2e12012d75e  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "start": "Wed Dec 30 12:12:17 PM UTC 2026",
+      "threads": 1,
+      "transfer_recovered": false
+    },
+    "warm_signed_modes_and_material": {
+      "args": [
+        "./solver",
+        "--exact",
+        "tests::warm_signed_modes_and_material",
+        "--nocapture"
+      ],
+      "command_sha256": "5645f56fd544c1ed6fd6158e3f58cc97d8d6cf787fb054d0bba1c3d4af03b084",
+      "cpu": 1,
+      "end": "Wed Dec 30 12:11:30 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "e83b85eff0a69f7dbea20fce6aee98b0017e36f57f78a0d41b798c75636ced8b"
+      },
+      "memory": "2Gi",
+      "name": "om26-cmcp30758a2d3aunit-warm-signed-modes-and-material.1",
+      "output": "\nrunning 1 test\ntest tests::warm_signed_modes_and_material ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 12 filtered out; finished in 0.19s\n\n",
+      "output_sha256": "0b2a2d14acae88839e45bf81e70cc5d82143ebc40b7e9a40f4673d3d3ff09e54",
+      "receipt": "Wed Dec 30 12:11:30 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\ne83b85eff0a69f7dbea20fce6aee98b0017e36f57f78a0d41b798c75636ced8b  solver\nWed Dec 30 12:11:30 PM UTC 2026\nstatus 0\n0b2a2d14acae88839e45bf81e70cc5d82143ebc40b7e9a40f4673d3d3ff09e54  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "start": "Wed Dec 30 12:11:30 PM UTC 2026",
+      "threads": 1,
+      "transfer_recovered": false
+    }
+  },
+  "solver": "a138a71d72fdff703fda0584e095b3e32e97505e12fd36b969dfd694a16b1e3e",
+  "target": "cosmology/expanding-guide",
+  "unit_solver": "e83b85eff0a69f7dbea20fce6aee98b0017e36f57f78a0d41b798c75636ced8b"
+}
