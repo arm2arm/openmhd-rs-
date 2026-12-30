@@ -71,6 +71,15 @@ escape from the domain.
   23.01% of the summed gravitational impulse magnitude. The limited
   shared-face divergence RMS rose from 0.001855 under the global
   correction to 0.002245 in this pilot.
+* **Boundary force.** The [periodic gas stencil experiment](blob-surface/isolated/projected/stencil/RESULTS.md)
+  matched the opening boundary force to the isolated potential
+  differences and minimized the remaining change at closing.
+  All eight 8³ and 16³ runs passed the registered energy and
+  entropy checks. The 16³ guide reached 3.425 times the mean
+  density with a 9.24% impulse change. At 8³ the relative boundary
+  mismatch over both kicks grew from 0.277 to 0.351 compared with
+  the half reduction. This rule remains experimental. It has no
+  third resolution or independent reference.
 * **Remaining physics.** The [5× slab trials](../m4/magnetic-collapse/README.md)
   still fail positivity. The [published rotation rate and softening](../../docs/MHD_METHOD_COMPARISON.md#a-separate-constraint-on-gravity)
   require clarification. This independent adiabatic cloud does not use
