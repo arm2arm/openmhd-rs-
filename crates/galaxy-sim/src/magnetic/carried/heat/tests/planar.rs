@@ -104,6 +104,11 @@ fn pressure_unchanged() {
     observe("pressure");
 }
 
+#[test]
+fn subcell_unchanged() {
+    observe("subcell");
+}
+
 fn observe(mode: &str) {
     let mut plain = start(11, false, "original");
     let mut traced = start(11, false, "original");
@@ -168,6 +173,12 @@ fn front() {
 #[ignore = "read-only pressure handoffs and patch sensitivity in a gas collision"]
 fn pressure() {
     run(Some("pressure"))
+}
+
+#[test]
+#[ignore = "joint subcell profiles with the trajectory and live states held fixed"]
+fn subcell() {
+    run(Some("subcell"))
 }
 
 fn run(observer: Option<&str>) {

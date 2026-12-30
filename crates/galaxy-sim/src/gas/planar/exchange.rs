@@ -3,6 +3,8 @@
 mod front;
 pub(super) mod pressure;
 mod riemann;
+pub(super) mod subcell;
+use subcell::measure;
 
 use super::{RefState, Stage, Trial, budget, column};
 use crate::{
@@ -65,6 +67,9 @@ impl Balance {
 
 pub(super) fn evaluate(gas: &Gas, stage: &Stage<'_>, sections: &[Sections; 2], trial: &mut Trial) {
     let reference = trial.reference;
+    if trial.mode == "subcell" && trial.tracker.is_none() {
+        trial.tracker = Some(subcell::Tracker::detect(gas, stage.states));
+    }
     let mut band = vec![usize::MAX; gas.len()];
     let mut names = vec![0; gas.len()];
     let mut measured = 0.;
@@ -87,6 +92,16 @@ pub(super) fn evaluate(gas: &Gas, stage: &Stage<'_>, sections: &[Sections; 2], t
         let states = [stage.states, stage.predicted][j];
         let mut groups = <[front::Group; 3]>::default();
         let mut pressures = <[pressure::Group; 3]>::default();
+        let mut joint = <[measure::Group; 3]>::default();
+        let scene = measure::Scene {
+            mesh,
+            states,
+            rings: &sections[j].rings,
+            speeds: stage.speeds[j],
+            sites: if j == 0 { &gas.sites } else { stage.sites },
+            gamma: gas.gamma,
+            dt: if j == 0 { 0. } else { stage.dt },
+        };
         let mut totals = [Balance::default(), Balance::default()];
         for (k, face) in mesh.faces.iter().enumerate() {
             let (left, right) = (face.left as usize, face.right as usize);
@@ -118,9 +133,10 @@ pub(super) fn evaluate(gas: &Gas, stage: &Stage<'_>, sections: &[Sections; 2], t
             defect = defect.max((hllc(0) - direct).abs() / (H * H));
             let fluxes = [direct, exact(0), hllc(1), exact(1), exact(2)];
             let factor = side * 0.5 * stage.dt / UNIT;
-            let target =
-                budget::analytic(*face, sections[j].faces[k], stage.speeds[j], reference)[0];
-            if matches!(trial.mode.as_str(), "front" | "pressure") {
+            let analytic =
+                budget::analytic(*face, sections[j].faces[k], stage.speeds[j], reference);
+            let target = analytic[0];
+            if matches!(trial.mode.as_str(), "front" | "pressure" | "subcell") {
                 let input = front::Input {
                     face: *face,
                     states: [lhs[0], rhs[0]],
@@ -132,7 +148,21 @@ pub(super) fn evaluate(gas: &Gas, stage: &Stage<'_>, sections: &[Sections; 2], t
                     target,
                 };
                 let (class, exact_pressure_flux) = input.add(&mut groups);
-                if trial.mode == "pressure" {
+                if let Some(tracker) = &trial.tracker {
+                    joint[class].add(
+                        tracker,
+                        &scene,
+                        measure::Observation {
+                            index: k,
+                            live: input.states,
+                            native: stage.fluxes[j][k].0,
+                            target: analytic,
+                            exact: input.parts,
+                            factor,
+                        },
+                    );
+                }
+                if matches!(trial.mode.as_str(), "pressure" | "subcell") {
                     let (i, inner) = if side < 0. { (left, lhs) } else { (right, rhs) };
                     let values = pressure::Sample::new(
                         stage,
@@ -177,12 +207,12 @@ pub(super) fn evaluate(gas: &Gas, stage: &Stage<'_>, sections: &[Sections; 2], t
                 total.worst[method] = total.worst[method].min(error);
             }
         }
-        if matches!(trial.mode.as_str(), "front" | "pressure") {
+        if matches!(trial.mode.as_str(), "front" | "pressure" | "subcell") {
             for (class, group) in groups.iter().enumerate() {
                 group.show(trial.count, j, class);
             }
         }
-        if trial.mode == "pressure" {
+        if matches!(trial.mode.as_str(), "pressure" | "subcell") {
             if j == 0 {
                 assert!(trial.handoff.is_empty(), "unmatched endpoint face");
             }
@@ -190,9 +220,17 @@ pub(super) fn evaluate(gas: &Gas, stage: &Stage<'_>, sections: &[Sections; 2], t
                 group.show(trial.count, j, class);
             }
         }
+        if trial.tracker.is_some() {
+            for (class, group) in joint.iter().enumerate() {
+                group.show(trial.count, j, class);
+            }
+        }
         for (bin, total) in totals.iter().enumerate() {
             total.show(trial.count, j, bin);
         }
+    }
+    if let Some(tracker) = &mut trial.tracker {
+        tracker.elapsed += stage.dt;
     }
     assert!(defect <= 1e-10 && (measured - native).abs() <= 1e-10);
     print!("MASS {}", trial.count);

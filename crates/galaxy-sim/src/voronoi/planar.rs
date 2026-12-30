@@ -11,12 +11,13 @@ pub(crate) struct Patch {
 }
 
 pub(crate) struct Sections {
+    pub rings: Vec<Vec<Vec3>>,
     pub volumes: Vec<[f64; 3]>,
     pub faces: Vec<[Patch; 3]>,
     pub worst: [f64; 4],
 }
 
-fn clip(vertices: &[Vec3], distance: impl Fn(Vec3) -> f64) -> Vec<Vec3> {
+pub(crate) fn clip(vertices: &[Vec3], distance: impl Fn(Vec3) -> f64) -> Vec<Vec3> {
     let Some(&mut_start) = vertices.last() else {
         return Vec::new();
     };
@@ -37,7 +38,7 @@ fn clip(vertices: &[Vec3], distance: impl Fn(Vec3) -> f64) -> Vec<Vec3> {
     out
 }
 
-fn integrate(polygon: &[Vec3], unit: Vec3) -> Patch {
+pub(crate) fn integrate(polygon: &[Vec3], unit: Vec3) -> Patch {
     let mut value = Patch::default();
     if let Some(&a) = polygon.first() {
         for edge in polygon[1..].windows(2) {
@@ -89,6 +90,7 @@ impl Sections {
             }
         }
         let mut values = Self {
+            rings: vec![Vec::new(); mesh.faces.len()],
             volumes: vec![[0.; 3]; mesh.len()],
             faces: vec![[Patch::default(); 3]; mesh.faces.len()],
             worst: [0.; 4],
@@ -131,6 +133,7 @@ impl Sections {
                 values.worst[0] = values.worst[0].max((area - f.area).abs() / (H * H));
                 values.worst[1] =
                     values.worst[1].max(norm(sub(moment, scale(f.area, f.from_left))) / V);
+                values.rings[j as usize] = ring;
                 values.faces[j as usize] = patches;
             }
             assert_eq!(used, out.faces.len());
