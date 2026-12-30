@@ -101,6 +101,17 @@ impl Link {
         ends.0.send(request).map_err(|_| stopped(RecvError))?;
         receive(&ends.1, self.polls).map_err(stopped)?
     }
+    fn validate(&self, out: &Table, counts: &[usize]) -> Result<(), String> {
+        if out.len() != self.size
+            || counts.len() != self.size
+            || !out[self.rank].is_empty()
+            || counts[self.rank] != 0
+        {
+            return Err("invalid peer message table".into());
+        }
+        Ok(())
+    }
+
     fn table(&self, request: Request) -> Result<Table, String> {
         match self.ask(request)? {
             Answer::Table(table) => Ok(table),
@@ -120,13 +131,7 @@ impl Peers for Link {
         self.own_polygons
     }
     fn exchange(&self, out: Table, counts: &[usize]) -> Result<Table, String> {
-        let valid = out.len() == self.size
-            && counts.len() == self.size
-            && out[self.rank].is_empty()
-            && counts[self.rank] == 0;
-        if !valid {
-            return Err("invalid peer message table".into());
-        }
+        self.validate(&out, counts)?;
         self.table(Request::Each(out, counts.to_vec(), None))
     }
     fn exchange_during(
@@ -142,13 +147,7 @@ impl Peers for Link {
             ready();
             return Ok(found);
         };
-        if out.len() != self.size
-            || counts.len() != self.size
-            || !out[self.rank].is_empty()
-            || counts[self.rank] != 0
-        {
-            return Err("invalid peer message table".into());
-        }
+        self.validate(&out, counts)?;
         let ends = ends.lock().map_err(|_| "peer thread stopped")?;
         let (posted, start) = channel();
         let request = Request::Each(out, counts.to_vec(), Some(posted));
@@ -406,4 +405,50 @@ fn run_with<T: Send>(
     });
     print(&times, world.rank());
     value
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::time::Duration;
+
+    /// The local peer mock is synchronous. Exercise the actual driver's
+    /// posting and completion channels separately from transport progress.
+    #[test]
+    fn local_work_can_finish_before_the_server_replies() {
+        let (ask, requests) = channel();
+        let (reply, responses) = channel();
+        let (finished, work) = channel();
+        let link = Link {
+            rank: 0,
+            size: 2,
+            own_polygons: false,
+            polls: 0,
+            ends: Some(Mutex::new((ask, responses))),
+            times: Arc::default(),
+        };
+        let server = std::thread::spawn(move || {
+            let Request::Each(out, counts, Some(posted)) = requests.recv().unwrap() else {
+                panic!("expected an exchange with notification");
+            };
+            assert_eq!(out[1], [1.]);
+            assert_eq!(counts, [0, 1]);
+            assert!(matches!(work.try_recv(), Err(TryRecvError::Empty)));
+            posted.send(()).unwrap();
+            work.recv_timeout(Duration::from_secs(5)).unwrap();
+            reply
+                .send(Ok(Answer::Table(vec![vec![], vec![2.]])))
+                .unwrap();
+        });
+        let mut calls = 0;
+        let found = link
+            .exchange_during(vec![vec![], vec![1.]], &[0, 1], &mut || {
+                calls += 1;
+                finished.send(()).unwrap();
+            })
+            .unwrap();
+        server.join().unwrap();
+        assert_eq!(calls, 1);
+        assert_eq!(found[1], [2.]);
+    }
 }

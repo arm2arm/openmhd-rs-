@@ -255,11 +255,11 @@ impl Share {
                     })
             });
             // No rank starts the lattice exchange after a rejected plan.
-            if !(if schedule == Schedule::Reference {
-                valid
-            } else {
-                peers::agree(valid)
-            }) {
+            let accepted = match schedule {
+                Schedule::Reference => valid,
+                _ => peers::agree(valid),
+            };
+            if !accepted {
                 return None;
             }
         }
@@ -475,10 +475,16 @@ impl<'a> Team<'a> {
                 )
             });
             let counts: Vec<_> = share.imports.iter().map(|l| T::words(l.len())).collect();
-            let found = if share.schedule == Schedule::Overlap {
+            // Both split builds pay the same posting handoff. Only the
+            // location of the independent pass changes.
+            let found = if share.schedule.split() {
                 let peers = self.peers.as_deref().expect("multi-rank team");
                 peers::timed(Some(peers), kernel, || {
-                    peers.exchange_during(sent, &counts, &mut || self.curls(x, curls, true))
+                    peers.exchange_during(sent, &counts, &mut || {
+                        if share.schedule == Schedule::Overlap {
+                            self.curls(x, curls, true);
+                        }
+                    })
                 })?
             } else {
                 self.swap(kernel, sent, &counts)?
