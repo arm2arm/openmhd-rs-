@@ -201,7 +201,7 @@ impl Mesh {
         &self,
         i: usize,
         way: usize,
-        odd: u8,
+        odd: u16,
         get: impl Fn(usize) -> [f64; N],
     ) -> [f64; N] {
         if self.wall(i, way) {
@@ -368,12 +368,16 @@ impl Mesh {
     pub(super) fn gradient<const N: usize>(
         &self,
         cell: usize,
-        odd: u8,
+        odd: u16,
         get: impl Fn(usize) -> [f64; N],
     ) -> [[f64; N]; 3] {
+        self.slope(|way| self.sample(cell, way, odd, &get))
+    }
+
+    /// As [`Self::gradient`], from the values to each side.
+    pub(super) fn slope<const N: usize>(&self, side: impl Fn(usize) -> [f64; N]) -> [[f64; N]; 3] {
         let diff = |way| -> [f64; N] {
-            let plus = self.sample(cell, way, odd, &get);
-            let minus = self.sample(cell, way + BACK, odd, &get);
+            let (plus, minus) = (side(way), side(way + BACK));
             std::array::from_fn(|i| plus[i] - minus[i])
         };
         let [a, b, c] = self.spacing;
