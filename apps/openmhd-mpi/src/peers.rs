@@ -23,7 +23,7 @@ type Reply = Result<Answer, String>;
 /// What all ranks do next.
 enum Request {
     /// One message for each peer, and the number of words expected from each.
-    Each(Table, Vec<usize>),
+    Each(Table, Vec<usize>, Option<Sender<()>>),
     /// The same message for all peers.
     Same(Vec<f64>, Vec<usize>),
     /// As `Same`, with one answer for all.
@@ -127,7 +127,38 @@ impl Peers for Link {
         if !valid {
             return Err("invalid peer message table".into());
         }
-        self.table(Request::Each(out, counts.to_vec()))
+        self.table(Request::Each(out, counts.to_vec(), None))
+    }
+    fn exchange_during(
+        &self,
+        out: Table,
+        counts: &[usize],
+        ready: &mut dyn FnMut(),
+    ) -> Result<Table, String> {
+        // With run_here the caller is the MPI thread. No asynchronous
+        // progress is assumed, so use the synchronous schedule there.
+        let Some(ends) = &self.ends else {
+            let found = self.exchange(out, counts)?;
+            ready();
+            return Ok(found);
+        };
+        if out.len() != self.size
+            || counts.len() != self.size
+            || !out[self.rank].is_empty()
+            || counts[self.rank] != 0
+        {
+            return Err("invalid peer message table".into());
+        }
+        let ends = ends.lock().map_err(|_| "peer thread stopped")?;
+        let (posted, start) = channel();
+        let request = Request::Each(out, counts.to_vec(), Some(posted));
+        ends.0.send(request).map_err(|_| "MPI thread stopped")?;
+        receive(&start, self.polls).map_err(|_| "MPI thread stopped before posting")?;
+        ready();
+        match receive(&ends.1, self.polls).map_err(|_| "MPI thread stopped")?? {
+            Answer::Table(table) => Ok(table),
+            _ => Err("wrong answer of the MPI thread".into()),
+        }
     }
     fn broadcast(&self, message: Vec<f64>, counts: &[usize]) -> Result<Table, String> {
         if counts.len() != self.size || counts[self.rank] != 0 {
@@ -185,7 +216,9 @@ const WORDS: usize = 1 << 24;
 
 fn serve(world: &SimpleCommunicator, request: Request) -> Reply {
     match request {
-        Request::Each(out, counts) => exchange(world, &out, &counts).map(Answer::Table),
+        Request::Each(out, counts, posted) => {
+            exchange(world, &out, &counts, posted).map(Answer::Table)
+        }
         Request::Same(message, counts) => broadcast(world, message, &counts).map(Answer::Table),
         Request::Joined(message, counts) => {
             let (all, _) = gathered(world, &message, &counts)?;
@@ -218,6 +251,7 @@ fn exchange(
     world: &SimpleCommunicator,
     out: &[Vec<f64>],
     counts: &[usize],
+    posted: Option<Sender<()>>,
 ) -> Result<Table, String> {
     let mut found: Table = counts.iter().map(|&n| vec![0.; n]).collect();
     let mut done = Vec::new();
@@ -232,6 +266,10 @@ fn exchange(
         }
         for (r, row) in out.iter().enumerate().filter(|(_, v)| !v.is_empty()) {
             requests.add(ranks(r).immediate_send(scope, &row[..]));
+        }
+        // Even a disconnected driver cannot leave live requests behind.
+        if let Some(posted) = posted {
+            let _ = posted.send(());
         }
         requests.wait_all(&mut done);
         let mut full = true;
