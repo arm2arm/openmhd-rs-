@@ -1,7 +1,7 @@
 //! A plane wave of cold gas and dark matter that collapses in an expanding box.
 //! See `benchmarks/cosmology/gas-box/shock/PROTOCOL.md`.
 //!
-//! `plane-collapse SIDE FINER RANKS FOLDER [SCATTER [LIGHTEST [HEAVIEST]]]`
+//! `plane-collapse [angled|stacked] SIDE FINER RANKS FOLDER [SCATTER [LIGHTEST [HEAVIEST [SOFT]]]]`
 //!
 //! The box has `SIDE`³ cells and as many particles. All limits of the time step are
 //! divided by `FINER`. `RANKS` threads share the box as processes of a cluster would.
@@ -11,6 +11,9 @@
 //! the spacing away from the lattice, along each axis. The gas is the same.
 //! Cells with less than the part `LIGHTEST` of the mean mass are joined to their neighbours,
 //! and those with more than `HEAVIEST` times that mass are split.
+//! Gravity is softened over `SOFT` times the spacing, 0.04 if it is not given.
+//! The mesh moves with `Motion::Collapsing`, or after the first word with `Motion::Angled` or
+//! `Motion::Stacked`. The last one needs a single rank.
 
 use cosmology::FlatLambdaCdm;
 use galaxy_sim::{
@@ -47,7 +50,7 @@ fn cold(density: f64) -> f64 {
 }
 
 /// x = q - a sin(2 pi q) / (2 pi) at the start.
-fn start(n: usize, scatter: f64) -> Result<(Gas, Vec<Dark>)> {
+fn start(motion: Motion, n: usize, scatter: f64) -> Result<(Gas, Vec<Dark>)> {
     let count = n * n * n;
     let lattice = |i: usize, offset: f64| {
         [i % n, i / n % n, i / (n * n)].map(|k| (k as f64 + offset) / n as f64)
@@ -69,7 +72,7 @@ fn start(n: usize, scatter: f64) -> Result<(Gas, Vec<Dark>)> {
         moved([x + away(), y + away(), z + away()])
     });
     let sites = sites.collect();
-    let mut gas = Gas::new(BOX, GAMMA, Motion::Collapsing, sites, |_| Primitive {
+    let mut gas = Gas::new(BOX, GAMMA, motion, sites, |_| Primitive {
         density: 1.0,
         velocity: [0.0; 3],
         pressure: 1.0,
@@ -110,10 +113,10 @@ fn start(n: usize, scatter: f64) -> Result<(Gas, Vec<Dark>)> {
     Ok((gas, dark.collect()))
 }
 
-fn universe(n: usize, finer: f64, scatter: f64) -> Result<Universe> {
+fn universe(motion: Motion, n: usize, finer: f64, scatter: f64, soft: f64) -> Result<Universe> {
     let accuracy = Accuracy {
         mesh: (2 * n).max(32),
-        softening: 0.04 / n as f64,
+        softening: soft / n as f64,
         opening: 0.3,
         longest: 0.02 / finer,
         fall: 0.01 / finer,
@@ -122,7 +125,7 @@ fn universe(n: usize, finer: f64, scatter: f64) -> Result<Universe> {
         cool: 2e-4,
     };
     let background = FlatLambdaCdm::new(1.0, 1.0, GRAVITY)?;
-    let (gas, dark) = start(n, scatter)?;
+    let (gas, dark) = start(motion, n, scatter)?;
     let Some(peers) = peers::current().filter(|peers| peers.size() > 1) else {
         return Ok(Universe::new(background, accuracy, FIRST, gas, dark)?);
     };
@@ -216,13 +219,14 @@ fn write_dark(path: &Path, mut dark: Vec<Particle>, n: usize) -> Result<()> {
 type Shared = Mutex<(Vec<Cell>, Vec<Particle>)>;
 
 fn run(
-    [n, finer, scatter, lightest, heaviest]: [f64; 5],
+    motion: Motion,
+    [n, finer, scatter, lightest, heaviest, soft]: [f64; 6],
     folder: &Path,
     shared: &Shared,
 ) -> Result<()> {
     let n = n as usize;
     let clock = Instant::now();
-    let mut universe = universe(n, finer, scatter)?;
+    let mut universe = universe(motion, n, finer, scatter, soft)?;
     let mean = PART / (n * n * n) as f64;
     (universe.lightest, universe.heaviest) = (lightest * mean, heaviest * mean);
     let first = peers::current().is_none_or(|peers| peers.rank() == 0);
@@ -291,18 +295,29 @@ fn run(
 }
 
 fn main() -> Result<()> {
-    let args: Vec<_> = std::env::args().skip(1).collect();
+    let mut args: Vec<_> = std::env::args().skip(1).collect();
+    let mut motion = Motion::Collapsing;
+    for (word, other) in [("angled", Motion::Angled), ("stacked", Motion::Stacked)] {
+        if args.first().is_some_and(|first| first == word) {
+            args.remove(0);
+            motion = other;
+        }
+    }
     let [side, finer, ranks, folder, scatter @ ..] = &args[..] else {
-        return Err("expected SIDE FINER RANKS FOLDER [SCATTER [LIGHTEST [HEAVIEST]]]".into());
+        return Err(
+            "expected [angled|stacked] SIDE FINER RANKS FOLDER [SCATTER [LIGHTEST [HEAVIEST [SOFT]]]]"
+                .into(),
+        );
     };
     let side = side.parse::<usize>()? as f64;
     let more = |k: usize| scatter.get(k).map_or(Ok(0.0), |x| x.parse());
-    let case = [side, finer.parse()?, more(0)?, more(1)?, more(2)?];
+    let soft = scatter.get(3).map_or(Ok(0.04), |x| x.parse())?;
+    let case = [side, finer.parse()?, more(0)?, more(1)?, more(2)?, soft];
     let ranks = ranks.parse()?;
     let folder = Path::new(folder);
     fs::create_dir_all(folder)?;
     let shared = Shared::default();
-    let work = |_| run(case, folder, &shared).map_err(|error| error.to_string());
+    let work = |_| run(motion, case, folder, &shared).map_err(|error| error.to_string());
     let done = match ranks {
         1 => vec![work(0)],
         _ => peers::local::run(ranks, work),
