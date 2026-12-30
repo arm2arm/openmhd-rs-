@@ -145,9 +145,7 @@ long-time stability result or new release qualification. The
 [undamped discrepancies](../README.md#six-archive-comparisons-failed)
 and [strong-field limit](../../DAMPING.md) remain.
 
-Next, compare the earliest gas-only steps against conservative
-averages of the exact planar solution on each actual moving cell.
-Resolve the changes in momentum, kinetic and thermal energy from
-each face and the volume correction separately. That would locate
-where a density or pressure error first survives accounting for
-the actual volumes on both sides of the discontinuities.
+The [moving-cell comparison](../planar/README.md) now measures the
+early gas-only error against the conservative planar solution on each
+actual cell. It separates face and volume changes and tests whether
+initial averaging, alignment or the first pressure impulse helps.

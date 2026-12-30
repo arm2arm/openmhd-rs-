@@ -46,7 +46,7 @@ def trajectory(rows):
     fig.subplots_adjust(left=.085,right=.97,top=.72,bottom=.14,wspace=.10,hspace=.35)
     header(fig,"Error against exact averages on the moving cells",
            "Nearest pair of columns   •   128 original labels per run   •   each line follows one tile",
-           "L = ln(K / K₀). The two panels in each row share a scale. Points follow the accepted gas clock through two spacings.",
+           "L = ln(K / K reference). Panels in each row share a scale. Points follow the accepted gas clock through two spacings.",
            [Line2D([],[],color=c,ls=ls,label=t,lw=2.2) for c,ls,t in STYLE.values()])
     for j,mode in enumerate(MODES):
         for i,(metric,text) in enumerate((("mae","mean absolute L error"),("density","density bias (%)"))):

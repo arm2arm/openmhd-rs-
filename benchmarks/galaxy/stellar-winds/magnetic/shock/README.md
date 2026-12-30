@@ -13,6 +13,9 @@ of sharing magnetic heat while the shock forms.
 The [entropy comparison](entropy/README.md) separates advection
 through faces from changes in the gas update and checks a
 zero-field control against its own planar shock solution.
+The [moving-cell comparison](planar/README.md) locates the gas-only
+density shortfall and tests conservative initialization, aligned faces
+and an exact first pressure impulse.
 
 The [heating option](../HEAT.md) conserves energy in this collision.
 **Without damping, downstream pressure and magnetic field fail to converge.**
