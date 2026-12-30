@@ -6,7 +6,7 @@
 //! the momentum of the gas is conserved.
 //!
 //! The force changes the momentum of the gas and the kinetic energy that belongs to it.
-//! Heat stays. Half of the push comes before a step of the gas and half after it, with
+//! Heat stays, except with [`super::heat`]. Half of the push comes before a step of the gas and half after it, with
 //! the field and the mesh of that time. The field moves with the velocity in between,
 //! which makes this a leapfrog for magnetic waves.
 //!
@@ -17,28 +17,30 @@ use super::{Carried, Fits};
 use crate::{
     gas::Gas,
     vector::{Vec3, add, dot, scale, shift, sub},
-    voronoi::WALL,
+    voronoi::{Face, WALL},
 };
 use rayon::prelude::*;
 
 /// The force on every cell and the longest safe step over the Courant number.
 pub(crate) struct Pushes {
     pub forces: Vec<Vec3>,
+    /// The field at every face.
+    pub field: Vec<Vec3>,
     pub courant: f64,
 }
 
 /// Momentum through a face from left to right for each unit of area and time.
-fn stress(b: Vec3, normal: Vec3) -> Vec3 {
+pub(super) fn stress(b: Vec3, normal: Vec3) -> Vec3 {
     shift(scale(0.5 * dot(b, b), normal), -dot(b, normal), b)
 }
 
 /// The force on every cell from the field at each face, seen from the left cell.
-fn forces(gas: &Gas, field: impl Fn(usize) -> Option<Vec3> + Sync) -> Vec<Vec3> {
+fn forces(gas: &Gas, field: &[Vec3]) -> Vec<Vec3> {
     let through: Vec<_> = (0..gas.mesh.faces.len())
         .into_par_iter()
         .map(|index| {
             let face = &gas.mesh.faces[index];
-            field(index).map_or([0.0; 3], |b| scale(face.area, stress(b, face.normal)))
+            scale(face.area, stress(field[index], face.normal))
         })
         .collect();
     (0..gas.len())
@@ -59,18 +61,18 @@ impl Carried {
             let offset = sub(from_site, gas.mesh.shapes[cell].center);
             fits[cell].as_ref().map(|fit| fit.field(offset))
         };
-        let forces = forces(gas, |index| {
-            let face = &gas.mesh.faces[index];
+        let field = |face: &Face| {
             // There is no field at a wall.
             if face.right == WALL {
-                return None;
+                return [0.0; 3];
             }
             let left = at(face.left as usize, face.from_left);
             let right = at(face.right as usize, sub(face.from_left, face.offset));
             let none = [0.0; 3];
-            (left.is_some() || right.is_some())
-                .then(|| scale(0.5, add(left.unwrap_or(none), right.unwrap_or(none))))
-        });
+            scale(0.5, add(left.unwrap_or(none), right.unwrap_or(none)))
+        };
+        let field: Vec<_> = gas.mesh.faces.par_iter().map(field).collect();
+        let forces = forces(gas, &field);
         let courant = (0..gas.len())
             .into_par_iter()
             .filter_map(|cell| {
@@ -80,11 +82,16 @@ impl Carried {
                 Some(gas.thickness(cell) / fast)
             })
             .reduce(|| f64::INFINITY, f64::min);
-        Pushes { forces, courant }
+        Pushes {
+            forces,
+            field,
+            courant,
+        }
     }
 
-    /// Lets the forces act for a time. The heat of the gas stays.
-    pub(crate) fn push(&mut self, gas: &mut Gas, forces: &[Vec3], time: f64) {
+    /// Lets the forces act for a time. The heat of the gas stays. Returns the work on
+    /// every cell.
+    pub(crate) fn push(&mut self, gas: &mut Gas, forces: &[Vec3], time: f64) -> Vec<f64> {
         let work: Vec<f64> = gas
             .cells
             .par_iter_mut()
@@ -99,8 +106,9 @@ impl Carried {
             })
             .collect();
         self.work += work.iter().sum::<f64>();
+        work
     }
 }
 
 #[cfg(test)]
-mod tests;
+pub(super) mod tests;

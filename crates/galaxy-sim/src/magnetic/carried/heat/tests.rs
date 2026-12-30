@@ -1,0 +1,216 @@
+//! The heat of the field against conservation and an exact shock.
+use super::*;
+use crate::{
+    gas::TRACERS,
+    magnetic::carried::{
+        force::tests::{GAMMA, boxed, run, sheet, state, sum, system, turning},
+        tests::lattice,
+    },
+    system::{Finest, System},
+    voronoi::Domain,
+};
+
+fn warmed(mut system: System) -> System {
+    let field = system.carried.take().unwrap();
+    system.carried = Some(field.warming(&system.gas).unwrap());
+    system
+}
+
+fn field(system: &System) -> (&Carried, &Heat) {
+    let field = system.carried.as_ref().unwrap();
+    (field, field.heat.as_ref().unwrap())
+}
+
+/// Energy of the gas, with what it is owed, and of the field.
+fn energy(system: &System) -> f64 {
+    let gas = system.gas.total();
+    gas.energy + gas.tracers[OWED] + field(system).1.energy.iter().sum::<f64>()
+}
+
+/// The sheet of the force tests: the heat over the work of the gas, the mean error of the
+/// entropy, and the change of the total energy.
+fn sheet_heat(n: usize, warm: bool) -> [f64; 3] {
+    let mut system = system(n, true, true, |_| state(1.0, [0.0; 3], 1.0), sheet(0.8));
+    if warm {
+        system = warmed(system);
+    }
+    let before = warm.then(|| energy(&system));
+    run(&mut system, 0.2);
+    let entropy = sum(&system, |i| {
+        let q = system.gas.primitive(i);
+        q.pressure / q.density.powf(GAMMA) - 1.0
+    });
+    let Some(before) = before else {
+        return [0.0, entropy, 0.0];
+    };
+    let (carried, heat) = field(&system);
+    let part = (heat.given - heat.taken) / carried.work;
+    [part, entropy, energy(&system) - before]
+}
+
+#[test]
+fn the_energy_of_gas_and_field_is_conserved() {
+    let [part, entropy, change] = sheet_heat(12, true);
+    let without = sheet_heat(12, false)[1];
+    println!("sheet heat {part:.4} entropy {entropy:.5} change {change:e} without {without:.5}");
+    assert!(change.abs() < 1e-13 && part > 0.0 && part < 0.15);
+    // The fits misplace energy between neighbours, which shows in the entropy.
+    assert!(entropy < 0.01);
+}
+
+/// Splits, mergers and a new order of the cells, and a run that goes on from its files.
+#[test]
+fn heat_survives_splits_and_a_restart_to_the_last_bit() {
+    let mut system = warmed(turning(16, true));
+    system.settings.cell_mass = 1.2 / 4096.0;
+    system.finest = Some(Finest {
+        radius: 0.25,
+        height: 0.25,
+        volume: 0.058_f64.powi(3),
+        growth: 0.3,
+    });
+    let before = energy(&system);
+    let (end, mut saved) = (0.3, None);
+    while system.time < end {
+        if saved.is_none() && system.time > 0.5 * end {
+            let state = system.to_bytes();
+            let field = system.carried.as_ref().unwrap().to_bytes(&state);
+            saved = Some((state, field));
+        }
+        system.step(end).unwrap();
+    }
+    let change = energy(&system) - before;
+    let split = system.ledger.split;
+    println!(
+        "split {split} change {change:e} heat {:e}",
+        field(&system).1.given
+    );
+    assert!(split > 50 && change.abs() < 1e-12 && field(&system).1.given > 0.0);
+    let (state, bytes) = saved.unwrap();
+    assert_eq!(&bytes[..8], b"carryA03");
+    let mut again = System::from_bytes(&state, None).unwrap();
+    again.carried = Some(Carried::from_bytes(&bytes, &state).unwrap());
+    run(&mut again, end);
+    assert!(again.to_bytes() == system.to_bytes() && again.carried == system.carried);
+    // Larger cells from here on.
+    system.finest = None;
+    system.settings.cell_mass = 2.5 / 4096.0;
+    run(&mut system, 0.35);
+    let (merged, change) = (system.ledger.merged, energy(&system) - before);
+    println!("merged {merged} change {change:e}");
+    assert!(merged > 50 && change.abs() < 1e-12);
+    let mut damaged = bytes.clone();
+    damaged[200] ^= 1;
+    assert!(Carried::from_bytes(&damaged, &state).is_err());
+}
+
+/// Gas behind a shock that runs from a wall into gas of density 1, velocity `u`, pressure `p` and
+/// a field `b` along the wall: compression, thermal pressure and speed of the shock.
+fn behind(u: f64, p: f64, b: f64) -> [f64; 3] {
+    let state = |r: f64| {
+        let pressure = p + 0.5 * b * b * (1.0 - r * r) + u * u * r / (r - 1.0);
+        let speed = u / (r - 1.0);
+        let old = 0.5 * u * u + p / (GAMMA - 1.0) + 0.5 * b * b;
+        let new = pressure / (GAMMA - 1.0) + 0.5 * b * b * r * r;
+        let gain = speed * (new - old) - u * (old + p + 0.5 * b * b);
+        (gain, [r, pressure, speed])
+    };
+    let (mut low, mut high) = (1.0 + 1e-6, 4.0);
+    for _ in 0..100 {
+        let r = 0.5 * (low + high);
+        if state(r).0 > 0.0 {
+            low = r;
+        } else {
+            high = r;
+        }
+    }
+    state(low).1
+}
+
+#[test]
+fn the_exact_shock_keeps_mass_and_becomes_that_of_a_gas() {
+    // Without a field a strong shock compresses four times, and u = 3 (r − 1) s / 3.
+    let [r, pressure, speed] = behind(1.0, 1e-9, 0.0);
+    assert!((r - 4.0).abs() < 1e-6 && (pressure - 4.0 / 3.0).abs() < 1e-6);
+    assert!((speed - 1.0 / 3.0).abs() < 1e-6);
+}
+
+/// Two streams meet at x = 3, with the field b = 0.8 along z. Relative errors of density, thermal
+/// pressure and field in the inner 60% of the gas behind the shocks. `n` is the number of cells along x.
+fn shock(n: usize, warm: bool) -> [f64; 3] {
+    let (u, p, b, time, wide) = (1.0, 0.6, 0.8, 0.6, 6.0);
+    let side = 8.0 * wide / n as f64;
+    let block = lattice(8);
+    let sites = (0..n / 8).flat_map(|k| {
+        let place = move |x: &Vec3| [x[0] + k as f64, x[1], x[2]].map(|x| x * side);
+        block.iter().map(place)
+    });
+    let start = |x: Vec3| state(1.0, [if x[0] < 3.0 { u } else { -u }, 0.0, 0.0], p);
+    // The field changes its sign far from there, at 1.5 and 4.5.
+    let potential = |x: Vec3| {
+        let far = (x[0] - 3.0).abs();
+        let size = if far < 1.5 { far } else { 3.0 - far };
+        [0.0, b * size.copysign(x[0] - 3.0), 0.0]
+    };
+    let domain = Domain::cube(1.0, true).with_width([wide, side, side]);
+    let mut system = boxed(domain, sites.collect(), true, start, potential);
+    if warm {
+        system = warmed(system);
+    }
+    run(&mut system, time);
+    let [r, pressure, speed] = behind(u, p, b);
+    let (field, _) = system.carried.as_ref().unwrap().field(&system.gas);
+    let mut sums = [0.0; 4];
+    for (i, b) in field.iter().enumerate() {
+        if (system.gas.center(i)[0] - 3.0).abs() < 0.6 * speed * time {
+            let q = system.gas.primitive(i);
+            let volume = system.gas.mesh.shapes[i].volume;
+            for (sum, x) in sums.iter_mut().zip([q.density, q.pressure, b[2], 1.0]) {
+                *sum += volume * x;
+            }
+        }
+    }
+    let exact = [r, pressure, b * r];
+    std::array::from_fn(|k| sums[k] / sums[3] / exact[k] - 1.0)
+}
+
+#[test]
+fn a_magnetic_shock_heats_the_gas_as_the_exact_one() {
+    let [with, without] = [true, false].map(|warm| shock(96, warm));
+    println!("shock {with:.4?} without heat {without:.4?}");
+    assert!(with.iter().all(|x| x.abs() < 0.05));
+    assert!(with[1].abs() < without[1].abs());
+}
+
+#[test]
+fn a_cell_loses_at_most_half_of_its_heat_at_once() {
+    let cell = Conserved {
+        mass: 2.0,
+        momentum: [2.0, 0.0, 0.0],
+        energy: 5.0,
+        tracers: [0.0; TRACERS],
+    };
+    let after = |heat: f64| {
+        let mut cell = cell;
+        cell.tracers[ENTROPY] = 1.0;
+        warm(&mut cell, heat, [0.5, 0.5]);
+        (cell.thermal(), cell.tracers[OWED], cell.tracers[ENTROPY])
+    };
+    // 4 of heat, 1 of it below the floor.
+    assert_eq!(after(4.0), (8.0, 0.0, 2.0));
+    assert_eq!(after(-1.0), (3.0, 0.0, 0.75));
+    assert_eq!(after(-6.0), (2.5, -4.5, 0.625));
+}
+
+/// For the tables in `benchmarks/galaxy/stellar-winds/magnetic/HEAT.md`.
+#[test]
+#[ignore = "takes minutes: finer meshes, CASE=shock CELLS=192"]
+fn finer_heat() {
+    let n: usize = std::env::var("CELLS").unwrap().parse().unwrap();
+    for warm in [false, true] {
+        match std::env::var("CASE").unwrap().as_str() {
+            "shock" => println!("shock {n} heat {warm} {:.4?}", shock(n, warm)),
+            _ => println!("sheet {n} heat {warm} {:.6?}", sheet_heat(n, warm)),
+        }
+    }
+}

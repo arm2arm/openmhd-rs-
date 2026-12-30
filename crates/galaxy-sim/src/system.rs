@@ -742,6 +742,10 @@ impl System {
             let mut prepared = self.gas.prepare();
             if known.is_none() {
                 known = self.magnetic()?;
+                if let (Some(field), Some((fits, _))) = (&mut self.carried, &known) {
+                    // Cells that split or merged since the gas last moved.
+                    field.settle(&mut self.gas, fits);
+                }
             }
             let pushes = known.as_ref().and_then(|(_, pushes)| pushes.as_ref());
             self.pace = pushes.map_or(prepared.courant, |p| p.courant.min(prepared.courant));
@@ -749,16 +753,25 @@ impl System {
             // Equal steps to the end, up to 10% longer than wanted.
             let count = (left / (1.1 * safe)).ceil().max(1.0);
             let dt = left / count;
-            let mut rest = None;
+            let (mut rest, mut work) = (None, Vec::new());
             if let (Some(field), Some(pushes)) = (&mut self.carried, pushes) {
                 rest = Some((self.gas.cells.clone(), field.work));
-                field.push(&mut self.gas, &pushes.forces, 0.5 * dt);
+                work = field.push(&mut self.gas, &pushes.forces, 0.5 * dt);
                 prepared = self.gas.prepare();
             }
+            let mut change = Vec::new();
             let before = self.carried.as_ref().zip(known.take());
-            let before = before.map(|(field, (fits, _))| field.before_with(&self.gas, fits));
-            let lags = match self.gas.step(&prepared, dt) {
-                Ok(moved) => moved.lags,
+            let before = before.map(|(field, (fits, pushes))| {
+                let before = field.before_with(&self.gas, fits);
+                if let Some(pushes) = pushes {
+                    let (now, turns) = ((&before.fits, &pushes), Some(&before.turns[..]));
+                    let sites = &prepared.velocities;
+                    change = field.exchange(&self.gas, now, turns, (sites, &[]), &work, 0.5 * dt);
+                }
+                before
+            });
+            let moved = match self.gas.step(&prepared, dt) {
+                Ok(moved) => moved,
                 Err(error) => {
                     if let (Some(field), Some((cells, work))) = (&mut self.carried, rest) {
                         self.gas.cells = cells;
@@ -776,7 +789,7 @@ impl System {
             // mass that moved between the cells (Springel 2010 has a similar term).
             let (floor, pull) = (self.gas.floor, &self.pull);
             self.gas.each(|place, name, cell| {
-                cell.tracers[OWED] += dot(lags[place], pull[name]);
+                cell.tracers[OWED] += dot(moved.lags[place], pull[name]);
                 settle(floor, cell);
             });
             if let (Some(field), Some(before)) = (&mut self.carried, &before) {
@@ -785,8 +798,15 @@ impl System {
             }
             if self.carried.as_ref().is_some_and(|field| field.force) {
                 known = self.magnetic()?;
-                if let (Some(field), Some((_, Some(pushes)))) = (&mut self.carried, &known) {
-                    field.push(&mut self.gas, &pushes.forces, 0.5 * dt);
+                if let (Some(field), Some((fits, Some(pushes)))) = (&mut self.carried, &known) {
+                    let work = field.push(&mut self.gas, &pushes.forces, 0.5 * dt);
+                    field.book(&change);
+                    let (now, sites) = ((fits, pushes), &moved.velocities[1]);
+                    let slips = &moved.slips;
+                    let change =
+                        field.exchange(&self.gas, now, None, (sites, slips), &work, 0.5 * dt);
+                    field.book(&change);
+                    field.settle(&mut self.gas, fits);
                 }
             }
             left = if count == 1.0 { 0.0 } else { left - dt };
@@ -1096,12 +1116,17 @@ impl System {
             .as_ref()
             .and_then(|stars| stars.wind.as_ref())
             .map(|wind| wind.credits_j.as_slice());
-        let mut pending = credits.map(|old| {
-            (0..count)
-                .filter(|&i| !gone[i])
-                .map(|i| old[i])
-                .collect::<Vec<_>>()
-        });
+        // So does the energy that the magnetic field should have.
+        let heat = self.carried.as_ref().and_then(|field| field.heat.as_ref());
+        let reserves = credits
+            .into_iter()
+            .chain(heat.map(|heat| heat.energy.as_slice()));
+        let mut reserves: Vec<(&[f64], Vec<f64>)> = reserves
+            .map(|old| {
+                let kept = (0..count).filter(|&i| !gone[i]).map(|i| old[i]);
+                (old, kept.collect())
+            })
+            .collect();
         for (cell, near) in &removed {
             let gains: Vec<f64> = near
                 .iter()
@@ -1109,8 +1134,7 @@ impl System {
                 .collect();
             let all: f64 = gains.iter().sum();
             let mut left = self.gas.cells[*cell];
-            let original = credits.map_or(0.0, |old| old[*cell]);
-            let mut remainder = original;
+            let mut remainders: Vec<f64> = reserves.iter().map(|(old, _)| old[*cell]).collect();
             for (&other, gain) in near.iter().zip(&gains) {
                 let share = if all > 0.0 {
                     gain / all
@@ -1120,15 +1144,15 @@ impl System {
                 let part = part_of(&self.gas.cells[*cell], share);
                 join(&mut cells[place[other]], &part, 1.0);
                 join(&mut left, &part, -1.0);
-                if let Some(reserve) = &mut pending {
-                    let piece = (original * share).min(remainder);
+                for ((old, reserve), remainder) in reserves.iter_mut().zip(&mut remainders) {
+                    let piece = (old[*cell] * share).min(*remainder);
                     reserve[place[other]] += piece;
-                    remainder -= piece;
+                    *remainder -= piece;
                 }
             }
             // Rounding.
             join(&mut cells[place[near[0]]], &left, 1.0);
-            if let Some(reserve) = &mut pending {
+            for ((_, reserve), remainder) in reserves.iter_mut().zip(remainders) {
                 reserve[place[near[0]]] += remainder;
             }
         }
@@ -1145,7 +1169,7 @@ impl System {
                 let part = part_of(&self.gas.cells[giver], share);
                 join(&mut cells[place[giver]], &part, -1.0);
                 join(&mut cells[taker], &part, 1.0);
-                if let (Some(old), Some(reserve)) = (credits, &mut pending) {
+                for (old, reserve) in &mut reserves {
                     let piece = (old[giver] * share).min(reserve[place[giver]]);
                     reserve[place[giver]] -= piece;
                     reserve[taker] += piece;
@@ -1156,7 +1180,7 @@ impl System {
             let part = part_of(&whole, b / (a + b));
             join(&mut cells[first], &part, -1.0);
             cells.push(part);
-            if let Some(reserve) = &mut pending {
+            for (_, reserve) in &mut reserves {
                 let piece = reserve[first] * (b / (a + b));
                 reserve[first] -= piece;
                 reserve.push(piece);
@@ -1199,8 +1223,14 @@ impl System {
         }
         self.ledger.split += added.len() as u64;
         self.ledger.merged += gone.iter().filter(|gone| **gone).count() as u64;
-        if let (Some(wind), Some(pending)) = (self.wind_mut(), pending) {
-            wind.credits_j = pending;
+        let mut reserves: Vec<_> = reserves.into_iter().map(|(_, new)| new).collect();
+        if let Some(heat) = self.carried.as_mut().and_then(|field| field.heat.as_mut())
+            && let Some(energy) = reserves.pop()
+        {
+            heat.energy = energy;
+        }
+        if let (Some(wind), Some(credits)) = (self.wind_mut(), reserves.pop()) {
+            wind.credits_j = credits;
         }
         if let Some(field) = &mut self.carried {
             // The old cell from which each new one takes the potential.
