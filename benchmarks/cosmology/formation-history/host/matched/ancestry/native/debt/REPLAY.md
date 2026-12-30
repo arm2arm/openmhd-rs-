@@ -92,3 +92,10 @@ of 4, 2 and 1 for x, y and z coordinates in the upper half of the box.
 The phase map uses the same fixed neutral mass per particle in both
 codes. The test of later group sampling uses only the exact 007
 dark member list from the [prior join](../evidence/target-7.json).
+
+The first submission of the summary stopped at `created` after a
+client parameter error. All 22 input files on REANA matched their
+staged byte lengths. The same workflow `om26-c3n30aceeac9edebt-balance.1`
+then started with caching off, verified every input hash on the
+worker and returned status zero. Its [receipt](evidence/balance-receipt.json)
+and all ten underlying measurement IDs are retained.

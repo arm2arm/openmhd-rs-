@@ -82,7 +82,9 @@ selections remain empty. There is no measured native host agreement yet.
 ## Physical limits
 
 Both native runs used `gas-collapsing` with C2's nonradiative gas,
-thermal floor and stored energy debt throughout. The relative mass
+entropy safeguard and stored deferred work throughout. The explicit
+thermal floor values were zero. The [energy audit](debt/README.md)
+explains the signed tracer and when to use it. The relative mass
 and volume errors of saved states stay below 4 × 10⁻¹⁶. The maximum
 net momentum divided by the summed momentum magnitudes in the logs
 is 1.951 × 10⁻¹¹. Internal energy stays positive. The signed debt
