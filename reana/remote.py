@@ -130,6 +130,12 @@ def prepare(resume=False):
     if revision != metadata['revision']:
         raise ValueError('Prepared Git revision changed')
     verify_source(metadata)
+    packages = install_rust()
+    write_runtime(metadata, packages, resume)
+
+
+def install_rust():
+    """Fetch and verify the Linux toolchain once, inside the REANA job."""
     RUNTIME.mkdir(exist_ok=True)
     downloads = RUNTIME/'downloads'
     downloads.mkdir(exist_ok=True)
@@ -149,6 +155,10 @@ def prepare(resume=False):
         subprocess.run(['sh', str(directory/'install.sh'), '--prefix='+str(RUNTIME/'rust'), '--disable-ldconfig'], check=True)
         packages[name] = {'url': package['xz_url'], 'sha256': package['xz_hash']}
         shutil.rmtree(directory)
+    return packages
+
+
+def write_runtime(metadata, packages, resume):
     env = environment()
     runtime = {'created_utc': datetime.now(timezone.utc).isoformat(), 'image': IMAGE,
                'platform': platform.platform(), 'machine': platform.machine(),
