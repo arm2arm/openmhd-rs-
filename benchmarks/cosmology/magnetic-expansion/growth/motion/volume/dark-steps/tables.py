@@ -3,6 +3,7 @@ import argparse
 import gzip
 import json
 import lzma
+import math
 from study import HERE, MODES, parse_clocks, specs
 
 METHODS = ("stock",*MODES)
@@ -52,11 +53,27 @@ def changes():
             print(key,info["step"],info["changed"],groups,*counts,sep="\t")
 
 
+def levels():
+    print("case","level","active_intervals","kicks","signed_work","sum_abs_interval_work",
+          "sum_abs_particle_work","kinetic","total_work_error","impulse_error",sep="\t")
+    for key in specs(False):
+        records = [r["levels"] for r,_ in sequence(key)]
+        for i in range(max(map(len,records))):
+            active = [r[i] for r in records if i<len(r) and r[i]["owners"]]
+            if not active:
+                continue
+            values = [math.fsum(r["work"] for r in active),math.fsum(abs(r["work"]) for r in active)]
+            values.extend(math.fsum(r[field] for r in active) for field in ("absolute","kinetic","error","impulse"))
+            print(key,i,len(active),sum(k["kicks"] for k in active),*(f"{v:.10e}" for v in values),sep="\t")
+
+
 if __name__=="__main__":
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("table",choices=["state","work","changes"])
+    cli.add_argument("table",choices=["state","work","changes","levels"])
     args = cli.parse_args()
-    if args.table=="changes":
+    if args.table=="levels":
+        levels()
+    elif args.table=="changes":
         changes()
     else:
         summary = json.loads(gzip.decompress((HERE/"summary.json.gz").read_bytes()))
