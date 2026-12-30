@@ -3,6 +3,9 @@
 //! Positions are unwrapped, with no relative path allowed to span a period.
 use std::io::{self, Write};
 
+#[path = "plane_work/inertia.rs"]
+mod inertia;
+
 const F: f64 = 0.16;
 const GAMMA: f64 = 5. / 3.;
 const COLD: f64 = 1e-6 / (GAMMA * (GAMMA - 1.));
@@ -45,6 +48,7 @@ struct Sheet {
     n: usize,
     mass: Vec<f64>,
     law: Law,
+    inertia: Option<inertia::Inertia>,
 }
 
 fn width(x: &[f64], i: usize, n: usize) -> f64 {
@@ -60,6 +64,7 @@ struct Path {
     velocity: Vec<f64>,
     heat: Vec<f64>,
     gravity: Vec<f64>,
+    gas_rhs: Option<Vec<f64>>,
 }
 
 impl Sheet {
@@ -80,7 +85,15 @@ impl Sheet {
         let heat = (0..n)
             .map(|i| mass[i] * COLD * (n as f64 * width(&x, i, n)).powf(1. - GAMMA))
             .collect();
-        (Self { n, mass, law }, State { x, v, heat })
+        (
+            Self {
+                n,
+                mass,
+                law,
+                inertia: None,
+            },
+            State { x, v, heat },
+        )
     }
 
     fn sum(&self, values: &[f64]) -> f64 {
@@ -88,6 +101,9 @@ impl Sheet {
     }
 
     fn kinetic(&self, s: &State) -> f64 {
+        if self.inertia.is_some() {
+            return inertia::kinetic(self, s);
+        }
         self.mass
             .iter()
             .zip(&s.v)
@@ -210,8 +226,13 @@ impl Sheet {
             velocity[j] += d * pressure / self.mass[j];
             heat.push(s.heat[i] - pressure * dh);
         }
+        let gas_rhs = self
+            .inertia
+            .as_ref()
+            .map(|m| m.apply(&s.v, &mut velocity));
         Path {
             x,
+            gas_rhs,
             velocity,
             heat,
             gravity,
@@ -258,6 +279,10 @@ fn step(sheet: &Sheet, s: &State, d: f64, k: f64, a: f64, b: f64, audit: &mut Au
             .zip(&sheet.mass)
             .map(|((x, y), m)| m * (x - y).abs())
             .fold(0., f64::max);
+        let diff = match &accepted.gas_rhs {
+            Some(rhs) => diff.max(inertia::mismatch(sheet.mass[0], &s.v, &v, rhs)),
+            None => diff,
+        };
         let t = State {
             x: accepted.x,
             v,
@@ -305,19 +330,22 @@ fn step(sheet: &Sheet, s: &State, d: f64, k: f64, a: f64, b: f64, audit: &mut Au
 fn main() -> io::Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
     let [law, n, rate] = args.as_slice() else {
-        panic!("expected local|strain|curvature|compact N RATE")
+        panic!("expected local|strain|curvature|compact|affine N RATE")
     };
     let n: usize = n.parse().unwrap();
     let rate: usize = rate.parse().unwrap();
     let pressure = match law.as_str() {
         "local" => Law::Local,
         "strain" => Law::Strain,
-        "curvature" if n <= 64 => Law::Curvature,
+        "curvature" | "affine" if n <= 64 => Law::Curvature,
         "compact" if n <= 64 => Law::Compact,
         _ => panic!("unregistered law or size"),
     };
     assert!(matches!((n, rate), (32 | 64 | 128, 1) | (64, 2)));
-    let (sheet, mut s) = Sheet::new(n, pressure);
+    let (mut sheet, mut s) = Sheet::new(n, pressure);
+    if law == "affine" {
+        sheet.inertia = Some(inertia::Inertia::new(n));
+    }
     let mut audit = Audit {
         pressure_min: f64::INFINITY,
         width_min: f64::INFINITY,
