@@ -1,0 +1,20 @@
+om26-msl-c84291a0e-watch.1
+7527c32cd5a0db205661223dc651ed57d1a5255bcfb3d43473bcb340ba3a8fe3  execute.sh
+
+running 1 test
+test magnetic::carried::damp::tests::a_careful_run_stops_before_its_force_is_unstable ... ratio 0.01 growth 0.0502
+ratio 0.5 growth 0.0000
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 98 filtered out; finished in 5.34s
+
+--- REANA receipt ---
+Wed Dec 30 09:46:36 AM UTC 2026
+x86_64
+1
+max 100000
+4294967296
+c9b1ca0712deb1f2dd28c3b8427d963761a68572e857938136e4683630e0ec82  solver
+Wed Dec 30 09:46:41 AM UTC 2026
+status 0
+7ab434800f0cde86587964ebf7777daedab14f1981ed592de0dbc256dc1af220  progress
