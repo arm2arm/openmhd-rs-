@@ -719,7 +719,13 @@ kept the same gas trajectory and face fluxes. At N = 16 after one
 crossing the corrected field retained 99.80% of its starting energy,
 versus 52.36% without the induction correction. Removing the correction
 moved both measures farther from the visible fixed-grid curves at the
-common short time at N = 16 and 32. Agreement with Figure 15 remains open.
+common short time at N = 16 and 32. The [two-pass weight sweep](../benchmarks/m2/inclined-tube/weights/README.md)
+found no weight that improved both quantities on either short grid.
+At N = 32 and t = 1/16, λ = 8 retained 98.370% inside the printed
+stroke, while its axial ratio fell 87% below the printed estimate.
+The [increment comparison](../benchmarks/m2/inclined-tube/weights/passes/README.md)
+also found a strong dependence of the second increment's effect on
+the weight. Agreement with Figure 15 remains open.
 
 The [gas-driven blast](../benchmarks/m2/c03/live-blast/RESULTS.md)
 passed all six runs through t = 0.02, including boosts and exact
