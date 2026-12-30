@@ -1,0 +1,1793 @@
+{
+  "cases": {
+    "expanding-axes-guide-2-kick": {
+      "checkpoints": [
+        "25ee80ecc4be3a0f2b120ff72b8fbf37ad8200656873d7584c6c64fbf9c039b7",
+        "d198e347afb9965e8a8b9c0c4f8414d2acc3198f3392791445001afeb97076ca",
+        "548108dccb476a56bc092c99390c82c51d29216acfe5386b3eb2ad372cdeed04"
+      ],
+      "closure": 6.171429114135629e-20,
+      "defect": 7.840584819098274e-11,
+      "displacement": [
+        4.195059028289094e-05,
+        2.587126494263403e-05,
+        1.6781141773114516e-05
+      ],
+      "divergence": [
+        1.593043156916445e-10,
+        6.30643469486016e-11,
+        2.676200383340909e-07
+      ],
+      "dm_work": 3.3804679816141785e-13,
+      "drift_magnetic": 1.6936020999242657e-12,
+      "entropy_change": 3.8718040790253205e-05,
+      "expansion": 1.0294097083066358e-07,
+      "face_estimate": 2.299141392441599e-11,
+      "gas_work": 3.303056552095762e-10,
+      "heat": 0.0010756545462044624,
+      "kinetic": 3.303056552095762e-10,
+      "local_entropy": {
+        "maximum": 6.749314476639512e-05,
+        "minimum": -5.8413733690088065e-06,
+        "negative": 1,
+        "weighted_l1": 3.912171143220519e-05
+      },
+      "magnetic": 7.288204057121662e-08,
+      "magnetic_energy": 0.00014928064288282516,
+      "mass_error": 1.3358958620925271e-18,
+      "max_curl_difference": 5.802914575125315e-07,
+      "max_field_change": 6.9173447548511234e-06,
+      "max_gcl": 1.1241836042317956e-15,
+      "max_incidence": 5.989078802459539e-18,
+      "max_momentum": 4.305169234757223e-20,
+      "max_net": 1.7432264659667629e-19,
+      "max_replay_error": 1.8211208365967457e-19,
+      "pressure_min": 0.0006386243760894119,
+      "rss_kib": 38104,
+      "seconds": 19.072359917,
+      "steps": 2,
+      "transported": 6.204745539377211e-07,
+      "work_error": 1.7595884690498918e-19
+    },
+    "expanding-axes-guide-2-work": {
+      "checkpoints": [
+        "85c37e9755ab02e6c7bcf98e91ec8a7c3ce33ef077840b3daef8c910f6853850",
+        "1f749870a9da8ff17a21b8dc9c535602e550581a4dbaa5f3bedaec94c677ffca",
+        "1dfc0b09a4f5038e6186837d7fa8ec7557ca54b29fe083cccf1746f6c91e0049"
+      ],
+      "closure": 1.486807520227314e-19,
+      "defect": -1.0918581973712583e-13,
+      "displacement": [
+        4.195059028289094e-05,
+        2.587126494263403e-05,
+        1.6781141773114516e-05
+      ],
+      "divergence": [
+        1.593044603411413e-10,
+        6.306454092890883e-11,
+        2.6762047350694046e-07
+      ],
+      "dm_work": 3.380467983015262e-13,
+      "drift_magnetic": 1.6936053525307831e-12,
+      "entropy_change": 3.8786225099562976e-05,
+      "expansion": 1.0294097083048591e-07,
+      "face_estimate": 2.2992869480070306e-11,
+      "gas_work": 2.5179207674484554e-10,
+      "heat": 0.0010756544674875833,
+      "kinetic": 3.303056562496643e-10,
+      "local_entropy": {
+        "maximum": 6.13552004429252e-05,
+        "minimum": 6.938972077819017e-06,
+        "negative": 0,
+        "weighted_l1": 3.8785953671739136e-05
+      },
+      "magnetic": 7.288204057121701e-08,
+      "magnetic_energy": 0.00014928064288282841,
+      "mass_error": 1.1760245971528721e-18,
+      "max_abs": {
+        "binding_error": 3.347545655274404e-20,
+        "extra_evaluations": 82534462,
+        "max_owner_error": 3.3677107676447985e-21,
+        "reciprocity": 2.0328790734103208e-20
+      },
+      "max_curl_difference": 5.802914575125315e-07,
+      "max_field_change": 6.9173547186322655e-06,
+      "max_gcl": 1.1241836042317956e-15,
+      "max_incidence": 5.989078802459539e-18,
+      "max_momentum": 4.305169234757223e-20,
+      "max_net": 1.3243007246251753e-19,
+      "max_replay_error": 1.3467823861343375e-19,
+      "pressure_min": 0.0006386325373868397,
+      "rss_kib": 38264,
+      "seconds": 37.671636455,
+      "steps": 2,
+      "transported": 6.204804044076474e-07,
+      "work": {
+        "abs_excess": 5.18843881685279e-09,
+        "excess": -7.851357950481874e-11,
+        "gas": 2.517920767280177e-10,
+        "geometry": 2.2879920552930693e-10,
+        "point": 4.472324747179728e-13,
+        "transfer": 2.299287119871073e-11
+      },
+      "work_error": 1.8018696076652808e-19
+    },
+    "expanding-axes-guide-4-kick": {
+      "checkpoints": [
+        "804625cd02f54d249413f8095b4cc685ef4e284675330ace1c8568d7ee00e1a1",
+        "1892044dc2c8862696482cd55311c9ebdf961b2a6b9c6f7eecd29e5fcbdc1f34",
+        "4ab5c5c946011c84b2fa32780bc85e3b9c8dba2f3adac082f5b4b0be649c75d6",
+        "1657338501f2fa4205487455f216dbcebc4f9082a17e0ef81c85e8e204c7f00a",
+        "8c2b194eded9caecfaf01eac60294e640cb27ed351f4e0015964c3e058081b6a"
+      ],
+      "closure": 2.132934840304735e-19,
+      "defect": 7.837348610294621e-11,
+      "displacement": [
+        4.1943372655062205e-05,
+        2.5867787226130368e-05,
+        1.677877628150637e-05
+      ],
+      "divergence": [
+        1.5928233255639455e-10,
+        6.305572193931409e-11,
+        2.676175326505155e-07
+      ],
+      "dm_work": 3.380468013556298e-13,
+      "drift_magnetic": 1.693617495595115e-12,
+      "entropy_change": 3.871804820321234e-05,
+      "expansion": 1.029409708116162e-07,
+      "face_estimate": 2.3063066003223993e-11,
+      "gas_work": 3.3030562544822655e-10,
+      "heat": 0.0010756545461709927,
+      "kinetic": 3.3030562544822655e-10,
+      "local_entropy": {
+        "maximum": 6.749322680832393e-05,
+        "minimum": -5.8415018981961e-06,
+        "negative": 1,
+        "weighted_l1": 3.9121727376820065e-05
+      },
+      "magnetic": 7.288204054539752e-08,
+      "magnetic_energy": 0.0001492806428828148,
+      "mass_error": 2.8091527163201506e-18,
+      "max_curl_difference": 2.901991005031708e-07,
+      "max_field_change": 6.917328132635948e-06,
+      "max_gcl": 7.494718752026006e-16,
+      "max_incidence": 6.722900502357382e-18,
+      "max_momentum": 5.622915542218357e-20,
+      "max_net": 2.0577176983206113e-19,
+      "max_replay_error": 1.1335021371198826e-19,
+      "pressure_min": 0.0006386243766093168,
+      "rss_kib": 38288,
+      "seconds": 56.841686248,
+      "steps": 4,
+      "transported": 6.206835556897018e-07,
+      "work_error": 3.7075092637759193e-19
+    },
+    "expanding-axes-guide-4-work": {
+      "checkpoints": [
+        "afa8ac7dd4ac7a0d084f8eff2826c422f5442600f351247715e283c6eb6a081a",
+        "4004829cf8c9bc43da38709fdfe95ae91678ac2aec7ec51c8cacabe029dc2cc1",
+        "3dd4b3b5a4ef5297dd52049e83a74a86f729093bd217ea85ab97f3c4fa19ab31",
+        "e501405c116f30c6100b1a0d63608e92990c4bda1fa27eda1066caafbf87b7fd",
+        "f4598b7fa0df25a3db195c2b7b1532c02d61e7096e8334a8ade5bb21570a0e2f"
+      ],
+      "closure": 1.130259588992457e-19,
+      "defect": -1.0920887238067751e-13,
+      "displacement": [
+        4.194337271568038e-05,
+        2.5867787251609986e-05,
+        1.677877629768787e-05
+      ],
+      "divergence": [
+        1.5928254673821318e-10,
+        6.305600054197454e-11,
+        2.6761818523832933e-07
+      ],
+      "dm_work": 3.380468016008448e-13,
+      "drift_magnetic": 1.6936224287149998e-12,
+      "entropy_change": 3.878613249297391e-05,
+      "expansion": 1.0294097081130525e-07,
+      "face_estimate": 2.306524858892474e-11,
+      "gas_work": 2.518251122630684e-10,
+      "heat": 0.001075654467385618,
+      "kinetic": 3.3030562721444085e-10,
+      "local_entropy": {
+        "maximum": 6.135647062777139e-05,
+        "minimum": 6.936208108321296e-06,
+        "negative": 0,
+        "weighted_l1": 3.87858607743464e-05
+      },
+      "magnetic": 7.288204054539809e-08,
+      "magnetic_energy": 0.00014928064288281969,
+      "mass_error": 2.8602439404447947e-18,
+      "max_abs": {
+        "binding_error": 1.831998261651818e-20,
+        "extra_evaluations": 83841854,
+        "max_owner_error": 3.503062234341622e-21,
+        "reciprocity": 2.0328790734103208e-20
+      },
+      "max_curl_difference": 2.901991005031708e-07,
+      "max_field_change": 6.9173430773711005e-06,
+      "max_gcl": 1.873736868172828e-16,
+      "max_incidence": 6.632691493474799e-18,
+      "max_momentum": 3.9887435519147644e-20,
+      "max_net": 1.8286697698850086e-19,
+      "max_replay_error": 1.2871261203570132e-19,
+      "pressure_min": 0.000638632535926139,
+      "rss_kib": 38184,
+      "seconds": 113.214339013,
+      "steps": 4,
+      "transported": 6.206923288742264e-07,
+      "work": {
+        "abs_excess": 5.187663717462651e-09,
+        "excess": -7.848051495137245e-11,
+        "gas": 2.518251122431979e-10,
+        "geometry": 2.2875986322436692e-10,
+        "point": 4.4725568264537245e-13,
+        "transfer": 2.306524901883098e-11
+      },
+      "work_error": 3.601284323833549e-19
+    },
+    "expanding-offset-guide-2-work": {
+      "checkpoints": [
+        "5607a82fdc744791db50407b1448a2d8aebdc57e778ba0bd191ffda35480eaf4",
+        "8eeb196eb837c5eb09e6fc36f7ec03a20dec724c18ca16f283b0d5d33a238ec9",
+        "9c2ca0463802059f29437d14bac402c5dd5634353bb38c2c51b447cdcf475a22"
+      ],
+      "closure": 1.9869540058013767e-19,
+      "defect": -1.0915988253610716e-13,
+      "displacement": [
+        4.1949489426262865e-05,
+        0.0,
+        0.0
+      ],
+      "divergence": [
+        4.3693301860782186e-21,
+        4.368992400804854e-21,
+        5.306966233673082e-21
+      ],
+      "dm_work": 3.380368285520011e-13,
+      "drift_magnetic": 1.1689009677719187e-12,
+      "entropy_change": 2.8465696168211707e-05,
+      "expansion": 1.0294098358729528e-07,
+      "face_estimate": -2.943190949865133e-11,
+      "gas_work": 1.9959492266835533e-10,
+      "heat": 0.0010756428676308798,
+      "kinetic": 3.301315921576751e-10,
+      "local_entropy": {
+        "maximum": 4.198439895031214e-05,
+        "minimum": -4.061822531653547e-07,
+        "negative": 9,
+        "weighted_l1": 2.8718685022014006e-05
+      },
+      "magnetic": 7.288204047510373e-08,
+      "magnetic_energy": 0.0001492806423580279,
+      "mass_error": 1.818444080134524e-18,
+      "max_abs": {
+        "binding_error": 2.0366724720007007e-20,
+        "extra_evaluations": 79971198,
+        "max_owner_error": 3.3012778246991335e-21,
+        "reciprocity": 2.0328790734103208e-20
+      },
+      "max_curl_difference": 2.183184642824687e-07,
+      "max_field_change": 4.3235610967737315e-06,
+      "max_gcl": 1.8735603255001265e-16,
+      "max_incidence": 6.167670405432188e-18,
+      "max_momentum": 5.917981017069309e-20,
+      "max_net": 2.0389729504538998e-19,
+      "max_replay_error": 9.228026914903754e-20,
+      "pressure_min": 0.0006388550680282826,
+      "rss_kib": 38188,
+      "seconds": 37.636355031,
+      "steps": 2,
+      "transported": 5.2795921872407086e-08,
+      "work": {
+        "abs_excess": 4.470635868818653e-09,
+        "excess": -1.3053666948931973e-10,
+        "gas": 1.9959492267649117e-10,
+        "geometry": 2.2902683268811495e-10,
+        "point": 4.4719677532553865e-13,
+        "transfer": -2.943191001162379e-11
+      },
+      "work_error": 1.6602154338081397e-19
+    },
+    "expanding-offset-guide-4-kick": {
+      "checkpoints": [
+        "d79df4dfa953f3a4df2e5cecd2defb05bcb6373a6ff1487712b88ee795aeaef5",
+        "609e00e711d8a38fe5738cf62a31baabc56e38488f3c81ab9206c82f5e3acc8e",
+        "0451fb6b979555f84e1b29b6017e4a03be0514364a52bdedda3313fbb5650fd8",
+        "daed2ae745b78557d867eeeba47340efbc0d03b3debc320f9bb303c96be3da42",
+        "866f84e80f315e1e0c706b44c8e38d2a3a9f8e0e1c483e0c41b343f3ec3c2cf1"
+      ],
+      "closure": 2.1268467909963448e-19,
+      "defect": 1.3039427210567324e-10,
+      "displacement": [
+        4.1941722174199114e-05,
+        0.0,
+        0.0
+      ],
+      "divergence": [
+        3.669921290777806e-21,
+        2.50312922145445e-21,
+        3.62911822305394e-21
+      ],
+      "dm_work": 3.380368328283209e-13,
+      "drift_magnetic": 1.1689097227044615e-12,
+      "entropy_change": 2.8446724345987384e-05,
+      "expansion": 1.0294098357069378e-07,
+      "face_estimate": -2.935632128543975e-11,
+      "gas_work": 3.301315749091628e-10,
+      "heat": 0.0010756429982354244,
+      "kinetic": 3.301315749091628e-10,
+      "local_entropy": {
+        "maximum": 4.4557310498127833e-05,
+        "minimum": -7.198038570521703e-06,
+        "negative": 9,
+        "weighted_l1": 3.292808049865198e-05
+      },
+      "magnetic": 7.288204045728804e-08,
+      "magnetic_energy": 0.00014928064235801886,
+      "mass_error": 3.3675379902943515e-18,
+      "max_curl_difference": 1.0920448742512967e-07,
+      "max_field_change": 4.323544384191025e-06,
+      "max_gcl": 1.873588015756507e-16,
+      "max_incidence": 6.168093921905815e-18,
+      "max_momentum": 1.227141050882484e-19,
+      "max_net": 2.625665916988889e-19,
+      "max_replay_error": 8.253939024299131e-20,
+      "pressure_min": 0.0006388507295989145,
+      "rss_kib": 37988,
+      "seconds": 56.55299874,
+      "steps": 4,
+      "transported": 5.2660577809826044e-08,
+      "work_error": 3.544033507792462e-19
+    },
+    "expanding-offset-guide-4-work": {
+      "checkpoints": [
+        "535381dc24fa535778998b473b35ac760b8c070b221427a62b83763101a3925a",
+        "fc704d7275261e3f8b6f9b16485df2765e38655ac3ac451d69f01cc38ff9b497",
+        "42daf8f8e956e43d226000e49cd22e436a8fdb6204addfeb9d37620279560ed3",
+        "18e22bf4fb0d0dbedff6c53056245f513bf4da792c579892fc2f579a2e39fba6",
+        "ad04b242de7ca0003fe00076120df8b8726ebfe07062854ee206bb83f3c39f6e"
+      ],
+      "closure": 9.77264262894649e-20,
+      "defect": -1.0917499833205056e-13,
+      "displacement": [
+        4.194172219917913e-05,
+        0.0,
+        0.0
+      ],
+      "divergence": [
+        3.953947150306554e-21,
+        3.9536881195306005e-21,
+        5.230527755579825e-21
+      ],
+      "dm_work": 3.3803683318685767e-13,
+      "drift_magnetic": 1.1689164176528766e-12,
+      "entropy_change": 2.8465687676892948e-05,
+      "expansion": 1.0294098357023681e-07,
+      "face_estimate": -2.9353114081668455e-11,
+      "gas_work": 1.9963133448701103e-10,
+      "heat": 0.001075642867632295,
+      "kinetic": 3.3013157610845424e-10,
+      "local_entropy": {
+        "maximum": 4.1985102678054886e-05,
+        "minimum": -4.078892708037074e-07,
+        "negative": 9,
+        "weighted_l1": 2.8719738948239496e-05
+      },
+      "magnetic": 7.288204045728883e-08,
+      "magnetic_energy": 0.00014928064235802558,
+      "mass_error": 2.908432381004837e-18,
+      "max_abs": {
+        "binding_error": 1.5921404409358752e-20,
+        "extra_evaluations": 79965566,
+        "max_owner_error": 3.354776377050854e-21,
+        "reciprocity": 2.0328790734103208e-20
+      },
+      "max_curl_difference": 1.0920448742512967e-07,
+      "max_field_change": 4.3235567924668206e-06,
+      "max_gcl": 1.873588015756507e-16,
+      "max_incidence": 6.168093921905815e-18,
+      "max_momentum": 1.786362707388239e-19,
+      "max_net": 3.1778902769929163e-19,
+      "max_replay_error": 1.9943324568969042e-19,
+      "pressure_min": 0.0006388550664075258,
+      "rss_kib": 37948,
+      "seconds": 112.830539821,
+      "steps": 4,
+      "transported": 5.265444797140491e-08,
+      "work": {
+        "abs_excess": 4.4698690748031365e-09,
+        "excess": -1.3050024162144318e-10,
+        "gas": 1.9963133444126037e-10,
+        "geometry": 2.289844486507908e-10,
+        "point": 4.4721240955655796e-13,
+        "transfer": -2.935311420953044e-11
+      },
+      "work_error": 4.022427019287852e-19
+    },
+    "expanding-offset-zero-2-work": {
+      "checkpoints": [
+        "acff6d6a8024c2f1ec876828938fb540655e18f081cc21116e2609e088178eaa",
+        "2e4eb9b9ca40eb1aea08b881ba56c75f06e653fb0c9c7938c3af0f4a95d2a436",
+        "1278f4dd85aa59e34294585dc29f448b1f721a242816c4c43f13226892917e4f"
+      ],
+      "closure": 2.260233542179642e-19,
+      "defect": -1.0915977726369989e-13,
+      "displacement": [
+        4.1950570561888334e-05,
+        0.0,
+        0.0
+      ],
+      "divergence": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dm_work": 3.3803617083511917e-13,
+      "drift_magnetic": 0.0,
+      "entropy_change": 2.636595181826351e-05,
+      "expansion": 1.0294098443381505e-07,
+      "face_estimate": -3.2887420551591354e-11,
+      "gas_work": 1.9614625996691596e-10,
+      "heat": 0.0010756403723300707,
+      "kinetic": 3.301471753521956e-10,
+      "local_entropy": {
+        "maximum": 3.586814198985877e-05,
+        "minimum": 6.3770898082182725e-06,
+        "negative": 0,
+        "weighted_l1": 2.6366041469747766e-05
+      },
+      "magnetic": 0.0,
+      "magnetic_energy": 0.0,
+      "mass_error": 1.216503507608767e-18,
+      "max_abs": {
+        "binding_error": 3.1288391013153837e-20,
+        "extra_evaluations": 79983550,
+        "max_owner_error": 3.0366036908207802e-21,
+        "reciprocity": 2.0328790734103208e-20
+      },
+      "max_curl_difference": 0.0,
+      "max_field_change": 0.0,
+      "max_gcl": 3.746891944905832e-16,
+      "max_incidence": 6.167670405432188e-18,
+      "max_momentum": 4.0657581468206416e-20,
+      "max_net": 5.612829069316921e-19,
+      "max_replay_error": 5.421010867476232e-20,
+      "pressure_min": 0.0006388605083091902,
+      "rss_kib": 37932,
+      "seconds": 37.719063675,
+      "steps": 2,
+      "transported": 5.899461889172567e-08,
+      "work": {
+        "abs_excess": 4.470759109325037e-09,
+        "excess": -1.340009153852796e-10,
+        "gas": 1.9614626000867296e-10,
+        "geometry": 2.2903368113640082e-10,
+        "point": 4.4719617966578915e-13,
+        "transfer": -3.288742112772789e-11
+      },
+      "work_error": 1.5398633978567638e-19
+    },
+    "expanding-offset-zero-4-kick": {
+      "checkpoints": [
+        "af6ab600539d4b10d22775f15f60d56973f2a762b9e0829f0d564978f298454f",
+        "c726c532e69898fb5fe2a7765bf5795bfa77f1b0e7d6eec7388e5c7a83533f13",
+        "acf4b76bf7f4c97c1be1dd554bc2f3875b37b7f0446f9d427847bf68389852b7",
+        "d904d0b3ce8d255fb69afd05007d3eb4465cdfbfbba1442aa0be0644c4be520b",
+        "276883bcef18507dbab46cc4e0dd09865c58eb7c963b46fa2fef6152d61ceefc"
+      ],
+      "closure": 1.9298563130562554e-19,
+      "defect": 1.3386038671669745e-10,
+      "displacement": [
+        4.194334379659104e-05,
+        0.0,
+        0.0
+      ],
+      "divergence": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dm_work": 3.380361743452775e-13,
+      "drift_magnetic": 0.0,
+      "entropy_change": 2.6350266704833203e-05,
+      "expansion": 1.0294098441878608e-07,
+      "face_estimate": -3.2816653713241675e-11,
+      "gas_work": 3.301471542438601e-10,
+      "heat": 0.0010756405064064522,
+      "kinetic": 3.301471542438601e-10,
+      "local_entropy": {
+        "maximum": 3.844512880935014e-05,
+        "minimum": -4.0960328018257997e-07,
+        "negative": 9,
+        "weighted_l1": 2.6605389230694903e-05
+      },
+      "magnetic": 0.0,
+      "magnetic_energy": 0.0,
+      "mass_error": 3.3960249532173355e-18,
+      "max_curl_difference": 0.0,
+      "max_field_change": 0.0,
+      "max_gcl": 1.8734727666929823e-16,
+      "max_incidence": 6.1678821636690015e-18,
+      "max_momentum": 1.4794828372646843e-19,
+      "max_net": 1.5547875828715258e-19,
+      "max_replay_error": 6.098637225279672e-20,
+      "pressure_min": 0.0006388561729688395,
+      "rss_kib": 38108,
+      "seconds": 56.432097234,
+      "steps": 4,
+      "transported": 5.886794948331058e-08,
+      "work_error": 3.02144970551261e-19
+    },
+    "expanding-offset-zero-4-work": {
+      "checkpoints": [
+        "fd458b78bd816aadecd3f1894db9559ed7655ed5b2142c91da89c57babf45590",
+        "0000479af5e5de28df31ec756d60fba997b54be4a94c29b5dd4909eaf0b3981c",
+        "71026b548896363f83bbb87c2fb62c40984591bc40a5bc059576565aa931860a",
+        "3826907379ed577f3ea019206a646d8aed142c3f17d137b491c5f6ffb0598e40",
+        "8ce67fab467dd7aa73d29ae3d4e32aade48bdd3d045777966eac1205d8bdfabd"
+      ],
+      "closure": 7.232390354841749e-20,
+      "defect": -1.091749306275113e-13,
+      "displacement": [
+        4.194334382190412e-05,
+        0.0,
+        0.0
+      ],
+      "divergence": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dm_work": 3.380361747028664e-13,
+      "drift_magnetic": 0.0,
+      "entropy_change": 2.636594193472508e-05,
+      "expansion": 1.0294098441833077e-07,
+      "face_estimate": -3.2813458019519123e-11,
+      "gas_work": 1.9618078786232422e-10,
+      "heat": 0.0010756403723364415,
+      "kinetic": 3.301471555335966e-10,
+      "local_entropy": {
+        "maximum": 3.5868791617765794e-05,
+        "minimum": 6.375510460898681e-06,
+        "negative": 0,
+        "weighted_l1": 2.636603139161768e-05
+      },
+      "magnetic": 0.0,
+      "magnetic_energy": 0.0,
+      "mass_error": 3.023166881459311e-18,
+      "max_abs": {
+        "binding_error": 2.0357858377816204e-20,
+        "extra_evaluations": 79894654,
+        "max_owner_error": 3.440775695775093e-21,
+        "reciprocity": 3.3881317890172014e-20
+      },
+      "max_curl_difference": 0.0,
+      "max_field_change": 0.0,
+      "max_gcl": 1.8734727666929823e-16,
+      "max_incidence": 6.1678821636690015e-18,
+      "max_momentum": 7.279478911695496e-20,
+      "max_net": 2.3327071718727573e-19,
+      "max_replay_error": 1.0842021726117222e-19,
+      "pressure_min": 0.0006388605065939772,
+      "rss_kib": 38452,
+      "seconds": 112.319364874,
+      "steps": 4,
+      "transported": 5.886180061818828e-08,
+      "work": {
+        "abs_excess": 4.470045666841957e-09,
+        "excess": -1.339663676712724e-10,
+        "gas": 1.9618078781674468e-10,
+        "geometry": 2.2899424597993455e-10,
+        "point": 4.472112706632117e-13,
+        "transfer": -3.281345816318987e-11
+      },
+      "work_error": 3.9688050386183098e-19
+    },
+    "expanding-uniform-guide-2-work": {
+      "checkpoints": [
+        "8b10908d622dc3795a987b71b99bbda758b5c0ef95f5e3e75af44b3f1d0811ea",
+        "2ff9130cbf26c9107590f0e5f6c6341e5107524f363304b1e8c29c8ac0b794cc",
+        "f8265794ea9933f80b6a6c5e225b94216958f67154a0f6a8e26fd295a494681d"
+      ],
+      "closure": -6.273337765602162e-21,
+      "defect": 2.58616364153479e-19,
+      "displacement": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "divergence": [
+        4.14930284731596e-21,
+        3.208722896646574e-21,
+        4.284184422104098e-21
+      ],
+      "dm_work": 1.1806697635018488e-40,
+      "drift_magnetic": 0.0,
+      "entropy_change": 0.0,
+      "expansion": 1.0379247435740524e-07,
+      "face_estimate": 2.5842469059126856e-41,
+      "gas_work": 0.0,
+      "heat": 0.0010742958658702933,
+      "kinetic": 1.0671878280401824e-39,
+      "local_entropy": {
+        "maximum": 0.0,
+        "minimum": 0.0,
+        "negative": 0,
+        "weighted_l1": 0.0
+      },
+      "magnetic": 7.288204026093315e-08,
+      "magnetic_energy": 0.00014928064118891287,
+      "mass_error": 1.239536080183243e-23,
+      "max_abs": {
+        "binding_error": 1.989010759832683e-41,
+        "extra_evaluations": 78327550,
+        "max_owner_error": 4.0624570524231823e-41,
+        "reciprocity": 0.0
+      },
+      "max_curl_difference": 1.352759213468127e-21,
+      "max_field_change": 2.6995360383131825e-21,
+      "max_gcl": 9.050388146370036e-37,
+      "max_incidence": 0.0,
+      "max_momentum": 1.618996567200067e-23,
+      "max_net": 6.629790942686203e-20,
+      "max_replay_error": 1.748262768243075e-19,
+      "pressure_min": 0.0007161972439135288,
+      "rss_kib": 38020,
+      "seconds": 37.54803412,
+      "steps": 2,
+      "transported": 9.11470312392007e-24,
+      "work": {
+        "abs_excess": 1.0741381073810765e-39,
+        "excess": -1.0671878280401824e-39,
+        "gas": 2.6500200878582796e-41,
+        "geometry": 0.0,
+        "point": 0.0,
+        "transfer": 2.6500200878582796e-41
+      },
+      "work_error": 4.438389474633988e-40
+    },
+    "expanding-uniform-zero-2-work": {
+      "checkpoints": [
+        "d13797348dc17bca219d535d3a2514e6bad5bb5cd957ffb64ac2eb10a722bc50",
+        "1d11e0937aea9a3cf3d62a328c6f199a1af884302b6fec72c55efd991c2ce5bd",
+        "8011dafc1c7a7d342ceed7ea0f37dbed3e9178b4a139b6af265dee99c5d799c9"
+      ],
+      "closure": -6.273337765602162e-21,
+      "defect": 1.1806697635018488e-40,
+      "displacement": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "divergence": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dm_work": 1.1806697635018488e-40,
+      "drift_magnetic": 0.0,
+      "entropy_change": 0.0,
+      "expansion": 1.0379247435740524e-07,
+      "face_estimate": 2.417968641000887e-41,
+      "gas_work": 0.0,
+      "heat": 0.0010742958658702933,
+      "kinetic": 1.0613486325932216e-39,
+      "local_entropy": {
+        "maximum": 0.0,
+        "minimum": 0.0,
+        "negative": 0,
+        "weighted_l1": 0.0
+      },
+      "magnetic": 0.0,
+      "magnetic_energy": 0.0,
+      "mass_error": 1.2636492953702087e-23,
+      "max_abs": {
+        "binding_error": 1.8744654572138975e-41,
+        "extra_evaluations": 78327550,
+        "max_owner_error": 3.9635817871920674e-41,
+        "reciprocity": 0.0
+      },
+      "max_curl_difference": 0.0,
+      "max_field_change": 0.0,
+      "max_gcl": 9.602089889539168e-37,
+      "max_incidence": 0.0,
+      "max_momentum": 1.6189965672000635e-23,
+      "max_net": 6.629790942686203e-20,
+      "max_replay_error": 1.0195788231247695e-56,
+      "pressure_min": 0.0007161972439135289,
+      "rss_kib": 38060,
+      "seconds": 37.951327954,
+      "steps": 2,
+      "transported": 9.51493165986737e-24,
+      "work": {
+        "abs_excess": 1.0682038294155954e-39,
+        "excess": -1.0613486325932216e-39,
+        "gas": 2.4993254174273646e-41,
+        "geometry": 0.0,
+        "point": 0.0,
+        "transfer": 2.4993254174273646e-41
+      },
+      "work_error": 4.406011717586321e-40
+    },
+    "static-offset-guide-2-work": {
+      "checkpoints": [
+        "0eb4b52e292e5a4abd99252176171653e23ccd0fa3f22f4578683e7c5444725e",
+        "257fa1b9845ff0d8e504ab37ca6b0578ea5576646e57e5b0b4f52e758e4999a8",
+        "07d649c76a73c5706916b08beba77a7178df55d43442adcd6b7a89841f70fc20"
+      ],
+      "closure": -2.623674731350421e-19,
+      "defect": -1.7458258775364545e-12,
+      "displacement": [
+        4.194777435839736e-05,
+        0.0,
+        0.0
+      ],
+      "divergence": [
+        4.7064417491149306e-21,
+        3.238146243388312e-21,
+        5.2754906083439965e-21
+      ],
+      "dm_work": 5.405941581959161e-12,
+      "drift_magnetic": 5.15337143618122e-12,
+      "entropy_change": 3.3852621543206673e-05,
+      "expansion": 0.0,
+      "face_estimate": -1.296578193083385e-10,
+      "gas_work": 7.862048662584677e-10,
+      "heat": 0.0010756488096769605,
+      "kinetic": 1.3200569039998272e-09,
+      "local_entropy": {
+        "maximum": 5.244795300640703e-05,
+        "minimum": -3.150143506047698e-06,
+        "negative": 9,
+        "weighted_l1": 3.581393961481716e-05
+      },
+      "magnetic": 0.0,
+      "magnetic_energy": 0.000596831041747979,
+      "mass_error": 1.5866345716823574e-18,
+      "max_abs": {
+        "binding_error": 1.0186129537646435e-19,
+        "extra_evaluations": 79933054,
+        "max_owner_error": 6.679380048789129e-21,
+        "reciprocity": 4.0657581468206416e-20
+      },
+      "max_curl_difference": 4.722870163495485e-07,
+      "max_field_change": 4.539779202748784e-06,
+      "max_gcl": 1.8734441793310125e-16,
+      "max_incidence": 6.167670405432188e-18,
+      "max_momentum": 4.0657581468206416e-20,
+      "max_net": 3.1431859357533747e-19,
+      "max_replay_error": 7.453889956032682e-20,
+      "pressure_min": 0.0006388542817415732,
+      "rss_kib": 38396,
+      "seconds": 37.478784094,
+      "steps": 2,
+      "transported": 5.815982717311693e-08,
+      "work": {
+        "abs_excess": 1.7877268643485862e-08,
+        "excess": -5.338520377413596e-10,
+        "gas": 7.862048662972393e-10,
+        "geometry": 9.158626855923965e-10,
+        "point": 7.1517675035413526e-12,
+        "transfer": -1.296578192951572e-10
+      },
+      "work_error": 2.8265284005409027e-19
+    },
+    "static-offset-guide-4-kick": {
+      "checkpoints": [
+        "2ffffcc2a4bf2dc47aa774ab165988be3e3cd56cc10c2c4a62fa1da116bc389f",
+        "04c4311571029aa187cbdfde29deea1b06d731490bde9818106245fd23dd6684",
+        "190b702ac66c1f802ee0fa61c873ba4ebb0644e636a1b85570e4d0f3a0717cdb",
+        "73b5531e6d8ffd3f9350f5dc0fc424308132dcaf6049adc57bf25c6e1fbc44e2",
+        "b88b9a6e32e3bd357466fd5c918fe4e0eea4afbe221c80e08127e3b390fe334c"
+      ],
+      "closure": -7.269614774876342e-20,
+      "defect": 5.31975570871983e-10,
+      "displacement": [
+        4.19386345741346e-05,
+        0.0,
+        0.0
+      ],
+      "divergence": [
+        4.360050854431837e-21,
+        4.015736563585007e-21,
+        6.569734644315748e-21
+      ],
+      "dm_work": 5.405941500707967e-12,
+      "drift_magnetic": 5.153283615805249e-12,
+      "entropy_change": 3.378762066608143e-05,
+      "expansion": 0.0,
+      "face_estimate": -1.2932796705982416e-10,
+      "gas_work": 1.3200568525236324e-09,
+      "heat": 0.0010756493437669543,
+      "kinetic": 1.3200568525236324e-09,
+      "local_entropy": {
+        "maximum": 6.274912091264184e-05,
+        "minimum": -3.028978384556069e-05,
+        "negative": 9,
+        "weighted_l1": 5.2645121859450355e-05
+      },
+      "magnetic": 0.0,
+      "magnetic_energy": 0.0005968310417478911,
+      "mass_error": 3.1146953468164926e-18,
+      "max_curl_difference": 2.3625966102253093e-07,
+      "max_field_change": 4.539740617676147e-06,
+      "max_gcl": 1.873618359810296e-16,
+      "max_incidence": 6.1678821636690015e-18,
+      "max_momentum": 1.278192589956733e-19,
+      "max_net": 1.5738508843495437e-19,
+      "max_replay_error": 1.3552527196458484e-19,
+      "pressure_min": 0.0006388369465376822,
+      "rss_kib": 38284,
+      "seconds": 57.00832428,
+      "steps": 4,
+      "transported": 5.801267063560659e-08,
+      "work_error": 5.4781710618690675e-19
+    },
+    "static-offset-guide-4-work": {
+      "checkpoints": [
+        "6adec0e47cca021735e47eb5f86f598b239f6a6a7a5541cedbef7643722552ea",
+        "13f0d20a2271f2e3cb4fec9694ec95340d96c57383af39f9951c903e1ef3f4b1",
+        "70df4a16c1e67a0640fa21509ce419aadb81377201b9e86c035f8f58a85506ee",
+        "1f45f618841191f0defd08bb89023df3bf2139ee1c8fff2d6634145b808dbcd2",
+        "0fdecfe300c7c2e6c6cdc34de8dbb4de40f2c20936ceb42e0796fb0f334d9d84"
+      ],
+      "closure": -9.666853983419201e-20,
+      "defect": -1.7459912756464746e-12,
+      "displacement": [
+        4.193863466550596e-05,
+        0.0,
+        0.0
+      ],
+      "divergence": [
+        5.524316709500516e-21,
+        3.439783073181193e-21,
+        5.163125078048912e-21
+      ],
+      "dm_work": 5.40594152468045e-12,
+      "drift_magnetic": 5.153379676117731e-12,
+      "entropy_change": 3.3852491019392694e-05,
+      "expansion": 0.0,
+      "face_estimate": -1.2927422716427947e-10,
+      "gas_work": 7.863890215753316e-10,
+      "heat": 0.0010756488097156478,
+      "kinetic": 1.3200568712871511e-09,
+      "local_entropy": {
+        "maximum": 5.2451077613646646e-05,
+        "minimum": -3.1580706467693176e-06,
+        "negative": 9,
+        "weighted_l1": 3.581874376380582e-05
+      },
+      "magnetic": 0.0,
+      "magnetic_energy": 0.0005968310417479873,
+      "mass_error": 2.3788555330191736e-18,
+      "max_abs": {
+        "binding_error": 4.295866868535823e-20,
+        "extra_evaluations": 79915198,
+        "max_owner_error": 6.329120758161207e-21,
+        "reciprocity": 2.0328790734103208e-20
+      },
+      "max_curl_difference": 2.3625966102253093e-07,
+      "max_field_change": 4.5397829603749384e-06,
+      "max_gcl": 3.7471492083057555e-16,
+      "max_incidence": 6.167988042787408e-18,
+      "max_momentum": 2.516018739014758e-19,
+      "max_net": 1.5199343880895657e-19,
+      "max_replay_error": 1.1519648123048163e-19,
+      "pressure_min": 0.0006388542749838522,
+      "rss_kib": 38040,
+      "seconds": 112.896267849,
+      "steps": 4,
+      "transported": 5.798738067041455e-08,
+      "work": {
+        "abs_excess": 1.787366070764659e-08,
+        "excess": -5.336678497118196e-10,
+        "gas": 7.863890217461497e-10,
+        "geometry": 9.15663248907145e-10,
+        "point": 7.151933508446487e-12,
+        "transfer": -1.2927422716099525e-10
+      },
+      "work_error": 5.495051701112443e-19
+    },
+    "static-offset-zero-2-work": {
+      "checkpoints": [
+        "4cb21d88bdec28a8ad1215246fb18e1b3190a698b4d2f3b4a25b807e64b5001f",
+        "d6d94ecb6d48f3bd255eff860e057c9982217688ce4ab9c5afe279c5c818832b",
+        "c20c1da95be022b0e613ebd0abcb193cdf322279d8a63d40f487b2b1dca720c9"
+      ],
+      "closure": 1.9476070920137606e-20,
+      "defect": -1.7458261593799986e-12,
+      "displacement": [
+        4.195160103026563e-05,
+        0.0,
+        0.0
+      ],
+      "divergence": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dm_work": 5.405940107493259e-12,
+      "drift_magnetic": 0.0,
+      "entropy_change": 2.6414147967890322e-05,
+      "expansion": 0.0,
+      "face_estimate": -1.3147470854038325e-10,
+      "gas_work": 7.844719619314348e-10,
+      "heat": 0.0010756399716859392,
+      "kinetic": 1.3202967943912124e-09,
+      "local_entropy": {
+        "maximum": 2.814139884765865e-05,
+        "minimum": 2.440074456000474e-05,
+        "negative": 0,
+        "weighted_l1": 2.6414146548625565e-05
+      },
+      "magnetic": 0.0,
+      "magnetic_energy": 0.0,
+      "mass_error": 1.738491076871833e-18,
+      "max_abs": {
+        "binding_error": 7.336290702126945e-20,
+        "extra_evaluations": 79904830,
+        "max_owner_error": 3.275480129345136e-21,
+        "reciprocity": 6.776263578034403e-21
+      },
+      "max_curl_difference": 0.0,
+      "max_field_change": 0.0,
+      "max_gcl": 3.747063469213907e-16,
+      "max_incidence": 6.167670405432188e-18,
+      "max_momentum": 4.0657581468206416e-20,
+      "max_net": 1.7528081702437587e-19,
+      "max_replay_error": 1.2874900798265365e-19,
+      "pressure_min": 0.0006388735052190697,
+      "rss_kib": 38204,
+      "seconds": 37.669505401,
+      "steps": 2,
+      "transported": 5.897446995992416e-08,
+      "work": {
+        "abs_excess": 1.7879019581185595e-08,
+        "excess": -5.358248324597776e-10,
+        "gas": 7.844719619167807e-10,
+        "geometry": 9.159466704437967e-10,
+        "point": 7.1517658196398534e-12,
+        "transfer": -1.3147470852701602e-10
+      },
+      "work_error": 1.9429876504013778e-19
+    },
+    "static-offset-zero-4-kick": {
+      "checkpoints": [
+        "bdaf5581d1e81bb3471e1f16cb7d3d382f47a2463f22e0280e85e51808df5ef3",
+        "bf1ddccce20d757eb6781dc48febdb9d09b82b00a3fe6c091ed4d57ab25bfabb",
+        "b3beefb3edf32d37262337a3e14c139d7402bfc684f49ec75a744ca800e8fce6",
+        "c68ffa4d9e2c9fc96e907355383f919d99951e112c10bee173d0d5f9dd36e5ce",
+        "0e50d5b9e6070da44ca1b4c6060bbb56f6964af78ef07bf769aa1b12c51ae5f7"
+      ],
+      "closure": 1.48673410794795e-19,
+      "defect": 5.339789524860382e-10,
+      "displacement": [
+        4.1944374162383724e-05,
+        0.0,
+        0.0
+      ],
+      "divergence": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dm_work": 5.405939978295901e-12,
+      "drift_magnetic": 0.0,
+      "entropy_change": 2.6351395872370453e-05,
+      "expansion": 0.0,
+      "face_estimate": -1.3121723496136265e-10,
+      "gas_work": 1.3202966916170422e-09,
+      "heat": 0.0010756405077933838,
+      "kinetic": 1.3202966916170422e-09,
+      "local_entropy": {
+        "maximum": 3.8446870131103594e-05,
+        "minimum": -4.0949671209489225e-07,
+        "negative": 9,
+        "weighted_l1": 2.6606452041371494e-05
+      },
+      "magnetic": 0.0,
+      "magnetic_energy": 0.0,
+      "mass_error": 3.022723926241289e-18,
+      "max_curl_difference": 0.0,
+      "max_field_change": 0.0,
+      "max_gcl": 1.873618367877266e-16,
+      "max_incidence": 6.167670405432188e-18,
+      "max_momentum": 5.472958579146586e-20,
+      "max_net": 3.795369859547348e-19,
+      "max_replay_error": 8.131516334030962e-20,
+      "pressure_min": 0.0006388561688965274,
+      "rss_kib": 38360,
+      "seconds": 56.803449395,
+      "steps": 4,
+      "transported": 5.886009670591774e-08,
+      "work_error": 2.8071600277534157e-19
+    },
+    "static-offset-zero-4-work": {
+      "checkpoints": [
+        "cf654c28d69dccce0e052a701d13c4ce754c37bc9ed8faac0fa4d077e3936673",
+        "f54dff3dcc3de49a69fbcbfe8ae659ddb1d8d4c49dad83c23902f3a23aba6619",
+        "3390eeff820ff205bd765d59f71ed9569ecd4b821dd54f1b4a81380540f857e5",
+        "38101eb2cdced8f12f9458e37450b07bee757cf01c3ba36d9be139e6eb558b45",
+        "fb1e45f908173b292871509bda7ba39971b452464e1d2520fb7501d6e8fae252"
+      ],
+      "closure": 2.3422296298565506e-19,
+      "defect": -1.7459920402188464e-12,
+      "displacement": [
+        4.194437426341402e-05,
+        0.0,
+        0.0
+      ],
+      "divergence": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dm_work": 5.4059400011665705e-12,
+      "drift_magnetic": 0.0,
+      "entropy_change": 2.641402475966892e-05,
+      "expansion": 0.0,
+      "face_estimate": -1.3116612545738895e-10,
+      "gas_work": 7.846228490128557e-10,
+      "heat": 0.0010756399717049864,
+      "kinetic": 1.3202967106149617e-09,
+      "local_entropy": {
+        "maximum": 2.814374254178631e-05,
+        "minimum": 2.4403473428691314e-05,
+        "negative": 0,
+        "weighted_l1": 2.641402337002751e-05
+      },
+      "magnetic": 0.0,
+      "magnetic_energy": 0.0,
+      "mass_error": 3.1419659406487174e-18,
+      "max_abs": {
+        "binding_error": 8.126935780999271e-20,
+        "extra_evaluations": 79995070,
+        "max_owner_error": 3.3812558501753543e-21,
+        "reciprocity": 4.0657581468206416e-20
+      },
+      "max_curl_difference": 0.0,
+      "max_field_change": 0.0,
+      "max_gcl": 3.74717955833218e-16,
+      "max_incidence": 6.1678821636690015e-18,
+      "max_momentum": 7.421134537661971e-20,
+      "max_net": 3.7963552075303067e-19,
+      "max_replay_error": 6.776263618424081e-20,
+      "pressure_min": 0.0006388734995741941,
+      "rss_kib": 38208,
+      "seconds": 112.953178902,
+      "steps": 4,
+      "transported": 5.883550317767293e-08,
+      "work": {
+        "abs_excess": 1.78761667185879e-08,
+        "excess": -5.35673861602106e-10,
+        "gas": 7.846228490163864e-10,
+        "geometry": 9.157889744704425e-10,
+        "point": 7.1519321565819034e-12,
+        "transfer": -1.3116612545405611e-10
+      },
+      "work_error": 3.213279189924308e-19
+    },
+    "static-uniform-guide-2-work": {
+      "checkpoints": [
+        "76bac4914d5a14f5b6de7d3be06c8a379c9c2e92eccb6c88b7cec78775c98c27",
+        "92ab67097723a80ade0b7e087b7d71b4da703ab81059b85db369799b63409476",
+        "d88b24947a87b165210c272c9f3da11915150a9063b83f43b36d16b1f0b7edd4"
+      ],
+      "closure": -1.8881493359488123e-39,
+      "defect": 1.8881493359488123e-39,
+      "displacement": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "divergence": [
+        4.512936010376719e-23,
+        4.3800041669735337e-23,
+        6.619741139674587e-23
+      ],
+      "dm_work": 1.8881493359488123e-39,
+      "drift_magnetic": 0.0,
+      "entropy_change": 0.0,
+      "expansion": 0.0,
+      "face_estimate": 3.724612983823547e-40,
+      "gas_work": 0.0,
+      "heat": 0.0010742958658702933,
+      "kinetic": 1.698475134438913e-38,
+      "local_entropy": {
+        "maximum": 0.0,
+        "minimum": 0.0,
+        "negative": 0,
+        "weighted_l1": 0.0
+      },
+      "magnetic": 0.0,
+      "magnetic_energy": 0.0005968310365946075,
+      "mass_error": 5.048114601848018e-23,
+      "max_abs": {
+        "binding_error": 2.889980100374927e-40,
+        "extra_evaluations": 78327550,
+        "max_owner_error": 6.338129043512828e-40,
+        "reciprocity": 0.0
+      },
+      "max_curl_difference": 7.406172561128863e-23,
+      "max_field_change": 4.8764592224909355e-23,
+      "max_gcl": 4.473123346863437e-36,
+      "max_incidence": 0.0,
+      "max_momentum": 6.47440521746709e-23,
+      "max_net": 6.629790942686203e-20,
+      "max_replay_error": 8.156630584998156e-56,
+      "pressure_min": 0.0007161972439135289,
+      "rss_kib": 38084,
+      "seconds": 37.553910046,
+      "steps": 2,
+      "transported": 3.677420955934644e-23,
+      "work": {
+        "abs_excess": 1.7091606589942199e-38,
+        "excess": -1.698475134438913e-38,
+        "gas": 3.853304599356422e-40,
+        "geometry": 0.0,
+        "point": 0.0,
+        "transfer": 3.853304599356422e-40
+      },
+      "work_error": 7.037556608578939e-39
+    },
+    "static-uniform-zero-2-work": {
+      "checkpoints": [
+        "70ebf1c875d5e0cce59b642cc04fdd3b5194dd4e3683d70ed1cd8478c9897414",
+        "e0e86b30809d7ad205e71c6b66b10b53a1400c8ba65a780591755666357e9db6",
+        "716af69b876e7df17ab499e212507401e364e10c4aee3085cbc0ac6e095a8033"
+      ],
+      "closure": -1.8881493359488123e-39,
+      "defect": 1.8881493359488123e-39,
+      "displacement": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "divergence": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dm_work": 1.8881493359488123e-39,
+      "drift_magnetic": 0.0,
+      "entropy_change": 0.0,
+      "expansion": 0.0,
+      "face_estimate": 3.868100455277802e-40,
+      "gas_work": 0.0,
+      "heat": 0.0010742958658702933,
+      "kinetic": 1.6973159233480274e-38,
+      "local_entropy": {
+        "maximum": 0.0,
+        "minimum": 0.0,
+        "negative": 0,
+        "weighted_l1": 0.0
+      },
+      "magnetic": 0.0,
+      "magnetic_energy": 0.0,
+      "mass_error": 5.0537487664745765e-23,
+      "max_abs": {
+        "binding_error": 2.9986870862714254e-40,
+        "extra_evaluations": 78327550,
+        "max_owner_error": 6.338712097985101e-40,
+        "reciprocity": 0.0
+      },
+      "max_curl_difference": 0.0,
+      "max_field_change": 0.0,
+      "max_gcl": 3.870590656570856e-36,
+      "max_incidence": 0.0,
+      "max_momentum": 6.47440521746709e-23,
+      "max_net": 6.629790942686203e-20,
+      "max_replay_error": 8.156630584998156e-56,
+      "pressure_min": 0.0007161972439135289,
+      "rss_kib": 38264,
+      "seconds": 37.570880203,
+      "steps": 2,
+      "transported": 3.805333830780711e-23,
+      "work": {
+        "abs_excess": 1.7082834801930203e-38,
+        "excess": -1.6973159233480274e-38,
+        "gas": 3.9982494483619005e-40,
+        "geometry": 0.0,
+        "point": 0.0,
+        "transfer": 3.9982494483619005e-40
+      },
+      "work_error": 7.04661248483771e-39
+    }
+  },
+  "comparisons": {
+    "expanding-axes-guide-2-kick_to_expanding-axes-guide-2-work": {
+      "defect": -7.851503401071987e-11,
+      "drift_magnetic": 3.2526065174565133e-18,
+      "entropy_change": 6.818430930977115e-08,
+      "force": {
+        "dm": {
+          "force_delta": [
+            -4.6184098754543934e-15,
+            1.9950022792910616e-20,
+            2.999800722746975e-20
+          ],
+          "maximum": 2.7487187873043162e-11,
+          "rms": 2.0472970605373553e-11,
+          "weighted_rms": 2.0472970605373553e-11,
+          "weighted_vector": [
+            -4.606074716598767e-14,
+            1.9891641123476629e-19,
+            2.991657922445827e-19
+          ]
+        },
+        "gas": {
+          "force_delta": [
+            4.6183091844127886e-15,
+            2.9811971072763293e-21,
+            1.3793747490395121e-21
+          ],
+          "maximum": 1.1234768323986621e-11,
+          "rms": 1.0137368987434188e-11,
+          "weighted_rms": 1.0274808526606275e-11,
+          "weighted_vector": [
+            -2.4768966809486612e-14,
+            -7.701226370691021e-18,
+            7.224548645862397e-20
+          ]
+        }
+      },
+      "heat": -7.871687915210479e-11,
+      "kinetic": 1.0400881134301686e-18,
+      "magnetic": 3.970466940254533e-22,
+      "magnetic_energy": 3.2526065174565133e-18,
+      "max_dB": 4.988026198317906e-12,
+      "max_dp_relative": 1.2779495636827676e-05,
+      "max_dq": 4.151433860433103e-10,
+      "max_drho_relative": 7.449506567169806e-10
+    },
+    "expanding-axes-guide-2-kick_to_expanding-axes-guide-4-kick": {
+      "defect": -3.236208803652767e-14,
+      "drift_magnetic": 1.5395670849294163e-17,
+      "entropy_change": 7.41295913542217e-12,
+      "force": {
+        "dm": {
+          "force_delta": [
+            1.2902835267239454e-12,
+            -1.0329269265239615e-19,
+            2.83177465853899e-20
+          ],
+          "maximum": 8.559609965264059e-11,
+          "rms": 5.653849869829064e-11,
+          "weighted_rms": 5.653849869829064e-11,
+          "weighted_vector": [
+            1.2868397576949999e-11,
+            -1.0301902195518906e-18,
+            2.8238410570557297e-19
+          ]
+        },
+        "gas": {
+          "force_delta": [
+            -1.2902836376852615e-12,
+            8.0234860253932e-20,
+            -3.693327978223769e-20
+          ],
+          "maximum": 2.395276092054255e-09,
+          "rms": 1.7439982311391513e-09,
+          "weighted_rms": 1.7331725726777667e-09,
+          "weighted_vector": [
+            -7.748749347162438e-11,
+            4.063589737550011e-18,
+            -1.9338480930970605e-18
+          ]
+        }
+      },
+      "heat": -3.3469754745496516e-14,
+      "kinetic": -2.9761349634727097e-17,
+      "magnetic": -2.5819099479527973e-17,
+      "magnetic_energy": -1.0354130747236567e-17,
+      "max_dB": 1.0019512007952321e-11,
+      "max_dp_relative": 2.155502221157235e-09,
+      "max_dq": 2.4891958240422857e-10,
+      "max_drho_relative": 1.3425270894984465e-09
+    },
+    "expanding-axes-guide-2-work_to_expanding-axes-guide-4-work": {
+      "defect": -2.3052643551681125e-17,
+      "drift_magnetic": 1.7076184216646695e-17,
+      "entropy_change": -9.260658906384833e-11,
+      "force": {
+        "dm": {
+          "force_delta": [
+            1.2879641150392038e-12,
+            -1.1294733312020055e-19,
+            -4.0346018381838124e-20
+          ],
+          "maximum": 7.857538231181849e-11,
+          "rms": 4.913787846947391e-11,
+          "weighted_rms": 4.913787846947391e-11,
+          "weighted_vector": [
+            1.2845265424891954e-11,
+            -1.1263764968203012e-18,
+            -4.0237682945702047e-19
+          ]
+        },
+        "gas": {
+          "force_delta": [
+            -1.2879640216538214e-12,
+            8.524465631246864e-20,
+            -3.2118059944020695e-20
+          ],
+          "maximum": 2.395265505470562e-09,
+          "rms": 1.746090118440808e-09,
+          "weighted_rms": 1.7353365932750269e-09,
+          "weighted_vector": [
+            -7.749919164222999e-11,
+            4.0027440865827566e-19,
+            -1.681838553600776e-18
+          ]
+        }
+      },
+      "heat": -1.0196531119444074e-13,
+      "kinetic": -2.9035223454561776e-17,
+      "magnetic": -2.5818927425960562e-17,
+      "magnetic_energy": -8.72782748850831e-18,
+      "max_dB": 8.390006660235089e-12,
+      "max_dp_relative": 3.1153446489184944e-09,
+      "max_dq": 1.5956178397002805e-10,
+      "max_drho_relative": 1.1365735019808199e-09
+    },
+    "expanding-axes-guide-4-kick_to_expanding-axes-guide-4-work": {
+      "defect": -7.848269497532689e-11,
+      "drift_magnetic": 4.933119884809045e-18,
+      "entropy_change": 6.808428976157188e-08,
+      "force": {
+        "dm": {
+          "force_delta": [
+            -6.9378215601960044e-15,
+            1.0295382325106217e-20,
+            -3.866575773975827e-20
+          ],
+          "maximum": 4.122354020641428e-11,
+          "rms": 3.070663355434769e-11,
+          "weighted_rms": 3.070663355434769e-11,
+          "weighted_vector": [
+            -6.919289922403253e-14,
+            1.0273013384686724e-19,
+            -3.8559514283933365e-19
+          ]
+        },
+        "gas": {
+          "force_delta": [
+            6.937925215852925e-15,
+            7.990993165812977e-21,
+            6.194594587256508e-21
+          ],
+          "maximum": 1.6829543401236657e-11,
+          "rms": 1.5197316722076108e-11,
+          "weighted_rms": 1.5403335125973416e-11,
+          "weighted_vector": [
+            -3.6466666767804405e-14,
+            -1.1365196072040002e-17,
+            3.242548461889033e-19
+          ]
+        }
+      },
+      "heat": -7.878537470855373e-11,
+      "kinetic": 1.766214293595489e-18,
+      "magnetic": 5.69100261436483e-22,
+      "magnetic_energy": 4.87890977618477e-18,
+      "max_dB": 7.481570736244528e-12,
+      "max_dp_relative": 1.2776394263891433e-05,
+      "max_dq": 6.225132532501084e-10,
+      "max_drho_relative": 1.1173305614065043e-09
+    },
+    "expanding-offset-guide-2-work_to_expanding-offset-guide-4-work": {
+      "defect": -1.511579594339807e-17,
+      "drift_magnetic": 1.5449880957918438e-17,
+      "entropy_change": -8.491318759240585e-12,
+      "force": {
+        "dm": {
+          "force_delta": [
+            1.3833366011928652e-12,
+            1.8868308365183826e-20,
+            3.637709069651111e-20
+          ],
+          "maximum": 7.141277846844929e-11,
+          "rms": 4.497661268190687e-11,
+          "weighted_rms": 4.497661268190687e-11,
+          "weighted_vector": [
+            1.3796444744742139e-11,
+            1.8817948871659818e-19,
+            3.6280000282898136e-19
+          ]
+        },
+        "gas": {
+          "force_delta": [
+            -1.3833366307331393e-12,
+            -2.3981612313545843e-21,
+            -3.5364871611839736e-20
+          ],
+          "maximum": 2.3638189079744354e-09,
+          "rms": 1.8508417757686495e-09,
+          "weighted_rms": 1.8397772377024266e-09,
+          "weighted_vector": [
+            -8.338176738363668e-11,
+            -1.2556743856314e-19,
+            -1.851700354809703e-18
+          ]
+        }
+      },
+      "heat": 1.4151006755280804e-15,
+      "kinetic": -1.604922087459833e-17,
+      "magnetic": -1.781490282577085e-17,
+      "magnetic_energy": -2.303929616531697e-18,
+      "max_dB": 2.152677341937803e-12,
+      "max_dp_relative": 2.536971077660155e-09,
+      "max_dq": 1.7518863443255484e-10,
+      "max_drho_relative": 9.091372099589989e-10
+    },
+    "expanding-offset-guide-4-kick_to_expanding-offset-guide-4-work": {
+      "defect": -1.305034471040053e-10,
+      "drift_magnetic": 6.69494841509799e-18,
+      "entropy_change": 1.896333090556368e-08,
+      "force": {
+        "dm": {
+          "force_delta": [
+            -9.60801161125225e-15,
+            1.0946220627142884e-21,
+            2.475715421018141e-20
+          ],
+          "maximum": 3.92552990981232e-11,
+          "rms": 3.099646448003586e-11,
+          "weighted_rms": 3.099646448003586e-11,
+          "weighted_vector": [
+            -9.582336210520085e-14,
+            1.091700517676347e-20,
+            2.469107739380816e-19
+          ]
+        },
+        "gas": {
+          "force_delta": [
+            9.607845910431943e-15,
+            7.520694733984816e-21,
+            -8.221055759745202e-20
+          ],
+          "maximum": 1.9795327920249517e-11,
+          "rms": 1.573612727953116e-11,
+          "weighted_rms": 1.599301934893617e-11,
+          "weighted_vector": [
+            -3.6131680068588484e-14,
+            3.93782655021723e-19,
+            -4.304534730227468e-18
+          ]
+        }
+      },
+      "heat": -1.3060312943971586e-10,
+      "kinetic": 1.199291430025187e-18,
+      "magnetic": 7.940933880509066e-22,
+      "magnetic_energy": 6.7220534694101275e-18,
+      "max_dB": 6.205654046187448e-12,
+      "max_dp_relative": 6.788453719597243e-06,
+      "max_dq": 1.9079549051781441e-10,
+      "max_drho_relative": 1.0311728138034937e-09
+    },
+    "expanding-offset-zero-2-work_to_expanding-offset-zero-4-work": {
+      "defect": -1.5153363811407936e-17,
+      "drift_magnetic": 0.0,
+      "entropy_change": -9.883538432120531e-12,
+      "force": {
+        "dm": {
+          "force_delta": [
+            1.2852708755275869e-12,
+            -1.2798825252170411e-20,
+            1.460023205679035e-20
+          ],
+          "maximum": 5.922492010701497e-11,
+          "rms": 3.637434127285789e-11,
+          "weighted_rms": 3.637434127285789e-11,
+          "weighted_vector": [
+            1.2818404998714438e-11,
+            -1.2764665202158151e-19,
+            1.456126405406947e-19
+          ]
+        },
+        "gas": {
+          "force_delta": [
+            -1.2852714203815302e-12,
+            -1.1648730756252183e-20,
+            4.541517518295198e-20
+          ],
+          "maximum": 2.2031022796006883e-09,
+          "rms": 1.7237960966588744e-09,
+          "weighted_rms": 1.7135676802945744e-09,
+          "weighted_vector": [
+            -7.758077158109688e-11,
+            -6.099261139649015e-19,
+            2.377932972538623e-18
+          ]
+        }
+      },
+      "heat": 6.370771965524824e-15,
+      "kinetic": -1.98185989671703e-17,
+      "magnetic": 0.0,
+      "magnetic_energy": 0.0,
+      "max_dB": 0.0,
+      "max_dp_relative": 2.684800715080371e-09,
+      "max_dq": 1.7316731382166495e-10,
+      "max_drho_relative": 7.5779937880327e-10
+    },
+    "expanding-offset-zero-4-kick_to_expanding-offset-zero-4-work": {
+      "defect": -1.3396956164732498e-10,
+      "drift_magnetic": 0.0,
+      "entropy_change": 1.5675229891876086e-08,
+      "force": {
+        "dm": {
+          "force_delta": [
+            -9.69445471165134e-15,
+            -2.176249479332235e-20,
+            4.551515826179202e-21
+          ],
+          "maximum": 3.9487663573006815e-11,
+          "rms": 3.1105739633436055e-11,
+          "weighted_rms": 3.1105739633436055e-11,
+          "weighted_vector": [
+            -9.668571241981446e-14,
+            -2.1704410719519936e-19,
+            4.539367835626241e-20
+          ]
+        },
+        "gas": {
+          "force_delta": [
+            9.694323209786279e-15,
+            -3.590421404647335e-21,
+            1.4387846971491586e-20
+          ],
+          "maximum": 1.991262710276942e-11,
+          "rms": 1.578875656406284e-11,
+          "weighted_rms": 1.60462379605063e-11,
+          "weighted_vector": [
+            -3.998966902606674e-14,
+            -1.8799402497100193e-19,
+            7.533459039634703e-19
+          ]
+        }
+      },
+      "heat": -1.340700107356485e-10,
+      "kinetic": 1.2897364955750774e-18,
+      "magnetic": 0.0,
+      "magnetic_energy": 0.0,
+      "max_dB": 0.0,
+      "max_dp_relative": 6.783412794586496e-06,
+      "max_dq": 1.920657799470149e-10,
+      "max_drho_relative": 1.0343730316719757e-09
+    },
+    "static-offset-guide-2-work_to_static-offset-guide-4-work": {
+      "defect": -1.6539811002009173e-16,
+      "drift_magnetic": 8.239936510889834e-18,
+      "entropy_change": -1.3052381397926638e-10,
+      "force": {
+        "dm": {
+          "force_delta": [
+            1.618614313761424e-12,
+            -4.037990193590307e-20,
+            2.765238951615382e-20
+          ],
+          "maximum": 4.799666913912759e-11,
+          "rms": 2.7728389614575703e-11,
+          "weighted_rms": 2.7728389614575703e-11,
+          "weighted_vector": [
+            1.614294237121898e-11,
+            -4.0272128023653748e-19,
+            2.7578585320048333e-19
+          ]
+        },
+        "gas": {
+          "force_delta": [
+            -1.6186146462218557e-12,
+            5.895267595432972e-20,
+            -1.0154066779174426e-19
+          ],
+          "maximum": 2.8008036807771614e-09,
+          "rms": 2.1869971014568655e-09,
+          "weighted_rms": 2.174305727625105e-09,
+          "weighted_vector": [
+            -9.813979045979066e-11,
+            3.086754914484819e-18,
+            -5.316657006385437e-18
+          ]
+        }
+      },
+      "heat": 3.868736928036576e-14,
+      "kinetic": -3.271267608678133e-17,
+      "magnetic": 0.0,
+      "magnetic_energy": 8.239936510889834e-18,
+      "max_dB": 3.757626154676785e-12,
+      "max_dp_relative": 1.0577875575457085e-08,
+      "max_dq": 5.540226235576176e-11,
+      "max_drho_relative": 1.590441112142571e-09
+    },
+    "static-offset-guide-4-kick_to_static-offset-guide-4-work": {
+      "defect": -5.337215621476294e-10,
+      "drift_magnetic": 9.606031248221569e-17,
+      "entropy_change": 6.487035331126378e-08,
+      "force": {
+        "dm": {
+          "force_delta": [
+            -3.9083828133525816e-14,
+            1.409911169991038e-20,
+            7.440896929136543e-21
+          ],
+          "maximum": 1.6088072020414845e-10,
+          "rms": 1.2776034939616926e-10,
+          "weighted_rms": 1.2776034939616928e-10,
+          "weighted_vector": [
+            -3.8979498319945437e-13,
+            1.4061481186850937e-19,
+            7.421037183712531e-20
+          ]
+        },
+        "gas": {
+          "force_delta": [
+            3.908378451132903e-14,
+            -2.4521969656021294e-20,
+            -6.312080534354907e-20
+          ],
+          "maximum": 8.112959197677239e-11,
+          "rms": 6.489016861530116e-11,
+          "weighted_rms": 6.595162971989692e-11,
+          "weighted_vector": [
+            -1.1317814899316026e-13,
+            -1.283967325829678e-18,
+            -3.304997650279281e-18
+          ]
+        }
+      },
+      "heat": -5.340513064330116e-10,
+      "kinetic": 1.8763518722125492e-17,
+      "magnetic": 0.0,
+      "magnetic_energy": 9.616873269946424e-17,
+      "max_dB": 4.234269879166419e-11,
+      "max_dp_relative": 2.712499060075757e-05,
+      "max_dq": 7.156865933222178e-10,
+      "max_drho_relative": 4.254284813320908e-09
+    },
+    "static-offset-zero-2-work_to_static-offset-zero-4-work": {
+      "defect": -1.658808388478506e-16,
+      "drift_magnetic": 0.0,
+      "entropy_change": -1.2320822140310383e-10,
+      "force": {
+        "dm": {
+          "force_delta": [
+            1.2756332414801032e-12,
+            1.809424342527607e-20,
+            7.631145505943444e-21
+          ],
+          "maximum": 2.2578197991784954e-11,
+          "rms": 1.6775051664142825e-11,
+          "weighted_rms": 1.6775051664142825e-11,
+          "weighted_vector": [
+            1.2722285737758548e-11,
+            1.8045949910194528e-19,
+            7.610777987284737e-20
+          ]
+        },
+        "gas": {
+          "force_delta": [
+            -1.275633021251537e-12,
+            1.492231027116925e-20,
+            -2.4695038431142468e-20
+          ],
+          "maximum": 2.2232194626936597e-09,
+          "rms": 1.7334917383795398e-09,
+          "weighted_rms": 1.7235941012605957e-09,
+          "weighted_vector": [
+            -7.762333586748017e-11,
+            7.813303610235341e-19,
+            -1.293029154039444e-18
+          ]
+        }
+      },
+      "heat": 1.9047263766225342e-14,
+      "kinetic": -8.377625066547501e-17,
+      "magnetic": 0.0,
+      "magnetic_energy": 0.0,
+      "max_dB": 0.0,
+      "max_dp_relative": 8.835670639584237e-09,
+      "max_dq": 5.0761290828562104e-11,
+      "max_drho_relative": 1.6969982086223467e-09
+    },
+    "static-offset-zero-4-kick_to_static-offset-zero-4-work": {
+      "defect": -5.35724944526257e-10,
+      "drift_magnetic": 0.0,
+      "entropy_change": 6.262888729846594e-08,
+      "force": {
+        "dm": {
+          "force_delta": [
+            -3.877690235695643e-14,
+            2.5467480153811207e-20,
+            -1.9770146918878748e-20
+          ],
+          "maximum": 1.5794008852501595e-10,
+          "rms": 1.2441447274057574e-10,
+          "weighted_rms": 1.2441447274057574e-10,
+          "weighted_vector": [
+            -3.867341118128574e-13,
+            2.539950747830393e-19,
+            -1.971738041928261e-19
+          ]
+        },
+        "gas": {
+          "force_delta": [
+            3.8777051540634267e-14,
+            5.790001139155168e-21,
+            6.043658847781432e-20
+          ],
+          "maximum": 7.964522054024203e-11,
+          "rms": 6.31508470133818e-11,
+          "weighted_rms": 6.418070306788727e-11,
+          "weighted_vector": [
+            -1.597913314173624e-13,
+            3.031637547609197e-19,
+            3.1644523783941452e-18
+          ]
+        }
+      },
+      "heat": -5.360883974150216e-10,
+      "kinetic": 1.8997919580641634e-17,
+      "magnetic": 0.0,
+      "magnetic_energy": 0.0,
+      "max_dB": 0.0,
+      "max_dp_relative": 2.712766740087247e-05,
+      "max_dq": 7.681841066031758e-10,
+      "max_drho_relative": 4.1371656100963605e-09
+    }
+  },
+  "original": {
+    "expanding-offset-guide-4-kick": {
+      "forces_max_abs": 0.0,
+      "same_restart_digests": false,
+      "same_state_digests": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "states_max_abs": 0.0
+    },
+    "expanding-offset-zero-4-kick": {
+      "forces_max_abs": 0.0,
+      "same_restart_digests": false,
+      "same_state_digests": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "states_max_abs": 0.0
+    },
+    "static-offset-guide-4-kick": {
+      "forces_max_abs": 0.0,
+      "same_restart_digests": false,
+      "same_state_digests": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "states_max_abs": 0.0
+    },
+    "static-offset-zero-4-kick": {
+      "forces_max_abs": 0.0,
+      "same_restart_digests": false,
+      "same_state_digests": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "states_max_abs": 0.0
+    }
+  },
+  "pass": true
+}
