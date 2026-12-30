@@ -20,12 +20,13 @@ def judge(folder):
         name, (300.0, 1500.0, int(name.split("-")[0]) if name[0].isdigit() else None)
     )
     whole = measure(rows, 2.0, tau, first, last)
+    again = sum(rows[k][-1] for k in ("halved", "repaired") if k in rows.dtype.names)
     out = {
         "name": name,
         "tau": tau,
         "end": end,
         "steps": int(rows["steps"][-1]),
-        "repeated": float(rows["halved"][-1] / rows["steps"][-1]),
+        "repeated": float(again / rows["steps"][-1]),
         "open": float(rows["open"].max()),
         "whole": whole,
         "checks": {"complete": whole is not None},

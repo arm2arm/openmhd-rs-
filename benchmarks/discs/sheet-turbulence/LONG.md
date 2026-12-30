@@ -13,6 +13,19 @@ All have γ = 2 and the case of the [protocol](PROTOCOL.md), with `split-heat`: 
 **B. Finer grids.** Ωτ = 10. The gas of A with seed 1 goes on with 512² cells for 200/Ω, and from there with 1024² cells for 150/Ω. Each cell passes its gas on to four. The paper checked its runs with 1024² cells.
 Averages over the last 100/Ω of each.
 
+## Change of 30 December, 10:30 UTC
+
+Run `10-256-4` stopped at Ωt = 237.66. One cell of the fastest column of a jet lost all its heat, and no shorter step helped. No average had been looked at. The other eleven runs went on.
+
+The program now does such a step again with first-order fluxes through the faces of that cell, as [Lemaster & Stone (2009)](https://arxiv.org/abs/0809.4005) do for a cell that would lose its mass. Where gravity's work on the passing gas falls short of the work of its force, the warmer neighbours pay the difference. All budgets stay closed. A step without such a cell is the same bit by bit.
+
+- `10-256-4` starts again with the new program.
+- A run that has not lost a cell keeps its result. Its count of halved steps shows this: 1, from the first step of all.
+- B continues from `10-256-1` repeated with the new program, because a checkpoint opens only in the program that wrote it. Its history must agree with the first one digit by digit.
+- The histories of the new program count the repaired steps. They share the limit of the repeated ones.
+
+No limit changed.
+
 ## Limits
 
 | Measure | Limit |
