@@ -1,6 +1,7 @@
 //! Independent curl-range and screened-recovery check on frozen targets.
 //! See benchmarks/m2/inclined-tube/recovery/PROTOCOL.md.
 use super::*;
+mod common;
 use rustfft::{FftPlanner, num_complex::Complex64};
 
 type Wave = [Complex64; 3];
