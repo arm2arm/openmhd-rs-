@@ -6,6 +6,7 @@ use std::cell::RefCell;
 mod budget;
 mod exchange;
 use budget::{Sample, Terms, Transfer, accumulate, difference};
+pub(crate) use exchange::subcell::live::{Endpoints, tracked};
 
 #[derive(Clone, Copy)]
 struct RefState {
@@ -181,6 +182,9 @@ pub(crate) fn record(gas: &Gas, stage: Stage<'_>) {
             "exchange" | "front" | "pressure" | "subcell"
         ) {
             exchange::evaluate(gas, &stage, &sections, trial);
+        }
+        if matches!(trial.mode.as_str(), "live-area" | "live-margin") {
+            exchange::subcell::live::balance(gas, &stage, &sections, trial);
         }
         let mut worst = [0.0_f64; 6];
         for q in &sections {

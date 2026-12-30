@@ -181,8 +181,42 @@ fn subcell() {
     run(Some("subcell"))
 }
 
+#[test]
+#[ignore = "one qualified local shock reconstruction to two spacings"]
+fn tracked() {
+    let name = std::env::var("TRACKER").unwrap();
+    assert!(matches!(name.as_str(), "live-area" | "live-margin"));
+    run(Some(&name))
+}
+
+#[test]
+fn area_step() {
+    first_active("live-area");
+}
+
+#[test]
+fn margin_step() {
+    first_active("live-margin");
+}
+
+fn first_active(name: &str) {
+    let mut baseline = start(11, false, "original");
+    let mut candidate = start(11, false, "original");
+    let initial = candidate.gas.total();
+    baseline.step(0.6).unwrap();
+    let _capture = Observer::begin(name, behind(1., 0.6, 0.));
+    candidate.step(0.6).unwrap();
+    let end = candidate.gas.total();
+    assert_ne!(baseline.gas.cells, candidate.gas.cells);
+    assert!((end.mass - initial.mass).abs() <= 1e-10);
+    assert!(norm(sub(end.momentum, initial.momentum)) <= 1e-10);
+    assert!((end.energy + end.tracers[OWED] - initial.energy).abs() <= 1e-10);
+    assert_eq!(candidate.ledger.repeated, 0);
+    hashes(&candidate, "ACTIVE");
+}
+
 fn run(observer: Option<&str>) {
-    let exchange = observer.is_some();
+    let exchange = observer.is_some_and(|mode| !mode.starts_with("live-"));
     let seed: u64 = std::env::var("TILE").unwrap().parse().unwrap();
     let mesh = std::env::var("STARTUP").unwrap();
     let mode = std::env::var("PLANAR").unwrap();

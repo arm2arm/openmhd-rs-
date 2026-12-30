@@ -74,6 +74,53 @@ fn slice(ring: &[Vec3], normal: Vec3, x: f64, travel: f64) -> [Patch; 3] {
     [left, middle, right].map(|p| integrate(&p, normal))
 }
 
+/// Visit raw polygons of the requested owners without supplying a shock model.
+pub(crate) fn polygons(
+    mesh: &Mesh,
+    sites: &[Vec3],
+    domain: Domain,
+    wanted: Vec<bool>,
+    mut visit: impl FnMut(usize, Vec<Vec3>),
+) {
+    let search = Search::new(sites);
+    let mut body = Polyhedron::default();
+    let mut queue = BinaryHeap::new();
+    let mut out = Block::default();
+    for (i, take) in wanted.into_iter().enumerate() {
+        if !take {
+            continue;
+        }
+        out.shapes.clear();
+        out.faces.clear();
+        build_cell(i, sites, domain, &search, &mut body, &mut queue, &mut out).unwrap();
+        assert_eq!(out.shapes[0], mesh.shapes[i]);
+        // Reuse only the shared face stored by its owner. Both cells use
+        // this same polygon with opposite outward normals.
+        let mut used = 0;
+        for &(other, offset, first, last) in &body.sides {
+            if other as usize <= i {
+                continue;
+            }
+            assert_ne!(other, WALL);
+            let Some(&j) = mesh.faces_of(i).iter().find(|&&j| {
+                let f = &mesh.faces[j as usize];
+                f.left as usize == i && f.right == other && f.offset == offset
+            }) else {
+                continue;
+            };
+            let f = mesh.faces[j as usize];
+            assert_eq!(f, out.faces[used]);
+            used += 1;
+            let ring = body.loops[first as usize..last as usize]
+                .iter()
+                .map(|&ix| body.vertices[ix as usize])
+                .collect::<Vec<_>>();
+            visit(j as usize, ring);
+        }
+        assert_eq!(used, out.faces.len());
+    }
+}
+
 impl Sections {
     pub(crate) fn new(
         mesh: &Mesh,
@@ -82,7 +129,6 @@ impl Sections {
         ids: &[usize],
         travel: f64,
     ) -> Self {
-        let search = Search::new(sites);
         let mut wanted = vec![false; mesh.len()];
         for &i in ids {
             for &j in mesh.faces_of(i) {
@@ -95,49 +141,18 @@ impl Sections {
             faces: vec![[Patch::default(); 3]; mesh.faces.len()],
             worst: [0.; 4],
         };
-        let mut body = Polyhedron::default();
-        let mut queue = BinaryHeap::new();
-        let mut out = Block::default();
-        for (i, take) in wanted.into_iter().enumerate() {
-            if !take {
-                continue;
-            }
-            out.shapes.clear();
-            out.faces.clear();
-            build_cell(i, sites, domain, &search, &mut body, &mut queue, &mut out).unwrap();
-            assert_eq!(out.shapes[0], mesh.shapes[i]);
-            // Reuse only the shared face stored by its owner. Both cells use
-            // this same polygon with opposite outward normals.
-            let mut used = 0;
-            for &(other, offset, first, last) in &body.sides {
-                if other as usize <= i {
-                    continue;
-                }
-                assert_ne!(other, WALL);
-                let Some(&j) = mesh.faces_of(i).iter().find(|&&j| {
-                    let f = &mesh.faces[j as usize];
-                    f.left as usize == i && f.right == other && f.offset == offset
-                }) else {
-                    continue;
-                };
-                let f = mesh.faces[j as usize];
-                assert_eq!(f, out.faces[used]);
-                used += 1;
-                let ring = body.loops[first as usize..last as usize]
-                    .iter()
-                    .map(|&ix| body.vertices[ix as usize])
-                    .collect::<Vec<_>>();
-                let patches = slice(&ring, f.normal, sites[i][0], travel);
-                let area = patches.iter().map(|p| p.area).sum::<f64>();
-                let moment = patches.iter().fold([0.; 3], |a, p| add(a, p.moment));
-                values.worst[0] = values.worst[0].max((area - f.area).abs() / (H * H));
-                values.worst[1] =
-                    values.worst[1].max(norm(sub(moment, scale(f.area, f.from_left))) / V);
-                values.rings[j as usize] = ring;
-                values.faces[j as usize] = patches;
-            }
-            assert_eq!(used, out.faces.len());
-        }
+        polygons(mesh, sites, domain, wanted, |j, ring| {
+            let f = mesh.faces[j];
+            let i = f.left as usize;
+            let patches = slice(&ring, f.normal, sites[i][0], travel);
+            let area = patches.iter().map(|p| p.area).sum::<f64>();
+            let moment = patches.iter().fold([0.; 3], |a, p| add(a, p.moment));
+            values.worst[0] = values.worst[0].max((area - f.area).abs() / (H * H));
+            values.worst[1] =
+                values.worst[1].max(norm(sub(moment, scale(f.area, f.from_left))) / V);
+            values.rings[j] = ring;
+            values.faces[j] = patches;
+        });
         for &i in ids {
             let mut cross_volumes = [[0.; 2]; 3];
             for &j in mesh.faces_of(i) {

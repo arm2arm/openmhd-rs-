@@ -22,7 +22,7 @@ pub(in crate::gas::planar::exchange) struct Scene<'a> {
     pub dt: f64,
 }
 
-fn solve(
+pub(super) fn solve(
     face: Face,
     speeds: &[Vec3],
     gamma: f64,

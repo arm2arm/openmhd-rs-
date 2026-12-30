@@ -1,6 +1,7 @@
 //! Local symmetric collision detector, shock tracking and conservative
 //! subcell profiles. No column labels, benchmark jump or known cuts enter.
 mod geometry;
+pub(in crate::gas::planar) mod live;
 pub(super) mod measure;
 
 use crate::{
@@ -98,7 +99,7 @@ pub(in crate::gas::planar) struct Tracker {
 }
 
 impl Tracker {
-    pub(super) fn detect(gas: &Gas, states: &[Primitive]) -> Self {
+    pub(in crate::gas::planar) fn detect(gas: &Gas, states: &[Primitive]) -> Self {
         assert_eq!(gas.domain.shear.rate, 0.);
         let events = gas
             .mesh

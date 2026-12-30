@@ -898,6 +898,20 @@ impl Gas {
             #[cfg(test)]
             let first = planar::first(self, first);
             let second = self.fluxes(new_mesh, &predicted, slopes_now, &velocities_after);
+            #[cfg(test)]
+            let [first, second] = planar::tracked(
+                self,
+                planar::Endpoints {
+                    mesh: new_mesh,
+                    sites: &sites,
+                    states: [states, &predicted],
+                    slopes: slopes_now,
+                    speeds: [&prepared.velocities, &velocities_after],
+                    dt,
+                    trial,
+                },
+                [first, second],
+            );
             let slips: &mut Vec<f64> = slips.get_or_insert_with(|| {
                 if mesh.is_some() {
                     noted("gas slips", || self.slips(new_mesh, [&first, &second], dt))
