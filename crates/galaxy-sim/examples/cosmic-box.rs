@@ -24,13 +24,18 @@
 //! divides thermal sources and paired winds and resumes across rank counts. Select either
 //! `--dark-blocks ETA MAX_BIN` for dark pairs or `--particle-blocks ETA MAX_BIN`
 //! for all short dark, stellar and K08 pairs. Winds on an undivided
-//! mesh still require a shared clock.
+//! mesh still require a shared clock. A divided source restart checks
+//! the original tables, including all earlier birth shards, before append.
+//! See `benchmarks/cosmology/resume-audit` for the restart contract.
 //!
 //! `START.csv` holds the 128³ dark matter particles at z = 63. `GROUP` joins that
 //! many neighbours along each axis. `END` is the last scale factor. The run
 //! goes on from `FOLDER/restart.bin` if that exists, and stops after `HOURS`.
 //! `FOLDER/history.tsv` gets a row and `FOLDER/a-N.NNNN.bin` the state at each
 //! of the epochs. Units: Mpc/h, 10^10 solar masses/h and km/s.
+
+#[path = "cosmic_box/resume.rs"]
+mod resume;
 
 #[path = "galaxy/catalogue.rs"]
 pub(crate) mod catalogue;
@@ -500,6 +505,12 @@ fn writes() -> bool {
     peers::current().is_none_or(|peers| peers.rank() == 0)
 }
 
+const SOURCES: &str = "step a z dt_s expected_sfr_msun_yr expected_step drawn_step stars elapsed_s gas gas_metals formed returned expected drawn new_metals stellar_metals px py pz cooled heated supernovae stellar_thermal stellar_kinetic scaled_thermal scaled_binding";
+const BIRTHS: &str = "step a elapsed_s id parent mass metals thermal x y z u v w";
+const WINDS: &str =
+    "step a fraction loading earned_J pending_J spent_J events launched_kg scaled_wind";
+const HOLES: &str = "step a host_stars mass metals x y z u v w active_since radius_kpc_h density_kg_m3 sound_m_s bondi_kg_s eddington_kg_s actual_kg_s seeded_step accreted_step heat_step swallowed_step seeded accreted heat swallowed scaled_exchange";
+
 struct SourceHistory {
     steps: Box<dyn Write>,
     births: BufWriter<File>,
@@ -527,26 +538,56 @@ impl SourceHistory {
             "births.tsv".to_string()
         };
         Ok(Self {
-            steps: if writes() { Box::new(table(
-                "sources.tsv",
-                "step a z dt_s expected_sfr_msun_yr expected_step drawn_step stars elapsed_s gas gas_metals formed returned expected drawn new_metals stellar_metals px py pz cooled heated supernovae stellar_thermal stellar_kinetic scaled_thermal scaled_binding",
-            )?) } else { Box::new(std::io::sink()) },
-            births: table(
-                &birth_path,
-                "step a elapsed_s id parent mass metals thermal x y z u v w",
-            )?,
-            winds: (with_winds && writes()).then(|| table(
-                "winds.tsv",
-                "step a fraction loading earned_J pending_J spent_J events launched_kg scaled_wind",
-            )).transpose()?,
-            holes: (with_hole && writes()).then(|| table(
-                "holes.tsv",
-                "step a host_stars mass metals x y z u v w active_since radius_kpc_h density_kg_m3 sound_m_s bondi_kg_s eddington_kg_s actual_kg_s seeded_step accreted_step heat_step swallowed_step seeded accreted heat swallowed scaled_exchange",
-            )).transpose()?,
+            steps: if writes() {
+                Box::new(table("sources.tsv", SOURCES)?)
+            } else {
+                Box::new(std::io::sink())
+            },
+            births: table(&birth_path, BIRTHS)?,
+            winds: (with_winds && writes())
+                .then(|| table("winds.tsv", WINDS))
+                .transpose()?,
+            holes: (with_hole && writes())
+                .then(|| table("holes.tsv", HOLES))
+                .transpose()?,
         })
     }
 
     fn record(&mut self, run: &Universe) -> Result<()> {
+        Self::summary(
+            run,
+            &mut self.steps,
+            self.holes.as_mut().map(|w| w as &mut dyn Write),
+            self.winds.as_mut().map(|w| w as &mut dyn Write),
+        )?;
+        let s = run.sources().ok_or("missing source history")?;
+        let first = s.stars.partition_point(|p| p.step < run.steps);
+        for p in &s.stars[first..] {
+            let ([x, y, z], [u, v, w]) = (p.position, p.velocity);
+            writeln!(
+                self.births,
+                "{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{x}\t{y}\t{z}\t{u}\t{v}\t{w}",
+                p.step,
+                p.birth_a,
+                p.birth_seconds,
+                p.id.entity(),
+                p.parent.entity(),
+                p.mass,
+                p.metals,
+                p.thermal
+            )?;
+        }
+        self.births.flush()?;
+        Ok(())
+    }
+
+    // Use the writer itself to reconstruct the endpoint rows on resume.
+    fn summary(
+        run: &Universe,
+        steps: &mut dyn Write,
+        holes: Option<&mut dyn Write>,
+        winds: Option<&mut dyn Write>,
+    ) -> Result<()> {
         let s = run.sources().ok_or("missing source history")?;
         let (last, b) = (s.last, s.total);
         // A rank's gas vector includes ghost cells. Count only owners in
@@ -564,7 +605,7 @@ impl SourceHistory {
                 sum([0., 0.])
             };
         write!(
-            self.steps,
+            steps,
             "{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}",
             run.steps,
             run.a,
@@ -597,28 +638,11 @@ impl SourceHistory {
             b.scaled_thermal,
             b.scaled_binding,
         ] {
-            write!(self.steps, "\t{value}")?;
+            write!(steps, "\t{value}")?;
         }
-        writeln!(self.steps)?;
-        let first = s.stars.partition_point(|p| p.step < run.steps);
-        for p in &s.stars[first..] {
-            let ([x, y, z], [u, v, w]) = (p.position, p.velocity);
-            writeln!(
-                self.births,
-                "{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{x}\t{y}\t{z}\t{u}\t{v}\t{w}",
-                p.step,
-                p.birth_a,
-                p.birth_seconds,
-                p.id.entity(),
-                p.parent.entity(),
-                p.mass,
-                p.metals,
-                p.thermal
-            )?;
-        }
-        self.steps.flush()?;
-        self.births.flush()?;
-        if let Some(out) = &mut self.holes {
+        writeln!(steps)?;
+        steps.flush()?;
+        if let Some(out) = holes {
             let model = run.k08().ok_or("missing K08 history")?;
             let (q, b, t) = (model.sample, model.last, model.total);
             let hole = model.hole;
@@ -657,7 +681,7 @@ impl SourceHistory {
             writeln!(out)?;
             out.flush()?;
         }
-        if let Some(winds) = &mut self.winds {
+        if let Some(winds) = winds {
             let model = s.config.wind.ok_or("missing wind model")?;
             let budget = s.wind_budget().ok_or("missing wind budget")?;
             writeln!(
@@ -930,6 +954,9 @@ pub fn run(args: &[String]) -> Result<()> {
         }
         run
     };
+    if divided {
+        resume::check(folder, &universe, resumed)?;
+    }
     let mut sources = collectively(
         stars
             .map(|s| SourceHistory::open(folder, s.wind.is_some(), k08.is_some(), divided))
