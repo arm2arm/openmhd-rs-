@@ -8,6 +8,9 @@ labels on every tile. These are measurements on unchanged gas
 histories. Feeding back the flux change could alter the mesh,
 clock, reconstruction and subsequent evolution.
 
+The [one-interval live preflight](feedback/README.md) now checks
+feedback separately on seed 104729 through 0.636 cell spacings.
+
 ![Full thermal integration error, pressure-work error, projected pressure and entropy on the moving faces](motion.png)
 
 ## What changes when the face moves?

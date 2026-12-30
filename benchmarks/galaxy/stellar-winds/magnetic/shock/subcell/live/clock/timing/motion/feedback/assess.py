@@ -132,8 +132,11 @@ def parse(mode, text, data):
                 estimates[int(label)] = numbers(values)
         record = step(next(sequence), steps, jump, worst)
         steps.append(record)
+        bands = record["bands"]
         data["steps"].append(dict(mode=mode, step=index, t=record["t"], dt=record["dt"],
-                                  travel=record["travel"], **safe, **feed))
+                                  travel=record["travel"], central_entropy=bands[.5]["mae"],
+                                  other_entropy=mean(bands[k]["mae"] for k in BANDS[1:]),
+                                  **safe, **feed))
     switch = digest(sequence, "SWITCH")
     check(worst, "outer clock", float(switch[0])-steps[-1]["t"])
     require(int(switch[1]) == 1 and len(steps) >= 2, "wrong interval length")
@@ -251,6 +254,8 @@ def report(data):
     for q in data["contrasts"]:
         if q["change"] > 0:
             print("Increase", q["mode"], q["baseline"], q["event"], q["group"], q["field"], q["change"])
+    for key in ("min_rho", "min_p"):
+        print("min", key, min(q[key] for q in data["steps"]+data["outer"]))
     for key in ("mass", "momentum", "energy", "conserved", "volume", "sweep", "ledger", "motion"):
         print("max", key, max(q.get(key, 0.) for q in data["cases"]))
     if data["changes"]:
