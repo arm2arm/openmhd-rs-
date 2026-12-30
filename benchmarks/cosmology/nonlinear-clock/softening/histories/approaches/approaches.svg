@@ -1,0 +1,241 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="1100" viewBox="0 0 1100 1100" font-family="Arial, Helvetica, sans-serif">
+<title>Effect of delaying one clock change for each crossing direction</title>
+<desc>Each pair compares its direction’s delay with the ordinary clock, measuring deviations from the same finer local integration.</desc>
+<rect width="1100" height="1100" fill="#ffffff"/>
+<text x="30" y="43" text-anchor="start" font-size="27" font-weight="700" fill="#213449">Does a one-interval delay bring each pair closer to the reference?</text>
+<text x="30" y="75" text-anchor="start" font-size="18" font-weight="400" fill="#213449">Each dot compares the delayed and ordinary timestep rules on the same pair. The reference uses η/64.</text>
+<text x="30" y="106" text-anchor="start" font-size="16" font-weight="700" fill="#00796f">Closer to the reference</text>
+<text x="254" y="106" text-anchor="start" font-size="16" font-weight="700" fill="#a0451f">Farther from the reference</text>
+<text x="1070" y="106" text-anchor="end" font-size="16" font-weight="400" fill="#213449">1 = unchanged RMS difference</text>
+<text x="32" y="158" text-anchor="start" font-size="18" font-weight="700" fill="#213449">Particle IDs</text>
+<text x="456" y="142" text-anchor="middle" font-size="18" font-weight="700" fill="#213449">Position</text>
+<text x="322.0" y="166" text-anchor="middle" font-size="14" font-weight="400" fill="#213449">0.125</text>
+<text x="366.6666666666667" y="166" text-anchor="middle" font-size="14" font-weight="400" fill="#213449">0.25</text>
+<text x="411.3333333333333" y="166" text-anchor="middle" font-size="14" font-weight="400" fill="#213449">0.5</text>
+<text x="456.0" y="166" text-anchor="middle" font-size="14" font-weight="400" fill="#213449">1</text>
+<text x="500.6666666666667" y="166" text-anchor="middle" font-size="14" font-weight="400" fill="#213449">2</text>
+<text x="545.3333333333334" y="166" text-anchor="middle" font-size="14" font-weight="400" fill="#213449">4</text>
+<text x="590.0" y="166" text-anchor="middle" font-size="14" font-weight="400" fill="#213449">8</text>
+<text x="864" y="142" text-anchor="middle" font-size="18" font-weight="700" fill="#213449">Canonical momentum</text>
+<text x="730.0" y="166" text-anchor="middle" font-size="14" font-weight="400" fill="#213449">0.125</text>
+<text x="774.6666666666666" y="166" text-anchor="middle" font-size="14" font-weight="400" fill="#213449">0.25</text>
+<text x="819.3333333333334" y="166" text-anchor="middle" font-size="14" font-weight="400" fill="#213449">0.5</text>
+<text x="864.0" y="166" text-anchor="middle" font-size="14" font-weight="400" fill="#213449">1</text>
+<text x="908.6666666666666" y="166" text-anchor="middle" font-size="14" font-weight="400" fill="#213449">2</text>
+<text x="953.3333333333334" y="166" text-anchor="middle" font-size="14" font-weight="400" fill="#213449">4</text>
+<text x="998.0" y="166" text-anchor="middle" font-size="14" font-weight="400" fill="#213449">8</text>
+<rect x="22" y="176" width="1056" height="26" rx="3" fill="#eaf0f6"/>
+<text x="32" y="195" text-anchor="start" font-size="16" font-weight="700" fill="#213449">Inward crossing at a = 0.354</text>
+<path d="M 456 205 v 144" stroke="#688196" stroke-width="1.3"/>
+<path d="M 864 205 v 144" stroke="#688196" stroke-width="1.3"/>
+<text x="34" y="221" text-anchor="start" font-size="16" font-weight="400" fill="#213449">110645 – 118774</text>
+<path d="M 456 216 H 383.3267" stroke="#00796f" stroke-width="2"/>
+<circle cx="383.3267" cy="216" r="4.6" fill="#00796f"/>
+<text x="658" y="221" text-anchor="end" font-size="15" font-weight="600" fill="#00796f">0.324</text>
+<path d="M 864 216 H 863.4845" stroke="#00796f" stroke-width="2"/>
+<circle cx="863.4845" cy="216" r="4.6" fill="#00796f"/>
+<text x="1066" y="221" text-anchor="end" font-size="15" font-weight="600" fill="#00796f">0.992</text>
+<text x="34" y="245" text-anchor="start" font-size="16" font-weight="400" fill="#213449">80546 – 80739</text>
+<path d="M 456 240 H 383.5165" stroke="#00796f" stroke-width="2"/>
+<circle cx="383.5165" cy="240" r="4.6" fill="#00796f"/>
+<text x="658" y="245" text-anchor="end" font-size="15" font-weight="600" fill="#00796f">0.325</text>
+<path d="M 864 240 H 836.8674" stroke="#00796f" stroke-width="2"/>
+<circle cx="836.8674" cy="240" r="4.6" fill="#00796f"/>
+<text x="1066" y="245" text-anchor="end" font-size="15" font-weight="600" fill="#00796f">0.656</text>
+<text x="34" y="269" text-anchor="start" font-size="16" font-weight="400" fill="#213449">287 – 4253</text>
+<path d="M 456 264 H 392.7827" stroke="#00796f" stroke-width="2"/>
+<circle cx="392.7827" cy="264" r="4.6" fill="#00796f"/>
+<text x="658" y="269" text-anchor="end" font-size="15" font-weight="600" fill="#00796f">0.375</text>
+<path d="M 864 264 H 818.3565" stroke="#00796f" stroke-width="2"/>
+<circle cx="818.3565" cy="264" r="4.6" fill="#00796f"/>
+<text x="1066" y="269" text-anchor="end" font-size="15" font-weight="600" fill="#00796f">0.492</text>
+<text x="34" y="293" text-anchor="start" font-size="16" font-weight="400" fill="#213449">226219 – 230250</text>
+<path d="M 456 288 H 397.2331" stroke="#00796f" stroke-width="2"/>
+<circle cx="397.2331" cy="288" r="4.6" fill="#00796f"/>
+<text x="658" y="293" text-anchor="end" font-size="15" font-weight="600" fill="#00796f">0.402</text>
+<path d="M 864 288 H 813.3678" stroke="#00796f" stroke-width="2"/>
+<circle cx="813.3678" cy="288" r="4.6" fill="#00796f"/>
+<text x="1066" y="293" text-anchor="end" font-size="15" font-weight="600" fill="#00796f">0.456</text>
+<text x="34" y="317" text-anchor="start" font-size="16" font-weight="400" fill="#213449">186936 – 195256</text>
+<path d="M 456 312 H 385.9742" stroke="#00796f" stroke-width="2"/>
+<circle cx="385.9742" cy="312" r="4.6" fill="#00796f"/>
+<text x="658" y="317" text-anchor="end" font-size="15" font-weight="600" fill="#00796f">0.337</text>
+<path d="M 864 312 H 784.1929" stroke="#00796f" stroke-width="2"/>
+<circle cx="784.1929" cy="312" r="4.6" fill="#00796f"/>
+<text x="1066" y="317" text-anchor="end" font-size="15" font-weight="600" fill="#00796f">0.290</text>
+<text x="34" y="341" text-anchor="start" font-size="16" font-weight="400" fill="#213449">101931 – 106092</text>
+<path d="M 456 336 H 344.9992" stroke="#00796f" stroke-width="2"/>
+<circle cx="344.9992" cy="336" r="4.6" fill="#00796f"/>
+<text x="658" y="341" text-anchor="end" font-size="15" font-weight="600" fill="#00796f">0.179</text>
+<path d="M 864 336 H 817.2019" stroke="#00796f" stroke-width="2"/>
+<circle cx="817.2019" cy="336" r="4.6" fill="#00796f"/>
+<text x="1066" y="341" text-anchor="end" font-size="15" font-weight="600" fill="#00796f">0.484</text>
+<rect x="22" y="357" width="1056" height="26" rx="3" fill="#eaf0f6"/>
+<text x="32" y="376" text-anchor="start" font-size="16" font-weight="700" fill="#213449">Inward crossing at a = 0.595</text>
+<path d="M 456 386 v 336" stroke="#688196" stroke-width="1.3"/>
+<path d="M 864 386 v 336" stroke="#688196" stroke-width="1.3"/>
+<text x="34" y="402" text-anchor="start" font-size="16" font-weight="400" fill="#213449">246684 – 250654</text>
+<path d="M 456 397 H 378.7875" stroke="#00796f" stroke-width="2"/>
+<circle cx="378.7875" cy="397" r="4.6" fill="#00796f"/>
+<text x="658" y="402" text-anchor="end" font-size="15" font-weight="600" fill="#00796f">0.302</text>
+<path d="M 864 397 H 831.6295" stroke="#00796f" stroke-width="2"/>
+<circle cx="831.6295" cy="397" r="4.6" fill="#00796f"/>
+<text x="1066" y="402" text-anchor="end" font-size="15" font-weight="600" fill="#00796f">0.605</text>
+<text x="34" y="426" text-anchor="start" font-size="16" font-weight="400" fill="#213449">165125 – 173381</text>
+<path d="M 456 421 H 395.1606" stroke="#00796f" stroke-width="2"/>
+<circle cx="395.1606" cy="421" r="4.6" fill="#00796f"/>
+<text x="658" y="426" text-anchor="end" font-size="15" font-weight="600" fill="#00796f">0.389</text>
+<path d="M 864 421 H 830.7684" stroke="#00796f" stroke-width="2"/>
+<circle cx="830.7684" cy="421" r="4.6" fill="#00796f"/>
+<text x="1066" y="426" text-anchor="end" font-size="15" font-weight="600" fill="#00796f">0.597</text>
+<text x="34" y="450" text-anchor="start" font-size="16" font-weight="400" fill="#213449">32892 – 36861</text>
+<path d="M 456 445 H 411.1836" stroke="#00796f" stroke-width="2"/>
+<circle cx="411.1836" cy="445" r="4.6" fill="#00796f"/>
+<text x="658" y="450" text-anchor="end" font-size="15" font-weight="600" fill="#00796f">0.499</text>
+<path d="M 864 445 H 823.4973" stroke="#00796f" stroke-width="2"/>
+<circle cx="823.4973" cy="445" r="4.6" fill="#00796f"/>
+<text x="1066" y="450" text-anchor="end" font-size="15" font-weight="600" fill="#00796f">0.533</text>
+<text x="34" y="474" text-anchor="start" font-size="16" font-weight="400" fill="#213449">63314 – 63504</text>
+<path d="M 456 469 H 406.9244" stroke="#00796f" stroke-width="2"/>
+<circle cx="406.9244" cy="469" r="4.6" fill="#00796f"/>
+<text x="658" y="474" text-anchor="end" font-size="15" font-weight="600" fill="#00796f">0.467</text>
+<path d="M 864 469 H 840.1542" stroke="#00796f" stroke-width="2"/>
+<circle cx="840.1542" cy="469" r="4.6" fill="#00796f"/>
+<text x="1066" y="474" text-anchor="end" font-size="15" font-weight="600" fill="#00796f">0.691</text>
+<text x="34" y="498" text-anchor="start" font-size="16" font-weight="400" fill="#213449">213330 – 217492</text>
+<path d="M 456 493 H 389.0599" stroke="#00796f" stroke-width="2"/>
+<circle cx="389.0599" cy="493" r="4.6" fill="#00796f"/>
+<text x="658" y="498" text-anchor="end" font-size="15" font-weight="600" fill="#00796f">0.354</text>
+<path d="M 864 493 H 755.5278" stroke="#00796f" stroke-width="2"/>
+<circle cx="755.5278" cy="493" r="4.6" fill="#00796f"/>
+<text x="1066" y="498" text-anchor="end" font-size="15" font-weight="600" fill="#00796f">0.186</text>
+<text x="34" y="522" text-anchor="start" font-size="16" font-weight="400" fill="#213449">210432 – 214401</text>
+<path d="M 456 517 H 372.4736" stroke="#00796f" stroke-width="2"/>
+<circle cx="372.4736" cy="517" r="4.6" fill="#00796f"/>
+<text x="658" y="522" text-anchor="end" font-size="15" font-weight="600" fill="#00796f">0.274</text>
+<path d="M 864 517 H 815.0360" stroke="#00796f" stroke-width="2"/>
+<circle cx="815.0360" cy="517" r="4.6" fill="#00796f"/>
+<text x="1066" y="522" text-anchor="end" font-size="15" font-weight="600" fill="#00796f">0.468</text>
+<text x="34" y="546" text-anchor="start" font-size="16" font-weight="400" fill="#213449">74882 – 87423</text>
+<path d="M 456 541 H 371.4937" stroke="#00796f" stroke-width="2"/>
+<circle cx="371.4937" cy="541" r="4.6" fill="#00796f"/>
+<text x="658" y="546" text-anchor="end" font-size="15" font-weight="600" fill="#00796f">0.269</text>
+<path d="M 864 541 H 753.7691" stroke="#00796f" stroke-width="2"/>
+<circle cx="753.7691" cy="541" r="4.6" fill="#00796f"/>
+<text x="1066" y="546" text-anchor="end" font-size="15" font-weight="600" fill="#00796f">0.181</text>
+<text x="34" y="570" text-anchor="start" font-size="16" font-weight="400" fill="#213449">38912 – 42940</text>
+<path d="M 456 565 H 407.1556" stroke="#00796f" stroke-width="2"/>
+<circle cx="407.1556" cy="565" r="4.6" fill="#00796f"/>
+<text x="658" y="570" text-anchor="end" font-size="15" font-weight="600" fill="#00796f">0.469</text>
+<path d="M 864 565 H 845.7489" stroke="#00796f" stroke-width="2"/>
+<circle cx="845.7489" cy="565" r="4.6" fill="#00796f"/>
+<text x="1066" y="570" text-anchor="end" font-size="15" font-weight="600" fill="#00796f">0.753</text>
+<text x="34" y="594" text-anchor="start" font-size="16" font-weight="400" fill="#213449">138812 – 138878</text>
+<path d="M 456 589 H 386.1798" stroke="#00796f" stroke-width="2"/>
+<circle cx="386.1798" cy="589" r="4.6" fill="#00796f"/>
+<text x="658" y="594" text-anchor="end" font-size="15" font-weight="600" fill="#00796f">0.338</text>
+<path d="M 864 589 H 746.4285" stroke="#00796f" stroke-width="2"/>
+<circle cx="746.4285" cy="589" r="4.6" fill="#00796f"/>
+<text x="1066" y="594" text-anchor="end" font-size="15" font-weight="600" fill="#00796f">0.161</text>
+<text x="34" y="618" text-anchor="start" font-size="16" font-weight="400" fill="#213449">118806 – 126933</text>
+<path d="M 456 613 H 407.7589" stroke="#00796f" stroke-width="2"/>
+<circle cx="407.7589" cy="613" r="4.6" fill="#00796f"/>
+<text x="658" y="618" text-anchor="end" font-size="15" font-weight="600" fill="#00796f">0.473</text>
+<path d="M 864 613 H 818.7543" stroke="#00796f" stroke-width="2"/>
+<circle cx="818.7543" cy="613" r="4.6" fill="#00796f"/>
+<text x="1066" y="618" text-anchor="end" font-size="15" font-weight="600" fill="#00796f">0.496</text>
+<text x="34" y="642" text-anchor="start" font-size="16" font-weight="400" fill="#213449">137331 – 137519</text>
+<path d="M 456 637 H 438.2964" stroke="#00796f" stroke-width="2"/>
+<circle cx="438.2964" cy="637" r="4.6" fill="#00796f"/>
+<text x="658" y="642" text-anchor="end" font-size="15" font-weight="600" fill="#00796f">0.760</text>
+<path d="M 864 637 H 823.4411" stroke="#00796f" stroke-width="2"/>
+<circle cx="823.4411" cy="637" r="4.6" fill="#00796f"/>
+<text x="1066" y="642" text-anchor="end" font-size="15" font-weight="600" fill="#00796f">0.533</text>
+<text x="34" y="666" text-anchor="start" font-size="16" font-weight="400" fill="#213449">104851 – 109008</text>
+<path d="M 456 661 H 427.1808" stroke="#00796f" stroke-width="2"/>
+<circle cx="427.1808" cy="661" r="4.6" fill="#00796f"/>
+<text x="658" y="666" text-anchor="end" font-size="15" font-weight="600" fill="#00796f">0.639</text>
+<path d="M 864 661 H 800.4077" stroke="#00796f" stroke-width="2"/>
+<circle cx="800.4077" cy="661" r="4.6" fill="#00796f"/>
+<text x="1066" y="666" text-anchor="end" font-size="15" font-weight="600" fill="#00796f">0.373</text>
+<text x="34" y="690" text-anchor="start" font-size="16" font-weight="400" fill="#213449">182782 – 186942</text>
+<path d="M 456 685 H 432.0938" stroke="#00796f" stroke-width="2"/>
+<circle cx="432.0938" cy="685" r="4.6" fill="#00796f"/>
+<text x="658" y="690" text-anchor="end" font-size="15" font-weight="600" fill="#00796f">0.690</text>
+<path d="M 864 685 H 848.4012" stroke="#00796f" stroke-width="2"/>
+<circle cx="848.4012" cy="685" r="4.6" fill="#00796f"/>
+<text x="1066" y="690" text-anchor="end" font-size="15" font-weight="600" fill="#00796f">0.785</text>
+<text x="34" y="714" text-anchor="start" font-size="16" font-weight="400" fill="#213449">150133 – 158392</text>
+<path d="M 456 709 H 400.7651" stroke="#00796f" stroke-width="2"/>
+<circle cx="400.7651" cy="709" r="4.6" fill="#00796f"/>
+<text x="658" y="714" text-anchor="end" font-size="15" font-weight="600" fill="#00796f">0.424</text>
+<path d="M 864 709 H 816.2536" stroke="#00796f" stroke-width="2"/>
+<circle cx="816.2536" cy="709" r="4.6" fill="#00796f"/>
+<text x="1066" y="714" text-anchor="end" font-size="15" font-weight="600" fill="#00796f">0.477</text>
+<rect x="22" y="730" width="1056" height="26" rx="3" fill="#eaf0f6"/>
+<text x="32" y="749" text-anchor="start" font-size="16" font-weight="700" fill="#213449">Outward crossing at a = 0.354</text>
+<path d="M 456 759 v 72" stroke="#688196" stroke-width="1.3"/>
+<path d="M 864 759 v 72" stroke="#688196" stroke-width="1.3"/>
+<text x="34" y="775" text-anchor="start" font-size="16" font-weight="400" fill="#213449">3607 – 15891</text>
+<path d="M 456 770 H 446.0679" stroke="#00796f" stroke-width="2"/>
+<circle cx="446.0679" cy="770" r="4.6" fill="#00796f"/>
+<text x="658" y="775" text-anchor="end" font-size="15" font-weight="600" fill="#00796f">0.857</text>
+<path d="M 864 770 H 847.5269" stroke="#00796f" stroke-width="2"/>
+<circle cx="847.5269" cy="770" r="4.6" fill="#00796f"/>
+<text x="1066" y="775" text-anchor="end" font-size="15" font-weight="600" fill="#00796f">0.774</text>
+<text x="34" y="799" text-anchor="start" font-size="16" font-weight="400" fill="#213449">83130 – 87229</text>
+<path d="M 456 794 H 426.9865" stroke="#00796f" stroke-width="2"/>
+<circle cx="426.9865" cy="794" r="4.6" fill="#00796f"/>
+<text x="658" y="799" text-anchor="end" font-size="15" font-weight="600" fill="#00796f">0.637</text>
+<path d="M 864 794 H 818.3877" stroke="#00796f" stroke-width="2"/>
+<circle cx="818.3877" cy="794" r="4.6" fill="#00796f"/>
+<text x="1066" y="799" text-anchor="end" font-size="15" font-weight="600" fill="#00796f">0.493</text>
+<text x="34" y="823" text-anchor="start" font-size="16" font-weight="400" fill="#213449">189783 – 189846</text>
+<path d="M 456 818 H 428.8824" stroke="#00796f" stroke-width="2"/>
+<circle cx="428.8824" cy="818" r="4.6" fill="#00796f"/>
+<text x="658" y="823" text-anchor="end" font-size="15" font-weight="600" fill="#00796f">0.657</text>
+<path d="M 864 818 H 851.4663" stroke="#00796f" stroke-width="2"/>
+<circle cx="851.4663" cy="818" r="4.6" fill="#00796f"/>
+<text x="1066" y="823" text-anchor="end" font-size="15" font-weight="600" fill="#00796f">0.823</text>
+<rect x="22" y="839" width="1056" height="26" rx="3" fill="#eaf0f6"/>
+<text x="32" y="858" text-anchor="start" font-size="16" font-weight="700" fill="#213449">Outward crossing at a = 0.595</text>
+<path d="M 456 868 v 120" stroke="#688196" stroke-width="1.3"/>
+<path d="M 864 868 v 120" stroke="#688196" stroke-width="1.3"/>
+<text x="34" y="884" text-anchor="start" font-size="16" font-weight="400" fill="#213449">131547 – 135834</text>
+<path d="M 456 879 H 440.4579" stroke="#00796f" stroke-width="2"/>
+<circle cx="440.4579" cy="879" r="4.6" fill="#00796f"/>
+<text x="658" y="884" text-anchor="end" font-size="15" font-weight="600" fill="#00796f">0.786</text>
+<path d="M 864 879 H 831.2394" stroke="#00796f" stroke-width="2"/>
+<circle cx="831.2394" cy="879" r="4.6" fill="#00796f"/>
+<text x="1066" y="884" text-anchor="end" font-size="15" font-weight="600" fill="#00796f">0.601</text>
+<text x="34" y="908" text-anchor="start" font-size="16" font-weight="400" fill="#213449">98176 – 106241</text>
+<path d="M 456 903 H 452.0435" stroke="#00796f" stroke-width="2"/>
+<circle cx="452.0435" cy="903" r="4.6" fill="#00796f"/>
+<text x="658" y="908" text-anchor="end" font-size="15" font-weight="600" fill="#00796f">0.940</text>
+<path d="M 864 903 H 840.7729" stroke="#00796f" stroke-width="2"/>
+<circle cx="840.7729" cy="903" r="4.6" fill="#00796f"/>
+<text x="1066" y="908" text-anchor="end" font-size="15" font-weight="600" fill="#00796f">0.697</text>
+<text x="34" y="932" text-anchor="start" font-size="16" font-weight="400" fill="#213449">88770 – 92738</text>
+<path d="M 456 927 H 440.2433" stroke="#00796f" stroke-width="2"/>
+<circle cx="440.2433" cy="927" r="4.6" fill="#00796f"/>
+<text x="658" y="932" text-anchor="end" font-size="15" font-weight="600" fill="#00796f">0.783</text>
+<path d="M 864 927 H 827.1159" stroke="#00796f" stroke-width="2"/>
+<circle cx="827.1159" cy="927" r="4.6" fill="#00796f"/>
+<text x="1066" y="932" text-anchor="end" font-size="15" font-weight="600" fill="#00796f">0.564</text>
+<text x="34" y="956" text-anchor="start" font-size="16" font-weight="400" fill="#213449">196779 – 217388</text>
+<path d="M 456 951 H 420.5173" stroke="#00796f" stroke-width="2"/>
+<circle cx="420.5173" cy="951" r="4.6" fill="#00796f"/>
+<text x="658" y="956" text-anchor="end" font-size="15" font-weight="600" fill="#00796f">0.577</text>
+<path d="M 864 951 H 798.3223" stroke="#00796f" stroke-width="2"/>
+<circle cx="798.3223" cy="951" r="4.6" fill="#00796f"/>
+<text x="1066" y="956" text-anchor="end" font-size="15" font-weight="600" fill="#00796f">0.361</text>
+<text x="34" y="980" text-anchor="start" font-size="16" font-weight="400" fill="#213449">240267 – 248461</text>
+<path d="M 456 975 H 410.4858" stroke="#00796f" stroke-width="2"/>
+<circle cx="410.4858" cy="975" r="4.6" fill="#00796f"/>
+<text x="658" y="980" text-anchor="end" font-size="15" font-weight="600" fill="#00796f">0.493</text>
+<path d="M 864 975 H 804.1461" stroke="#00796f" stroke-width="2"/>
+<circle cx="804.1461" cy="975" r="4.6" fill="#00796f"/>
+<text x="1066" y="980" text-anchor="end" font-size="15" font-weight="600" fill="#00796f">0.395</text>
+<text x="30" y="1047" text-anchor="start" font-size="16" font-weight="400" fill="#213449">Ratio = RMS with the delay divided by RMS with the ordinary rule. Both axes use a logarithmic scale.</text>
+<text x="30" y="1075" text-anchor="start" font-size="16" font-weight="400" fill="#53667b">Pairs share no members. Direct-force neighbourhoods are separated at each midpoint.</text>
+</svg>

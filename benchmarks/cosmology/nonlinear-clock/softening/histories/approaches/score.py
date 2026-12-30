@@ -7,6 +7,7 @@ from math import fsum, hypot, sqrt, remainder
 from pathlib import Path
 
 from roster import baselines, select, preflight, verify, load, plans, MODES, REFERENCES, MID, HERE
+from crossing import inventory
 from packet import SIZE, digest, require
 
 TRIALS = ("refresh", *MODES, "finer")
