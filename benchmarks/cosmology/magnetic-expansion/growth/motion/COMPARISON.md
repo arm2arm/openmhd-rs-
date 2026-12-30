@@ -11,16 +11,19 @@ stopped at the first resolution.
 
 ## What changed
 
-All three experiments follow one planar compression from a = 0.25
+All four experiments follow one planar compression from a = 0.25
 to 0.3125 with live gas, dark matter, synchronized gravity and
 zero or transverse magnetic field. The [common setup](PROTOCOL.md)
 defines the geometry, clocks, initial conditions and limits.
+The first three use ε = 1/16. The last repeats the product case
+with half that gravitational softening.
 
 | Reconstruction | 8³ warm cases passed | 16³ warm cases passed | Change in moving gas growth with the guide at 8³ |
 | --- | ---: | ---: | ---: |
 | [Limited linear](RESULTS.md) | 0/8 | Withheld | +0.003729 |
 | [Compact HLLD](compact/RESULTS.md) | 4/8 | Withheld | −0.000759 |
 | [Product HLLD](product/RESULTS.md) | 8/8 | 8/8 | −0.003531 |
+| [Product HLLD, ε = 1/32](half/RESULTS.md) | 8/8 | 8/8 | −0.003455 |
 | Independent two-fluid calculation | | | −0.004109 |
 
 The signed comparison uses 64 steps. The guide should slow growth.
@@ -28,7 +31,10 @@ The original method reversed this trend even with stationary cells.
 Compact HLLD recovered the sign. Product HLLD improved both the
 stationary and moving results. The [material flux comparison](flux/README.md)
 shows that a small induction error can coexist with a gas growth
-failure.
+failure. At smaller softening all 16³ dark growth errors decreased,
+but gas errors increased at both resolutions. The [opening force
+comparison](half/force/README.md) isolates the effect of replacing
+gas volumes by centroids when summing forces from dark particles.
 
 ## Why a moving centroid sum differs from the volume integral
 
@@ -57,21 +63,23 @@ parts at 64 steps with a guide, in growth units.
 | Compact 8³ | −0.016001 | +0.000098 | −0.008793 | −6.27 × 10⁻¹⁰ |
 | Product 8³ | −0.005273 | +0.000097 | −0.008833 | −9.60 × 10⁻¹⁰ |
 | Product 16³ | −0.001525 | −0.000007 | −0.002401 | −2.27 × 10⁻¹⁰ |
+| Product 8³, ε = 1/32 | −0.013561 | +0.000579 | −0.008467 | −1.06 × 10⁻⁹ |
+| Product 16³, ε = 1/32 | −0.002393 | +0.000114 | −0.002391 | −3.79 × 10⁻¹⁰ |
 
 Most of the difference between the two measurements comes from
 sampling the uniform background on unequal widths. Even the compact
 method would meet the 2% gas bound using its moving integral at
 8³. The registered comparison keeps the centroid measurement.
-Only the product reconstruction passed the complete set of 20
-cases. No method is promoted to the default by this result.
+The product reconstruction passed all 20 cases at each softening.
+The defaults are unchanged.
 
 ## Reproduce
 
-From this directory, the first command verifies all 44 physical
+From this directory, the first command verifies all 64 physical
 histories against the archived inputs, receipts and original
 decisions. It preserves the failures. The second redraws the plot.
 
 ```sh
-python3 -B quadrature.py linear compact product | cmp - terms.json
+python3 -B quadrature.py linear compact product half | cmp - terms.json
 python3 -B chart.py terms.json | cmp - growth.svg
 ```

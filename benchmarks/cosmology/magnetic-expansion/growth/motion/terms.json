@@ -127,6 +127,254 @@
     },
     "through": "n8"
   },
+  "half": {
+    "cases": {
+      "fixed-product-e32-warm-guide-16-32": {
+        "centroid": 1.1893257359639988,
+        "closure": 0.0,
+        "energy_defect": -1.6762064623137597e-12,
+        "growth_error": 0.002007013873846053,
+        "guide_response": 0.18932565441219446,
+        "integral": 1.1893257359639988,
+        "passed": true,
+        "perturbation": 0.0,
+        "target": 1.1917175295795852,
+        "uniform": 0.0
+      },
+      "fixed-product-e32-warm-guide-16-64": {
+        "centroid": 1.1893243656544918,
+        "closure": 0.0,
+        "energy_defect": -1.6772468017321046e-12,
+        "growth_error": 0.002008163734802837,
+        "guide_response": 0.18932428410863109,
+        "integral": 1.1893243656544918,
+        "passed": true,
+        "perturbation": 0.0,
+        "target": 1.1917175295795852,
+        "uniform": 0.0
+      },
+      "fixed-product-e32-warm-guide-8-32": {
+        "centroid": 1.1781584056205618,
+        "closure": 0.0,
+        "energy_defect": -6.121059232665638e-12,
+        "growth_error": 0.011377800210690348,
+        "guide_response": 0.178158420845666,
+        "integral": 1.1781584056205618,
+        "passed": true,
+        "perturbation": 0.0,
+        "target": 1.1917175295795852,
+        "uniform": 0.0
+      },
+      "fixed-product-e32-warm-guide-8-64": {
+        "centroid": 1.178156811565086,
+        "closure": 0.0,
+        "energy_defect": -6.122550478214993e-12,
+        "growth_error": 0.01137913782256561,
+        "guide_response": 0.17815682679172867,
+        "integral": 1.178156811565086,
+        "passed": true,
+        "perturbation": 0.0,
+        "target": 1.1917175295795852,
+        "uniform": 0.0
+      },
+      "fixed-product-e32-warm-zero-16-32": {
+        "centroid": 1.193397343065812,
+        "closure": 0.0,
+        "energy_defect": -1.7013109765292594e-12,
+        "growth_error": 0.002031421224400254,
+        "guide_response": null,
+        "integral": 1.193397343065812,
+        "passed": true,
+        "perturbation": 0.0,
+        "target": 1.1958265705419364,
+        "uniform": 0.0
+      },
+      "fixed-product-e32-warm-zero-16-64": {
+        "centroid": 1.1933975418537444,
+        "closure": 0.0,
+        "energy_defect": -1.7028589529572891e-12,
+        "growth_error": 0.0020312549896613907,
+        "guide_response": null,
+        "integral": 1.1933975418537444,
+        "passed": true,
+        "perturbation": 0.0,
+        "target": 1.1958265705419364,
+        "uniform": 0.0
+      },
+      "fixed-product-e32-warm-zero-8-32": {
+        "centroid": 1.1817893568690323,
+        "closure": 0.0,
+        "energy_defect": -6.229095826574795e-12,
+        "growth_error": 0.011738502905672354,
+        "guide_response": null,
+        "integral": 1.1817893568690323,
+        "passed": true,
+        "perturbation": 0.0,
+        "target": 1.1958265705419364,
+        "uniform": 0.0
+      },
+      "fixed-product-e32-warm-zero-8-64": {
+        "centroid": 1.1817892030348223,
+        "closure": 0.0,
+        "energy_defect": -6.2309731001900805e-12,
+        "growth_error": 0.011738631548292577,
+        "guide_response": null,
+        "integral": 1.1817892030348223,
+        "passed": true,
+        "perturbation": 0.0,
+        "target": 1.1958265705419364,
+        "uniform": 0.0
+      },
+      "planes-product-e32-warm-guide-16-32": {
+        "centroid": 1.187037264479311,
+        "closure": 2.4430517984368044e-14,
+        "energy_defect": -3.3418505186429484e-13,
+        "growth_error": 0.003927327562183058,
+        "guide_response": 0.1894403719713207,
+        "integral": 1.1894404764622606,
+        "passed": true,
+        "perturbation": -3.771216475761104e-10,
+        "target": 1.1917175295795852,
+        "uniform": -0.0024032116058034943
+      },
+      "planes-product-e32-warm-guide-16-64": {
+        "centroid": 1.1870475154165412,
+        "closure": 8.223576902731414e-15,
+        "energy_defect": -3.415911555893804e-13,
+        "growth_error": 0.003918725744195051,
+        "guide_response": 0.18943857168896472,
+        "integral": 1.189438676063658,
+        "passed": true,
+        "perturbation": -3.7928850075628625e-10,
+        "target": 1.1917175295795852,
+        "uniform": -0.002391160267836132
+      },
+      "planes-product-e32-warm-guide-8-32": {
+        "centroid": 1.1702276082033918,
+        "closure": 4.473165085215014e-15,
+        "energy_defect": -6.411018227793844e-14,
+        "growth_error": 0.01803273077959966,
+        "guide_response": 0.17873908715431108,
+        "integral": 1.178739666432404,
+        "passed": true,
+        "perturbation": -1.0526384801451756e-09,
+        "target": 1.1917175295795852,
+        "uniform": -0.008512057176377558
+      },
+      "planes-product-e32-warm-guide-8-64": {
+        "centroid": 1.170268534121356,
+        "closure": 4.118652299486909e-14,
+        "energy_defect": -9.616744520938442e-14,
+        "growth_error": 0.017998388817711652,
+        "guide_response": 0.17873525416475972,
+        "integral": 1.1787358303188173,
+        "passed": true,
+        "perturbation": -1.0587255373063175e-09,
+        "target": 1.1917175295795852,
+        "uniform": -0.008467295138698185
+      },
+      "planes-product-e32-warm-zero-16-32": {
+        "centroid": 1.1910612594549688,
+        "closure": 2.9101018545786156e-14,
+        "energy_defect": -3.283247787151463e-13,
+        "growth_error": 0.003984951668008829,
+        "guide_response": null,
+        "integral": 1.1935134507299783,
+        "passed": true,
+        "perturbation": -3.749377383564688e-10,
+        "target": 1.1958265705419364,
+        "uniform": -0.0024521909000465073
+      },
+      "planes-product-e32-warm-zero-16-64": {
+        "centroid": 1.191071940431872,
+        "closure": 1.539995606417784e-14,
+        "energy_defect": -3.3560698809570726e-13,
+        "growth_error": 0.003976019790148944,
+        "guide_response": null,
+        "integral": 1.1935132466878386,
+        "passed": true,
+        "perturbation": -3.770954679054528e-10,
+        "target": 1.1958265705419364,
+        "uniform": -0.002441305878856906
+      },
+      "planes-product-e32-warm-zero-8-32": {
+        "centroid": 1.1736857231738564,
+        "closure": 2.336810591206668e-14,
+        "energy_defect": -2.543846743698736e-14,
+        "growth_error": 0.018515099023230897,
+        "guide_response": null,
+        "integral": 1.1823775849048899,
+        "passed": true,
+        "perturbation": -1.0667623057308901e-09,
+        "target": 1.1958265705419364,
+        "uniform": -0.00869186066424867
+      },
+      "planes-product-e32-warm-zero-8-64": {
+        "centroid": 1.1737240051909645,
+        "closure": 6.059171897053963e-15,
+        "energy_defect": -5.485131150655554e-14,
+        "growth_error": 0.018483086005512073,
+        "guide_response": null,
+        "integral": 1.1823753302460638,
+        "passed": true,
+        "perturbation": -1.0730437079080055e-09,
+        "target": 1.1958265705419364,
+        "uniform": -0.008651323982058002
+      }
+    },
+    "passed": true,
+    "signed_terms": {
+      "warm-guide-16-32": {
+        "change_in_integral": 0.00011474049826176724,
+        "fixed_error": -0.0023917936155863906,
+        "perturbation": -3.771216475761104e-10,
+        "uniform": -0.0024032116058034943
+      },
+      "warm-guide-16-64": {
+        "change_in_integral": 0.00011431040916609625,
+        "fixed_error": -0.0023931639250933667,
+        "perturbation": -3.7928850075628625e-10,
+        "uniform": -0.002391160267836132
+      },
+      "warm-guide-8-32": {
+        "change_in_integral": 0.0005812608118420659,
+        "fixed_error": -0.013559123959023367,
+        "perturbation": -1.0526384801451756e-09,
+        "uniform": -0.008512057176377558
+      },
+      "warm-guide-8-64": {
+        "change_in_integral": 0.0005790187537313418,
+        "fixed_error": -0.013560718014499207,
+        "perturbation": -1.0587255373063175e-09,
+        "uniform": -0.008467295138698185
+      },
+      "warm-zero-16-32": {
+        "change_in_integral": 0.00011610766416625395,
+        "fixed_error": -0.002429227476124396,
+        "perturbation": -3.749377383564688e-10,
+        "uniform": -0.0024521909000465073
+      },
+      "warm-zero-16-64": {
+        "change_in_integral": 0.00011570483409428789,
+        "fixed_error": -0.0024290286881920586,
+        "perturbation": -3.770954679054528e-10,
+        "uniform": -0.002441305878856906
+      },
+      "warm-zero-8-32": {
+        "change_in_integral": 0.0005882280358575631,
+        "fixed_error": -0.014037213672904114,
+        "perturbation": -1.0667623057308901e-09,
+        "uniform": -0.00869186066424867
+      },
+      "warm-zero-8-64": {
+        "change_in_integral": 0.0005861272112415161,
+        "fixed_error": -0.014037367507114151,
+        "perturbation": -1.0730437079080055e-09,
+        "uniform": -0.008651323982058002
+      }
+    },
+    "through": "n16"
+  },
   "linear": {
     "cases": {
       "fixed-linear-warm-guide-8-32": {
