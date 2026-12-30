@@ -18,16 +18,17 @@ def bundle(path, files):
             archive.addfile(entry, BytesIO(data))
 
 
-def stage(previous, folder):
+def stage(previous, folder, *, onset=None):
     raw = (previous/"build-input.json").read_bytes()
     old = json.loads(raw)
     verified = json.loads((previous/"out/build.json").read_bytes())
     assert verified["plan"] == sha(raw) and verified["status"] == "finished"
-    assert not any(row["status"] for row in verified["commands"])
+    assert not any(row["status"] for row in verified["commands"]
+                   if not (onset and row["name"] == "fmt"))
     run = json.loads((previous/"done").read_bytes())
     assert run["status"] == "finished" and str(run["run_number"]) == "1"
     base = old["source_revision"]
-    tip = git("rev-parse", "HEAD").decode().strip()
+    tip = git("rev-parse", onset or "HEAD").decode().strip()
     assert not git("status", "--porcelain", "--", *SOURCES, *DRIVERS)
     lines = git("diff", "--no-renames", "--name-status", base, tip, "--", *SOURCES).decode()
     paths = []
@@ -43,6 +44,9 @@ def stage(previous, folder):
     plan = dict(old, source_revision=tip, identity=True, magnetic=False, format=paths,
                 example="cosmic-ids-mpi" if old["mpi"] else "cosmic-box",
                 delta=dict(base=base, base_plan=sha(raw), sha256=sha(changed), files=paths))
+    if onset:
+        assert old["example"] == "uv-onset" and not old["mpi"]
+        plan.update(example=old["example"], identity=False, format=old["format"])
     plan["drivers"]["build.py"] = sha(script)
     links = []
     for driver in DRIVERS:
@@ -53,7 +57,7 @@ def stage(previous, folder):
         links.extend(archive["parts"])
     packed = (json.dumps(plan, sort_keys=True, indent=2)+"\n").encode()
     key = sha(packed)
-    label = "ids-"+key[:10]
+    label = ("onset-" if onset else "ids-")+key[:10]
     folder.mkdir(parents=True, exist_ok=False)
     (folder/"build-input.json").write_bytes(packed)
     payload = folder/(label+".tar")
@@ -68,6 +72,8 @@ def stage(previous, folder):
     step.update(name="build-"+label, commands=[command])
     spec["inputs"]["files"] = [*links, payload.name]
     spec["outputs"]["files"] = [label+"/"+s for s in ("build.json", "fmt.diff", "clippy.log")]
+    if onset:
+        spec["outputs"]["files"].extend([label+"/tests.gz", label+"/solver.gz"])
     (folder/(label+".yaml")).write_text(json.dumps(spec, indent=2)+"\n")
     (folder/"origin").write_text(run["name"]+".1\n")
     (folder/"label").write_text(label+"\n")
@@ -75,5 +81,8 @@ def stage(previous, folder):
 
 
 if __name__ == "__main__":
-    for kind in ("root", "mpi"):
-        stage(Path(sys.argv[1])/kind, Path(sys.argv[2])/kind)
+    if len(sys.argv) == 4:
+        stage(Path(sys.argv[1]), Path(sys.argv[2]), onset=sys.argv[3])
+    else:
+        for kind in ("root", "mpi"):
+            stage(Path(sys.argv[1])/kind, Path(sys.argv[2])/kind)
