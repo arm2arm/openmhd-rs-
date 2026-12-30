@@ -75,3 +75,16 @@ of the physical records. Each job uses one CPU per MPI rank, 8 GiB,
 single-threaded libraries and a separate REANA workflow. Stage
 independent cases concurrently, and require a verified write before
 dispatching its readers. Keep failed checks and the original limits.
+
+### Public driver inputs fixed before MPI dispatch
+
+Use the [dense driver fixture](../source-driver-mpi/PROTOCOL.md) with
+16³ cells and 16³ unperturbed dark particles, the same source and sink
+settings, and the same final endpoints 0.0101 and 0.010101. Request the
+joint clock throughout with η = 6 × 10⁻¹⁴ and maximum bin 8. This
+symmetric initial state differs from the displaced active fixture above.
+Compare a direct three-rank history to a two-rank checkpoint continued
+on three ranks. Require equal per-ID physical records, births, sink
+history and clock decisions, with the same source tolerances. Request
+the dark-only clock at the same η and depth on a second three-rank
+reader and require rejection with unchanged files.

@@ -5,7 +5,7 @@ use galaxy_sim::vector::shift;
 const SEED: f64 = 0.0101;
 const SITES: [f64; 3] = [SEED, 0.010101, 0.010102];
 
-fn rejected(run: &mut Universe) {
+fn rejected(run: &mut Universe, joint: bool) {
     let (rank, _) = layout();
     let clock = (run.a, run.steps, run.repeated, run.released);
     let sources = run.sources().unwrap().clone();
@@ -14,11 +14,21 @@ fn rejected(run: &mut Universe) {
     let sites = run.gas.sites.clone();
     let dark = run.dark.clone();
     let pull = run.pull().to_vec();
-    let mismatch = run
-        .step_dark_blocks(SITES[1], 1.0 + rank as f64, 8)
-        .unwrap_err();
-    assert!(mismatch.to_string().contains("different dark block clocks"));
-    let depth = run.step_dark_blocks(SITES[1], 1e-40, 0).unwrap_err();
+    let depth = if joint {
+        let mismatch = if rank == 0 {
+            run.step_dark_blocks(SITES[1], 1., 8).unwrap_err()
+        } else {
+            run.step_particle_blocks(SITES[1], 1., 8).unwrap_err()
+        };
+        assert!(mismatch.to_string().contains("block clocks"));
+        run.step_particle_blocks(SITES[1], 1e-40, 0).unwrap_err()
+    } else {
+        let mismatch = run
+            .step_dark_blocks(SITES[1], 1.0 + rank as f64, 8)
+            .unwrap_err();
+        assert!(mismatch.to_string().contains("different dark block clocks"));
+        run.step_dark_blocks(SITES[1], 1e-40, 0).unwrap_err()
+    };
     assert!(
         depth.to_string().contains("requires a finer bin") || depth.to_string().contains("another"),
         "{depth}"
@@ -60,6 +70,7 @@ pub(super) fn replay(mode: &str, clock: &str) {
         run.enable_stars(config).unwrap();
         run.enable_k08(bh).unwrap();
     }
+    let joint = matches!(clock, "joint" | "limit");
     report(&run);
     for (i, end) in SITES.into_iter().enumerate() {
         let (first, drift, _) = run.background.step_factors(run.a, end).unwrap();
@@ -79,12 +90,36 @@ pub(super) fn replay(mode: &str, clock: &str) {
             run.step(end).unwrap();
         } else {
             let (eta, max_bin) = match clock {
-                "zero" => (1., 0),
-                "mixed" => (if i == 0 { 2.5e-5 } else { 2.5e-9 }, 8),
+                "zero" | "limit" => (1., 0),
+                "mixed" | "joint" => (if i == 0 { 2.5e-5 } else { 2.5e-9 }, 8),
                 _ => panic!("unknown active clock"),
             };
-            let b = run.step_dark_blocks(end, eta, max_bin).unwrap();
-            assert_eq!(b.particles_per_bin.iter().sum::<usize>(), N);
+            let b = if joint {
+                let r = run.step_particle_blocks(end, eta, max_bin).unwrap();
+                assert_eq!(r.dark_per_bin.iter().sum::<usize>(), N);
+                assert_eq!(r.stars_per_bin.iter().sum::<usize>(), births);
+                assert_eq!(r.hole_bin.is_some(), next_sink.is_some());
+                assert_eq!(
+                    r.gravity.particles_per_bin.iter().sum::<usize>(),
+                    N + births + usize::from(next_sink.is_some())
+                );
+                if rank == 0 {
+                    let sink = r
+                        .hole_bin
+                        .map_or_else(|| "null".to_owned(), |b| b.to_string());
+                    println!(
+                        "SPECIES {{\"step\":{},\"dark\":{:?},\"stars\":{:?},\"sink\":{sink}}}",
+                        i + 1,
+                        r.dark_per_bin,
+                        r.stars_per_bin
+                    );
+                }
+                r.gravity
+            } else {
+                let b = run.step_dark_blocks(end, eta, max_bin).unwrap();
+                assert_eq!(b.particles_per_bin.iter().sum::<usize>(), N);
+                b
+            };
             if rank == 0 {
                 println!(
                     "BINS {{\"step\":{},\"population\":{:?},\"kicks\":{:?},\"intervals\":{}}}",
@@ -96,8 +131,38 @@ pub(super) fn replay(mode: &str, clock: &str) {
             }
         }
         assert_eq!(run.a, end);
+        // Compare with the ordinary drift of the same starting orbit.
+        let error = |x: [f64; 3], y: [f64; 3]| {
+            x.into_iter()
+                .zip(y)
+                .map(|(a, b)| {
+                    let d = (a - b).abs();
+                    d.min(50. - d)
+                })
+                .fold(0., f64::max)
+        };
+        let mut offsets = [0_f64; 2];
         for (j, x) in positions.into_iter().enumerate() {
-            assert_eq!(run.stars()[j].position, x);
+            offsets[0] = offsets[0].max(error(run.stars()[j].position, x));
+        }
+        if let Some(position) = next_sink {
+            offsets[1] = error(run.black_hole().unwrap().position, position);
+        }
+        if joint {
+            if let Some(peers) = mhd_parallel::peers::current() {
+                peers.most(&mut offsets).unwrap();
+            }
+            if rank == 0 {
+                println!(
+                    "OFFSETS {{\"step\":{},\"stars\":{:e},\"sink\":{:e}}}",
+                    i + 1,
+                    offsets[0],
+                    offsets[1]
+                );
+            }
+        }
+        if clock != "joint" {
+            assert_eq!(offsets, [0.; 2]);
         }
         let s = run.sources().unwrap();
         assert!(s.star_count() > births && s.last.expected_sfr(config) > 0.);
@@ -112,8 +177,7 @@ pub(super) fn replay(mode: &str, clock: &str) {
             "host {}",
             model.sample.host_stars
         );
-        if let Some(position) = next_sink {
-            assert_eq!(hole.position, position);
+        if next_sink.is_some() {
             let rate = model.sample.bondi_kg_s.min(model.sample.eddington_kg_s);
             let dm = model.last.accreted;
             assert!(dm > 0. && model.last.heat > 0.);
@@ -126,7 +190,7 @@ pub(super) fn replay(mode: &str, clock: &str) {
         }
         report(&run);
         if i == 0 && mode == "guard" {
-            rejected(&mut run);
+            rejected(&mut run, joint);
         }
     }
     println!(
