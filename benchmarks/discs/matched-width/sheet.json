@@ -2,16 +2,16 @@
   "hydro_eligible": false,
   "pairs": {
     "2-10 grids": null,
-    "2-10-256": null,
+    "2-10-256": false,
     "2-10-512": null,
     "2-20 grids": null,
-    "2-20-256": null,
+    "2-20-256": true,
     "2-20-512": null,
     "2-50 grids": null,
     "2-50-256": true,
     "2-50-512": null,
     "53-20 grids": null,
-    "53-20-256": null,
+    "53-20-256": false,
     "53-20-512": null,
     "53-50 grids": null,
     "53-50-256": false,
@@ -597,9 +597,15 @@
   "runs": {
     "2-10-256-1": {
       "checks": {
-        "complete": false
+        "alpha": true,
+        "budgets": true,
+        "complete": true,
+        "gap": true,
+        "quarters": true,
+        "repeated": true,
+        "stored": true
       },
-      "end": 579.25,
+      "end": 600.0,
       "opened": 1.618900569e-12,
       "quarters": [
         {
@@ -629,10 +635,26 @@
           "stored": -0.010666590220769202,
           "target": 0.022222222222222223
         },
-        null
+        {
+          "alpha": 0.02258393564923155,
+          "densest": 7.827753519,
+          "gap": -0.019186468063806236,
+          "gap_ok": true,
+          "q": 2.63853728730875,
+          "stored": 0.0354687933717958,
+          "target": 0.022222222222222223
+        }
       ],
-      "repeated": 0.026354671033893478,
-      "whole": null
+      "repeated": 0.026294837862845092,
+      "whole": {
+        "alpha": 0.0218517079771608,
+        "densest": 12.49735078,
+        "gap": -0.019011736188913882,
+        "gap_ok": true,
+        "q": 2.562330099324063,
+        "stored": 0.002335592237340308,
+        "target": 0.022222222222222223
+      }
     },
     "2-10-512-1": {
       "checks": {
@@ -765,7 +787,7 @@
     },
     "2-20-256-3": {
       "checks": null,
-      "end": 574.5,
+      "end": 600.0,
       "opened": 1.473381417e-12,
       "quarters": [
         {
@@ -795,10 +817,26 @@
           "stored": 0.04162981198838713,
           "target": 0.011111111111111112
         },
-        null
+        {
+          "alpha": 0.01059532192088075,
+          "densest": 11.92416608,
+          "gap": -0.01562905124721159,
+          "gap_ok": true,
+          "q": 2.9231660662275,
+          "stored": -0.03077439234022583,
+          "target": 0.011111111111111112
+        }
       ],
-      "repeated": 0.028741279355409256,
-      "whole": null
+      "repeated": 0.028763424782768433,
+      "whole": {
+        "alpha": 0.011037918077733072,
+        "densest": 11.92416608,
+        "gap": -0.015497884348258897,
+        "gap_ok": true,
+        "q": 3.00747348831375,
+        "stored": 0.008909982034168443,
+        "target": 0.011111111111111112
+      }
     },
     "2-20-512-1": {
       "checks": {
@@ -1053,11 +1091,11 @@
     "1705bdae/runs/2-50-512-1/history.tsv": "f3e1bd8148024fe21b8cab275b59cc3c4ff834b7fb1d622e8d0a9befa9e47266",
     "1705bdae/runs/53-20-512-1/history.tsv": "f94c7149bc59e6276b13536976005e557205d0edb1747449dc3d275bdc6e2e36",
     "1705bdae/runs/53-50-512-1/history.tsv": "8b81f9ea60520a0a2e8b14bc7bb81e23ede3c504a29cbc74d3a23922890a2035",
-    "533b933f/runs/2-10-256-1/history.tsv": "a173a52d71ec9fc880ac21c13c8d146a317bc66476ec986459a5fa5d5849f706",
+    "533b933f/runs/2-10-256-1/history.tsv": "111b8b067ef394a6d59afa7bf59e8e8681eef539aafddcc2ef86b36cf08afdc3",
     "533b933f/runs/2-10-512-1/history.tsv": "4184a99606f3a261930e99147ce359f68ce9852bc00bfee2eaa533842d5ee595",
     "533b933f/runs/2-20-256-1/history.tsv": "42ad5bb217740249eb436392d2da48860a1c707dcd2dfdad99d25c1aba7459f3",
     "533b933f/runs/2-20-256-2/history.tsv": "9a62e17b5c70fc25c04295fa1813d77483b5007365c380e069386a8bfadbcb34",
-    "533b933f/runs/2-20-256-3/history.tsv": "d84a83e55c2873c6858fad1d80061ace5bed7ae62ebb60f104da34cdb5e51b62",
+    "533b933f/runs/2-20-256-3/history.tsv": "1131de52b8a30a13955219d9a14b9383f91ce3146ed8e51d7e943eb158dbb5ec",
     "533b933f/runs/2-20-512-1/history.tsv": "3921030b883589e2fa2072a0efe4203cf245b1c32a047880ad92b4e339be1ed0",
     "533b933f/runs/2-50-256-1/history.tsv": "bce23107ba12b204aa509ac10f1de7782b15783b735c2af181bb400e20b42590",
     "533b933f/runs/2-50-512-1/history.tsv": "32f1858c98ad071213107fff78c05dc09c53ede9fa70d357552d96d9d23a2686",

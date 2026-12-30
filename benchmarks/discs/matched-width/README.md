@@ -1,6 +1,6 @@
 # Disc milestones 1–3 · independent evidence
 
-**Hydro fails one completed Q comparison. Magnetized comparisons are
+**Hydro fails three of five Q comparisons at 256². Magnetized comparisons are
 blocked. Dust in the wide box has a heavier vertical tail, and its
 energy budget still fails.** This report concerns the registered
 [comparisons](PROTOCOL.md) only. [Reproduction, builds and data
@@ -43,14 +43,16 @@ in the simulated state. It leaves the source of the drift open.
 
 ### Additional histories
 
-These are the ends as of **01:07 UTC on 30 December**. The two
-512² columns are independent histories. All five replacements
+These are the observed endpoints on 30 December 2026. The 512²
+cutoff is 01:07 UTC. The last two original 256² histories were
+collected at 01:23 UTC. The two 512² columns are independent
+histories. All five replacements
 now cover the entire superseded prefix, so lack of overlap can
 no longer affect the replay verdict.
 
 | γ, τ, seed 1 | Original 256² end | Superseded 512² end | Fast 512² end |
 |---|---:|---:|---:|
-| 2, 10 | 579.25 | 116.25 | 117.75 |
+| 2, 10 | 600 | 116.25 | 117.75 |
 | 2, 20 | 600 | 117 | 150.25 |
 | 2, 50 | 600 | 129.75 | 228.25 |
 | 5/3, 20 | 600 | 138.25 | 168.5 |
@@ -62,19 +64,30 @@ The last gap column selects the signed quarter of largest magnitude.
 
 | γ, τ | α | α₀ | Q | Stored | Gap | Worst quarter | Repeated |
 |---|---:|---:|---:|---:|---:|---:|---:|
+| 2, 10 | 0.021852 | 0.022222 | **2.562330** | +0.23% | −1.90% | −2.02% | 2.63% |
 | 2, 20 | 0.011153 | 0.011111 | 2.566194 | +2.30% | −1.93% | −2.06% | 2.90% |
 | 2, 50 | 0.004561 | 0.004444 | 2.568419 | +4.24% | −1.63% | −2.20% | 2.91% |
-| 5/3, 20 | 0.019403 | 0.020000 | 2.340097 | −0.47% | −2.52% | −2.67% | 2.88% |
+| 5/3, 20 | 0.019403 | 0.020000 | **2.340097** | −0.47% | −2.52% | −2.67% | 2.88% |
 | 5/3, 50 | 0.008350 | 0.008000 | **2.455889** | +6.49% | −2.12% | −3.00% | 2.91% |
 
-All four pass the individual stress, storage, gap, budget and
-repetition limits. The original judge agrees. Q at γ = 2, τ = 50
-clears the lower bound by 0.01842. It exceeds Q at γ = 2, τ = 20
-by just 0.00222. The τ = 20 ordering needs the τ = 10 result.
-Neither grid comparison nor qualification follows from the 256² rows.
+All five pass the individual stress, storage, gap, budget and
+repetition limits. The maximum open budget per area is 1.82×10⁻¹².
+The original judge agrees on every verdict. The largest absolute
+difference in common whole-interval measures across all seven
+complete histories is 4.45×10⁻¹⁶ or less. Three Q failures remain.
 
-The 256² γ = 2, τ = 20 seeds 2 and 3 reached 600 and 574.5.
-Seed 2 gives α = 0.011042 and Q = 3.038798 on 200–600.
+* At γ = 2, τ = 10, Q is **0.26233 above** the upper limit of 2.30.
+* Both τ = 20 cases must lie between 2.562330 and 2.568419, the
+  γ = 2 values at 10 and 50. Only γ = 2 does. The 5/3 result
+  is **0.22223 below** that interval.
+* At τ = 50, γ = 2 clears 2.55 by 0.01842 and 5/3 misses as
+  measured above.
+
+At γ = 2, τ = 20 the three 256² seeds over 200–600 give
+Q = 2.566194, 3.038798 and 3.007473 with α = 0.011153,
+0.011042 and 0.011038. Their Q spread of 0.473 exceeds the
+0.00609 range across the three cooling times for seed 1.
+This is descriptive scatter within this grid and clock.
 For 300–400 the three Q values are 2.624, 3.501 and 3.147.
 The extra seeds have no limit. The γ = 5/3, τ = 10 comparison
 twice stopped on the primitive-state positivity/finite check at
@@ -84,10 +97,11 @@ back to 107.25. It is rejected by the cadence check. This gives
 numerical rejection establishes a bound clump.
 
 The [solver note](guard/OWNER.md) records the first integer clock
-differences in all five fast replacements, before cooling begins at 10.
+differences in all five fast replacements, before the cooling time
+switches to the requested value at 10.
 All five are **ineligible as replays**. Keep the 256² result separate
-and require a reviewed clock choice and fresh registration before
-combining builds. The [decision probe](guard/PROTOCOL.md) isolates the
+and review the clock choice before combining builds.
+The [decision probe](guard/PROTOCOL.md) isolates the
 guard on a uniform state. At dt = 1/8 the conditional build accepts
 zero φ and the unconditional guard rejects on the cleaning bound.
 Both accept 1/16 at zero φ and reject 1/8 with φ = 0.001.
@@ -101,6 +115,13 @@ elapsed wall time before the split. At γ = 2 they then take
 change, individual IDs, residual discrepancies and the original
 three runtime stops. All four targets were verified after the
 [owner's runtime extension](guard/EXTENSION.md).
+
+The next decision is whether to investigate Q sensitivity to
+realization and mesh before any new saturation study. Keep the
+original failures and judge any additional runs under their own
+registered design. None of the five grid pairs is complete here.
+The [five-case read-only audit](guard/FIVE.md) supports separate
+restored histories. No full restored runs were launched here.
 
 These are read-only copies of work already running outside this
 thread. External Slurm jobs 613752/613753 covered the first four

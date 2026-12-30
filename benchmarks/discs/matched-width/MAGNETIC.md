@@ -1,7 +1,7 @@
 # Which magnetic comparisons are eligible?
 
-**None in this record.** The required seed-1, γ = 5/3, τ = 50
-hydrodynamic Q at 256² fails. This audit uses the magnetic driver's
+**None in this record.** Three required [hydrodynamic Q checks](README.md)
+at 256² fail, including γ = 5/3, τ = 50. This audit uses the magnetic driver's
 source and the external job inventory only. It launches no sheet
 evolution, judges no magnetized history and registers no new magnetic
 acceptance tolerances.

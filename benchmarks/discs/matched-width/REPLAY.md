@@ -2,8 +2,11 @@
 
 Use Python 3.9+ from this directory. The reduced archives are in Git.
 Reanalysis of these outputs needs no solver or network access.
+The 43 launch records reconstructed all 249 originally staged
+files byte for byte, including scripts, compressed inputs and YAML.
 
 ```sh
+shasum -a 256 -c OUTPUTS.sha256
 python3 -B recipes.py
 python3 -B sheet.py sheet | diff -u sheet.json -
 python3 -B vertical.py | diff -u results.json -
