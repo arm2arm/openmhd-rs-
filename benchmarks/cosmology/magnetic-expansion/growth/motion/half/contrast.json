@@ -1,0 +1,387 @@
+{
+  "contrasts": {
+    "fixed-product-e32-warm-guide-16-32": {
+      "dm": {
+        "change": 0.001903748604922928,
+        "improved": true,
+        "initial_error": 0.0014368903618793283,
+        "new_error": 8.617722495296576e-05,
+        "predicted": 0.001293374010173265,
+        "residual": 0.000610374594749663
+      },
+      "gas": {
+        "change": -0.0008678025708483972,
+        "improved": false,
+        "initial_error": 0.0012788190211995287,
+        "new_error": 0.002007013873846053,
+        "predicted": 0.0012705811455107074,
+        "residual": -0.0021383837163591046
+      }
+    },
+    "fixed-product-e32-warm-guide-16-64": {
+      "dm": {
+        "change": 0.0019038451801431933,
+        "improved": true,
+        "initial_error": 0.0014355105788649292,
+        "new_error": 8.763427162872262e-05,
+        "predicted": 0.001293374010173265,
+        "residual": 0.0006104711699699283
+      },
+      "gas": {
+        "change": -0.0008678278766089953,
+        "improved": false,
+        "initial_error": 0.001279947647459423,
+        "new_error": 0.002008163734802837,
+        "predicted": 0.0012705811455107074,
+        "residual": -0.0021384090221197027
+      }
+    },
+    "fixed-product-e32-warm-guide-8-32": {
+      "dm": {
+        "change": 0.0028816188387081887,
+        "improved": false,
+        "initial_error": 0.00048428931485156035,
+        "new_error": 0.0018211097486029448,
+        "predicted": 0.001293374010173265,
+        "residual": 0.0015882448285349238
+      },
+      "gas": {
+        "change": -0.008287806536002806,
+        "improved": false,
+        "initial_error": 0.004423294356499685,
+        "new_error": 0.011377800210690348,
+        "predicted": 0.0012705811455107074,
+        "residual": -0.009558387681513514
+      }
+    },
+    "fixed-product-e32-warm-guide-8-64": {
+      "dm": {
+        "change": 0.002881762475397398,
+        "improved": false,
+        "initial_error": 0.00048286222479354546,
+        "new_error": 0.0018226517531958475,
+        "predicted": 0.001293374010173265,
+        "residual": 0.0015883884652241331
+      },
+      "gas": {
+        "change": -0.008288100728373271,
+        "improved": false,
+        "initial_error": 0.004424385104195183,
+        "new_error": 0.01137913782256561,
+        "predicted": 0.0012705811455107074,
+        "residual": -0.009558681873883978
+      }
+    },
+    "fixed-product-e32-warm-zero-16-32": {
+      "dm": {
+        "change": 0.001903831297056735,
+        "improved": true,
+        "initial_error": 0.0014370211516390174,
+        "new_error": 8.61095407693746e-05,
+        "predicted": 0.0012934618283371169,
+        "residual": 0.0006103694687196182
+      },
+      "gas": {
+        "change": -0.0008763849353645714,
+        "improved": false,
+        "initial_error": 0.001298551628629796,
+        "new_error": 0.002031421224400254,
+        "predicted": 0.001283246999363774,
+        "residual": -0.0021596319347283455
+      }
+    },
+    "fixed-product-e32-warm-zero-16-64": {
+      "dm": {
+        "change": 0.0019039281351029835,
+        "improved": true,
+        "initial_error": 0.0014356354005865546,
+        "new_error": 8.757276559845373e-05,
+        "predicted": 0.0012934618283371169,
+        "residual": 0.0006104663067658667
+      },
+      "gas": {
+        "change": -0.0008764166323014244,
+        "improved": false,
+        "initial_error": 0.0012983588875917773,
+        "new_error": 0.0020312549896613907,
+        "predicted": 0.001283246999363774,
+        "residual": -0.0021596636316651985
+      }
+    },
+    "fixed-product-e32-warm-zero-8-32": {
+      "dm": {
+        "change": 0.0028816267966040865,
+        "improved": false,
+        "initial_error": 0.0004849921418962344,
+        "new_error": 0.0018204086700137623,
+        "predicted": 0.0012934618283371169,
+        "residual": 0.0015881649682669696
+      },
+      "gas": {
+        "change": -0.00837339863997566,
+        "improved": false,
+        "initial_error": 0.004736318102084192,
+        "new_error": 0.011738502905672354,
+        "predicted": 0.001283246999363774,
+        "residual": -0.009656645639339434
+      }
+    },
+    "fixed-product-e32-warm-zero-8-64": {
+      "dm": {
+        "change": 0.002881770487167312,
+        "improved": false,
+        "initial_error": 0.0004835596615822002,
+        "new_error": 0.0018219561077335023,
+        "predicted": 0.0012934618283371169,
+        "residual": 0.0015883086588301953
+      },
+      "gas": {
+        "change": -0.008373754840417913,
+        "improved": false,
+        "initial_error": 0.004736148875054247,
+        "new_error": 0.011738631548292577,
+        "predicted": 0.001283246999363774,
+        "residual": -0.009657001839781687
+      }
+    },
+    "planes-product-e32-warm-guide-16-32": {
+      "dm": {
+        "change": 0.0018773783690890777,
+        "improved": true,
+        "initial_error": 0.0014404775446880125,
+        "new_error": 6.149290182233536e-05,
+        "predicted": 0.001293374010173265,
+        "residual": 0.0005840043589158128
+      },
+      "gas": {
+        "change": -0.0007364830615486095,
+        "improved": false,
+        "initial_error": 0.0033093261958623277,
+        "new_error": 0.003927327562183058,
+        "predicted": 0.0012705811455107074,
+        "residual": -0.002007064207059317
+      }
+    },
+    "planes-product-e32-warm-guide-16-64": {
+      "dm": {
+        "change": 0.0018775730240283561,
+        "improved": true,
+        "initial_error": 0.001439084492148024,
+        "new_error": 6.304168533866061e-05,
+        "predicted": 0.001293374010173265,
+        "residual": 0.0005841990138550912
+      },
+      "gas": {
+        "change": -0.0007369651661139898,
+        "improved": false,
+        "initial_error": 0.0033003198318695137,
+        "new_error": 0.003918725744195051,
+        "predicted": 0.0012705811455107074,
+        "residual": -0.002007546311624697
+      }
+    },
+    "planes-product-e32-warm-guide-8-32": {
+      "dm": {
+        "change": 0.002791197592665551,
+        "improved": false,
+        "initial_error": 0.000524032284603293,
+        "new_error": 0.0017090265188755005,
+        "predicted": 0.001293374010173265,
+        "residual": 0.0014978235824922859
+      },
+      "gas": {
+        "change": -0.007437827112806383,
+        "improved": false,
+        "initial_error": 0.011791463928863433,
+        "new_error": 0.01803273077959966,
+        "predicted": 0.0012705811455107074,
+        "residual": -0.00870840825831709
+      }
+    },
+    "planes-product-e32-warm-guide-8-64": {
+      "dm": {
+        "change": 0.0027916912881653655,
+        "improved": false,
+        "initial_error": 0.0005224567513257838,
+        "new_error": 0.001710997026369343,
+        "predicted": 0.001293374010173265,
+        "residual": 0.0014983172779921006
+      },
+      "gas": {
+        "change": -0.007440096874147484,
+        "improved": false,
+        "initial_error": 0.011755217353436764,
+        "new_error": 0.017998388817711652,
+        "predicted": 0.0012705811455107074,
+        "residual": -0.008710678019658191
+      }
+    },
+    "planes-product-e32-warm-zero-16-32": {
+      "dm": {
+        "change": 0.0018773106071043877,
+        "improved": true,
+        "initial_error": 0.0014406287949682017,
+        "new_error": 6.128443089647995e-05,
+        "predicted": 0.0012934618283371169,
+        "residual": 0.0005838487787672708
+      },
+      "gas": {
+        "change": -0.0007435152456369831,
+        "improved": false,
+        "initial_error": 0.003363193242537421,
+        "new_error": 0.003984951668008829,
+        "predicted": 0.001283246999363774,
+        "residual": -0.002026762245000757
+      }
+    },
+    "planes-product-e32-warm-zero-16-64": {
+      "dm": {
+        "change": 0.0018774992092089882,
+        "improved": true,
+        "initial_error": 0.0014392306321454607,
+        "new_error": 6.283348190683213e-05,
+        "predicted": 0.0012934618283371169,
+        "residual": 0.0005840373808718713
+      },
+      "gas": {
+        "change": -0.0007439722371991309,
+        "improved": false,
+        "initial_error": 0.003353879209293753,
+        "new_error": 0.003976019790148944,
+        "predicted": 0.001283246999363774,
+        "residual": -0.002027219236562905
+      }
+    },
+    "planes-product-e32-warm-zero-8-32": {
+      "dm": {
+        "change": 0.002790673604137428,
+        "improved": false,
+        "initial_error": 0.0005249668502749216,
+        "new_error": 0.001707668271086149,
+        "predicted": 0.0012934618283371169,
+        "residual": 0.0014972117758003112
+      },
+      "gas": {
+        "change": -0.007513909652509865,
+        "improved": false,
+        "initial_error": 0.012231654719844443,
+        "new_error": 0.018515099023230897,
+        "predicted": 0.001283246999363774,
+        "residual": -0.008797156651873639
+      }
+    },
+    "planes-product-e32-warm-zero-8-64": {
+      "dm": {
+        "change": 0.002791145216146651,
+        "improved": false,
+        "initial_error": 0.0005233955819247127,
+        "new_error": 0.001709616845307682,
+        "predicted": 0.0012934618283371169,
+        "residual": 0.0014976833878095341
+      },
+      "gas": {
+        "change": -0.007516016564312222,
+        "improved": false,
+        "initial_error": 0.012197879814696333,
+        "new_error": 0.018483086005512073,
+        "predicted": 0.001283246999363774,
+        "residual": -0.008799263563675996
+      }
+    }
+  },
+  "controls_including_baseline": 34,
+  "improved_all_dark_16": true,
+  "material": {
+    "fixed-product-e32-warm-guide-16-32": {
+      "consistency": 1.2723155862204294e-13,
+      "relative": 3.8592417546473734e-07,
+      "rms": 5.133369248535247e-11,
+      "valid": true
+    },
+    "fixed-product-e32-warm-guide-16-64": {
+      "consistency": 6.372680161348399e-14,
+      "relative": 3.859231990418582e-07,
+      "rms": 5.1333191060981066e-11,
+      "valid": true
+    },
+    "fixed-product-e32-warm-guide-8-32": {
+      "consistency": 7.26639270418465e-16,
+      "relative": 2.0390245348262088e-06,
+      "rms": 2.50318853837431e-10,
+      "valid": true
+    },
+    "fixed-product-e32-warm-guide-8-64": {
+      "consistency": 4.440892098500626e-16,
+      "relative": 2.039021311695563e-06,
+      "rms": 2.5031621845035657e-10,
+      "valid": true
+    },
+    "planes-product-e32-warm-guide-16-32": {
+      "consistency": 1.0371368684971983e-13,
+      "relative": 5.031690429280264e-07,
+      "rms": 6.696957731254174e-11,
+      "valid": true
+    },
+    "planes-product-e32-warm-guide-16-64": {
+      "consistency": 4.8858651620910686e-14,
+      "relative": 5.02546213299166e-07,
+      "rms": 6.688604576334552e-11,
+      "valid": true
+    },
+    "planes-product-e32-warm-guide-8-32": {
+      "consistency": 1.2214255708011206e-15,
+      "relative": 3.2191592034628272e-06,
+      "rms": 3.96486308543561e-10,
+      "valid": true
+    },
+    "planes-product-e32-warm-guide-8-64": {
+      "consistency": 1.9986948376525788e-15,
+      "relative": 3.2022465910562728e-06,
+      "rms": 3.94394809468012e-10,
+      "valid": true
+    }
+  },
+  "physical_passed": true,
+  "replay": {
+    "cross_build_output_equal": false,
+    "current": "9347a57f0d3724971f9f3b692475338e147bf9502d5fed69dbfcd607b422d52d",
+    "earlier": "a2679b749af19daa260d762f731182e4e83ceefbd3206e12b38836d308656de5",
+    "physical_rows": 2281,
+    "physical_sha256": "493e4ce02eb983f25eee6118a86afaca661fab9456e36b220e608744f1cc3d7e",
+    "writer_bound_pairs": 17
+  },
+  "targets": {
+    "guide": {
+      "16": {
+        "clock_error": 1.7541523789077473e-14,
+        "cold_error": 8.881784197001252e-16,
+        "dm": 1.2482101182623095,
+        "gas": 1.1900145809664582,
+        "weight": 0.9555747419683408
+      },
+      "32": {
+        "clock_error": 1.8762769116165146e-14,
+        "cold_error": 2.220446049250313e-16,
+        "dm": 1.2495034922724828,
+        "gas": 1.1912851621119689,
+        "weight": 0.9887229788141394
+      }
+    },
+    "zero": {
+      "16": {
+        "clock_error": 6.8833827526759706e-15,
+        "cold_error": 8.881784197001252e-16,
+        "dm": 1.2482125043616257,
+        "gas": 1.1941066466098766,
+        "weight": 0.9555747419683408
+      },
+      "32": {
+        "clock_error": 7.327471962526033e-15,
+        "cold_error": 2.220446049250313e-16,
+        "dm": 1.2495059661899628,
+        "gas": 1.1953898936092404,
+        "weight": 0.9887229788141394
+      }
+    }
+  }
+}
