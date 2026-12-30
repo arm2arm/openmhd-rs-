@@ -186,7 +186,12 @@ impl Average {
 
     fn apply(&self, rhs: &[f64], out: &mut [f64]) {
         let (n, half) = (self.side, self.half);
+        let _fft = mhd_parallel::profile::stage("sweep_fft");
         let mut pencils = self.spectrum(rhs);
+        mhd_parallel::profile::metric(
+            "tmp.full.sweep_fft",
+            mhd_parallel::profile::capacity(&pencils),
+        );
         each(&mut pencils, n, self.scratch(), |i, line, scratch| {
             for (v, m) in line.iter_mut().zip(&self.inverse_modes[i * n..]) {
                 *v *= *m;
@@ -264,6 +269,7 @@ pub(super) fn solve(
     graph: &GroundedGraph,
     average: &Average,
 ) -> Result<Option<Vec<f64>>, SweepError3> {
+    let _balance = mhd_parallel::profile::stage("sweep_solve");
     let n = defect.len();
     let mean = super::sum(defect.iter().copied()) / n as f64;
     let rhs: Vec<_> = defect.iter().map(|d| d - mean).collect();
@@ -281,6 +287,17 @@ pub(super) fn solve(
     average.apply(&r, &mut z);
     let mut p = z.clone();
     let mut product = vec![0.; n];
+    if mhd_parallel::profile::active() {
+        use mhd_parallel::profile::{capacity, metric};
+        metric(
+            "tmp.full.sweep_vectors",
+            [&rhs, &x, &r, &z, &p, &product]
+                .into_iter()
+                .map(capacity)
+                .sum(),
+        );
+        metric("tmp.full.sweep_modes", capacity(&average.inverse_modes));
+    }
     let mut rz = dot(&r, &z);
     for _ in 0..LIMIT {
         graph.apply(&p, &mut product)?;

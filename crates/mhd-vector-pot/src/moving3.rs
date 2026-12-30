@@ -18,6 +18,7 @@ mod magnetic;
 pub mod midpoint;
 mod orbit;
 pub use orbit::OrbitalShear3;
+mod profile;
 mod projection;
 mod remap;
 pub use remap::{CellAction3, CellEdit3, SeparatedEdits3};

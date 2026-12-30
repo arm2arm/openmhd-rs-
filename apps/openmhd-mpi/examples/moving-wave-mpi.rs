@@ -17,12 +17,31 @@ fn main() {
     }
     let args: Vec<_> = std::env::args().skip(1).collect();
     println!("RANK {} {}", world.rank(), world.size());
+    #[cfg(feature = "wave-profile")]
+    if std::env::var_os("OPENMHD_WAVE_PROFILE").is_some() {
+        let physics = args.join(" ");
+        if !matches!(args.len(), 10)
+            || !matches!(args[1].as_str(), "16" | "64" | "128")
+            || physics
+                != format!(
+                    "standing {} jitter sampled reuse 128 3 1 {} {}",
+                    args[1], args[8], args[9]
+                )
+        {
+            eprintln!("wave profile requires the registered first reuse interval");
+            world.abort(2);
+        }
+        mhd_parallel::profile::start(world.rank() as usize, world.size() as usize);
+    }
     let result = openmhd_mpi::peers::run_divided(&world, || {
         std::panic::catch_unwind(|| ladder::run(&args).map_err(|e| e.to_string()))
     });
     // One rank alone cannot continue, so stop all of them.
     match result {
-        Ok(Ok(())) => {}
+        Ok(Ok(())) => {
+            #[cfg(feature = "wave-profile")]
+            mhd_parallel::profile::finish();
+        }
         Ok(Err(error)) => {
             eprintln!("rank {}: {error}", world.rank());
             world.abort(1);
