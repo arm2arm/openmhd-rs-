@@ -1,0 +1,18 @@
+om26-msp-c743bc4ab-sides.1
+59d4f66b8b8743100e466138b304e9f3e3974ee0ddeff4317329d781821389d4  execute.sh
+
+running 1 test
+test gas::planar::exchange::front::one_side ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 120 filtered out; finished in 0.00s
+
+--- REANA receipt ---
+Wed Dec 30 11:37:24 AM UTC 2026
+x86_64
+1
+max 100000
+4294967296
+f8a879b38a654e28b0581ae3d8e8c6e091e2a52615c39b69352076562845050e  solver
+Wed Dec 30 11:37:24 AM UTC 2026
+status 0
+5da35c12f3c5ee32035d1d0b15c8e8e95e7c9fe3e870a1dbe2cc1db5bdd3aee4  progress
