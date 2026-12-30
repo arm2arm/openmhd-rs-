@@ -8,6 +8,9 @@ reproduced the ordinary shared step exactly. See the [registered
 protocol](PROTOCOL.md), [measured values](results.json) and [REANA
 receipts](workflows.json).
 
+The separate [thermal G3 replay](../stars-clocks/README.md) exercises the
+same clock with live star formation.
+
 ## Using the clock
 
 Call `Universe::step_dark_blocks(end, eta, maximum_bin)` in place of one

@@ -1,0 +1,503 @@
+{
+  "protocol": "d86a3a3fbca2ba67d9a487dd8a716aa8792b241b",
+  "clock": "a4c4cbd2220cdfb892595c8e80037150eedb3764",
+  "driver": "a2f7637c611ab4b0e07de257c5d1ae72c0928303",
+  "reduction": "df5611a2f2f53db7e3d200a59b3e6ed39dd7e686",
+  "build": {
+    "rustc": "1.101.0 (4fe83d837 2026-12-22)",
+    "target": "x86_64-unknown-linux-gnu",
+    "linker": "zig cc 0.14.1 -target x86_64-linux-gnu.2.28",
+    "profile": "release",
+    "lto": "off",
+    "codegen_units": 16,
+    "locked": true,
+    "offline": true
+  },
+  "artifacts": {
+    "mpich-5.0.3-py3-none-manylinux_2_28_x86_64.whl": "6d92a4fc3783b23b661edb0237da274bf7818287c81cde6a24184113d6278b1c",
+    "mpi.tar": "8a311d773305e02e310380531e8c11b4a420df5952b31dca7cfad22ee4933095",
+    "cosmic-stars-clocks-mpi": "47693fc44aa1dabc87f527c7ca93a6da4a5cc26b4377207a260eafb45deed0cd",
+    "star-test": "9e93009eb76eddfe496c7618590ece11b7ec6bd176a22a2e6aed14fd3d75dcab",
+    "clock-test": "a4d1ae04d6fed033e3924df4d92f61931357a6b35a87600199d2b852e3fdb100",
+    "case.py": "5292311c5de2de47ebd6cc4ceebc148a4c77b4369a6964cd81ec9eff1eb25aaa",
+    "compare.py": "f9e59cc0e28af49e79c3bc80b9413849064c37d4a3d4a09732c04079c750e79c",
+    "PROTOCOL.md": "e560ac708545b0c45a56c0c3e3f9d898ffdafc3c6f45bce74323f6687b2137df",
+    "Cargo.lock": "b2a6b6733605fb8fa117a41949cd397f9d27bdb8976ec2dc502b88f927d663fe",
+    "apps/openmhd-mpi/Cargo.lock": "efbe6fc9a2af2478c53d46d8594967bb26447bb95805fc87798f807a3391fd93",
+    "crates/galaxy-sim/src/cosmic.rs": "fbaec90524fc2b135c5140218062d98653d1914b6d8932e79f1247bdbc4af483",
+    "crates/galaxy-sim/src/cosmic/block_clock.rs": "25255cc7d11c9f7661d93bccf8ec5eb4f1908eb6dad9a324dcbeebb8389bf9f6",
+    "crates/galaxy-sim/src/cosmic/stars.rs": "c1ba8edfe312003ca6ad02ff74bd059b99b35dc280421ae99c59faced4a847ee",
+    "apps/openmhd-mpi/examples/cosmic-stars-clocks-mpi.rs": "d0168638a56e8e77618fc6bdaf23a2a09960b895b582de83433a2524a9eeff30",
+    "crates/galaxy-sim/tests/cosmic_blocks.rs": "4414f2280a66fc807a101e5dd271fcf7c18ad7a9c0cca4d4a5c35d09ec925dc7"
+  },
+  "workflows": [
+    {
+      "name": "om26-gc30-a4c4cb-g3r1-active.1",
+      "args": [
+        "timeout",
+        "600",
+        "python3",
+        "-B",
+        "case.py",
+        "1",
+        "active"
+      ],
+      "threads": 1,
+      "cpu": 2,
+      "memory": "4Gi",
+      "inputs": {
+        "solver": "47693fc44aa1dabc87f527c7ca93a6da4a5cc26b4377207a260eafb45deed0cd",
+        "case.py": "5292311c5de2de47ebd6cc4ceebc148a4c77b4369a6964cd81ec9eff1eb25aaa",
+        "mpi.tar": "8a311d773305e02e310380531e8c11b4a420df5952b31dca7cfad22ee4933095"
+      },
+      "command_sha256": "22031e830a6e6a457b7480e978d58a315107b63de79f8fa88e95b3f5d8461489",
+      "output_sha256": "27a3fbe73b521704c2b642b43aa0f0abf9f306f55a4cd9b504aa6165960c48dd",
+      "start": "Wed Dec 30 09:05:03 AM UTC 2026",
+      "end": "Wed Dec 30 09:05:17 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ]
+    },
+    {
+      "name": "om26-gc30-a4c4cb-g3r1-coarse.1",
+      "args": [
+        "timeout",
+        "600",
+        "python3",
+        "-B",
+        "case.py",
+        "1",
+        "coarse"
+      ],
+      "threads": 1,
+      "cpu": 2,
+      "memory": "4Gi",
+      "inputs": {
+        "solver": "47693fc44aa1dabc87f527c7ca93a6da4a5cc26b4377207a260eafb45deed0cd",
+        "case.py": "5292311c5de2de47ebd6cc4ceebc148a4c77b4369a6964cd81ec9eff1eb25aaa",
+        "mpi.tar": "8a311d773305e02e310380531e8c11b4a420df5952b31dca7cfad22ee4933095"
+      },
+      "command_sha256": "4c99c11ccaeefe0e3b91110395b09d7d36f7d66cbd6df2b21d627dd63cc86f35",
+      "output_sha256": "81dbf7cae4cea63c9c8a8d37ef626650b25cf60c5e226c0d972375c1c1e978b1",
+      "start": "Wed Dec 30 09:05:41 AM UTC 2026",
+      "end": "Wed Dec 30 09:05:55 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ]
+    },
+    {
+      "name": "om26-gc30-a4c4cb-g3r1-shared.1",
+      "args": [
+        "timeout",
+        "600",
+        "python3",
+        "-B",
+        "case.py",
+        "1",
+        "shared"
+      ],
+      "threads": 1,
+      "cpu": 2,
+      "memory": "4Gi",
+      "inputs": {
+        "solver": "47693fc44aa1dabc87f527c7ca93a6da4a5cc26b4377207a260eafb45deed0cd",
+        "case.py": "5292311c5de2de47ebd6cc4ceebc148a4c77b4369a6964cd81ec9eff1eb25aaa",
+        "mpi.tar": "8a311d773305e02e310380531e8c11b4a420df5952b31dca7cfad22ee4933095"
+      },
+      "command_sha256": "22abed85b54fe2ecaaf77f9fc851d5b41fac450e95eb8c827ef27ce325737d8f",
+      "output_sha256": "0ade84d26284684f775b430a82a53faff1049bab1367e48d326edf1e122854cb",
+      "start": "Wed Dec 30 09:05:43 AM UTC 2026",
+      "end": "Wed Dec 30 09:05:56 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ]
+    },
+    {
+      "name": "om26-gc30-a4c4cb-g3r3-active.1",
+      "args": [
+        "timeout",
+        "600",
+        "python3",
+        "-B",
+        "case.py",
+        "3",
+        "active"
+      ],
+      "threads": 1,
+      "cpu": 6,
+      "memory": "4Gi",
+      "inputs": {
+        "solver": "47693fc44aa1dabc87f527c7ca93a6da4a5cc26b4377207a260eafb45deed0cd",
+        "case.py": "5292311c5de2de47ebd6cc4ceebc148a4c77b4369a6964cd81ec9eff1eb25aaa",
+        "mpi.tar": "8a311d773305e02e310380531e8c11b4a420df5952b31dca7cfad22ee4933095"
+      },
+      "command_sha256": "10f24295372363217d2c0de381ef708eda45ada21e296afce2ace08d067eef4d",
+      "output_sha256": "3058c205b6238350cc19a324150dfd6070f492faff5bbb3f6ee730bd421116b8",
+      "start": "Wed Dec 30 09:05:20 AM UTC 2026",
+      "end": "Wed Dec 30 09:05:26 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ]
+    },
+    {
+      "name": "om26-gc30-a4c4cb-g3r3-coarse.1",
+      "args": [
+        "timeout",
+        "600",
+        "python3",
+        "-B",
+        "case.py",
+        "3",
+        "coarse"
+      ],
+      "threads": 1,
+      "cpu": 6,
+      "memory": "4Gi",
+      "inputs": {
+        "solver": "47693fc44aa1dabc87f527c7ca93a6da4a5cc26b4377207a260eafb45deed0cd",
+        "case.py": "5292311c5de2de47ebd6cc4ceebc148a4c77b4369a6964cd81ec9eff1eb25aaa",
+        "mpi.tar": "8a311d773305e02e310380531e8c11b4a420df5952b31dca7cfad22ee4933095"
+      },
+      "command_sha256": "110ca4e201f840bda973077d878762b2cf39e67dca3a8ad9a4545fc909734b12",
+      "output_sha256": "a068f903ae9d07e338da4e3368199963e36d5b1ce2ca1d492072923485b4ec82",
+      "start": "Wed Dec 30 09:05:09 AM UTC 2026",
+      "end": "Wed Dec 30 09:05:14 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ]
+    },
+    {
+      "name": "om26-gc30-a4c4cb-g3r3-retry.1",
+      "args": [
+        "timeout",
+        "600",
+        "python3",
+        "-B",
+        "case.py",
+        "3",
+        "retry"
+      ],
+      "threads": 1,
+      "cpu": 6,
+      "memory": "4Gi",
+      "inputs": {
+        "solver": "47693fc44aa1dabc87f527c7ca93a6da4a5cc26b4377207a260eafb45deed0cd",
+        "case.py": "5292311c5de2de47ebd6cc4ceebc148a4c77b4369a6964cd81ec9eff1eb25aaa",
+        "mpi.tar": "8a311d773305e02e310380531e8c11b4a420df5952b31dca7cfad22ee4933095"
+      },
+      "command_sha256": "7ea531903a3ef3db3844f39c366eeac4c2228cc35fe4eea5ce444dca5a7298b6",
+      "output_sha256": "90bb76ec7f8f9886d6d9dc5d3cec16a8ed4ae630d50bc693e76b74a9a55a1fea",
+      "start": "Wed Dec 30 09:05:13 AM UTC 2026",
+      "end": "Wed Dec 30 09:05:19 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ]
+    },
+    {
+      "name": "om26-gc30-a4c4cb-g3r3-shared.1",
+      "args": [
+        "timeout",
+        "600",
+        "python3",
+        "-B",
+        "case.py",
+        "3",
+        "shared"
+      ],
+      "threads": 1,
+      "cpu": 6,
+      "memory": "4Gi",
+      "inputs": {
+        "solver": "47693fc44aa1dabc87f527c7ca93a6da4a5cc26b4377207a260eafb45deed0cd",
+        "case.py": "5292311c5de2de47ebd6cc4ceebc148a4c77b4369a6964cd81ec9eff1eb25aaa",
+        "mpi.tar": "8a311d773305e02e310380531e8c11b4a420df5952b31dca7cfad22ee4933095"
+      },
+      "command_sha256": "65688954edd74c4c79ec2e409aa44f70b7cbc0e0f01012002275858e68df8bef",
+      "output_sha256": "3fb39b232ce6674a84ac0be4a7ffcafd2b4ae4605949f225105a103aee0e049c",
+      "start": "Wed Dec 30 09:06:11 AM UTC 2026",
+      "end": "Wed Dec 30 09:06:16 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ]
+    },
+    {
+      "name": "om26-gc30-a4c4cb-reduce-check.1",
+      "args": [
+        "timeout",
+        "180",
+        "python3",
+        "-B",
+        "compare.py"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "1Gi",
+      "inputs": {
+        "compare.py": "f9e59cc0e28af49e79c3bc80b9413849064c37d4a3d4a09732c04079c750e79c",
+        "shared1.txt": "0ade84d26284684f775b430a82a53faff1049bab1367e48d326edf1e122854cb",
+        "coarse1.txt": "81dbf7cae4cea63c9c8a8d37ef626650b25cf60c5e226c0d972375c1c1e978b1",
+        "active1.txt": "27a3fbe73b521704c2b642b43aa0f0abf9f306f55a4cd9b504aa6165960c48dd",
+        "shared3.txt": "3fb39b232ce6674a84ac0be4a7ffcafd2b4ae4605949f225105a103aee0e049c",
+        "coarse3.txt": "a068f903ae9d07e338da4e3368199963e36d5b1ce2ca1d492072923485b4ec82",
+        "active3.txt": "3058c205b6238350cc19a324150dfd6070f492faff5bbb3f6ee730bd421116b8",
+        "retry3.txt": "90bb76ec7f8f9886d6d9dc5d3cec16a8ed4ae630d50bc693e76b74a9a55a1fea"
+      },
+      "command_sha256": "a0f07f7b3f46acb9983b865d7119e8f3e10112fc17483f7d860262dbb4c555bf",
+      "output_sha256": "6f88c95c053b06a76bdba6cc52358ab2011332cecc74379906fef5eac190b738",
+      "start": "Wed Dec 30 09:06:47 AM UTC 2026",
+      "end": "Wed Dec 30 09:06:47 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ]
+    },
+    {
+      "name": "om26-gc30-a4c4cb-serial-regress-checkpoint.1",
+      "args": [
+        "timeout",
+        "600",
+        "./solver",
+        "--exact",
+        "checkpoint_replays_fractional_draws_and_rejects_mismatches",
+        "--nocapture"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "9e93009eb76eddfe496c7618590ece11b7ec6bd176a22a2e6aed14fd3d75dcab"
+      },
+      "command_sha256": "0c3c06584017879ad5f19338d7e57bd8c1b9161e016c74102ced2692e65682e7",
+      "output_sha256": "10370303feb01a62ae346e6a8918e27ca92a3ddf7757651fb386e5e546297ef3",
+      "start": "Wed Dec 30 09:04:05 AM UTC 2026",
+      "end": "Wed Dec 30 09:04:06 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "log": "\nrunning 1 test\ntest checkpoint_replays_fractional_draws_and_rejects_mismatches ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 10 filtered out; finished in 0.11s\n\n"
+    },
+    {
+      "name": "om26-gc30-a4c4cb-serial-regress-cosmological.1",
+      "args": [
+        "timeout",
+        "600",
+        "./solver",
+        "--exact",
+        "cosmological_wind_debits_the_smooth_source_and_preserves_peculiar_momentum",
+        "--nocapture"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "9e93009eb76eddfe496c7618590ece11b7ec6bd176a22a2e6aed14fd3d75dcab"
+      },
+      "command_sha256": "e4307182685c2db8f4a4f7ef9634b83eb376367ada46217554dae16a8667d34f",
+      "output_sha256": "bdd35d92ef656572fb0d4e3b09be9255dc72eeb196d8519c35ffaf0579d565af",
+      "start": "Wed Dec 30 09:04:27 AM UTC 2026",
+      "end": "Wed Dec 30 09:04:28 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "log": "\nrunning 1 test\ntest cosmological_wind_debits_the_smooth_source_and_preserves_peculiar_momentum ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 10 filtered out; finished in 0.10s\n\n"
+    },
+    {
+      "name": "om26-gc30-a4c4cb-serial-regress-dense.1",
+      "args": [
+        "timeout",
+        "600",
+        "./solver",
+        "--exact",
+        "dense_source_matches_physical_g3_and_the_disabled_control",
+        "--nocapture"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "9e93009eb76eddfe496c7618590ece11b7ec6bd176a22a2e6aed14fd3d75dcab"
+      },
+      "command_sha256": "e3542abdb5d41792d6683ddb14e006fdc39162f7cc4a2907e7c35b6f40715246",
+      "output_sha256": "f57b71e21e4dbd7a4cf7344b591b21746b50063cfd6bc5c55460446488710a72",
+      "start": "Wed Dec 30 09:04:10 AM UTC 2026",
+      "end": "Wed Dec 30 09:04:10 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "log": "\nrunning 1 test\ntest dense_source_matches_physical_g3_and_the_disabled_control ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 10 filtered out; finished in 0.04s\n\n"
+    },
+    {
+      "name": "om26-gc30-a4c4cb-serial-regress-source.1",
+      "args": [
+        "timeout",
+        "600",
+        "./solver",
+        "--exact",
+        "source_rejection_does_not_consume_a_draw_or_an_endpoint",
+        "--nocapture"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "9e93009eb76eddfe496c7618590ece11b7ec6bd176a22a2e6aed14fd3d75dcab"
+      },
+      "command_sha256": "17fd876a182379c0023d7022ba9985a7b5a0d52422dc362c6a73d940271ad463",
+      "output_sha256": "3110645942a96ed35a615f119f84002a3e85430f145da63db18ac37e0e7746ab",
+      "start": "Wed Dec 30 09:04:00 AM UTC 2026",
+      "end": "Wed Dec 30 09:04:00 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "log": "\nrunning 1 test\ntest source_rejection_does_not_consume_a_draw_or_an_endpoint ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 10 filtered out; finished in 0.04s\n\n"
+    },
+    {
+      "name": "om26-gc30-a4c4cb-serial-regress-stars.1",
+      "args": [
+        "timeout",
+        "600",
+        "./solver",
+        "--exact",
+        "stars_have_fresh_gravity_and_drift_only_after_birth",
+        "--nocapture"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "9e93009eb76eddfe496c7618590ece11b7ec6bd176a22a2e6aed14fd3d75dcab"
+      },
+      "command_sha256": "61eb396a7ac29a2417dbe86e2f67cb1b21ce6f3dafbe9ce81a9025a4205339d3",
+      "output_sha256": "d7099de494fbe9542036d9f7c0ee386f343945e376537b772583ad78e71dd8e4",
+      "start": "Wed Dec 30 09:04:19 AM UTC 2026",
+      "end": "Wed Dec 30 09:04:19 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "log": "\nrunning 1 test\ntest stars_have_fresh_gravity_and_drift_only_after_birth ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 10 filtered out; finished in 0.05s\n\n"
+    },
+    {
+      "name": "om26-gc30-a4c4cb-u-bin.1",
+      "args": [
+        "timeout",
+        "600",
+        "./solver",
+        "--exact",
+        "bin_zero_is_a_shared_step",
+        "--nocapture"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "a4d1ae04d6fed033e3924df4d92f61931357a6b35a87600199d2b852e3fdb100"
+      },
+      "command_sha256": "90f6c13184bfe243562e2705174ab7822464e16d468303d3b772ddf76127d583",
+      "output_sha256": "4f90906a5804c27ba9ad01f663834d1084057c4fc6437824f86ec54c400b953a",
+      "start": "Wed Dec 30 09:02:15 AM UTC 2026",
+      "end": "Wed Dec 30 09:02:15 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "log": "\nrunning 1 test\ntest bin_zero_is_a_shared_step ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.03s\n\n"
+    },
+    {
+      "name": "om26-gc30-a4c4cb-u-fine.1",
+      "args": [
+        "timeout",
+        "600",
+        "./solver",
+        "--exact",
+        "fine_pairs_move_and_synchronize",
+        "--nocapture"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "a4d1ae04d6fed033e3924df4d92f61931357a6b35a87600199d2b852e3fdb100"
+      },
+      "command_sha256": "73182bacdb1bf98e73131c751047d73437212bc719f27350f458cefe32335882",
+      "output_sha256": "1ba72adf6d0e24075b334edb1d61a71fc02d42b3d8fddc72bf2c05adb0aa4052",
+      "start": "Wed Dec 30 09:02:19 AM UTC 2026",
+      "end": "Wed Dec 30 09:02:20 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "log": "\nrunning 1 test\ntest fine_pairs_move_and_synchronize ... BlockStepReport { particles_per_bin: [62, 0, 0, 2], pair_kicks_per_bin: [0, 0, 0, 144], finest_intervals: 8, mesh_evaluations: 1 }, total momentum [2.4426643488690907e-21, -6.154223757394526e-22, 5.227781471335135e-22], absolute sum 3.882727642729242e-5\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.03s\n\n"
+    },
+    {
+      "name": "om26-gc30-a4c4cb-u-rejection.1",
+      "args": [
+        "timeout",
+        "600",
+        "./solver",
+        "--exact",
+        "rejection_leaves_the_synchronized_state_untouched",
+        "--nocapture"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "a4d1ae04d6fed033e3924df4d92f61931357a6b35a87600199d2b852e3fdb100"
+      },
+      "command_sha256": "e8ac1a89bbf9810cf0349741a9ba0ae1a42a8e1b63a9a638732f5ea00b8a750f",
+      "output_sha256": "0da0278b8228dd4c36828fcca174a317502b217c51e5a47140f195400d7fbe6e",
+      "start": "Wed Dec 30 09:02:17 AM UTC 2026",
+      "end": "Wed Dec 30 09:02:17 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "log": "\nrunning 1 test\ntest rejection_leaves_the_synchronized_state_untouched ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.02s\n\n"
+    }
+  ],
+  "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7"
+}
