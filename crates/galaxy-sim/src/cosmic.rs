@@ -360,10 +360,17 @@ impl Universe {
         }
         let matter = matter?;
         let split = self.split()?;
+        // TreePM requires the same work mode everywhere. If a rank can
+        // own no matter, an empty load vector is valid work on that rank.
+        let reuse = if dark < size {
+            peers::agree(self.loads.len() == count)
+        } else {
+            !self.loads.is_empty()
+        };
         let field = noted("gravity", || {
             let (matter, a) = (matter.clone(), self.a);
             let work: Vec<_> = self.loads.iter().map(|load| load.1).collect();
-            let work = (!work.is_empty()).then_some(&work[..]);
+            let work = reuse.then_some(&work[..]);
             let background = self.background;
             if weigh {
                 DistributedTreePm::weighed(&layout, background, split, a, matter, work)
@@ -375,7 +382,7 @@ impl Universe {
         })?;
         let spent = field.seconds();
         // Without known loads there are two walks, and the first is not balanced.
-        let kernels = if self.loads.is_empty() {
+        let kernels = if !reuse {
             ["first walks", "first waits"]
         } else {
             ["tree walk", "tree wait"]
