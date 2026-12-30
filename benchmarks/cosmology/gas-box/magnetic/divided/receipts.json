@@ -1,0 +1,33 @@
+{
+  "cases": "03ccbfee679e86e0336296c32e8c4858b7cf40f8752bed07918059f97608f753",
+  "control_receipts": "b5bc7d33a0cba27b1f6e3058bc6002ed48d63d95ebf774a9b79f954c7344a649",
+  "reductions": [
+    {
+      "outputs": {
+        "comparison.json": "699e7b24a89162c27cbdc6b2aba59536003645c2903b439751727334d153e7cd"
+      },
+      "spec": "615c0a19eb676a11dd39943d90e6cb6d55fe518ca4bef36cb0d853b2f32e5bcf",
+      "workflow": {
+        "ended": "2026-12-30T20:43:07",
+        "name": "om26-m561-dfc9293752-compare",
+        "run_number": "1",
+        "started": "2026-12-30T20:42:58",
+        "status": "finished"
+      }
+    },
+    {
+      "outputs": {
+        "profiles.json": "43621b0075476cd73b047c53bf9060a7a59046621ae5bb1b679ef122ea21841e",
+        "records.tar.xz": "1ae70f55d2e5a0b29beb9501a1bf2353ed1c008238cbe28d29ead57454bbc692"
+      },
+      "spec": "2f8183d491d43522579204f95f1a56e7a5b964dce93302c69b4633bd03b37dee",
+      "workflow": {
+        "ended": "2026-12-30T20:47:44",
+        "name": "om26-m561-2f8183d491-audit",
+        "run_number": "1",
+        "started": "2026-12-30T20:47:35",
+        "status": "finished"
+      }
+    }
+  ]
+}
