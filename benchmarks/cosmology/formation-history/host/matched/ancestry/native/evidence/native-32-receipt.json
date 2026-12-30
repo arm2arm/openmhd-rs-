@@ -1,0 +1,38 @@
+{
+  "args": [
+    "timeout",
+    "2400",
+    "python3",
+    "-B",
+    "trajectory.py",
+    "native",
+    "32"
+  ],
+  "command_sha256": "09f73701d4c28ec8e51791a81759227009b383a0f89e36f4626852f5e720bd6c",
+  "cpu": 24,
+  "end": "Wed Dec 30 08:37:07 PM UTC 2026",
+  "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+  "inputs": {
+    "build.json": "9e5621b117b50126f1d0d7a432c141b08b2c96b31b89fe6c235ea2e9edb4536f",
+    "cosmic_groups.py": "4e37746e80ac82c734930db1a19da6c2953e97c6e32b93bed76d8b4e70384704",
+    "lineage.py": "306dd320b86eca5dc5d8c2b08e8e148bccea5ae3037fce0eba5c4d8cfea4ec37",
+    "measure.py": "1e8a01019bfecfc9fa071201ba26817d308d18c67ff5e315cfc9540c67040e7e",
+    "opening.bin": "1df7c08f1a2f6d460eab01c9ff721e1de99fe439d9458d3edec88cc89243a7c6",
+    "opening.py": "762378d68e653ea9f73620723a8d87f07f799765da9b995cc2a54b8cafc8d2d9",
+    "solver.gz": "609a180fb0d3d94536e3ef13524e3c38ece664d63a7c0077e94dd6c93ac50b99",
+    "trajectory.py": "e48488e4e3305af03d327084fe4c10558bf714c9d53d7629f733e1c0f71176c1"
+  },
+  "memory": "16Gi",
+  "name": "om26-c3n30d28c391bnative32-native-32.1",
+  "output_sha256": "ddd6af71339027716149123c247c14baf7eae264c135d0ee946d8a785c1dae2a",
+  "receipt": "Wed Dec 30 08:36:11 PM UTC 2026\nx86_64\n1\nmax 100000\n17179869184\n762378d68e653ea9f73620723a8d87f07f799765da9b995cc2a54b8cafc8d2d9  opening.py\n306dd320b86eca5dc5d8c2b08e8e148bccea5ae3037fce0eba5c4d8cfea4ec37  lineage.py\n1e8a01019bfecfc9fa071201ba26817d308d18c67ff5e315cfc9540c67040e7e  measure.py\n4e37746e80ac82c734930db1a19da6c2953e97c6e32b93bed76d8b4e70384704  cosmic_groups.py\ne48488e4e3305af03d327084fe4c10558bf714c9d53d7629f733e1c0f71176c1  trajectory.py\n1df7c08f1a2f6d460eab01c9ff721e1de99fe439d9458d3edec88cc89243a7c6  opening.bin\n609a180fb0d3d94536e3ef13524e3c38ece664d63a7c0077e94dd6c93ac50b99  solver.gz\n9e5621b117b50126f1d0d7a432c141b08b2c96b31b89fe6c235ea2e9edb4536f  build.json\nWed Dec 30 08:37:07 PM UTC 2026\nstatus 0\nddd6af71339027716149123c247c14baf7eae264c135d0ee946d8a785c1dae2a  progress\n",
+  "resources": [
+    "x86_64",
+    "1",
+    "max 100000",
+    "17179869184"
+  ],
+  "source": "d28c391b1452cdd573f59a9d96c07535e08f3c8d",
+  "start": "Wed Dec 30 08:36:11 PM UTC 2026",
+  "threads": 24
+}

@@ -1,0 +1,36 @@
+{
+  "args": [
+    "timeout",
+    "900",
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "test_pair.PairChecks.test_fields"
+  ],
+  "command_sha256": "ce9a80c5ea926c71cc21ca4a218876077f114600a50606e284e278a135cddc7e",
+  "cpu": 1,
+  "end": "Wed Dec 30 08:37:09 PM UTC 2026",
+  "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+  "inputs": {
+    "cosmic_groups.py": "4e37746e80ac82c734930db1a19da6c2953e97c6e32b93bed76d8b4e70384704",
+    "lineage.py": "306dd320b86eca5dc5d8c2b08e8e148bccea5ae3037fce0eba5c4d8cfea4ec37",
+    "measure.py": "1e8a01019bfecfc9fa071201ba26817d308d18c67ff5e315cfc9540c67040e7e",
+    "pair.py": "b4e79ab71dd1525ca3a765930708245d4fd935364c398177d32b701faae9cea1",
+    "test_pair.py": "d0bc33998b59c3b93915113773d6ac325d7b850e62ddf3f7b3fc6959cc591dbb"
+  },
+  "memory": "4Gi",
+  "name": "om26-c3n3094883e9btfields-test-fields.1",
+  "output_sha256": "4ddfc8c288ab1dec4db4bc797234e4289ca5d214d3d7fedd4bd5e687ea8b4fa7",
+  "receipt": "Wed Dec 30 08:37:09 PM UTC 2026\nx86_64\n1\nmax 100000\n4294967296\nb4e79ab71dd1525ca3a765930708245d4fd935364c398177d32b701faae9cea1  pair.py\n306dd320b86eca5dc5d8c2b08e8e148bccea5ae3037fce0eba5c4d8cfea4ec37  lineage.py\n1e8a01019bfecfc9fa071201ba26817d308d18c67ff5e315cfc9540c67040e7e  measure.py\n4e37746e80ac82c734930db1a19da6c2953e97c6e32b93bed76d8b4e70384704  cosmic_groups.py\nd0bc33998b59c3b93915113773d6ac325d7b850e62ddf3f7b3fc6959cc591dbb  test_pair.py\nWed Dec 30 08:37:09 PM UTC 2026\nstatus 0\n4ddfc8c288ab1dec4db4bc797234e4289ca5d214d3d7fedd4bd5e687ea8b4fa7  progress\n",
+  "resources": [
+    "x86_64",
+    "1",
+    "max 100000",
+    "4294967296"
+  ],
+  "source": "94883e9b9a69bfa900358b67e391a39222fffadf",
+  "start": "Wed Dec 30 08:37:09 PM UTC 2026",
+  "threads": 1
+}

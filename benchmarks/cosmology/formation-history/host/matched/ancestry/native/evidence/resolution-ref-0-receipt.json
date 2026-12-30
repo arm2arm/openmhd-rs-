@@ -1,0 +1,41 @@
+{
+  "args": [
+    "timeout",
+    "900",
+    "python3",
+    "-B",
+    "pair.py",
+    "resolution",
+    "ref",
+    "0"
+  ],
+  "command_sha256": "5c325a3427248e15db571813ee83d4296c2d8a4176601f06c3e171cf46318ab9",
+  "cpu": 1,
+  "end": "Wed Dec 30 08:37:58 PM UTC 2026",
+  "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+  "inputs": {
+    "cosmic_groups.py": "4e37746e80ac82c734930db1a19da6c2953e97c6e32b93bed76d8b4e70384704",
+    "initial.gz": "405522b37014ad989490de338c148a24b6a9b48b9c02c7cdde0e01d222b826b4",
+    "initial.json": "9f544b0258c3ebc25f0f742065748c4747ee7dc056707cd8e2a60786309ac5a4",
+    "lineage.py": "306dd320b86eca5dc5d8c2b08e8e148bccea5ae3037fce0eba5c4d8cfea4ec37",
+    "measure.py": "1e8a01019bfecfc9fa071201ba26817d308d18c67ff5e315cfc9540c67040e7e",
+    "pair.py": "b4e79ab71dd1525ca3a765930708245d4fd935364c398177d32b701faae9cea1",
+    "ref-0-32.gz": "8ae0c136d2a2d064b954aa4481ee7d11be58d7fd4b1a2eb982a3afef6d098164",
+    "ref-0-32.json": "4547073f77af920883a6b2e6a52a28eb47035cbe369e21b258a2047b969c7522",
+    "ref-0-64.gz": "9867d767f7edb330f1aa4200fa20aa74cc316e72201b7513ce4db3ccc08cf2d7",
+    "ref-0-64.json": "32a69c056c1e9a4aa6aaaf84b7f291fa72ab98fa4a4f07a0e84737cb5c59a6df"
+  },
+  "memory": "4Gi",
+  "name": "om26-c3n3094883e9bresolutionref0-resolution-ref-0.1",
+  "output_sha256": "a9d4446916c0e2bc312cfe009c4831514631daeb56eeca43ff57ea1eed07bd0d",
+  "receipt": "Wed Dec 30 08:37:57 PM UTC 2026\nx86_64\n1\nmax 100000\n4294967296\nb4e79ab71dd1525ca3a765930708245d4fd935364c398177d32b701faae9cea1  pair.py\n306dd320b86eca5dc5d8c2b08e8e148bccea5ae3037fce0eba5c4d8cfea4ec37  lineage.py\n1e8a01019bfecfc9fa071201ba26817d308d18c67ff5e315cfc9540c67040e7e  measure.py\n4e37746e80ac82c734930db1a19da6c2953e97c6e32b93bed76d8b4e70384704  cosmic_groups.py\n9f544b0258c3ebc25f0f742065748c4747ee7dc056707cd8e2a60786309ac5a4  initial.json\n405522b37014ad989490de338c148a24b6a9b48b9c02c7cdde0e01d222b826b4  initial.gz\n4547073f77af920883a6b2e6a52a28eb47035cbe369e21b258a2047b969c7522  ref-0-32.json\n8ae0c136d2a2d064b954aa4481ee7d11be58d7fd4b1a2eb982a3afef6d098164  ref-0-32.gz\n32a69c056c1e9a4aa6aaaf84b7f291fa72ab98fa4a4f07a0e84737cb5c59a6df  ref-0-64.json\n9867d767f7edb330f1aa4200fa20aa74cc316e72201b7513ce4db3ccc08cf2d7  ref-0-64.gz\nWed Dec 30 08:37:58 PM UTC 2026\nstatus 0\na9d4446916c0e2bc312cfe009c4831514631daeb56eeca43ff57ea1eed07bd0d  progress\n",
+  "resources": [
+    "x86_64",
+    "1",
+    "max 100000",
+    "4294967296"
+  ],
+  "source": "94883e9b9a69bfa900358b67e391a39222fffadf",
+  "start": "Wed Dec 30 08:37:57 PM UTC 2026",
+  "threads": 1
+}

@@ -1,0 +1,121 @@
+{
+  "code": "native",
+  "index": 1,
+  "a": [
+    0.09090909090909091,
+    0.09090909090909091
+  ],
+  "non_singleton_matrix": [
+    [
+      262050,
+      94
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "nonempty_overlaps": 262119,
+  "selections": {
+    "64": {
+      "nominal": {
+        "cuts": [
+          64,
+          512
+        ],
+        "eligible": [
+          0,
+          0
+        ],
+        "selection_matrix": [
+          [
+            262144,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "pairs": [],
+        "matched_children": 0,
+        "unmatched_coarse": [],
+        "unmatched_fine": []
+      },
+      "strict": {
+        "cuts": [
+          64,
+          513
+        ],
+        "eligible": [
+          0,
+          0
+        ],
+        "selection_matrix": [
+          [
+            262144,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "pairs": [],
+        "matched_children": 0,
+        "unmatched_coarse": [],
+        "unmatched_fine": []
+      }
+    },
+    "100": {
+      "nominal": {
+        "cuts": [
+          100,
+          800
+        ],
+        "eligible": [
+          0,
+          0
+        ],
+        "selection_matrix": [
+          [
+            262144,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "pairs": [],
+        "matched_children": 0,
+        "unmatched_coarse": [],
+        "unmatched_fine": []
+      },
+      "strict": {
+        "cuts": [
+          100,
+          801
+        ],
+        "eligible": [
+          0,
+          0
+        ],
+        "selection_matrix": [
+          [
+            262144,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "pairs": [],
+        "matched_children": 0,
+        "unmatched_coarse": [],
+        "unmatched_fine": []
+      }
+    }
+  }
+}
