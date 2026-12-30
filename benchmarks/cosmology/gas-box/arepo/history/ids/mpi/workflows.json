@@ -1,0 +1,1757 @@
+{
+  "archives": {
+    "angle2/a-0.0158.bin": {
+      "file": "regular/a-0.0158.bin.gz",
+      "gzip_sha256": "38f25bf5b2fc75686b8c0244ce91edb134d92fde0c92f791bde3460b2817ca62"
+    },
+    "angle2/a-0.0158.bin.ids": {
+      "file": "regular/a-0.0158.bin.ids.gz",
+      "gzip_sha256": "46302a58affd4a2e15434543c837ec1c78afc3b1eee53ce0fe70f15a7d72ffc5"
+    },
+    "angleon/a-0.0157.bin": {
+      "file": "../evidence/a-0.0157.bin.gz",
+      "gzip_sha256": "d8d2276108ab8734b540aab7585aba82053c3c4cd9f138ca5ba44418aef05a57"
+    },
+    "angleon/a-0.0157.bin.ids": {
+      "file": "../evidence/a-0.0157.bin.ids.gz",
+      "gzip_sha256": "244ba1b8377e98c9723b9b0af3a7d9cbd1609df0bee87c20c2fb9b930521650d"
+    },
+    "direct2/a-0.0158.bin": {
+      "file": "regular/a-0.0158.bin.gz",
+      "gzip_sha256": "38f25bf5b2fc75686b8c0244ce91edb134d92fde0c92f791bde3460b2817ca62"
+    },
+    "direct2/a-0.0158.bin.ids": {
+      "file": "regular/a-0.0158.bin.ids.gz",
+      "gzip_sha256": "46302a58affd4a2e15434543c837ec1c78afc3b1eee53ce0fe70f15a7d72ffc5"
+    },
+    "directon/a-0.0157.bin": {
+      "file": "../evidence/a-0.0157.bin.gz",
+      "gzip_sha256": "d8d2276108ab8734b540aab7585aba82053c3c4cd9f138ca5ba44418aef05a57"
+    },
+    "directon/a-0.0157.bin.ids": {
+      "file": "../evidence/a-0.0157.bin.ids.gz",
+      "gzip_sha256": "244ba1b8377e98c9723b9b0af3a7d9cbd1609df0bee87c20c2fb9b930521650d"
+    },
+    "wide-angle/a-0.0157.bin": {
+      "file": "wide/angle/a-0.0157.bin.gz",
+      "gzip_sha256": "8295ae8d000012aaa9456e0315b3a1a908b6a531327a69c6166168396ad65568"
+    },
+    "wide-angle/a-0.0157.bin.ids": {
+      "file": "wide/angle/a-0.0157.bin.ids.gz",
+      "gzip_sha256": "834f5bbdf6665d4b99b3d8601a8bcc57735c53f5ff38230ada78a9f14d4acccf"
+    },
+    "wide-collapse/a-0.0157.bin": {
+      "file": "wide/collapse/a-0.0157.bin.gz",
+      "gzip_sha256": "80e3bd6635dd091a929b740bd0d23bf6fc9ec1590bd701de5baaacaa303a3ee9"
+    },
+    "wide-collapse/a-0.0157.bin.ids": {
+      "file": "wide/collapse/a-0.0157.bin.ids.gz",
+      "gzip_sha256": "6bbc7e9246dfd6fde64c414ad1a32f4f24aa3dc3d000b4901037f9814d3ac24f"
+    },
+    "wide-make/wide-a-0.0156.bin": {
+      "file": "wide/make/a-0.0156.bin.gz",
+      "gzip_sha256": "5f4e39a94c29a8e73a5112059142bd12d3b55940715708b00f115bc01cbbce1e"
+    },
+    "wide-make/wide-a-0.0156.bin.ids": {
+      "file": "wide/make/a-0.0156.bin.ids.gz",
+      "gzip_sha256": "fd7a5a8bdc093440bd87923b0eca897110603a44e55f09062be2e85f05c83e4a"
+    },
+    "wide-make/wide-restart.bin": {
+      "file": "wide/make/restart.bin.gz",
+      "gzip_sha256": "99899310662a2824e1e81e5107c71c094ea98a31a0f1cccb3bd386752ac071d5"
+    },
+    "wide-make/wide-restart.bin.ids": {
+      "file": "wide/make/restart.bin.ids.gz",
+      "gzip_sha256": "e8565cf2870dacd81c8076a7f41b148e020a2382f04ba13f0cec6646413be555"
+    }
+  },
+  "builds": {
+    "both": {
+      "archive_sha256": "9899555853b2bf68ea60542df6833a53c81fab141ab6c4979644e8adca577771",
+      "base": "66c49844771cca7142ab0d89b54330ae9dbf10ea",
+      "binaries": {
+        "cosmic-box": "61b46649ecd9baf611ea69e6bf342418101c1e2739079d5a0597ebda5ae93b9c",
+        "cosmic-box-mpi": "b70e55a642a62081403ff39a0d7bdd7250b811fdfa694005e001c8d7b310ea91",
+        "motion": "8195ad6a1fffe28a4fe20cfab0c99f26545476e1c85d415a5b80a174c4e71c81"
+      },
+      "driver_sha256": "60ad3e179cbbf9a3f9113813832d73344d25aa6088f618c4230799f089cbbe23",
+      "overlay": "523db8f8fdf5522997a0cea1296bba595e244977",
+      "tree_list_sha256": "0f70ad01bdcf1316e06fa007ea12cf66cd6604c72b5036485c2e312be9de2e99"
+    },
+    "direct": {
+      "archive_sha256": "fc96fcd246fd0b88fa0bf07d1fb0477eeeeec96dfbe6368f5f29b9b10f7a4a36",
+      "base": "523db8f8fdf5522997a0cea1296bba595e244977",
+      "binaries": {
+        "cosmic-box": "63ccc7561d77adffbabf63998437797c70f7ac789641154e319cd2f41eb1c6e0",
+        "cosmic-box-mpi": "b4736e485fbe7eeb1b632c89c7ac90fe099313fcc4dee31a14a09df4d55736cb",
+        "motion": "852a7ff4facbd7590280ee13b7e186fd40899e9aaecba2ac1cc71628f3bfe12c"
+      },
+      "driver_sha256": "1ed8aa5b9b9ead8affd5eeae4a2c8dc94fe53cd46aa83efead46fd8d3ce139b6",
+      "tree_list_sha256": "507b439a43e3c798374f20007dca2a1d07cb48211f75a77e526433d83b5f0722"
+    },
+    "plain": {
+      "archive_sha256": "9899555853b2bf68ea60542df6833a53c81fab141ab6c4979644e8adca577771",
+      "base": "66c49844771cca7142ab0d89b54330ae9dbf10ea",
+      "binaries": {
+        "cosmic-box-mpi": "6216e1501ea1af1909232ba196b01f3a689f3d2eec2143dd0b36728118f4f1c2"
+      },
+      "driver_sha256": "b9653ef66ab2b456290f092ea861baa2446466c5ceb720b599d6c4c71627b99c",
+      "tree_list_sha256": "408b765e955447d927b4210271dbc7de663d7448b36c2b294888ea9dfc1b81d3"
+    },
+    "probe": {
+      "archive_sha256": "9899555853b2bf68ea60542df6833a53c81fab141ab6c4979644e8adca577771",
+      "base": "66c49844771cca7142ab0d89b54330ae9dbf10ea",
+      "binaries": {
+        "cosmic-box-mpi": "564bcb4efc0f9cb2aee4e506a9094f11b9c17e9c15068d7ea55a942300dd3857"
+      },
+      "driver_sha256": "92ebe4d69ee8d6519145c1845237c431ec0ccaff038077c792502eaf6a860597",
+      "overlay": "03e3d117d38f2b95acf81dab53cd349c9ac16750",
+      "tree_list_sha256": "44036d8e074e2ad3826909199ca84e61969117208c893046c90d45631ee5335c"
+    },
+    "ties": {
+      "archive_sha256": "b36cdf6800d067862253ac5ce2d6b8e200931de13d69f7e5c2a1e2ec0bf73153",
+      "base": "92994a00d90302c8284bc06d6363679e3857ec8e",
+      "binaries": {
+        "cosmic-ids-mpi": "76633a9ec67021774f9671fa3e0cf48549882d1b9a3daeb66b62f8954c06716b"
+      },
+      "driver_sha256": "1ed8aa5b9b9ead8affd5eeae4a2c8dc94fe53cd46aa83efead46fd8d3ce139b6",
+      "tree_list_sha256": "fc55cb85e799ddd3c52cbae89b3b86f2b4a5747495631de421ea15f0e49f42bc"
+    }
+  },
+  "controls": {
+    "angle1": {
+      "args": [
+        "timeout",
+        "600",
+        "python3",
+        "-B",
+        "case.py",
+        "1",
+        "65",
+        "gas-angled",
+        "unused",
+        "8",
+        "0.0158",
+        "0.08",
+        ".",
+        "--dark-ids"
+      ],
+      "binary": "both/cosmic-box",
+      "command_sha256": "088dfedbf2a1ca3bf19bef09738f46bfbd2b9ec8ba51eb2cd8ece0f6f5c5fd94",
+      "cpu": 1,
+      "end": "Wed Dec 30 12:38:49 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "a-0.0156.bin": "775d480260b4ac18e07ec7739eb834a7e49cc332cd04d85cc7c838f88a04f15d",
+        "a-0.0156.bin.ids": "7c3ee353048cc588eb6e846e6f26691a5ca0e8853eb2ad96de9ece53935f41bb",
+        "case.py": "f01c2f162eb3161a69744bba291dd0a15646cc1a091e17904fc2536c1eefcd8a",
+        "motion.txt": "9789d73e5627dc9563a0d64a867d5450132c79ad1db50e5b89766f3ee55ec6c2",
+        "restart.bin": "f1bda5c38e30aa7ae753dbca3273a1e4e3ccae4647db51d057dca5867f89aa5a",
+        "restart.bin.ids": "4a217917eae315d1fc0f9b627b0b41dfba8b6c3362685c7d4ca315c57ad6c0db",
+        "solver": "61b46649ecd9baf611ea69e6bf342418101c1e2739079d5a0597ebda5ae93b9c"
+      },
+      "memory": "2Gi",
+      "name": "om26-c2b30mpangle1a-id.1",
+      "output_sha256": "d8c60a1f98217d8ba75d7162c660a82e0f16b50cedbf348b0f61f9e455a922ad",
+      "outputs": {
+        "a-0.0158.bin": "4b12ef272ce0d3a6fdffcbbb9d0a9459eecb9330d83bbf5dd864310f75831003",
+        "a-0.0158.bin.ids": "cb28202c3c301124317a61bd903ecbb54791c1101df2fb922d2ecbf3e1021954",
+        "restart.bin": "4b12ef272ce0d3a6fdffcbbb9d0a9459eecb9330d83bbf5dd864310f75831003",
+        "restart.bin.ids": "cb28202c3c301124317a61bd903ecbb54791c1101df2fb922d2ecbf3e1021954"
+      },
+      "progress": "COMPLETE a = 0.0158 in 65 steps, 0.80 s for each of the last 1\nexit 0\n775d480260b4ac18e07ec7739eb834a7e49cc332cd04d85cc7c838f88a04f15d a-0.0156.bin\n7c3ee353048cc588eb6e846e6f26691a5ca0e8853eb2ad96de9ece53935f41bb a-0.0156.bin.ids\n4b12ef272ce0d3a6fdffcbbb9d0a9459eecb9330d83bbf5dd864310f75831003 a-0.0158.bin\ncb28202c3c301124317a61bd903ecbb54791c1101df2fb922d2ecbf3e1021954 a-0.0158.bin.ids\n9bfe03677cbc040956e0a84e7e29d2db1701ff6cc91dd96e50ce08758f2c0778 history.tsv\n9789d73e5627dc9563a0d64a867d5450132c79ad1db50e5b89766f3ee55ec6c2 motion.txt\n4b12ef272ce0d3a6fdffcbbb9d0a9459eecb9330d83bbf5dd864310f75831003 restart.bin\ncb28202c3c301124317a61bd903ecbb54791c1101df2fb922d2ecbf3e1021954 restart.bin.ids\nverified 65\n",
+      "receipt_sha256": "e8727c671f5c728e6107b3bb489026fbafafe0c1de7228d770fcc891f665ea18",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "start": "Wed Dec 30 12:38:47 AM UTC 2026",
+      "threads": 1
+    },
+    "angle2": {
+      "args": [
+        "timeout",
+        "600",
+        "python3",
+        "-B",
+        "case.py",
+        "2",
+        "65",
+        "gas-angled",
+        "unused",
+        "8",
+        "0.0158",
+        "0.08",
+        ".",
+        "--dark-ids"
+      ],
+      "binary": "both/cosmic-box-mpi",
+      "command_sha256": "268a20b413163a83721c1b8a2e5f16f60f013e9f93e5c68f23689550e67cdb86",
+      "cpu": 4,
+      "end": "Wed Dec 30 12:38:58 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "a-0.0156.bin": "775d480260b4ac18e07ec7739eb834a7e49cc332cd04d85cc7c838f88a04f15d",
+        "a-0.0156.bin.ids": "7c3ee353048cc588eb6e846e6f26691a5ca0e8853eb2ad96de9ece53935f41bb",
+        "case.py": "f01c2f162eb3161a69744bba291dd0a15646cc1a091e17904fc2536c1eefcd8a",
+        "motion.txt": "9789d73e5627dc9563a0d64a867d5450132c79ad1db50e5b89766f3ee55ec6c2",
+        "mpi.tar": "8a311d773305e02e310380531e8c11b4a420df5952b31dca7cfad22ee4933095",
+        "restart.bin": "f1bda5c38e30aa7ae753dbca3273a1e4e3ccae4647db51d057dca5867f89aa5a",
+        "restart.bin.ids": "4a217917eae315d1fc0f9b627b0b41dfba8b6c3362685c7d4ca315c57ad6c0db",
+        "solver": "b70e55a642a62081403ff39a0d7bdd7250b811fdfa694005e001c8d7b310ea91"
+      },
+      "memory": "4Gi",
+      "name": "om26-c2b30mpangle2a-id.1",
+      "output_sha256": "098aac06be337988438f925e2568a744b8216851f30fca6d8d539621505ecd60",
+      "outputs": {
+        "a-0.0158.bin": "4b12ef272ce0d3a6fdffcbbb9d0a9459eecb9330d83bbf5dd864310f75831003",
+        "a-0.0158.bin.ids": "cb28202c3c301124317a61bd903ecbb54791c1101df2fb922d2ecbf3e1021954",
+        "restart.bin": "4b12ef272ce0d3a6fdffcbbb9d0a9459eecb9330d83bbf5dd864310f75831003",
+        "restart.bin.ids": "cb28202c3c301124317a61bd903ecbb54791c1101df2fb922d2ecbf3e1021954"
+      },
+      "progress": "[0] COMPLETE a = 0.0158 in 65 steps, 0.29 s for each of the last 1\n[1] COMPLETE a = 0.0158 in 65 steps, 0.33 s for each of the last 1\n[1] TIME 1 0.001 19 copies\n[1] TIME 1 0.000 1 first waits\n[1] TIME 1 0.343 1 first walks\n[1] MEMORY 1 0.023 first walks\n[1] TIME 1 0.031 1 gas\n[1] MEMORY 1 0.028 gas\n[1] TIME 1 0.021 1 gas mesh\n[1] MEMORY 1 0.027 gas mesh\n[1] TIME 1 0.000 1 gas slips\n[1] TIME 1 0.566 2 gravity\n[1] MEMORY 1 0.028 gravity\n[1] TIME 1 0.084 2 gravity energy\n[1] MEMORY 1 0.027 gravity energy\n[1] TIME 1 0.013 2 gravity mesh\n[1] TIME 1 0.000 2 gravity messages\n[1] TIME 1 0.035 2 mesh cells\n[1] MEMORY 1 0.024 mesh cells\n[1] TIME 1 0.002 1 mesh copies\n[1] TIME 1 0.006 2 mesh deposit\n[1] TIME 1 0.001 2 mesh faces\n[1] TIME 1 0.003 2 mesh fields\n[1] TIME 1 0.004 2 mesh gather\n[1] TIME 1 0.001 2 mesh import\n[1] TIME 1 0.003 22 mesh messages\n[1] TIME 1 0.001 4 mesh search\n[1] TIME 1 0.001 2 mesh wait\n[1] TIME 1 0.002 2 tree build\n[1] TIME 1 0.001 3 tree import\n[1] TIME 1 0.000 3 tree moments\n[1] TIME 1 0.001 2 tree order\n[1] TIME 1 0.000 1 tree wait\n[1] TIME 1 0.206 1 tree walk\n[1] MEMORY 1 0.028 tree walk\n[1] TIME 1 0.000 2 volume sums\n[0] TIME 0 0.001 19 copies\n[0] TIME 0 0.000 1 first waits\n[0] TIME 0 0.343 1 first walks\n[0] MEMORY 0 0.024 first walks\n[0] TIME 0 0.031 1 gas\n[0] MEMORY 0 0.028 gas\n[0] TIME 0 0.021 1 gas mesh\n[0] MEMORY 0 0.027 gas mesh\n[0] TIME 0 0.000 1 gas slips\n[0] TIME 0 0.566 2 gravity\n[0] MEMORY 0 0.028 gravity\n[0] TIME 0 0.084 2 gravity energy\n[0] MEMORY 0 0.027 gravity energy\n[0] TIME 0 0.013 2 gravity mesh\n[0] TIME 0 0.000 2 gravity messages\n[0] TIME 0 0.035 2 mesh cells\n[0] MEMORY 0 0.024 mesh cells\n[0] TIME 0 0.002 1 mesh copies\n[0] TIME 0 0.006 2 mesh deposit\n[0] TIME 0 0.000 2 mesh faces\n[0] TIME 0 0.003 2 mesh fields\n[0] TIME 0 0.004 2 mesh gather\n[0] TIME 0 0.001 2 mesh import\n[0] TIME 0 0.004 22 mesh messages\n[0] TIME 0 0.001 4 mesh search\n[0] TIME 0 0.000 2 mesh wait\n[0] TIME 0 0.002 2 tree build\n[0] TIME 0 0.001 3 tree import\n[0] TIME 0 0.000 3 tree moments\n[0] TIME 0 0.001 2 tree order\n[0] TIME 0 0.000 1 tree wait\n[0] TIME 0 0.205 1 tree walk\n[0] MEMORY 0 0.028 tree walk\n[0] TIME 0 0.000 2 volume sums\nexit 0\n775d480260b4ac18e07ec7739eb834a7e49cc332cd04d85cc7c838f88a04f15d a-0.0156.bin\n7c3ee353048cc588eb6e846e6f26691a5ca0e8853eb2ad96de9ece53935f41bb a-0.0156.bin.ids\n4b12ef272ce0d3a6fdffcbbb9d0a9459eecb9330d83bbf5dd864310f75831003 a-0.0158.bin\ncb28202c3c301124317a61bd903ecbb54791c1101df2fb922d2ecbf3e1021954 a-0.0158.bin.ids\n342715e976dd286a77c77a3203ac2c804247fa344d8583d18f754934623b40a7 history.tsv\n9789d73e5627dc9563a0d64a867d5450132c79ad1db50e5b89766f3ee55ec6c2 motion.txt\n4b12ef272ce0d3a6fdffcbbb9d0a9459eecb9330d83bbf5dd864310f75831003 restart.bin\ncb28202c3c301124317a61bd903ecbb54791c1101df2fb922d2ecbf3e1021954 restart.bin.ids\nverified 65\n",
+      "receipt_sha256": "f97624a6bf199901376bf42f1e83d135fff138ade07bb569f1b4064f4da152e4",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ],
+      "start": "Wed Dec 30 12:38:56 AM UTC 2026",
+      "threads": 1
+    },
+    "angleoff": {
+      "args": [
+        "timeout",
+        "600",
+        "python3",
+        "-B",
+        "case.py",
+        "3",
+        "64",
+        "gas",
+        "unused",
+        "8",
+        "0.0157",
+        "0.08",
+        "."
+      ],
+      "binary": "both/cosmic-box-mpi",
+      "command_sha256": "620107e11065a5ef9ab6940f47220418303473829e4fd7fe325d8231ff4e5c8d",
+      "cpu": 6,
+      "end": "Wed Dec 30 12:37:45 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "a-0.0156.bin": "775d480260b4ac18e07ec7739eb834a7e49cc332cd04d85cc7c838f88a04f15d",
+        "case.py": "f01c2f162eb3161a69744bba291dd0a15646cc1a091e17904fc2536c1eefcd8a",
+        "motion.txt": "9789d73e5627dc9563a0d64a867d5450132c79ad1db50e5b89766f3ee55ec6c2",
+        "mpi.tar": "8a311d773305e02e310380531e8c11b4a420df5952b31dca7cfad22ee4933095",
+        "restart.bin": "7645a61a8458eb3cbfdbdaf7c51e9cd3e84ffe0652c332ac701c18032de02aea",
+        "solver": "b70e55a642a62081403ff39a0d7bdd7250b811fdfa694005e001c8d7b310ea91"
+      },
+      "memory": "4Gi",
+      "name": "om26-c2b30mpangleoffa-id.1",
+      "output_sha256": "21637907488992e9f51df56521604cf8c40b31eeff43cfe89853a4bea8f99d92",
+      "outputs": {
+        "a-0.0157.bin": "f1bda5c38e30aa7ae753dbca3273a1e4e3ccae4647db51d057dca5867f89aa5a",
+        "restart.bin": "f1bda5c38e30aa7ae753dbca3273a1e4e3ccae4647db51d057dca5867f89aa5a"
+      },
+      "progress": "[0] COMPLETE a = 0.0157 in 64 steps, 0.23 s for each of the last 1\n[1] COMPLETE a = 0.0157 in 64 steps, 0.23 s for each of the last 1\n[2] COMPLETE a = 0.0157 in 64 steps, 0.23 s for each of the last 1\n[2] TIME 2 0.000 22 copies\n[2] TIME 2 0.009 1 first waits\n[2] TIME 2 0.234 1 first walks\n[2] MEMORY 2 0.025 first walks\n[2] TIME 2 0.021 1 gas\n[2] MEMORY 2 0.028 gas\n[2] TIME 2 0.014 1 gas mesh\n[2] MEMORY 2 0.028 gas mesh\n[2] TIME 2 0.000 1 gas slips\n[2] TIME 2 0.401 2 gravity\n[2] MEMORY 2 0.028 gravity\n[2] TIME 2 0.060 2 gravity energy\n[2] MEMORY 2 0.028 gravity energy\n[2] TIME 2 0.010 2 gravity mesh\n[2] TIME 2 0.000 2 gravity messages\n[2] TIME 2 0.047 3 mesh cells\n[2] MEMORY 2 0.027 mesh cells\n[2] TIME 2 0.001 1 mesh copies\n[2] TIME 2 0.004 2 mesh deposit\n[2] TIME 2 0.000 3 mesh faces\n[2] TIME 2 0.003 2 mesh fields\n[1] TIME 1 0.003 22 copies\n[1] TIME 1 0.010 1 first waits\n[1] TIME 1 0.233 1 first walks\n[1] MEMORY 1 0.023 first walks\n[2] TIME 2 0.004 2 mesh gather\n[2] TIME 2 0.001 3 mesh import\n[2] TIME 2 0.004 22 mesh messages\n[2] TIME 2 0.001 6 mesh search\n[2] TIME 2 0.000 3 mesh wait\n[2] TIME 2 0.003 2 tree build\n[2] TIME 2 0.002 3 tree import\n[2] TIME 2 0.000 3 tree moments\n[2] TIME 2 0.002 2 tree order\n[2] TIME 2 0.004 1 tree wait\n[2] TIME 2 0.137 1 tree walk\n[2] MEMORY 2 0.028 tree walk\n[2] TIME 2 0.000 2 volume sums\n[1] TIME 1 0.021 1 gas\n[1] MEMORY 1 0.024 gas\n[1] TIME 1 0.014 1 gas mesh\n[1] MEMORY 1 0.024 gas mesh\n[1] TIME 1 0.001 1 gas slips\n[1] TIME 1 0.401 2 gravity\n[1] MEMORY 1 0.024 gravity\n[1] TIME 1 0.060 2 gravity energy\n[1] MEMORY 1 0.025 gravity energy\n[1] TIME 1 0.010 2 gravity mesh\n[1] TIME 1 0.000 2 gravity messages\n[1] TIME 1 0.022 3 mesh cells\n[1] TIME 1 0.001 1 mesh copies\n[1] TIME 1 0.004 2 mesh deposit\n[1] TIME 1 0.000 3 mesh faces\n[1] TIME 1 0.003 2 mesh fields\n[1] TIME 1 0.003 2 mesh gather\n[1] TIME 1 0.001 3 mesh import\n[1] TIME 1 0.003 22 mesh messages\n[1] TIME 1 0.001 6 mesh search\n[1] TIME 1 0.025 3 mesh wait\n[1] MEMORY 1 0.019 mesh wait\n[1] TIME 1 0.003 2 tree build\n[1] TIME 1 0.002 3 tree import\n[1] TIME 1 0.000 3 tree moments\n[1] TIME 1 0.002 2 tree order\n[1] TIME 1 0.003 1 tree wait\n[1] TIME 1 0.138 1 tree walk\n[1] MEMORY 1 0.024 tree walk\n[1] TIME 1 0.001 2 volume sums\n[0] TIME 0 0.004 22 copies\n[0] TIME 0 0.007 1 first waits\n[0] TIME 0 0.236 1 first walks\n[0] MEMORY 0 0.023 first walks\n[0] TIME 0 0.021 1 gas\n[0] MEMORY 0 0.024 gas\n[0] TIME 0 0.014 1 gas mesh\n[0] MEMORY 0 0.023 gas mesh\n[0] TIME 0 0.001 1 gas slips\n[0] TIME 0 0.401 2 gravity\n[0] MEMORY 0 0.024 gravity\n[0] TIME 0 0.060 2 gravity energy\n[0] MEMORY 0 0.025 gravity energy\n[0] TIME 0 0.010 2 gravity mesh\n[0] TIME 0 0.000 2 gravity messages\n[0] TIME 0 0.021 3 mesh cells\n[0] TIME 0 0.001 1 mesh copies\n[0] TIME 0 0.004 2 mesh deposit\n[0] TIME 0 0.000 3 mesh faces\n[0] TIME 0 0.003 2 mesh fields\n[0] TIME 0 0.003 2 mesh gather\n[0] TIME 0 0.001 3 mesh import\n[0] TIME 0 0.004 22 mesh messages\n[0] TIME 0 0.001 6 mesh search\n[0] TIME 0 0.026 3 mesh wait\n[0] MEMORY 0 0.019 mesh wait\n[0] TIME 0 0.003 2 tree build\n[0] TIME 0 0.002 3 tree import\n[0] TIME 0 0.000 3 tree moments\n[0] TIME 0 0.002 2 tree order\n[0] TIME 0 0.000 1 tree wait\n[0] TIME 0 0.141 1 tree walk\n[0] MEMORY 0 0.024 tree walk\n[0] TIME 0 0.001 2 volume sums\nexit 0\n775d480260b4ac18e07ec7739eb834a7e49cc332cd04d85cc7c838f88a04f15d a-0.0156.bin\nf1bda5c38e30aa7ae753dbca3273a1e4e3ccae4647db51d057dca5867f89aa5a a-0.0157.bin\nc785e4b24ea6b6664a795487d3233be50731d03d382dde94e8cffb26f4cdca24 history.tsv\n9789d73e5627dc9563a0d64a867d5450132c79ad1db50e5b89766f3ee55ec6c2 motion.txt\nf1bda5c38e30aa7ae753dbca3273a1e4e3ccae4647db51d057dca5867f89aa5a restart.bin\nverified 64\n",
+      "receipt_sha256": "eaa1a9b9f98473c3525a46610ab25db4f3ebcacdc5e3b65695ba29566d42131b",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ],
+      "start": "Wed Dec 30 12:37:43 AM UTC 2026",
+      "threads": 1
+    },
+    "angleon": {
+      "args": [
+        "timeout",
+        "600",
+        "python3",
+        "-B",
+        "case.py",
+        "3",
+        "64",
+        "gas",
+        "unused",
+        "8",
+        "0.0157",
+        "0.08",
+        ".",
+        "--dark-ids"
+      ],
+      "binary": "both/cosmic-box-mpi",
+      "command_sha256": "d3f8e157593a4243d8e716c019a52ee118204d33c748da7ee00d8cd827832508",
+      "cpu": 6,
+      "end": "Wed Dec 30 12:37:56 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "a-0.0156.bin": "775d480260b4ac18e07ec7739eb834a7e49cc332cd04d85cc7c838f88a04f15d",
+        "a-0.0156.bin.ids": "7c3ee353048cc588eb6e846e6f26691a5ca0e8853eb2ad96de9ece53935f41bb",
+        "case.py": "f01c2f162eb3161a69744bba291dd0a15646cc1a091e17904fc2536c1eefcd8a",
+        "motion.txt": "9789d73e5627dc9563a0d64a867d5450132c79ad1db50e5b89766f3ee55ec6c2",
+        "mpi.tar": "8a311d773305e02e310380531e8c11b4a420df5952b31dca7cfad22ee4933095",
+        "restart.bin": "7645a61a8458eb3cbfdbdaf7c51e9cd3e84ffe0652c332ac701c18032de02aea",
+        "restart.bin.ids": "c625185cade4998e88ba40dbb088cb710eb2173105237f1572b200c5f1285913",
+        "solver": "b70e55a642a62081403ff39a0d7bdd7250b811fdfa694005e001c8d7b310ea91"
+      },
+      "memory": "4Gi",
+      "name": "om26-c2b30mpangleona-id.1",
+      "output_sha256": "6ab8cb5c5e01858cbec55d82fe21c50f2fc67b1b126b43ea0f3a564d1453399d",
+      "outputs": {
+        "a-0.0157.bin": "f1bda5c38e30aa7ae753dbca3273a1e4e3ccae4647db51d057dca5867f89aa5a",
+        "a-0.0157.bin.ids": "4a217917eae315d1fc0f9b627b0b41dfba8b6c3362685c7d4ca315c57ad6c0db",
+        "restart.bin": "f1bda5c38e30aa7ae753dbca3273a1e4e3ccae4647db51d057dca5867f89aa5a",
+        "restart.bin.ids": "4a217917eae315d1fc0f9b627b0b41dfba8b6c3362685c7d4ca315c57ad6c0db"
+      },
+      "progress": "[0] COMPLETE a = 0.0157 in 64 steps, 0.23 s for each of the last 1\n[1] COMPLETE a = 0.0157 in 64 steps, 0.23 s for each of the last 1\n[2] COMPLETE a = 0.0157 in 64 steps, 0.23 s for each of the last 1\n[2] TIME 2 0.000 22 copies\n[2] TIME 2 0.000 1 first waits\n[2] TIME 2 0.230 1 first walks\n[2] MEMORY 2 0.025 first walks\n[2] TIME 2 0.021 1 gas\n[2] MEMORY 2 0.027 gas\n[2] TIME 2 0.014 1 gas mesh\n[2] MEMORY 2 0.027 gas mesh\n[2] TIME 2 0.000 1 gas slips\n[2] TIME 2 0.382 2 gravity\n[2] MEMORY 2 0.027 gravity\n[2] TIME 2 0.059 2 gravity energy\n[2] MEMORY 2 0.028 gravity energy\n[2] TIME 2 0.010 2 gravity mesh\n[1] TIME 1 0.003 22 copies\n[1] TIME 1 0.001 1 first waits\n[1] TIME 1 0.230 1 first walks\n[1] MEMORY 1 0.023 first walks\n[2] TIME 2 0.000 2 gravity messages\n[2] TIME 2 0.043 3 mesh cells\n[2] MEMORY 2 0.027 mesh cells\n[2] TIME 2 0.001 1 mesh copies\n[2] TIME 2 0.004 2 mesh deposit\n[2] TIME 2 0.000 3 mesh faces\n[2] TIME 2 0.002 2 mesh fields\n[2] TIME 2 0.003 2 mesh gather\n[2] TIME 2 0.001 3 mesh import\n[2] TIME 2 0.004 22 mesh messages\n[1] TIME 1 0.021 1 gas\n[1] MEMORY 1 0.024 gas\n[1] TIME 1 0.014 1 gas mesh\n[1] MEMORY 1 0.024 gas mesh\n[1] TIME 1 0.001 1 gas slips\n[1] TIME 1 0.382 2 gravity\n[1] MEMORY 1 0.024 gravity\n[1] TIME 1 0.059 2 gravity energy\n[1] MEMORY 1 0.025 gravity energy\n[1] TIME 1 0.010 2 gravity mesh\n[2] TIME 2 0.001 6 mesh search\n[2] TIME 2 0.000 3 mesh wait\n[2] TIME 2 0.002 2 tree build\n[2] TIME 2 0.002 3 tree import\n[2] TIME 2 0.000 3 tree moments\n[2] TIME 2 0.001 2 tree order\n[1] TIME 1 0.000 2 gravity messages\n[1] TIME 1 0.019 3 mesh cells\n[1] TIME 1 0.001 1 mesh copies\n[1] TIME 1 0.004 2 mesh deposit\n[1] TIME 1 0.000 3 mesh faces\n[1] TIME 1 0.002 2 mesh fields\n[1] TIME 1 0.003 2 mesh gather\n[1] TIME 1 0.002 3 mesh import\n[1] TIME 1 0.004 22 mesh messages\n[2] TIME 2 0.000 1 tree wait\n[2] TIME 2 0.137 1 tree walk\n[2] MEMORY 2 0.027 tree walk\n[2] TIME 2 0.000 2 volume sums\n[1] TIME 1 0.001 6 mesh search\n[1] TIME 1 0.025 3 mesh wait\n[1] TIME 1 0.002 2 tree build\n[1] TIME 1 0.002 3 tree import\n[1] TIME 1 0.000 3 tree moments\n[1] TIME 1 0.002 2 tree order\n[1] TIME 1 0.001 1 tree wait\n[1] TIME 1 0.136 1 tree walk\n[1] MEMORY 1 0.024 tree walk\n[1] TIME 1 0.001 2 volume sums\n[0] TIME 0 0.003 22 copies\n[0] TIME 0 0.001 1 first waits\n[0] TIME 0 0.229 1 first walks\n[0] MEMORY 0 0.023 first walks\n[0] TIME 0 0.021 1 gas\n[0] MEMORY 0 0.024 gas\n[0] TIME 0 0.014 1 gas mesh\n[0] MEMORY 0 0.024 gas mesh\n[0] TIME 0 0.001 1 gas slips\n[0] TIME 0 0.382 2 gravity\n[0] MEMORY 0 0.024 gravity\n[0] TIME 0 0.059 2 gravity energy\n[0] MEMORY 0 0.025 gravity energy\n[0] TIME 0 0.010 2 gravity mesh\n[0] TIME 0 0.000 2 gravity messages\n[0] TIME 0 0.021 3 mesh cells\n[0] TIME 0 0.001 1 mesh copies\n[0] TIME 0 0.004 2 mesh deposit\n[0] TIME 0 0.000 3 mesh faces\n[0] TIME 0 0.002 2 mesh fields\n[0] TIME 0 0.003 2 mesh gather\n[0] TIME 0 0.001 3 mesh import\n[0] TIME 0 0.004 22 mesh messages\n[0] TIME 0 0.001 6 mesh search\n[0] TIME 0 0.023 3 mesh wait\n[0] TIME 0 0.002 2 tree build\n[0] TIME 0 0.002 3 tree import\n[0] TIME 0 0.000 3 tree moments\n[0] TIME 0 0.002 2 tree order\n[0] TIME 0 0.000 1 tree wait\n[0] TIME 0 0.137 1 tree walk\n[0] MEMORY 0 0.024 tree walk\n[0] TIME 0 0.001 2 volume sums\nexit 0\n775d480260b4ac18e07ec7739eb834a7e49cc332cd04d85cc7c838f88a04f15d a-0.0156.bin\n7c3ee353048cc588eb6e846e6f26691a5ca0e8853eb2ad96de9ece53935f41bb a-0.0156.bin.ids\nf1bda5c38e30aa7ae753dbca3273a1e4e3ccae4647db51d057dca5867f89aa5a a-0.0157.bin\n4a217917eae315d1fc0f9b627b0b41dfba8b6c3362685c7d4ca315c57ad6c0db a-0.0157.bin.ids\nc785e4b24ea6b6664a795487d3233be50731d03d382dde94e8cffb26f4cdca24 history.tsv\n9789d73e5627dc9563a0d64a867d5450132c79ad1db50e5b89766f3ee55ec6c2 motion.txt\nf1bda5c38e30aa7ae753dbca3273a1e4e3ccae4647db51d057dca5867f89aa5a restart.bin\n4a217917eae315d1fc0f9b627b0b41dfba8b6c3362685c7d4ca315c57ad6c0db restart.bin.ids\nverified 64\n",
+      "receipt_sha256": "216e19346e39ce4dca96b4a59bc3b5d6fcac93933da543583f4f257a73bf2056",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ],
+      "start": "Wed Dec 30 12:37:54 AM UTC 2026",
+      "threads": 1
+    },
+    "angleread": {
+      "args": [
+        "timeout",
+        "600",
+        "python3",
+        "-B",
+        "case.py",
+        "3",
+        "63",
+        "gas",
+        "unused",
+        "8",
+        "0.015625",
+        "0.08",
+        ".",
+        "--dark-ids"
+      ],
+      "binary": "both/cosmic-box-mpi",
+      "command_sha256": "d9b78a9041b1c7364595599d1c9b052edae6fbcb9513695fb55b0f37514935d5",
+      "cpu": 6,
+      "end": "Wed Dec 30 12:36:25 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "a-0.0156.bin": "775d480260b4ac18e07ec7739eb834a7e49cc332cd04d85cc7c838f88a04f15d",
+        "a-0.0156.bin.ids": "7c3ee353048cc588eb6e846e6f26691a5ca0e8853eb2ad96de9ece53935f41bb",
+        "case.py": "f01c2f162eb3161a69744bba291dd0a15646cc1a091e17904fc2536c1eefcd8a",
+        "motion.txt": "9789d73e5627dc9563a0d64a867d5450132c79ad1db50e5b89766f3ee55ec6c2",
+        "mpi.tar": "8a311d773305e02e310380531e8c11b4a420df5952b31dca7cfad22ee4933095",
+        "restart.bin": "7645a61a8458eb3cbfdbdaf7c51e9cd3e84ffe0652c332ac701c18032de02aea",
+        "restart.bin.ids": "c625185cade4998e88ba40dbb088cb710eb2173105237f1572b200c5f1285913",
+        "solver": "b70e55a642a62081403ff39a0d7bdd7250b811fdfa694005e001c8d7b310ea91"
+      },
+      "memory": "4Gi",
+      "name": "om26-c2b30mpanglereada-id.1",
+      "output_sha256": "106ae331c84a8d4e46ae3a7b368398cf9ebd5eb5af8277b0b22d38941315eedd",
+      "outputs": {},
+      "progress": "[1] COMPLETE a = 0.0156 in 63 steps, 0.00 s for each of the last 0\n[1] TIME 1 0.001 8 copies\n[1] TIME 1 0.002 1 first waits\n[1] TIME 1 0.229 1 first walks\n[1] MEMORY 1 0.024 first walks\n[1] TIME 1 0.239 1 gravity\n[1] MEMORY 1 0.024 gravity\n[1] TIME 1 0.030 1 gravity energy\n[1] MEMORY 1 0.025 gravity energy\n[1] TIME 1 0.005 1 gravity mesh\n[1] TIME 1 0.000 1 gravity messages\n[1] TIME 1 0.005 1 mesh cells\n[1] TIME 1 0.002 1 mesh deposit\n[1] TIME 1 0.000 1 mesh faces\n[1] TIME 1 0.001 1 mesh fields\n[1] TIME 1 0.002 1 mesh gather\n[1] TIME 1 0.001 1 mesh import\n[1] TIME 1 0.002 11 mesh messages\n[1] TIME 1 0.000 2 mesh search\n[1] TIME 1 0.008 1 mesh wait\n[1] TIME 1 0.002 1 tree build\n[1] TIME 1 0.001 2 tree import\n[1] TIME 1 0.000 2 tree moments\n[1] TIME 1 0.001 1 tree order\n[2] COMPLETE a = 0.0156 in 63 steps, 0.00 s for each of the last 0\n[2] TIME 2 0.000 8 copies\n[2] TIME 2 0.000 1 first waits\n[2] TIME 2 0.231 1 first walks\n[2] MEMORY 2 0.025 first walks\n[2] TIME 2 0.239 1 gravity\n[2] MEMORY 2 0.025 gravity\n[2] TIME 2 0.030 1 gravity energy\n[2] MEMORY 2 0.027 gravity energy\n[2] TIME 2 0.005 1 gravity mesh\n[2] TIME 2 0.000 1 gravity messages\n[2] TIME 2 0.013 1 mesh cells\n[2] MEMORY 2 0.022 mesh cells\n[2] TIME 2 0.002 1 mesh deposit\n[2] TIME 2 0.000 1 mesh faces\n[2] TIME 2 0.001 1 mesh fields\n[2] TIME 2 0.002 1 mesh gather\n[2] TIME 2 0.001 1 mesh import\n[2] TIME 2 0.002 11 mesh messages\n[2] TIME 2 0.000 2 mesh search\n[2] TIME 2 0.000 1 mesh wait\n[2] TIME 2 0.002 1 tree build\n[2] TIME 2 0.001 2 tree import\n[2] TIME 2 0.000 2 tree moments\n[2] TIME 2 0.001 1 tree order\n[0] COMPLETE a = 0.0156 in 63 steps, 0.00 s for each of the last 0\n[0] TIME 0 0.001 8 copies\n[0] TIME 0 0.001 1 first waits\n[0] TIME 0 0.230 1 first walks\n[0] MEMORY 0 0.022 first walks\n[0] TIME 0 0.239 1 gravity\n[0] MEMORY 0 0.022 gravity\n[0] TIME 0 0.030 1 gravity energy\n[0] MEMORY 0 0.023 gravity energy\n[0] TIME 0 0.005 1 gravity mesh\n[0] TIME 0 0.000 1 gravity messages\n[0] TIME 0 0.006 1 mesh cells\n[0] TIME 0 0.002 1 mesh deposit\n[0] TIME 0 0.000 1 mesh faces\n[0] TIME 0 0.001 1 mesh fields\n[0] TIME 0 0.002 1 mesh gather\n[0] TIME 0 0.001 1 mesh import\n[0] TIME 0 0.002 11 mesh messages\n[0] TIME 0 0.000 2 mesh search\n[0] TIME 0 0.007 1 mesh wait\n[0] TIME 0 0.002 1 tree build\n[0] TIME 0 0.001 2 tree import\n[0] TIME 0 0.000 2 tree moments\n[0] TIME 0 0.001 1 tree order\nexit 0\n775d480260b4ac18e07ec7739eb834a7e49cc332cd04d85cc7c838f88a04f15d a-0.0156.bin\n7c3ee353048cc588eb6e846e6f26691a5ca0e8853eb2ad96de9ece53935f41bb a-0.0156.bin.ids\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 history.tsv\n9789d73e5627dc9563a0d64a867d5450132c79ad1db50e5b89766f3ee55ec6c2 motion.txt\n7645a61a8458eb3cbfdbdaf7c51e9cd3e84ffe0652c332ac701c18032de02aea restart.bin\nc625185cade4998e88ba40dbb088cb710eb2173105237f1572b200c5f1285913 restart.bin.ids\nverified 63\n",
+      "receipt_sha256": "8f7353e5cbf7eec64adf69ff2ca9fe303a6c2fce6be9aa43ff8ef7c84687868e",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ],
+      "start": "Wed Dec 30 12:36:23 AM UTC 2026",
+      "threads": 1
+    },
+    "bothmotion": {
+      "args": [
+        "timeout",
+        "600",
+        "python3",
+        "-B",
+        "case.py",
+        "1",
+        "motion",
+        "a_run_keeps_its_mesh_motion",
+        "--exact",
+        "--nocapture"
+      ],
+      "binary": "both/motion",
+      "command_sha256": "412133d43d8253fcf8bed4c96d14b7179112d9af2c9be08cbe8033542bd191fd",
+      "cpu": 1,
+      "end": "Wed Dec 30 12:35:49 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "case.py": "f01c2f162eb3161a69744bba291dd0a15646cc1a091e17904fc2536c1eefcd8a",
+        "solver": "8195ad6a1fffe28a4fe20cfab0c99f26545476e1c85d415a5b80a174c4e71c81"
+      },
+      "memory": "2Gi",
+      "name": "om26-c2b30mpbothmotiona-id.1",
+      "output_sha256": "930596f99231344d97020872960c3abe7fec7284148c46a3d865cc5c6a9ce87f",
+      "outputs": {},
+      "progress": "\nrunning 1 test\ntest a_run_keeps_its_mesh_motion ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s\n\nexit 0\nverified motion\n",
+      "receipt_sha256": "96bf3dd5b10c33af53ba77a2b09e3c8f28fec90cacbac27929d5626e64ede5db",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "start": "Wed Dec 30 12:35:49 AM UTC 2026",
+      "threads": 1
+    },
+    "damage": {
+      "args": [
+        "timeout",
+        "600",
+        "python3",
+        "-B",
+        "case.py",
+        "3",
+        "invalid dark ID header or checksum",
+        "gas-collapsing",
+        "unused",
+        "8",
+        "0.015625",
+        "0.08",
+        ".",
+        "--dark-ids"
+      ],
+      "binary": "both/cosmic-box-mpi",
+      "command_sha256": "743137ab1d352169c44f223a99d8cfd2fc148cc1b04c22105f990f5cf315e2a6",
+      "cpu": 6,
+      "end": "Wed Dec 30 12:36:33 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "a-0.0156.bin": "775d480260b4ac18e07ec7739eb834a7e49cc332cd04d85cc7c838f88a04f15d",
+        "a-0.0156.bin.ids": "7c3ee353048cc588eb6e846e6f26691a5ca0e8853eb2ad96de9ece53935f41bb",
+        "case.py": "f01c2f162eb3161a69744bba291dd0a15646cc1a091e17904fc2536c1eefcd8a",
+        "motion.txt": "18fd2813d801c3ecc16decbec3ab96fcd2cfab060d17a4641a727ee3e982ad23",
+        "mpi.tar": "8a311d773305e02e310380531e8c11b4a420df5952b31dca7cfad22ee4933095",
+        "restart.bin": "7645a61a8458eb3cbfdbdaf7c51e9cd3e84ffe0652c332ac701c18032de02aea",
+        "restart.bin.ids": "ed6e823849a22fdc614209b3cf8684a8ef07879d4c5c17fb7da6a438686f082a",
+        "solver": "b70e55a642a62081403ff39a0d7bdd7250b811fdfa694005e001c8d7b310ea91"
+      },
+      "memory": "4Gi",
+      "name": "om26-c2b30mpdamagea-id.1",
+      "output_sha256": "3b3a299bdf008c6aeb9dc1bfece2ef463f1fa5082d4bd10c3143a8e4772b03a6",
+      "outputs": {},
+      "progress": "[0] rank 0: invalid dark ID header or checksum\n[0] Abort(1) on node 0 (rank 0 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 1) - process 0\n[1] rank 1: invalid dark ID header or checksum\n[1] Abort(1) on node 1 (rank 1 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 1) - process 1\n[2] rank 2: invalid dark ID header or checksum\n[2] Abort(1) on node 2 (rank 2 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 1) - process 2\nexit 1\n775d480260b4ac18e07ec7739eb834a7e49cc332cd04d85cc7c838f88a04f15d a-0.0156.bin\n7c3ee353048cc588eb6e846e6f26691a5ca0e8853eb2ad96de9ece53935f41bb a-0.0156.bin.ids\n18fd2813d801c3ecc16decbec3ab96fcd2cfab060d17a4641a727ee3e982ad23 motion.txt\n7645a61a8458eb3cbfdbdaf7c51e9cd3e84ffe0652c332ac701c18032de02aea restart.bin\ned6e823849a22fdc614209b3cf8684a8ef07879d4c5c17fb7da6a438686f082a restart.bin.ids\nverified invalid dark ID header or checksum\n",
+      "receipt_sha256": "daa976f2a773c4dd98daafea90cccf9168c355595f3c443f504cc469b39372be",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ],
+      "start": "Wed Dec 30 12:36:32 AM UTC 2026",
+      "threads": 1
+    },
+    "direct1": {
+      "args": [
+        "timeout",
+        "600",
+        "python3",
+        "-B",
+        "case.py",
+        "1",
+        "65",
+        "gas",
+        "unused",
+        "8",
+        "0.0158",
+        "0.08",
+        ".",
+        "--dark-ids"
+      ],
+      "binary": "direct/cosmic-box",
+      "command_sha256": "4b49e945a90bc2dad28526372f84ba8aed5dfa496457fcfbcac955a68c5b35e6",
+      "cpu": 1,
+      "end": "Wed Dec 30 12:38:46 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "a-0.0156.bin": "775d480260b4ac18e07ec7739eb834a7e49cc332cd04d85cc7c838f88a04f15d",
+        "a-0.0156.bin.ids": "7c3ee353048cc588eb6e846e6f26691a5ca0e8853eb2ad96de9ece53935f41bb",
+        "case.py": "f01c2f162eb3161a69744bba291dd0a15646cc1a091e17904fc2536c1eefcd8a",
+        "motion.txt": "18fd2813d801c3ecc16decbec3ab96fcd2cfab060d17a4641a727ee3e982ad23",
+        "restart.bin": "f1bda5c38e30aa7ae753dbca3273a1e4e3ccae4647db51d057dca5867f89aa5a",
+        "restart.bin.ids": "4a217917eae315d1fc0f9b627b0b41dfba8b6c3362685c7d4ca315c57ad6c0db",
+        "solver": "63ccc7561d77adffbabf63998437797c70f7ac789641154e319cd2f41eb1c6e0"
+      },
+      "memory": "2Gi",
+      "name": "om26-c2b30mpdirect1a-id.1",
+      "output_sha256": "ae296f4a87c840b4d5759a575f109e9526ca3d20465a94aa9ec1203c89c12585",
+      "outputs": {
+        "a-0.0158.bin": "4b12ef272ce0d3a6fdffcbbb9d0a9459eecb9330d83bbf5dd864310f75831003",
+        "a-0.0158.bin.ids": "cb28202c3c301124317a61bd903ecbb54791c1101df2fb922d2ecbf3e1021954",
+        "restart.bin": "4b12ef272ce0d3a6fdffcbbb9d0a9459eecb9330d83bbf5dd864310f75831003",
+        "restart.bin.ids": "cb28202c3c301124317a61bd903ecbb54791c1101df2fb922d2ecbf3e1021954"
+      },
+      "progress": "COMPLETE a = 0.0158 in 65 steps, 0.78 s for each of the last 1\nexit 0\n775d480260b4ac18e07ec7739eb834a7e49cc332cd04d85cc7c838f88a04f15d a-0.0156.bin\n7c3ee353048cc588eb6e846e6f26691a5ca0e8853eb2ad96de9ece53935f41bb a-0.0156.bin.ids\n4b12ef272ce0d3a6fdffcbbb9d0a9459eecb9330d83bbf5dd864310f75831003 a-0.0158.bin\ncb28202c3c301124317a61bd903ecbb54791c1101df2fb922d2ecbf3e1021954 a-0.0158.bin.ids\n9bfe03677cbc040956e0a84e7e29d2db1701ff6cc91dd96e50ce08758f2c0778 history.tsv\n18fd2813d801c3ecc16decbec3ab96fcd2cfab060d17a4641a727ee3e982ad23 motion.txt\n4b12ef272ce0d3a6fdffcbbb9d0a9459eecb9330d83bbf5dd864310f75831003 restart.bin\ncb28202c3c301124317a61bd903ecbb54791c1101df2fb922d2ecbf3e1021954 restart.bin.ids\nverified 65\n",
+      "receipt_sha256": "1d2862c02e6efe6d826bac29f7dbae9537b65fb71c4d7fb3ed11a4fef4bb721e",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "start": "Wed Dec 30 12:38:45 AM UTC 2026",
+      "threads": 1
+    },
+    "direct2": {
+      "args": [
+        "timeout",
+        "600",
+        "python3",
+        "-B",
+        "case.py",
+        "2",
+        "65",
+        "gas",
+        "unused",
+        "8",
+        "0.0158",
+        "0.08",
+        ".",
+        "--dark-ids"
+      ],
+      "binary": "direct/cosmic-box-mpi",
+      "command_sha256": "981bf34db645a6b42ebaf1e9298515bc937010ca59041e8374a7ace10d63d9ff",
+      "cpu": 4,
+      "end": "Wed Dec 30 12:38:59 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "a-0.0156.bin": "775d480260b4ac18e07ec7739eb834a7e49cc332cd04d85cc7c838f88a04f15d",
+        "a-0.0156.bin.ids": "7c3ee353048cc588eb6e846e6f26691a5ca0e8853eb2ad96de9ece53935f41bb",
+        "case.py": "f01c2f162eb3161a69744bba291dd0a15646cc1a091e17904fc2536c1eefcd8a",
+        "motion.txt": "18fd2813d801c3ecc16decbec3ab96fcd2cfab060d17a4641a727ee3e982ad23",
+        "mpi.tar": "8a311d773305e02e310380531e8c11b4a420df5952b31dca7cfad22ee4933095",
+        "restart.bin": "f1bda5c38e30aa7ae753dbca3273a1e4e3ccae4647db51d057dca5867f89aa5a",
+        "restart.bin.ids": "4a217917eae315d1fc0f9b627b0b41dfba8b6c3362685c7d4ca315c57ad6c0db",
+        "solver": "b4736e485fbe7eeb1b632c89c7ac90fe099313fcc4dee31a14a09df4d55736cb"
+      },
+      "memory": "4Gi",
+      "name": "om26-c2b30mpdirect2a-id.1",
+      "output_sha256": "15783351c8595e31d9d96aee17256ec4f8021264c6704e95c2fcf86f1197b0d8",
+      "outputs": {
+        "a-0.0158.bin": "4b12ef272ce0d3a6fdffcbbb9d0a9459eecb9330d83bbf5dd864310f75831003",
+        "a-0.0158.bin.ids": "cb28202c3c301124317a61bd903ecbb54791c1101df2fb922d2ecbf3e1021954",
+        "restart.bin": "4b12ef272ce0d3a6fdffcbbb9d0a9459eecb9330d83bbf5dd864310f75831003",
+        "restart.bin.ids": "cb28202c3c301124317a61bd903ecbb54791c1101df2fb922d2ecbf3e1021954"
+      },
+      "progress": "[0] COMPLETE a = 0.0158 in 65 steps, 0.29 s for each of the last 1\n[1] COMPLETE a = 0.0158 in 65 steps, 0.30 s for each of the last 1\n[1] TIME 1 0.001 19 copies\n[1] TIME 1 0.001 1 first waits\n[1] TIME 1 0.349 1 first walks\n[1] MEMORY 1 0.023 first walks\n[1] TIME 1 0.032 1 gas\n[1] MEMORY 1 0.028 gas\n[1] TIME 1 0.020 1 gas mesh\n[1] MEMORY 1 0.027 gas mesh\n[1] TIME 1 0.001 1 gas slips\n[1] TIME 1 0.575 2 gravity\n[1] MEMORY 1 0.028 gravity\n[1] TIME 1 0.084 2 gravity energy\n[1] MEMORY 1 0.027 gravity energy\n[1] TIME 1 0.013 2 gravity mesh\n[1] TIME 1 0.000 2 gravity messages\n[1] TIME 1 0.035 2 mesh cells\n[1] MEMORY 1 0.024 mesh cells\n[1] TIME 1 0.002 1 mesh copies\n[1] TIME 1 0.006 2 mesh deposit\n[1] TIME 1 0.000 2 mesh faces\n[1] TIME 1 0.003 2 mesh fields\n[1] TIME 1 0.004 2 mesh gather\n[1] TIME 1 0.001 2 mesh import\n[1] TIME 1 0.003 22 mesh messages\n[1] TIME 1 0.001 4 mesh search\n[1] TIME 1 0.002 2 mesh wait\n[1] TIME 1 0.002 2 tree build\n[1] TIME 1 0.001 3 tree import\n[1] TIME 1 0.000 3 tree moments\n[1] TIME 1 0.001 2 tree order\n[1] TIME 1 0.002 1 tree wait\n[1] TIME 1 0.205 1 tree walk\n[1] MEMORY 1 0.028 tree walk\n[1] TIME 1 0.000 2 volume sums\n[0] TIME 0 0.001 19 copies\n[0] TIME 0 0.002 1 first waits\n[0] TIME 0 0.348 1 first walks\n[0] MEMORY 0 0.023 first walks\n[0] TIME 0 0.032 1 gas\n[0] MEMORY 0 0.028 gas\n[0] TIME 0 0.020 1 gas mesh\n[0] MEMORY 0 0.027 gas mesh\n[0] TIME 0 0.000 1 gas slips\n[0] TIME 0 0.575 2 gravity\n[0] MEMORY 0 0.028 gravity\n[0] TIME 0 0.084 2 gravity energy\n[0] MEMORY 0 0.027 gravity energy\n[0] TIME 0 0.013 2 gravity mesh\n[0] TIME 0 0.000 2 gravity messages\n[0] TIME 0 0.036 2 mesh cells\n[0] MEMORY 0 0.024 mesh cells\n[0] TIME 0 0.002 1 mesh copies\n[0] TIME 0 0.006 2 mesh deposit\n[0] TIME 0 0.000 2 mesh faces\n[0] TIME 0 0.003 2 mesh fields\n[0] TIME 0 0.004 2 mesh gather\n[0] TIME 0 0.001 2 mesh import\n[0] TIME 0 0.003 22 mesh messages\n[0] TIME 0 0.001 4 mesh search\n[0] TIME 0 0.000 2 mesh wait\n[0] TIME 0 0.002 2 tree build\n[0] TIME 0 0.001 3 tree import\n[0] TIME 0 0.000 3 tree moments\n[0] TIME 0 0.001 2 tree order\n[0] TIME 0 0.000 1 tree wait\n[0] TIME 0 0.207 1 tree walk\n[0] MEMORY 0 0.028 tree walk\n[0] TIME 0 0.000 2 volume sums\nexit 0\n775d480260b4ac18e07ec7739eb834a7e49cc332cd04d85cc7c838f88a04f15d a-0.0156.bin\n7c3ee353048cc588eb6e846e6f26691a5ca0e8853eb2ad96de9ece53935f41bb a-0.0156.bin.ids\n4b12ef272ce0d3a6fdffcbbb9d0a9459eecb9330d83bbf5dd864310f75831003 a-0.0158.bin\ncb28202c3c301124317a61bd903ecbb54791c1101df2fb922d2ecbf3e1021954 a-0.0158.bin.ids\n342715e976dd286a77c77a3203ac2c804247fa344d8583d18f754934623b40a7 history.tsv\n18fd2813d801c3ecc16decbec3ab96fcd2cfab060d17a4641a727ee3e982ad23 motion.txt\n4b12ef272ce0d3a6fdffcbbb9d0a9459eecb9330d83bbf5dd864310f75831003 restart.bin\ncb28202c3c301124317a61bd903ecbb54791c1101df2fb922d2ecbf3e1021954 restart.bin.ids\nverified 65\n",
+      "receipt_sha256": "755ee172b8d3142bae22bea699a4ceca98953d122ce3d034dfdb40425b04e332",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ],
+      "start": "Wed Dec 30 12:38:57 AM UTC 2026",
+      "threads": 1
+    },
+    "directmotion": {
+      "args": [
+        "timeout",
+        "600",
+        "python3",
+        "-B",
+        "case.py",
+        "1",
+        "motion",
+        "a_run_keeps_its_mesh_motion",
+        "--exact",
+        "--nocapture"
+      ],
+      "binary": "direct/motion",
+      "command_sha256": "50fe0694b2f7365d001723769d5abc1b0cdbd188cd63dd629d5f48b249e7b1db",
+      "cpu": 1,
+      "end": "Wed Dec 30 12:35:43 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "case.py": "f01c2f162eb3161a69744bba291dd0a15646cc1a091e17904fc2536c1eefcd8a",
+        "solver": "852a7ff4facbd7590280ee13b7e186fd40899e9aaecba2ac1cc71628f3bfe12c"
+      },
+      "memory": "2Gi",
+      "name": "om26-c2b30mpdirectmotiona-id.1",
+      "output_sha256": "930596f99231344d97020872960c3abe7fec7284148c46a3d865cc5c6a9ce87f",
+      "outputs": {},
+      "progress": "\nrunning 1 test\ntest a_run_keeps_its_mesh_motion ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s\n\nexit 0\nverified motion\n",
+      "receipt_sha256": "ccb61110bd0c73d95b2587c255454ef16dc00616950f0e049200f0a36968b359",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "start": "Wed Dec 30 12:35:43 AM UTC 2026",
+      "threads": 1
+    },
+    "directoff": {
+      "args": [
+        "timeout",
+        "600",
+        "python3",
+        "-B",
+        "case.py",
+        "3",
+        "64",
+        "gas",
+        "unused",
+        "8",
+        "0.0157",
+        "0.08",
+        "."
+      ],
+      "binary": "direct/cosmic-box-mpi",
+      "command_sha256": "972b94628c0b7388b0a4720f1c0fc77d778473c44945fd1990d2dd75bfebcdc5",
+      "cpu": 6,
+      "end": "Wed Dec 30 12:37:51 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "a-0.0156.bin": "775d480260b4ac18e07ec7739eb834a7e49cc332cd04d85cc7c838f88a04f15d",
+        "case.py": "f01c2f162eb3161a69744bba291dd0a15646cc1a091e17904fc2536c1eefcd8a",
+        "motion.txt": "18fd2813d801c3ecc16decbec3ab96fcd2cfab060d17a4641a727ee3e982ad23",
+        "mpi.tar": "8a311d773305e02e310380531e8c11b4a420df5952b31dca7cfad22ee4933095",
+        "restart.bin": "7645a61a8458eb3cbfdbdaf7c51e9cd3e84ffe0652c332ac701c18032de02aea",
+        "solver": "b4736e485fbe7eeb1b632c89c7ac90fe099313fcc4dee31a14a09df4d55736cb"
+      },
+      "memory": "4Gi",
+      "name": "om26-c2b30mpdirectoffa-id.1",
+      "output_sha256": "6b200bc125ed7ecad72612457e7e6a62ca858bb555b16944943b672ab88e031f",
+      "outputs": {
+        "a-0.0157.bin": "f1bda5c38e30aa7ae753dbca3273a1e4e3ccae4647db51d057dca5867f89aa5a",
+        "restart.bin": "f1bda5c38e30aa7ae753dbca3273a1e4e3ccae4647db51d057dca5867f89aa5a"
+      },
+      "progress": "[0] COMPLETE a = 0.0157 in 64 steps, 0.22 s for each of the last 1\n[1] COMPLETE a = 0.0157 in 64 steps, 0.23 s for each of the last 1\n[1] TIME 1 0.003 22 copies\n[1] TIME 1 0.002 1 first waits\n[1] TIME 1 0.228 1 first walks\n[1] MEMORY 1 0.023 first walks\n[1] TIME 1 0.021 1 gas\n[1] MEMORY 1 0.024 gas\n[1] TIME 1 0.014 1 gas mesh\n[1] MEMORY 1 0.023 gas mesh\n[2] COMPLETE a = 0.0157 in 64 steps, 0.23 s for each of the last 1\n[1] TIME 1 0.001 1 gas slips\n[1] TIME 1 0.384 2 gravity\n[1] MEMORY 1 0.024 gravity\n[1] TIME 1 0.058 2 gravity energy\n[1] MEMORY 1 0.025 gravity energy\n[1] TIME 1 0.010 2 gravity mesh\n[1] TIME 1 0.000 2 gravity messages\n[1] TIME 1 0.019 3 mesh cells\n[1] TIME 1 0.001 1 mesh copies\n[1] TIME 1 0.004 2 mesh deposit\n[1] TIME 1 0.000 3 mesh faces\n[1] TIME 1 0.003 2 mesh fields\n[1] TIME 1 0.003 2 mesh gather\n[1] TIME 1 0.002 3 mesh import\n[1] TIME 1 0.003 22 mesh messages\n[1] TIME 1 0.001 6 mesh search\n[1] TIME 1 0.024 3 mesh wait\n[1] TIME 1 0.002 2 tree build\n[1] TIME 1 0.002 3 tree import\n[1] TIME 1 0.000 3 tree moments\n[1] TIME 1 0.002 2 tree order\n[1] TIME 1 0.000 1 tree wait\n[1] TIME 1 0.138 1 tree walk\n[1] MEMORY 1 0.024 tree walk\n[1] TIME 1 0.001 2 volume sums\n[2] TIME 2 0.001 22 copies\n[2] TIME 2 0.000 1 first waits\n[2] TIME 2 0.231 1 first walks\n[2] MEMORY 2 0.023 first walks\n[2] TIME 2 0.021 1 gas\n[2] MEMORY 2 0.026 gas\n[2] TIME 2 0.014 1 gas mesh\n[2] MEMORY 2 0.025 gas mesh\n[2] TIME 2 0.000 1 gas slips\n[2] TIME 2 0.384 2 gravity\n[2] MEMORY 2 0.026 gravity\n[2] TIME 2 0.058 2 gravity energy\n[2] MEMORY 2 0.026 gravity energy\n[2] TIME 2 0.010 2 gravity mesh\n[2] TIME 2 0.000 2 gravity messages\n[2] TIME 2 0.043 3 mesh cells\n[2] MEMORY 2 0.026 mesh cells\n[2] TIME 2 0.001 1 mesh copies\n[2] TIME 2 0.004 2 mesh deposit\n[2] TIME 2 0.000 3 mesh faces\n[2] TIME 2 0.003 2 mesh fields\n[2] TIME 2 0.003 2 mesh gather\n[2] TIME 2 0.001 3 mesh import\n[2] TIME 2 0.003 22 mesh messages\n[2] TIME 2 0.001 6 mesh search\n[2] TIME 2 0.000 3 mesh wait\n[2] TIME 2 0.002 2 tree build\n[2] TIME 2 0.002 3 tree import\n[2] TIME 2 0.000 3 tree moments\n[2] TIME 2 0.001 2 tree order\n[2] TIME 2 0.001 1 tree wait\n[2] TIME 2 0.137 1 tree walk\n[2] MEMORY 2 0.026 tree walk\n[2] TIME 2 0.000 2 volume sums\n[0] TIME 0 0.004 22 copies\n[0] TIME 0 0.001 1 first waits\n[0] TIME 0 0.230 1 first walks\n[0] MEMORY 0 0.023 first walks\n[0] TIME 0 0.021 1 gas\n[0] MEMORY 0 0.023 gas\n[0] TIME 0 0.014 1 gas mesh\n[0] MEMORY 0 0.024 gas mesh\n[0] TIME 0 0.001 1 gas slips\n[0] TIME 0 0.384 2 gravity\n[0] MEMORY 0 0.024 gravity\n[0] TIME 0 0.058 2 gravity energy\n[0] MEMORY 0 0.025 gravity energy\n[0] TIME 0 0.010 2 gravity mesh\n[0] TIME 0 0.000 2 gravity messages\n[0] TIME 0 0.021 3 mesh cells\n[0] TIME 0 0.001 1 mesh copies\n[0] TIME 0 0.004 2 mesh deposit\n[0] TIME 0 0.000 3 mesh faces\n[0] TIME 0 0.003 2 mesh fields\n[0] TIME 0 0.003 2 mesh gather\n[0] TIME 0 0.002 3 mesh import\n[0] TIME 0 0.003 22 mesh messages\n[0] TIME 0 0.001 6 mesh search\n[0] TIME 0 0.023 3 mesh wait\n[0] TIME 0 0.002 2 tree build\n[0] TIME 0 0.002 3 tree import\n[0] TIME 0 0.000 3 tree moments\n[0] TIME 0 0.002 2 tree order\n[0] TIME 0 0.001 1 tree wait\n[0] TIME 0 0.137 1 tree walk\n[0] MEMORY 0 0.024 tree walk\n[0] TIME 0 0.001 2 volume sums\nexit 0\n775d480260b4ac18e07ec7739eb834a7e49cc332cd04d85cc7c838f88a04f15d a-0.0156.bin\nf1bda5c38e30aa7ae753dbca3273a1e4e3ccae4647db51d057dca5867f89aa5a a-0.0157.bin\nc785e4b24ea6b6664a795487d3233be50731d03d382dde94e8cffb26f4cdca24 history.tsv\n18fd2813d801c3ecc16decbec3ab96fcd2cfab060d17a4641a727ee3e982ad23 motion.txt\nf1bda5c38e30aa7ae753dbca3273a1e4e3ccae4647db51d057dca5867f89aa5a restart.bin\nverified 64\n",
+      "receipt_sha256": "1f49f752d728575f3c84e9ad7e2953b1aa1dcf3cc3425622dd4d411e7adafb76",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ],
+      "start": "Wed Dec 30 12:37:50 AM UTC 2026",
+      "threads": 1
+    },
+    "directon": {
+      "args": [
+        "timeout",
+        "600",
+        "python3",
+        "-B",
+        "case.py",
+        "3",
+        "64",
+        "gas",
+        "unused",
+        "8",
+        "0.0157",
+        "0.08",
+        ".",
+        "--dark-ids"
+      ],
+      "binary": "direct/cosmic-box-mpi",
+      "command_sha256": "c85a9aaa749b0b93465fea76ae084384eaded7dd39c034aeb14ce2640d2cc681",
+      "cpu": 6,
+      "end": "Wed Dec 30 12:37:50 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "a-0.0156.bin": "775d480260b4ac18e07ec7739eb834a7e49cc332cd04d85cc7c838f88a04f15d",
+        "a-0.0156.bin.ids": "7c3ee353048cc588eb6e846e6f26691a5ca0e8853eb2ad96de9ece53935f41bb",
+        "case.py": "f01c2f162eb3161a69744bba291dd0a15646cc1a091e17904fc2536c1eefcd8a",
+        "motion.txt": "18fd2813d801c3ecc16decbec3ab96fcd2cfab060d17a4641a727ee3e982ad23",
+        "mpi.tar": "8a311d773305e02e310380531e8c11b4a420df5952b31dca7cfad22ee4933095",
+        "restart.bin": "7645a61a8458eb3cbfdbdaf7c51e9cd3e84ffe0652c332ac701c18032de02aea",
+        "restart.bin.ids": "c625185cade4998e88ba40dbb088cb710eb2173105237f1572b200c5f1285913",
+        "solver": "b4736e485fbe7eeb1b632c89c7ac90fe099313fcc4dee31a14a09df4d55736cb"
+      },
+      "memory": "4Gi",
+      "name": "om26-c2b30mpdirectona-id.1",
+      "output_sha256": "8db222e4a307bd88f14f85fbbe51eeb85e2886affe1f11c999ad55f5191bd485",
+      "outputs": {
+        "a-0.0157.bin": "f1bda5c38e30aa7ae753dbca3273a1e4e3ccae4647db51d057dca5867f89aa5a",
+        "a-0.0157.bin.ids": "4a217917eae315d1fc0f9b627b0b41dfba8b6c3362685c7d4ca315c57ad6c0db",
+        "restart.bin": "f1bda5c38e30aa7ae753dbca3273a1e4e3ccae4647db51d057dca5867f89aa5a",
+        "restart.bin.ids": "4a217917eae315d1fc0f9b627b0b41dfba8b6c3362685c7d4ca315c57ad6c0db"
+      },
+      "progress": "[0] COMPLETE a = 0.0157 in 64 steps, 0.23 s for each of the last 1\n[1] COMPLETE a = 0.0157 in 64 steps, 0.23 s for each of the last 1\n[2] COMPLETE a = 0.0157 in 64 steps, 0.23 s for each of the last 1\n[1] TIME 1 0.003 22 copies\n[1] TIME 1 0.004 1 first waits\n[1] TIME 1 0.236 1 first walks\n[1] MEMORY 1 0.023 first walks\n[1] TIME 1 0.021 1 gas\n[1] MEMORY 1 0.023 gas\n[1] TIME 1 0.014 1 gas mesh\n[1] MEMORY 1 0.023 gas mesh\n[1] TIME 1 0.001 1 gas slips\n[1] TIME 1 0.394 2 gravity\n[1] MEMORY 1 0.024 gravity\n[1] TIME 1 0.058 2 gravity energy\n[1] MEMORY 1 0.025 gravity energy\n[1] TIME 1 0.009 2 gravity mesh\n[1] TIME 1 0.000 2 gravity messages\n[1] TIME 1 0.019 3 mesh cells\n[1] TIME 1 0.001 1 mesh copies\n[1] TIME 1 0.004 2 mesh deposit\n[1] TIME 1 0.000 3 mesh faces\n[1] TIME 1 0.002 2 mesh fields\n[1] TIME 1 0.003 2 mesh gather\n[1] TIME 1 0.001 3 mesh import\n[1] TIME 1 0.003 22 mesh messages\n[1] TIME 1 0.001 6 mesh search\n[1] TIME 1 0.024 3 mesh wait\n[1] TIME 1 0.002 2 tree build\n[1] TIME 1 0.002 3 tree import\n[1] TIME 1 0.000 3 tree moments\n[1] TIME 1 0.002 2 tree order\n[1] TIME 1 0.003 1 tree wait\n[1] TIME 1 0.137 1 tree walk\n[1] MEMORY 1 0.024 tree walk\n[1] TIME 1 0.001 2 volume sums\n[2] TIME 2 0.000 22 copies\n[2] TIME 2 0.003 1 first waits\n[2] TIME 2 0.237 1 first walks\n[2] MEMORY 2 0.023 first walks\n[2] TIME 2 0.021 1 gas\n[2] MEMORY 2 0.026 gas\n[2] TIME 2 0.015 1 gas mesh\n[2] MEMORY 2 0.026 gas mesh\n[2] TIME 2 0.000 1 gas slips\n[2] TIME 2 0.394 2 gravity\n[2] MEMORY 2 0.026 gravity\n[2] TIME 2 0.058 2 gravity energy\n[2] MEMORY 2 0.026 gravity energy\n[2] TIME 2 0.009 2 gravity mesh\n[2] TIME 2 0.000 2 gravity messages\n[2] TIME 2 0.043 3 mesh cells\n[2] MEMORY 2 0.026 mesh cells\n[2] TIME 2 0.001 1 mesh copies\n[2] TIME 2 0.004 2 mesh deposit\n[2] TIME 2 0.000 3 mesh faces\n[2] TIME 2 0.002 2 mesh fields\n[2] TIME 2 0.003 2 mesh gather\n[2] TIME 2 0.001 3 mesh import\n[2] TIME 2 0.003 22 mesh messages\n[2] TIME 2 0.001 6 mesh search\n[2] TIME 2 0.000 3 mesh wait\n[2] TIME 2 0.002 2 tree build\n[2] TIME 2 0.002 3 tree import\n[2] TIME 2 0.000 3 tree moments\n[2] TIME 2 0.001 2 tree order\n[2] TIME 2 0.003 1 tree wait\n[2] TIME 2 0.136 1 tree walk\n[2] MEMORY 2 0.026 tree walk\n[2] TIME 2 0.000 2 volume sums\n[0] TIME 0 0.003 22 copies\n[0] TIME 0 0.007 1 first waits\n[0] TIME 0 0.233 1 first walks\n[0] MEMORY 0 0.023 first walks\n[0] TIME 0 0.021 1 gas\n[0] MEMORY 0 0.023 gas\n[0] TIME 0 0.014 1 gas mesh\n[0] MEMORY 0 0.024 gas mesh\n[0] TIME 0 0.001 1 gas slips\n[0] TIME 0 0.394 2 gravity\n[0] MEMORY 0 0.024 gravity\n[0] TIME 0 0.058 2 gravity energy\n[0] MEMORY 0 0.025 gravity energy\n[0] TIME 0 0.009 2 gravity mesh\n[0] TIME 0 0.000 2 gravity messages\n[0] TIME 0 0.021 3 mesh cells\n[0] TIME 0 0.001 1 mesh copies\n[0] TIME 0 0.004 2 mesh deposit\n[0] TIME 0 0.000 3 mesh faces\n[0] TIME 0 0.002 2 mesh fields\n[0] TIME 0 0.003 2 mesh gather\n[0] TIME 0 0.001 3 mesh import\n[0] TIME 0 0.003 22 mesh messages\n[0] TIME 0 0.001 6 mesh search\n[0] TIME 0 0.023 3 mesh wait\n[0] TIME 0 0.002 2 tree build\n[0] TIME 0 0.002 3 tree import\n[0] TIME 0 0.000 3 tree moments\n[0] TIME 0 0.002 2 tree order\n[0] TIME 0 0.000 1 tree wait\n[0] TIME 0 0.139 1 tree walk\n[0] MEMORY 0 0.024 tree walk\n[0] TIME 0 0.001 2 volume sums\nexit 0\n775d480260b4ac18e07ec7739eb834a7e49cc332cd04d85cc7c838f88a04f15d a-0.0156.bin\n7c3ee353048cc588eb6e846e6f26691a5ca0e8853eb2ad96de9ece53935f41bb a-0.0156.bin.ids\nf1bda5c38e30aa7ae753dbca3273a1e4e3ccae4647db51d057dca5867f89aa5a a-0.0157.bin\n4a217917eae315d1fc0f9b627b0b41dfba8b6c3362685c7d4ca315c57ad6c0db a-0.0157.bin.ids\nc785e4b24ea6b6664a795487d3233be50731d03d382dde94e8cffb26f4cdca24 history.tsv\n18fd2813d801c3ecc16decbec3ab96fcd2cfab060d17a4641a727ee3e982ad23 motion.txt\nf1bda5c38e30aa7ae753dbca3273a1e4e3ccae4647db51d057dca5867f89aa5a restart.bin\n4a217917eae315d1fc0f9b627b0b41dfba8b6c3362685c7d4ca315c57ad6c0db restart.bin.ids\nverified 64\n",
+      "receipt_sha256": "3718e9ca0fd35362fda3dd154bd2c063752de5b0823276ea921d1e8d30491495",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ],
+      "start": "Wed Dec 30 12:37:48 AM UTC 2026",
+      "threads": 1
+    },
+    "directread": {
+      "args": [
+        "timeout",
+        "600",
+        "python3",
+        "-B",
+        "case.py",
+        "3",
+        "63",
+        "gas",
+        "unused",
+        "8",
+        "0.015625",
+        "0.08",
+        ".",
+        "--dark-ids"
+      ],
+      "binary": "direct/cosmic-box-mpi",
+      "command_sha256": "2b9caa525b97761db3febe802e8fe34fa3e37efb52dea718f0b68e2bf4ed550c",
+      "cpu": 6,
+      "end": "Wed Dec 30 12:36:29 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "a-0.0156.bin": "775d480260b4ac18e07ec7739eb834a7e49cc332cd04d85cc7c838f88a04f15d",
+        "a-0.0156.bin.ids": "7c3ee353048cc588eb6e846e6f26691a5ca0e8853eb2ad96de9ece53935f41bb",
+        "case.py": "f01c2f162eb3161a69744bba291dd0a15646cc1a091e17904fc2536c1eefcd8a",
+        "motion.txt": "18fd2813d801c3ecc16decbec3ab96fcd2cfab060d17a4641a727ee3e982ad23",
+        "mpi.tar": "8a311d773305e02e310380531e8c11b4a420df5952b31dca7cfad22ee4933095",
+        "restart.bin": "7645a61a8458eb3cbfdbdaf7c51e9cd3e84ffe0652c332ac701c18032de02aea",
+        "restart.bin.ids": "c625185cade4998e88ba40dbb088cb710eb2173105237f1572b200c5f1285913",
+        "solver": "b4736e485fbe7eeb1b632c89c7ac90fe099313fcc4dee31a14a09df4d55736cb"
+      },
+      "memory": "4Gi",
+      "name": "om26-c2b30mpdirectreada-id.1",
+      "output_sha256": "b41c905cb2709aae3b0a48213fd479a5e29fa2f80d6909b90553f06327aad429",
+      "outputs": {},
+      "progress": "[1] COMPLETE a = 0.0156 in 63 steps, 0.00 s for each of the last 0\n[1] TIME 1 0.001 8 copies\n[1] TIME 1 0.000 1 first waits\n[1] TIME 1 0.231 1 first walks\n[1] MEMORY 1 0.023 first walks\n[1] TIME 1 0.240 1 gravity\n[1] MEMORY 1 0.023 gravity\n[1] TIME 1 0.032 1 gravity energy\n[1] MEMORY 1 0.023 gravity energy\n[1] TIME 1 0.005 1 gravity mesh\n[1] TIME 1 0.000 1 gravity messages\n[1] TIME 1 0.005 1 mesh cells\n[1] TIME 1 0.002 1 mesh deposit\n[1] TIME 1 0.000 1 mesh faces\n[1] TIME 1 0.001 1 mesh fields\n[1] TIME 1 0.002 1 mesh gather\n[1] TIME 1 0.001 1 mesh import\n[1] TIME 1 0.002 11 mesh messages\n[1] TIME 1 0.000 2 mesh search\n[2] COMPLETE a = 0.0156 in 63 steps, 0.00 s for each of the last 0\n[1] TIME 1 0.008 1 mesh wait\n[1] TIME 1 0.001 1 tree build\n[1] TIME 1 0.001 2 tree import\n[1] TIME 1 0.000 2 tree moments\n[1] TIME 1 0.001 1 tree order\n[2] TIME 2 0.000 8 copies\n[2] TIME 2 0.000 1 first waits\n[2] TIME 2 0.232 1 first walks\n[2] MEMORY 2 0.023 first walks\n[2] TIME 2 0.240 1 gravity\n[2] MEMORY 2 0.023 gravity\n[2] TIME 2 0.032 1 gravity energy\n[2] MEMORY 2 0.024 gravity energy\n[2] TIME 2 0.005 1 gravity mesh\n[2] TIME 2 0.000 1 gravity messages\n[2] TIME 2 0.014 1 mesh cells\n[2] MEMORY 2 0.019 mesh cells\n[2] TIME 2 0.002 1 mesh deposit\n[2] TIME 2 0.000 1 mesh faces\n[2] TIME 2 0.001 1 mesh fields\n[2] TIME 2 0.002 1 mesh gather\n[2] TIME 2 0.001 1 mesh import\n[2] TIME 2 0.002 11 mesh messages\n[2] TIME 2 0.000 2 mesh search\n[2] TIME 2 0.000 1 mesh wait\n[2] TIME 2 0.001 1 tree build\n[2] TIME 2 0.001 2 tree import\n[2] TIME 2 0.000 2 tree moments\n[2] TIME 2 0.001 1 tree order\n[0] COMPLETE a = 0.0156 in 63 steps, 0.00 s for each of the last 0\n[0] TIME 0 0.001 8 copies\n[0] TIME 0 0.001 1 first waits\n[0] TIME 0 0.231 1 first walks\n[0] MEMORY 0 0.023 first walks\n[0] TIME 0 0.240 1 gravity\n[0] MEMORY 0 0.023 gravity\n[0] TIME 0 0.032 1 gravity energy\n[0] MEMORY 0 0.024 gravity energy\n[0] TIME 0 0.005 1 gravity mesh\n[0] TIME 0 0.000 1 gravity messages\n[0] TIME 0 0.006 1 mesh cells\n[0] TIME 0 0.002 1 mesh deposit\n[0] TIME 0 0.000 1 mesh faces\n[0] TIME 0 0.001 1 mesh fields\n[0] TIME 0 0.002 1 mesh gather\n[0] TIME 0 0.001 1 mesh import\n[0] TIME 0 0.002 11 mesh messages\n[0] TIME 0 0.000 2 mesh search\n[0] TIME 0 0.007 1 mesh wait\n[0] TIME 0 0.001 1 tree build\n[0] TIME 0 0.001 2 tree import\n[0] TIME 0 0.000 2 tree moments\n[0] TIME 0 0.001 1 tree order\nexit 0\n775d480260b4ac18e07ec7739eb834a7e49cc332cd04d85cc7c838f88a04f15d a-0.0156.bin\n7c3ee353048cc588eb6e846e6f26691a5ca0e8853eb2ad96de9ece53935f41bb a-0.0156.bin.ids\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 history.tsv\n18fd2813d801c3ecc16decbec3ab96fcd2cfab060d17a4641a727ee3e982ad23 motion.txt\n7645a61a8458eb3cbfdbdaf7c51e9cd3e84ffe0652c332ac701c18032de02aea restart.bin\nc625185cade4998e88ba40dbb088cb710eb2173105237f1572b200c5f1285913 restart.bin.ids\nverified 63\n",
+      "receipt_sha256": "25b4f406526900c392c8e88e91fbc53dd01dd4161fe2cb039663deb45bc69a87",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ],
+      "start": "Wed Dec 30 12:36:28 AM UTC 2026",
+      "threads": 1
+    },
+    "drop": {
+      "args": [
+        "timeout",
+        "600",
+        "python3",
+        "-B",
+        "case.py",
+        "3",
+        "restart has dark IDs",
+        "gas-collapsing",
+        "unused",
+        "8",
+        "0.015625",
+        "0.08",
+        "."
+      ],
+      "binary": "both/cosmic-box-mpi",
+      "command_sha256": "b54ea1fc8a0b23de28aa5c56eafed099d8186a33a7b63e0c7e4f9fdd23f357df",
+      "cpu": 6,
+      "end": "Wed Dec 30 12:36:26 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "a-0.0156.bin": "775d480260b4ac18e07ec7739eb834a7e49cc332cd04d85cc7c838f88a04f15d",
+        "a-0.0156.bin.ids": "7c3ee353048cc588eb6e846e6f26691a5ca0e8853eb2ad96de9ece53935f41bb",
+        "case.py": "f01c2f162eb3161a69744bba291dd0a15646cc1a091e17904fc2536c1eefcd8a",
+        "motion.txt": "18fd2813d801c3ecc16decbec3ab96fcd2cfab060d17a4641a727ee3e982ad23",
+        "mpi.tar": "8a311d773305e02e310380531e8c11b4a420df5952b31dca7cfad22ee4933095",
+        "restart.bin": "7645a61a8458eb3cbfdbdaf7c51e9cd3e84ffe0652c332ac701c18032de02aea",
+        "restart.bin.ids": "c625185cade4998e88ba40dbb088cb710eb2173105237f1572b200c5f1285913",
+        "solver": "b70e55a642a62081403ff39a0d7bdd7250b811fdfa694005e001c8d7b310ea91"
+      },
+      "memory": "4Gi",
+      "name": "om26-c2b30mpdropa-id.1",
+      "output_sha256": "294ca6f9a81d017144f0363dc238460ad01f2cc7d3effdf66373a718b4d0050c",
+      "outputs": {},
+      "progress": "[0] rank 0: restart has dark IDs, continue with --dark-ids\n[0] Abort(1) on node 0 (rank 0 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 1) - process 0\n[1] rank 1: restart has dark IDs, continue with --dark-ids\n[1] Abort(1) on node 1 (rank 1 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 1) - process 1\n[2] rank 2: restart has dark IDs, continue with --dark-ids\n[2] Abort(1) on node 2 (rank 2 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 1) - process 2\nexit 1\n775d480260b4ac18e07ec7739eb834a7e49cc332cd04d85cc7c838f88a04f15d a-0.0156.bin\n7c3ee353048cc588eb6e846e6f26691a5ca0e8853eb2ad96de9ece53935f41bb a-0.0156.bin.ids\n18fd2813d801c3ecc16decbec3ab96fcd2cfab060d17a4641a727ee3e982ad23 motion.txt\n7645a61a8458eb3cbfdbdaf7c51e9cd3e84ffe0652c332ac701c18032de02aea restart.bin\nc625185cade4998e88ba40dbb088cb710eb2173105237f1572b200c5f1285913 restart.bin.ids\nverified restart has dark IDs\n",
+      "receipt_sha256": "98fb68106ab326268048393d49404a68d53023584ae099dfc9a06b3c41d5d0d9",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ],
+      "start": "Wed Dec 30 12:36:26 AM UTC 2026",
+      "threads": 1
+    },
+    "missing": {
+      "args": [
+        "timeout",
+        "600",
+        "python3",
+        "-B",
+        "case.py",
+        "3",
+        "No such file or directory",
+        "gas-collapsing",
+        "unused",
+        "8",
+        "0.015625",
+        "0.08",
+        ".",
+        "--dark-ids"
+      ],
+      "binary": "both/cosmic-box-mpi",
+      "command_sha256": "08a64959165321ebe0fc50449dddf905cd3a42990de744dfcc99d73981e31b68",
+      "cpu": 6,
+      "end": "Wed Dec 30 12:36:23 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "a-0.0156.bin": "775d480260b4ac18e07ec7739eb834a7e49cc332cd04d85cc7c838f88a04f15d",
+        "a-0.0156.bin.ids": "7c3ee353048cc588eb6e846e6f26691a5ca0e8853eb2ad96de9ece53935f41bb",
+        "case.py": "f01c2f162eb3161a69744bba291dd0a15646cc1a091e17904fc2536c1eefcd8a",
+        "motion.txt": "18fd2813d801c3ecc16decbec3ab96fcd2cfab060d17a4641a727ee3e982ad23",
+        "mpi.tar": "8a311d773305e02e310380531e8c11b4a420df5952b31dca7cfad22ee4933095",
+        "restart.bin": "7645a61a8458eb3cbfdbdaf7c51e9cd3e84ffe0652c332ac701c18032de02aea",
+        "solver": "b70e55a642a62081403ff39a0d7bdd7250b811fdfa694005e001c8d7b310ea91"
+      },
+      "memory": "4Gi",
+      "name": "om26-c2b30mpmissinga-id.1",
+      "output_sha256": "b1051aef086b9524deeefd8bcffe9f117f255e4ab46ac1ccb206787c11923f0d",
+      "outputs": {},
+      "progress": "[2] rank 2: No such file or directory (os error 2)\n[2] Abort(1) on node 2 (rank 2 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 1) - process 2\nexit 1\n775d480260b4ac18e07ec7739eb834a7e49cc332cd04d85cc7c838f88a04f15d a-0.0156.bin\n7c3ee353048cc588eb6e846e6f26691a5ca0e8853eb2ad96de9ece53935f41bb a-0.0156.bin.ids\n18fd2813d801c3ecc16decbec3ab96fcd2cfab060d17a4641a727ee3e982ad23 motion.txt\n7645a61a8458eb3cbfdbdaf7c51e9cd3e84ffe0652c332ac701c18032de02aea restart.bin\nverified No such file or directory\n",
+      "receipt_sha256": "5689d7913a7e22891e78072c2a44cc9dc33a1e29137e551852a178919ead4fe6",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ],
+      "start": "Wed Dec 30 12:36:22 AM UTC 2026",
+      "threads": 1
+    },
+    "old1": {
+      "args": [
+        "timeout",
+        "600",
+        "python3",
+        "-B",
+        "case.py",
+        "1",
+        "65",
+        "gas-collapsing",
+        "unused",
+        "8",
+        "0.0158",
+        "0.08",
+        ".",
+        "--dark-ids"
+      ],
+      "binary": "both/cosmic-box",
+      "command_sha256": "d9c5ac74209e36531bd72e3891463a16cdb1e929602a44174ef6986df4f0756a",
+      "cpu": 1,
+      "end": "Wed Dec 30 12:38:45 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "a-0.0156.bin": "775d480260b4ac18e07ec7739eb834a7e49cc332cd04d85cc7c838f88a04f15d",
+        "a-0.0156.bin.ids": "7c3ee353048cc588eb6e846e6f26691a5ca0e8853eb2ad96de9ece53935f41bb",
+        "case.py": "f01c2f162eb3161a69744bba291dd0a15646cc1a091e17904fc2536c1eefcd8a",
+        "motion.txt": "18fd2813d801c3ecc16decbec3ab96fcd2cfab060d17a4641a727ee3e982ad23",
+        "restart.bin": "f1bda5c38e30aa7ae753dbca3273a1e4e3ccae4647db51d057dca5867f89aa5a",
+        "restart.bin.ids": "4a217917eae315d1fc0f9b627b0b41dfba8b6c3362685c7d4ca315c57ad6c0db",
+        "solver": "61b46649ecd9baf611ea69e6bf342418101c1e2739079d5a0597ebda5ae93b9c"
+      },
+      "memory": "2Gi",
+      "name": "om26-c2b30mpold1a-id.1",
+      "output_sha256": "c583503d68d91b140f2fae161cdbeb53d570b834622764458dedc5e00955ca75",
+      "outputs": {
+        "a-0.0158.bin": "4b12ef272ce0d3a6fdffcbbb9d0a9459eecb9330d83bbf5dd864310f75831003",
+        "a-0.0158.bin.ids": "cb28202c3c301124317a61bd903ecbb54791c1101df2fb922d2ecbf3e1021954",
+        "restart.bin": "4b12ef272ce0d3a6fdffcbbb9d0a9459eecb9330d83bbf5dd864310f75831003",
+        "restart.bin.ids": "cb28202c3c301124317a61bd903ecbb54791c1101df2fb922d2ecbf3e1021954"
+      },
+      "progress": "COMPLETE a = 0.0158 in 65 steps, 0.79 s for each of the last 1\nexit 0\n775d480260b4ac18e07ec7739eb834a7e49cc332cd04d85cc7c838f88a04f15d a-0.0156.bin\n7c3ee353048cc588eb6e846e6f26691a5ca0e8853eb2ad96de9ece53935f41bb a-0.0156.bin.ids\n4b12ef272ce0d3a6fdffcbbb9d0a9459eecb9330d83bbf5dd864310f75831003 a-0.0158.bin\ncb28202c3c301124317a61bd903ecbb54791c1101df2fb922d2ecbf3e1021954 a-0.0158.bin.ids\n9bfe03677cbc040956e0a84e7e29d2db1701ff6cc91dd96e50ce08758f2c0778 history.tsv\n18fd2813d801c3ecc16decbec3ab96fcd2cfab060d17a4641a727ee3e982ad23 motion.txt\n4b12ef272ce0d3a6fdffcbbb9d0a9459eecb9330d83bbf5dd864310f75831003 restart.bin\ncb28202c3c301124317a61bd903ecbb54791c1101df2fb922d2ecbf3e1021954 restart.bin.ids\nverified 65\n",
+      "receipt_sha256": "7d6461b3617ff90dbb941d2d37eb013394c0be1b83c4c11c62f0ab9a7b82dee4",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "start": "Wed Dec 30 12:38:43 AM UTC 2026",
+      "threads": 1
+    },
+    "old2": {
+      "args": [
+        "timeout",
+        "600",
+        "python3",
+        "-B",
+        "case.py",
+        "2",
+        "65",
+        "gas-collapsing",
+        "unused",
+        "8",
+        "0.0158",
+        "0.08",
+        ".",
+        "--dark-ids"
+      ],
+      "binary": "both/cosmic-box-mpi",
+      "command_sha256": "d46202e100670975564c683442dd1d83c27d40e9885df53540268aea436555e1",
+      "cpu": 4,
+      "end": "Wed Dec 30 12:39:01 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "a-0.0156.bin": "775d480260b4ac18e07ec7739eb834a7e49cc332cd04d85cc7c838f88a04f15d",
+        "a-0.0156.bin.ids": "7c3ee353048cc588eb6e846e6f26691a5ca0e8853eb2ad96de9ece53935f41bb",
+        "case.py": "f01c2f162eb3161a69744bba291dd0a15646cc1a091e17904fc2536c1eefcd8a",
+        "motion.txt": "18fd2813d801c3ecc16decbec3ab96fcd2cfab060d17a4641a727ee3e982ad23",
+        "mpi.tar": "8a311d773305e02e310380531e8c11b4a420df5952b31dca7cfad22ee4933095",
+        "restart.bin": "f1bda5c38e30aa7ae753dbca3273a1e4e3ccae4647db51d057dca5867f89aa5a",
+        "restart.bin.ids": "4a217917eae315d1fc0f9b627b0b41dfba8b6c3362685c7d4ca315c57ad6c0db",
+        "solver": "b70e55a642a62081403ff39a0d7bdd7250b811fdfa694005e001c8d7b310ea91"
+      },
+      "memory": "4Gi",
+      "name": "om26-c2b30mpold2a-id.1",
+      "output_sha256": "f1a374d2a3d636b4994dc3c83289e135f46c56fd1450e6ef33e8f49350ab2909",
+      "outputs": {
+        "a-0.0158.bin": "4b12ef272ce0d3a6fdffcbbb9d0a9459eecb9330d83bbf5dd864310f75831003",
+        "a-0.0158.bin.ids": "cb28202c3c301124317a61bd903ecbb54791c1101df2fb922d2ecbf3e1021954",
+        "restart.bin": "4b12ef272ce0d3a6fdffcbbb9d0a9459eecb9330d83bbf5dd864310f75831003",
+        "restart.bin.ids": "cb28202c3c301124317a61bd903ecbb54791c1101df2fb922d2ecbf3e1021954"
+      },
+      "progress": "[0] COMPLETE a = 0.0158 in 65 steps, 0.29 s for each of the last 1\n[1] COMPLETE a = 0.0158 in 65 steps, 0.30 s for each of the last 1\n[1] TIME 1 0.001 19 copies\n[1] TIME 1 0.000 1 first waits\n[1] TIME 1 0.350 1 first walks\n[1] MEMORY 1 0.023 first walks\n[1] TIME 1 0.032 1 gas\n[1] MEMORY 1 0.028 gas\n[1] TIME 1 0.021 1 gas mesh\n[1] MEMORY 1 0.027 gas mesh\n[1] TIME 1 0.001 1 gas slips\n[1] TIME 1 0.577 2 gravity\n[1] MEMORY 1 0.028 gravity\n[1] TIME 1 0.087 2 gravity energy\n[1] MEMORY 1 0.027 gravity energy\n[1] TIME 1 0.014 2 gravity mesh\n[1] TIME 1 0.000 2 gravity messages\n[1] TIME 1 0.035 2 mesh cells\n[1] MEMORY 1 0.024 mesh cells\n[1] TIME 1 0.002 1 mesh copies\n[1] TIME 1 0.006 2 mesh deposit\n[1] TIME 1 0.001 2 mesh faces\n[1] TIME 1 0.003 2 mesh fields\n[1] TIME 1 0.004 2 mesh gather\n[1] TIME 1 0.001 2 mesh import\n[1] TIME 1 0.004 22 mesh messages\n[1] TIME 1 0.001 4 mesh search\n[1] TIME 1 0.001 2 mesh wait\n[1] TIME 1 0.002 2 tree build\n[1] TIME 1 0.001 3 tree import\n[1] TIME 1 0.000 3 tree moments\n[1] TIME 1 0.001 2 tree order\n[1] TIME 1 0.002 1 tree wait\n[1] TIME 1 0.206 1 tree walk\n[1] MEMORY 1 0.028 tree walk\n[1] TIME 1 0.000 2 volume sums\n[0] TIME 0 0.001 19 copies\n[0] TIME 0 0.001 1 first waits\n[0] TIME 0 0.349 1 first walks\n[0] MEMORY 0 0.024 first walks\n[0] TIME 0 0.032 1 gas\n[0] MEMORY 0 0.028 gas\n[0] TIME 0 0.021 1 gas mesh\n[0] MEMORY 0 0.028 gas mesh\n[0] TIME 0 0.001 1 gas slips\n[0] TIME 0 0.577 2 gravity\n[0] MEMORY 0 0.028 gravity\n[0] TIME 0 0.087 2 gravity energy\n[0] MEMORY 0 0.027 gravity energy\n[0] TIME 0 0.014 2 gravity mesh\n[0] TIME 0 0.000 2 gravity messages\n[0] TIME 0 0.036 2 mesh cells\n[0] MEMORY 0 0.025 mesh cells\n[0] TIME 0 0.002 1 mesh copies\n[0] TIME 0 0.006 2 mesh deposit\n[0] TIME 0 0.000 2 mesh faces\n[0] TIME 0 0.003 2 mesh fields\n[0] TIME 0 0.004 2 mesh gather\n[0] TIME 0 0.001 2 mesh import\n[0] TIME 0 0.004 22 mesh messages\n[0] TIME 0 0.001 4 mesh search\n[0] TIME 0 0.000 2 mesh wait\n[0] TIME 0 0.002 2 tree build\n[0] TIME 0 0.001 3 tree import\n[0] TIME 0 0.000 3 tree moments\n[0] TIME 0 0.001 2 tree order\n[0] TIME 0 0.000 1 tree wait\n[0] TIME 0 0.208 1 tree walk\n[0] MEMORY 0 0.028 tree walk\n[0] TIME 0 0.000 2 volume sums\nexit 0\n775d480260b4ac18e07ec7739eb834a7e49cc332cd04d85cc7c838f88a04f15d a-0.0156.bin\n7c3ee353048cc588eb6e846e6f26691a5ca0e8853eb2ad96de9ece53935f41bb a-0.0156.bin.ids\n4b12ef272ce0d3a6fdffcbbb9d0a9459eecb9330d83bbf5dd864310f75831003 a-0.0158.bin\ncb28202c3c301124317a61bd903ecbb54791c1101df2fb922d2ecbf3e1021954 a-0.0158.bin.ids\n342715e976dd286a77c77a3203ac2c804247fa344d8583d18f754934623b40a7 history.tsv\n18fd2813d801c3ecc16decbec3ab96fcd2cfab060d17a4641a727ee3e982ad23 motion.txt\n4b12ef272ce0d3a6fdffcbbb9d0a9459eecb9330d83bbf5dd864310f75831003 restart.bin\ncb28202c3c301124317a61bd903ecbb54791c1101df2fb922d2ecbf3e1021954 restart.bin.ids\nverified 65\n",
+      "receipt_sha256": "4f9f8fbc766a00767dd1cad3644e4cdeb4c7051fb35e7ab09e0bfa7c3ff77a55",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ],
+      "start": "Wed Dec 30 12:39:00 AM UTC 2026",
+      "threads": 1
+    },
+    "oldoff": {
+      "args": [
+        "timeout",
+        "600",
+        "python3",
+        "-B",
+        "case.py",
+        "3",
+        "64",
+        "gas-collapsing",
+        "unused",
+        "8",
+        "0.0157",
+        "0.08",
+        "."
+      ],
+      "binary": "both/cosmic-box-mpi",
+      "command_sha256": "9f070e09f7400d8f250de46c7059c990ca2444a63b426abb83e0667537fcac62",
+      "cpu": 6,
+      "end": "Wed Dec 30 12:37:53 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "a-0.0156.bin": "775d480260b4ac18e07ec7739eb834a7e49cc332cd04d85cc7c838f88a04f15d",
+        "case.py": "f01c2f162eb3161a69744bba291dd0a15646cc1a091e17904fc2536c1eefcd8a",
+        "motion.txt": "18fd2813d801c3ecc16decbec3ab96fcd2cfab060d17a4641a727ee3e982ad23",
+        "mpi.tar": "8a311d773305e02e310380531e8c11b4a420df5952b31dca7cfad22ee4933095",
+        "restart.bin": "7645a61a8458eb3cbfdbdaf7c51e9cd3e84ffe0652c332ac701c18032de02aea",
+        "solver": "b70e55a642a62081403ff39a0d7bdd7250b811fdfa694005e001c8d7b310ea91"
+      },
+      "memory": "4Gi",
+      "name": "om26-c2b30mpoldoffa-id.1",
+      "output_sha256": "6d120e4a95cb8414dc619dbe0e8be40a92d7342d91c9d9cb9dc2a70e61760e2b",
+      "outputs": {
+        "a-0.0157.bin": "f1bda5c38e30aa7ae753dbca3273a1e4e3ccae4647db51d057dca5867f89aa5a",
+        "restart.bin": "f1bda5c38e30aa7ae753dbca3273a1e4e3ccae4647db51d057dca5867f89aa5a"
+      },
+      "progress": "[0] COMPLETE a = 0.0157 in 64 steps, 0.22 s for each of the last 1\n[1] COMPLETE a = 0.0157 in 64 steps, 0.23 s for each of the last 1\n[2] COMPLETE a = 0.0157 in 64 steps, 0.23 s for each of the last 1\n[1] TIME 1 0.005 22 copies\n[1] TIME 1 0.002 1 first waits\n[1] TIME 1 0.229 1 first walks\n[1] MEMORY 1 0.023 first walks\n[1] TIME 1 0.021 1 gas\n[1] MEMORY 1 0.024 gas\n[2] TIME 2 0.001 22 copies\n[2] TIME 2 0.000 1 first waits\n[2] TIME 2 0.230 1 first walks\n[2] MEMORY 2 0.023 first walks\n[2] TIME 2 0.021 1 gas\n[2] MEMORY 2 0.026 gas\n[2] TIME 2 0.014 1 gas mesh\n[2] MEMORY 2 0.025 gas mesh\n[2] TIME 2 0.000 1 gas slips\n[2] TIME 2 0.383 2 gravity\n[2] MEMORY 2 0.026 gravity\n[2] TIME 2 0.059 2 gravity energy\n[2] MEMORY 2 0.025 gravity energy\n[2] TIME 2 0.010 2 gravity mesh\n[2] TIME 2 0.000 2 gravity messages\n[2] TIME 2 0.046 3 mesh cells\n[2] MEMORY 2 0.025 mesh cells\n[2] TIME 2 0.001 1 mesh copies\n[2] TIME 2 0.004 2 mesh deposit\n[2] TIME 2 0.000 3 mesh faces\n[2] TIME 2 0.003 2 mesh fields\n[2] TIME 2 0.003 2 mesh gather\n[2] TIME 2 0.001 3 mesh import\n[2] TIME 2 0.003 22 mesh messages\n[1] TIME 1 0.014 1 gas mesh\n[1] MEMORY 1 0.024 gas mesh\n[1] TIME 1 0.001 1 gas slips\n[1] TIME 1 0.383 2 gravity\n[1] MEMORY 1 0.025 gravity\n[1] TIME 1 0.059 2 gravity energy\n[1] MEMORY 1 0.026 gravity energy\n[1] TIME 1 0.010 2 gravity mesh\n[1] TIME 1 0.000 2 gravity messages\n[1] TIME 1 0.019 3 mesh cells\n[1] TIME 1 0.001 1 mesh copies\n[1] TIME 1 0.004 2 mesh deposit\n[1] TIME 1 0.000 3 mesh faces\n[1] TIME 1 0.003 2 mesh fields\n[1] TIME 1 0.003 2 mesh gather\n[2] TIME 2 0.001 6 mesh search\n[2] TIME 2 0.000 3 mesh wait\n[2] TIME 2 0.003 2 tree build\n[2] TIME 2 0.002 3 tree import\n[2] TIME 2 0.000 3 tree moments\n[2] TIME 2 0.002 2 tree order\n[2] TIME 2 0.002 1 tree wait\n[2] TIME 2 0.136 1 tree walk\n[2] MEMORY 2 0.026 tree walk\n[2] TIME 2 0.000 2 volume sums\n[1] TIME 1 0.001 3 mesh import\n[1] TIME 1 0.004 22 mesh messages\n[1] TIME 1 0.001 6 mesh search\n[1] TIME 1 0.028 3 mesh wait\n[1] MEMORY 1 0.019 mesh wait\n[1] TIME 1 0.003 2 tree build\n[1] TIME 1 0.002 3 tree import\n[1] TIME 1 0.000 3 tree moments\n[1] TIME 1 0.002 2 tree order\n[1] TIME 1 0.000 1 tree wait\n[1] TIME 1 0.137 1 tree walk\n[1] MEMORY 1 0.025 tree walk\n[1] TIME 1 0.001 2 volume sums\n[0] TIME 0 0.004 22 copies\n[0] TIME 0 0.000 1 first waits\n[0] TIME 0 0.230 1 first walks\n[0] MEMORY 0 0.023 first walks\n[0] TIME 0 0.021 1 gas\n[0] MEMORY 0 0.023 gas\n[0] TIME 0 0.014 1 gas mesh\n[0] MEMORY 0 0.023 gas mesh\n[0] TIME 0 0.001 1 gas slips\n[0] TIME 0 0.383 2 gravity\n[0] MEMORY 0 0.024 gravity\n[0] TIME 0 0.059 2 gravity energy\n[0] MEMORY 0 0.025 gravity energy\n[0] TIME 0 0.010 2 gravity mesh\n[0] TIME 0 0.000 2 gravity messages\n[0] TIME 0 0.023 3 mesh cells\n[0] TIME 0 0.001 1 mesh copies\n[0] TIME 0 0.004 2 mesh deposit\n[0] TIME 0 0.000 3 mesh faces\n[0] TIME 0 0.003 2 mesh fields\n[0] TIME 0 0.003 2 mesh gather\n[0] TIME 0 0.001 3 mesh import\n[0] TIME 0 0.003 22 mesh messages\n[0] TIME 0 0.001 6 mesh search\n[0] TIME 0 0.024 3 mesh wait\n[0] TIME 0 0.003 2 tree build\n[0] TIME 0 0.002 3 tree import\n[0] TIME 0 0.000 3 tree moments\n[0] TIME 0 0.002 2 tree order\n[0] TIME 0 0.000 1 tree wait\n[0] TIME 0 0.137 1 tree walk\n[0] MEMORY 0 0.024 tree walk\n[0] TIME 0 0.001 2 volume sums\nexit 0\n775d480260b4ac18e07ec7739eb834a7e49cc332cd04d85cc7c838f88a04f15d a-0.0156.bin\nf1bda5c38e30aa7ae753dbca3273a1e4e3ccae4647db51d057dca5867f89aa5a a-0.0157.bin\nc785e4b24ea6b6664a795487d3233be50731d03d382dde94e8cffb26f4cdca24 history.tsv\n18fd2813d801c3ecc16decbec3ab96fcd2cfab060d17a4641a727ee3e982ad23 motion.txt\nf1bda5c38e30aa7ae753dbca3273a1e4e3ccae4647db51d057dca5867f89aa5a restart.bin\nverified 64\n",
+      "receipt_sha256": "42b5826ea2863c7c787c7b0ee674157fbdeb968afad4f4136391c920bebf483f",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ],
+      "start": "Wed Dec 30 12:37:52 AM UTC 2026",
+      "threads": 1
+    },
+    "oldon": {
+      "args": [
+        "timeout",
+        "600",
+        "python3",
+        "-B",
+        "case.py",
+        "3",
+        "64",
+        "gas-collapsing",
+        "unused",
+        "8",
+        "0.0157",
+        "0.08",
+        ".",
+        "--dark-ids"
+      ],
+      "binary": "both/cosmic-box-mpi",
+      "command_sha256": "6af71818531031f94400612a12df1a467676edf0f8b6936560967605c1f2c5c4",
+      "cpu": 6,
+      "end": "Wed Dec 30 12:37:47 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "a-0.0156.bin": "775d480260b4ac18e07ec7739eb834a7e49cc332cd04d85cc7c838f88a04f15d",
+        "a-0.0156.bin.ids": "7c3ee353048cc588eb6e846e6f26691a5ca0e8853eb2ad96de9ece53935f41bb",
+        "case.py": "f01c2f162eb3161a69744bba291dd0a15646cc1a091e17904fc2536c1eefcd8a",
+        "motion.txt": "18fd2813d801c3ecc16decbec3ab96fcd2cfab060d17a4641a727ee3e982ad23",
+        "mpi.tar": "8a311d773305e02e310380531e8c11b4a420df5952b31dca7cfad22ee4933095",
+        "restart.bin": "7645a61a8458eb3cbfdbdaf7c51e9cd3e84ffe0652c332ac701c18032de02aea",
+        "restart.bin.ids": "c625185cade4998e88ba40dbb088cb710eb2173105237f1572b200c5f1285913",
+        "solver": "b70e55a642a62081403ff39a0d7bdd7250b811fdfa694005e001c8d7b310ea91"
+      },
+      "memory": "4Gi",
+      "name": "om26-c2b30mpoldona-id.1",
+      "output_sha256": "b341f15931071bd45a766f0346d08e0221db3b35e7bccb533265e91e63df31ef",
+      "outputs": {
+        "a-0.0157.bin": "f1bda5c38e30aa7ae753dbca3273a1e4e3ccae4647db51d057dca5867f89aa5a",
+        "a-0.0157.bin.ids": "4a217917eae315d1fc0f9b627b0b41dfba8b6c3362685c7d4ca315c57ad6c0db",
+        "restart.bin": "f1bda5c38e30aa7ae753dbca3273a1e4e3ccae4647db51d057dca5867f89aa5a",
+        "restart.bin.ids": "4a217917eae315d1fc0f9b627b0b41dfba8b6c3362685c7d4ca315c57ad6c0db"
+      },
+      "progress": "[0] COMPLETE a = 0.0157 in 64 steps, 0.23 s for each of the last 1\n[1] COMPLETE a = 0.0157 in 64 steps, 0.24 s for each of the last 1\n[2] COMPLETE a = 0.0157 in 64 steps, 0.24 s for each of the last 1\n[1] TIME 1 0.003 22 copies\n[1] TIME 1 0.000 1 first waits\n[1] TIME 1 0.231 1 first walks\n[1] MEMORY 1 0.023 first walks\n[1] TIME 1 0.021 1 gas\n[1] MEMORY 1 0.024 gas\n[1] TIME 1 0.014 1 gas mesh\n[1] MEMORY 1 0.024 gas mesh\n[1] TIME 1 0.001 1 gas slips\n[2] TIME 2 0.000 22 copies\n[2] TIME 2 0.001 1 first waits\n[2] TIME 2 0.230 1 first walks\n[2] MEMORY 2 0.023 first walks\n[2] TIME 2 0.021 1 gas\n[2] MEMORY 2 0.026 gas\n[2] TIME 2 0.014 1 gas mesh\n[2] MEMORY 2 0.025 gas mesh\n[2] TIME 2 0.000 1 gas slips\n[2] TIME 2 0.384 2 gravity\n[2] MEMORY 2 0.026 gravity\n[2] TIME 2 0.059 2 gravity energy\n[2] MEMORY 2 0.026 gravity energy\n[2] TIME 2 0.010 2 gravity mesh\n[2] TIME 2 0.000 2 gravity messages\n[1] TIME 1 0.384 2 gravity\n[1] MEMORY 1 0.024 gravity\n[1] TIME 1 0.059 2 gravity energy\n[1] MEMORY 1 0.025 gravity energy\n[1] TIME 1 0.010 2 gravity mesh\n[1] TIME 1 0.000 2 gravity messages\n[1] TIME 1 0.020 3 mesh cells\n[1] TIME 1 0.001 1 mesh copies\n[1] TIME 1 0.004 2 mesh deposit\n[2] TIME 2 0.042 3 mesh cells\n[2] MEMORY 2 0.025 mesh cells\n[2] TIME 2 0.001 1 mesh copies\n[2] TIME 2 0.004 2 mesh deposit\n[2] TIME 2 0.000 3 mesh faces\n[2] TIME 2 0.003 2 mesh fields\n[2] TIME 2 0.003 2 mesh gather\n[2] TIME 2 0.001 3 mesh import\n[2] TIME 2 0.003 22 mesh messages\n[2] TIME 2 0.001 6 mesh search\n[2] TIME 2 0.000 3 mesh wait\n[1] TIME 1 0.000 3 mesh faces\n[1] TIME 1 0.003 2 mesh fields\n[1] TIME 1 0.003 2 mesh gather\n[1] TIME 1 0.001 3 mesh import\n[1] TIME 1 0.003 22 mesh messages\n[1] TIME 1 0.001 6 mesh search\n[1] TIME 1 0.023 3 mesh wait\n[1] TIME 1 0.003 2 tree build\n[1] TIME 1 0.002 3 tree import\n[2] TIME 2 0.003 2 tree build\n[2] TIME 2 0.002 3 tree import\n[2] TIME 2 0.000 3 tree moments\n[2] TIME 2 0.001 2 tree order\n[2] TIME 2 0.000 1 tree wait\n[2] TIME 2 0.137 1 tree walk\n[2] MEMORY 2 0.026 tree walk\n[2] TIME 2 0.000 2 volume sums\n[1] TIME 1 0.000 3 tree moments\n[1] TIME 1 0.002 2 tree order\n[1] TIME 1 0.001 1 tree wait\n[1] TIME 1 0.136 1 tree walk\n[1] MEMORY 1 0.024 tree walk\n[1] TIME 1 0.001 2 volume sums\n[0] TIME 0 0.003 22 copies\n[0] TIME 0 0.001 1 first waits\n[0] TIME 0 0.231 1 first walks\n[0] MEMORY 0 0.023 first walks\n[0] TIME 0 0.021 1 gas\n[0] MEMORY 0 0.024 gas\n[0] TIME 0 0.014 1 gas mesh\n[0] MEMORY 0 0.024 gas mesh\n[0] TIME 0 0.001 1 gas slips\n[0] TIME 0 0.384 2 gravity\n[0] MEMORY 0 0.025 gravity\n[0] TIME 0 0.059 2 gravity energy\n[0] MEMORY 0 0.026 gravity energy\n[0] TIME 0 0.010 2 gravity mesh\n[0] TIME 0 0.000 2 gravity messages\n[0] TIME 0 0.020 3 mesh cells\n[0] TIME 0 0.001 1 mesh copies\n[0] TIME 0 0.004 2 mesh deposit\n[0] TIME 0 0.000 3 mesh faces\n[0] TIME 0 0.003 2 mesh fields\n[0] TIME 0 0.003 2 mesh gather\n[0] TIME 0 0.001 3 mesh import\n[0] TIME 0 0.003 22 mesh messages\n[0] TIME 0 0.001 6 mesh search\n[0] TIME 0 0.022 3 mesh wait\n[0] TIME 0 0.003 2 tree build\n[0] TIME 0 0.002 3 tree import\n[0] TIME 0 0.000 3 tree moments\n[0] TIME 0 0.002 2 tree order\n[0] TIME 0 0.000 1 tree wait\n[0] TIME 0 0.137 1 tree walk\n[0] MEMORY 0 0.025 tree walk\n[0] TIME 0 0.001 2 volume sums\nexit 0\n775d480260b4ac18e07ec7739eb834a7e49cc332cd04d85cc7c838f88a04f15d a-0.0156.bin\n7c3ee353048cc588eb6e846e6f26691a5ca0e8853eb2ad96de9ece53935f41bb a-0.0156.bin.ids\nf1bda5c38e30aa7ae753dbca3273a1e4e3ccae4647db51d057dca5867f89aa5a a-0.0157.bin\n4a217917eae315d1fc0f9b627b0b41dfba8b6c3362685c7d4ca315c57ad6c0db a-0.0157.bin.ids\nc785e4b24ea6b6664a795487d3233be50731d03d382dde94e8cffb26f4cdca24 history.tsv\n18fd2813d801c3ecc16decbec3ab96fcd2cfab060d17a4641a727ee3e982ad23 motion.txt\nf1bda5c38e30aa7ae753dbca3273a1e4e3ccae4647db51d057dca5867f89aa5a restart.bin\n4a217917eae315d1fc0f9b627b0b41dfba8b6c3362685c7d4ca315c57ad6c0db restart.bin.ids\nverified 64\n",
+      "receipt_sha256": "91e46576d065022111ba6040c2159a9394344bf2f878764d21489ef001f361f4",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ],
+      "start": "Wed Dec 30 12:37:46 AM UTC 2026",
+      "threads": 1
+    },
+    "oldread": {
+      "args": [
+        "timeout",
+        "600",
+        "python3",
+        "-B",
+        "case.py",
+        "3",
+        "63",
+        "gas-collapsing",
+        "unused",
+        "8",
+        "0.015625",
+        "0.08",
+        ".",
+        "--dark-ids"
+      ],
+      "binary": "both/cosmic-box-mpi",
+      "command_sha256": "54f62365eda96c2d9929118f7db8ad1cbe7abf7178b235a99793a97486064a03",
+      "cpu": 6,
+      "end": "Wed Dec 30 12:36:31 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "a-0.0156.bin": "775d480260b4ac18e07ec7739eb834a7e49cc332cd04d85cc7c838f88a04f15d",
+        "a-0.0156.bin.ids": "7c3ee353048cc588eb6e846e6f26691a5ca0e8853eb2ad96de9ece53935f41bb",
+        "case.py": "f01c2f162eb3161a69744bba291dd0a15646cc1a091e17904fc2536c1eefcd8a",
+        "motion.txt": "18fd2813d801c3ecc16decbec3ab96fcd2cfab060d17a4641a727ee3e982ad23",
+        "mpi.tar": "8a311d773305e02e310380531e8c11b4a420df5952b31dca7cfad22ee4933095",
+        "restart.bin": "7645a61a8458eb3cbfdbdaf7c51e9cd3e84ffe0652c332ac701c18032de02aea",
+        "restart.bin.ids": "c625185cade4998e88ba40dbb088cb710eb2173105237f1572b200c5f1285913",
+        "solver": "b70e55a642a62081403ff39a0d7bdd7250b811fdfa694005e001c8d7b310ea91"
+      },
+      "memory": "4Gi",
+      "name": "om26-c2b30mpoldreada-id.1",
+      "output_sha256": "d3602b47b7439e75d789957f0f9bce30631ee17e490cef021e119fe5a97e0664",
+      "outputs": {},
+      "progress": "[2] COMPLETE a = 0.0156 in 63 steps, 0.00 s for each of the last 0\n[1] COMPLETE a = 0.0156 in 63 steps, 0.00 s for each of the last 0\n[2] TIME 2 0.000 8 copies\n[2] TIME 2 0.001 1 first waits\n[2] TIME 2 0.234 1 first walks\n[2] MEMORY 2 0.023 first walks\n[2] TIME 2 0.244 1 gravity\n[2] MEMORY 2 0.023 gravity\n[2] TIME 2 0.033 1 gravity energy\n[2] MEMORY 2 0.025 gravity energy\n[2] TIME 2 0.006 1 gravity mesh\n[2] TIME 2 0.000 1 gravity messages\n[2] TIME 2 0.013 1 mesh cells\n[2] MEMORY 2 0.019 mesh cells\n[2] TIME 2 0.002 1 mesh deposit\n[2] TIME 2 0.000 1 mesh faces\n[2] TIME 2 0.002 1 mesh fields\n[2] TIME 2 0.002 1 mesh gather\n[2] TIME 2 0.001 1 mesh import\n[2] TIME 2 0.002 11 mesh messages\n[2] TIME 2 0.000 2 mesh search\n[2] TIME 2 0.000 1 mesh wait\n[2] TIME 2 0.001 1 tree build\n[2] TIME 2 0.001 2 tree import\n[2] TIME 2 0.000 2 tree moments\n[2] TIME 2 0.001 1 tree order\n[1] TIME 1 0.001 8 copies\n[1] TIME 1 0.004 1 first waits\n[1] TIME 1 0.231 1 first walks\n[1] MEMORY 1 0.022 first walks\n[1] TIME 1 0.244 1 gravity\n[1] MEMORY 1 0.022 gravity\n[1] TIME 1 0.033 1 gravity energy\n[1] MEMORY 1 0.023 gravity energy\n[1] TIME 1 0.006 1 gravity mesh\n[1] TIME 1 0.000 1 gravity messages\n[1] TIME 1 0.005 1 mesh cells\n[1] TIME 1 0.002 1 mesh deposit\n[1] TIME 1 0.000 1 mesh faces\n[1] TIME 1 0.002 1 mesh fields\n[1] TIME 1 0.002 1 mesh gather\n[1] TIME 1 0.001 1 mesh import\n[1] TIME 1 0.002 11 mesh messages\n[1] TIME 1 0.000 2 mesh search\n[1] TIME 1 0.008 1 mesh wait\n[1] TIME 1 0.001 1 tree build\n[1] TIME 1 0.001 2 tree import\n[1] TIME 1 0.000 2 tree moments\n[1] TIME 1 0.001 1 tree order\n[0] COMPLETE a = 0.0156 in 63 steps, 0.00 s for each of the last 0\n[0] TIME 0 0.001 8 copies\n[0] TIME 0 0.001 1 first waits\n[0] TIME 0 0.234 1 first walks\n[0] MEMORY 0 0.023 first walks\n[0] TIME 0 0.244 1 gravity\n[0] MEMORY 0 0.023 gravity\n[0] TIME 0 0.033 1 gravity energy\n[0] MEMORY 0 0.023 gravity energy\n[0] TIME 0 0.006 1 gravity mesh\n[0] TIME 0 0.000 1 gravity messages\n[0] TIME 0 0.006 1 mesh cells\n[0] TIME 0 0.002 1 mesh deposit\n[0] TIME 0 0.000 1 mesh faces\n[0] TIME 0 0.002 1 mesh fields\n[0] TIME 0 0.002 1 mesh gather\n[0] TIME 0 0.001 1 mesh import\n[0] TIME 0 0.002 11 mesh messages\n[0] TIME 0 0.000 2 mesh search\n[0] TIME 0 0.007 1 mesh wait\n[0] TIME 0 0.001 1 tree build\n[0] TIME 0 0.001 2 tree import\n[0] TIME 0 0.000 2 tree moments\n[0] TIME 0 0.001 1 tree order\nexit 0\n775d480260b4ac18e07ec7739eb834a7e49cc332cd04d85cc7c838f88a04f15d a-0.0156.bin\n7c3ee353048cc588eb6e846e6f26691a5ca0e8853eb2ad96de9ece53935f41bb a-0.0156.bin.ids\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 history.tsv\n18fd2813d801c3ecc16decbec3ab96fcd2cfab060d17a4641a727ee3e982ad23 motion.txt\n7645a61a8458eb3cbfdbdaf7c51e9cd3e84ffe0652c332ac701c18032de02aea restart.bin\nc625185cade4998e88ba40dbb088cb710eb2173105237f1572b200c5f1285913 restart.bin.ids\nverified 63\n",
+      "receipt_sha256": "97dcc5e0b0c91d3745394f8bf60e6600d3b4bacea8e6803407a0b574c361604e",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ],
+      "start": "Wed Dec 30 12:36:30 AM UTC 2026",
+      "threads": 1
+    },
+    "plain": {
+      "args": [
+        "timeout",
+        "600",
+        "python3",
+        "-B",
+        "case.py",
+        "3",
+        "64",
+        "gas",
+        "unused",
+        "8",
+        "0.0157",
+        "0.08",
+        "."
+      ],
+      "binary": "plain/cosmic-box-mpi",
+      "command_sha256": "c0acf7428c666bd3a2c4b75c923c7c8485cf60a2fde2135dfc223a3dd8822715",
+      "cpu": 6,
+      "end": "Wed Dec 30 12:37:59 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "a-0.0156.bin": "775d480260b4ac18e07ec7739eb834a7e49cc332cd04d85cc7c838f88a04f15d",
+        "case.py": "f01c2f162eb3161a69744bba291dd0a15646cc1a091e17904fc2536c1eefcd8a",
+        "motion.txt": "9789d73e5627dc9563a0d64a867d5450132c79ad1db50e5b89766f3ee55ec6c2",
+        "mpi.tar": "8a311d773305e02e310380531e8c11b4a420df5952b31dca7cfad22ee4933095",
+        "restart.bin": "7645a61a8458eb3cbfdbdaf7c51e9cd3e84ffe0652c332ac701c18032de02aea",
+        "solver": "6216e1501ea1af1909232ba196b01f3a689f3d2eec2143dd0b36728118f4f1c2"
+      },
+      "memory": "4Gi",
+      "name": "om26-c2b30mpplaina-id.1",
+      "output_sha256": "ba900a7abf6346633552a7b07224d57abb7cd0644c5e34130b5d91fe43c8a0c2",
+      "outputs": {
+        "a-0.0157.bin": "f1bda5c38e30aa7ae753dbca3273a1e4e3ccae4647db51d057dca5867f89aa5a",
+        "restart.bin": "f1bda5c38e30aa7ae753dbca3273a1e4e3ccae4647db51d057dca5867f89aa5a"
+      },
+      "progress": "[0] COMPLETE a = 0.0157 in 64 steps, 0.22 s for each of the last 1\n[1] COMPLETE a = 0.0157 in 64 steps, 0.23 s for each of the last 1\n[1] TIME 1 0.003 22 copies\n[1] TIME 1 0.001 1 first waits\n[1] TIME 1 0.230 1 first walks\n[1] MEMORY 1 0.023 first walks\n[1] TIME 1 0.022 1 gas\n[1] MEMORY 1 0.024 gas\n[1] TIME 1 0.016 1 gas mesh\n[1] MEMORY 1 0.024 gas mesh\n[1] TIME 1 0.001 1 gas slips\n[1] TIME 1 0.383 2 gravity\n[2] COMPLETE a = 0.0157 in 64 steps, 0.23 s for each of the last 1\n[2] TIME 2 0.001 22 copies\n[2] TIME 2 0.000 1 first waits\n[2] TIME 2 0.230 1 first walks\n[2] MEMORY 2 0.025 first walks\n[2] TIME 2 0.022 1 gas\n[2] MEMORY 2 0.027 gas\n[2] TIME 2 0.016 1 gas mesh\n[2] MEMORY 2 0.027 gas mesh\n[2] TIME 2 0.000 1 gas slips\n[2] TIME 2 0.383 2 gravity\n[2] MEMORY 2 0.027 gravity\n[2] TIME 2 0.059 2 gravity energy\n[1] MEMORY 1 0.025 gravity\n[1] TIME 1 0.059 2 gravity energy\n[1] MEMORY 1 0.025 gravity energy\n[1] TIME 1 0.010 2 gravity mesh\n[1] TIME 1 0.000 2 gravity messages\n[1] TIME 1 0.021 3 mesh cells\n[1] TIME 1 0.001 1 mesh copies\n[1] TIME 1 0.004 2 mesh deposit\n[1] TIME 1 0.000 3 mesh faces\n[1] TIME 1 0.002 2 mesh fields\n[1] TIME 1 0.004 2 mesh gather\n[1] TIME 1 0.002 3 mesh import\n[1] TIME 1 0.003 22 mesh messages\n[1] TIME 1 0.001 6 mesh search\n[1] TIME 1 0.028 3 mesh wait\n[1] TIME 1 0.002 2 tree build\n[1] TIME 1 0.002 3 tree import\n[1] TIME 1 0.000 3 tree moments\n[1] TIME 1 0.002 2 tree order\n[1] TIME 1 0.000 1 tree wait\n[1] TIME 1 0.137 1 tree walk\n[1] MEMORY 1 0.025 tree walk\n[1] TIME 1 0.001 2 volume sums\n[2] MEMORY 2 0.028 gravity energy\n[2] TIME 2 0.010 2 gravity mesh\n[2] TIME 2 0.000 2 gravity messages\n[2] TIME 2 0.048 3 mesh cells\n[2] MEMORY 2 0.027 mesh cells\n[2] TIME 2 0.001 1 mesh copies\n[2] TIME 2 0.004 2 mesh deposit\n[2] TIME 2 0.000 3 mesh faces\n[2] TIME 2 0.002 2 mesh fields\n[2] TIME 2 0.004 2 mesh gather\n[2] TIME 2 0.001 3 mesh import\n[2] TIME 2 0.003 22 mesh messages\n[2] TIME 2 0.001 6 mesh search\n[2] TIME 2 0.000 3 mesh wait\n[2] TIME 2 0.002 2 tree build\n[2] TIME 2 0.002 3 tree import\n[2] TIME 2 0.000 3 tree moments\n[2] TIME 2 0.002 2 tree order\n[2] TIME 2 0.000 1 tree wait\n[2] TIME 2 0.137 1 tree walk\n[2] MEMORY 2 0.027 tree walk\n[2] TIME 2 0.000 2 volume sums\n[0] TIME 0 0.003 22 copies\n[0] TIME 0 0.002 1 first waits\n[0] TIME 0 0.229 1 first walks\n[0] MEMORY 0 0.023 first walks\n[0] TIME 0 0.022 1 gas\n[0] MEMORY 0 0.023 gas\n[0] TIME 0 0.016 1 gas mesh\n[0] MEMORY 0 0.024 gas mesh\n[0] TIME 0 0.001 1 gas slips\n[0] TIME 0 0.383 2 gravity\n[0] MEMORY 0 0.025 gravity\n[0] TIME 0 0.059 2 gravity energy\n[0] MEMORY 0 0.025 gravity energy\n[0] TIME 0 0.010 2 gravity mesh\n[0] TIME 0 0.000 2 gravity messages\n[0] TIME 0 0.023 3 mesh cells\n[0] TIME 0 0.001 1 mesh copies\n[0] TIME 0 0.004 2 mesh deposit\n[0] TIME 0 0.000 3 mesh faces\n[0] TIME 0 0.002 2 mesh fields\n[0] TIME 0 0.004 2 mesh gather\n[0] TIME 0 0.002 3 mesh import\n[0] TIME 0 0.003 22 mesh messages\n[0] TIME 0 0.001 6 mesh search\n[0] TIME 0 0.026 3 mesh wait\n[0] TIME 0 0.002 2 tree build\n[0] TIME 0 0.002 3 tree import\n[0] TIME 0 0.000 3 tree moments\n[0] TIME 0 0.002 2 tree order\n[0] TIME 0 0.000 1 tree wait\n[0] TIME 0 0.137 1 tree walk\n[0] MEMORY 0 0.025 tree walk\n[0] TIME 0 0.001 2 volume sums\nexit 0\n775d480260b4ac18e07ec7739eb834a7e49cc332cd04d85cc7c838f88a04f15d a-0.0156.bin\nf1bda5c38e30aa7ae753dbca3273a1e4e3ccae4647db51d057dca5867f89aa5a a-0.0157.bin\nc785e4b24ea6b6664a795487d3233be50731d03d382dde94e8cffb26f4cdca24 history.tsv\n9789d73e5627dc9563a0d64a867d5450132c79ad1db50e5b89766f3ee55ec6c2 motion.txt\nf1bda5c38e30aa7ae753dbca3273a1e4e3ccae4647db51d057dca5867f89aa5a restart.bin\nverified 64\n",
+      "receipt_sha256": "22a2e4789d219359d91978842b01156dcff45ef5508dc4cac420a418cabc8f42",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ],
+      "start": "Wed Dec 30 12:37:58 AM UTC 2026",
+      "threads": 1
+    },
+    "probe": {
+      "args": [
+        "timeout",
+        "600",
+        "python3",
+        "-B",
+        "case.py",
+        "3",
+        "expected {gas",
+        "gas-collapsing",
+        "unused",
+        "8",
+        "0.015625",
+        "0.08",
+        ".",
+        "--dark-ids"
+      ],
+      "binary": "probe/cosmic-box-mpi",
+      "command_sha256": "14f11aa12a4d8c8ebd0f731e94a710223f576498f441b7ba70dcf858bd45ea45",
+      "cpu": 6,
+      "end": "Wed Dec 30 12:31:48 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "a-0.0156.bin": "775d480260b4ac18e07ec7739eb834a7e49cc332cd04d85cc7c838f88a04f15d",
+        "a-0.0156.bin.ids": "7c3ee353048cc588eb6e846e6f26691a5ca0e8853eb2ad96de9ece53935f41bb",
+        "case.py": "f01c2f162eb3161a69744bba291dd0a15646cc1a091e17904fc2536c1eefcd8a",
+        "motion.txt": "18fd2813d801c3ecc16decbec3ab96fcd2cfab060d17a4641a727ee3e982ad23",
+        "mpi.tar": "8a311d773305e02e310380531e8c11b4a420df5952b31dca7cfad22ee4933095",
+        "restart.bin": "7645a61a8458eb3cbfdbdaf7c51e9cd3e84ffe0652c332ac701c18032de02aea",
+        "restart.bin.ids": "c625185cade4998e88ba40dbb088cb710eb2173105237f1572b200c5f1285913",
+        "solver": "564bcb4efc0f9cb2aee4e506a9094f11b9c17e9c15068d7ea55a942300dd3857"
+      },
+      "memory": "4Gi",
+      "name": "om26-c2b30mpprobea-id.1",
+      "output_sha256": "f44b8f8f1e3edf371b54278e0ff750e36d0490b93ee53ce48d43818cf02333ea",
+      "outputs": {},
+      "progress": "[0] rank 0: expected {gas|gas-collapsing|gas-refined|gas-flow|dark} START.csv GROUP END HOURS FOLDER or stars-zero-uv {START.csv GROUP|--dense SIDE} END HOURS FOLDER H TARGET SEED [--k08-bh SEED_A DARK_INDEX RADIUS_KPC_H] [--wind-fraction F --wind-loading ETA]\n[0] Abort(1) on node 0 (rank 0 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 1) - process 0\n[1] rank 1: expected {gas|gas-collapsing|gas-refined|gas-flow|dark} START.csv GROUP END HOURS FOLDER or stars-zero-uv {START.csv GROUP|--dense SIDE} END HOURS FOLDER H TARGET SEED [--k08-bh SEED_A DARK_INDEX RADIUS_KPC_H] [--wind-fraction F --wind-loading ETA]\n[1] Abort(1) on node 1 (rank 1 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 1) - process 1\n[2] rank 2: expected {gas|gas-collapsing|gas-refined|gas-flow|dark} START.csv GROUP END HOURS FOLDER or stars-zero-uv {START.csv GROUP|--dense SIDE} END HOURS FOLDER H TARGET SEED [--k08-bh SEED_A DARK_INDEX RADIUS_KPC_H] [--wind-fraction F --wind-loading ETA]\n[2] Abort(1) on node 2 (rank 2 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 1) - process 2\nexit 1\n775d480260b4ac18e07ec7739eb834a7e49cc332cd04d85cc7c838f88a04f15d a-0.0156.bin\n7c3ee353048cc588eb6e846e6f26691a5ca0e8853eb2ad96de9ece53935f41bb a-0.0156.bin.ids\n18fd2813d801c3ecc16decbec3ab96fcd2cfab060d17a4641a727ee3e982ad23 motion.txt\n7645a61a8458eb3cbfdbdaf7c51e9cd3e84ffe0652c332ac701c18032de02aea restart.bin\nc625185cade4998e88ba40dbb088cb710eb2173105237f1572b200c5f1285913 restart.bin.ids\nverified expected {gas\n",
+      "receipt_sha256": "a06c7ef9e9e6bb1ea1283fad9d165c5424fdf85b8a21e9ac0f3e560ff50a3931",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ],
+      "start": "Wed Dec 30 12:31:47 AM UTC 2026",
+      "threads": 1
+    },
+    "serial": {
+      "args": [
+        "timeout",
+        "600",
+        "python3",
+        "-B",
+        "case.py",
+        "1",
+        "64",
+        "gas",
+        "unused",
+        "8",
+        "0.0157",
+        "0.08",
+        ".",
+        "--dark-ids"
+      ],
+      "binary": "both/cosmic-box",
+      "command_sha256": "0c696dd4b6c8df4e7da5702e9e48d61e06adcaecae9a258ab52bd37e184d82c2",
+      "cpu": 1,
+      "end": "Wed Dec 30 12:37:24 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "a-0.0156.bin": "775d480260b4ac18e07ec7739eb834a7e49cc332cd04d85cc7c838f88a04f15d",
+        "a-0.0156.bin.ids": "7c3ee353048cc588eb6e846e6f26691a5ca0e8853eb2ad96de9ece53935f41bb",
+        "case.py": "f01c2f162eb3161a69744bba291dd0a15646cc1a091e17904fc2536c1eefcd8a",
+        "motion.txt": "9789d73e5627dc9563a0d64a867d5450132c79ad1db50e5b89766f3ee55ec6c2",
+        "restart.bin": "7645a61a8458eb3cbfdbdaf7c51e9cd3e84ffe0652c332ac701c18032de02aea",
+        "restart.bin.ids": "c625185cade4998e88ba40dbb088cb710eb2173105237f1572b200c5f1285913",
+        "solver": "61b46649ecd9baf611ea69e6bf342418101c1e2739079d5a0597ebda5ae93b9c"
+      },
+      "memory": "2Gi",
+      "name": "om26-c2b30mpseriala-id.1",
+      "output_sha256": "89cec35aa65c6d79ef9595cf7b860858c5bcdd50f81d57d14e62004459595876",
+      "outputs": {
+        "a-0.0157.bin": "f1bda5c38e30aa7ae753dbca3273a1e4e3ccae4647db51d057dca5867f89aa5a",
+        "a-0.0157.bin.ids": "4a217917eae315d1fc0f9b627b0b41dfba8b6c3362685c7d4ca315c57ad6c0db",
+        "restart.bin": "f1bda5c38e30aa7ae753dbca3273a1e4e3ccae4647db51d057dca5867f89aa5a",
+        "restart.bin.ids": "4a217917eae315d1fc0f9b627b0b41dfba8b6c3362685c7d4ca315c57ad6c0db"
+      },
+      "progress": "COMPLETE a = 0.0157 in 64 steps, 0.80 s for each of the last 1\nexit 0\n775d480260b4ac18e07ec7739eb834a7e49cc332cd04d85cc7c838f88a04f15d a-0.0156.bin\n7c3ee353048cc588eb6e846e6f26691a5ca0e8853eb2ad96de9ece53935f41bb a-0.0156.bin.ids\nf1bda5c38e30aa7ae753dbca3273a1e4e3ccae4647db51d057dca5867f89aa5a a-0.0157.bin\n4a217917eae315d1fc0f9b627b0b41dfba8b6c3362685c7d4ca315c57ad6c0db a-0.0157.bin.ids\n643b559d4b0bce5acb8c812d3d46e6ba2d297a39ac57cec9799d8a1dee23cee9 history.tsv\n9789d73e5627dc9563a0d64a867d5450132c79ad1db50e5b89766f3ee55ec6c2 motion.txt\nf1bda5c38e30aa7ae753dbca3273a1e4e3ccae4647db51d057dca5867f89aa5a restart.bin\n4a217917eae315d1fc0f9b627b0b41dfba8b6c3362685c7d4ca315c57ad6c0db restart.bin.ids\nverified 64\n",
+      "receipt_sha256": "ef8898150f833c48ec8d64444d21f90f5588b3c13fe612c9ad8e0189bcd12aed",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "start": "Wed Dec 30 12:37:22 AM UTC 2026",
+      "threads": 1
+    },
+    "ties": {
+      "args": [
+        "timeout",
+        "600",
+        "bash",
+        "-ec",
+        "set -eu\ntar xf mpi.tar\nexport LD_LIBRARY_PATH=\"$PWD/lib:$PWD/lib/mpich\" UCX_TLS=self,sysv,tcp\n./bin/mpiexec -launcher fork -iface lo -l -n 3 ./solver\ncd reorder\nsha256sum -c ../expected\n"
+      ],
+      "binary": "ties/cosmic-ids-mpi",
+      "command_sha256": "41b28698d74e88eec28e7c3a02e8497e3b8699903e70c44349ef9db4c9ee8672",
+      "cpu": 6,
+      "end": "Wed Dec 30 12:35:36 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "expected": "757dce2cdd18a79ceb48753b86a891f88796d603f61073eac5907ec0bcee87e5",
+        "mpi.tar": "8a311d773305e02e310380531e8c11b4a420df5952b31dca7cfad22ee4933095",
+        "solver": "76633a9ec67021774f9671fa3e0cf48549882d1b9a3daeb66b62f8954c06716b"
+      },
+      "memory": "4Gi",
+      "name": "om26-c2b30mptiesa-id.1",
+      "output_sha256": "dd9ae0bf962809517f4cd3a6c9cc3c77ef5150d57aec8c336374dbac6087c14d",
+      "outputs": {},
+      "progress": "[2] TIME 2 0.000 30 copies\n[2] TIME 2 0.002 3 first waits\n[2] TIME 2 0.680 3 first walks\n[2] MEMORY 2 0.033 first walks\n[2] TIME 2 0.704 3 gravity\n[2] MEMORY 2 0.033 gravity\n[2] TIME 2 0.086 3 gravity energy\n[2] MEMORY 2 0.033 gravity energy\n[2] TIME 2 0.014 3 gravity mesh\n[2] TIME 2 0.000 3 gravity messages\n[2] TIME 2 0.075 5 mesh cells\n[2] MEMORY 2 0.033 mesh cells\n[2] TIME 2 0.005 3 mesh deposit\n[2] TIME 2 0.000 5 mesh faces\n[2] TIME 2 0.004 3 mesh fields\n[2] TIME 2 0.005 3 mesh gather\n[2] TIME 2 0.001 5 mesh import\n[2] TIME 2 0.004 33 mesh messages\n[2] TIME 2 0.002 10 mesh search\n[2] TIME 2 0.000 5 mesh wait\n[2] TIME 2 0.004 3 tree build\n[2] TIME 2 0.003 6 tree import\n[2] TIME 2 0.001 6 tree moments\n[2] TIME 2 0.002 3 tree order\n[2] rank 2 checked two permutations\n[1] TIME 1 0.004 30 copies\n[1] TIME 1 0.005 3 first waits\n[1] TIME 1 0.677 3 first walks\n[1] MEMORY 1 0.030 first walks\n[1] TIME 1 0.704 3 gravity\n[1] MEMORY 1 0.030 gravity\n[1] TIME 1 0.086 3 gravity energy\n[1] MEMORY 1 0.030 gravity energy\n[1] TIME 1 0.014 3 gravity mesh\n[1] TIME 1 0.000 3 gravity messages\n[1] TIME 1 0.033 5 mesh cells\n[1] TIME 1 0.005 3 mesh deposit\n[1] TIME 1 0.000 5 mesh faces\n[1] TIME 1 0.004 3 mesh fields\n[1] TIME 1 0.005 3 mesh gather\n[1] TIME 1 0.002 5 mesh import\n[1] TIME 1 0.004 33 mesh messages\n[1] TIME 1 0.001 10 mesh search\n[1] TIME 1 0.043 5 mesh wait\n[1] TIME 1 0.004 3 tree build\n[1] TIME 1 0.003 6 tree import\n[1] TIME 1 0.001 6 tree moments\n[1] TIME 1 0.003 3 tree order\n[1] rank 1 checked two permutations\n[0] TIME 0 0.004 30 copies\n[0] TIME 0 0.005 3 first waits\n[0] TIME 0 0.677 3 first walks\n[0] MEMORY 0 0.029 first walks\n[0] TIME 0 0.704 3 gravity\n[0] MEMORY 0 0.029 gravity\n[0] TIME 0 0.086 3 gravity energy\n[0] MEMORY 0 0.029 gravity energy\n[0] TIME 0 0.014 3 gravity mesh\n[0] TIME 0 0.000 3 gravity messages\n[0] TIME 0 0.035 5 mesh cells\n[0] TIME 0 0.005 3 mesh deposit\n[0] TIME 0 0.000 5 mesh faces\n[0] TIME 0 0.004 3 mesh fields\n[0] TIME 0 0.005 3 mesh gather\n[0] TIME 0 0.002 5 mesh import\n[0] TIME 0 0.004 33 mesh messages\n[0] TIME 0 0.001 10 mesh search\n[0] TIME 0 0.041 5 mesh wait\n[0] TIME 0 0.004 3 tree build\n[0] TIME 0 0.003 6 tree import\n[0] TIME 0 0.001 6 tree moments\n[0] TIME 0 0.003 3 tree order\n[0] rank 0 checked two permutations\na-0.0156.bin: OK\na-0.0156.bin.ids: OK\nrestart.bin: OK\nrestart.bin.ids: OK\ntwice.bin: OK\ntwice.bin.ids: OK\n",
+      "receipt_sha256": "e7f19710679d4b826da2a7c0df6483496127cdd5703c032937b52f50f25f3023",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ],
+      "start": "Wed Dec 30 12:35:34 AM UTC 2026",
+      "threads": 1
+    },
+    "wide-angle": {
+      "args": [
+        "timeout",
+        "600",
+        "python3",
+        "-B",
+        "case.py",
+        "3",
+        "64",
+        "gas",
+        "unused",
+        "8",
+        "0.0157",
+        "0.08",
+        ".",
+        "--dark-ids"
+      ],
+      "binary": "both/cosmic-box-mpi",
+      "command_sha256": "59cc348fe66f4d16987d6aa286a3701c27e1f37042df6f2919395a0063773306",
+      "cpu": 6,
+      "end": "Wed Dec 30 12:40:48 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "a-0.0156.bin": "7bac031688b69412e253f16793432c5a1454fbdf1100126221ed79f3a913e091",
+        "a-0.0156.bin.ids": "701e5d528d92e60904a313bf28c1f8d5dc4099b0f843950367b1a3128ea0b0c8",
+        "case.py": "f01c2f162eb3161a69744bba291dd0a15646cc1a091e17904fc2536c1eefcd8a",
+        "motion.txt": "9789d73e5627dc9563a0d64a867d5450132c79ad1db50e5b89766f3ee55ec6c2",
+        "mpi.tar": "8a311d773305e02e310380531e8c11b4a420df5952b31dca7cfad22ee4933095",
+        "restart.bin": "85ec590d66f0ca05306d7cd3eb138fd7d0d18925883c105ec4f152e92cc183d2",
+        "restart.bin.ids": "945c389bd55ba8bcda084b4dd72ce5fb876866163002e3d84230d707ce3f69e2",
+        "solver": "b70e55a642a62081403ff39a0d7bdd7250b811fdfa694005e001c8d7b310ea91"
+      },
+      "memory": "4Gi",
+      "name": "om26-c2b30wideanglea-id.1",
+      "output_sha256": "405ff592a3c05e9194cab0b0382ab977cfcf2d3ac67be5f44249714a1f4c8916",
+      "outputs": {
+        "a-0.0157.bin": "1a126e574247ae8ede0a5181515cf62f04379389f1d5d6080f495f337daef3f7",
+        "a-0.0157.bin.ids": "4d5963b912822a0fd26a4d6622d0fe70d49cf2f322beb8511ded2be18397c2c6",
+        "restart.bin": "1a126e574247ae8ede0a5181515cf62f04379389f1d5d6080f495f337daef3f7",
+        "restart.bin.ids": "4d5963b912822a0fd26a4d6622d0fe70d49cf2f322beb8511ded2be18397c2c6"
+      },
+      "progress": "[0] COMPLETE a = 0.0157 in 64 steps, 0.25 s for each of the last 1\n[1] COMPLETE a = 0.0157 in 64 steps, 0.26 s for each of the last 1\n[2] COMPLETE a = 0.0157 in 64 steps, 0.26 s for each of the last 1\n[1] TIME 1 0.003 22 copies\n[1] TIME 1 0.003 1 first waits\n[1] TIME 1 0.230 1 first walks\n[1] MEMORY 1 0.023 first walks\n[1] TIME 1 0.022 1 gas\n[1] MEMORY 1 0.024 gas\n[1] TIME 1 0.014 1 gas mesh\n[1] MEMORY 1 0.024 gas mesh\n[1] TIME 1 0.001 1 gas slips\n[1] TIME 1 0.384 2 gravity\n[1] MEMORY 1 0.025 gravity\n[1] TIME 1 0.059 2 gravity energy\n[1] MEMORY 1 0.026 gravity energy\n[1] TIME 1 0.010 2 gravity mesh\n[1] TIME 1 0.000 2 gravity messages\n[1] TIME 1 0.036 5 mesh cells\n[1] TIME 1 0.001 1 mesh copies\n[1] TIME 1 0.004 2 mesh deposit\n[1] TIME 1 0.000 3 mesh faces\n[1] TIME 1 0.002 2 mesh fields\n[1] TIME 1 0.003 2 mesh gather\n[1] TIME 1 0.002 5 mesh import\n[1] TIME 1 0.003 22 mesh messages\n[1] TIME 1 0.001 8 mesh search\n[1] TIME 1 0.040 5 mesh wait\n[1] MEMORY 1 0.024 mesh wait\n[1] TIME 1 0.002 2 tree build\n[1] TIME 1 0.002 3 tree import\n[1] TIME 1 0.000 3 tree moments\n[1] TIME 1 0.002 2 tree order\n[1] TIME 1 0.000 1 tree wait\n[1] TIME 1 0.137 1 tree walk\n[1] MEMORY 1 0.025 tree walk\n[1] TIME 1 0.001 2 volume sums\n[2] TIME 2 0.000 22 copies\n[2] TIME 2 0.002 1 first waits\n[2] TIME 2 0.230 1 first walks\n[2] MEMORY 2 0.023 first walks\n[2] TIME 2 0.022 1 gas\n[2] MEMORY 2 0.026 gas\n[2] TIME 2 0.014 1 gas mesh\n[2] MEMORY 2 0.026 gas mesh\n[2] TIME 2 0.000 1 gas slips\n[2] TIME 2 0.384 2 gravity\n[2] MEMORY 2 0.026 gravity\n[2] TIME 2 0.059 2 gravity energy\n[2] MEMORY 2 0.026 gravity energy\n[2] TIME 2 0.010 2 gravity mesh\n[2] TIME 2 0.000 2 gravity messages\n[2] TIME 2 0.075 5 mesh cells\n[2] MEMORY 2 0.026 mesh cells\n[2] TIME 2 0.001 1 mesh copies\n[2] TIME 2 0.004 2 mesh deposit\n[2] TIME 2 0.000 3 mesh faces\n[2] TIME 2 0.002 2 mesh fields\n[2] TIME 2 0.003 2 mesh gather\n[2] TIME 2 0.001 5 mesh import\n[2] TIME 2 0.003 22 mesh messages\n[2] TIME 2 0.001 8 mesh search\n[2] TIME 2 0.000 5 mesh wait\n[2] TIME 2 0.002 2 tree build\n[2] TIME 2 0.002 3 tree import\n[2] TIME 2 0.000 3 tree moments\n[2] TIME 2 0.001 2 tree order\n[2] TIME 2 0.001 1 tree wait\n[2] TIME 2 0.136 1 tree walk\n[2] MEMORY 2 0.026 tree walk\n[2] TIME 2 0.000 2 volume sums\n[0] TIME 0 0.004 22 copies\n[0] TIME 0 0.002 1 first waits\n[0] TIME 0 0.230 1 first walks\n[0] MEMORY 0 0.025 first walks\n[0] TIME 0 0.022 1 gas\n[0] MEMORY 0 0.026 gas\n[0] TIME 0 0.014 1 gas mesh\n[0] MEMORY 0 0.026 gas mesh\n[0] TIME 0 0.001 1 gas slips\n[0] TIME 0 0.384 2 gravity\n[0] MEMORY 0 0.027 gravity\n[0] TIME 0 0.059 2 gravity energy\n[0] MEMORY 0 0.028 gravity energy\n[0] TIME 0 0.010 2 gravity mesh\n[0] TIME 0 0.000 2 gravity messages\n[0] TIME 0 0.037 5 mesh cells\n[0] TIME 0 0.001 1 mesh copies\n[0] TIME 0 0.004 2 mesh deposit\n[0] TIME 0 0.000 3 mesh faces\n[0] TIME 0 0.002 2 mesh fields\n[0] TIME 0 0.003 2 mesh gather\n[0] TIME 0 0.002 5 mesh import\n[0] TIME 0 0.003 22 mesh messages\n[0] TIME 0 0.001 8 mesh search\n[0] TIME 0 0.038 5 mesh wait\n[0] MEMORY 0 0.026 mesh wait\n[0] TIME 0 0.002 2 tree build\n[0] TIME 0 0.002 3 tree import\n[0] TIME 0 0.000 3 tree moments\n[0] TIME 0 0.002 2 tree order\n[0] TIME 0 0.000 1 tree wait\n[0] TIME 0 0.137 1 tree walk\n[0] MEMORY 0 0.027 tree walk\n[0] TIME 0 0.001 2 volume sums\nexit 0\n7bac031688b69412e253f16793432c5a1454fbdf1100126221ed79f3a913e091 a-0.0156.bin\n701e5d528d92e60904a313bf28c1f8d5dc4099b0f843950367b1a3128ea0b0c8 a-0.0156.bin.ids\n1a126e574247ae8ede0a5181515cf62f04379389f1d5d6080f495f337daef3f7 a-0.0157.bin\n4d5963b912822a0fd26a4d6622d0fe70d49cf2f322beb8511ded2be18397c2c6 a-0.0157.bin.ids\n98b2d97c5533d42457bfb743c04f66b8059e2bfe42c5921bb54c518d5af5b37b history.tsv\n9789d73e5627dc9563a0d64a867d5450132c79ad1db50e5b89766f3ee55ec6c2 motion.txt\n1a126e574247ae8ede0a5181515cf62f04379389f1d5d6080f495f337daef3f7 restart.bin\n4d5963b912822a0fd26a4d6622d0fe70d49cf2f322beb8511ded2be18397c2c6 restart.bin.ids\nverified 64\n",
+      "receipt_sha256": "5a898b8aaef4e55da9567046c57b38c2c08f366da78aeec1838c3626d6dff3f3",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ],
+      "start": "Wed Dec 30 12:40:46 AM UTC 2026",
+      "threads": 1
+    },
+    "wide-base": {
+      "args": [
+        "timeout",
+        "600",
+        "python3",
+        "-B",
+        "case.py",
+        "3",
+        "64",
+        "gas",
+        "unused",
+        "8",
+        "0.0157",
+        "0.08",
+        "."
+      ],
+      "binary": "direct/cosmic-box-mpi",
+      "command_sha256": "c7e088be6c1eacdcb46e3ad6e56ab1b5627faf6ae3a81ce1692f1c0c5e1ebed9",
+      "cpu": 6,
+      "end": "Wed Dec 30 12:40:21 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "a-0.0156.bin": "7bac031688b69412e253f16793432c5a1454fbdf1100126221ed79f3a913e091",
+        "case.py": "f01c2f162eb3161a69744bba291dd0a15646cc1a091e17904fc2536c1eefcd8a",
+        "motion.txt": "18fd2813d801c3ecc16decbec3ab96fcd2cfab060d17a4641a727ee3e982ad23",
+        "mpi.tar": "8a311d773305e02e310380531e8c11b4a420df5952b31dca7cfad22ee4933095",
+        "restart.bin": "85ec590d66f0ca05306d7cd3eb138fd7d0d18925883c105ec4f152e92cc183d2",
+        "solver": "b4736e485fbe7eeb1b632c89c7ac90fe099313fcc4dee31a14a09df4d55736cb"
+      },
+      "memory": "4Gi",
+      "name": "om26-c2b30widebasea-id.1",
+      "output_sha256": "ccbfd5e9af971365bf8a5db7147b855c9537bdca68f145f699f0fa52cd9ab111",
+      "outputs": {
+        "a-0.0157.bin": "c103875cdeac680f5dee41438233621da042acf163a36a75a740f8590ff8d161",
+        "restart.bin": "c103875cdeac680f5dee41438233621da042acf163a36a75a740f8590ff8d161"
+      },
+      "progress": "[0] COMPLETE a = 0.0157 in 64 steps, 0.24 s for each of the last 1\n[1] COMPLETE a = 0.0157 in 64 steps, 0.25 s for each of the last 1\n[1] TIME 1 0.003 22 copies\n[1] TIME 1 0.002 1 first waits\n[1] TIME 1 0.231 1 first walks\n[1] MEMORY 1 0.025 first walks\n[1] TIME 1 0.022 1 gas\n[1] MEMORY 1 0.026 gas\n[1] TIME 1 0.014 1 gas mesh\n[1] MEMORY 1 0.026 gas mesh\n[1] TIME 1 0.001 1 gas slips\n[1] TIME 1 0.388 2 gravity\n[1] MEMORY 1 0.027 gravity\n[1] TIME 1 0.060 2 gravity energy\n[1] MEMORY 1 0.027 gravity energy\n[1] TIME 1 0.010 2 gravity mesh\n[1] TIME 1 0.000 2 gravity messages\n[1] TIME 1 0.037 5 mesh cells\n[1] MEMORY 1 0.026 mesh cells\n[1] TIME 1 0.002 1 mesh copies\n[1] TIME 1 0.004 2 mesh deposit\n[1] TIME 1 0.000 3 mesh faces\n[1] TIME 1 0.003 2 mesh fields\n[1] TIME 1 0.003 2 mesh gather\n[1] TIME 1 0.002 5 mesh import\n[1] TIME 1 0.004 22 mesh messages\n[1] TIME 1 0.001 8 mesh search\n[1] TIME 1 0.036 5 mesh wait\n[1] TIME 1 0.002 2 tree build\n[1] TIME 1 0.002 3 tree import\n[2] COMPLETE a = 0.0157 in 64 steps, 0.25 s for each of the last 1\n[2] TIME 2 0.001 22 copies\n[2] TIME 2 0.000 1 first waits\n[2] TIME 2 0.232 1 first walks\n[2] MEMORY 2 0.023 first walks\n[2] TIME 2 0.022 1 gas\n[2] MEMORY 2 0.026 gas\n[2] TIME 2 0.014 1 gas mesh\n[2] MEMORY 2 0.026 gas mesh\n[2] TIME 2 0.000 1 gas slips\n[2] TIME 2 0.388 2 gravity\n[2] MEMORY 2 0.026 gravity\n[2] TIME 2 0.060 2 gravity energy\n[2] MEMORY 2 0.027 gravity energy\n[2] TIME 2 0.010 2 gravity mesh\n[2] TIME 2 0.000 2 gravity messages\n[1] TIME 1 0.000 3 tree moments\n[1] TIME 1 0.002 2 tree order\n[1] TIME 1 0.002 1 tree wait\n[1] TIME 1 0.138 1 tree walk\n[1] MEMORY 1 0.027 tree walk\n[1] TIME 1 0.001 2 volume sums\n[2] TIME 2 0.073 5 mesh cells\n[2] MEMORY 2 0.025 mesh cells\n[2] TIME 2 0.001 1 mesh copies\n[2] TIME 2 0.004 2 mesh deposit\n[2] TIME 2 0.000 3 mesh faces\n[2] TIME 2 0.003 2 mesh fields\n[2] TIME 2 0.003 2 mesh gather\n[2] TIME 2 0.002 5 mesh import\n[2] TIME 2 0.004 22 mesh messages\n[2] TIME 2 0.001 8 mesh search\n[2] TIME 2 0.000 5 mesh wait\n[2] TIME 2 0.002 2 tree build\n[2] TIME 2 0.002 3 tree import\n[2] TIME 2 0.000 3 tree moments\n[2] TIME 2 0.001 2 tree order\n[2] TIME 2 0.001 1 tree wait\n[2] TIME 2 0.138 1 tree walk\n[2] MEMORY 2 0.026 tree walk\n[2] TIME 2 0.000 2 volume sums\n[0] TIME 0 0.004 22 copies\n[0] TIME 0 0.001 1 first waits\n[0] TIME 0 0.232 1 first walks\n[0] MEMORY 0 0.023 first walks\n[0] TIME 0 0.022 1 gas\n[0] MEMORY 0 0.024 gas\n[0] TIME 0 0.014 1 gas mesh\n[0] MEMORY 0 0.023 gas mesh\n[0] TIME 0 0.001 1 gas slips\n[0] TIME 0 0.388 2 gravity\n[0] MEMORY 0 0.024 gravity\n[0] TIME 0 0.060 2 gravity energy\n[0] MEMORY 0 0.025 gravity energy\n[0] TIME 0 0.010 2 gravity mesh\n[0] TIME 0 0.000 2 gravity messages\n[0] TIME 0 0.040 5 mesh cells\n[0] MEMORY 0 0.023 mesh cells\n[0] TIME 0 0.002 1 mesh copies\n[0] TIME 0 0.004 2 mesh deposit\n[0] TIME 0 0.000 3 mesh faces\n[0] TIME 0 0.003 2 mesh fields\n[0] TIME 0 0.003 2 mesh gather\n[0] TIME 0 0.002 5 mesh import\n[0] TIME 0 0.004 22 mesh messages\n[0] TIME 0 0.001 8 mesh search\n[0] TIME 0 0.034 5 mesh wait\n[0] TIME 0 0.002 2 tree build\n[0] TIME 0 0.002 3 tree import\n[0] TIME 0 0.000 3 tree moments\n[0] TIME 0 0.002 2 tree order\n[0] TIME 0 0.000 1 tree wait\n[0] TIME 0 0.139 1 tree walk\n[0] MEMORY 0 0.024 tree walk\n[0] TIME 0 0.001 2 volume sums\nexit 0\n7bac031688b69412e253f16793432c5a1454fbdf1100126221ed79f3a913e091 a-0.0156.bin\nc103875cdeac680f5dee41438233621da042acf163a36a75a740f8590ff8d161 a-0.0157.bin\n99103d67af858fa4c069e8f8f03abd02a0a445e460acbac2152b0853344158d1 history.tsv\n18fd2813d801c3ecc16decbec3ab96fcd2cfab060d17a4641a727ee3e982ad23 motion.txt\nc103875cdeac680f5dee41438233621da042acf163a36a75a740f8590ff8d161 restart.bin\nverified 64\n",
+      "receipt_sha256": "0438b6e7d725fca91c2a4c63be833c1334338de6637321e351e3afc5cee478fe",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ],
+      "start": "Wed Dec 30 12:40:19 AM UTC 2026",
+      "threads": 1
+    },
+    "wide-collapse": {
+      "args": [
+        "timeout",
+        "600",
+        "python3",
+        "-B",
+        "case.py",
+        "3",
+        "64",
+        "gas-collapsing",
+        "unused",
+        "8",
+        "0.0157",
+        "0.08",
+        ".",
+        "--dark-ids"
+      ],
+      "binary": "both/cosmic-box-mpi",
+      "command_sha256": "bdf1b8d929cbea47eda5b7fe1a71395e4870589a45beb3fabed842b7617135bf",
+      "cpu": 6,
+      "end": "Wed Dec 30 12:40:27 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "a-0.0156.bin": "7bac031688b69412e253f16793432c5a1454fbdf1100126221ed79f3a913e091",
+        "a-0.0156.bin.ids": "701e5d528d92e60904a313bf28c1f8d5dc4099b0f843950367b1a3128ea0b0c8",
+        "case.py": "f01c2f162eb3161a69744bba291dd0a15646cc1a091e17904fc2536c1eefcd8a",
+        "motion.txt": "18fd2813d801c3ecc16decbec3ab96fcd2cfab060d17a4641a727ee3e982ad23",
+        "mpi.tar": "8a311d773305e02e310380531e8c11b4a420df5952b31dca7cfad22ee4933095",
+        "restart.bin": "85ec590d66f0ca05306d7cd3eb138fd7d0d18925883c105ec4f152e92cc183d2",
+        "restart.bin.ids": "945c389bd55ba8bcda084b4dd72ce5fb876866163002e3d84230d707ce3f69e2",
+        "solver": "b70e55a642a62081403ff39a0d7bdd7250b811fdfa694005e001c8d7b310ea91"
+      },
+      "memory": "4Gi",
+      "name": "om26-c2b30widecollapsea-id.1",
+      "output_sha256": "52b66cfa38110766f5d5a9be3a3e8759e02a70c144fcb3bc3f245d06a69b1597",
+      "outputs": {
+        "a-0.0157.bin": "c103875cdeac680f5dee41438233621da042acf163a36a75a740f8590ff8d161",
+        "a-0.0157.bin.ids": "d9d9447790dbf2c206191ad8e7fdc0746f490c5c2a29bd10a2800e3e2ca1e18e",
+        "restart.bin": "c103875cdeac680f5dee41438233621da042acf163a36a75a740f8590ff8d161",
+        "restart.bin.ids": "d9d9447790dbf2c206191ad8e7fdc0746f490c5c2a29bd10a2800e3e2ca1e18e"
+      },
+      "progress": "[0] COMPLETE a = 0.0157 in 64 steps, 0.24 s for each of the last 1\n[1] COMPLETE a = 0.0157 in 64 steps, 0.32 s for each of the last 1\n[1] TIME 1 0.004 22 copies\n[1] TIME 1 0.007 1 first waits\n[1] TIME 1 0.232 1 first walks\n[2] COMPLETE a = 0.0157 in 64 steps, 0.32 s for each of the last 1\n[2] TIME 2 0.001 22 copies\n[2] TIME 2 0.004 1 first waits\n[2] TIME 2 0.235 1 first walks\n[2] MEMORY 2 0.024 first walks\n[1] MEMORY 1 0.023 first walks\n[1] TIME 1 0.022 1 gas\n[1] MEMORY 1 0.024 gas\n[1] TIME 1 0.014 1 gas mesh\n[1] MEMORY 1 0.024 gas mesh\n[1] TIME 1 0.001 1 gas slips\n[1] TIME 1 0.392 2 gravity\n[1] MEMORY 1 0.024 gravity\n[1] TIME 1 0.058 2 gravity energy\n[1] MEMORY 1 0.025 gravity energy\n[1] TIME 1 0.010 2 gravity mesh\n[1] TIME 1 0.000 2 gravity messages\n[1] TIME 1 0.037 5 mesh cells\n[1] TIME 1 0.001 1 mesh copies\n[1] TIME 1 0.004 2 mesh deposit\n[1] TIME 1 0.000 3 mesh faces\n[1] TIME 1 0.002 2 mesh fields\n[2] TIME 2 0.022 1 gas\n[2] MEMORY 2 0.026 gas\n[2] TIME 2 0.015 1 gas mesh\n[2] MEMORY 2 0.027 gas mesh\n[2] TIME 2 0.000 1 gas slips\n[2] TIME 2 0.392 2 gravity\n[2] MEMORY 2 0.026 gravity\n[2] TIME 2 0.058 2 gravity energy\n[2] MEMORY 2 0.026 gravity energy\n[2] TIME 2 0.010 2 gravity mesh\n[2] TIME 2 0.000 2 gravity messages\n[2] TIME 2 0.074 5 mesh cells\n[2] MEMORY 2 0.026 mesh cells\n[2] TIME 2 0.001 1 mesh copies\n[2] TIME 2 0.004 2 mesh deposit\n[1] TIME 1 0.003 2 mesh gather\n[1] TIME 1 0.002 5 mesh import\n[1] TIME 1 0.003 22 mesh messages\n[1] TIME 1 0.001 8 mesh search\n[1] TIME 1 0.038 5 mesh wait\n[1] TIME 1 0.002 2 tree build\n[1] TIME 1 0.002 3 tree import\n[1] TIME 1 0.000 3 tree moments\n[1] TIME 1 0.002 2 tree order\n[2] TIME 2 0.000 3 mesh faces\n[2] TIME 2 0.002 2 mesh fields\n[2] TIME 2 0.003 2 mesh gather\n[2] TIME 2 0.001 5 mesh import\n[2] TIME 2 0.003 22 mesh messages\n[2] TIME 2 0.002 8 mesh search\n[2] TIME 2 0.000 5 mesh wait\n[2] TIME 2 0.002 2 tree build\n[2] TIME 2 0.002 3 tree import\n[2] TIME 2 0.000 3 tree moments\n[2] TIME 2 0.001 2 tree order\n[2] TIME 2 0.003 1 tree wait\n[1] TIME 1 0.000 1 tree wait\n[1] TIME 1 0.137 1 tree walk\n[1] MEMORY 1 0.024 tree walk\n[1] TIME 1 0.001 2 volume sums\n[2] TIME 2 0.134 1 tree walk\n[2] MEMORY 2 0.026 tree walk\n[2] TIME 2 0.000 2 volume sums\n[0] TIME 0 0.004 22 copies\n[0] TIME 0 0.007 1 first waits\n[0] TIME 0 0.233 1 first walks\n[0] MEMORY 0 0.025 first walks\n[0] TIME 0 0.022 1 gas\n[0] MEMORY 0 0.026 gas\n[0] TIME 0 0.015 1 gas mesh\n[0] MEMORY 0 0.026 gas mesh\n[0] TIME 0 0.001 1 gas slips\n[0] TIME 0 0.392 2 gravity\n[0] MEMORY 0 0.027 gravity\n[0] TIME 0 0.058 2 gravity energy\n[0] MEMORY 0 0.027 gravity energy\n[0] TIME 0 0.010 2 gravity mesh\n[0] TIME 0 0.000 2 gravity messages\n[0] TIME 0 0.039 5 mesh cells\n[0] MEMORY 0 0.026 mesh cells\n[0] TIME 0 0.001 1 mesh copies\n[0] TIME 0 0.004 2 mesh deposit\n[0] TIME 0 0.000 3 mesh faces\n[0] TIME 0 0.002 2 mesh fields\n[0] TIME 0 0.003 2 mesh gather\n[0] TIME 0 0.002 5 mesh import\n[0] TIME 0 0.003 22 mesh messages\n[0] TIME 0 0.001 8 mesh search\n[0] TIME 0 0.036 5 mesh wait\n[0] TIME 0 0.002 2 tree build\n[0] TIME 0 0.002 3 tree import\n[0] TIME 0 0.000 3 tree moments\n[0] TIME 0 0.002 2 tree order\n[0] TIME 0 0.000 1 tree wait\n[0] TIME 0 0.137 1 tree walk\n[0] MEMORY 0 0.027 tree walk\n[0] TIME 0 0.001 2 volume sums\nexit 0\n7bac031688b69412e253f16793432c5a1454fbdf1100126221ed79f3a913e091 a-0.0156.bin\n701e5d528d92e60904a313bf28c1f8d5dc4099b0f843950367b1a3128ea0b0c8 a-0.0156.bin.ids\nc103875cdeac680f5dee41438233621da042acf163a36a75a740f8590ff8d161 a-0.0157.bin\nd9d9447790dbf2c206191ad8e7fdc0746f490c5c2a29bd10a2800e3e2ca1e18e a-0.0157.bin.ids\n99103d67af858fa4c069e8f8f03abd02a0a445e460acbac2152b0853344158d1 history.tsv\n18fd2813d801c3ecc16decbec3ab96fcd2cfab060d17a4641a727ee3e982ad23 motion.txt\nc103875cdeac680f5dee41438233621da042acf163a36a75a740f8590ff8d161 restart.bin\nd9d9447790dbf2c206191ad8e7fdc0746f490c5c2a29bd10a2800e3e2ca1e18e restart.bin.ids\nverified 64\n",
+      "receipt_sha256": "4ff7610ccf9067e6b96d4986dc34510b0123a94a47bb1420224078d8892ea7c4",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ],
+      "start": "Wed Dec 30 12:40:26 AM UTC 2026",
+      "threads": 1
+    },
+    "wide-make": {
+      "args": [
+        "timeout",
+        "600",
+        "python3",
+        "-B",
+        "wide.py"
+      ],
+      "command_sha256": "292bdd3032db25804fbbaf290ad3bd03dff94d905ceb47de90baa5f3774cd9bd",
+      "cpu": 1,
+      "end": "Wed Dec 30 12:39:12 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "a-0.0156.bin": "775d480260b4ac18e07ec7739eb834a7e49cc332cd04d85cc7c838f88a04f15d",
+        "a-0.0156.bin.ids": "7c3ee353048cc588eb6e846e6f26691a5ca0e8853eb2ad96de9ece53935f41bb",
+        "restart.bin": "7645a61a8458eb3cbfdbdaf7c51e9cd3e84ffe0652c332ac701c18032de02aea",
+        "restart.bin.ids": "c625185cade4998e88ba40dbb088cb710eb2173105237f1572b200c5f1285913",
+        "wide.py": "f70ff7f5483ab4f6ed50302b865ae449b04f08203906a6a90239a8a2b656c3ca"
+      },
+      "memory": "2Gi",
+      "name": "om26-c2b30widemakea-id.1",
+      "output_sha256": "1d5dece46ef18b2de262d3ba9fef706a5739f46352f4e113f1d2ee23032c5116",
+      "outputs": {
+        "wide-a-0.0156.bin": "7bac031688b69412e253f16793432c5a1454fbdf1100126221ed79f3a913e091",
+        "wide-a-0.0156.bin.ids": "701e5d528d92e60904a313bf28c1f8d5dc4099b0f843950367b1a3128ea0b0c8",
+        "wide-restart.bin": "85ec590d66f0ca05306d7cd3eb138fd7d0d18925883c105ec4f152e92cc183d2",
+        "wide-restart.bin.ids": "945c389bd55ba8bcda084b4dd72ce5fb876866163002e3d84230d707ce3f69e2"
+      },
+      "progress": "7bac031688b69412e253f16793432c5a1454fbdf1100126221ed79f3a913e091 wide-a-0.0156.bin\n701e5d528d92e60904a313bf28c1f8d5dc4099b0f843950367b1a3128ea0b0c8 wide-a-0.0156.bin.ids\n85ec590d66f0ca05306d7cd3eb138fd7d0d18925883c105ec4f152e92cc183d2 wide-restart.bin\n945c389bd55ba8bcda084b4dd72ce5fb876866163002e3d84230d707ce3f69e2 wide-restart.bin.ids\n",
+      "receipt_sha256": "21e073fec2e74afa536d8a1a644708b7d4d46610c086498a89014d3024699133",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "start": "Wed Dec 30 12:39:12 AM UTC 2026",
+      "threads": 1
+    },
+    "wide-plain": {
+      "args": [
+        "timeout",
+        "600",
+        "python3",
+        "-B",
+        "case.py",
+        "3",
+        "64",
+        "gas",
+        "unused",
+        "8",
+        "0.0157",
+        "0.08",
+        "."
+      ],
+      "binary": "plain/cosmic-box-mpi",
+      "command_sha256": "bbd95651c8218e417788bc21bfac81e1898682eca8929f7965561e794cbcace5",
+      "cpu": 6,
+      "end": "Wed Dec 30 12:40:25 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "a-0.0156.bin": "7bac031688b69412e253f16793432c5a1454fbdf1100126221ed79f3a913e091",
+        "case.py": "f01c2f162eb3161a69744bba291dd0a15646cc1a091e17904fc2536c1eefcd8a",
+        "motion.txt": "9789d73e5627dc9563a0d64a867d5450132c79ad1db50e5b89766f3ee55ec6c2",
+        "mpi.tar": "8a311d773305e02e310380531e8c11b4a420df5952b31dca7cfad22ee4933095",
+        "restart.bin": "85ec590d66f0ca05306d7cd3eb138fd7d0d18925883c105ec4f152e92cc183d2",
+        "solver": "6216e1501ea1af1909232ba196b01f3a689f3d2eec2143dd0b36728118f4f1c2"
+      },
+      "memory": "4Gi",
+      "name": "om26-c2b30wideplaina-id.1",
+      "output_sha256": "1d80e9754bbe3ce527614246a60d1f931034cf4d4fc2e18793f7b50046018c2f",
+      "outputs": {
+        "a-0.0157.bin": "1a126e574247ae8ede0a5181515cf62f04379389f1d5d6080f495f337daef3f7",
+        "restart.bin": "1a126e574247ae8ede0a5181515cf62f04379389f1d5d6080f495f337daef3f7"
+      },
+      "progress": "[0] COMPLETE a = 0.0157 in 64 steps, 0.25 s for each of the last 1\n[1] COMPLETE a = 0.0157 in 64 steps, 0.28 s for each of the last 1\n[2] COMPLETE a = 0.0157 in 64 steps, 0.28 s for each of the last 1\n[1] TIME 1 0.004 22 copies\n[1] TIME 1 0.000 1 first waits\n[1] TIME 1 0.233 1 first walks\n[1] MEMORY 1 0.023 first walks\n[1] TIME 1 0.025 1 gas\n[1] MEMORY 1 0.024 gas\n[1] TIME 1 0.017 1 gas mesh\n[1] MEMORY 1 0.024 gas mesh\n[1] TIME 1 0.001 1 gas slips\n[1] TIME 1 0.385 2 gravity\n[1] MEMORY 1 0.024 gravity\n[1] TIME 1 0.058 2 gravity energy\n[1] MEMORY 1 0.025 gravity energy\n[1] TIME 1 0.010 2 gravity mesh\n[1] TIME 1 0.000 2 gravity messages\n[1] TIME 1 0.043 5 mesh cells\n[1] MEMORY 1 0.023 mesh cells\n[1] TIME 1 0.002 1 mesh copies\n[1] TIME 1 0.004 2 mesh deposit\n[1] TIME 1 0.000 3 mesh faces\n[1] TIME 1 0.002 2 mesh fields\n[1] TIME 1 0.003 2 mesh gather\n[1] TIME 1 0.002 5 mesh import\n[1] TIME 1 0.003 22 mesh messages\n[1] TIME 1 0.001 8 mesh search\n[1] TIME 1 0.044 5 mesh wait\n[1] MEMORY 1 0.023 mesh wait\n[1] TIME 1 0.002 2 tree build\n[1] TIME 1 0.001 3 tree import\n[1] TIME 1 0.000 3 tree moments\n[1] TIME 1 0.002 2 tree order\n[1] TIME 1 0.003 1 tree wait\n[1] TIME 1 0.135 1 tree walk\n[1] MEMORY 1 0.024 tree walk\n[1] TIME 1 0.001 2 volume sums\n[2] TIME 2 0.000 22 copies\n[2] TIME 2 0.003 1 first waits\n[2] TIME 2 0.230 1 first walks\n[2] MEMORY 2 0.023 first walks\n[2] TIME 2 0.025 1 gas\n[2] MEMORY 2 0.027 gas\n[2] TIME 2 0.017 1 gas mesh\n[2] MEMORY 2 0.026 gas mesh\n[2] TIME 2 0.000 1 gas slips\n[2] TIME 2 0.385 2 gravity\n[2] MEMORY 2 0.027 gravity\n[2] TIME 2 0.058 2 gravity energy\n[2] MEMORY 2 0.026 gravity energy\n[2] TIME 2 0.010 2 gravity mesh\n[2] TIME 2 0.000 2 gravity messages\n[2] TIME 2 0.087 5 mesh cells\n[2] MEMORY 2 0.028 mesh cells\n[2] TIME 2 0.001 1 mesh copies\n[2] TIME 2 0.004 2 mesh deposit\n[2] TIME 2 0.000 3 mesh faces\n[2] TIME 2 0.002 2 mesh fields\n[2] TIME 2 0.003 2 mesh gather\n[2] TIME 2 0.001 5 mesh import\n[2] TIME 2 0.003 22 mesh messages\n[2] TIME 2 0.001 8 mesh search\n[2] TIME 2 0.000 5 mesh wait\n[2] TIME 2 0.002 2 tree build\n[2] TIME 2 0.001 3 tree import\n[2] TIME 2 0.000 3 tree moments\n[2] TIME 2 0.001 2 tree order\n[2] TIME 2 0.000 1 tree wait\n[2] TIME 2 0.138 1 tree walk\n[2] MEMORY 2 0.027 tree walk\n[2] TIME 2 0.000 2 volume sums\n[0] TIME 0 0.004 22 copies\n[0] TIME 0 0.003 1 first waits\n[0] TIME 0 0.230 1 first walks\n[0] MEMORY 0 0.025 first walks\n[0] TIME 0 0.025 1 gas\n[0] MEMORY 0 0.025 gas\n[0] TIME 0 0.017 1 gas mesh\n[0] MEMORY 0 0.026 gas mesh\n[0] TIME 0 0.001 1 gas slips\n[0] TIME 0 0.385 2 gravity\n[0] MEMORY 0 0.026 gravity\n[0] TIME 0 0.058 2 gravity energy\n[0] MEMORY 0 0.027 gravity energy\n[0] TIME 0 0.010 2 gravity mesh\n[0] TIME 0 0.000 2 gravity messages\n[0] TIME 0 0.044 5 mesh cells\n[0] MEMORY 0 0.025 mesh cells\n[0] TIME 0 0.002 1 mesh copies\n[0] TIME 0 0.004 2 mesh deposit\n[0] TIME 0 0.000 3 mesh faces\n[0] TIME 0 0.002 2 mesh fields\n[0] TIME 0 0.003 2 mesh gather\n[0] TIME 0 0.002 5 mesh import\n[0] TIME 0 0.003 22 mesh messages\n[0] TIME 0 0.001 8 mesh search\n[0] TIME 0 0.043 5 mesh wait\n[0] MEMORY 0 0.025 mesh wait\n[0] TIME 0 0.002 2 tree build\n[0] TIME 0 0.001 3 tree import\n[0] TIME 0 0.000 3 tree moments\n[0] TIME 0 0.002 2 tree order\n[0] TIME 0 0.000 1 tree wait\n[0] TIME 0 0.138 1 tree walk\n[0] MEMORY 0 0.026 tree walk\n[0] TIME 0 0.001 2 volume sums\nexit 0\n7bac031688b69412e253f16793432c5a1454fbdf1100126221ed79f3a913e091 a-0.0156.bin\n1a126e574247ae8ede0a5181515cf62f04379389f1d5d6080f495f337daef3f7 a-0.0157.bin\n98b2d97c5533d42457bfb743c04f66b8059e2bfe42c5921bb54c518d5af5b37b history.tsv\n9789d73e5627dc9563a0d64a867d5450132c79ad1db50e5b89766f3ee55ec6c2 motion.txt\n1a126e574247ae8ede0a5181515cf62f04379389f1d5d6080f495f337daef3f7 restart.bin\nverified 64\n",
+      "receipt_sha256": "a2590f147043a28ad9f2f2b173ed43c862a9c356a7965d14a29043bebb7986bf",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ],
+      "start": "Wed Dec 30 12:40:24 AM UTC 2026",
+      "threads": 1
+    },
+    "world": {
+      "args": [
+        "timeout",
+        "600",
+        "python3",
+        "-B",
+        "case.py",
+        "3",
+        "world"
+      ],
+      "binary": "world",
+      "command_sha256": "7bd63389ee37404a156e737384e8918892bc5071faba0e622db578f4378f87c5",
+      "cpu": 6,
+      "end": "Wed Dec 30 12:31:45 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "case.py": "f01c2f162eb3161a69744bba291dd0a15646cc1a091e17904fc2536c1eefcd8a",
+        "mpi.tar": "8a311d773305e02e310380531e8c11b4a420df5952b31dca7cfad22ee4933095",
+        "solver": "b1b77cc316b29e0783450fe67f11a9720d705d4274d1449f81eec039100c77a1"
+      },
+      "memory": "4Gi",
+      "name": "om26-c2b30mpworlda-id.1",
+      "output_sha256": "95dc59bc4fa18eac956926a186f05d2b9846c30223c504c85b9d8848a5cdc80f",
+      "outputs": {},
+      "progress": "[0] world=3 rank=0 pid=31 sum=7 support=1\n[1] world=3 rank=1 pid=32 sum=7 support=1\n[2] world=3 rank=2 pid=33 sum=7 support=1\nexit 0\nverified world\n",
+      "receipt_sha256": "f8b224e02d74a734a51a33e0fe8d701c80213a143591720d6e8ffc1bfbb9a77f",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ],
+      "start": "Wed Dec 30 12:31:44 AM UTC 2026",
+      "threads": 1
+    },
+    "wrong": {
+      "args": [
+        "timeout",
+        "600",
+        "python3",
+        "-B",
+        "case.py",
+        "3",
+        "this run began with gas-collapsing",
+        "gas",
+        "unused",
+        "8",
+        "0.015625",
+        "0.08",
+        ".",
+        "--dark-ids"
+      ],
+      "binary": "both/cosmic-box-mpi",
+      "command_sha256": "5a2183516f3a12f44e03f12d621f782077633892563a6c8d1e928cd2422b5e01",
+      "cpu": 6,
+      "end": "Wed Dec 30 12:36:20 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "a-0.0156.bin": "775d480260b4ac18e07ec7739eb834a7e49cc332cd04d85cc7c838f88a04f15d",
+        "a-0.0156.bin.ids": "7c3ee353048cc588eb6e846e6f26691a5ca0e8853eb2ad96de9ece53935f41bb",
+        "case.py": "f01c2f162eb3161a69744bba291dd0a15646cc1a091e17904fc2536c1eefcd8a",
+        "motion.txt": "18fd2813d801c3ecc16decbec3ab96fcd2cfab060d17a4641a727ee3e982ad23",
+        "mpi.tar": "8a311d773305e02e310380531e8c11b4a420df5952b31dca7cfad22ee4933095",
+        "restart.bin": "7645a61a8458eb3cbfdbdaf7c51e9cd3e84ffe0652c332ac701c18032de02aea",
+        "restart.bin.ids": "c625185cade4998e88ba40dbb088cb710eb2173105237f1572b200c5f1285913",
+        "solver": "b70e55a642a62081403ff39a0d7bdd7250b811fdfa694005e001c8d7b310ea91"
+      },
+      "memory": "4Gi",
+      "name": "om26-c2b30mpwronga-id.1",
+      "output_sha256": "9f1899b9092822735290262046faf93bd8af37045293bea7a91a7665e92b5b8d",
+      "outputs": {},
+      "progress": "[0] rank 0: this run began with gas-collapsing, not with gas-angled\n[0] Abort(1) on node 0 (rank 0 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 1) - process 0\n[1] rank 1: this run began with gas-collapsing, not with gas-angled\n[1] Abort(1) on node 1 (rank 1 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 1) - process 1\n[2] rank 2: this run began with gas-collapsing, not with gas-angled\n[2] Abort(1) on node 2 (rank 2 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 1) - process 2\nexit 1\n775d480260b4ac18e07ec7739eb834a7e49cc332cd04d85cc7c838f88a04f15d a-0.0156.bin\n7c3ee353048cc588eb6e846e6f26691a5ca0e8853eb2ad96de9ece53935f41bb a-0.0156.bin.ids\n18fd2813d801c3ecc16decbec3ab96fcd2cfab060d17a4641a727ee3e982ad23 motion.txt\n7645a61a8458eb3cbfdbdaf7c51e9cd3e84ffe0652c332ac701c18032de02aea restart.bin\nc625185cade4998e88ba40dbb088cb710eb2173105237f1572b200c5f1285913 restart.bin.ids\nverified this run began with gas-collapsing\n",
+      "receipt_sha256": "868af6fc098bb260a882f87c4a175b51142f37582346f029c50ff373f75ff20b",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ],
+      "start": "Wed Dec 30 12:36:20 AM UTC 2026",
+      "threads": 1
+    }
+  },
+  "mpich": {
+    "case.py": "f01c2f162eb3161a69744bba291dd0a15646cc1a091e17904fc2536c1eefcd8a",
+    "mpi.tar": "8a311d773305e02e310380531e8c11b4a420df5952b31dca7cfad22ee4933095",
+    "mpich-5.0.3-py3-none-manylinux_2_28_x86_64.whl": "6d92a4fc3783b23b661edb0237da274bf7818287c81cde6a24184113d6278b1c",
+    "world": "b1b77cc316b29e0783450fe67f11a9720d705d4274d1449f81eec039100c77a1",
+    "world.c": "aa2f1bb3aa940d6516d6c53614b698bc70633904e1154a09cc1b8fda21d31dc0"
+  },
+  "reader": {
+    "angle1": {
+      "a": 0.0158,
+      "changed_rows": 4094,
+      "dark_in_id_order_sha256": "491d216de7d6895d49f2c631d9cfef681b98ac2620eb13ad521115fcaeaa9a15",
+      "ids_sha256": "2ee36d123948d97f23ed2633353ea488cbf6cc547341d20ee25a5ce3e2812cdc",
+      "n": 4096,
+      "native_sha256": "4b12ef272ce0d3a6fdffcbbb9d0a9459eecb9330d83bbf5dd864310f75831003",
+      "origin_sha256": "775d480260b4ac18e07ec7739eb834a7e49cc332cd04d85cc7c838f88a04f15d",
+      "steps": 65
+    },
+    "angle2": {
+      "a": 0.0158,
+      "changed_rows": 4094,
+      "dark_in_id_order_sha256": "491d216de7d6895d49f2c631d9cfef681b98ac2620eb13ad521115fcaeaa9a15",
+      "ids_sha256": "2ee36d123948d97f23ed2633353ea488cbf6cc547341d20ee25a5ce3e2812cdc",
+      "n": 4096,
+      "native_sha256": "4b12ef272ce0d3a6fdffcbbb9d0a9459eecb9330d83bbf5dd864310f75831003",
+      "origin_sha256": "775d480260b4ac18e07ec7739eb834a7e49cc332cd04d85cc7c838f88a04f15d",
+      "steps": 65
+    },
+    "angleoff": {
+      "native_sha256": "f1bda5c38e30aa7ae753dbca3273a1e4e3ccae4647db51d057dca5867f89aa5a"
+    },
+    "angleon": {
+      "a": 0.0157,
+      "changed_rows": 4094,
+      "dark_in_id_order_sha256": "4ca0f5d76cca4189cfcb0257a473c070759f534b6735759bfecc5b18ed75e39e",
+      "ids_sha256": "2ee36d123948d97f23ed2633353ea488cbf6cc547341d20ee25a5ce3e2812cdc",
+      "n": 4096,
+      "native_sha256": "f1bda5c38e30aa7ae753dbca3273a1e4e3ccae4647db51d057dca5867f89aa5a",
+      "origin_sha256": "775d480260b4ac18e07ec7739eb834a7e49cc332cd04d85cc7c838f88a04f15d",
+      "steps": 64
+    },
+    "direct1": {
+      "a": 0.0158,
+      "changed_rows": 4094,
+      "dark_in_id_order_sha256": "491d216de7d6895d49f2c631d9cfef681b98ac2620eb13ad521115fcaeaa9a15",
+      "ids_sha256": "2ee36d123948d97f23ed2633353ea488cbf6cc547341d20ee25a5ce3e2812cdc",
+      "n": 4096,
+      "native_sha256": "4b12ef272ce0d3a6fdffcbbb9d0a9459eecb9330d83bbf5dd864310f75831003",
+      "origin_sha256": "775d480260b4ac18e07ec7739eb834a7e49cc332cd04d85cc7c838f88a04f15d",
+      "steps": 65
+    },
+    "direct2": {
+      "a": 0.0158,
+      "changed_rows": 4094,
+      "dark_in_id_order_sha256": "491d216de7d6895d49f2c631d9cfef681b98ac2620eb13ad521115fcaeaa9a15",
+      "ids_sha256": "2ee36d123948d97f23ed2633353ea488cbf6cc547341d20ee25a5ce3e2812cdc",
+      "n": 4096,
+      "native_sha256": "4b12ef272ce0d3a6fdffcbbb9d0a9459eecb9330d83bbf5dd864310f75831003",
+      "origin_sha256": "775d480260b4ac18e07ec7739eb834a7e49cc332cd04d85cc7c838f88a04f15d",
+      "steps": 65
+    },
+    "directoff": {
+      "native_sha256": "f1bda5c38e30aa7ae753dbca3273a1e4e3ccae4647db51d057dca5867f89aa5a"
+    },
+    "directon": {
+      "a": 0.0157,
+      "changed_rows": 4094,
+      "dark_in_id_order_sha256": "4ca0f5d76cca4189cfcb0257a473c070759f534b6735759bfecc5b18ed75e39e",
+      "ids_sha256": "2ee36d123948d97f23ed2633353ea488cbf6cc547341d20ee25a5ce3e2812cdc",
+      "n": 4096,
+      "native_sha256": "f1bda5c38e30aa7ae753dbca3273a1e4e3ccae4647db51d057dca5867f89aa5a",
+      "origin_sha256": "775d480260b4ac18e07ec7739eb834a7e49cc332cd04d85cc7c838f88a04f15d",
+      "steps": 64
+    },
+    "old1": {
+      "a": 0.0158,
+      "changed_rows": 4094,
+      "dark_in_id_order_sha256": "491d216de7d6895d49f2c631d9cfef681b98ac2620eb13ad521115fcaeaa9a15",
+      "ids_sha256": "2ee36d123948d97f23ed2633353ea488cbf6cc547341d20ee25a5ce3e2812cdc",
+      "n": 4096,
+      "native_sha256": "4b12ef272ce0d3a6fdffcbbb9d0a9459eecb9330d83bbf5dd864310f75831003",
+      "origin_sha256": "775d480260b4ac18e07ec7739eb834a7e49cc332cd04d85cc7c838f88a04f15d",
+      "steps": 65
+    },
+    "old2": {
+      "a": 0.0158,
+      "changed_rows": 4094,
+      "dark_in_id_order_sha256": "491d216de7d6895d49f2c631d9cfef681b98ac2620eb13ad521115fcaeaa9a15",
+      "ids_sha256": "2ee36d123948d97f23ed2633353ea488cbf6cc547341d20ee25a5ce3e2812cdc",
+      "n": 4096,
+      "native_sha256": "4b12ef272ce0d3a6fdffcbbb9d0a9459eecb9330d83bbf5dd864310f75831003",
+      "origin_sha256": "775d480260b4ac18e07ec7739eb834a7e49cc332cd04d85cc7c838f88a04f15d",
+      "steps": 65
+    },
+    "oldoff": {
+      "native_sha256": "f1bda5c38e30aa7ae753dbca3273a1e4e3ccae4647db51d057dca5867f89aa5a"
+    },
+    "oldon": {
+      "a": 0.0157,
+      "changed_rows": 4094,
+      "dark_in_id_order_sha256": "4ca0f5d76cca4189cfcb0257a473c070759f534b6735759bfecc5b18ed75e39e",
+      "ids_sha256": "2ee36d123948d97f23ed2633353ea488cbf6cc547341d20ee25a5ce3e2812cdc",
+      "n": 4096,
+      "native_sha256": "f1bda5c38e30aa7ae753dbca3273a1e4e3ccae4647db51d057dca5867f89aa5a",
+      "origin_sha256": "775d480260b4ac18e07ec7739eb834a7e49cc332cd04d85cc7c838f88a04f15d",
+      "steps": 64
+    },
+    "plain": {
+      "native_sha256": "f1bda5c38e30aa7ae753dbca3273a1e4e3ccae4647db51d057dca5867f89aa5a"
+    },
+    "serial": {
+      "a": 0.0157,
+      "changed_rows": 4094,
+      "dark_in_id_order_sha256": "4ca0f5d76cca4189cfcb0257a473c070759f534b6735759bfecc5b18ed75e39e",
+      "ids_sha256": "2ee36d123948d97f23ed2633353ea488cbf6cc547341d20ee25a5ce3e2812cdc",
+      "n": 4096,
+      "native_sha256": "f1bda5c38e30aa7ae753dbca3273a1e4e3ccae4647db51d057dca5867f89aa5a",
+      "origin_sha256": "775d480260b4ac18e07ec7739eb834a7e49cc332cd04d85cc7c838f88a04f15d",
+      "steps": 64
+    },
+    "wide-a-0.0156.bin": {
+      "a": 0.015625,
+      "changed_rows": 0,
+      "dark_in_id_order_sha256": "38805f37944553350f2dcd816637c777c5de2cc9aba03f248041d87ea63c7acb",
+      "ids_sha256": "dd95db285f70499010d05604fbe5a7444917db61987e6e1c78bb32dd75838b7e",
+      "n": 4096,
+      "native_sha256": "7bac031688b69412e253f16793432c5a1454fbdf1100126221ed79f3a913e091",
+      "origin_sha256": "7bac031688b69412e253f16793432c5a1454fbdf1100126221ed79f3a913e091",
+      "steps": 0
+    },
+    "wide-angle": {
+      "a": 0.0157,
+      "changed_rows": 4094,
+      "dark_in_id_order_sha256": "ead195b1bdc35f320850c6bad4626a44718a31fcb1b3514e7e046058d82ea020",
+      "ids_sha256": "2ee36d123948d97f23ed2633353ea488cbf6cc547341d20ee25a5ce3e2812cdc",
+      "n": 4096,
+      "native_sha256": "1a126e574247ae8ede0a5181515cf62f04379389f1d5d6080f495f337daef3f7",
+      "origin_sha256": "7bac031688b69412e253f16793432c5a1454fbdf1100126221ed79f3a913e091",
+      "steps": 64
+    },
+    "wide-collapse": {
+      "a": 0.0157,
+      "changed_rows": 4094,
+      "dark_in_id_order_sha256": "be324986960156e0fa54d9159ca2f3f286aa97d07fc6589c85f921ce1e3abb1e",
+      "ids_sha256": "2ee36d123948d97f23ed2633353ea488cbf6cc547341d20ee25a5ce3e2812cdc",
+      "n": 4096,
+      "native_sha256": "c103875cdeac680f5dee41438233621da042acf163a36a75a740f8590ff8d161",
+      "origin_sha256": "7bac031688b69412e253f16793432c5a1454fbdf1100126221ed79f3a913e091",
+      "steps": 64
+    },
+    "wide-restart.bin": {
+      "a": 0.015625,
+      "changed_rows": 0,
+      "dark_in_id_order_sha256": "38805f37944553350f2dcd816637c777c5de2cc9aba03f248041d87ea63c7acb",
+      "ids_sha256": "dd95db285f70499010d05604fbe5a7444917db61987e6e1c78bb32dd75838b7e",
+      "n": 4096,
+      "native_sha256": "85ec590d66f0ca05306d7cd3eb138fd7d0d18925883c105ec4f152e92cc183d2",
+      "origin_sha256": "7bac031688b69412e253f16793432c5a1454fbdf1100126221ed79f3a913e091",
+      "steps": 63
+    }
+  },
+  "steering": {
+    "angle": {
+      "inward": 4096,
+      "maximum": 4.716341281074676e-05,
+      "mean": 4.716341280858183e-05,
+      "minimum": 4.716341280541769e-05
+    },
+    "collapse": {
+      "inward": 4096,
+      "maximum": 9.432682561794081e-05,
+      "mean": 9.432682561705263e-05,
+      "minimum": 9.43268256143881e-05
+    },
+    "max_x_difference": 4.7163412808970406e-05,
+    "sites_differing": 4096
+  }
+}

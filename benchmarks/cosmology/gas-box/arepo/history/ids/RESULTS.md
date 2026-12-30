@@ -1,5 +1,9 @@
 # Dark IDs survive reordering and restart in a small matched gas box
 
+The [MPI follow-up](mpi/RESULTS.md) verifies real ranks, rank-count
+changes and an exported combination with the steering branch. It also
+fixes the earlier explicit-mode restart incompatibility.
+
 **Use the opt-in path for future unrefined gas outputs on this revision.**
 The registered identity checks passed at 16³. The [historical outputs](../RESULTS.md)
 still have no mapping after sorting. No new halo measurements or ancestry can
