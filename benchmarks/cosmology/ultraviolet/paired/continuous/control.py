@@ -23,10 +23,10 @@ def inventory(folder):
     return {p.name: digest(p) for p in folder.iterdir()}
 
 
-def main(checksum):
+def configure(checksum):
     require(sys.platform == "linux" and digest("plan.json") == checksum, "environment")
     plan = json.loads(Path("plan.json").read_bytes())
-    label, n = plan["label"], plan["ranks"]
+    n = plan["ranks"]
     require(all(digest(k) == v for k, v in plan["inputs"].items()), "control source")
     archive = b"".join(Path(p).read_bytes() for p in plan["parts"])
     require(sha256(archive).hexdigest() == plan["binary"]["gz"], "archive")
@@ -44,6 +44,12 @@ def main(checksum):
         env["LD_LIBRARY_PATH"] = str(lib/"lib/mpich")+":"+env["LD_LIBRARY_PATH"]
     launch = ["mpiexec", "-launcher", "fork", "-iface", "lo", "-n"]
     record = dict(plan=plan, plan_sha256=checksum, commands=[])
+    return record, env, launch
+
+
+def main(checksum):
+    record, env, launch = configure(checksum)
+    label, n = record["plan"]["label"], record["plan"]["ranks"]
     folder = Path("box")
     epochs = ["0.0100001", "0.0100002", "0.0100003"]
     schedule = ["--source-stops", ",".join(epochs)]

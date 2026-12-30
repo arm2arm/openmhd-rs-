@@ -13,17 +13,19 @@ SERIAL = ("serial-legacy", "serial-full", "serial-resume", "missing", "repeated"
 MPI = ("mpi-legacy", "mpi-full", "mpi-resume", "dark", "rank", "changed", "omitted", "tampered")
 
 
-def stage(base, key):
+def stage(base, key, labels=None, driver=None):
     build = collect(base, key)
     folder = base/key
     image = read(folder/"build-input.json")["image"]
     n = 2 if key == "mpi" else 1
-    for label in (MPI if n == 2 else SERIAL):
+    for label in labels if labels is not None else (MPI if n == 2 else SERIAL):
         job = base/label
         job.mkdir()
         plan = dict(label=label, ranks=n, inputs={}, revision=build["revision"], build=build["plan"],
                     binary=build["solver"], parts=[], memory="4Gi")
         paths = [HERE/"control.py"]
+        if driver is not None:
+            paths.append(driver)
         if n == 2:
             paths.append(folder/"mpi_runtime.py")
             plan["wheels"] = build["wheels"]
@@ -37,10 +39,11 @@ def stage(base, key):
                 plan["parts"].append(part)
         (job/"plan.json").write_text(json.dumps(plan, sort_keys=True, indent=2)+"\n")
         checksum = digest(job/"plan.json")
+        entry = "control.py" if driver is None else driver.name
         step = dict(name="stops-"+label, environment=image, compute_backend="kubernetes",
                     kubernetes_cpu_request=str(n), kubernetes_cpu_limit=str(n),
                     kubernetes_memory_limit=plan["memory"],
-                    commands=[f"timeout 1200 python3 -Bu control.py {checksum}"])
+                    commands=[f"timeout 1200 python3 -Bu {entry} {checksum}"])
         files = [*plan["inputs"], *plan["parts"], "plan.json"]
         spec = dict(version="0.9.0", inputs=dict(files=files),
                     workflow=dict(type="serial", specification=dict(steps=[step])),
