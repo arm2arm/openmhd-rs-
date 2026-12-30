@@ -11,6 +11,8 @@ python3 -B tails.py | diff -u tails.json -
 python3 -B exterior.py | diff -u exterior.json -
 python3 -B guard/compare.py --originals | diff -u guard/originals.json -
 python3 -B guard/compare.py | diff -u guard/comparison.json -
+# The two conditional captures are known mismatches. The comparison exits 1.
+python3 -B guard/five.py --captures | diff -u guard/five-captures.json -
 ```
 
 These commands check reproducibility. A zero diff retains every failed
@@ -197,3 +199,37 @@ must remain unchanged, and the solver must report the same counters.
 The continuation restores the original end and must retain the complete
 history prefix byte for byte. Ignore only the wall clock in cross-run
 comparisons, since it restarts at zero in each process.
+
+## Read-only comparison of five restored histories
+
+The [independent checker](guard/five.py) uses the [frozen comparison
+rules](guard/FIVE.md). For new data use these commands from this
+directory, with a scratch output path.
+
+```sh
+python3 -B guard/five.py "$RESTORED_ROOT" --reference "$REFERENCE_ROOT" > "$SCRATCH/five.json"
+```
+
+Both roots contain subdirectories such as 53-20-512-1 with a
+history.tsv or history.tsv.gz file. The reference defaults to
+sheet/533b933f/runs and uncompressed bytes must match its hashes.
+Prefer a stable copy or retry an incomplete final line. The input
+ends and counts including time zero are as follows.
+
+| γ, τ | End | Rows | Steps | Halvings |
+|---|---:|---:|---:|---:|
+| 2, 10 | 116.25 | 466 | 72094 | 724 |
+| 2, 20 | 117 | 469 | 72518 | 1458 |
+| 2, 50 | 129.75 | 520 | 72427 | 1951 |
+| 5/3, 20 | 138.25 | 554 | 72300 | 1448 |
+| 5/3, 50 | 128.5 | 515 | 70722 | 1931 |
+
+Exit 0 means every reference was covered with the specified
+print-level agreement and physical checks. Exit 1 indicates a
+disagreement or invalid input. Exit 2 indicates missing or short
+candidates with no detected failure. No exit code qualifies
+saturation. The [saved comparison](guard/five-captures.json)
+uses only the four observed τ = 20 REANA prefixes. Both restored
+results are incomplete. They have no hard split. The conditional
+ones first disagree at lines 35 and 36. No full restored history
+was measured here.
