@@ -38,6 +38,9 @@
 //! mesh still require a shared clock. A divided source restart checks
 //! the original tables, including all earlier birth shards, before append.
 //! See `benchmarks/cosmology/resume-audit` for the restart contract.
+//! For matched histories, `--source-stops A1,A2,...` adds increasing scale
+//! factors at which to end a step and record the box. All stability limits
+//! still apply. Give the same full list when resuming at a later listed end.
 //!
 //! `START.csv` holds the 128³ dark matter particles at z = 63. `GROUP` joins that
 //! many neighbours along each axis. `END` is the last scale factor. The run
@@ -457,6 +460,26 @@ fn select_thermal(uv: Background, flags: &mut Vec<String>) -> Result<ThermalHist
     Ok(ThermalHistory::z4_control(uv, fine)?)
 }
 
+/// Extra step boundaries only. Never enlarge a stability-limited step.
+fn source_stops(flags: &mut Vec<String>) -> Result<Vec<f64>> {
+    let Some(i) = flags.iter().position(|f| f == "--source-stops") else {
+        return Ok(Vec::new());
+    };
+    let mut stops = Vec::new();
+    for word in flags.get(i + 1).ok_or("missing source stops")?.split(',') {
+        let a = word.parse::<f64>().map_err(|_| "invalid source stop")?;
+        if !(a > stops.last().copied().unwrap_or(0.0) && a <= 1.0) {
+            return Err("source stops must increase in (0, 1]".into());
+        }
+        stops.push(a);
+    }
+    flags.drain(i..i + 2);
+    if flags.iter().any(|f| f == "--source-stops") {
+        return Err("duplicate source stops".into());
+    }
+    Ok(stops)
+}
+
 fn bind_receipt(folder: &Path, file: &str, receipt: Option<&str>, resumed: bool) -> Result<()> {
     let path = folder.join(file);
     if resumed {
@@ -845,7 +868,7 @@ pub fn run(args: &[String]) -> Result<()> {
             return Err("different cosmic-box arguments across ranks".into());
         }
     }
-    const USAGE: &str = "expected {gas|gas-collapsing|gas-refined|gas-flow|dark} START.csv GROUP END HOURS FOLDER [--dark-blocks ETA MAX_BIN] or {stars-zero-uv|stars-test-uv|stars-fg20|stars-fg20-dark} {START.csv GROUP|--dense SIDE|--c2-{flow,collapsing,angled} SNAPSHOT} END HOURS FOLDER H TARGET SEED [--uv-dex D] [--cooling-grid z4|z4-fine] [--k08-bh SEED_A DARK_INDEX RADIUS_KPC_H] [--wind-fraction F --wind-loading ETA] [--dark-blocks ETA MAX_BIN | --particle-blocks ETA MAX_BIN]";
+    const USAGE: &str = "expected {gas|gas-collapsing|gas-refined|gas-flow|dark} START.csv GROUP END HOURS FOLDER [--dark-blocks ETA MAX_BIN] or {stars-zero-uv|stars-test-uv|stars-fg20|stars-fg20-dark} {START.csv GROUP|--dense SIDE|--c2-{flow,collapsing,angled} SNAPSHOT} END HOURS FOLDER H TARGET SEED [--uv-dex D] [--source-stops A1,A2,...] [--cooling-grid z4|z4-fine] [--k08-bh SEED_A DARK_INDEX RADIUS_KPC_H] [--wind-fraction F --wind-loading ETA] [--dark-blocks ETA MAX_BIN | --particle-blocks ETA MAX_BIN]";
     let [kind, input, group, end, hours, folder, extra @ ..] = args else {
         return Err(USAGE.into());
     };
@@ -854,6 +877,7 @@ pub fn run(args: &[String]) -> Result<()> {
         kind => kind,
     };
     let mut thermal = ThermalHistory::default();
+    let mut stops = Vec::new();
     let mut k08 = None;
     let mut gravity = GravityClock::Shared;
     let stars = match (kind, extra) {
@@ -869,6 +893,7 @@ pub fn run(args: &[String]) -> Result<()> {
             [h, target, seed, flags @ ..],
         ) => {
             let mut flags = flags.to_vec();
+            stops = source_stops(&mut flags)?;
             let radiation = collectively(select_uv(kind, &mut flags))?;
             if !peers::alike(&radiation.identity().map(f64::from)) {
                 return Err("different UV histories across ranks".into());
@@ -939,6 +964,9 @@ pub fn run(args: &[String]) -> Result<()> {
         .map_or(if dense { DENSE_FIRST } else { FIRST }, parent::Parent::a);
     if stars.is_some() && !(end >= first && end <= 1.0) {
         return Err("source run must end between its starting epoch and a = 1".into());
+    }
+    if !stops.is_empty() && (stops[0] <= first || (end != first && !stops.contains(&end))) {
+        return Err("source stops must follow the start and include the requested end".into());
     }
     let side = if let Some(p) = &parent {
         p.side
@@ -1101,6 +1129,16 @@ pub fn run(args: &[String]) -> Result<()> {
             cooling.as_deref(),
             resumed,
         ))?;
+        let schedule = (!stops.is_empty()).then(|| {
+            let values = stops.iter().map(f64::to_string).collect::<Vec<_>>();
+            format!("C3STOPS1 {}", values.join(" "))
+        });
+        collectively(bind_receipt(
+            folder,
+            "source-stops.txt",
+            schedule.as_deref(),
+            resumed,
+        ))?;
     }
     let mut sources = collectively(
         stars
@@ -1162,10 +1200,12 @@ pub fn run(args: &[String]) -> Result<()> {
         let epoch = epoch.min(end);
         while universe.a < epoch {
             let begun = Instant::now();
+            let next = stops.partition_point(|&a| a <= universe.a);
+            let boundary = stops.get(next).copied().unwrap_or(epoch).min(epoch);
             match gravity {
-                GravityClock::Shared => universe.step(epoch)?,
+                GravityClock::Shared => universe.step(boundary)?,
                 GravityClock::Particles(eta, maximum) => {
-                    let p = universe.step_particle_blocks(epoch, eta, maximum)?;
+                    let p = universe.step_particle_blocks(boundary, eta, maximum)?;
                     if writes() {
                         println!(
                             "particle-blocks step={} a={} dark={:?} stars={:?} hole={:?} kicks={:?} drifts={}",
@@ -1180,7 +1220,7 @@ pub fn run(args: &[String]) -> Result<()> {
                     }
                 }
                 GravityClock::Dark(eta, maximum) => {
-                    let report = universe.step_dark_blocks(epoch, eta, maximum)?;
+                    let report = universe.step_dark_blocks(boundary, eta, maximum)?;
                     if writes() {
                         println!(
                             "dark-blocks step={} a={} bins={:?} kicks={:?} drifts={}",
@@ -1201,7 +1241,7 @@ pub fn run(args: &[String]) -> Result<()> {
                 universe.sort()?;
             }
             spent += begun.elapsed().as_secs_f64();
-            if universe.a >= row || universe.a >= epoch {
+            if universe.a >= row || universe.a >= boundary {
                 collectively(write(&mut universe))?;
                 row = universe.a * WEIGHED;
             }
