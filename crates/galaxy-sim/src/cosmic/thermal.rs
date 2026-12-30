@@ -72,7 +72,7 @@ impl ThermalHistory {
     }
 
     /// Reproduce the grid used by [Self::cold_carbon]. Its upper density
-    /// brackets the G3 threshold, which is enforced separately.
+    /// and the configured G3 threshold are independent bounds.
     pub fn cold_carbon_axes() -> Axes {
         let mut temperatures = (0..=76)
             .map(|i| 100. * libm::pow(1.04, f64::from(i)))

@@ -12,7 +12,7 @@ from compile_linux import remote, need, vendor
 BASE = "0ea06ee2455bd71c5daedd65e4d65f8aac2868b883de21a35512995d6533a02f"
 PATHS = {"crates/galaxy-sim/" + p for p in [
     "src/cosmic.rs", "src/cosmic/thermal.rs", "src/cosmic/stars.rs",
-    "src/cosmic/stars/stellar_mpi.rs", "tests/cosmic_carbon.rs"]}
+    "src/cosmic/stars/stellar_mpi.rs", "tests/cosmic_carbon.rs"]} | {"crates/galaxy-ism/src/lib.rs"}
 
 
 def build(stem, expected):
@@ -77,7 +77,7 @@ def build(stem, expected):
             return out.stdout
 
         if patch["format"]:
-            run("cargo", "fmt", "-p", "galaxy-sim")
+            run("cargo", "fmt", "-p", "galaxy-sim", "-p", "galaxy-ism")
             formatted = {name: (remote.SOURCE / name).read_text() for name in PATHS}
             output = Path(stem + "-formatted.json")
             output.write_text(json.dumps(formatted, sort_keys=True))

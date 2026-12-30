@@ -1,6 +1,6 @@
 //! Live expanding [C II] comparison. See cooling-tables/cii/expanding.
 use cosmology::FlatLambdaCdm;
-use galaxy_ism::{cooling::CoolingModel, cooling_table::CoolingTable};
+use galaxy_ism::{IsmError, cooling::CoolingModel, cooling_table::CoolingTable, wind::Wind};
 use galaxy_sim::{
     cosmic::{
         Accuracy, Background, CosmicError, Dark, GAMMA, GravityClock, StarConfig, ThermalHistory,
@@ -52,6 +52,10 @@ fn capacity(z: f64) -> f64 {
 }
 
 fn matter(side: usize, a: f64, t: f64, z: f64) -> (Gas, Vec<Dark>) {
+    mixture(side, a, t, z, 0.16)
+}
+
+fn mixture(side: usize, a: f64, t: f64, z: f64, gas_fraction: f64) -> (Gas, Vec<Dark>) {
     let count = side.pow(3);
     let density = background().mean_density_today();
     let xyz = |i: usize, delta: f64| {
@@ -64,9 +68,9 @@ fn matter(side: usize, a: f64, t: f64, z: f64) -> (Gas, Vec<Dark>) {
         Motion::Flow,
         (0..count).map(|i| xyz(i, 0.25)).collect(),
         |_| Primitive {
-            density: 0.16 * density,
+            density: gas_fraction * density,
             velocity: [0.; 3],
-            pressure: (GAMMA - 1.) * 0.16 * density * a * a * capacity(z) * t / 1e6,
+            pressure: (GAMMA - 1.) * gas_fraction * density * a * a * capacity(z) * t / 1e6,
             tracers: [z, 0., 0., 0.],
         },
     )
@@ -75,7 +79,7 @@ fn matter(side: usize, a: f64, t: f64, z: f64) -> (Gas, Vec<Dark>) {
         .map(|i| Dark {
             position: xyz(i, 0.75),
             velocity: [0.; 3],
-            mass: 0.84 * density * WIDTH.powi(3) / count as f64,
+            mass: (1. - gas_fraction) * density * WIDTH.powi(3) / count as f64,
         })
         .collect();
     (gas, dark)
@@ -196,7 +200,6 @@ fn reject_unsupported_carbon() {
         (START, 400., 0.0031, 0.),
         (START, 2500., 1e-20, 0.),
         (START, 95., Z, 0.),
-        (1. / 64., 400., Z, 0.),
         (START, 400., Z, 0.01),
         (1., 400., Z, 0.),
         (1. / 65., 400., 0., 0.),
@@ -211,6 +214,108 @@ fn reject_unsupported_carbon() {
         assert!(run.sources().is_none());
         assert_eq!(run.gas.cells, cells);
     }
+}
+
+fn check_ordinary_guard(err: CosmicError) {
+    assert!(
+        matches!(
+            err,
+            CosmicError::Source {
+                error: IsmError::InvalidInput(
+                    "carbon requires ordinary gas below the G3 threshold"
+                ),
+                ..
+            }
+        ),
+        "{err}"
+    );
+}
+
+#[test]
+fn configured_g3_threshold() {
+    let a = 1. / 64.;
+    let h = history();
+    let wind = StarConfig {
+        wind: Some(Wind::new(0.25, 2.).unwrap()),
+        ..STARS
+    };
+    let mut plain = serial(4, a, 400., Z);
+    plain.enable_stars_with_radiation(STARS, h.clone()).unwrap();
+    let mut direct = serial(4, a, 400., Z);
+    direct.enable_stars(wind).unwrap();
+    let rho = plain.gas.cells[0].mass * STARS.mass_kg()
+        / (plain.gas.mesh.shapes[0].volume * (a * STARS.length_m()).powi(3));
+    let thermal = plain.sources().unwrap().threshold();
+    let paired = direct.sources().unwrap().threshold();
+    println!("G3 {rho:e} {thermal:e} {paired:e}");
+    assert!(paired < rho && rho < thermal);
+    let mut windy = serial(4, a, 400., Z);
+    check_ordinary_guard(
+        windy
+            .enable_stars_with_radiation(wind, h.clone())
+            .unwrap_err(),
+    );
+    assert!(windy.sources().is_none());
+    for (fraction, dense) in [(0.35, false), (0.6, true)] {
+        let (gas, dark) = mixture(4, a, 400., Z, fraction);
+        let mut run = Universe::new(background(), ACCURACY, a, gas, dark).unwrap();
+        let err = run
+            .enable_stars_with_radiation(STARS, h.clone())
+            .unwrap_err();
+        assert!(run.sources().is_none());
+        if dense {
+            check_ordinary_guard(err);
+        } else {
+            assert!(
+                matches!(
+                    err,
+                    CosmicError::Source {
+                        error: IsmError::InvalidInput("tabulated gas exchange"),
+                        ..
+                    }
+                ),
+                "{err}"
+            );
+        }
+    }
+}
+
+#[test]
+fn reject_fresh_dense_enrichment() {
+    let a = 1. / 64.;
+    let end = a * 1.00001;
+    let config = StarConfig {
+        target_mass: 1e-18,
+        ..STARS
+    };
+    let dense = || {
+        let (mut gas, dark) = mixture(4, a, 0.6 * 1000. + 0.4 * 40000., 0., 0.6);
+        for q in &mut gas.cells {
+            q.tracers[1] = 0.6 * q.mass;
+        }
+        Universe::new(background(), ACCURACY, a, gas, dark).unwrap()
+    };
+    let mut direct = dense();
+    let mut run = dense();
+    direct.enable_stars(config).unwrap();
+    run.enable_stars_with_radiation(config, history()).unwrap();
+    let bytes = run.stellar_checkpoint().unwrap();
+    let forces = run.pull().to_vec();
+    step(&mut direct, end);
+    let b = direct.sources().unwrap().total;
+    println!(
+        "ENRICH {:e} {:e} {:e} {}",
+        b.formed,
+        b.new_metals,
+        b.supernovae,
+        direct.stars().len()
+    );
+    assert!(b.formed > 0. && b.new_metals > 0. && b.supernovae > 0.);
+    assert!(direct.gas.cells.iter().any(|q| q.tracers[0] > 0.));
+    check_ordinary_guard(run.step(end).unwrap_err());
+    assert_eq!(run.stellar_checkpoint().unwrap(), bytes);
+    assert_eq!(run.pull(), forces);
+    assert!(run.stars().is_empty());
 }
 
 #[test]
