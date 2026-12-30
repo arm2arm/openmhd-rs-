@@ -1,14 +1,25 @@
-//! Turbulence of a razor-thin gas disc under its own gravity, as in section 3.1 of
-//! Riols & Latter (2016). See `benchmarks/discs/sheet-turbulence/PROTOCOL.md`.
+//! Turbulence of a razor-thin gas disc under its own gravity, as in Riols & Latter
+//! (2016). See `benchmarks/discs/sheet-turbulence/PROTOCOL.md`.
 //!
-//! `sheet-turbulence GAMMA BETA N SEED END HOURS THREADS FOLDER`
+//! `sheet-turbulence [split-heat] GAMMA BETA N SEED END HOURS THREADS FOLDER [KIND BY RM AT]`
+//!
+//! With `split-heat` the gas conducts its heat in steps of its own, which do not limit
+//! the others. A run goes on with the choice it started with.
+//!
+//! The last four words let a magnetic field enter the turbulent gas at the time `AT`. For
+//! the `KIND` `uniform` it has the strength `BY` along the orbit everywhere. For
+//! `wave` it is a sine wave across the orbits with the same energy and no mean.
+//! `RM` is the magnetic Reynolds number, or `ideal` for a gas without resistivity.
+//! A run up to `AT` without these words can be continued with them.
 //!
 //! Units: Omega = 1, and at the start the surface density and the speed of sound are 1.
 //! The box is 40 wide. The gas starts with random motions and cools in the time `BETA`
 //! from t = `HEATED` on. `FOLDER/history.tsv` gets a row at every `ROW`,
-//! and `FOLDER/map-TTTT.bin` the density and pressure at every `MAP` as 4-byte numbers.
+//! and `FOLDER/map-TTTT.bin` the density and pressure at every `MAP` as 4-byte numbers,
+//! with a field also both of its components.
 //! The run goes on from `FOLDER/restart.bin` if that exists, and stops after `HOURS`.
 
+use mhd_core::Primitive;
 use mhd_vector_pot::{
     moving3::OrbitalShear3,
     shearing::{
@@ -27,7 +38,8 @@ use std::{
 
 type Result<T> = std::result::Result<T, Box<dyn Error>>;
 
-const USAGE: &str = "expected GAMMA BETA N SEED END HOURS THREADS FOLDER";
+const USAGE: &str =
+    "expected [split-heat] GAMMA BETA N SEED END HOURS THREADS FOLDER [KIND BY RM AT]";
 const L: f64 = 40.0;
 const HEATED: f64 = 10.0;
 /// Longest step.
@@ -140,7 +152,53 @@ fn start(gamma: f64, n: usize, seed: u64) -> Result<ShearingBox> {
     )?)
 }
 
-const COLUMNS: &str = "t steps halved pressure q reynolds gravity viscous kinetic potential cooled rho_min rho_max p_min open seconds";
+/// A magnetic field that enters at a time.
+struct Magnet {
+    wave: bool,
+    strength: f64,
+    resistivity: f64,
+    at: f64,
+}
+
+impl Magnet {
+    fn read(words: &[String]) -> Result<Option<Self>> {
+        let [kind, strength, reynolds, at] = words else {
+            return if words.is_empty() {
+                Ok(None)
+            } else {
+                Err(USAGE.into())
+            };
+        };
+        let wave = match kind.as_str() {
+            "uniform" => false,
+            "wave" => true,
+            _ => return Err(USAGE.into()),
+        };
+        let resistivity = match reynolds.as_str() {
+            "ideal" => 0.0,
+            number => 1.0 / number.parse::<f64>()?,
+        };
+        Ok(Some(Self {
+            wave,
+            strength: strength.parse()?,
+            resistivity,
+            at: at.parse()?,
+        }))
+    }
+
+    fn enter(&self, sim: &mut ShearingBox) -> Result<()> {
+        sim.set_resistivity(self.resistivity)?;
+        let (wave, k) = (self.wave, TAU / L);
+        let mean = if wave { 0.0 } else { self.strength };
+        // By = -dA/dx
+        let height = 2f64.sqrt() * self.strength / k;
+        Ok(sim.add_field([0.0, mean, 0.0], |[x, ..]| {
+            [0.0, 0.0, if wave { height * (k * x).cos() } else { 0.0 }]
+        })?)
+    }
+}
+
+const COLUMNS: &str = "t steps halved pressure q reynolds gravity viscous maxwell kinetic magnetic potential cooled ohmic rho_min rho_max p_min open divergence seconds";
 
 fn row(sim: &ShearingBox, counts: [u64; 2], clock: &Instant) -> Result<String> {
     let a = Sample::measure(sim)?;
@@ -157,13 +215,17 @@ fn row(sim: &ShearingBox, counts: [u64; 2], clock: &Instant) -> Result<String> {
         a.stress.reynolds,
         a.stress.gravity,
         a.stress.viscous,
+        a.stress.maxwell,
         a.kinetic,
+        a.magnetic,
         a.potential,
         a.cooled,
+        sim.snapshot().exchange.ohmic_heat / (L * L),
         b.minimum_density,
         densest,
         b.minimum_pressure,
         open.into_iter().fold(0.0, f64::max),
+        b.face_rms,
     ];
     let mut out = format!("{}\t{}\t{}", a.time, counts[0], counts[1]);
     for x in values {
@@ -175,12 +237,17 @@ fn row(sim: &ShearingBox, counts: [u64; 2], clock: &Instant) -> Result<String> {
 fn map(sim: &ShearingBox, path: &Path) -> Result<()> {
     let mut out = BufWriter::new(File::create(path)?);
     let gas = sim.primitives()?;
-    for value in gas
-        .iter()
-        .map(|q| q.density)
-        .chain(gas.iter().map(|q| q.pressure))
-    {
-        out.write_all(&(value as f32).to_le_bytes())?;
+    let parts: [fn(&Primitive) -> f64; 4] = [
+        |q| q.density,
+        |q| q.pressure,
+        |q| q.magnetic[0],
+        |q| q.magnetic[1],
+    ];
+    let field = gas.iter().any(|q| q.magnetic != [0.0; 3]);
+    for part in &parts[..if field { 4 } else { 2 }] {
+        for q in &gas {
+            out.write_all(&(part(q) as f32).to_le_bytes())?;
+        }
     }
     Ok(out.flush()?)
 }
@@ -197,15 +264,23 @@ fn next_step(time: f64, longest: f64) -> f64 {
 }
 
 fn main() -> Result<()> {
-    let args: Vec<_> = std::env::args().skip(1).collect();
-    let [case @ .., threads, folder] = &args[..] else {
+    let mut args: Vec<_> = std::env::args().skip(1).collect();
+    let split = args.first().is_some_and(|word| word == "split-heat");
+    if split {
+        args.remove(0);
+    }
+    let Some((words, field)) = args.split_at_checked(8) else {
         return Err(USAGE.into());
     };
-    let work = || run(case, Path::new(folder)).map_err(|e| e.to_string());
+    let magnet = Magnet::read(field)?;
+    let [case @ .., threads, folder] = words else {
+        unreachable!()
+    };
+    let work = || run(case, split, Path::new(folder), magnet.as_ref()).map_err(|e| e.to_string());
     Ok(parallel::with_threads(threads.parse()?, work)??)
 }
 
-fn run(case: &[String], folder: &Path) -> Result<()> {
+fn run(case: &[String], split: bool, folder: &Path, magnet: Option<&Magnet>) -> Result<()> {
     let [gamma, beta, n, seed, end, hours] = case else {
         return Err(USAGE.into());
     };
@@ -225,11 +300,14 @@ fn run(case: &[String], folder: &Path) -> Result<()> {
     let (mut counts, mut dt, mut held) = ([0, 0], CAP, 0);
     if resumed {
         let bytes = fs::read(&restart)?;
-        let (state, rest) = bytes.split_at(bytes.len() - 32);
+        let (state, rest) = bytes.split_at(bytes.len() - 40);
         let word = |k: usize| rest[8 * k..8 * (k + 1)].try_into().unwrap();
         counts = [u64::from_le_bytes(word(0)), u64::from_le_bytes(word(1))];
         dt = f64::from_le_bytes(word(2));
         held = u64::from_le_bytes(word(3));
+        if u64::from_le_bytes(word(4)) != u64::from(split) {
+            return Err("this run started with the other conduction of heat".into());
+        }
         sim = ShearingBox::restart(state)?;
     }
     let mut history = OpenOptions::new().create(true).append(true).open(table)?;
@@ -243,11 +321,21 @@ fn run(case: &[String], folder: &Path) -> Result<()> {
         if sim.snapshot().time == HEATED {
             sim.set_cooling(Some(beta))?;
         }
+        if let Some(magnet) = magnet
+            && sim.snapshot().time == magnet.at
+        {
+            magnet.enter(&mut sim)?;
+        }
         // The faces have no radial pressure support: it assumes a gas close to
         // rest, and in these motions it soon empties a cold cell of its heat.
         // A failed step leaves the box as it was and is tried again with half the time.
         let mut limits = [None; 3];
-        while let Err(error) = sim.step_trace_contact_with_limits(trial, &mut limits) {
+        let step = if split {
+            ShearingBox::step_split_heat
+        } else {
+            ShearingBox::step_trace_contact_with_limits
+        };
+        while let Err(error) = step(&mut sim, trial, &mut limits) {
             let short = [
                 "positive density",
                 "cleaning bound",
@@ -281,6 +369,7 @@ fn run(case: &[String], folder: &Path) -> Result<()> {
             bytes.extend(counts.iter().flat_map(|x| x.to_le_bytes()));
             bytes.extend(dt.to_le_bytes());
             bytes.extend(held.to_le_bytes());
+            bytes.extend(u64::from(split).to_le_bytes());
             fs::write(restart.with_extension("part"), bytes)?;
             fs::rename(restart.with_extension("part"), &restart)?;
             saved = Instant::now();

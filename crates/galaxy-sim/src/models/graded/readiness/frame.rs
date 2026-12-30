@@ -903,14 +903,28 @@ fn settled_restart() {
     println!("SAME");
 }
 
+/// What the field does to the gas in [`carried`].
+#[derive(Clone, Copy, PartialEq)]
+enum Acts {
+    Not,
+    Pushes,
+    /// Pushes, and what it loses becomes heat.
+    Warms,
+    /// The same with damping between cells.
+    Damped,
+}
+
 /// The refined galaxy of `settled` carries the field for 5 Myr without feeling it.
 ///
 /// Reads refined.bin of a finished run of `settled`, and its last state as last.bin.
 /// Goes on from state.bin and field.bin if they are here. The limits are those of
-/// `benchmarks/galaxy/stellar-winds/magnetic/CARRIED.md`. With `force` the gas feels the
-/// field, see `FORCE.md` there. With `heat` the energy that the field loses warms it, see
-/// `HEAT.md`. Its last state is then compared with last.bin.
-fn carried(kinetic: bool, force: bool, heat: bool) {
+/// `benchmarks/galaxy/stellar-winds/magnetic/CARRIED.md`, and with `acts` those of `FORCE.md`,
+/// `HEAT.md` and `DAMPING.md` there. Then its last state is compared with last.bin.
+fn carried(kinetic: bool, acts: Acts) {
+    let (force, heat) = (
+        acts != Acts::Not,
+        acts == Acts::Warms || acts == Acts::Damped,
+    );
     const MYR: f64 = 1. / 977.792;
     let size: f64 = std::env::var("OPENMHD_CELL_PC").unwrap().parse().unwrap();
     let wind = kinetic.then(|| Wind::new(0.25, 2.).unwrap());
@@ -933,13 +947,16 @@ fn carried(kinetic: bool, force: bool, heat: bool) {
         let potential = |x: Vec3| seed.at(x.map(|x| x - 250.)).0;
         let mut field = Carried::new(&s.gas, potential);
         field.force = force;
-        if heat {
-            field = field.warming(&s.gas).unwrap();
+        match acts {
+            Acts::Warms => field = field.warming(&s.gas).unwrap(),
+            Acts::Damped => field = field.damped(&s.gas).unwrap(),
+            _ => {}
         }
         s.carried = Some(field);
     }
     let field = s.carried.as_ref().unwrap();
     assert_eq!((field.force, field.heat.is_some()), (force, heat));
+    assert_eq!(field.damped, acts == Acts::Damped);
     s.finest = Some(Finest {
         radius: 9.,
         height: 0.6,
@@ -995,6 +1012,9 @@ fn carried(kinetic: bool, force: bool, heat: bool) {
                 s.steps,
                 field.work * crate::system::ENERGY
             );
+        }
+        if force {
+            println!("GROWTH {} {:.4e}", s.steps, field.growth);
         }
         if let Some(heat) = &field.heat {
             // The part that waits belongs to cells that split or merged after the last step.
@@ -1070,37 +1090,49 @@ fn layer(name: &str, s: &System) {
 #[test]
 #[ignore = "carries a field in the thermal galaxy for 5 Myr"]
 fn carried_thermal() {
-    carried(false, false, false);
+    carried(false, Acts::Not);
 }
 
 #[test]
 #[ignore = "carries a field in the kinetic galaxy for 5 Myr"]
 fn carried_kinetic() {
-    carried(true, false, false);
+    carried(true, Acts::Not);
 }
 
 #[test]
 #[ignore = "the field pushes the gas of the thermal galaxy for 5 Myr"]
 fn forced_thermal() {
-    carried(false, true, false);
+    carried(false, Acts::Pushes);
 }
 
 #[test]
 #[ignore = "the field pushes the gas of the kinetic galaxy for 5 Myr"]
 fn forced_kinetic() {
-    carried(true, true, false);
+    carried(true, Acts::Pushes);
 }
 
 #[test]
 #[ignore = "the field pushes and warms the gas of the thermal galaxy for 5 Myr"]
 fn warmed_thermal() {
-    carried(false, true, true);
+    carried(false, Acts::Warms);
 }
 
 #[test]
 #[ignore = "the field pushes and warms the gas of the kinetic galaxy for 5 Myr"]
 fn warmed_kinetic() {
-    carried(true, true, true);
+    carried(true, Acts::Warms);
+}
+
+#[test]
+#[ignore = "the field acts on the gas of the thermal galaxy with damping for 5 Myr"]
+fn damped_thermal() {
+    carried(false, Acts::Damped);
+}
+
+#[test]
+#[ignore = "the field acts on the gas of the kinetic galaxy with damping for 5 Myr"]
+fn damped_kinetic() {
+    carried(true, Acts::Damped);
 }
 
 /// Where the field is lost in the saved states of `settled`. Takes no step. Saves
@@ -1140,5 +1172,67 @@ fn settled_where() {
             Sha256::digest(&table)
         );
         std::fs::write(format!("{}.table", name.replace('/', "-")), table).unwrap();
+    }
+}
+
+/// How far the instability of the magnetic force could have grown in the last states of `carried`.
+/// Takes no step. OPENMHD_STATES lists folders with state.bin and field.bin. At rest a disturbance grows
+/// by at most exp(0.4 r) while sound crosses a cell, with the ratio r of magnetic to gas pressure. See
+/// `benchmarks/galaxy/stellar-winds/magnetic/SHOCK.md`.
+#[test]
+#[ignore = "reads saved states of the galaxies on the cluster"]
+fn unstable_where() {
+    const MYR: f64 = 1. / 977.792;
+    for name in std::env::var("OPENMHD_STATES").unwrap().split(' ') {
+        let [state, field] =
+            ["state", "field"].map(|f| std::fs::read(format!("{name}/{f}.bin")).unwrap());
+        let wind = name
+            .contains("kinetic")
+            .then(|| Wind::new(0.25, 2.).unwrap());
+        let stars = Stars::with_wind(SEED, 0.5 / 100_000., wind).unwrap();
+        let s = System::from_bytes(&state, Some(stars)).unwrap();
+        let field = Carried::from_bytes(&field, &state).unwrap();
+        let (b, _) = field.field(&s.gas);
+        // Ratio, crossings in 5 Myr, growth times, energy.
+        let mut rows: Vec<[f64; 4]> = (0..b.len())
+            .filter(|&i| b[i] != [0.; 3])
+            .map(|i| {
+                let volume = s.gas.mesh.shapes[i].volume;
+                let ratio = 0.5 * dot(b[i], b[i]) / s.gas.primitive(i).pressure;
+                let crossings = 5. * MYR * s.gas.sound(i) / volume.cbrt();
+                [
+                    ratio,
+                    crossings,
+                    0.4 * ratio * crossings,
+                    0.5 * volume * dot(b[i], b[i]),
+                ]
+            })
+            .collect();
+        let whole: f64 = rows.iter().map(|x| x[3]).sum();
+        let mean = |k: usize| rows.iter().map(|x| x[3] * x[k]).sum::<f64>() / whole;
+        println!(
+            "UNSTABLE {name} cells {} mean ratio {:.3e} crossings {:.3} growth {:.3e}",
+            rows.len(),
+            mean(0),
+            mean(1),
+            mean(2)
+        );
+        for least in [0.01, 0.1, 0.5, 1., 2.] {
+            let far = rows.iter().filter(|x| x[2] > least);
+            let (count, part) = far.fold((0, 0.), |(n, e), x| (n + 1, e + x[3]));
+            println!(
+                "  growth times above {least}: cells {count} energy {:.3e}",
+                part / whole
+            );
+        }
+        for (k, what) in [(0, "ratio"), (1, "crossings"), (2, "growth")] {
+            rows.sort_by(|a, b| b[k].total_cmp(&a[k]));
+            for row in &rows[..3] {
+                println!(
+                    "  most {what}: ratio {:.3e} crossings {:.2} growth times {:.3e}",
+                    row[0], row[1], row[2]
+                );
+            }
+        }
     }
 }

@@ -65,5 +65,16 @@ the innermost sixteenth of the gas has 15 to 23 times the heat of the reference,
 
 The errors of density, speed, heat and entropy are smaller than with 32³ cells at all three epochs. The heat error falls from 51%, 44% and 47% to the numbers above.
 
+**The finer time step does not help.** `64-half-finer` ended later, on the same day, after 676 steps with four repeated. It misses the same three measures:
+
+| Measure | a = 1.2 | a = 1.35 | a = 1.5 | Limit |
+|---|---:|---:|---:|---:|
+| Density | 12.4% | **17.4%** | **17.5%** | 15% |
+| Heat | **23.4%** | **28.1%** | 18.9% | 20% |
+| Distance of the fold | **24.7%** | **10.9%** | 6.6% | 10% |
+
+Against `64-half` the mass inside the front moves by at most 0.0073 and the total heat by at most 1.3% at the three epochs. Both keep the rule between the runs, 0.016 and 3%.
+So the missing density is not an error of the time step. Numbers: [64-half-finer.json](rows/64-half-finer.json), [history](rows/64-half-finer-history.tsv).
+
 **`128-half` was not run**, because a registration that has failed cannot be saved by a finer run. Whether the profiles go on converging is therefore not known.
 The item stays open and no limit changes.

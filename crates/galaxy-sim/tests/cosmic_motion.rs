@@ -14,11 +14,19 @@ fn a_run_keeps_its_mesh_motion() {
 
     // Runs from before the file existed used the older motion.
     assert!(keep("gas-flow", true));
-    assert!(!keep("gas", true));
-    for (kind, other) in [("gas", "gas-flow"), ("gas-flow", "gas")] {
+    assert!(!keep("gas-angled", true));
+    for (kind, other) in [
+        ("gas-collapsing", "gas-flow"),
+        ("gas-flow", "gas-angled"),
+        ("gas-angled", "gas-collapsing"),
+    ] {
         assert!(keep(kind, false));
         assert!(keep(kind, true));
         assert!(!keep(other, true));
     }
+    // For one day the word `gas` stood for the motion that is now `gas-collapsing`.
+    std::fs::write(folder.join("motion.txt"), "gas\n").unwrap();
+    assert!(keep("gas-collapsing", true));
+    assert!(!keep("gas-angled", true));
     std::fs::remove_dir_all(&folder).unwrap();
 }

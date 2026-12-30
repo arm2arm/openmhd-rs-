@@ -37,6 +37,12 @@ A step that fails is repeated with half the time.
 
 A run may stop and go on from its checkpoint. That does not change its table.
 
+30 December: the five runs with 512² cells start again from t = 0 with the [faster solver](../../../docs/PARALLEL_HPC.md#thin-disc-on-one-node) of commit 1705bdaec. A checkpoint only opens in the program that wrote it.
+The first runs had reached Ωt = 116 to 138 with commit 533b933fe. Only the new ones are judged. Cases, measures and limits stay the same.
+The new rows are the same as the old ones until Ωt = 8, apart from the last printed digit of a total. Then the old program repeats steps that exceed the limit of the cleaning of the potential, and the new one does not.
+Without a field there is nothing to clean, and since commit b8766e6b6 this limit no longer applies there. From then on the steps have other lengths, and the two runs drift apart as turbulence does.
+At 256² the solvers just before and after the speed-up give the same 57 rows up to Ωt = 14. The registered commit differs from them by less than 1e-5 in the mean pressure there, with 4584 steps instead of 2552.
+
 ## Measures
 
 [judge.py](judge.py) computes all of them from the table with four rows per 1/Ω, for Ωt = 200 to 600 and for its four quarters.

@@ -164,6 +164,17 @@ pub enum Motion {
     /// steered as fast as their neighbours come nearer, and the time step also ends
     /// before two of them can meet.
     Collapsing,
+    /// As `Collapsing`, but only cells with a face that is seen under a large angle
+    /// are steered, as in Vogelsberger et al. (2012). See [`Gas::angle`].
+    Angled,
+}
+
+impl Motion {
+    /// The time step ends before two sites or the gas of their cells can meet, and
+    /// flat cells are steered as fast as their neighbours come nearer.
+    fn meets(self) -> bool {
+        matches!(self, Self::Collapsing | Self::Angled)
+    }
 }
 
 /// Stacks of flat cells.
@@ -399,7 +410,7 @@ impl Gas {
         };
         let slopes = self.rows(|cell| flat(&self.limited(cell, &states, &free)));
         let slopes: Vec<[Vec3; FIELDS]> = slopes.par_iter().map(folded).collect();
-        let collapsing = self.motion == Motion::Collapsing;
+        let collapsing = self.motion.meets();
         let wanted = |cell: usize| self.site_velocity(cell, &states[cell], &slopes[cell]);
         // The steering of flat cells and their thickness need all of their faces.
         let mut wanted: Vec<_> = if collapsing && self.part.is_some() {
@@ -479,6 +490,9 @@ impl Gas {
         if self.motion == Motion::Drift {
             return state.velocity;
         }
+        if self.motion == Motion::Angled {
+            return shift(state.velocity, 1.0, self.turned_in(cell, slopes));
+        }
         let round = self.steering(cell, slopes);
         if matches!(
             self.motion,
@@ -505,6 +519,43 @@ impl Gas {
         }
         let speed = self.sound(cell) + radius * shear(slopes);
         scale(part * speed / distance, shape.center)
+    }
+
+    /// The largest angle under which a site sees a face: the radius of a circle with the
+    /// area of the face, over the distance from the site to its plane.
+    fn angle(&self, cell: usize) -> f64 {
+        let seen = |&index: &u32| {
+            let face = &self.mesh.faces[index as usize];
+            let away = if face.right == WALL {
+                dot(face.from_left, face.normal).abs()
+            } else {
+                0.5 * norm(face.offset)
+            };
+            (face.area / std::f64::consts::PI).sqrt() / away
+        };
+        let faces = self.mesh.faces_of(cell).iter();
+        faces.map(seen).fold(0.0, f64::max)
+    }
+
+    /// Velocity that brings a site back to the centre of its cell if it is far from it
+    /// for the size of a face. Vogelsberger et al. (2012), section 2.2.2, with
+    /// β = 2.25 and half the speed of sound. A site off the centre of a cell without
+    /// such a face stays there: pushing it moves the mesh out of dense gas. Flat
+    /// cells follow [`Gas::layered`], in the same part.
+    fn turned_in(&self, cell: usize, slopes: &[Vec3; FIELDS]) -> Vec3 {
+        const LARGE: f64 = 2.25;
+        let part = ((self.angle(cell) - 0.75 * LARGE) / (0.25 * LARGE)).clamp(0.0, 1.0);
+        if part == 0.0 {
+            return [0.0; 3];
+        }
+        let shape = &self.mesh.shapes[cell];
+        // A site in the centre has no direction to go.
+        let distance = norm(shape.center).max(1e-6 * radius(shape));
+        let round = scale(part * 0.5 * self.sound(cell) / distance, shape.center);
+        match self.layered(cell, slopes) {
+            Some((flat, push)) => shift(scale(1.0 - flat, round), flat * part, push),
+            None => round,
+        }
     }
 
     /// How fast `b` comes nearer to `a`, for the velocities of the cells on the left
@@ -598,7 +649,7 @@ impl Gas {
         let offset = norm(normal);
         let share = part(offset, thickness);
         // Speed across the layer, and the rate at which an offset along it is taken back.
-        let (speed, rate) = if self.motion == Motion::Collapsing {
+        let (speed, rate) = if self.motion.meets() {
             let [falling, sliding] = self.closing(cell, &across);
             (self.sound(cell) / 3.0 + falling, 2.0 * sliding / width)
         } else {
@@ -1340,8 +1391,8 @@ pub struct Prepared {
     pub states: Vec<Primitive>,
     slopes: Vec<[Vec3; FIELDS]>,
     pub velocities: Vec<Vec3>,
-    /// Smallest cell radius over signal speed. For [`Motion::Collapsing`] also not
-    /// longer than two neighbouring sites need to meet.
+    /// Smallest cell radius over signal speed. For [`Motion::Collapsing`] and
+    /// [`Motion::Angled`] also not longer than two neighbouring sites need to meet.
     pub courant: f64,
     /// What other matter adds to the velocity of each cell during the step, or
     /// nothing. Only the fluxes at the end of the step use it. The caller changes
@@ -1881,12 +1932,62 @@ mod tests {
             gas.site_velocity(cell, &gas.primitive(cell), &[[0.0; 3]; FIELDS])
         };
         let old = push(Motion::Flow, slip);
-        let new = push(Motion::Layered, slip);
         assert!(old[0].abs() > 0.1, "{old:?}");
-        assert!(new[0].abs() < 1e-9 && new[1].abs() < 1e-9, "{new:?}");
-        let back = push(Motion::Layered, [0.0, 0.0, 0.4 / 60.0]);
-        assert!(back[2] < -0.1, "{back:?}");
-        assert!(back[0].abs() + back[1].abs() < 1e-9, "{back:?}");
+        for motion in [Motion::Layered, Motion::Angled] {
+            let new = push(motion, slip);
+            assert!(new[0].abs() < 1e-9 && new[1].abs() < 1e-9, "{new:?}");
+            let back = push(motion, [0.0, 0.0, 0.4 / 60.0]);
+            assert!(back[2] < -0.1, "{back:?}");
+            assert!(back[0].abs() + back[1].abs() < 1e-9, "{back:?}");
+        }
+    }
+
+    /// Round cells with sites away from their centres, in a gas at rest.
+    fn scattered(motion: Motion, part: f64) -> Gas {
+        let mut state = 5_u64;
+        let mut random = || {
+            state = state
+                .wrapping_mul(6364136223846793005)
+                .wrapping_add(1442695040888963407);
+            (state >> 11) as f64 / (1_u64 << 53) as f64 - 0.5
+        };
+        let sites = (0..512)
+            .map(|i| [i % 8, i / 8 % 8, i / 64].map(|k| (k as f64 + 0.5 + part * random()) / 8.0))
+            .collect();
+        let still = |_| Primitive {
+            density: 1.0,
+            velocity: [0.0; 3],
+            pressure: 1.0,
+            tracers: [0.0; TRACERS],
+        };
+        Gas::new(Domain::cube(1.0, true), 5.0 / 3.0, motion, sites, still).unwrap()
+    }
+
+    /// A site off the centre of its cell stays there as long as no face is seen under a
+    /// large angle, and goes back at half the speed of sound otherwise.
+    #[test]
+    fn only_wide_faces_steer() {
+        let cube = scattered(Motion::Angled, 0.0).angle(100);
+        assert!((cube - 2.0 / std::f64::consts::PI.sqrt()).abs() < 1e-9);
+
+        let (old, new) = (scattered(Motion::Flow, 0.8), scattered(Motion::Angled, 0.8));
+        let sound = (5.0_f64 / 3.0).sqrt();
+        let slopes = [[0.0; 3]; FIELDS];
+        let push = |gas: &Gas, cell| gas.site_velocity(cell, &gas.primitive(cell), &slopes);
+        let (mut left, mut full) = (0, 0);
+        for cell in 0..new.len() {
+            let (angle, pushed) = (new.angle(cell), push(&new, cell));
+            if angle < 1.6875 {
+                assert_eq!(pushed, [0.0; 3]);
+                left += usize::from(push(&old, cell) != [0.0; 3]);
+            } else if angle > 2.25 && new.layered(cell, &slopes).is_none() {
+                let center = new.mesh.shapes[cell].center;
+                assert!((norm(pushed) - 0.5 * sound).abs() < 1e-12);
+                assert!((dot(pushed, center) - norm(pushed) * norm(center)).abs() < 1e-12);
+                full += 1;
+            }
+        }
+        assert!(left > 20 && full > 20, "{left} {full}");
     }
 
     /// The gas of each layer slides and the gas of each cell moves up or down. The

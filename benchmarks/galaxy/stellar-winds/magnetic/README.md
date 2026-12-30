@@ -25,7 +25,7 @@ formation has been applied.
 **Update, 29 December 2026.** After the gas has settled for 100 Myr, a mesh with cells of at most 48 pc
 [holds the 0.1 μG field for 5 Myr](SETTLED.md#cells-of-48-and-40-pc-with-the-graded-limit) in both galaxies.
 The field itself does not evolve there. In a [later step](CARRIED.md) the gas carries the field along, without a force
-of the field on the gas, then [with it](FORCE.md), and then with [heat from the energy that the field loses](HEAT.md). The sections below describe the unsettled discs.
+of the field on the gas, then [with it](FORCE.md), and then with [heat from the energy that the field loses](HEAT.md). The force is [unstable in strong fields](SHOCK.md), which [damping between cells](DAMPING.md) prevents. The sections below describe the unsettled discs.
 
 ## Can the mesh represent the field?
 

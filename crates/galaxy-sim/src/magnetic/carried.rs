@@ -1,5 +1,6 @@
 //! A weak magnetic field that the gas carries along. It acts on the gas only with
 //! [`Carried::force`], see [`force`], and warms it only with [`Carried::warming`].
+//! Strong fields need [`Carried::damped`].
 //!
 //! The field is the curl of a vector potential A, known at the centres of the cells.
 //! In ideal MHD, gas that is at x after a step and was at X(x) before it has
@@ -40,12 +41,17 @@ const LEAST: f64 = 1e-8;
 /// hold none.
 const WALLED: f64 = 1e-4;
 
-const MAGIC: &[u8; 8] = b"carryA01";
-/// With a force on the gas. The work follows the number of linear fits.
-const FORCED: &[u8; 8] = b"carryA02";
-/// With heat too. The heat given and taken follows the work, and the energies of
-/// the cells follow the potential.
-const HEATED: &[u8; 8] = b"carryA03";
+/// Kinds of files, and how many numbers stand between that of the linear fits and that of
+/// the cells: the work, with heat what was given and taken, and in the later kinds the
+/// growth, and 0 or 1 for `careful` and `damped`. With heat the energies of the cells
+/// follow the potential.
+const KINDS: [(&[u8; 8], usize); 5] = [
+    (b"carryA01", 0),
+    (b"carryA02", 1),
+    (b"carryA03", 3),
+    (b"carryA04", 4),
+    (b"carryA05", 6),
+];
 
 /// The potential at the centre of every cell.
 #[derive(Clone, Debug, PartialEq)]
@@ -59,6 +65,12 @@ pub struct Carried {
     pub work: f64,
     /// Turns the energy that the field loses into heat, see [`heat`].
     pub heat: Option<Heat>,
+    /// Damps waves of the size of a cell, see [`damp`]. Only with heat.
+    pub damped: bool,
+    /// Without damping, the most that a disturbance can have grown, as a power of e.
+    pub growth: f64,
+    /// Whether a run stops when its force may be unstable. Off only for tests of that.
+    pub careful: bool,
 }
 
 /// A around the centre of a cell.
@@ -84,6 +96,8 @@ pub struct Before {
     /// Velocity gradients.
     pub(crate) turns: Vec<[Vec3; 3]>,
     pub(crate) fits: Fits,
+    /// Change of the potential by damping in a unit of time, or nothing.
+    pub(crate) seep: Vec<Vec3>,
     least: f64,
 }
 
@@ -192,11 +206,19 @@ impl Fit {
 
     /// A at an offset from the centre.
     fn at(&self, offset: Vec3) -> Vec3 {
+        let raw = self.raw(offset);
+        std::array::from_fn(|k| {
+            let slack = SLACK * (self.high[k] - self.low[k]);
+            raw[k].clamp(self.low[k] - slack, self.high[k] + slack)
+        })
+    }
+
+    /// The same without limits.
+    fn raw(&self, offset: Vec3) -> Vec3 {
         let there = self.slopes(offset);
         std::array::from_fn(|k| {
             let mean = scale(0.5, add(self.slopes[k], there[k]));
-            let slack = SLACK * (self.high[k] - self.low[k]);
-            (self.value[k] + dot(mean, offset)).clamp(self.low[k] - slack, self.high[k] + slack)
+            self.value[k] + dot(mean, offset)
         })
     }
 }
@@ -211,6 +233,9 @@ impl Carried {
             force: false,
             work: 0.0,
             heat: None,
+            damped: false,
+            growth: 0.0,
+            careful: true,
         }
     }
 
@@ -242,6 +267,7 @@ impl Carried {
             velocities: cells().map(|i| gas.cells[i].velocity()).collect(),
             turns: turns.collect(),
             fits,
+            seep: Vec::new(),
             least: LEAST * self.largest(),
         }
     }
@@ -274,7 +300,10 @@ impl Carried {
                     std::array::from_fn(|k| shift(identity[k], -0.5 * dt, add(late[k], early[k])));
                 let way = sub(origin, moved);
                 let along = left(way, &fit.slopes(origin));
-                let a = sub(fit.at(origin), left(along, &map));
+                let mut a = sub(fit.at(origin), left(along, &map));
+                if let Some(seep) = before.seep.get(i) {
+                    a = shift(a, dt, *seep);
+                }
                 if !a.iter().all(|x| x.is_finite()) {
                     return Err("it is not finite");
                 }
@@ -396,11 +425,11 @@ impl Carried {
     /// The potential as bytes that belong to one restart file.
     pub fn to_bytes(&self, state: &[u8]) -> Vec<u8> {
         let kind = match (&self.heat, self.force) {
-            (Some(_), _) => HEATED,
-            (None, true) => FORCED,
-            (None, false) => MAGIC,
+            (Some(_), _) => 4,
+            (None, true) => 3,
+            (None, false) => 0,
         };
-        let mut out = kind.to_vec();
+        let mut out = KINDS[kind].0.to_vec();
         out.extend(Sha256::digest(state));
         out.extend(self.linear.to_le_bytes());
         if self.force {
@@ -409,6 +438,11 @@ impl Carried {
         if let Some(heat) = &self.heat {
             out.extend(heat.given.to_le_bytes());
             out.extend(heat.taken.to_le_bytes());
+        }
+        if self.force {
+            let flags = [self.careful, self.damped].map(f64::from);
+            let numbers = [self.growth, flags[0], flags[1]];
+            out.extend(numbers.iter().flat_map(|x| x.to_le_bytes()));
         }
         out.extend((self.potential.len() as u64).to_le_bytes());
         let numbers = self.potential.as_flattened().iter();
@@ -425,16 +459,13 @@ impl Carried {
     pub fn from_bytes(bytes: &[u8], state: &[u8]) -> Result<Self, &'static str> {
         let body = bytes.len().checked_sub(32).ok_or("the file is too short")?;
         let (body, digest) = bytes.split_at(body);
-        let heated = body.starts_with(HEATED);
-        let force = heated || body.starts_with(FORCED);
-        // Numbers between the count of linear fits and that of the cells.
-        let sums = if heated { 3 } else { usize::from(force) };
-        if Sha256::digest(body).as_slice() != digest
-            || body.len() < 56 + 8 * sums
-            || !(force || body.starts_with(MAGIC))
+        let kind = KINDS.iter().find(|(kind, _)| body.starts_with(*kind));
+        let sums = kind.map_or(0, |kind| kind.1);
+        if Sha256::digest(body).as_slice() != digest || body.len() < 56 + 8 * sums || kind.is_none()
         {
             return Err("the file is damaged or of another kind");
         }
+        let (heated, later) = (sums == 3 || sums == 6, sums > 3);
         if Sha256::digest(state).as_slice() != &body[8..40] {
             return Err("the file belongs to another state");
         }
@@ -462,7 +493,11 @@ impl Carried {
                 taken: sums[2],
             }),
             work: sums.first().copied().unwrap_or(0.0),
-            force,
+            force: !sums.is_empty(),
+            // The older kinds did not count the growth.
+            growth: if later { sums[sums.len() - 3] } else { 0.0 },
+            careful: !later || sums[sums.len() - 2] != 0.0,
+            damped: later && sums[sums.len() - 1] != 0.0,
         })
     }
 }
@@ -477,6 +512,7 @@ fn curl([x, y, z]: &[Vec3; 3]) -> Vec3 {
     [z[1] - y[2], x[2] - z[0], y[0] - x[1]]
 }
 
+mod damp;
 mod force;
 mod heat;
 pub(crate) use force::Pushes;
