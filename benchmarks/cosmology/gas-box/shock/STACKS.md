@@ -67,3 +67,28 @@ If every limit holds, the item can be closed for this program, with all four rec
 
 A result here holds for a plane wave on a lattice, with this softening and this motion of the mesh. The cosmological box keeps `Motion::Angled` and its short softening:
 its haloes are round, their cells are not stacked, and [their gas is tested apart](../angle/heat/README.md).
+
+## State on 30 December 2026: both runs with 64³ cells hold, 128³ is not finished
+
+Written at 18:20 UTC. **This is no verdict.** The registration needs `128-stacked` and the first two rules between the runs, so the item stays open.
+
+`64-stacked` took 221 steps and `64-stacked-finer` 432, none repeated. Both keep every limit for 64³. The largest errors at a = 1.2, 1.35 and 1.5:
+
+| Measure | 64-stacked | 64-stacked-finer | Limit |
+|---|---:|---:|---:|
+| Total heat | 0.7% | 0.6% | 10% |
+| Mass inside the front | 0.0091 | 0.0085 | 0.031 |
+| Distance of the front | 18.7% | 19.2% | 30% |
+| Density | 9.0% | 9.7% | 15% |
+| Speed | 0.59% | 0.60% | 2% |
+| Heat | 8.9% | 10.8% | 20% |
+| Entropy, dex | 0.170 | 0.177 | 0.40 |
+| Distance of the fold | 2.1% | 2.1% | 10% |
+| Jump at a = 1.5 | 1.004 | 1.005 | 0.85 to 1.10 |
+
+Before the fold the heat is within 1.2% of pure compression in the first run and 0.3% in the second. No gas is too cold.
+
+Numbers: [64-stacked.json](rows/64-stacked.json) with its [history](rows/64-stacked-history.tsv), [64-stacked-finer.json](rows/64-stacked-finer.json) with its [history](rows/64-stacked-finer-history.tsv).
+
+`128-stacked` had reached a = 1.2 after 347 steps, none repeated. Its profiles have not been looked at. Its limits are tighter: 10% in density and heat, 5% in the distance of the fold.
+When it ends, `profile.py judge rows/reference-4096.json OUT.json 64-stacked 64-stacked-finer 128-stacked` gives the verdict.

@@ -90,3 +90,7 @@ The program of the runs is that of commit 167612bf5, in which the grains take ha
 
 The first version of the grains stopped with an error in a small test with turbulent gas. Cells that were nearly empty next to dense ones got grains with runaway speeds.
 A second one was accurate only to first order in time. Both were replaced before any run counted. The tests are in the module.
+
+## State on 30 December 2026
+
+Written at 18:20 UTC. None of the three runs had started, and no height of the grains has been looked at.
