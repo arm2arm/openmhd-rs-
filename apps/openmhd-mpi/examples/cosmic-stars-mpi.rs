@@ -1,0 +1,341 @@
+//! Dense G3 replay. See benchmarks/cosmology/stellar-mpi/PROTOCOL.md.
+//! Only summaries and fixed-size fingerprints cross ranks for diagnostics.
+
+use cosmology::FlatLambdaCdm;
+use galaxy_sim::{
+    cosmic::{Accuracy, CosmicError, Dark, GAMMA, K08Config, SourceBudget, StarConfig, Universe},
+    gas::{Gas, Motion, Primitive, bounds, conserved},
+    vector::scale,
+    voronoi::Domain,
+};
+use mhd_parallel::peers::{current, ordered, range};
+use mpi::{Threading, traits::*};
+use sha2::{Digest, Sha256};
+
+const SIDE: usize = 16;
+const N: usize = SIDE * SIDE * SIDE;
+const A: f64 = 0.01;
+const DA: f64 = 1e-7;
+const BOX: Domain = Domain::cube(1.0, true);
+
+fn layout() -> (usize, usize) {
+    current().map_or((0, 1), |p| (p.rank(), p.size()))
+}
+
+fn dense(divided: bool) -> (Universe, StarConfig) {
+    let (rank, size) = layout();
+    let background = FlatLambdaCdm::new(100.0, 1.0, 43.018_708_368_144_7).unwrap();
+    let density = background.mean_density_today();
+    let lattice = |i: usize, offset: f64| {
+        [i % SIDE, i / SIDE % SIDE, i / (SIDE * SIDE)].map(|k| (k as f64 + offset) / SIDE as f64)
+    };
+    let velocity = scale(A, [7.0, -3.0, 2.0]);
+    // Neutral specific energy in SI, as in galaxy_ism::closure::neutral_energy.
+    let temperature = 0.6 * 1000.0 + 0.4 * 40000.0;
+    let heat =
+        1.380_649e-23 * temperature * (0.76 + 0.24 / 4.0) / ((GAMMA - 1.0) * 1.672_621_925_95e-27);
+    let initial = Primitive {
+        density: 0.16 * density,
+        velocity,
+        pressure: (GAMMA - 1.0) * 0.16 * density * (A.powi(2) * heat / 1e6),
+        tracers: [0.001, 0.6, 0.0, 0.0],
+    };
+    let limits = bounds(N, size);
+    let own = limits[rank]..limits[rank + 1];
+    let sites = own.clone().map(|i| lattice(i, 0.25)).collect();
+    let volume = 1.0 / N as f64;
+    let gas = if divided {
+        let cells = vec![conserved(&initial, volume, GAMMA); own.len()];
+        Gas::divided(
+            BOX,
+            GAMMA,
+            Motion::Flow,
+            N,
+            (sites, cells),
+            &vec![volume; own.len()],
+        )
+    } else {
+        Gas::new(BOX, GAMMA, Motion::Flow, sites, |_| initial)
+    }
+    .unwrap();
+    let dark = range(rank, size, N)
+        .map(|i| {
+            let mut position = lattice(i, 0.75);
+            if i % 4 == 1 {
+                position[0] += 0.02;
+            }
+            Dark {
+                mass: 0.84 * density * volume,
+                position,
+                velocity,
+            }
+        })
+        .collect();
+    let accuracy = Accuracy {
+        mesh: 32,
+        softening: 0.01,
+        opening: 0.3,
+        longest: 0.02,
+        fall: 0.01,
+        courant: 0.3,
+        gas_steps: 4,
+        cool: 100.0,
+    };
+    let run = if divided {
+        Universe::divided(background, accuracy, A, gas, dark, N)
+    } else {
+        Universe::new(background, accuracy, A, gas, dark)
+    }
+    .unwrap();
+    let config = StarConfig {
+        h: 0.678,
+        target_mass: 2e-7 * initial.density * volume,
+        seed: [17; 32],
+        wind: None,
+    };
+    (run, config)
+}
+
+// Four wrapping sums of SHA-256 words from independent ID-tagged records.
+// Each rank only fingerprints its own rows. Include the table name in the tag.
+#[derive(Default)]
+struct Fingerprint([i64; 4]);
+
+impl Fingerprint {
+    fn add(&mut self, tag: &[u8], id: usize, parts: &[&[f64]]) {
+        let mut h = Sha256::new()
+            .chain_update(tag)
+            .chain_update((id as u64).to_le_bytes());
+        for v in parts.iter().copied().flatten() {
+            h.update(v.to_le_bytes());
+        }
+        for (sum, chunk) in self.0.iter_mut().zip(h.finalize().as_chunks::<8>().0) {
+            *sum = sum.wrapping_add(i64::from_le_bytes(*chunk));
+        }
+    }
+
+    fn finish(mut self) -> String {
+        if let Some(peers) = current() {
+            peers.sum(&mut self.0).unwrap();
+        }
+        let [a, b, c, d] = self.0;
+        format!("{a:016x}{b:016x}{c:016x}{d:016x}")
+    }
+}
+
+fn report(run: &Universe) {
+    let (rank, size) = layout();
+    let gas = &run.gas;
+    let sources = run.sources();
+    let mut cells = Fingerprint::default();
+    let mut dark = Fingerprint::default();
+    let mut stars = Fingerprint::default();
+    let mut births = Fingerprint::default();
+    let mut force = Fingerprint::default();
+    let pull = run.pull();
+    let own = gas.own();
+    assert_eq!(pull.len(), own.len() + run.dark.len() + run.stars().len());
+    for (local, i) in own.clone().enumerate() {
+        let q = gas.cells[i];
+        let name = gas.name(i);
+        let expected = sources.map_or(0.0, |s| s.expected_by_cell[local]);
+        cells.add(
+            b"gas",
+            name,
+            &[
+                &gas.sites[i],
+                &[q.mass, q.energy, expected],
+                &q.momentum,
+                &q.tracers,
+            ],
+        );
+        force.add(b"g", name, &[&pull[local]]);
+    }
+    for (local, p) in run.dark.iter().enumerate() {
+        let name = N + range(rank, size, N).start + local;
+        dark.add(b"dark", name, &[&[p.mass], &p.position, &p.velocity]);
+        force.add(b"g", name, &[&pull[own.len() + local]]);
+    }
+    for (local, p) in run.stars().iter().enumerate() {
+        let name = p.id.entity().counter() as usize;
+        assert_eq!(name, 2 * N + size * local + rank);
+        assert!(p.parent.entity().counter() < N as u64);
+        let key = [
+            p.parent.entity().counter() as f64,
+            p.step as f64,
+            p.birth_a,
+            p.birth_seconds,
+        ];
+        births.add(b"id", name, &[&key]);
+        stars.add(
+            b"star",
+            name,
+            &[
+                &key,
+                &[p.mass, p.metals, p.thermal],
+                &p.position,
+                &p.velocity,
+            ],
+        );
+        force.add(b"g", name, &[&pull[own.len() + run.dark.len() + local]]);
+    }
+    let digests = [cells, dark, stars, births, force].map(Fingerprint::finish);
+    let inventory = |mut totals: [f64; 4]| {
+        for q in &gas.cells[own] {
+            totals[0] += q.mass;
+            totals[1] += q.tracers[0];
+        }
+        for p in run.stars() {
+            totals[2] += p.mass;
+            totals[3] += p.metals;
+        }
+        totals
+    };
+    let masses = match current() {
+        Some(peers) => ordered(&*peers, [0.0; 4], inventory).unwrap(),
+        None => inventory([0.0; 4]),
+    };
+    let e = run.energy();
+    let (momentum, _) = run.momentum();
+    let b = sources.map_or(SourceBudget::default(), |s| s.last);
+    let sfr = sources.map_or(0.0, |s| b.expected_sfr(s.config));
+    let count = sources.map_or(0, |s| s.star_count());
+    let budget = [
+        b.seconds,
+        b.expected,
+        b.formed,
+        b.returned,
+        b.drawn,
+        b.new_metals,
+        b.stellar_metals,
+        b.cooled,
+        b.heated,
+        b.supernovae,
+        b.stellar_thermal,
+        b.stellar_kinetic,
+        b.scaled_thermal,
+        b.scaled_binding,
+        b.scaled_wind,
+        sfr,
+        b.stellar_momentum[0],
+        b.stellar_momentum[1],
+        b.stellar_momentum[2],
+    ];
+    let energy = [e.thermal, e.kinetic, e.owed, e.potential, run.released];
+    if rank == 0 {
+        println!(
+            "BOX {{\"step\":{},\"a\":{},\"stars\":{},\"hash\":{digests:?},\"inventory\":{masses:?},\"momentum\":{momentum:?},\"energy\":{energy:?},\"budget\":{budget:?}}}",
+            run.steps, run.a, count
+        );
+    }
+}
+
+fn rejection(run: &mut Universe) {
+    let rank = layout().0;
+    assert!(run.step(A + (rank + 1) as f64 * DA).is_err());
+    let bad = run.gas.own().find(|&i| run.gas.name(i) == N - 1);
+    let good = bad.map(|i| run.gas.cells[i]);
+    if let Some(i) = bad {
+        run.gas.cells[i].tracers[0] = 0.03 * run.gas.cells[i].mass;
+    }
+    let before = run.gas.cells.clone();
+    let sites = run.gas.sites.clone();
+    let dark = run.dark.clone();
+    let pull = run.pull().to_vec();
+    let err = run.step(A + DA).unwrap_err();
+    if let Some(i) = bad {
+        assert!(matches!(err,CosmicError::Source{cell,..} if cell == N-1));
+        assert_eq!(run.gas.cells[i], before[i]);
+    }
+    assert_eq!(run.gas.cells, before);
+    assert_eq!(run.gas.sites, sites);
+    assert_eq!(run.dark, dark);
+    assert_eq!(run.pull(), pull);
+    assert_eq!(
+        (run.a, run.steps, run.repeated, run.released),
+        (A, 0, 0, 0.0)
+    );
+    assert_eq!(run.sources().unwrap().total, SourceBudget::default());
+    assert!(run.stars().is_empty());
+    if let Some(i) = bad {
+        run.gas.cells[i] = good.unwrap();
+    }
+}
+
+fn replay(mode: &str) {
+    let divided = matches!(mode, "divided" | "guard");
+    let (rank, size) = layout();
+    let (mut run, config) = dense(divided);
+    if divided {
+        assert!(run.enable_stars(config).is_err());
+        if mode == "guard" {
+            let mismatch = StarConfig {
+                seed: [rank as u8; 32],
+                ..config
+            };
+            assert!(run.enable_divided_stars(mismatch).is_err());
+            assert!(run.sources().is_none());
+        }
+        run.enable_divided_stars(config).unwrap();
+        assert!(run.stellar_checkpoint().is_err());
+        assert!(
+            run.enable_k08(K08Config {
+                seed_a: A + DA,
+                anchor: 0,
+                radius_kpc_h: 1.0
+            })
+            .is_err()
+        );
+        assert!(run.sort().is_err());
+        if mode == "guard" {
+            rejection(&mut run);
+        }
+    } else if mode == "serial" {
+        run.enable_stars(config).unwrap();
+    } else {
+        assert_eq!(mode, "plain");
+    }
+    report(&run);
+    let steps = if matches!(mode, "plain" | "guard") {
+        1
+    } else {
+        3
+    };
+    for k in 1..=steps {
+        let prior = run.stars().first().copied();
+        let count = run.sources().map_or(0, |s| s.star_count());
+        let end = A + DA * k as f64;
+        run.step(end).unwrap();
+        assert_eq!(run.a, end);
+        if let Some(s) = run.sources() {
+            assert!((1..N).contains(&(s.star_count() - count)));
+            assert!(s.last.cooled > 0.0 && s.last.expected > 0.0 && s.last.supernovae > 0.0);
+            if let Some(p) = prior {
+                assert_ne!(p.position, s.stars[0].position);
+            }
+        }
+        report(&run);
+    }
+    println!(
+        "COMPLETE mode={mode} rank={rank} size={size} pid={}",
+        std::process::id()
+    );
+}
+
+fn main() {
+    let mode = std::env::args().nth(1).unwrap();
+    let (universe, support) = mpi::initialize_with_threading(Threading::Funneled).unwrap();
+    let world = universe.world();
+    if support < Threading::Funneled {
+        world.abort(2);
+    }
+    let result = if matches!(mode.as_str(), "plain" | "serial") {
+        assert_eq!(world.size(), 1);
+        std::panic::catch_unwind(|| replay(&mode))
+    } else {
+        openmhd_mpi::peers::run_here(&world, || std::panic::catch_unwind(|| replay(&mode)))
+    };
+    if result.is_err() {
+        world.abort(1);
+    }
+}
