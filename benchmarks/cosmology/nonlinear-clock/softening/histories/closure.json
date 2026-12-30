@@ -1,0 +1,52 @@
+{
+ "schema": "openmhd.c1.matched-box-closure.v1",
+ "milestone": "C1",
+ "item": "Verify on the matched 3D cosmological initial conditions",
+ "issue": 66,
+ "decision": "closed by the owner with one failed limit on record",
+ "date_utc": "2026-12-30",
+ "authorization": "On 2026-12-30 the project owner was asked whether to close this item with its one missed halo count on record, and answered \"Yes\" (prompt.md).",
+ "check": {
+  "verdict": "failed",
+  "failed_limit": "halos of 256 to 511 particles at a = 1, softening 0.02 Mpc/h, clocks coarse and local",
+  "measured": {
+   "coarse": 35,
+   "local": 42,
+   "difference": 7
+  },
+  "limit": 6.48,
+  "reason": "Not established. The neighbouring bin differs by 8 the other way, so halos near 256 particles may have changed sides. Single halos were not followed.",
+  "passed": [
+   "All 144 comparisons of power between clocks",
+   "The other 23 of 24 halo counts",
+   "The checks of files, clocks and momentum of all runs"
+  ]
+ },
+ "unchanged": [
+  "The registered criterion and every limit.",
+  "The failed verdict."
+ ],
+ "not_covered": "Halo profiles, larger samples of halos, softenings outside 0.005 to 0.02 Mpc/h, gas, and the choice of one softening.",
+ "evidence": [
+  {
+   "path": "benchmarks/cosmology/nonlinear-clock/softening/histories/PROTOCOL.md",
+   "bytes": 6148,
+   "sha256": "53a57e70e12dc57d2b1562df93e8d727f8328949453bb41d2879a263558f85f5"
+  },
+  {
+   "path": "benchmarks/cosmology/nonlinear-clock/softening/histories/full.json.gz",
+   "bytes": 25406,
+   "sha256": "9cbb92005fd5535db8d97d58398c6b966a978318d2c5a341c87edf061f385812"
+  },
+  {
+   "path": "benchmarks/cosmology/nonlinear-clock/softening/histories/decision.py",
+   "bytes": 1456,
+   "sha256": "c2a70ff22d8d454f55efbce13417a7410898b9daa88bdec158390128caa21418"
+  },
+  {
+   "path": "benchmarks/cosmology/nonlinear-clock/softening/histories/full/provenance.json",
+   "bytes": 10736,
+   "sha256": "12e9957e82dd09a71e984ac38c1ec9d47f91bef6bd1d9e8bd4f40a6d1e96740a"
+  }
+ ]
+}

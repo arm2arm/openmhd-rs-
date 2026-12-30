@@ -52,7 +52,7 @@ No limit was registered for this part. The table gives the largest or the full r
 - The softenings 0.005 to 0.02 give the same large-scale power and nearly the same halo counts in this box. The study does not choose one of them.
 - Halo profiles were not compared. The [force itself](../RESULTS.md) changes by half when ε is halved, so the centres of halos can still differ.
 - This is one box of 100 Mpc/h with few halos per bin.
-- The registered rule asks all four clocks to pass at each softening. ε = 0.02 did not, and the item in the roadmap stays open.
+- The registered rule asks all four clocks to pass at each softening. ε = 0.02 did not. On 30 December 2026 the owner [closed the roadmap item](closure.json) with this failure on record. The verdict above does not change.
 
 ## Files and how to repeat
 
