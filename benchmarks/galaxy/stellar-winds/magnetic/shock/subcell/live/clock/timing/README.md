@@ -107,7 +107,7 @@ wider reconstruction failures](../../../README.md), [six undamped
 discrepancies](../../../../README.md#six-archive-comparisons-failed)
 and [strong-field limit](../../../../../DAMPING.md) remain.
 
-The next useful comparison would include the motion of the face
-during the predicted crossing and preserve one shared conservative
-transfer. This measurement alone cannot establish that the split
-rule improves a live gas evolution or a magnetic shock.
+The [moving-face replay](motion/README.md) follows the generator
+motion between the two meshes. It compares mechanical work and the
+full integration error using the same archived gas histories. Both
+measurements leave live gas and magnetic stability untested.
