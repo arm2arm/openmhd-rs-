@@ -1,0 +1,11 @@
+{
+  "command": "set -eu; echo '4bd416cb6ba6f54173ef942bbbb3b90299b35a6e599bcdac4db2cfb04fb02d7d  unit.bin' | sha256sum -c -; gzip -n -9 -c unit.bin > unit.gz; sha256sum unit.bin unit.gz > compression-receipt; cat compression-receipt",
+  "cpu": 1,
+  "ended": "2026-12-30T19:18:42",
+  "image": "sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+  "memory": "2Gi",
+  "receipt": "4bd416cb6ba6f54173ef942bbbb3b90299b35a6e599bcdac4db2cfb04fb02d7d  unit.bin\naa3fecf2755dabb741388a59fab7d7f5d3262b550600c3d1fe4122a6cb2f16c7  unit.gz\n",
+  "started": "2026-12-30T19:18:36",
+  "status": "finished",
+  "workflow": "om26-ct547-0ea06ee245-build.1.1"
+}

@@ -9,7 +9,7 @@ uses this interface in serial and divided boxes.
 
 [Registered limits](PROTOCOL.md) · [Units, model and identity](MODEL.md) ·
 [REANA evidence](evidence/runs.json) · [Measured values](results.json) ·
-[Reproduction](REPLAY.md)
+[Reproduction](REPLAY.md) · [Cold C⁺ line control](cii/README.md)
 
 ## Rates and cooling times
 
@@ -81,9 +81,11 @@ verified the recorded errors, digests and case order. The archived
 generated tables. The workspace test suite was outside this comparison.
 
 The tests cover ordinary gas at fixed density, abundance and epoch.
-The threshold was chosen to keep the gas in one phase. The code
-does not yet register an enriched low-temperature table, update the
-star formation threshold or follow metal-dependent phase balance,
-stellar feedback or black-hole fueling through a cosmological history.
+The threshold was chosen to keep the gas in one phase. A separate
+[cold carbon experiment](cii/MODEL.md) covers the 158 μm line at
+100–2,000 K with an imposed charge state. A consistent enrichment
+history across the full temperature range, the star formation
+threshold and the resulting effects on phase balance, feedback and
+black-hole fueling remain open.
 See the separate [source and restart checks](coupled/PROTOCOL.md) and
 [matched expanding volumes](coupled/VOLUME.md) for the driver integration.
