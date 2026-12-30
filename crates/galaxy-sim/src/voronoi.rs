@@ -21,6 +21,8 @@ use std::{
 };
 
 pub(crate) mod divided;
+#[cfg(test)]
+pub(crate) mod planar;
 
 /// Marks a face at the wall of the box.
 pub const WALL: u32 = u32::MAX;

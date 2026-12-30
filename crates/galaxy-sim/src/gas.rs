@@ -16,6 +16,8 @@ use std::{num::NonZeroUsize, ops::Range, sync::Arc};
 mod adapt;
 mod divided;
 #[cfg(test)]
+pub(crate) mod planar;
+#[cfg(test)]
 pub(crate) mod shock_entropy;
 pub use divided::bounds;
 use divided::{Course, flat, folded};
@@ -893,6 +895,8 @@ impl Gas {
                 })
                 .collect();
             let first = self.fluxes(&self.mesh, states, slopes_now, &prepared.velocities);
+            #[cfg(test)]
+            let first = planar::first(self, first);
             let second = self.fluxes(new_mesh, &predicted, slopes_now, &velocities_after);
             let slips: &mut Vec<f64> = slips.get_or_insert_with(|| {
                 if mesh.is_some() {
@@ -965,6 +969,21 @@ impl Gas {
                 })
                 .collect();
             if trial == 3 || self.most(bad.len() as f64) <= 0.0 {
+                #[cfg(test)]
+                planar::record(
+                    self,
+                    planar::Stage {
+                        sites: &sites,
+                        mesh: new_mesh,
+                        predicted: &predicted,
+                        cells: &cells,
+                        speeds: [&prepared.velocities, &velocities_after],
+                        fluxes: [&first, &second],
+                        slips,
+                        dt,
+                        trial,
+                    },
+                );
                 break (cells, [first, second], std::mem::take(slips));
             }
             // Cells without thermal energy, and their neighbours, repeat the

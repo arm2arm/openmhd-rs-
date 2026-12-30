@@ -449,3 +449,5 @@ mod core;
 mod crossing;
 
 mod entropy;
+
+mod planar;

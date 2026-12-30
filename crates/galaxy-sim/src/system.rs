@@ -812,6 +812,8 @@ impl System {
                 before
             });
             #[cfg(test)]
+            crate::gas::planar::arm(&self.names, self.time + (whole - left));
+            #[cfg(test)]
             let mut flux = crate::gas::shock_entropy::Replay::begin(&self.gas, dt);
             let moved = match self.gas.step(&prepared, dt) {
                 Ok(moved) => moved,
