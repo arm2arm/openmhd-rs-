@@ -59,7 +59,7 @@ exit "$rc"
 """
 
 
-def prepare(phase, binary, dest):
+def prepare(phase, binary, dest, *, matrix=commands):
     sys.path.insert(0, str(HERE.parents[4] / 'scripts'))
     from reana_cases import IMAGE
 
@@ -76,7 +76,7 @@ def prepare(phase, binary, dest):
             'workflow': {'type': 'serial', 'specification': {'steps': [step]}},
             'outputs': {'files': ['progress', 'receipt']}}
     dest.mkdir(parents=True, exist_ok=False)
-    for name, command in commands(phase):
+    for name, command in matrix(phase):
         case = dest / name
         case.mkdir()
         for filename, data in chunks.items():
