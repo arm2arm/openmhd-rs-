@@ -1,0 +1,98 @@
+"""Independent, read-only C3part01 decoder for both MPI box experiments."""
+
+from hashlib import sha256
+from math import fsum, isfinite
+from struct import pack, unpack_from
+
+
+def require(ok, label):
+    if not ok:
+        raise ValueError(label)
+
+
+def decode(data, ranks, cells, target, first, end, sink=False):
+    key = sha256(data[:2016]).digest()
+    require(data[:8] == b"C3part01" and key == data[2016:2048], "header digest")
+    require(unpack_from("<2d", data, 8) == ((1., 8.) if sink else (0., 0.)), "clock")
+    cursor = 24
+    if sink:
+        require(unpack_from("<8s2dQ", data, cursor) == (b"C3k08v01", 0.0101, 245., 4095),
+                "sink settings")
+        cursor += 32
+    require(data[cursor:cursor+8] == b"C3star01", "thermal model")
+    controls = unpack_from("<13d2Q", data, cursor + 8)
+    require(controls[9:11] == (0.678, target) and controls[-2:] == (32, 4), "source settings")
+    require(data[cursor+128:cursor+160] == (17).to_bytes(32, "little"), "stellar key")
+    cursor += 160
+    writers, gas, dark, stars = unpack_from("<4Q", data, cursor)
+    require((writers, gas, dark) == (ranks, cells, cells), "rank and matter counts")
+    require(stars <= len(data) // 112, "stellar count")
+    cursor += 32
+    state = unpack_from("<11d", data, cursor)
+    require(state[:2] == (end, first) and state[5] == 50., "epochs or width")
+    motion, steps, repeated = unpack_from("<3Q", data, cursor + 88)
+    require(motion == 1 and (steps == 0) == (first == end), "motion or steps")
+    cursor += 112
+    last = unpack_from("<17d", data, cursor)
+    total = unpack_from("<17d", data, cursor + 136)
+    cursor += 272
+    hole = ()
+    if sink:
+        present, *hole = unpack_from("<Q25d", data, cursor)
+        require(present == 1, "inactive K08 fixture")
+        cursor += 208
+    require(all(map(isfinite, [*state, *last, *total, *hole])), "nonfinite header")
+    require(not any(data[cursor:2016]), "padding")
+    cursor = 2048
+    pages = 0
+
+    def records(count, extent, width):
+        nonlocal cursor, pages
+        out = [None] * count
+        for r in range(ranks):
+            ids = extent(r)
+            for start in range(0, len(ids), 256):
+                chunk = ids[start:start + 256]
+                stop = cursor + len(chunk) * width
+                digest = sha256(key + pack("<Q", cursor) + data[cursor:stop]).digest()
+                require(digest == data[stop:stop+32], f"page digest at byte {cursor}")
+                for j, index in enumerate(chunk):
+                    at = cursor + j * width
+                    require(out[index] is None, "repeated record")
+                    out[index] = data[at:at+width]
+                cursor = stop + 32
+                pages += 1
+        require(None not in out, "missing record")
+        return out
+
+    def edge(r):
+        return min(gas, ((gas + 1023) // 1024 * r // ranks) * 1024)
+
+    tables = {
+        "gas": records(gas, lambda r: range(edge(r), edge(r + 1)), 112),
+        "dark": records(dark, lambda r: range(dark*r // ranks, dark*(r + 1) // ranks), 56),
+        "stars": records(stars, lambda r: range(r, stars, ranks), 112),
+    }
+    require(cursor == len(data), "trailing bytes")
+    hashes = {k: sha256(b"".join(rows)).hexdigest() for k, rows in tables.items()}
+    material = [unpack_from("<14d", row) for row in tables["gas"]]
+    particles = [unpack_from("<7d", row) for row in tables["dark"]]
+    births = [unpack_from("<3Q11d", row) for row in tables["stars"]]
+    for q in material:
+        require(all(map(isfinite, q)) and q[3] > 0 and q[6] > 0 and q[5] >= 0 and
+                q[4] > 0.5 * fsum(p*p for p in q[7:10]) / q[3] and
+                all(0 <= x < 50. for x in q[:3]) and all(0 <= z <= q[3] for z in q[10:12]),
+                "gas state")
+    for p in particles:
+        require(all(map(isfinite, p)) and p[0] > 0 and all(0 <= x < 50. for x in p[1:4]),
+                "dark state")
+    for i, b in enumerate(births):
+        require(all(map(isfinite, b)) and b[0] == gas + dark + i and b[1] < gas and
+                0 < b[2] <= steps and first < b[3] <= end and 0 < b[4] <= total[0] and
+                b[5] > 0 and 0 <= b[6] <= b[5] and all(0 <= x < 50. for x in b[8:11]),
+                "stellar state or ID")
+    return dict(pages=pages, steps=steps, repeated=repeated, epoch=end, cells=gas,
+                gas=fsum(q[3] for q in material), gas_metals=fsum(q[10] for q in material),
+                volume=fsum(q[6] for q in material), dark=fsum(p[0] for p in particles),
+                birth_records=births, stars=stars, hashes=hashes, last=last, total=total,
+                hole=hole, expected_by_cell=fsum(q[5] for q in material))

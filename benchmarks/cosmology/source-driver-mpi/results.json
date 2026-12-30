@@ -1,0 +1,99 @@
+{
+  "accreted_msun_per_h": 1159.463029688078,
+  "cases": {
+    "direct3": {
+      "baryon_error": 5.274869268104711e-14,
+      "dark": 901100.4118274408,
+      "epoch": 0.010101,
+      "gas": 167165.41073934676,
+      "hashes": {
+        "dark": "0142b4ece74b28ae5c91c2de03fc0cc8b5fb5d7d5fa458593b19ede23f53ebbd",
+        "gas": "e3039262da395a3515693bbeb122e57f551f8c7e9a5bd4b98a7da11f914a90be",
+        "stars": "05d0e0db5bcc9627c940db44d3cf53968a89386c550e151821779e8b3bc4701a"
+      },
+      "metal_error": 6.042638300585553e-14,
+      "pages": 67,
+      "repeated": 0,
+      "sfr_msun_yr": 743814.6156279775,
+      "stars": 8192,
+      "steps": 2
+    },
+    "gas1": {
+      "baryon_error": 1.218616662598511e-15,
+      "dark": 901100.4118274408,
+      "epoch": 0.0100002,
+      "gas": 167178.7253967365,
+      "hashes": {
+        "dark": "ad16036723a7d4d678a0ef7c311d454ed8f90ffd032db005d3b656cc02888ba1",
+        "gas": "63116ae66a10177b7b28454b83b6d148c289b32126a1c31463624204324d1d0d",
+        "stars": "cddc4f66c7f1ddf0b8de7a4ad04533c0ee64839133b41cee8a48d3a3bcc267ff"
+      },
+      "metal_error": 1.8700809332723493e-15,
+      "pages": 3,
+      "repeated": 0,
+      "sfr_msun_yr": 763755.4753702364,
+      "stars": 128,
+      "steps": 2
+    },
+    "gas2": {
+      "baryon_error": 1.218616662598511e-15,
+      "dark": 901100.4118274408,
+      "epoch": 0.0100001,
+      "gas": 167178.73885311908,
+      "hashes": {
+        "dark": "18b881d64a6ee687bbe6e7d82f35a9a6251a6cf0fe6c221cbaee50041a59699c",
+        "gas": "ed896bff759043d986f181857ad70ce1960366dfb9c3023a7c1f957876063798",
+        "stars": "65c99c4a2391a7c977e41cb61c4cdd21f48513195f4b95fbc97ec100dfbd19ed"
+      },
+      "metal_error": 3.400152625019385e-16,
+      "pages": 5,
+      "repeated": 0,
+      "sfr_msun_yr": 763775.4876721118,
+      "stars": 64,
+      "steps": 1
+    },
+    "resume3": {
+      "baryon_error": 5.274869268104711e-14,
+      "dark": 901100.4118274408,
+      "epoch": 0.010101,
+      "gas": 167165.41073934676,
+      "hashes": {
+        "dark": "0142b4ece74b28ae5c91c2de03fc0cc8b5fb5d7d5fa458593b19ede23f53ebbd",
+        "gas": "e3039262da395a3515693bbeb122e57f551f8c7e9a5bd4b98a7da11f914a90be",
+        "stars": "05d0e0db5bcc9627c940db44d3cf53968a89386c550e151821779e8b3bc4701a"
+      },
+      "metal_error": 6.042638300585553e-14,
+      "pages": 67,
+      "repeated": 0,
+      "sfr_msun_yr": 743814.6156279775,
+      "stars": 8192,
+      "steps": 2
+    },
+    "seed2": {
+      "baryon_error": 3.725485225658171e-14,
+      "dark": 901100.4118274408,
+      "epoch": 0.0101,
+      "gas": 167165.5424458573,
+      "hashes": {
+        "dark": "06a346926de7ef5915d1193c30c62525c59a76339409f9be1789d19e5d2c321d",
+        "gas": "73bd2debafce718de6f85efbabd3593966da55eb324c813a0989158c8fba4772",
+        "stars": "307270d1f94272e2394a287e250b3368f17c9b19161118ea188ef21ac0ea35dd"
+      },
+      "metal_error": 1.7822668618985022e-14,
+      "pages": 48,
+      "repeated": 0,
+      "sfr_msun_yr": 747789.3548493308,
+      "stars": 4096,
+      "steps": 1
+    }
+  },
+  "heat_box_units": 52.10367012430203,
+  "host_stars_at_activation": 6.239554859346452,
+  "identical_hole_and_birth_tables": true,
+  "identical_restart_bytes": false,
+  "max_relative_source_difference": 2.4925353494725822e-14,
+  "refused": [
+    "clock3",
+    "wind2"
+  ]
+}
