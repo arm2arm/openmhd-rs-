@@ -270,3 +270,7 @@ on moving cells or for other flows. The published axial curves
 are clipped at these early times. [Figure 15 agreement](../../FIGURE15.md)
 and all earlier failed limits remain open. No production default,
 numerical limit or acceptance criterion changed.
+
+The [two-sided follow-up](../pressure-interface/README.md)
+repeats these controls and follows four coupled trajectories
+from the discrete seed on both grids through 1/16 of a crossing.

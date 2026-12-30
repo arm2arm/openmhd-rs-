@@ -1,0 +1,601 @@
+{
+  "solver_source": "6d3b56bfb6d657dfd148ef66b01cd581f17c7f70",
+  "comparison_source": "f9a2fbcc8c9e7a1e831ca11c6e420b92c85a1105",
+  "archive": "7b365874621f56a905a9f6272310281fa2eaee07",
+  "comparison": {
+    "name": "om26-itedge6d3b56bfaf9a2f-compare.1",
+    "args": [
+      "timeout",
+      "900",
+      "python3",
+      "-B",
+      "compare.py"
+    ],
+    "threads": 1,
+    "cpu": 1,
+    "memory": "3Gi",
+    "inputs": {
+      "compare.py": "bf59fa5a48592939a1290e7eec5fd1af4c2d0c3281b062b7f788186380bd1d8e",
+      "observe.py": "e8f5ccf271d17fadd4e30780486fc07b2d105e06b3dadbdfbb4d2d3a98acda8a",
+      "audit.py": "99058273c6ccf1c0548ddca4e43e82e1806d4676596f9e25f05337cafedb8ef2",
+      "census.py": "fc1f0417d95b135c17be2499d881c318628c961ec62d43363242e092f7ed7ae3",
+      "measurements.json.xz": "ba0c8c375fe6b6461ad43e8a2497314501b1c41a4bd92184c5681a3668794956",
+      "phase.json": "9153b75afdbc69612627be4e38e595937a131135d64ded9161827fdf91807d3a",
+      "prior.json": "9e94104dc5f567396920fc9940e38f00d7b9af80b90e24dfd85ad2e6f7bc6c5f"
+    },
+    "command_sha256": "8022dd2a5dedbe2010b1c8b5c0b92f33b0a721b18ff0c1260c0d848235eea7dd",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "output_sha256": "ff5405e8f036317cb1bf70f81d9278faaf9873e0b3b4dbd819f2880742077354",
+    "start": "Wed Dec 30 02:33:36 PM UTC 2026",
+    "end": "Wed Dec 30 02:33:36 PM UTC 2026",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "3221225472"
+    ],
+    "receipt": "Wed Dec 30 02:33:36 PM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\nbf59fa5a48592939a1290e7eec5fd1af4c2d0c3281b062b7f788186380bd1d8e  compare.py\ne8f5ccf271d17fadd4e30780486fc07b2d105e06b3dadbdfbb4d2d3a98acda8a  observe.py\n99058273c6ccf1c0548ddca4e43e82e1806d4676596f9e25f05337cafedb8ef2  audit.py\nfc1f0417d95b135c17be2499d881c318628c961ec62d43363242e092f7ed7ae3  census.py\nba0c8c375fe6b6461ad43e8a2497314501b1c41a4bd92184c5681a3668794956  measurements.json.xz\n9153b75afdbc69612627be4e38e595937a131135d64ded9161827fdf91807d3a  phase.json\n9e94104dc5f567396920fc9940e38f00d7b9af80b90e24dfd85ad2e6f7bc6c5f  prior.json\nWed Dec 30 02:33:36 PM UTC 2026\nstatus 0\nff5405e8f036317cb1bf70f81d9278faaf9873e0b3b4dbd819f2880742077354  progress\n"
+  },
+  "rust": {
+    "coupled_identity": {
+      "name": "om26-itedge6d3b56bfc-coupled-identity.1",
+      "args": [
+        "timeout",
+        "900",
+        "./solver",
+        "--exact",
+        "moving3::frozen_tube::faces::recovery::common::zones::rim::coupled::coupled_identity",
+        "--nocapture"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "3Gi",
+      "inputs": {
+        "solver": "594ef6f5a17c1abff9925980e14e2a5d79c035dcdc7c94d7e396657ce2ceb118"
+      },
+      "command_sha256": "43a95806271ac6493deb2d263967465cbaf7e8527837d2d665f3132c560c708f",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "97e0ce1a4c86b4731d8a9d88096d0d167416df24b4875ccf20fdb7e3f57a33a9",
+      "start": "Wed Dec 30 01:54:33 PM UTC 2026",
+      "end": "Wed Dec 30 01:54:34 PM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "3221225472"
+      ],
+      "receipt": "Wed Dec 30 01:54:33 PM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\n594ef6f5a17c1abff9925980e14e2a5d79c035dcdc7c94d7e396657ce2ceb118  solver\nWed Dec 30 01:54:34 PM UTC 2026\nstatus 0\n97e0ce1a4c86b4731d8a9d88096d0d167416df24b4875ccf20fdb7e3f57a33a9  progress\n",
+      "progress": "\nrunning 1 test\ntest moving3::frozen_tube::faces::recovery::common::zones::rim::coupled::coupled_identity ... RIM 16 624 784 1648 65460\nFLUX 0 0 8.20102492468546607e-1 4513b236f5c48b8e2b52143cb0dbfcabf9a2cb788e79a5c791a4aa656099ac51\nCHECK 4.71844785465691530e-16 1.28104162229925806e-17 9.99999999911822091e-1 9.99999998269560320e-1 4.67698960953489902e-15 4.44089209850062616e-16 7.40148675322495557e-16 -5.55111506491871643e-16 1.18423788051599281e-15 -9.86864890082071248e-16\nFLUX 0 0 8.20102494021685224e-1 5f7de0cddba0259dd8425b561c0512ec071a78ba2242c4a832946095cdb65b8b\nCHECK 4.99600361081320443e-16 1.43740408644858198e-17 9.99999999815670004e-1 9.99999998512633437e-1 4.38920264175371661e-15 1.11022302462515654e-15 -2.59052036362873440e-16 -5.55111506491871643e-16 -2.96059470128998203e-16 -1.77635680214772836e-15\nRIM 24 608 792 1648 66201\nFLUX 0 0 8.20102493989976922e-1 3e1951de2f2e90213ef556d205489f08be8a47aad15b681900d35ea2f84099b9\nCHECK 4.71844785465691530e-16 3.64332261861570982e-18 9.99999999505417625e-1 9.99999996811729130e-1 4.60764534052875285e-15 1.55431223447521916e-15 -1.48029735064499101e-16 -2.22044602596748677e-16 1.48029735064499111e-15 -2.17110275818055663e-15\nFLUX 0 0 8.20102495484923311e-1 dfc0269a565a504850a37f505b5cb0f8d362278ad6b3c38c5873fc34f0a53a71\nCHECK 4.71844785465691530e-16 5.79107723117674176e-18 9.99999999380648541e-1 9.99999996791899659e-1 4.32737954363601907e-15 8.88178419700125232e-16 -8.51170976620869944e-16 -3.70074337661247754e-17 -1.48029735064499101e-16 -1.77635680214772836e-15\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 426 filtered out; finished in 0.88s\n\n"
+    },
+    "coupled_mixed": {
+      "name": "om26-itedge6d3b56bfc-coupled-mixed.1",
+      "args": [
+        "timeout",
+        "900",
+        "./solver",
+        "--exact",
+        "moving3::frozen_tube::faces::recovery::common::zones::rim::coupled::coupled_mixed",
+        "--nocapture"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "3Gi",
+      "inputs": {
+        "solver": "594ef6f5a17c1abff9925980e14e2a5d79c035dcdc7c94d7e396657ce2ceb118"
+      },
+      "command_sha256": "26fabd00f300b2e1e951aa0e4cfccc5510f89692b523062ac7343eee07f70e3a",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "9931751bf2771938c427eb8049a38a24afff686f8328003fefce2e1aef46e9e7",
+      "start": "Wed Dec 30 01:53:34 PM UTC 2026",
+      "end": "Wed Dec 30 01:53:35 PM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "3221225472"
+      ],
+      "receipt": "Wed Dec 30 01:53:34 PM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\n594ef6f5a17c1abff9925980e14e2a5d79c035dcdc7c94d7e396657ce2ceb118  solver\nWed Dec 30 01:53:35 PM UTC 2026\nstatus 0\n9931751bf2771938c427eb8049a38a24afff686f8328003fefce2e1aef46e9e7  progress\n",
+      "progress": "\nrunning 1 test\ntest moving3::frozen_tube::faces::recovery::common::zones::rim::coupled::coupled_mixed ... RIM 16 624 784 1648 63531\nFLUX 784 784 8.20102492468546607e-1 695e4731efbbcf3502e4a483acd6aaf757e286e8950df99538ff24a381077694\nCHECK 4.71844785465691530e-16 6.32251062810984037e-18 9.99999999776541748e-1 9.99999998021723013e-1 9.00872898649551475e-15 4.44089209850062616e-16 2.96059470128998203e-16 -7.77156109088620320e-16 0.00000000000000000e0 -3.15796764826262807e-15\nFLUX 784 784 8.20102493984129488e-1 2c5e75f921d2dcdf8d0bd638664da1ba3447a925f3aaceedbd959d3fe2bb3983\nCHECK 4.44089209850062616e-16 1.03491083782746435e-17 9.99999999682955831e-1 9.99999997977897959e-1 9.06912728611455910e-15 -1.11022302462515654e-15 1.48029735064499101e-16 -3.33066903895123015e-16 5.92118940257996406e-16 -7.89491912065657018e-16\nRIM 16 624 784 1648 63021\nFLUX 3072 3072 8.20102495902765738e-1 c5315c1d6cb665019e1fd5d864ea41a56a26e8ea135f6de82f68fb0613ccccfc\nCHECK 4.99600361081320443e-16 2.95526524679332664e-18 9.99999999752955837e-1 9.99999998420851743e-1 4.80763173401289526e-15 -3.66373598126301658e-15 4.44089205193497354e-16 -8.88178410386994707e-16 7.40148675322495557e-16 -1.77635680214772836e-15\nFLUX 3072 3072 8.20102497443428224e-1 2f43123697505ad6ef39124b4eace571ad5bc170de91f785350e845fdd52e621\nCHECK 4.71844785465691530e-16 6.24871835332485313e-18 9.99999999665728501e-1 9.99999998402874679e-1 4.81312388032204743e-15 2.22044604925031308e-15 2.22044602596748677e-16 -8.14163542854745083e-16 -1.48029735064499101e-16 -1.77635680214772836e-15\nRIM 24 608 792 1648 61781\nFLUX 792 792 8.20102493951502032e-1 cff4aeec0ee7286dc76890a4a9c05b23bd32e2db5254c223a76e4c42e44935e1\nCHECK 4.44089209850062616e-16 6.50451411591419570e-18 9.99999999285029362e-1 9.99999995728807822e-1 9.95693217780489776e-15 -3.33066907387546962e-16 2.22044602596748677e-16 1.48029735064499111e-15 -3.70074337661247778e-16 -2.36847573619697115e-15\nFLUX 792 792 8.20102495407737386e-1 e3b6a28181d146ca3c7d1700884e805b36786ade12780117affa455b6929da74\nCHECK 4.99600361081320443e-16 8.32486141031070341e-18 9.99999999160833264e-1 9.99999995712157697e-1 9.61155963502063857e-15 8.88178419700125232e-16 3.70074337661247778e-16 5.92118940257996406e-16 1.18423788051599281e-15 -1.77635680214772836e-15\nRIM 24 608 792 1648 61390\nFLUX 3072 3072 8.20102497395222008e-1 f41b7acc914c12be122669ae23c0b31b6af6ab3eb3d5ed035d13814d917e0829\nCHECK 4.71844785465691530e-16 6.86466061852638970e-18 9.99999999253136873e-1 9.99999996612530584e-1 4.90124764349042803e-15 -5.55111512312578270e-16 -1.11022301298374338e-16 7.40148675322495507e-17 8.88178410386994707e-16 -2.96059467024621394e-15\nFLUX 3072 3072 8.20102498837614990e-1 bce6a2ccf629a4332337ca548d8a808b8ccca473a4462395077413e11737689d\nCHECK 4.71844785465691530e-16 5.93230222030650176e-18 9.99999999129793649e-1 9.99999996613838538e-1 4.63058335405396860e-15 -1.55431223447521916e-15 2.96059470128998203e-16 -9.62193277919244233e-16 1.33226761558049206e-15 -1.97372978016414250e-15\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 426 filtered out; finished in 0.94s\n\n"
+    },
+    "coupled_pressure": {
+      "name": "om26-itedge6d3b56bfc-coupled-pressure.1",
+      "args": [
+        "timeout",
+        "900",
+        "./solver",
+        "--exact",
+        "moving3::frozen_tube::faces::recovery::common::zones::rim::coupled::coupled_pressure",
+        "--nocapture"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "3Gi",
+      "inputs": {
+        "solver": "594ef6f5a17c1abff9925980e14e2a5d79c035dcdc7c94d7e396657ce2ceb118"
+      },
+      "command_sha256": "3aefdefd10a6ddae4c86ff6ad0d72ca865d8ceb71fefc05550cc696cdb964e83",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "b08d616309c0a57311f21178d5e7458da18a99a6519cce983ad08862a12d2063",
+      "start": "Wed Dec 30 01:54:24 PM UTC 2026",
+      "end": "Wed Dec 30 01:54:25 PM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "3221225472"
+      ],
+      "receipt": "Wed Dec 30 01:54:24 PM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\n594ef6f5a17c1abff9925980e14e2a5d79c035dcdc7c94d7e396657ce2ceb118  solver\nWed Dec 30 01:54:25 PM UTC 2026\nstatus 0\nb08d616309c0a57311f21178d5e7458da18a99a6519cce983ad08862a12d2063  progress\n",
+      "progress": "\nrunning 1 test\ntest moving3::frozen_tube::faces::recovery::common::zones::rim::coupled::coupled_pressure ... SENSOR 224 38af211e991a00ffd9b669ba4298710324f678b487d695382e7c855b14702275 46f2af607b4eb6740b3c76a701c55de1783c3b4f8d9d6b8b9077ae48b1c0481d\nFLUX 912 912 8.20102495902765738e-1 a8088a42d3edb39ee2a794239291de4760bfe03794dddf241c891dee976cae9b\nCHECK 4.99600361081320443e-16 8.84427390619735748e-18 9.99999999752955837e-1 9.99999998288012226e-1 7.87144552295404641e-15 8.88178419700125232e-16 3.70074337661247778e-16 -1.85037168830623889e-16 -3.70074337661247778e-16 -7.89491912065657018e-16\nSENSOR 224 38af211e991a00ffd9b669ba4298710324f678b487d695382e7c855b14702275 de89fb361df75ddb93a3901de6b99956152861c9d35baa677d20b2696ad1ac67\nFLUX 912 912 8.20102497440190814e-1 c1393bdf9d6454295e7ee9853437c03a5ad2f56a004c0a7c86431617309d3769\nCHECK 4.71844785465691530e-16 2.16002646311790823e-17 9.99999999665696526e-1 9.99999998276242974e-1 7.63730600375757344e-15 -2.22044604925031308e-16 -1.07321557921761852e-15 0.00000000000000000e0 -3.70074337661247778e-16 -1.38161084611489971e-15\nSENSOR 224 38af211e991a00ffd9b669ba4298710324f678b487d695382e7c855b14702275 d68a5cedc45f4daa9c36b4d3a8ca959d284fb12fe01bd40d9ca631410e71e141\nFLUX 912 912 8.20102497391446805e-1 df5c1f48cc64c634abaea23a139b8d02e6fe3a0e48d7399a22b124fa2f98a1bf\nCHECK 4.99600361081320443e-16 2.48574908368176678e-17 9.99999999249949090e-1 9.99999996371923605e-1 7.76864119727535937e-15 -9.99200722162640886e-16 7.40148675322495557e-16 -4.07081771427372541e-16 7.40148675322495557e-16 -3.35534062627904220e-15\nSENSOR 216 8cdf6aeaf2f71edb61eb07da20f4347bb4cc992bd33b181d660616c375e2828b bf6ded710a72fb3ccb079bf187c151252aa8b35fcb45a2824d03d8237317ac75\nFLUX 888 888 8.20102498829712534e-1 14d4659b7e2bf0c8ead67311afa0d002bded858df0fe85b147a6591d1dec791b\nCHECK 4.71844785465691530e-16 8.44531167199911704e-18 9.99999999124767669e-1 9.99999996378423850e-1 8.56410962380688526e-15 0.00000000000000000e0 2.96059470128998203e-16 2.96059470128998203e-16 5.92118940257996406e-16 -2.76322169222979942e-15\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 426 filtered out; finished in 0.77s\n\n"
+    },
+    "coupled_interface": {
+      "name": "om26-itedge6d3b56bfc-coupled-interface.1",
+      "args": [
+        "timeout",
+        "900",
+        "./solver",
+        "--exact",
+        "moving3::frozen_tube::faces::recovery::common::zones::rim::coupled::coupled_interface",
+        "--nocapture"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "3Gi",
+      "inputs": {
+        "solver": "594ef6f5a17c1abff9925980e14e2a5d79c035dcdc7c94d7e396657ce2ceb118"
+      },
+      "command_sha256": "91aa0463ef296d92b4cc1a16ca152413fa13e5b40dfd32d038f85c2714e44a73",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "0f2f6a7ad1b6231c910c01f308c2d643894304a66c2a5aa93c4835c81cebf85c",
+      "start": "Wed Dec 30 01:53:51 PM UTC 2026",
+      "end": "Wed Dec 30 01:53:52 PM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "3221225472"
+      ],
+      "receipt": "Wed Dec 30 01:53:51 PM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\n594ef6f5a17c1abff9925980e14e2a5d79c035dcdc7c94d7e396657ce2ceb118  solver\nWed Dec 30 01:53:52 PM UTC 2026\nstatus 0\n0f2f6a7ad1b6231c910c01f308c2d643894304a66c2a5aa93c4835c81cebf85c  progress\n",
+      "progress": "\nrunning 1 test\ntest moving3::frozen_tube::faces::recovery::common::zones::rim::coupled::coupled_interface ... SENSOR 480 643880c74f32012735eea6150547a93e2da0945b3b5dbf78c44a015749c3f2ee 46f2af607b4eb6740b3c76a701c55de1783c3b4f8d9d6b8b9077ae48b1c0481d\nFLUX 1696 1696 8.20102495902765738e-1 492e111958180d9e6cf5b49cffe0d8079d6b6763b983e75df0175e0cdadc20a5\nCHECK 4.71844785465691530e-16 1.10729767014788233e-17 9.99999999752955837e-1 9.99999998351906005e-1 5.11214410589409606e-15 -1.11022302462515654e-15 7.40148675322495507e-17 -1.03620814545149376e-15 -7.40148675322495507e-17 -1.38161084611489971e-15\nSENSOR 480 643880c74f32012735eea6150547a93e2da0945b3b5dbf78c44a015749c3f2ee a06c0e74e8fd7e79a50664a819ae9030c4a34dc04086aca1cc707a2d658c7305\nFLUX 1696 1696 8.20102497444433309e-1 8351f0f0803b027e0f6a5c757bae0163cc49e599668185de73e1d95f4abf1ded\nCHECK 4.99600361081320443e-16 9.22793615763149049e-18 9.99999999665641681e-1 9.99999998335369011e-1 5.03033081104251172e-15 -1.77635683940025046e-15 1.48029735064499101e-16 -1.55431221817724064e-15 -8.88178410386994707e-16 9.86864890082071248e-16\nSENSOR 480 643880c74f32012735eea6150547a93e2da0945b3b5dbf78c44a015749c3f2ee 0973d75c2b27e7ae2bc254851ad6005396a5bc54dd3a82f53e7943a9009428aa\nFLUX 1696 1696 8.20102497395919561e-1 a97ef006be74b321061f154239d53496b07d119106adf4c48f815e65387e41cd\nCHECK 4.44089209850062616e-16 1.19822760236536129e-17 9.99999999253297189e-1 9.99999996481035769e-1 5.14319285559211913e-15 0.00000000000000000e0 -3.70074337661247754e-17 2.22044602596748677e-16 -6.66133807790246031e-16 -9.86864890082071248e-16\nSENSOR 472 47a80ff3f48d3dc320b546c5b456e6c9956ef40839862745e47c23164e04c310 cd76f5a23db496242ab491e229b90527d580b2768451e910dd9f8773f99e0804\nFLUX 1672 1672 8.20102498838487404e-1 2c3a50d3b58c59cc143f1435aaffee03db62b28209640251b7e633cabcf947e7\nCHECK 4.99600361081320443e-16 1.63659459998817533e-17 9.99999999130043005e-1 9.99999996486235165e-1 4.76313675777146096e-15 0.00000000000000000e0 7.40148675322495507e-17 -8.14163542854745083e-16 2.96059470128998203e-16 -1.57898382413131404e-15\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 426 filtered out; finished in 0.77s\n\n"
+    },
+    "contrast": {
+      "name": "om26-itedge6d3b56bfc-contrast.1",
+      "args": [
+        "timeout",
+        "900",
+        "./solver",
+        "--exact",
+        "moving3::stage::tube::pressure::contrast",
+        "--nocapture"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "3Gi",
+      "inputs": {
+        "solver": "594ef6f5a17c1abff9925980e14e2a5d79c035dcdc7c94d7e396657ce2ceb118"
+      },
+      "command_sha256": "adcd8f9d46e1b699fca827301bbb6ffd2b6545a4f7c9e31a72d90c5d92db5f77",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "5f5cbbc3719f7b03e330b617010fd67802d8a90e70e27cc466dedc46a786ee2e",
+      "start": "Wed Dec 30 01:54:12 PM UTC 2026",
+      "end": "Wed Dec 30 01:54:12 PM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "3221225472"
+      ],
+      "receipt": "Wed Dec 30 01:54:12 PM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\n594ef6f5a17c1abff9925980e14e2a5d79c035dcdc7c94d7e396657ce2ceb118  solver\nWed Dec 30 01:54:12 PM UTC 2026\nstatus 0\n5f5cbbc3719f7b03e330b617010fd67802d8a90e70e27cc466dedc46a786ee2e  progress\n",
+      "progress": "\nrunning 1 test\ntest moving3::stage::tube::pressure::contrast ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 426 filtered out; finished in 0.00s\n\n"
+    },
+    "symmetry": {
+      "name": "om26-itedge6d3b56bfc-symmetry.1",
+      "args": [
+        "timeout",
+        "900",
+        "./solver",
+        "--exact",
+        "moving3::stage::tube::pressure::symmetry",
+        "--nocapture"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "3Gi",
+      "inputs": {
+        "solver": "594ef6f5a17c1abff9925980e14e2a5d79c035dcdc7c94d7e396657ce2ceb118"
+      },
+      "command_sha256": "4627dbd89230a89792a35f6ac2babe744f0ec631b7d17c62eb6eb839d5e67523",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "1e905791ae1ca5bd8cac364c769c71df9756b23d1afe2412e61ce06a4134da69",
+      "start": "Wed Dec 30 01:53:54 PM UTC 2026",
+      "end": "Wed Dec 30 01:53:55 PM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "3221225472"
+      ],
+      "receipt": "Wed Dec 30 01:53:54 PM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\n594ef6f5a17c1abff9925980e14e2a5d79c035dcdc7c94d7e396657ce2ceb118  solver\nWed Dec 30 01:53:55 PM UTC 2026\nstatus 0\n1e905791ae1ca5bd8cac364c769c71df9756b23d1afe2412e61ce06a4134da69  progress\n",
+      "progress": "\nrunning 1 test\ntest moving3::stage::tube::pressure::symmetry ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 426 filtered out; finished in 0.00s\n\n"
+    },
+    "invalid": {
+      "name": "om26-itedge6d3b56bfc-invalid.1",
+      "args": [
+        "timeout",
+        "900",
+        "./solver",
+        "--exact",
+        "moving3::stage::tube::pressure::invalid",
+        "--nocapture"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "3Gi",
+      "inputs": {
+        "solver": "594ef6f5a17c1abff9925980e14e2a5d79c035dcdc7c94d7e396657ce2ceb118"
+      },
+      "command_sha256": "93cc3158976c4af878c8ed05010d33a312c0314d91ee55e328a65af6be5665f3",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "ad3afd63a2b7b8a5eab138f8dff8cebc530c14482015dd8956da5e68e98b1a48",
+      "start": "Wed Dec 30 01:54:35 PM UTC 2026",
+      "end": "Wed Dec 30 01:54:35 PM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "3221225472"
+      ],
+      "receipt": "Wed Dec 30 01:54:35 PM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\n594ef6f5a17c1abff9925980e14e2a5d79c035dcdc7c94d7e396657ce2ceb118  solver\nWed Dec 30 01:54:35 PM UTC 2026\nstatus 0\nad3afd63a2b7b8a5eab138f8dff8cebc530c14482015dd8956da5e68e98b1a48  progress\n",
+      "progress": "\nrunning 1 test\ntest moving3::stage::tube::pressure::invalid ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 426 filtered out; finished in 0.00s\n\n"
+    },
+    "bounds": {
+      "name": "om26-itedge6d3b56bfc-bounds.1",
+      "args": [
+        "timeout",
+        "900",
+        "./solver",
+        "--exact",
+        "moving3::stage::tube::pressure::bounds",
+        "--nocapture"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "3Gi",
+      "inputs": {
+        "solver": "594ef6f5a17c1abff9925980e14e2a5d79c035dcdc7c94d7e396657ce2ceb118"
+      },
+      "command_sha256": "bb5e2fcedca78657a949dfe617fb9f74e7ab14f30be4268cfe5a16fcc48fde93",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "7bb30967bcaae61eb910ef41def47a8fc944d55e9c579e892b5e5089bbdc130c",
+      "start": "Wed Dec 30 01:53:31 PM UTC 2026",
+      "end": "Wed Dec 30 01:53:32 PM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "3221225472"
+      ],
+      "receipt": "Wed Dec 30 01:53:31 PM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\n594ef6f5a17c1abff9925980e14e2a5d79c035dcdc7c94d7e396657ce2ceb118  solver\nWed Dec 30 01:53:32 PM UTC 2026\nstatus 0\n7bb30967bcaae61eb910ef41def47a8fc944d55e9c579e892b5e5089bbdc130c  progress\n",
+      "progress": "\nrunning 1 test\ntest moving3::stage::tube::pressure::bounds ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 426 filtered out; finished in 0.00s\n\n"
+    },
+    "reach": {
+      "name": "om26-itedge6d3b56bfc-reach.1",
+      "args": [
+        "timeout",
+        "900",
+        "./solver",
+        "--exact",
+        "moving3::stage::tube::pressure::reach",
+        "--nocapture"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "3Gi",
+      "inputs": {
+        "solver": "594ef6f5a17c1abff9925980e14e2a5d79c035dcdc7c94d7e396657ce2ceb118"
+      },
+      "command_sha256": "470cc59aa801d0a26bfadc3378662d4db45057d19b2e4c97e6345633215f0ccb",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "c2e0d61f48ec2ef897632e5b684d4240098f62e43e081101f4ec77d68a832fa0",
+      "start": "Wed Dec 30 01:54:31 PM UTC 2026",
+      "end": "Wed Dec 30 01:54:31 PM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "3221225472"
+      ],
+      "receipt": "Wed Dec 30 01:54:31 PM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\n594ef6f5a17c1abff9925980e14e2a5d79c035dcdc7c94d7e396657ce2ceb118  solver\nWed Dec 30 01:54:31 PM UTC 2026\nstatus 0\nc2e0d61f48ec2ef897632e5b684d4240098f62e43e081101f4ec77d68a832fa0  progress\n",
+      "progress": "\nrunning 1 test\ntest moving3::stage::tube::pressure::reach ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 426 filtered out; finished in 0.00s\n\n"
+    }
+  },
+  "census": {
+    "graph": {
+      "name": "om26-itedge6d3b56bft52740-graph.1",
+      "args": [
+        "timeout",
+        "900",
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_observe.Check.test_graph"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "3Gi",
+      "inputs": {
+        "census.py": "fc1f0417d95b135c17be2499d881c318628c961ec62d43363242e092f7ed7ae3",
+        "observe.py": "e8f5ccf271d17fadd4e30780486fc07b2d105e06b3dadbdfbb4d2d3a98acda8a",
+        "test_observe.py": "0310665dba480e62e1aed8699effbc35ed79cfeab32406ffe07b697ede36cc0c"
+      },
+      "command_sha256": "0e9a605c08253711ca370f7b42df6f4a5b8c76f3b28cd048448a69c32e7b046a",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "ded2c7bf972ce82e0c09025865eea82ef206a19f163007e3c13947aeb40bb078",
+      "start": "Wed Dec 30 01:52:59 PM UTC 2026",
+      "end": "Wed Dec 30 01:52:59 PM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "3221225472"
+      ],
+      "receipt": "Wed Dec 30 01:52:59 PM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\nfc1f0417d95b135c17be2499d881c318628c961ec62d43363242e092f7ed7ae3  census.py\ne8f5ccf271d17fadd4e30780486fc07b2d105e06b3dadbdfbb4d2d3a98acda8a  observe.py\n0310665dba480e62e1aed8699effbc35ed79cfeab32406ffe07b697ede36cc0c  test_observe.py\nWed Dec 30 01:52:59 PM UTC 2026\nstatus 0\nded2c7bf972ce82e0c09025865eea82ef206a19f163007e3c13947aeb40bb078  progress\n",
+      "progress": "test_graph (test_observe.Check.test_graph) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.014s\n\nOK\n"
+    },
+    "clock": {
+      "name": "om26-itedge6d3b56bft52740-clock.1",
+      "args": [
+        "timeout",
+        "900",
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_observe.Check.test_clock"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "3Gi",
+      "inputs": {
+        "census.py": "fc1f0417d95b135c17be2499d881c318628c961ec62d43363242e092f7ed7ae3",
+        "observe.py": "e8f5ccf271d17fadd4e30780486fc07b2d105e06b3dadbdfbb4d2d3a98acda8a",
+        "test_observe.py": "0310665dba480e62e1aed8699effbc35ed79cfeab32406ffe07b697ede36cc0c"
+      },
+      "command_sha256": "393e257d5e8c0002f032ca09fbf21c636331d49c570692bf0a4f7a22ff1a8674",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "33e6ba765c7de7de19e5d914e6e22327ac0b65f314ff83af7e809864570e652f",
+      "start": "Wed Dec 30 01:52:56 PM UTC 2026",
+      "end": "Wed Dec 30 01:52:56 PM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "3221225472"
+      ],
+      "receipt": "Wed Dec 30 01:52:56 PM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\nfc1f0417d95b135c17be2499d881c318628c961ec62d43363242e092f7ed7ae3  census.py\ne8f5ccf271d17fadd4e30780486fc07b2d105e06b3dadbdfbb4d2d3a98acda8a  observe.py\n0310665dba480e62e1aed8699effbc35ed79cfeab32406ffe07b697ede36cc0c  test_observe.py\nWed Dec 30 01:52:56 PM UTC 2026\nstatus 0\n33e6ba765c7de7de19e5d914e6e22327ac0b65f314ff83af7e809864570e652f  progress\n",
+      "progress": "test_clock (test_observe.Check.test_clock) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.007s\n\nOK\n"
+    }
+  },
+  "audit": {
+    "limit": {
+      "name": "om26-itedge6d3b56bft03a2c-limit.1",
+      "args": [
+        "timeout",
+        "900",
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_audit.Check.test_limit"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "3Gi",
+      "inputs": {
+        "census.py": "fc1f0417d95b135c17be2499d881c318628c961ec62d43363242e092f7ed7ae3",
+        "observe.py": "e8f5ccf271d17fadd4e30780486fc07b2d105e06b3dadbdfbb4d2d3a98acda8a",
+        "audit.py": "99058273c6ccf1c0548ddca4e43e82e1806d4676596f9e25f05337cafedb8ef2",
+        "test_audit.py": "23354416202476836d1469c412e5d843af450bd87bdd37b42549ba240bdc34ff"
+      },
+      "command_sha256": "f76a06bb8d4149a78ea776be8848d35d1ad4f26637d7dd9144a2e092c6fe3b80",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "8ca1b546c9186cbd3c67cb6c822b1e585a944a01697bc67877e8c581332f33d6",
+      "start": "Wed Dec 30 01:54:28 PM UTC 2026",
+      "end": "Wed Dec 30 01:54:28 PM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "3221225472"
+      ],
+      "receipt": "Wed Dec 30 01:54:28 PM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\nfc1f0417d95b135c17be2499d881c318628c961ec62d43363242e092f7ed7ae3  census.py\ne8f5ccf271d17fadd4e30780486fc07b2d105e06b3dadbdfbb4d2d3a98acda8a  observe.py\n99058273c6ccf1c0548ddca4e43e82e1806d4676596f9e25f05337cafedb8ef2  audit.py\n23354416202476836d1469c412e5d843af450bd87bdd37b42549ba240bdc34ff  test_audit.py\nWed Dec 30 01:54:28 PM UTC 2026\nstatus 0\n8ca1b546c9186cbd3c67cb6c822b1e585a944a01697bc67877e8c581332f33d6  progress\n",
+      "progress": "test_limit (test_audit.Check.test_limit) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+    },
+    "records": {
+      "name": "om26-itedge6d3b56bft03a2c-records.1",
+      "args": [
+        "timeout",
+        "900",
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_audit.Check.test_records"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "3Gi",
+      "inputs": {
+        "census.py": "fc1f0417d95b135c17be2499d881c318628c961ec62d43363242e092f7ed7ae3",
+        "observe.py": "e8f5ccf271d17fadd4e30780486fc07b2d105e06b3dadbdfbb4d2d3a98acda8a",
+        "audit.py": "99058273c6ccf1c0548ddca4e43e82e1806d4676596f9e25f05337cafedb8ef2",
+        "test_audit.py": "23354416202476836d1469c412e5d843af450bd87bdd37b42549ba240bdc34ff"
+      },
+      "command_sha256": "4d4f5ea5196edc125bcaef9b4c9830cfe70989deea005be2c2fd374c223dc5dc",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "7e1f5cd4ce0c4a447c60276592827ed4018faca435ee3bcc1107d3e076ed38ff",
+      "start": "Wed Dec 30 01:54:26 PM UTC 2026",
+      "end": "Wed Dec 30 01:54:26 PM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "3221225472"
+      ],
+      "receipt": "Wed Dec 30 01:54:26 PM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\nfc1f0417d95b135c17be2499d881c318628c961ec62d43363242e092f7ed7ae3  census.py\ne8f5ccf271d17fadd4e30780486fc07b2d105e06b3dadbdfbb4d2d3a98acda8a  observe.py\n99058273c6ccf1c0548ddca4e43e82e1806d4676596f9e25f05337cafedb8ef2  audit.py\n23354416202476836d1469c412e5d843af450bd87bdd37b42549ba240bdc34ff  test_audit.py\nWed Dec 30 01:54:26 PM UTC 2026\nstatus 0\n7e1f5cd4ce0c4a447c60276592827ed4018faca435ee3bcc1107d3e076ed38ff  progress\n",
+      "progress": "test_records (test_audit.Check.test_records) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+    }
+  },
+  "score": {
+    "alignment": {
+      "name": "om26-itedge6d3b56bft73ed2-alignment.1",
+      "args": [
+        "timeout",
+        "900",
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_compare.Check.test_alignment"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "3Gi",
+      "inputs": {
+        "census.py": "fc1f0417d95b135c17be2499d881c318628c961ec62d43363242e092f7ed7ae3",
+        "observe.py": "e8f5ccf271d17fadd4e30780486fc07b2d105e06b3dadbdfbb4d2d3a98acda8a",
+        "audit.py": "99058273c6ccf1c0548ddca4e43e82e1806d4676596f9e25f05337cafedb8ef2",
+        "compare.py": "a52210218c1201dfdf99b4fb4de1a4594d1ceb16d1698a1139f54f17a4a79cf3",
+        "test_compare.py": "853b00af951982dbd1b484aa407daa60e7d043d22784ad891a125d5e21353ba6"
+      },
+      "command_sha256": "298ef3a90219e48d72c53d8d90f7cbcb3f5e248a7b2a8471388ce01c0963f1c1",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "1caf2866ffde513a58082e7766a4c00bdec7eb8964770af4e593134783717660",
+      "start": "Wed Dec 30 01:55:05 PM UTC 2026",
+      "end": "Wed Dec 30 01:55:05 PM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "3221225472"
+      ],
+      "receipt": "Wed Dec 30 01:55:05 PM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\nfc1f0417d95b135c17be2499d881c318628c961ec62d43363242e092f7ed7ae3  census.py\ne8f5ccf271d17fadd4e30780486fc07b2d105e06b3dadbdfbb4d2d3a98acda8a  observe.py\n99058273c6ccf1c0548ddca4e43e82e1806d4676596f9e25f05337cafedb8ef2  audit.py\na52210218c1201dfdf99b4fb4de1a4594d1ceb16d1698a1139f54f17a4a79cf3  compare.py\n853b00af951982dbd1b484aa407daa60e7d043d22784ad891a125d5e21353ba6  test_compare.py\nWed Dec 30 01:55:05 PM UTC 2026\nstatus 0\n1caf2866ffde513a58082e7766a4c00bdec7eb8964770af4e593134783717660  progress\n",
+      "progress": "test_alignment (test_compare.Check.test_alignment) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+    },
+    "stroke": {
+      "name": "om26-itedge6d3b56bft73ed2-stroke.1",
+      "args": [
+        "timeout",
+        "900",
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_compare.Check.test_stroke"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "3Gi",
+      "inputs": {
+        "census.py": "fc1f0417d95b135c17be2499d881c318628c961ec62d43363242e092f7ed7ae3",
+        "observe.py": "e8f5ccf271d17fadd4e30780486fc07b2d105e06b3dadbdfbb4d2d3a98acda8a",
+        "audit.py": "99058273c6ccf1c0548ddca4e43e82e1806d4676596f9e25f05337cafedb8ef2",
+        "compare.py": "a52210218c1201dfdf99b4fb4de1a4594d1ceb16d1698a1139f54f17a4a79cf3",
+        "test_compare.py": "853b00af951982dbd1b484aa407daa60e7d043d22784ad891a125d5e21353ba6"
+      },
+      "command_sha256": "deb4ec6052d0d4075cad45d4faf9d751f42cae7b27326ef7887326bfcf295feb",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "6caff281c3f07dab43c310323057b0685f029d25119c2c61edf0af00d1075213",
+      "start": "Wed Dec 30 01:55:08 PM UTC 2026",
+      "end": "Wed Dec 30 01:55:08 PM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "3221225472"
+      ],
+      "receipt": "Wed Dec 30 01:55:08 PM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\nfc1f0417d95b135c17be2499d881c318628c961ec62d43363242e092f7ed7ae3  census.py\ne8f5ccf271d17fadd4e30780486fc07b2d105e06b3dadbdfbb4d2d3a98acda8a  observe.py\n99058273c6ccf1c0548ddca4e43e82e1806d4676596f9e25f05337cafedb8ef2  audit.py\na52210218c1201dfdf99b4fb4de1a4594d1ceb16d1698a1139f54f17a4a79cf3  compare.py\n853b00af951982dbd1b484aa407daa60e7d043d22784ad891a125d5e21353ba6  test_compare.py\nWed Dec 30 01:55:08 PM UTC 2026\nstatus 0\n6caff281c3f07dab43c310323057b0685f029d25119c2c61edf0af00d1075213  progress\n",
+      "progress": "test_stroke (test_compare.Check.test_stroke) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+    }
+  },
+  "score_clock": {
+    "alignment": {
+      "name": "om26-itedge6d3b56bftf9a2f-alignment.1",
+      "args": [
+        "timeout",
+        "900",
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_compare.Check.test_alignment"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "3Gi",
+      "inputs": {
+        "census.py": "fc1f0417d95b135c17be2499d881c318628c961ec62d43363242e092f7ed7ae3",
+        "observe.py": "e8f5ccf271d17fadd4e30780486fc07b2d105e06b3dadbdfbb4d2d3a98acda8a",
+        "audit.py": "99058273c6ccf1c0548ddca4e43e82e1806d4676596f9e25f05337cafedb8ef2",
+        "compare.py": "bf59fa5a48592939a1290e7eec5fd1af4c2d0c3281b062b7f788186380bd1d8e",
+        "test_compare.py": "55b65d4388f68274d41888842b8675da5643c1344b1c910601c005f87f0f3088"
+      },
+      "command_sha256": "30159567dec9d779cffde37b79323d42c4a761f9292bdfd1cb3152ef5892c4c3",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "1caf2866ffde513a58082e7766a4c00bdec7eb8964770af4e593134783717660",
+      "start": "Wed Dec 30 02:26:57 PM UTC 2026",
+      "end": "Wed Dec 30 02:26:57 PM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "3221225472"
+      ],
+      "receipt": "Wed Dec 30 02:26:57 PM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\nfc1f0417d95b135c17be2499d881c318628c961ec62d43363242e092f7ed7ae3  census.py\ne8f5ccf271d17fadd4e30780486fc07b2d105e06b3dadbdfbb4d2d3a98acda8a  observe.py\n99058273c6ccf1c0548ddca4e43e82e1806d4676596f9e25f05337cafedb8ef2  audit.py\nbf59fa5a48592939a1290e7eec5fd1af4c2d0c3281b062b7f788186380bd1d8e  compare.py\n55b65d4388f68274d41888842b8675da5643c1344b1c910601c005f87f0f3088  test_compare.py\nWed Dec 30 02:26:57 PM UTC 2026\nstatus 0\n1caf2866ffde513a58082e7766a4c00bdec7eb8964770af4e593134783717660  progress\n",
+      "progress": "test_alignment (test_compare.Check.test_alignment) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+    },
+    "stroke": {
+      "name": "om26-itedge6d3b56bftf9a2f-stroke.1",
+      "args": [
+        "timeout",
+        "900",
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_compare.Check.test_stroke"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "3Gi",
+      "inputs": {
+        "census.py": "fc1f0417d95b135c17be2499d881c318628c961ec62d43363242e092f7ed7ae3",
+        "observe.py": "e8f5ccf271d17fadd4e30780486fc07b2d105e06b3dadbdfbb4d2d3a98acda8a",
+        "audit.py": "99058273c6ccf1c0548ddca4e43e82e1806d4676596f9e25f05337cafedb8ef2",
+        "compare.py": "bf59fa5a48592939a1290e7eec5fd1af4c2d0c3281b062b7f788186380bd1d8e",
+        "test_compare.py": "55b65d4388f68274d41888842b8675da5643c1344b1c910601c005f87f0f3088"
+      },
+      "command_sha256": "0e4a3b6b80c6e390f9ceee7d0600f222da5797617f4e4819d64841899a5b222e",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "6caff281c3f07dab43c310323057b0685f029d25119c2c61edf0af00d1075213",
+      "start": "Wed Dec 30 02:26:55 PM UTC 2026",
+      "end": "Wed Dec 30 02:26:55 PM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "3221225472"
+      ],
+      "receipt": "Wed Dec 30 02:26:55 PM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\nfc1f0417d95b135c17be2499d881c318628c961ec62d43363242e092f7ed7ae3  census.py\ne8f5ccf271d17fadd4e30780486fc07b2d105e06b3dadbdfbb4d2d3a98acda8a  observe.py\n99058273c6ccf1c0548ddca4e43e82e1806d4676596f9e25f05337cafedb8ef2  audit.py\nbf59fa5a48592939a1290e7eec5fd1af4c2d0c3281b062b7f788186380bd1d8e  compare.py\n55b65d4388f68274d41888842b8675da5643c1344b1c910601c005f87f0f3088  test_compare.py\nWed Dec 30 02:26:55 PM UTC 2026\nstatus 0\n6caff281c3f07dab43c310323057b0685f029d25119c2c61edf0af00d1075213  progress\n",
+      "progress": "test_stroke (test_compare.Check.test_stroke) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+    }
+  }
+}

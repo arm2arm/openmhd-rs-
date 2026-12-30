@@ -8,6 +8,7 @@ enum Rule {
     Local,
     Rim,
     Pressure,
+    Interface,
 }
 
 // Reconstruct material from this stage, never from the other trajectory.
@@ -18,6 +19,7 @@ fn selected(
     closed: &Closure,
     side: DepartureSide3,
     fixed: Option<&[bool]>,
+    rule: Rule,
     dt: f64,
 ) -> Result<Rates> {
     let epoch = &sim.epoch;
@@ -30,8 +32,12 @@ fn selected(
             .face_endpoints()
             .map(|f| Ok([f.left, f.right.ok_or("periodic pressure face")?]))
             .collect::<Result<Vec<_>>>()?;
-        dynamic = stage::tube::pressure::choose(&closed.b, &owners)?;
-        let marked: Vec<_> = dynamic.strong.iter().copied().map(u8::from).collect();
+        dynamic = match rule {
+            Rule::Pressure => stage::tube::pressure::choose(&closed.b, &owners)?,
+            Rule::Interface => stage::tube::pressure::interface(&closed.b, &owners)?,
+            _ => return Err("missing fixed mask".into()),
+        };
+        let marked: Vec<_> = dynamic.marked.iter().copied().map(u8::from).collect();
         println!(
             "SENSOR {} {:x} {}",
             marked.iter().filter(|&&b| b != 0).count(),
@@ -154,7 +160,7 @@ fn advance_fixed(sim: &mut PeriodicMhd3, dt: f64, rule: Rule) -> Result<()> {
     assert!(sim.velocity.values().all(|&v| v == [0.; 3]));
     // Only the archived controls take their original geometric path.
     // A pressure run stages its own choice from each incoming field.
-    let mask = (rule != Rule::Pressure).then(|| {
+    let mask = (!matches!(rule, Rule::Pressure | Rule::Interface)).then(|| {
         let mut mask = Selection::new(sim).restore;
         if rule != Rule::Rim {
             mask.fill(rule == Rule::Drift);
@@ -167,6 +173,7 @@ fn advance_fixed(sim: &mut PeriodicMhd3, dt: f64, rule: Rule) -> Result<()> {
         &sim.closure,
         DepartureSide3::Future,
         mask.as_deref(),
+        rule,
         dt,
     )?;
     let end = &sim.epoch;
@@ -190,7 +197,15 @@ fn advance_fixed(sim: &mut PeriodicMhd3, dt: f64, rule: Rule) -> Result<()> {
     )?;
     audit(sim, None, dt, &trial, &p.b, &start)?;
     drop((sweep, start));
-    let rates = selected(sim, &trial, &p, DepartureSide3::Past, mask.as_deref(), dt)?;
+    let rates = selected(
+        sim,
+        &trial,
+        &p,
+        DepartureSide3::Past,
+        mask.as_deref(),
+        rule,
+        dt,
+    )?;
     let sweep = SharedSweeps3::for_step(g, motion, g, Some(motion), dt)?;
     let mut y = end.screen.correction(&rates.defect, 0.5 * dt)?;
     for (a, b) in y.0.iter_mut().zip(z.0) {
@@ -264,10 +279,19 @@ fn coupled_mixed() -> Result<()> {
 
 #[test]
 fn coupled_pressure() -> Result<()> {
+    coupled_change(Rule::Pressure)
+}
+
+#[test]
+fn coupled_interface() -> Result<()> {
+    coupled_change(Rule::Interface)
+}
+
+fn coupled_change(rule: Rule) -> Result<()> {
     let mut a = tube(8)?;
     let mut b = tube(8)?;
     for _ in 0..2 {
-        advance_fixed(&mut a, 1. / 512., Rule::Pressure)?;
+        advance_fixed(&mut a, 1. / 512., rule)?;
         b.step(1. / 512.)?;
     }
     assert!(
@@ -327,9 +351,7 @@ fn run(n: u32, rule: Rule, position: Vec3) -> Result<()> {
     Ok(())
 }
 
-#[test]
-#[ignore = "one grid and coupled rule per REANA workflow"]
-fn coupled() -> Result<()> {
+fn settings() -> Result<(u32, Rule)> {
     let n: u32 = std::env::var("PAIR_N")?.parse()?;
     assert!(matches!(n, 16 | 32));
     let rule = match std::env::var("PAIR_RULE")?.as_str() {
@@ -337,8 +359,16 @@ fn coupled() -> Result<()> {
         "local" => Rule::Local,
         "rim" => Rule::Rim,
         "pressure" => Rule::Pressure,
+        "interface" => Rule::Interface,
         _ => return Err("unknown rule".into()),
     };
+    Ok((n, rule))
+}
+
+#[test]
+#[ignore = "one grid and coupled rule per REANA workflow"]
+fn coupled() -> Result<()> {
+    let (n, rule) = settings()?;
     let p = std::env::var("PAIR_ORIGIN")?;
     let position: Vec3 = p
         .split(',')
@@ -348,4 +378,42 @@ fn coupled() -> Result<()> {
         .map_err(|_| "three coordinates required")?;
     assert!(position.iter().all(|v| v.is_finite()));
     parallel::with_threads(4, || run(n, rule, position))?
+}
+
+/// Continuous gas and magnetic trajectories. The reference axis and
+/// translated template only enter the observer after a state is accepted.
+fn history(n: u32, rule: Rule) -> Result<()> {
+    assert!(rule != Rule::Rim);
+    let mut out = BufWriter::new(std::fs::File::create_new("history.bin")?);
+    let mut sim = tube(n)?;
+    let dt = 1. / f64::from(64 * n);
+    writeln!(out, "PAIRED_TUBE_1 {n}")?;
+    for step in 0..=4 * n {
+        if step != 0 {
+            advance_fixed(&mut sim, dt, rule)?;
+        }
+        assert_eq!(sim.time(), dt * f64::from(step));
+        let [power, axis, mean] = metrics(sim.field())?;
+        println!(
+            "CURVE {step} {power:.17e} {axis:.17e} {mean:.17e} {}",
+            digest(sim.field())
+        );
+        if [0, 11, 12, 13, 32, 48, 64]
+            .iter()
+            .any(|tick| step == tick * (n / 16))
+        {
+            let translation = distance(sim.field(), &shifted_seed(&sim, sim.time())?);
+            println!("ENDPOINT {step} {translation:.17e}");
+            out.write_all(&record(&sim, step)?)?;
+            out.flush()?;
+        }
+    }
+    Ok(())
+}
+
+#[test]
+#[ignore = "one from-seed grid and rule per REANA workflow"]
+fn track() -> Result<()> {
+    let (n, rule) = settings()?;
+    parallel::with_threads(4, || history(n, rule))?
 }
