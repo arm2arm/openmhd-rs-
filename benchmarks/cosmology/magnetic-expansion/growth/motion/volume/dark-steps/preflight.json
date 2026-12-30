@@ -1,0 +1,126 @@
+{
+  "null-guide": {
+    "args": [
+      "timeout",
+      "900",
+      "./solver",
+      "--dark-adaptive",
+      "1.9e-08",
+      "8",
+      "--planes-volume",
+      "guide",
+      "32"
+    ],
+    "command_sha256": "34bfc1098ca33636e5755565659fa98516b3aedfa489f617fd65e3c9887f8c31",
+    "cpu": 1,
+    "end": "Wed Dec 30 01:56:44 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "solver": "9d7cb9617a5b0cc16d708dde545fb5c3446f7c2df9899f3cfa1c72b7e802ba25"
+    },
+    "memory": "2Gi",
+    "name": "om26-c2dy1547374estage-null-guide.1",
+    "output_sha256": "0ace9ca614b0510e16bfccca3de82bcd92df6c1769abd062f7614961965348ef",
+    "receipt": "Wed Dec 30 01:56:31 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n9d7cb9617a5b0cc16d708dde545fb5c3446f7c2df9899f3cfa1c72b7e802ba25  solver\nWed Dec 30 01:56:44 PM UTC 2026\nstatus 0\n0ace9ca614b0510e16bfccca3de82bcd92df6c1769abd062f7614961965348ef  progress\n",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "2147483648"
+    ],
+    "start": "Wed Dec 30 01:56:31 PM UTC 2026",
+    "threads": 1
+  },
+  "null-zero": {
+    "args": [
+      "timeout",
+      "900",
+      "./solver",
+      "--dark-adaptive",
+      "1.9e-08",
+      "8",
+      "--planes-volume",
+      "zero",
+      "32"
+    ],
+    "command_sha256": "14272193eb10dff7dbf1cce362db8fe0dc57825dac6542023493ffe8e152c151",
+    "cpu": 1,
+    "end": "Wed Dec 30 01:56:40 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "solver": "9d7cb9617a5b0cc16d708dde545fb5c3446f7c2df9899f3cfa1c72b7e802ba25"
+    },
+    "memory": "2Gi",
+    "name": "om26-c2dy1547374estage-null-zero.1",
+    "output_sha256": "2a794e6436c5a6ac21b08104f2867d3942d75b083966fbd32fef56917502a6c0",
+    "receipt": "Wed Dec 30 01:56:27 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n9d7cb9617a5b0cc16d708dde545fb5c3446f7c2df9899f3cfa1c72b7e802ba25  solver\nWed Dec 30 01:56:40 PM UTC 2026\nstatus 0\n2a794e6436c5a6ac21b08104f2867d3942d75b083966fbd32fef56917502a6c0  progress\n",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "2147483648"
+    ],
+    "start": "Wed Dec 30 01:56:27 PM UTC 2026",
+    "threads": 1
+  },
+  "stock-32": {
+    "args": [
+      "timeout",
+      "900",
+      "./solver",
+      "--planes-volume",
+      "warm-guide",
+      "8",
+      "32"
+    ],
+    "command_sha256": "8e0e19c5ebe853111467a4f2ba69d9935443ddf7fb502b832b8dad2688a3a129",
+    "cpu": 1,
+    "end": "Wed Dec 30 01:56:35 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "solver": "9d7cb9617a5b0cc16d708dde545fb5c3446f7c2df9899f3cfa1c72b7e802ba25"
+    },
+    "memory": "2Gi",
+    "name": "om26-c2dy1547374estage-stock-32.1",
+    "output_sha256": "d825b7b3adecd44ee1f5f4154894aae0954b3630dce3dd4fa125f95932996edc",
+    "receipt": "Wed Dec 30 01:56:22 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n9d7cb9617a5b0cc16d708dde545fb5c3446f7c2df9899f3cfa1c72b7e802ba25  solver\nWed Dec 30 01:56:35 PM UTC 2026\nstatus 0\nd825b7b3adecd44ee1f5f4154894aae0954b3630dce3dd4fa125f95932996edc  progress\n",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "2147483648"
+    ],
+    "start": "Wed Dec 30 01:56:22 PM UTC 2026",
+    "threads": 1
+  },
+  "stock-64": {
+    "args": [
+      "timeout",
+      "900",
+      "./solver",
+      "--planes-volume",
+      "warm-guide",
+      "8",
+      "64"
+    ],
+    "command_sha256": "81ef1ee998e5f2e7f42c5e414b03c0632064aac0cf4fadce737ffa23b4641744",
+    "cpu": 1,
+    "end": "Wed Dec 30 01:56:50 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "solver": "9d7cb9617a5b0cc16d708dde545fb5c3446f7c2df9899f3cfa1c72b7e802ba25"
+    },
+    "memory": "2Gi",
+    "name": "om26-c2dy1547374estage-stock-64.1",
+    "output_sha256": "62dfa11c56a0101777190698b35dc27b0757374a3dc7d8645178ea783ac0d5ad",
+    "receipt": "Wed Dec 30 01:56:25 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n9d7cb9617a5b0cc16d708dde545fb5c3446f7c2df9899f3cfa1c72b7e802ba25  solver\nWed Dec 30 01:56:50 PM UTC 2026\nstatus 0\n62dfa11c56a0101777190698b35dc27b0757374a3dc7d8645178ea783ac0d5ad  progress\n",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "2147483648"
+    ],
+    "start": "Wed Dec 30 01:56:25 PM UTC 2026",
+    "threads": 1
+  }
+}
