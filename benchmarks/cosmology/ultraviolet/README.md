@@ -10,7 +10,13 @@ It does not measure cosmic reionization.
 
 [Interactive comparison](evidence/radiation.html) · [Registered limits](PROTOCOL.md) · [Time series](evidence/evolution.csv) ·
 [Summary](evidence/summary.json) · [Input and workflow records](evidence/cases.json) ·
-[Temperature diagnostics](evidence/measurements.json) · [Matched clocks at 32³](paired/LOWER.md) · [Replay](REPLAY.md)
+[Temperature diagnostics](evidence/measurements.json) · [Matched clocks at 32³ and 64³](paired/README.md) · [Replay](REPLAY.md)
+
+The [matched follow-up](paired/README.md) holds all accepted source
+times fixed within each pair. With three seeds at 64³, synthetic UV
+raised final thermal energy by 7.86% on the 27-step clock and 7.94%
+on the 54-step clock. The corresponding change in gross formation
+was under 0.5%. The birth count still depends on clock and seed.
 
 ## Volume results
 

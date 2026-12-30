@@ -1745,8 +1745,14 @@ The [matched synthetic UV experiment](../benchmarks/cosmology/ultraviolet/README
 now runs on both source paths. The 8-to-16 rank continuation reproduces
 the physical rows exactly. In this series, changing the UV cap from
 0.05 to 0.001 dex changes the sampled star count from one to two.
-The [one-zone histories](../benchmarks/cosmology/ultraviolet/reference/README.md)
+The [16 matched source histories](../benchmarks/cosmology/ultraviolet/paired/README.md)
+show a thermal increase of 7.86–7.94% on average at 64³, versus about 18%
+at 32³. No matched UV pair changed the sampled birth count. The
+[one-zone histories](../benchmarks/cosmology/ultraviolet/reference/README.md)
 converge while all nine fixed-threshold pressure comparisons miss.
+The [pressure scans](../benchmarks/cosmology/ultraviolet/onset/README.md)
+locate all 22 ordinary joins at 10⁴ K. Six illuminated thermal scans
+fail the full density search. The production calibration is unchanged.
 The [four-axis interpolation study](../benchmarks/cosmology/cooling-tables/README.md)
 includes a bounded hot carbon control. Its [expanding comparisons](../benchmarks/cosmology/cooling-tables/coupled/README.md)
 use the same primordial composition at two gas resolutions.
