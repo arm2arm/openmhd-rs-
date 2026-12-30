@@ -26,6 +26,13 @@ pub(crate) fn hilbert(x: Vec3, domain: &Domain) -> u64 {
     hilbert_key(std::array::from_fn(place))
 }
 
+/// The old places in the order of the keys.
+fn order_of(keys: &[u64]) -> Vec<usize> {
+    let mut order: Vec<usize> = (0..keys.len()).collect();
+    order.par_sort_unstable_by_key(|&i| (keys[i], i));
+    order
+}
+
 /// Sorts rows by their keys, and equal keys by their old order. `first` is the index
 /// of the first own row among all. Returns the rows from `bounds[rank]` to
 /// `bounds[rank + 1]` of the new order. The result does not depend on the processes.
@@ -36,8 +43,7 @@ fn sorted<const N: usize>(
     first: usize,
     bounds: &[usize],
 ) -> Result<Vec<[f64; N]>, String> {
-    let mut order: Vec<usize> = (0..rows.len()).collect();
-    order.par_sort_unstable_by_key(|&i| (keys[i], i));
+    let order = order_of(keys);
     let Some(peers) = peers else {
         return Ok(order.into_par_iter().map(|i| rows[i]).collect());
     };
@@ -134,6 +140,9 @@ impl Universe {
         let keys: Vec<_> = (gas.sites[own.clone()].par_iter())
             .map(|&x| hilbert(x, &domain))
             .collect();
+        if let Some(field) = &mut self.carried {
+            field.sort(&order_of(&keys));
+        }
         let rows = own.clone().into_par_iter().map(|cell| {
             let (k, q) = (cell - own.start, &gas.cells[cell]);
             let ([x, y, z], [u, v, w], [a, b, c]) = (gas.sites[cell], q.momentum, self.pull[k]);

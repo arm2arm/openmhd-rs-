@@ -12,6 +12,12 @@
 //! lighter ones are joined to their neighbours, heavier ones split. It needs a single
 //! process, and `history.tsv` then ends with the number of cells.
 //!
+//! `cosmic-box gas-magnetic START.csv GROUP END HOURS FOLDER SEED` is `gas` with a magnetic
+//! field, see `benchmarks/cosmology/gas-box/magnetic/PROTOCOL.md`. At the start it is the same
+//! everywhere, along z, and `SEED` is the comoving field a² B in units of h gauss. It needs a
+//! single process. `history.tsv` then has more columns, see [`Seen`], and next to every
+//! `a-N.NNNN.bin` the file `b-N.NNNN.bin` has the comoving field of the cells in h gauss.
+//!
 //! `cosmic-box stars-zero-uv START.csv GROUP END HOURS FOLDER H TARGET SEED [--k08-bh SEED_A DARK_INDEX RADIUS_KPC_H] [--wind-fraction F --wind-loading ETA]`
 //!
 //! For a small manufactured source fixture, replace `START.csv GROUP` with
@@ -31,6 +37,7 @@ use cosmology::FlatLambdaCdm;
 use galaxy_sim::{
     cosmic::{Accuracy, Dark, FAINT, GAMMA, K08Config, StarConfig, Universe, WEIGHED},
     gas::{Conserved, Gas, Motion, Primitive, TRACERS, bounds},
+    magnetic::carried::Carried,
     vector::{Vec3, add, scale, shift, sub},
     voronoi::Domain,
 };
@@ -40,7 +47,7 @@ use std::{
     fs::{self, File, OpenOptions},
     io::{BufRead, BufReader, BufWriter, Read, Seek, SeekFrom, Write},
     ops::Range,
-    path::Path,
+    path::{Path, PathBuf},
     time::Instant,
 };
 
@@ -137,7 +144,7 @@ type Vec3Index = [usize; 3];
 fn motion(kind: &str) -> Motion {
     match kind {
         "gas-collapsing" | "gas-refined" => Motion::Collapsing,
-        "gas-angled" => Motion::Angled,
+        "gas-angled" | "gas-magnetic" => Motion::Angled,
         _ => Motion::Flow,
     }
 }
@@ -305,7 +312,71 @@ fn save(universe: &Universe, path: &Path) -> Result<()> {
     if writes() {
         fs::rename(part, path)?;
     }
+    if let Some(field) = universe.carried() {
+        fs::write(magnetic(path), field.to_bytes(&fs::read(path)?))?;
+    }
     in_step(Ok(()))
+}
+
+/// The file with the potential of a state.
+fn magnetic(path: &Path) -> PathBuf {
+    path.with_extension("field")
+}
+
+/// Gauss in the units of the box, 10¹⁰ solar masses/h, Mpc/h and km/s, for B²/2 as the
+/// pressure. Numbers in h gauss do not depend on h, because this pressure goes with h².
+fn gauss() -> f64 {
+    let (mass, length, speed) = (1.988_41e43_f64, 3.085_677_6e24_f64, 1e5_f64);
+    let pressure = mass * speed.powi(2) / length.powi(3);
+    1.0 / (4.0 * std::f64::consts::PI * pressure).sqrt()
+}
+
+/// What `history.tsv` has of the magnetic field.
+struct Seen;
+
+impl Seen {
+    /// Σ V b² / 2 / Σ V, Σ V |b| / Σ V, Σ m |b| / Σ m and the largest |b| for the comoving field
+    /// b in h gauss, h |∇·b| over |b| with a linear fit and with the fluxes through the faces, the
+    /// largest ratio of magnetic to thermal pressure, then in the units of the energies: the
+    /// magnetic energy, what the expansion gave to it, the work on the gas, and the heat that
+    /// went to and from the gas. At the end the number of linear fits.
+    fn row(universe: &Universe) -> Option<Vec<f64>> {
+        let (gas, field) = (&universe.gas, universe.carried()?);
+        let unit = 1.0 / (gauss() * universe.a.sqrt());
+        let sum = field.summary(gas, [0.0; 3]);
+        let (b, _) = field.field(gas);
+        let size = |b: &Vec3| b.iter().map(|x| x * x).sum::<f64>().sqrt();
+        let masses = b.iter().zip(&gas.cells).map(|(b, q)| q.mass * size(b));
+        let heat = field.heat.as_ref();
+        let volume = BOX.volume();
+        Some(vec![
+            sum.energy / volume * unit * unit,
+            sum.magnitude / volume * unit,
+            masses.sum::<f64>() / gas.total().mass * unit,
+            sum.peak * unit,
+            sum.divergence[0],
+            sum.divergence[1],
+            sum.ratio,
+            sum.energy,
+            field.grown,
+            field.work,
+            heat.map_or(0.0, |heat| heat.given),
+            heat.map_or(0.0, |heat| heat.taken),
+            field.linear as f64,
+        ])
+    }
+
+    /// The comoving field of every cell in h gauss, in the order of the state.
+    fn cells(universe: &Universe, folder: &Path) -> Result<()> {
+        let Some(field) = universe.carried() else {
+            return Ok(());
+        };
+        let unit = 1.0 / (gauss() * universe.a.sqrt());
+        let (b, _) = field.field(&universe.gas);
+        let file = File::create(folder.join(format!("b-{:.4}.bin", universe.a)))?;
+        let numbers = b.iter().flat_map(|b| scale(unit, *b));
+        Ok(write_at(&file, 0, numbers)?)
+    }
 }
 
 /// Waits for all processes, and fails if one has failed.
@@ -578,7 +649,7 @@ fn main() -> Result<()> {
 }
 
 pub fn run(args: &[String]) -> Result<()> {
-    const USAGE: &str = "expected {gas|gas-collapsing|gas-refined|gas-flow|dark} START.csv GROUP END HOURS FOLDER or stars-zero-uv {START.csv GROUP|--dense SIDE} END HOURS FOLDER H TARGET SEED [--k08-bh SEED_A DARK_INDEX RADIUS_KPC_H] [--wind-fraction F --wind-loading ETA]";
+    const USAGE: &str = "expected {gas|gas-collapsing|gas-refined|gas-flow|dark} START.csv GROUP END HOURS FOLDER, gas-magnetic START.csv GROUP END HOURS FOLDER SEED or stars-zero-uv {START.csv GROUP|--dense SIDE} END HOURS FOLDER H TARGET SEED [--k08-bh SEED_A DARK_INDEX RADIUS_KPC_H] [--wind-fraction F --wind-loading ETA]";
     let [kind, input, group, end, hours, folder, extra @ ..] = args else {
         return Err(USAGE.into());
     };
@@ -587,7 +658,12 @@ pub fn run(args: &[String]) -> Result<()> {
         kind => kind,
     };
     let mut k08 = None;
+    let mut seed = None;
     let stars = match (kind, extra) {
+        ("gas-magnetic", [value]) => {
+            seed = Some(value.parse::<f64>()?);
+            None
+        }
         ("gas-angled" | "gas-collapsing" | "gas-refined" | "gas-flow" | "dark", []) => None,
         ("stars-zero-uv", [h, target, seed, flags @ ..]) => {
             let mut flags = flags.to_vec();
@@ -711,6 +787,15 @@ pub fn run(args: &[String]) -> Result<()> {
             let mean = run.gas.total().mass / side.pow(3) as f64;
             (run.lightest, run.heaviest) = (0.5 * mean, 2.0 * mean);
         }
+        if let Some(seed) = seed {
+            let field = if resumed {
+                Carried::from_bytes(&fs::read(magnetic(&restart))?, &fs::read(&restart)?)?
+            } else {
+                let mean = [0.0, 0.0, FIRST.sqrt() * seed * gauss()];
+                Carried::uniform(&run.gas, mean)?.damped(&run.gas)?
+            };
+            run.carry(field)?;
+        }
         run
     };
     let mut sources = stars
@@ -744,6 +829,9 @@ pub fn run(args: &[String]) -> Result<()> {
         if u.lightest > 0.0 {
             write!(history, "\t{}", u.gas.len())?;
         }
+        for value in Seen::row(u).unwrap_or_default() {
+            write!(history, "\t{value:.8e}")?;
+        }
         writeln!(history)?;
         history.flush()?;
         Ok(())
@@ -758,6 +846,7 @@ pub fn run(args: &[String]) -> Result<()> {
     if !resumed {
         write(&mut universe)?;
         save(&universe, &snapshot(first))?;
+        Seen::cells(&universe, folder)?;
     }
     let mut row = universe.a * WEIGHED;
     let mut saved = Instant::now();
@@ -794,6 +883,7 @@ pub fn run(args: &[String]) -> Result<()> {
             }
             if universe.a == epoch {
                 save(&universe, &snapshot(epoch))?;
+                Seen::cells(&universe, folder)?;
                 save(&universe, &restart)?;
             }
         }
