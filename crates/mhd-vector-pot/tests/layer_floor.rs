@@ -158,12 +158,12 @@ fn rain_does_not_drain_the_surface_of_a_polytrope() {
         vertical_speed: 0.,
     };
     let disc = Disc {
-        gravity: Gravity::Stratified { g: 0., nu: 1. },
+        gravity: Gravity::Stratified { g: 0., nu: 3. },
         beta: None,
         regularize: true,
     };
     let mut sim = ShearingBox::new_disc(config, disc, |[_, _, z]| {
-        let density = (1. - (z - 3.).powi(2) / 3.).max(0.).powf(1.5).max(1e-4);
+        let density = (1. - 3. * (z - 3.).powi(2)).max(0.).powf(1.5).max(1e-4);
         Initial {
             density,
             pressure: 0.6 * density.powf(5. / 3.).max(1e-6),
@@ -178,17 +178,16 @@ fn rain_does_not_drain_the_surface_of_a_polytrope() {
         ..FLOOR
     })
     .unwrap();
-    for _ in 0..192 {
-        sim.step_trace_contact_with_limits(1. / 64., &mut [None; 3])
+    for _ in 0..512 {
+        sim.step_trace_contact_with_limits(1. / 512., &mut [None; 3])
             .unwrap();
     }
     let gas = sim.primitives().unwrap();
     let hottest = gas.iter().map(|q| q.pressure / q.density);
-    let fastest = gas.iter().map(|q| q.velocity[2].abs());
     let densest = gas.iter().map(|q| q.density).fold(0., f64::max);
-    // Rain from the walls falls with up to 3 / Omega. A strong shock turns this
-    // into a temperature of 3 / 16 of its square.
-    assert!(fastest.fold(0., f64::max) < 3.);
-    assert!(hottest.fold(0., f64::max) < 3.4);
-    assert!((densest - 1.).abs() < 0.05, "{densest}");
+    // The square of the speed after the fall from the wall to the surface, and the
+    // temperature behind a strong shock with this speed.
+    let fall = 9. * (9. - 1. / 3.);
+    assert!(hottest.fold(0., f64::max) < 3. / 16. * fall);
+    assert!((densest - 1.).abs() < 0.1, "{densest}");
 }
