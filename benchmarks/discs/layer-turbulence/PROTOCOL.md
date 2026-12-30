@@ -86,3 +86,16 @@ With it, at Ωτ = 20:
 | 128 x 128 x 64 | 1 | 20 to 39 | 0.24 | 1.31 | 0.75 | -76% | 0.0% | -0.2% | 0% |
 
 The last one was still losing the heat of the start.
+
+## State on 30 December 2026: the two coarse runs hold
+
+Written at 18:20 UTC. **This is no verdict**, because the runs with 128² columns were not finished.
+
+The two runs with 64 x 64 x 32 cells at Ωτ = 20 reached Ωt = 600 without a repeated step and keep all their limits:
+
+| Seed | α/α₀ | Q | Gravity share | Stored | Floor | Gap |
+|---:|---:|---:|---:|---:|---:|---:|
+| 2 | 0.893 | 1.14 | 0.65 | -2.3% | 0.2% | -8.3% |
+| 3 | 0.930 | 1.09 | 0.75 | -1.1% | 0.0% | -5.9% |
+
+The gap is close to its limit of 10%. Numbers: [64.json](rows/64.json).

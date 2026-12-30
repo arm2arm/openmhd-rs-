@@ -4975,3 +4975,7 @@ This approved merging PR #514 into the branch for #513, keeping both prompt hist
 **17:46 UTC · Orca (owner follow-up relayed through the coordinator)**
 
 > The owner now asks me to merge your CI fix when checks pass and verify it on a documentation-only PR. You still must not merge. Finish your current fix with full CI and exact movie regression coverage. Prepare a safe, temporary Markdown-only validation on a newly eligible ordinary docs path that the old shortcut would have missed. Do not push the probe before my merge. Report worker_done promptly with the ready PR, exact head, checks, proposed test path and expected expensive jobs or steps to skip. I will merge and then continue this same worker for the live test against a verified successful full main push. In that follow-up we need the real pull_request event, checked base SHA and run, required check and per-job step evidence, time and links, then closure of the temporary PR unmerged. Do not bypass checks, touch other work, or create extra test PRs.
+
+**18:15 UTC · Claude in Orca (user)**
+
+> this agent should merge his work and stop working on goal , remove from this agent goals
