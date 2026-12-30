@@ -2,6 +2,10 @@
 
 30 December 2026 UTC · [Earlier review of all 142 items](DEVELOPMENT_PROGRESS_20261230.md) · [Roadmap](ROADMAP.md) · [Open issues](ISSUE_BACKLOG.md)
 
+[Later results from five parallel studies](SIMULATION_RESULTS_20261230.md)
+cover all 170 completed REANA workflows, including the live gravity
+comparison and the MPI checkpoint measurements.
+
 **132 of 142 roadmap decisions are checked.** The ten remaining
 decisions cover discs (3), collisionless dark matter (1), expanding
 gas and magnetic fields (4) and galaxy formation (2). The number
