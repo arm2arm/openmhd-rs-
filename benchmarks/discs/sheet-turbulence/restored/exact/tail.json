@@ -1,0 +1,777 @@
+{
+  "2-10-512-1": {
+    "audit": {
+      "budget_exact_on_overlap": true,
+      "clocks_equal_on_overlap": true,
+      "differences": {
+        "beyond_print": {},
+        "budget": {},
+        "clocks": {},
+        "extrema": {},
+        "one_digit": {}
+      },
+      "exact_science_on_overlap": true,
+      "first": {},
+      "first_split": null,
+      "inherited": 450,
+      "overlap_rows": 466,
+      "physical_checks": true,
+      "print_science_on_overlap": true,
+      "reference_covered": true,
+      "replayed": 16,
+      "status": "covered"
+    },
+    "measure": {
+      "checks": {
+        "complete": false
+      },
+      "end": 116.25,
+      "opened": 1.637090463e-13,
+      "quarters": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "repeated": 0.010042444586234638,
+      "whole": null
+    },
+    "physical": {
+      "end": 116.25,
+      "halved": 724,
+      "max_open": "1.637090463E-13",
+      "min_density": "0.04868834036",
+      "min_pressure": "0.01046995446",
+      "peak_density": "8.971532755",
+      "repeated": 0.010042444586234638,
+      "rows": 466,
+      "steps": 72094,
+      "violations": {}
+    },
+    "receipt": {
+      "args": [
+        "python3",
+        "-B",
+        "native.py",
+        "tail",
+        "2-10-512-1"
+      ],
+      "command_sha256": "73caf989e7950e60fa0e2a8cfdbb89ded48184895a6d6e80fb2da944c1908a3c",
+      "cpu": 16,
+      "end": "Wed Dec 30 09:21:03 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "archive.sha256": "8297c5787cb57f77d5a176a699a5a7d056871445310ad1e6edaa73662d3b5984",
+        "five.py": "96ff342b78badc086c30b183ba43d3c507b7183237708f0611ee5d4c4a297d18",
+        "libm.so.6": "eaf47111e848a75348fff6a2232a1fbac70e262fb342beedcea4b914822ad937",
+        "native.py": "5ad447d34f5eebc6c6935b4dd35ddac166e52d265aa382c791aa8a2025242cfd",
+        "parent": "548a724fdbf0e808d4acab490cd8903c1ab6e41cc5fa05bc94058b4f3b63297d",
+        "probe.py": "84e1d2f2dd3006dbaca62f9d9604d5f467439af253c1420fe12ad7d4be801fcc",
+        "rows": "b906e805851a0ec4f030b4b8c090e31b3492177977738158d0a07d42543c44c7",
+        "saved": "f4f7e01ace20ec3b1588bfcd4a90b6682b8e2baf33f254022ae97bc2c3b93061",
+        "solver": "db89652d614a0250c282c6575c42662562fe3391c7079a1b39d87b6d8a61eb6e",
+        "test": "9ca33054591732975ee991b151b35ae14a19fb152eaac892949c4f8e44083b27"
+      },
+      "memory": "16Gi",
+      "name": "sh30exact1-tail-2-10-512-1.1",
+      "output_sha256": "a236460830ded5197bd2cf87865f0a4cf7f42ca7e9c618dba604f929630f91ac",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "17179869184"
+      ],
+      "start": "Wed Dec 30 09:06:03 AM UTC 2026",
+      "threads": 16
+    },
+    "result": {
+      "after": {
+        "cells": "7610cb26aa0ca000099381bde4cb909b2e4a83921073c71f99c92b57c2a1ba27",
+        "driver": "9e19010000000000d4020000000000002917e7a74593513f1800000000000000",
+        "dt": 0.001072710059462032,
+        "halved": 724,
+        "held": 24,
+        "history_sha256": "bc66369bb58d36e5302c622b76528f15c7ce154a008c95df8ff16d83b795c02c",
+        "last": 116.25,
+        "rows": 466,
+        "sha256": "fda17e7a6640d0236e50217fddc082a8bd6fa8d89de2e04304855cdee6f758cb",
+        "steps": 72094,
+        "time": 116.25
+      },
+      "args": [
+        "./solver",
+        "2",
+        "10",
+        "512",
+        "1",
+        "116.25",
+        "2",
+        "16",
+        "run"
+      ],
+      "before": {
+        "cells": "a4966907c87d16fb143a56ab5bbf8207b7bbc9a5926cb2eb79702c73d6da8a1b",
+        "driver": "3711010000000000cf0200000000000032dfc6aaf7745a3f0000000000000000",
+        "dt": 0.0016148012756342475,
+        "halved": 719,
+        "held": 0,
+        "history_sha256": "b906e805851a0ec4f030b4b8c090e31b3492177977738158d0a07d42543c44c7",
+        "last": 112.25,
+        "rows": 450,
+        "sha256": "f4f7e01ace20ec3b1588bfcd4a90b6682b8e2baf33f254022ae97bc2c3b93061",
+        "steps": 69943,
+        "time": 112.34060315015424
+      },
+      "case": "2-10-512-1",
+      "cpu": "AMD EPYC 9335 32-Core Processor",
+      "cpus": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "libc": "glibc 2.35",
+      "log": "COMPLETE t = 116.25 in 72094 steps, 724 trials halved, 899 s",
+      "maps": {},
+      "math": "eaf47111e848a75348fff6a2232a1fbac70e262fb342beedcea4b914822ad937",
+      "parent": "548a724fdbf0e808d4acab490cd8903c1ab6e41cc5fa05bc94058b4f3b63297d",
+      "rc": 0,
+      "solver": "db89652d614a0250c282c6575c42662562fe3391c7079a1b39d87b6d8a61eb6e",
+      "stage": "tail",
+      "stderr": "",
+      "test": "9ca33054591732975ee991b151b35ae14a19fb152eaac892949c4f8e44083b27"
+    }
+  },
+  "2-20-512-1": {
+    "audit": {
+      "budget_exact_on_overlap": true,
+      "clocks_equal_on_overlap": true,
+      "differences": {
+        "beyond_print": {},
+        "budget": {},
+        "clocks": {},
+        "extrema": {},
+        "one_digit": {}
+      },
+      "exact_science_on_overlap": true,
+      "first": {},
+      "first_split": null,
+      "inherited": 453,
+      "overlap_rows": 469,
+      "physical_checks": true,
+      "print_science_on_overlap": true,
+      "reference_covered": true,
+      "replayed": 16,
+      "status": "covered"
+    },
+    "measure": {
+      "checks": {
+        "complete": false
+      },
+      "end": 117.0,
+      "opened": 1.455191523e-13,
+      "quarters": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "repeated": 0.02010535315369977,
+      "whole": null
+    },
+    "physical": {
+      "end": 117.0,
+      "halved": 1458,
+      "max_open": "1.455191523E-13",
+      "min_density": "0.04868834036",
+      "min_pressure": "0.01046995446",
+      "peak_density": "5.157601167",
+      "repeated": 0.02010535315369977,
+      "rows": 469,
+      "steps": 72518,
+      "violations": {}
+    },
+    "receipt": {
+      "args": [
+        "python3",
+        "-B",
+        "native.py",
+        "tail",
+        "2-20-512-1"
+      ],
+      "command_sha256": "929070d201cd74a2aca266df4bb395b045e1f426ee90ef9abade1bfbc1520945",
+      "cpu": 16,
+      "end": "Wed Dec 30 09:21:09 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "archive.sha256": "8297c5787cb57f77d5a176a699a5a7d056871445310ad1e6edaa73662d3b5984",
+        "five.py": "96ff342b78badc086c30b183ba43d3c507b7183237708f0611ee5d4c4a297d18",
+        "libm.so.6": "eaf47111e848a75348fff6a2232a1fbac70e262fb342beedcea4b914822ad937",
+        "native.py": "5ad447d34f5eebc6c6935b4dd35ddac166e52d265aa382c791aa8a2025242cfd",
+        "parent": "8f44f541a23a8ef262cbcd075fb14377b7fd26f84654583d31c88fd194050e15",
+        "probe.py": "84e1d2f2dd3006dbaca62f9d9604d5f467439af253c1420fe12ad7d4be801fcc",
+        "rows": "dc1a227aca8822bd90f77a3bf69310cbaac35ab1bfe72f533468de37c8e4403b",
+        "saved": "64f981f9ba6ec11f02acace52bc47141ca71c768d41d2cb6d1d310e38a5e6ec6",
+        "solver": "db89652d614a0250c282c6575c42662562fe3391c7079a1b39d87b6d8a61eb6e",
+        "test": "3442f763d17a675f16124df0dc9a6d5cd63a14bd239c17763ebbf062b33870f5"
+      },
+      "memory": "16Gi",
+      "name": "sh30exact1-tail-2-20-512-1.1",
+      "output_sha256": "1a3e9fa356d6704bead1f5618dbd47091aabb2208242e68036afff3758ee4d36",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "17179869184"
+      ],
+      "start": "Wed Dec 30 09:06:07 AM UTC 2026",
+      "threads": 16
+    },
+    "result": {
+      "after": {
+        "cells": "9398c07f7dea6aa4f8604f03129cd57d6d7d5769e5d72555fb07a44e7756ad45",
+        "driver": "461b010000000000b205000000000000c04807556a03663f0000000000000000",
+        "dt": 0.002687175445523854,
+        "halved": 1458,
+        "held": 0,
+        "history_sha256": "b4b6e63bf499fad6a73da5464871fce0511085cf370bfb00bb3f8c83014a32e4",
+        "last": 117.0,
+        "rows": 469,
+        "sha256": "6fd999226ad977a000af690ff509389829e3ddbf777a2886060504d2b31ab0b2",
+        "steps": 72518,
+        "time": 117.0
+      },
+      "args": [
+        "./solver",
+        "2",
+        "20",
+        "512",
+        "1",
+        "117.0",
+        "2",
+        "16",
+        "run"
+      ],
+      "before": {
+        "cells": "b8da6129757162a23d027d98b67a5ab5adc973f3a5e74709841bcc8a855904d0",
+        "driver": "b7120100000000008905000000000000e3933ae7a268633f0000000000000000",
+        "dt": 0.002369230432878387,
+        "halved": 1417,
+        "held": 0,
+        "history_sha256": "dc1a227aca8822bd90f77a3bf69310cbaac35ab1bfe72f533468de37c8e4403b",
+        "last": 113.0,
+        "rows": 453,
+        "sha256": "64f981f9ba6ec11f02acace52bc47141ca71c768d41d2cb6d1d310e38a5e6ec6",
+        "steps": 70327,
+        "time": 113.02160738154791
+      },
+      "case": "2-20-512-1",
+      "cpu": "AMD EPYC 9335 32-Core Processor",
+      "cpus": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "libc": "glibc 2.35",
+      "log": "COMPLETE t = 117 in 72518 steps, 1458 trials halved, 901 s",
+      "maps": {},
+      "math": "eaf47111e848a75348fff6a2232a1fbac70e262fb342beedcea4b914822ad937",
+      "parent": "8f44f541a23a8ef262cbcd075fb14377b7fd26f84654583d31c88fd194050e15",
+      "rc": 0,
+      "solver": "db89652d614a0250c282c6575c42662562fe3391c7079a1b39d87b6d8a61eb6e",
+      "stage": "tail",
+      "stderr": "",
+      "test": "3442f763d17a675f16124df0dc9a6d5cd63a14bd239c17763ebbf062b33870f5"
+    }
+  },
+  "2-50-512-1": {
+    "audit": {
+      "budget_exact_on_overlap": true,
+      "clocks_equal_on_overlap": true,
+      "differences": {
+        "beyond_print": {},
+        "budget": {},
+        "clocks": {},
+        "extrema": {},
+        "one_digit": {}
+      },
+      "exact_science_on_overlap": true,
+      "first": {},
+      "first_split": null,
+      "inherited": 502,
+      "overlap_rows": 520,
+      "physical_checks": true,
+      "print_science_on_overlap": true,
+      "reference_covered": true,
+      "replayed": 18,
+      "status": "covered"
+    },
+    "measure": {
+      "checks": {
+        "complete": false
+      },
+      "end": 129.75,
+      "opened": 7.275957614e-14,
+      "quarters": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "repeated": 0.02693746807129938,
+      "whole": null
+    },
+    "physical": {
+      "end": 129.75,
+      "halved": 1951,
+      "max_open": "7.275957614E-14",
+      "min_density": "0.04868834036",
+      "min_pressure": "0.01046995446",
+      "peak_density": "5.157601167",
+      "repeated": 0.02693746807129938,
+      "rows": 520,
+      "steps": 72427,
+      "violations": {}
+    },
+    "receipt": {
+      "args": [
+        "python3",
+        "-B",
+        "native.py",
+        "tail",
+        "2-50-512-1"
+      ],
+      "command_sha256": "617a6d8a6f505a82117db7ab67048ecaa4634beefa18514da59df90879388c94",
+      "cpu": 16,
+      "end": "Wed Dec 30 09:24:33 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "archive.sha256": "8297c5787cb57f77d5a176a699a5a7d056871445310ad1e6edaa73662d3b5984",
+        "five.py": "96ff342b78badc086c30b183ba43d3c507b7183237708f0611ee5d4c4a297d18",
+        "libm.so.6": "eaf47111e848a75348fff6a2232a1fbac70e262fb342beedcea4b914822ad937",
+        "native.py": "5ad447d34f5eebc6c6935b4dd35ddac166e52d265aa382c791aa8a2025242cfd",
+        "parent": "ed2c4cffbdec64dfd77d3762085df606919599df04d8b729df19c71cd7dd30a8",
+        "probe.py": "84e1d2f2dd3006dbaca62f9d9604d5f467439af253c1420fe12ad7d4be801fcc",
+        "rows": "48e2bcd1a4dfe7794e544db7e5e06fb3268c500d4d178851b52291849b4fda37",
+        "saved": "63763bfb51b1d6f70bdb70750cb1491030cb48ac8120c6ab2f33b9f339502c37",
+        "solver": "db89652d614a0250c282c6575c42662562fe3391c7079a1b39d87b6d8a61eb6e",
+        "test": "f0e7fc5b29f0a83b47e851845a65193f2285779e70898c95b3a00f3385c147bb"
+      },
+      "memory": "16Gi",
+      "name": "sh30exact1-tail-2-50-512-1.1",
+      "output_sha256": "33125e0ff462b11558907b9b49f2565a0f107aa80ef6474a19758ab87d14ec06",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "17179869184"
+      ],
+      "start": "Wed Dec 30 09:06:01 AM UTC 2026",
+      "threads": 16
+    },
+    "result": {
+      "after": {
+        "cells": "2f68aadfedc9cdada194947300f8c04987ac4d96a077e9dbf754f6b6a975ac2e",
+        "driver": "eb1a0100000000009f07000000000000cf0e77f998b65a3f0c00000000000000",
+        "dt": 0.0016304487124764626,
+        "halved": 1951,
+        "held": 12,
+        "history_sha256": "289cc8034a325f2762aab1b878747fb03342ba5b6b3bdbf196fd655ab016ce12",
+        "last": 129.75,
+        "rows": 520,
+        "sha256": "0f8e440616969dd2b090d827e42005a58305deff08a239269e939262d30e7e65",
+        "steps": 72427,
+        "time": 129.75
+      },
+      "args": [
+        "./solver",
+        "2",
+        "50",
+        "512",
+        "1",
+        "129.75",
+        "2",
+        "16",
+        "run"
+      ],
+      "before": {
+        "cells": "4a4afc6cf1b805b21c93cff30d69ac418d56822c308d7dd453794f4f9aac02cb",
+        "driver": "3d12010000000000600700000000000076a90c9c6b3c613f1400000000000000",
+        "dt": 0.0021040059804324175,
+        "halved": 1888,
+        "held": 20,
+        "history_sha256": "48e2bcd1a4dfe7794e544db7e5e06fb3268c500d4d178851b52291849b4fda37",
+        "last": 125.25,
+        "rows": 502,
+        "sha256": "63763bfb51b1d6f70bdb70750cb1491030cb48ac8120c6ab2f33b9f339502c37",
+        "steps": 70205,
+        "time": 125.49758698334665
+      },
+      "case": "2-50-512-1",
+      "cpu": "AMD EPYC 9335 32-Core Processor",
+      "cpus": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "libc": "glibc 2.35",
+      "log": "COMPLETE t = 129.75 in 72427 steps, 1951 trials halved, 1112 s",
+      "maps": {},
+      "math": "eaf47111e848a75348fff6a2232a1fbac70e262fb342beedcea4b914822ad937",
+      "parent": "ed2c4cffbdec64dfd77d3762085df606919599df04d8b729df19c71cd7dd30a8",
+      "rc": 0,
+      "solver": "db89652d614a0250c282c6575c42662562fe3391c7079a1b39d87b6d8a61eb6e",
+      "stage": "tail",
+      "stderr": "",
+      "test": "f0e7fc5b29f0a83b47e851845a65193f2285779e70898c95b3a00f3385c147bb"
+    }
+  },
+  "53-20-512-1": {
+    "audit": {
+      "budget_exact_on_overlap": true,
+      "clocks_equal_on_overlap": true,
+      "differences": {
+        "beyond_print": {},
+        "budget": {},
+        "clocks": {},
+        "extrema": {},
+        "one_digit": {}
+      },
+      "exact_science_on_overlap": true,
+      "first": {},
+      "first_split": null,
+      "inherited": 539,
+      "overlap_rows": 554,
+      "physical_checks": true,
+      "print_science_on_overlap": true,
+      "reference_covered": true,
+      "replayed": 15,
+      "status": "covered"
+    },
+    "measure": {
+      "checks": {
+        "complete": false
+      },
+      "end": 138.25,
+      "opened": 3.456079867e-13,
+      "quarters": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "repeated": 0.020027662517289074,
+      "whole": null
+    },
+    "physical": {
+      "end": 138.25,
+      "halved": 1448,
+      "max_open": "3.456079867E-13",
+      "min_density": "0.04676356818",
+      "min_pressure": "0.01505447539",
+      "peak_density": "8.199345867",
+      "repeated": 0.020027662517289074,
+      "rows": 554,
+      "steps": 72300,
+      "violations": {}
+    },
+    "receipt": {
+      "args": [
+        "python3",
+        "-B",
+        "native.py",
+        "tail",
+        "53-20-512-1"
+      ],
+      "command_sha256": "d3d50ae04475616d8c2bf7529588ee4f4df238989249b5a1ea92f5a069aab4da",
+      "cpu": 16,
+      "end": "Wed Dec 30 09:24:16 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "archive.sha256": "8297c5787cb57f77d5a176a699a5a7d056871445310ad1e6edaa73662d3b5984",
+        "five.py": "96ff342b78badc086c30b183ba43d3c507b7183237708f0611ee5d4c4a297d18",
+        "libm.so.6": "eaf47111e848a75348fff6a2232a1fbac70e262fb342beedcea4b914822ad937",
+        "native.py": "5ad447d34f5eebc6c6935b4dd35ddac166e52d265aa382c791aa8a2025242cfd",
+        "parent": "455d17463c6e279271fce5699b4637ac93dcef4fd3e1e80ae39a67b85eafa8fe",
+        "probe.py": "84e1d2f2dd3006dbaca62f9d9604d5f467439af253c1420fe12ad7d4be801fcc",
+        "rows": "da272a9593f1429327cb401a9d5110792af1140a51f2a196108aacef24f2fa16",
+        "saved": "33fc9e052e0734cb644a036220886cee86362bcce3e48829b07e64a77563866f",
+        "solver": "db89652d614a0250c282c6575c42662562fe3391c7079a1b39d87b6d8a61eb6e",
+        "test": "5800668106e8cb7cb0a15e50a5ed4a18789f600b2cd0f7906d3e087d8d62fa27"
+      },
+      "memory": "16Gi",
+      "name": "sh30exact1-tail-53-20-512-1.1",
+      "output_sha256": "281f90ea0c63f4382fe839409f94439a36d35edbfa6a03bb13fe27f8c9085ba8",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "17179869184"
+      ],
+      "start": "Wed Dec 30 09:06:04 AM UTC 2026",
+      "threads": 16
+    },
+    "result": {
+      "after": {
+        "cells": "7b99fe6d6336274529106a6f249fb178036d0da3c33caa8cbe66b6ea86f2456e",
+        "driver": "6c1a010000000000a8050000000000005f91f089574e533f0d00000000000000",
+        "dt": 0.0011783461448056848,
+        "halved": 1448,
+        "held": 13,
+        "history_sha256": "ebfe85d9d7162bcd7b9d8ff33ca587b4bd3c6505cfc37335adc3b0e9c7b16b09",
+        "last": 138.25,
+        "rows": 554,
+        "sha256": "3b55cf31a1daa1262dc4e26cbcc71349d338ef6c95e2cb8af149553af922de71",
+        "steps": 72300,
+        "time": 138.25
+      },
+      "args": [
+        "./solver",
+        "5/3",
+        "20",
+        "512",
+        "1",
+        "138.25",
+        "2",
+        "16",
+        "run"
+      ],
+      "before": {
+        "cells": "c7d5c75180bd81faed20db8190c415abca4b2f13780be88a803fbb99996dd4e4",
+        "driver": "17120100000000008a0500000000000012828bd6f129553f0b00000000000000",
+        "dt": 0.0012917386722436403,
+        "halved": 1418,
+        "held": 11,
+        "history_sha256": "da272a9593f1429327cb401a9d5110792af1140a51f2a196108aacef24f2fa16",
+        "last": 134.5,
+        "rows": 539,
+        "sha256": "33fc9e052e0734cb644a036220886cee86362bcce3e48829b07e64a77563866f",
+        "steps": 70167,
+        "time": 134.5
+      },
+      "case": "53-20-512-1",
+      "cpu": "AMD EPYC 9335 32-Core Processor",
+      "cpus": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "libc": "glibc 2.35",
+      "log": "COMPLETE t = 138.25 in 72300 steps, 1448 trials halved, 1091 s",
+      "maps": {},
+      "math": "eaf47111e848a75348fff6a2232a1fbac70e262fb342beedcea4b914822ad937",
+      "parent": "455d17463c6e279271fce5699b4637ac93dcef4fd3e1e80ae39a67b85eafa8fe",
+      "rc": 0,
+      "solver": "db89652d614a0250c282c6575c42662562fe3391c7079a1b39d87b6d8a61eb6e",
+      "stage": "tail",
+      "stderr": "",
+      "test": "5800668106e8cb7cb0a15e50a5ed4a18789f600b2cd0f7906d3e087d8d62fa27"
+    }
+  },
+  "53-50-512-1": {
+    "audit": {
+      "budget_exact_on_overlap": true,
+      "clocks_equal_on_overlap": true,
+      "differences": {
+        "beyond_print": {},
+        "budget": {},
+        "clocks": {},
+        "extrema": {},
+        "one_digit": {}
+      },
+      "exact_science_on_overlap": true,
+      "first": {},
+      "first_split": null,
+      "inherited": 504,
+      "overlap_rows": 515,
+      "physical_checks": true,
+      "print_science_on_overlap": true,
+      "reference_covered": true,
+      "replayed": 11,
+      "status": "covered"
+    },
+    "measure": {
+      "checks": {
+        "complete": false
+      },
+      "end": 128.5,
+      "opened": 1.091393642e-13,
+      "quarters": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "repeated": 0.027304092078843923,
+      "whole": null
+    },
+    "physical": {
+      "end": 128.5,
+      "halved": 1931,
+      "max_open": "1.091393642E-13",
+      "min_density": "0.04676356818",
+      "min_pressure": "0.01505447539",
+      "peak_density": "8.199345867",
+      "repeated": 0.027304092078843923,
+      "rows": 515,
+      "steps": 70722,
+      "violations": {}
+    },
+    "receipt": {
+      "args": [
+        "python3",
+        "-B",
+        "native.py",
+        "tail",
+        "53-50-512-1"
+      ],
+      "command_sha256": "8a7a27719fe3019ba0eb79f37c77dfa33be76ddf94a019a711b49e8607abfa48",
+      "cpu": 16,
+      "end": "Wed Dec 30 09:21:07 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "archive.sha256": "8297c5787cb57f77d5a176a699a5a7d056871445310ad1e6edaa73662d3b5984",
+        "five.py": "96ff342b78badc086c30b183ba43d3c507b7183237708f0611ee5d4c4a297d18",
+        "libm.so.6": "eaf47111e848a75348fff6a2232a1fbac70e262fb342beedcea4b914822ad937",
+        "native.py": "5ad447d34f5eebc6c6935b4dd35ddac166e52d265aa382c791aa8a2025242cfd",
+        "parent": "4b557c0852793c91a4f72442670972695e35a0aac42cc2ba71d22c1a8ac88f7f",
+        "probe.py": "84e1d2f2dd3006dbaca62f9d9604d5f467439af253c1420fe12ad7d4be801fcc",
+        "rows": "c5de679992c05847da23c427261321cbbfd24d3a9720d3aa2460b80a405727fb",
+        "saved": "cac6f986978f85edf2a2d40da5cca9bcc5208a634df13dc90736f9fe94d56bb7",
+        "solver": "db89652d614a0250c282c6575c42662562fe3391c7079a1b39d87b6d8a61eb6e",
+        "test": "5434368ac40cf8b80f72d2ef3cc24cd9f99f3fed49768abfc2d6baf070a07b0e"
+      },
+      "memory": "16Gi",
+      "name": "sh30exact1-tail-53-50-512-1.1",
+      "output_sha256": "df0da82287a513bb51b15661c35f6ce53c646124acd9a3f73f354e405f712116",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "17179869184"
+      ],
+      "start": "Wed Dec 30 09:06:09 AM UTC 2026",
+      "threads": 16
+    },
+    "result": {
+      "after": {
+        "cells": "5b07a0717c10afe3fa7a5af09492aac18b98b2777eeac59aa2a0a3a27f28b08a",
+        "driver": "42140100000000008b0700000000000098e39b76ee9c593f0100000000000000",
+        "dt": 0.001563294290859418,
+        "halved": 1931,
+        "held": 1,
+        "history_sha256": "f89dda3eeebb44b6107d298d0943022994e3756bb09d561190356d4bb6f7eafd",
+        "last": 128.5,
+        "rows": 515,
+        "sha256": "695e69d1424a0e5cf525ec4e15902530c9779678fdddb7bf0b1a17b48e74982c",
+        "steps": 70722,
+        "time": 128.5
+      },
+      "args": [
+        "./solver",
+        "5/3",
+        "50",
+        "512",
+        "1",
+        "128.5",
+        "2",
+        "16",
+        "run"
+      ],
+      "before": {
+        "cells": "faeface0564c793c516ce924e578787a2c3d6165537531d8feb6feddc7833a5d",
+        "driver": "fd0d0100000000005c07000000000000412abc34f4ac5b3f0300000000000000",
+        "dt": 0.0016891846489125591,
+        "halved": 1884,
+        "held": 3,
+        "history_sha256": "c5de679992c05847da23c427261321cbbfd24d3a9720d3aa2460b80a405727fb",
+        "last": 125.75,
+        "rows": 504,
+        "sha256": "cac6f986978f85edf2a2d40da5cca9bcc5208a634df13dc90736f9fe94d56bb7",
+        "steps": 69117,
+        "time": 125.89252383313314
+      },
+      "case": "53-50-512-1",
+      "cpu": "AMD EPYC 9335 32-Core Processor",
+      "cpus": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "libc": "glibc 2.35",
+      "log": "COMPLETE t = 128.5 in 70722 steps, 1931 trials halved, 898 s",
+      "maps": {},
+      "math": "eaf47111e848a75348fff6a2232a1fbac70e262fb342beedcea4b914822ad937",
+      "parent": "4b557c0852793c91a4f72442670972695e35a0aac42cc2ba71d22c1a8ac88f7f",
+      "rc": 0,
+      "solver": "db89652d614a0250c282c6575c42662562fe3391c7079a1b39d87b6d8a61eb6e",
+      "stage": "tail",
+      "stderr": "",
+      "test": "5434368ac40cf8b80f72d2ef3cc24cd9f99f3fed49768abfc2d6baf070a07b0e"
+    }
+  }
+}
