@@ -1,0 +1,10 @@
+{
+  "command": "set -eu\nexport RAYON_NUM_THREADS=1 RUST_TEST_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1\necho '5455a2b321a3e17765faa4a5b3cb9c7214f31c271dd8bf7093cdc09f8cc1427a  reference.py' | sha256sum -c -\necho 'be8402ba26db197c5259f502804a5f7bd668cf5514f5ffc0da03510cd7667889  measure.py' | sha256sum -c -\necho 'ac72e81642526c66482bcbfc3f1e0d0463e6df29269ef855b828a880219b1e86  reduce.py' | sha256sum -c -\necho '6c0fecb4e2dbe19f128c4a81e678da38c1579e4acfaa78c8f2ab96f008af59ff  first-controls.json' | sha256sum -c -\necho 'f1a1e8edca018022389a073257099293da7572cba18361560e9038d6415a79dd  compare.py' | sha256sum -c -\necho '9179229e3b0084734f834be88268d9aa16ed6e708a623e5df58744f220858bf2  runs.json' | sha256sum -c -\nsha256sum reference.py measure.py reduce.py first-controls.json compare.py runs.json execute.sh > receipt\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max >> receipt\nrc=0\ntimeout 360 python3 -B compare.py runs.json > progress 2> error || rc=$?\necho status $rc >>receipt\nsha256sum progress error >>receipt\ncat receipt error\nexit $rc\n",
+  "digest": "fa9ae4ed791b143d44bfcd4103987861221ab15f575ffb78623166b2b7d98b72",
+  "end": "2026-12-30T20:39:58",
+  "error": "",
+  "receipt": "5455a2b321a3e17765faa4a5b3cb9c7214f31c271dd8bf7093cdc09f8cc1427a  reference.py\nbe8402ba26db197c5259f502804a5f7bd668cf5514f5ffc0da03510cd7667889  measure.py\nac72e81642526c66482bcbfc3f1e0d0463e6df29269ef855b828a880219b1e86  reduce.py\n6c0fecb4e2dbe19f128c4a81e678da38c1579e4acfaa78c8f2ab96f008af59ff  first-controls.json\nf1a1e8edca018022389a073257099293da7572cba18361560e9038d6415a79dd  compare.py\n9179229e3b0084734f834be88268d9aa16ed6e708a623e5df58744f220858bf2  runs.json\nd1a0d07cec77f37e2810fc7c3e5ecf026c5dc424bb3b8843da57124ed4ddd96c  execute.sh\nmax 100000\n2147483648\nstatus 0\n4d093488eae1c2d8be56d6b32d73de838c02a960e1c64fa963eece9e8aaa3a66  progress\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  error\n",
+  "start": "2026-12-30T20:39:52",
+  "status": "finished",
+  "workflow": "om26-ciib-99425fb914-compare-f1a1e8.1"
+}
