@@ -1,5 +1,5 @@
-//! G3 on rank-owned cells. Communicate one summary per rank and
-//! send each new particle once to its permanent owner. No global cell table.
+//! G3 on rank-owned cells. Reduce fixed-size exact budgets, gather the
+//! birth counts and send each new particle once to its permanent owner.
 
 use super::{CellTransfers, CosmicError, SourceBudget, Star, StarConfig, StellarSources, Universe};
 use crate::{
@@ -212,7 +212,10 @@ impl Universe {
         let base = self.gas.count() + self.particles();
         let s = self.sources.as_mut().expect("enabled stellar sources");
         let prior = s.star_count();
-        let (skip, added) = transfers.budget.combine(&*peers, s.stars.len() - old)?;
+        let columns = transfers.columns.take().expect("divided source columns");
+        let (skip, added) = transfers
+            .budget
+            .combine(&*peers, s.stars.len() - old, columns)?;
         if added > 0 {
             let mut out = vec![Vec::new(); size];
             for (i, p) in s.stars.drain(old..).enumerate() {
@@ -267,11 +270,9 @@ impl Universe {
 }
 
 impl SourceBudget {
-    // All-gather just the count and extensive quantities, before the scaled
-    // energy and refreshed binding are computed. Duration is common to all.
-    fn combine(&mut self, peers: &dyn Peers, births: usize) -> Result<(usize, usize), CosmicError> {
-        let row = [
-            births as f64,
+    // Excludes the common duration and scaled terms computed afterwards.
+    pub(super) fn extensive(&self) -> [f64; 14] {
+        [
             self.formed,
             self.returned,
             self.expected,
@@ -286,57 +287,64 @@ impl SourceBudget {
             self.stellar_momentum[0],
             self.stellar_momentum[1],
             self.stellar_momentum[2],
-        ];
-        let mut counts = vec![row.len(); peers.size()];
+        ]
+    }
+
+    fn combine(
+        &mut self,
+        peers: &dyn Peers,
+        births: usize,
+        columns: super::sum::Columns<14>,
+    ) -> Result<(usize, usize), CosmicError> {
+        let [
+            formed,
+            returned,
+            expected,
+            drawn,
+            new_metals,
+            stellar_metals,
+            cooled,
+            heated,
+            supernovae,
+            stellar_thermal,
+            stellar_kinetic,
+            x,
+            y,
+            z,
+        ] = columns.reduce(peers, LOST)?;
+        // Only counts need rank prefixes. ID bounds guarantee these
+        // integers are exact as binary64 on the wire.
+        let mut counts = vec![1; peers.size()];
         counts[peers.rank()] = 0;
-        let rows = peers.broadcast(row.to_vec(), &counts).map_err(|_| LOST)?;
-        let mut total = Self {
-            seconds: self.seconds,
-            ..Self::default()
-        };
+        let rows = peers
+            .broadcast(vec![births as f64], &counts)
+            .map_err(|_| LOST)?;
         let (mut skip, mut added) = (0, 0);
         for (r, row) in rows.iter().enumerate() {
-            let &[
-                n,
-                formed,
-                returned,
-                expected,
-                drawn,
-                new_metals,
-                stellar_metals,
-                cooled,
-                heated,
-                supernovae,
-                stellar_thermal,
-                stellar_kinetic,
-                x,
-                y,
-                z,
-            ] = row.as_slice()
-            else {
+            let &[n] = row.as_slice() else {
                 return Err(LOST);
             };
             if r < peers.rank() {
                 skip += n as usize;
             }
             added += n as usize;
-            total.add(&Self {
-                formed,
-                returned,
-                expected,
-                drawn,
-                new_metals,
-                stellar_metals,
-                cooled,
-                heated,
-                supernovae,
-                stellar_thermal,
-                stellar_kinetic,
-                stellar_momentum: [x, y, z],
-                ..Self::default()
-            });
         }
-        *self = total;
+        *self = Self {
+            seconds: self.seconds,
+            formed,
+            returned,
+            expected,
+            drawn,
+            new_metals,
+            stellar_metals,
+            cooled,
+            heated,
+            supernovae,
+            stellar_thermal,
+            stellar_kinetic,
+            stellar_momentum: [x, y, z],
+            ..Self::default()
+        };
         Ok((skip, added))
     }
 }
@@ -358,7 +366,9 @@ mod tests {
                 stellar_momentum: [n as f64, -2.0 * n as f64, 0.0],
                 ..SourceBudget::default()
             };
-            let counts = budget.combine(&*peers, n).unwrap();
+            let mut columns = super::super::sum::Columns::new();
+            columns.push(budget.extensive()).unwrap();
+            let counts = budget.combine(&*peers, n, columns).unwrap();
             (counts, budget)
         });
         for (rank, (counts, budget)) in answers.into_iter().enumerate() {
@@ -367,6 +377,77 @@ mod tests {
             assert_eq!(budget.expected, 10.0);
             assert_eq!(budget.drawn, 5.0);
             assert_eq!(budget.stellar_momentum, [5.0, -10.0, 0.0]);
+        }
+    }
+
+    #[test]
+    fn all_fields_cross_batch_and_owner_boundaries_without_rounding() {
+        fn contribution(x: f64) -> SourceBudget {
+            SourceBudget {
+                formed: x * 2.,
+                returned: x * 0.5,
+                expected: x,
+                drawn: x * 4.,
+                new_metals: x * 0.125,
+                stellar_metals: x * 0.25,
+                cooled: x * 4194304.,
+                heated: x * 8.,
+                supernovae: x * 16.,
+                stellar_thermal: x * 32.,
+                stellar_kinetic: x * 64.,
+                stellar_momentum: [x * 128., -x * 256., x * 512.],
+                ..SourceBudget::default()
+            }
+        }
+        let tiny = f64::EPSILON * 0.5;
+        let cells = |i| {
+            contribution(match i {
+                0 => 1.,
+                1023 | 1024 => tiny,
+                _ => 0.,
+            })
+        };
+        let thermal = |b: SourceBudget| {
+            0.501 * 0.501 * (b.supernovae + b.heated - b.cooled - b.stellar_thermal)
+        };
+        let expected = contribution(1_f64.next_up());
+        // Directly demonstrate the old loss of the two half-ULP terms.
+        let legacy = |cuts: &[usize]| {
+            cuts.windows(2)
+                .map(|w| (w[0]..w[1]).map(|i| cells(i).cooled).sum::<f64>())
+                .sum::<f64>()
+        };
+        assert_ne!(legacy(&[0, 2051]), legacy(&[0, 1023, 2051]));
+        for cuts in [
+            &[0, 2051][..],
+            &[0, 1023, 2051],
+            &[0, 1024, 1025, 2051],
+            &[0, 1, 1, 1024, 1025, 2051],
+        ] {
+            let answers = local::run(cuts.len() - 1, |rank| {
+                let peers = current().unwrap();
+                let mut columns = super::super::sum::Columns::new();
+                for i in cuts[rank]..cuts[rank + 1] {
+                    columns.push(cells(i).extensive()).unwrap();
+                }
+                let mut budget = SourceBudget {
+                    seconds: 2.5,
+                    ..SourceBudget::default()
+                };
+                let counts = budget
+                    .combine(&*peers, cuts[rank + 1] - cuts[rank], columns)
+                    .unwrap();
+                (budget, counts)
+            });
+            for (rank, (b, counts)) in answers.into_iter().enumerate() {
+                assert_eq!(counts, (cuts[rank], 2051));
+                assert_eq!(b.seconds, 2.5);
+                assert_eq!(
+                    b.extensive().map(f64::to_bits),
+                    expected.extensive().map(f64::to_bits)
+                );
+                assert_eq!(thermal(b).to_bits(), thermal(expected).to_bits());
+            }
         }
     }
 }

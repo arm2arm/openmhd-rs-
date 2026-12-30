@@ -261,6 +261,7 @@ impl StellarSources {
 
 struct CellTransfers {
     budget: SourceBudget,
+    columns: Option<sum::Columns<14>>,
     active: Vec<(usize, f64)>,
 }
 
@@ -389,6 +390,7 @@ impl Universe {
             seconds,
             ..SourceBudget::default()
         };
+        let mut columns = self.divided.is_some().then(sum::Columns::new);
         let mut active = Vec::new();
         // Each cell reads its own opening state. Keep only the final
         // draw and transfers, releasing the adaptive cooling history on
@@ -453,8 +455,8 @@ impl Universe {
             } else {
                 batch.extend(ids.clone().map(solve));
             }
-            // Resolve errors, assign IDs and add non-associative source
-            // budgets in exactly the original order, before any peer calls.
+            // Resolve errors, assign IDs and accumulate transfers in owner
+            // order before the shared rejection vote.
             for (i, result) in ids.zip(batch.drain(..)) {
                 let out = result?;
                 let local = i - own.start;
@@ -468,6 +470,14 @@ impl Universe {
                 if sources.wind.is_some() && out.expected > 0.0 {
                     active.push((i, out.expected));
                 }
+                // Keep the original serial additions. Divided runs pass
+                // individual binary64 terms to the exact collective.
+                let mut cell_budget = SourceBudget::default();
+                let budget = if columns.is_some() {
+                    &mut cell_budget
+                } else {
+                    &mut budget
+                };
                 budget.expected += expected;
                 budget.formed += t.formed / mass;
                 budget.returned += parameters.returned_fraction * t.formed / mass;
@@ -502,6 +512,9 @@ impl Universe {
                     q.energy -= 0.5 * star.mass * dot(velocity, velocity);
                     sources.stars.push(star);
                 }
+                if let Some(columns) = &mut columns {
+                    columns.push(cell_budget.extensive())?;
+                }
                 // OWED stays with the gas. Update entropy from the sourced heat so
                 // the next cold-flow correction cannot undo cooling or heating.
                 q.energy += (out.cell.thermal - out.thermal_before) * (a * a) / energy;
@@ -523,13 +536,19 @@ impl Universe {
                 self.gas.cells[i] = q;
             }
         }
-        Ok(CellTransfers { budget, active })
+        Ok(CellTransfers {
+            budget,
+            active,
+            columns,
+        })
     }
 
     fn form_stars(&mut self, start_a: f64, seed_site: Option<Vec3>) -> Result<(), CosmicError> {
         let old = self.stars().len();
         let transfers = phase("source cells", || self.source_cells(start_a));
-        let CellTransfers { mut budget, active } = if self.divided.is_some() {
+        let CellTransfers {
+            mut budget, active, ..
+        } = if self.divided.is_some() {
             phase("route births", || self.share_births(old, transfers))?
         } else {
             transfers?
