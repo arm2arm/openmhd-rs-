@@ -2,14 +2,14 @@
 
 from hashlib import sha256
 import json
-from pathlib import Path
-
+from centroids import analyze
 from long_work import PARENT, reduce_case
 from power import near, require
 
 HERE = PARENT/"long"
 SHORT = PARENT/"short"
 REV = "744779848afa8f3921a1a7d98b8e6fb66d5c2b4d"
+MOTION = "7632ad71dff13b1513ac02f26d95d158a50cdaa4"
 IMAGE = "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7"
 COMMON = [HERE/"planar.py", HERE/"long_work.py", PARENT/"power.py",
           SHORT/"probe.py", SHORT/"slab.py"]
@@ -49,32 +49,44 @@ def audit():
     common = {f.name:f.read_bytes() for f in COMMON}
     cases = {}
     names = set()
-    for folder in (HERE/"controls", HERE/"rows"):
+    for folder in (HERE/"controls", HERE/"rows", HERE/"motion-controls", HERE/"motion"):
         meta = json.loads((folder/"provenance.json").read_bytes())
-        tests = folder.name == "controls"
-        require(meta["revision"] == REV and len(meta["runs"]) == (7 if tests else 4), "release")
+        tests = folder.name.endswith("controls")
+        motion = folder.name.startswith("motion")
+        rev, count = (MOTION, 2) if motion else (REV, 7)
+        require(meta["revision"] == rev and len(meta["runs"]) == (count if tests else 4), "release")
         for tag,r in meta["runs"].items():
             require(r["name"] not in names and r["image_sha256"] == IMAGE, tag)
             names.add(r["name"])
             require(r["cpu"] == r["threads"] == 1 and r["memory"] == "1Gi", tag)
             data = verified_file(folder, tag, r)
             files = common.copy()
+            if motion:
+                files["centroids.py"] = (HERE/"centroids.py").read_bytes()
             args = ["timeout", "300", "python3", "-B"]
             if tests:
-                args.extend(["test_long.py", "Long.test_"+tag, "-v"])
-                files["test_long.py"] = (HERE/"test_long.py").read_bytes()
+                script, cls = ("test_centroids.py", "Motion") if motion else ("test_long.py", "Long")
+                args.extend([script, cls+".test_"+tag, "-v"])
+                files[script] = (HERE/script).read_bytes()
                 require(("test_"+tag+" ").encode() in data and b"Ran 1 test" in data
                         and data.rstrip().endswith(b"OK"), tag)
             else:
                 n,d = map(int, tag[1:].split("d"))
-                args.extend(["long_work.py", str(n), str(d)])
+                args.extend(["centroids.py" if motion else "long_work.py", str(n), str(d)])
                 files["trace.txt"] = source(SHORT/("sparse" if d == 3 else "dense"), tag)
                 if d == 3:
                     files["previous.txt"] = source(PARENT/"rows", f"tree-guide-{n}-4")
                 result = json.loads(data)
-                replay(result, json.loads(json.dumps(reduce_case(files["trace.txt"].decode(), n, d,
-                                           files.get("previous.txt", b"").decode()), allow_nan=False)))
-                cases[n,d] = result
+                trace = files["trace.txt"].decode()
+                old = files.get("previous.txt", b"").decode()
+                if motion:
+                    files["baseline.txt"] = source(HERE/"rows", tag)
+                    reduced = analyze(trace, old, cases[n,d], n, d)
+                else:
+                    reduced = reduce_case(trace, n, d, old)
+                    cases[n,d] = result
+                # Normalize the frozen-load integer keys as in the job output.
+                replay(result, json.loads(json.dumps(reduced, allow_nan=False)))
             require(args == r["args"], tag)
             require({k:sha256(v).hexdigest() for k,v in files.items()} == r["inputs"], tag)
     changes = {}

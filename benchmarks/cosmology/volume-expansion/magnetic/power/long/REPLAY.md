@@ -56,3 +56,23 @@ the archived projections allowing 1e−14 absolute for floating-point
 replay differences, then subtracts the d = 3 signed terms from the
 d = 15 values in the REANA reductions. It does not submit workflows
 or evolve the gas.
+
+## Centroid follow-up
+
+Use source `7632ad71dff13b1513ac02f26d95d158a50cdaa4`, registered at
+`f9384c939`, after verifying the four parent projections. Keep the
+same five source files, workflow settings and trace inputs. Add
+`centroids.py` to every job. For the [two tests](motion-controls/provenance.json)
+also stage `test_centroids.py` and run each method once. After both pass
+add the preceding `rows/nNdD.txt` as `baseline.txt` to each of the
+[four reductions](motion/provenance.json), with N and D substituted.
+Use the following commands in separate concurrent jobs within each
+group, with METHOD set to boost or harmonic for the tests.
+
+```sh
+timeout 300 python3 -B test_centroids.py "Motion.test_${METHOD}" -v
+timeout 300 python3 -B centroids.py "$N" "$D"
+```
+
+The report version of `verify.py` also verifies this second set of
+receipts and reproduces the four secondary measurements.
