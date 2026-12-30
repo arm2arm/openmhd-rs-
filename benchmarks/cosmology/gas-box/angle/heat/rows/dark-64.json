@@ -1,0 +1,14 @@
+{
+ "what": "64^3 bodies of dark matter alone at z = 0, from the same first state. M200 in 1e10 solar masses/h, halos with at least 100 bodies",
+ "ours": {
+  "m200": 13301.3,
+  "halos": 174,
+  "state_sha256": "b644ce6b59c40f0012ede89243c65b2745fd537de2483427f535b76d01d973da"
+ },
+ "arepo": {
+  "m200": 12820.5,
+  "halos": 172,
+  "snapshot_sha256": "e4be2a157f5b46f33c0b78b2234724d92133cbac9c3eb00772031db29eaa715e"
+ },
+ "largest_difference_of_power_below_k_2": 0.0043
+}
