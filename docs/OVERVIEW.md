@@ -1,5 +1,7 @@
 # OpenMHD-RS at a glance
 
+<!-- Temporary documentation-only CI verification. Close this PR without merging. -->
+
 *Updated 3 December 2026.* [November illustrated progress report (PDF)](OVERVIEW.pdf) · [Recent figures](#recent-figures) · [Numerical method](#the-method)
 
 OpenMHD-RS is an independent implementation, in Rust, of the
