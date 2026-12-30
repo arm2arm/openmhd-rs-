@@ -1,0 +1,174 @@
+{
+  "revision": "d222c57d678772fe0d95a61897e9bb8888a3f837",
+  "runs": {
+    "mpibare": {
+      "archived_sha256": "d3f3cb881450953fed4a167b473b552866065f1b962675ac9e673fac0516c126",
+      "args": [
+        "python3",
+        "-B",
+        "ranks.py",
+        "bare"
+      ],
+      "command_sha256": "3d5951a92b0464a3229fcd69c3e8693509ab65a4d99f5bd7e24256751127bf2c",
+      "cpu": 4,
+      "end": "Wed Dec 30 12:01:34 AM UTC 2026",
+      "group": "isompi1",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "mpi4py.whl": "0a8332884626994d9ef48da233dc7a0355f4868dd7ff59f078d5813a2935b930",
+        "mpi_runtime.py": "4ba26c451e1f925156f861ee89945e0fc29e1a33d395199efc99c501d9af3775",
+        "ranks.py": "80f890f60b5060dea8c9f743b8eb08bc238f7ffc80b88e8c52e139f84eeaaa2b",
+        "solver": "f709236c009310c6a282a8550bc0ba3c3bf99a54a90e6fbd3fc3cf5ecf6f484a",
+        "transfer.py": "551e76bb8b3eee92cad46384662d4f3a8a1172811446cefc587ff27fac71fbe2"
+      },
+      "memory": "2Gi",
+      "name": "c3d29-isompi1-mpibare.1",
+      "output_sha256": "d3f3cb881450953fed4a167b473b552866065f1b962675ac9e673fac0516c126",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Wed Dec 30 12:01:33 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "mpidense": {
+      "archived_sha256": "9c7e0aa41ed7018204e63d8ece179189706cb7bb0636e9246b65655ba0cfc466",
+      "args": [
+        "python3",
+        "-B",
+        "ranks.py",
+        "dense"
+      ],
+      "command_sha256": "c2a2b154f79fb6c066d228537e7773744d4db34c0379c35915b658862481187e",
+      "cpu": 4,
+      "end": "Wed Dec 30 12:01:34 AM UTC 2026",
+      "group": "isompi1",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "mpi4py.whl": "0a8332884626994d9ef48da233dc7a0355f4868dd7ff59f078d5813a2935b930",
+        "mpi_runtime.py": "4ba26c451e1f925156f861ee89945e0fc29e1a33d395199efc99c501d9af3775",
+        "ranks.py": "80f890f60b5060dea8c9f743b8eb08bc238f7ffc80b88e8c52e139f84eeaaa2b",
+        "solver": "f709236c009310c6a282a8550bc0ba3c3bf99a54a90e6fbd3fc3cf5ecf6f484a",
+        "transfer.py": "551e76bb8b3eee92cad46384662d4f3a8a1172811446cefc587ff27fac71fbe2"
+      },
+      "memory": "2Gi",
+      "name": "c3d29-isompi1-mpidense.1",
+      "output_sha256": "9c7e0aa41ed7018204e63d8ece179189706cb7bb0636e9246b65655ba0cfc466",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Wed Dec 30 12:01:30 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "mpidrift": {
+      "archived_sha256": "c76540d2b6075aadc340336d00d786b2638812e70ad206e6fd305bfba29b7bc2",
+      "args": [
+        "python3",
+        "-B",
+        "ranks.py",
+        "drift"
+      ],
+      "command_sha256": "126539ff9980161aea22cd545b6a410e49adf35c6c81881a54baf33d09b901ec",
+      "cpu": 4,
+      "end": "Wed Dec 30 12:01:37 AM UTC 2026",
+      "group": "isompi1",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "mpi4py.whl": "0a8332884626994d9ef48da233dc7a0355f4868dd7ff59f078d5813a2935b930",
+        "mpi_runtime.py": "4ba26c451e1f925156f861ee89945e0fc29e1a33d395199efc99c501d9af3775",
+        "ranks.py": "80f890f60b5060dea8c9f743b8eb08bc238f7ffc80b88e8c52e139f84eeaaa2b",
+        "solver": "f709236c009310c6a282a8550bc0ba3c3bf99a54a90e6fbd3fc3cf5ecf6f484a",
+        "transfer.py": "551e76bb8b3eee92cad46384662d4f3a8a1172811446cefc587ff27fac71fbe2"
+      },
+      "memory": "2Gi",
+      "name": "c3d29-isompi1-mpidrift.1",
+      "output_sha256": "c76540d2b6075aadc340336d00d786b2638812e70ad206e6fd305bfba29b7bc2",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Wed Dec 30 12:01:35 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "mpiearly": {
+      "archived_sha256": "88b3f8490b509f7e4fff8fdb5393addc5c93c85c9174e97ba0583d8593795cb8",
+      "args": [
+        "python3",
+        "-B",
+        "ranks.py",
+        "early"
+      ],
+      "command_sha256": "dcd70306eed67a169eb5a1041a6fbd9f4a472f7642932bf0aee578b2350148ed",
+      "cpu": 4,
+      "end": "Wed Dec 30 12:01:51 AM UTC 2026",
+      "group": "isompi1",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "mpi4py.whl": "0a8332884626994d9ef48da233dc7a0355f4868dd7ff59f078d5813a2935b930",
+        "mpi_runtime.py": "4ba26c451e1f925156f861ee89945e0fc29e1a33d395199efc99c501d9af3775",
+        "ranks.py": "80f890f60b5060dea8c9f743b8eb08bc238f7ffc80b88e8c52e139f84eeaaa2b",
+        "solver": "f709236c009310c6a282a8550bc0ba3c3bf99a54a90e6fbd3fc3cf5ecf6f484a",
+        "transfer.py": "551e76bb8b3eee92cad46384662d4f3a8a1172811446cefc587ff27fac71fbe2"
+      },
+      "memory": "2Gi",
+      "name": "c3d29-isompi1-mpiearly.1",
+      "output_sha256": "88b3f8490b509f7e4fff8fdb5393addc5c93c85c9174e97ba0583d8593795cb8",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Wed Dec 30 12:01:49 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "preflight": {
+      "archived_sha256": "1f6fe3e83bef0a8ee927bb43f6d3e06b2d220151bab5cce4d2ee8f6fa21c48d6",
+      "args": [
+        "python3",
+        "-B",
+        "ranks.py",
+        "preflight"
+      ],
+      "command_sha256": "0b5b93cdc57cd6cdef79bbcf3937d447e1ef058472ff15271bb7ef4d70a02ed1",
+      "cpu": 4,
+      "end": "Wed Dec 30 12:00:54 AM UTC 2026",
+      "group": "isompi0",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "mpi4py.whl": "0a8332884626994d9ef48da233dc7a0355f4868dd7ff59f078d5813a2935b930",
+        "mpi_runtime.py": "4ba26c451e1f925156f861ee89945e0fc29e1a33d395199efc99c501d9af3775",
+        "ranks.py": "80f890f60b5060dea8c9f743b8eb08bc238f7ffc80b88e8c52e139f84eeaaa2b",
+        "transfer.py": "551e76bb8b3eee92cad46384662d4f3a8a1172811446cefc587ff27fac71fbe2"
+      },
+      "memory": "2Gi",
+      "name": "c3d29-isompi0-preflight.1",
+      "output_sha256": "1f6fe3e83bef0a8ee927bb43f6d3e06b2d220151bab5cce4d2ee8f6fa21c48d6",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Wed Dec 30 12:00:53 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    }
+  }
+}
