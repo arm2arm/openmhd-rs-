@@ -70,16 +70,19 @@ def main(checksum, tmp):
     Path("fmt.diff").write_text("".join(diff))
     record["format_diff"] = remote.sha(Path("fmt.diff"))
     frozen = ["--locked", "--offline"]
-    packages = [] if plan["mpi"] else ["-p", "galaxy-ism", "-p", "galaxy-sim"]
+    packages = [] if plan["mpi"] else ["-p", "galaxy-ism"]
+    if not plan["mpi"] and plan["package"] == "galaxy-sim":
+        packages.extend(["-p", "galaxy-sim"])
     run("clippy", ["cargo", "clippy", *frozen, *packages, "--all-targets", "--all-features"])
-    package = [] if plan["mpi"] else ["-p", "galaxy-sim"]
+    package = [] if plan["mpi"] else ["-p", plan["package"]]
     run("solver", ["cargo", "build", "--release", *frozen, *package, "--example", plan["example"]])
     files = {"solver": root/"target/release/examples"/plan["example"]}
     if plan["mpi"]:
         linked = run("linked", ["ldd", str(files["solver"])])
         need("libmpi" in linked and "not found" not in linked, "MPI dynamic linkage")
     else:
-        targets = {"tests": ("cosmic_uv", 5), "cooling": ("cosmic_cooling", 6)}
+        targets = ({"tests": ("onset", 6)} if plan["example"] == "uv-onset" else
+                   {"tests": ("cosmic_uv", 5), "cooling": ("cosmic_cooling", 6)})
         if plan.get("magnetic"):
             targets.update(blocks=("cosmic_blocks", 6), magnetic=("cosmic_magnetic", 5))
         selection = [arg for test, _ in targets.values() for arg in ("--test", test)]
