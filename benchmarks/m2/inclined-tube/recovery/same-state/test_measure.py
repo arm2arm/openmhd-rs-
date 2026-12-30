@@ -2,7 +2,7 @@
 import math
 import unittest
 
-from measure import rule, split
+from measure import native, rule, split
 
 
 def sample():
@@ -40,3 +40,9 @@ class Reader(unittest.TestCase):
         values[17] = "1e-8"
         with self.assertRaisesRegex(ValueError, "stage checks"):
             rule(values, {}, .5, 1.)
+
+    def test_native(self):
+        row = ["local", "c"*64, "d"*64, "0", "1e-14", "1e-15", "1e-15", "1e-13"]
+        self.assertEqual(native(row, "local", "c"*64)["final"], "d"*64)
+        with self.assertRaisesRegex(ValueError, "Local identity"):
+            native(row, "local", "b"*64)
