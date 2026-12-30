@@ -10,13 +10,13 @@ use crate::{
 use galaxy_ism::{
     IsmError,
     closure::{Closure, Parameters, ThresholdGas},
-    cooling::Primordial,
+    cooling::{CoolingModel, Primordial},
     photo::PhotoRates,
     source::{Cell, Interstellar, Transfers},
     stars::{RandomStars, StarParticle},
 };
 use galaxy_types::{CellId, EntityId, ParticleId};
-use mhd_parallel::peers::{current, profile::phase};
+use mhd_parallel::peers::{agree, current, profile::phase};
 use rayon::prelude::*;
 
 mod checkpoint;
@@ -281,6 +281,56 @@ impl StellarSources {
     pub fn threshold(&self) -> f64 {
         self.closure.threshold()
     }
+
+    // Validate owner cells on activation, restore and after a complete
+    // source step. A pristine cell can acquire metals through star formation
+    // and an ordinary cell can be heated by feedback after its rate solve.
+    pub(super) fn check_enriched(&self, gas: &Gas, a: f64) -> Result<(), CosmicError> {
+        if !self.thermal.requires_atomic_gas() {
+            return Ok(());
+        }
+        let epoch = self.thermal.epoch(a, self.k08.is_some())?;
+        let local = gas.own().try_for_each(|i| {
+            let q = gas.cells[i];
+            if q.tracers[0] == 0. {
+                return Ok(());
+            }
+            let cell = physical_cell(gas, i, self.config, a);
+            let error = |error| CosmicError::Source {
+                cell: gas.name(i),
+                error,
+            };
+            let fraction = cell.metals / cell.gas;
+            if !(fraction > 0. && q.tracers[1] == 0. && cell.density() < self.threshold()) {
+                return Err(error(IsmError::InvalidInput(
+                    "carbon requires ordinary gas below the G3 threshold",
+                )));
+            }
+            epoch
+                .bind(fraction)
+                .and_then(|model| model.exchange(cell.density(), cell.thermal / cell.gas))
+                .map_err(error)?;
+            Ok(())
+        });
+        if !agree(local.is_ok()) {
+            return local.and(Err(CosmicError::Setup(
+                "unsupported carbon state on a gas owner",
+            )));
+        }
+        local
+    }
+}
+
+fn physical_cell(gas: &Gas, i: usize, config: StarConfig, a: f64) -> Cell {
+    let q = gas.cells[i];
+    let mass = config.mass_kg();
+    Cell {
+        gas: q.mass * mass,
+        cold: q.tracers[1] * mass,
+        thermal: q.thermal() * config.joules() / (a * a),
+        metals: q.tracers[0] * mass,
+        volume: gas.mesh.shapes[i].volume * (a * config.length_m()).powi(3),
+    }
 }
 
 struct CellTransfers {
@@ -313,12 +363,9 @@ impl Universe {
                 "star formation needs an initial undivided, unsheared box",
             ));
         }
-        self.sources = Some(Box::new(StellarSources::new(
-            config,
-            self.a,
-            self.gas.len(),
-            thermal.into(),
-        )?));
+        let sources = StellarSources::new(config, self.a, self.gas.len(), thermal.into())?;
+        sources.check_enriched(&self.gas, self.a)?;
+        self.sources = Some(Box::new(sources));
         Ok(())
     }
 
@@ -399,7 +446,15 @@ impl Universe {
             None => end,
         };
         let (site, report) = phase("orbit and gas", || advance(&mut trial, end))?;
+        trial
+            .sources()
+            .expect("enabled stellar sources")
+            .check_enriched(&trial.gas, trial.a)?;
         phase("source step", || trial.form_stars(self.a, site))?;
+        trial
+            .sources()
+            .expect("enabled stellar sources")
+            .check_enriched(&trial.gas, trial.a)?;
         *self = trial;
         Ok(report)
     }
@@ -410,7 +465,7 @@ impl Universe {
         let first = self.gas.count() + self.particles();
         let sources = self.sources.as_mut().expect("enabled stellar sources");
         let config = sources.config;
-        let (mass, length, energy) = (config.mass_kg(), config.length_m(), config.joules());
+        let (mass, energy) = (config.mass_kg(), config.joules());
         let a = self.a;
         let seconds = physical_interval(self.background, start_a, a)? * config.seconds();
         let start = sources.total.seconds;
@@ -444,15 +499,7 @@ impl Universe {
             let solve = |i: usize| {
                 let name = self.gas.name(i);
                 let fail = |error| CosmicError::Source { cell: name, error };
-                let q = self.gas.cells[i];
-                let volume = self.gas.mesh.shapes[i].volume;
-                let cell = Cell {
-                    gas: q.mass * mass,
-                    cold: q.tracers[1] * mass,
-                    thermal: q.thermal() * energy / (a * a),
-                    metals: q.tracers[0] * mass,
-                    volume: volume * (a * length).powi(3),
-                };
+                let cell = physical_cell(&self.gas, i, config, a);
                 let fraction = cell.metals / cell.gas;
                 if !(0.0..=parameters.largest_metal_fraction).contains(&fraction) {
                     return Err(fail(IsmError::TracerRange(fraction)));

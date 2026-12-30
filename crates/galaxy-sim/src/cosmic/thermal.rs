@@ -1,6 +1,6 @@
 //! Opt-in thermal physics for source-enabled expanding volumes.
-//! Table lookup replaces the direct rates for the entire G3 solve, including
-//! its phase decisions and trial steps. No extrapolation or fallback.
+//! The opening composition selects one model for the entire G3 solve,
+//! including phase decisions and trial steps. No extrapolation or fallback.
 use super::{Background, CosmicError};
 use galaxy_ism::{
     IsmError,
@@ -19,8 +19,15 @@ pub struct ThermalHistory {
 
 struct Lookup {
     table: CoolingTable,
-    passive: bool,
+    selection: Selection,
     identity: [u8; 32],
+}
+
+#[derive(Clone, Copy, PartialEq)]
+enum Selection {
+    Opening,
+    Passive,
+    ColdCarbon,
 }
 
 impl From<Background> for ThermalHistory {
@@ -32,7 +39,7 @@ impl From<Background> for ThermalHistory {
 impl ThermalHistory {
     /// Resolve each cell's opening metal mass fraction with the supplied table.
     pub fn tabulated(uv: Background, table: CoolingTable) -> Result<Self, CosmicError> {
-        Self::new(uv, table, false)
+        Self::new(uv, table, Selection::Opening)
     }
 
     /// Matched H/He control. Track metals but omit their effect on rates.
@@ -43,7 +50,46 @@ impl ThermalHistory {
                 .map_err(|_| IsmError::InvalidInput("tabulated UV epoch"))
         })
         .map_err(|_| CosmicError::Setup("failed primordial cooling grid"))?;
-        Self::new(uv, table, true)
+        Self::new(uv, table, Selection::Passive)
+    }
+
+    /// Atomic [C II] experiment with zero ionizing UV, 0 ≤ z ≤ 63.
+    /// Exactly pristine gas retains the direct primordial model. Every
+    /// positive Z is a carbon-12 mass fraction held singly ionized. Its
+    /// gas must be optically thin, free of clouds and below the G3 density
+    /// threshold. The caller must justify the column and fixed ionization.
+    /// See [CoolingTable::cold_carbon] for the reaction model and limits.
+    ///
+    /// Unsupported enriched states, including after advection, enrichment
+    /// or feedback, reject the step. No transition to a hot metal model.
+    pub fn cold_carbon(uv: Background) -> Result<Self, CosmicError> {
+        if uv.identity() != [0; 32] {
+            return Err(CosmicError::Setup("atomic carbon requires zero UV"));
+        }
+        let table = CoolingTable::cold_carbon(Self::cold_carbon_axes())
+            .map_err(|_| CosmicError::Setup("failed atomic carbon grid"))?;
+        Self::new(uv, table, Selection::ColdCarbon)
+    }
+
+    /// Reproduce the grid used by [Self::cold_carbon]. Its upper density
+    /// brackets the G3 threshold, which is enforced separately.
+    pub fn cold_carbon_axes() -> Axes {
+        let mut temperatures = (0..=76)
+            .map(|i| 100. * libm::pow(1.04, f64::from(i)))
+            .collect::<Vec<_>>();
+        temperatures.push(2000.);
+        Axes {
+            densities: vec![1e-26, 1e-25, 1e-24, 1e-23, 1e-22, 2e-22],
+            temperatures,
+            redshifts: (0..=126).map(|i| f64::from(i) / 2.).collect(),
+            metallicities: vec![0., 0.001, 0.002, 0.003],
+        }
+    }
+
+    pub(super) fn requires_atomic_gas(&self) -> bool {
+        self.lookup
+            .as_ref()
+            .is_some_and(|t| t.selection == Selection::ColdCarbon)
     }
 
     /// Public, narrow control for continuations near z = 4. The two grids
@@ -65,7 +111,7 @@ impl ThermalHistory {
         Self::primordial(uv, axes)
     }
 
-    fn new(uv: Background, table: CoolingTable, passive: bool) -> Result<Self, CosmicError> {
+    fn new(uv: Background, table: CoolingTable, selection: Selection) -> Result<Self, CosmicError> {
         if table.provenance().uv_identity != uv.identity() {
             return Err(CosmicError::Setup(
                 "incompatible radiation and cooling table",
@@ -83,12 +129,16 @@ impl ThermalHistory {
             return Err(CosmicError::Setup("cooling grid straddles the UV switch"));
         }
         let mut hash = Sha256::new();
-        hash.update(b"C3tab001/opening-Z/no-extrapolation/no-shielding/ionized-zero-z0/");
-        hash.update([u8::from(passive)]);
+        if selection == Selection::ColdCarbon {
+            hash.update(b"C3tab002/pristine-direct/positive-Cplus/ordinary-only/no-shielding/ionized-zero-z0/");
+        } else {
+            hash.update(b"C3tab001/opening-Z/no-extrapolation/no-shielding/ionized-zero-z0/");
+            hash.update([u8::from(selection == Selection::Passive)]);
+        }
         hash.update(table.identity());
         let lookup = Lookup {
             table,
-            passive,
+            selection,
             identity: hash.finalize().into(),
         };
         Ok(Self {
@@ -105,10 +155,14 @@ impl ThermalHistory {
     /// Only public identifiers. A restart regenerates or reloads the table.
     pub fn table_receipt(&self) -> Option<String> {
         let t = self.lookup.as_ref()?;
-        let metal = if t.passive { "passive-Z" } else { "opening-Z" };
+        let policy = match t.selection {
+            Selection::Opening => "C3tab001 opening-Z",
+            Selection::Passive => "C3tab001 passive-Z",
+            Selection::ColdCarbon => "C3tab002 pristine-direct-positive-Cplus-ordinary-only",
+        };
         let hex = |v: [u8; 32]| format!("{:x}", <sha2::digest::Output<Sha256>>::from(v));
         Some(format!(
-            "C3tab001 {metal} {} {} {} no-extrapolation no-shielding ionized-zero-z0",
+            "{policy} {} {} {} no-extrapolation no-shielding ionized-zero-z0",
             hex(t.table.identity()),
             hex(self.uv.identity()),
             hex(t.identity)
@@ -129,8 +183,15 @@ impl ThermalHistory {
 
     pub(super) fn epoch(&self, a: f64, hot: bool) -> Result<Epoch<'_>, CosmicError> {
         let z = a.recip() - 1.;
-        if let Some(t) = &self.lookup {
-            return Ok(Epoch::Table(&t.table, self.uv.identity(), z, t.passive));
+        if let Some(t) = &self.lookup
+            && t.selection != Selection::ColdCarbon
+        {
+            return Ok(Epoch::Table(
+                &t.table,
+                self.uv.identity(),
+                z,
+                t.selection == Selection::Passive,
+            ));
         }
         let rates = self
             .uv
@@ -139,23 +200,30 @@ impl ThermalHistory {
         let direct = Primordial::new(rates, z)
             .map_err(|_| CosmicError::Setup("invalid radiation epoch"))?
             .with_cold_gas();
-        Ok(Epoch::Direct(if hot {
-            direct.with_hot_gas()
-        } else {
-            direct
-        }))
+        let direct = if hot { direct.with_hot_gas() } else { direct };
+        if let Some(t) = &self.lookup {
+            self.check(a)?;
+            return Ok(Epoch::Carbon(&t.table, z, direct));
+        }
+        Ok(Epoch::Direct(direct))
     }
 }
 
 pub(super) enum Epoch<'a> {
     Direct(Primordial),
     Table(&'a CoolingTable, [u8; 32], f64, bool),
+    Carbon(&'a CoolingTable, f64, Primordial),
 }
 
 impl Epoch<'_> {
     pub(super) fn bind(&self, fraction: f64) -> Result<Model<'_>, IsmError> {
         match self {
             Self::Direct(model) => Ok(Model::Direct(*model)),
+            Self::Carbon(_, _, model) if fraction == 0. => Ok(Model::Direct(*model)),
+            Self::Carbon(table, z, _) => table
+                .bind([0; 32], *z, fraction)
+                .map(Model::Bound)
+                .map_err(|_| IsmError::InvalidInput("unsupported carbon abundance")),
             Self::Table(table, uv, z, passive) => table
                 .bind(*uv, *z, if *passive { 0. } else { fraction })
                 .map(Model::Bound)

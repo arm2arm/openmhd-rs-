@@ -313,6 +313,9 @@ impl Universe {
         if gas.faint == 0.0 {
             gas.trust_entropy(FAINT);
         }
+        if let Some(model) = &sources {
+            model.check_enriched(&gas, a)?;
+        }
         let pace = gas.prepare().courant;
         let mut universe = Self {
             background,
