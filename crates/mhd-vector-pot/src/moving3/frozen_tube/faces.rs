@@ -587,3 +587,9 @@ fn frozen_targets() -> Result<()> {
     };
     parallel::with_threads(4, || run_faces(16, false, Mode::Trace(part), true))?
 }
+
+#[test]
+#[ignore = "one registered N=32 Local transfer check on REANA"]
+fn local_32() -> Result<()> {
+    parallel::with_threads(4, || run_faces(32, false, Mode::Trace(Part::Local), true))?
+}
