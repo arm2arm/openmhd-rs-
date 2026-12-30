@@ -78,3 +78,15 @@ empty apertures, effective counts, density conversion and periodic
 tiling. Verify before reducing real data. Use one CPU, one thread per
 library and 1 GiB per workflow. Compare the independent reductions with
 the archived statistics and preserve any discrepancy.
+
+### Input precision note
+
+Archive inspection after registration reveals that the two nominally
+eight-to-one DM masses differ from that ratio in the last binary64
+places. Before counting selected groups, also tabulate strict cuts at
+the larger of the two rounded physical mass floors at each cut. Use
+integer ratios of the stored binary64 masses for ceiling division,
+without a tolerance. Keep the nominal integer selection primary.
+Differences reflect the injection convention, not a physical threshold
+change. Reject non-dyadic side ratios and mass ratios inconsistent
+with a uniform grid beyond floating-point summation error.
