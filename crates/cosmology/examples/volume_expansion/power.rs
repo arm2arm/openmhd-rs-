@@ -5,6 +5,9 @@ use cosmology::VolumeForces;
 use measure::row;
 use mhd_vector_pot::operators3::independent_divergences;
 
+#[path = "short.rs"]
+pub(super) mod short;
+
 #[derive(Clone, Copy, Debug)]
 pub(super) struct Case {
     setup: Setup,
@@ -111,7 +114,13 @@ fn remainder(all: &[Vec3], long: &[Vec3], cross: &[Vec3]) -> Vec<Vec3> {
 }
 
 impl Gravity {
-    fn evaluate(pm: &ParticleMesh, gas: &PeriodicMhd3, dm: &[Point], case: Case) -> Result<Self> {
+    fn evaluate(
+        pm: &ParticleMesh,
+        gas: &PeriodicMhd3,
+        dm: &[Point],
+        case: Case,
+        trace: Option<&mut String>,
+    ) -> Result<Self> {
         let g = gas.geometry();
         let m: Vec<_> = gas.cells().iter().map(|x| x.conserved[0]).collect();
         let map = pm.treepm_volume_long(g, NODE_LIMIT)?;
@@ -139,7 +148,11 @@ impl Gravity {
         ];
         let (field, u, phi, particle_phi) = if case.tree {
             let f = map.treepm_reference(g, &m, dm, 1., 0, WORK_LIMIT)?;
-            let x = map.short_cross(g, &m, dm, 1., 0, WORK_LIMIT)?;
+            let x = if let Some(text) = trace {
+                short::inspect(&map, gas, dm, case, &m, &f, text)?
+            } else {
+                map.short_cross(g, &m, dm, 1., 0, WORK_LIMIT)?
+            };
             check(x.energy == f.short_cross, "short cross replay")?;
             parts.extend([
                 Part {
@@ -499,13 +512,17 @@ impl Run {
     }
 
     fn advance(&mut self, pm: &ParticleMesh) -> Result<String> {
+        self.advance_record(pm, false)
+    }
+
+    fn advance_record(&mut self, pm: &ParticleMesh, trace: bool) -> Result<String> {
         let mut text = String::new();
         let t = self.case.setup.interval(self.step)?;
         let mid = (t.a * t.b).sqrt();
         let gas = &mut self.gas;
         let dm = &mut self.points;
         let (eg, kd) = (energy(gas), kinetic(dm));
-        let open = Gravity::evaluate(pm, gas, dm, self.case)?;
+        let open = Gravity::evaluate(pm, gas, dm, self.case, trace.then_some(&mut text))?;
         let (g0, d0) = open.kick(gas, dm, t.k0, t.drift, &mut text)?;
         let w0 = source(gas, t.a, mid)?;
         let mut before = integrals(gas, gas.field());
@@ -528,7 +545,7 @@ impl Run {
             .map(|(u, v)| norm(from_fn(|k| u[k] - v[k])))
             .fold(0., f64::max);
         let w1 = source(gas, mid, t.b)?;
-        let close = Gravity::evaluate(pm, gas, dm, self.case)?;
+        let close = Gravity::evaluate(pm, gas, dm, self.case, trace.then_some(&mut text))?;
         let (g1, d1) = close.kick(gas, dm, t.k1, 0., &mut text)?;
         let phi = |i: usize| 0.5 * (t.a * open.phi[i] + t.b * close.phi[i]);
         let mut face = 0.;

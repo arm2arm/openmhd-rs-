@@ -191,7 +191,6 @@ impl State {
         phi: f64,
     ) -> Result<(PeriodicMhd3, Vec<Point>)> {
         let mut sites = Vec::new();
-        let mut points = Vec::new();
         let n = nx as f64;
         for i in 0..9 * nx {
             let at = [i % nx, i / nx % 3, i / (3 * nx)];
@@ -201,19 +200,7 @@ impl State {
                 winding: Image3::ZERO,
             });
         }
-        for i in 0..9 * nd {
-            let at = [i % nd, i / nd % 3, i / (3 * nd)];
-            let mut x = from_fn(|k| at[k] as f64 / [nd as f64, 3., 3.][k]);
-            if setup.offset {
-                x[0] = wrapped(x[0] - 0.06 * (TAU * x[0] - 1.).sin() / TAU);
-            }
-            points.push(Point::from_canonical_momentum(
-                ParticleId::new(EntityId::new(2, i as u64)),
-                MD / (9 * nd) as f64,
-                x,
-                [0.; 3],
-            )?);
-        }
+        let points = Self::point_seed(setup, nd)?;
         let eos = IdealGas::new(GAMMA)?;
         let model = Model3 {
             eos,
@@ -248,6 +235,24 @@ impl State {
             })
         })?;
         Ok((gas, points))
+    }
+
+    fn point_seed(setup: Setup, nd: usize) -> Result<Vec<Point>> {
+        let mut points = Vec::new();
+        for i in 0..9 * nd {
+            let at = [i % nd, i / nd % 3, i / (3 * nd)];
+            let mut x = from_fn(|k| at[k] as f64 / [nd as f64, 3., 3.][k]);
+            if setup.offset {
+                x[0] = wrapped(x[0] - 0.06 * (TAU * x[0] - 1.).sin() / TAU);
+            }
+            points.push(Point::from_canonical_momentum(
+                ParticleId::new(EntityId::new(2, i as u64)),
+                MD / (9 * nd) as f64,
+                x,
+                [0.; 3],
+            )?);
+        }
+        Ok(points)
     }
 
     fn new(setup: Setup) -> Result<Self> {
@@ -592,6 +597,9 @@ fn peak_kib() -> Result<usize> {
 fn main() -> Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
     let fields = args.iter().map(String::as_str).collect::<Vec<_>>();
+    if let ["short-probe", rest @ ..] = fields.as_slice() {
+        return mhd_parallel::with_threads(1, || power::short::run(rest))?;
+    }
     if let ["power", rest @ ..] = fields.as_slice() {
         let case = power::Case::parse(rest)?;
         return mhd_parallel::with_threads(1, || power::run(case))?;
