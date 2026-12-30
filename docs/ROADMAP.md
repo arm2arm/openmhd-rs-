@@ -715,7 +715,32 @@ divergences increased. The [full N = 32 crossing](../benchmarks/m2/inclined-tube
 passed 23 preliminary checks. The [fixed-grid run](../benchmarks/m2/inclined-tube/rectangular/full/FIXED.md)
 retained 99.89% of its initial magnetic energy at t = 1 against
 92.08% in the printed curve. All ten measurements fell outside
-the stroke intervals. The moving controls and paper agreement remain open.
+the stroke intervals. The [three N = 32 runs](../benchmarks/m2/inclined-tube/rectangular/full/README.md)
+passed their engineering checks. The rigid comoving grid retained
+99.99991% of its initial magnetic energy. The joint boost changed the scaled
+magnetic field by 3.19 × 10⁻¹⁴ in mean vector norm.
+The [direct transport control](../benchmarks/m2/inclined-tube/transport/README.md)
+prescribed the gas velocity and retained 81.98% at N = 32 after one
+crossing, with zero measured axial field. In the short N = 16, 32, 64
+series the mean magnetic translation error fell on both clocks, while
+its relative RMS rose and then fell. A [paired replay](../benchmarks/m2/inclined-tube/frozen/README.md)
+kept the same gas trajectory and face fluxes. At N = 16 after one
+crossing the corrected field retained 99.80% of its starting energy,
+versus 52.36% without the induction correction. Removing the correction
+moved both measures farther from the visible fixed-grid curves at the
+common short time at N = 16 and 32. The [two-pass weight sweep](../benchmarks/m2/inclined-tube/weights/README.md)
+found no weight that improved both quantities on either short grid.
+At N = 32 and t = 1/16, λ = 8 retained 98.370% inside the printed
+stroke, while its axial ratio fell 87% below the printed estimate.
+The [increment comparison](../benchmarks/m2/inclined-tube/weights/passes/README.md)
+also found a strong dependence of the second increment's effect on
+the weight. A [paired face comparison](../benchmarks/m2/inclined-tube/face-replay/README.md)
+at N = 16 retained 97.645% after one crossing when Compact sampled
+Drift's magnetic field, and 76.497% when it sampled its own curl on
+the same gas history. Evolving the gas with Compact changed that
+fraction by less than 9 × 10⁻⁸. At N = 32 and t = 1/16 Compact's
+energy entered the printed stroke while its axial ratio was 78%
+high. Agreement with Figure 15 remains open.
 
 The [gas-driven blast](../benchmarks/m2/c03/live-blast/RESULTS.md)
 passed all six runs through t = 0.02, including boosts and exact

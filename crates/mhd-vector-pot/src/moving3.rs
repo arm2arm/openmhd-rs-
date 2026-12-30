@@ -8,6 +8,8 @@ pub use checkpoint::{ParentAssembly3, ParentWork3, StoredState3};
 pub mod event;
 mod expansion;
 mod fluid_motion;
+#[cfg(test)]
+mod frozen_tube;
 mod gauge_rates;
 pub use fluid_motion::MeshMotion3;
 pub use gauge_rates::{GaugeRate3, ScreenRate3};
@@ -592,6 +594,8 @@ struct Epoch {
 }
 
 struct StageGeometry<'a> {
+    #[cfg(test)]
+    tube: Option<stage::tube::Replay>,
     epoch: &'a Epoch,
     magnetic: &'a MagneticStage,
 }
@@ -765,6 +769,8 @@ impl Epoch {
             _ => &self.magnetic,
         };
         StageGeometry {
+            #[cfg(test)]
+            tube: None,
             epoch: self,
             magnetic,
         }

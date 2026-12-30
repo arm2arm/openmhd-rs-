@@ -1,0 +1,260 @@
+{
+  "base_source": "0aef9d0ababe18cf697f61df1372c6d5c64ba1a5",
+  "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+  "protocol_source": "1e70dfd3257fd6dd8b8eab7e9e20a189f3b853d4",
+  "runs": {
+    "alignment": {
+      "args": [
+        "timeout",
+        "600",
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_phase.Phase.test_alignment"
+      ],
+      "command_sha256": "458810a7f89ff7d3ded20b3c838ce2294d0c440d576a100c91cd7f0051a9e690",
+      "cpu": 1,
+      "inputs": {
+        "extract.py": "53ab9dfd86051d86a9d7a31c49144234c0c5ab269d724154e0e4a057d68c6a01",
+        "phase.py": "0bcf80802e0b0eb6246b5d4e6cf0a7eecfa784ef0e3a52970cfc369b18b533b7",
+        "test_phase.py": "9174c9a59e8bf430a00789f9c936671245cf5ea529bc060f0b4cc67dcd3084ef"
+      },
+      "memory": "3Gi",
+      "output_sha256": "d2194d0861ce3e01e3005d8cd5678b9033a4914d50e83be7cafd3ce7c535bae5",
+      "progress": "test_alignment (test_phase.Phase.test_alignment) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+      "receipt": "Wed Dec 30 10:52:43 AM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\n0bcf80802e0b0eb6246b5d4e6cf0a7eecfa784ef0e3a52970cfc369b18b533b7  phase.py\n53ab9dfd86051d86a9d7a31c49144234c0c5ab269d724154e0e4a057d68c6a01  extract.py\n9174c9a59e8bf430a00789f9c936671245cf5ea529bc060f0b4cc67dcd3084ef  test_phase.py\nWed Dec 30 10:52:43 AM UTC 2026\nstatus 0\nd2194d0861ce3e01e3005d8cd5678b9033a4914d50e83be7cafd3ce7c535bae5  progress\n",
+      "threads": 1,
+      "workflow": "om26-itph30-268d1b6a-c-alignment.1"
+    },
+    "clipping": {
+      "args": [
+        "timeout",
+        "600",
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_phase.Phase.test_clipping"
+      ],
+      "command_sha256": "46a53d70c13a66c523a33b8272f4fd597ab3fc34c38f1e82ededa54ef831c05e",
+      "cpu": 1,
+      "inputs": {
+        "extract.py": "53ab9dfd86051d86a9d7a31c49144234c0c5ab269d724154e0e4a057d68c6a01",
+        "phase.py": "0bcf80802e0b0eb6246b5d4e6cf0a7eecfa784ef0e3a52970cfc369b18b533b7",
+        "test_phase.py": "9174c9a59e8bf430a00789f9c936671245cf5ea529bc060f0b4cc67dcd3084ef"
+      },
+      "memory": "3Gi",
+      "output_sha256": "d50322f2b20d4a8135808175ab1eb3e37ab51553ff10f5c4ccbd0765a7ae5ba5",
+      "progress": "test_clipping (test_phase.Phase.test_clipping) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+      "receipt": "Wed Dec 30 10:52:44 AM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\n0bcf80802e0b0eb6246b5d4e6cf0a7eecfa784ef0e3a52970cfc369b18b533b7  phase.py\n53ab9dfd86051d86a9d7a31c49144234c0c5ab269d724154e0e4a057d68c6a01  extract.py\n9174c9a59e8bf430a00789f9c936671245cf5ea529bc060f0b4cc67dcd3084ef  test_phase.py\nWed Dec 30 10:52:44 AM UTC 2026\nstatus 0\nd50322f2b20d4a8135808175ab1eb3e37ab51553ff10f5c4ccbd0765a7ae5ba5  progress\n",
+      "threads": 1,
+      "workflow": "om26-itph30-268d1b6a-c-clipping.1"
+    },
+    "comparison": {
+      "args": [
+        "timeout",
+        "600",
+        "python3",
+        "-B",
+        "phase.py",
+        "comparison"
+      ],
+      "command_sha256": "3b35d0ae333a1c90f3281a659eba3defa2b03012b5e875f7234bae1d390ec591",
+      "cpu": 1,
+      "inputs": {
+        "extract.py": "53ab9dfd86051d86a9d7a31c49144234c0c5ab269d724154e0e4a057d68c6a01",
+        "jump16.json": "610d05096013927f13936e8c9003eeff5fafa3b7ff86f17f9853a644a1cc5e63",
+        "jump32.json": "19ff3600a27936ff4615b17bf3a546349a42a92fd4b2376ea05dff2f24d91329",
+        "local16.json": "37bd082ab0ccf8905bf2f6a56a089b7acac1118ad14a623c41993232c5980316",
+        "local32.json": "eb3c24bf9f57ef2b9a85a26f7ea7009d7481ed062b5ad1773205be6bcd94ad1f",
+        "paper.json": "89d241a5b0d7f1dab47705ee4a8d665bf13eed42baeab7c64fcb096f82498bc3",
+        "phase.py": "0bcf80802e0b0eb6246b5d4e6cf0a7eecfa784ef0e3a52970cfc369b18b533b7"
+      },
+      "memory": "3Gi",
+      "output_sha256": "9153b75afdbc69612627be4e38e595937a131135d64ded9161827fdf91807d3a",
+      "receipt": "Wed Dec 30 10:56:20 AM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\n0bcf80802e0b0eb6246b5d4e6cf0a7eecfa784ef0e3a52970cfc369b18b533b7  phase.py\n53ab9dfd86051d86a9d7a31c49144234c0c5ab269d724154e0e4a057d68c6a01  extract.py\n37bd082ab0ccf8905bf2f6a56a089b7acac1118ad14a623c41993232c5980316  local16.json\neb3c24bf9f57ef2b9a85a26f7ea7009d7481ed062b5ad1773205be6bcd94ad1f  local32.json\n610d05096013927f13936e8c9003eeff5fafa3b7ff86f17f9853a644a1cc5e63  jump16.json\n19ff3600a27936ff4615b17bf3a546349a42a92fd4b2376ea05dff2f24d91329  jump32.json\n89d241a5b0d7f1dab47705ee4a8d665bf13eed42baeab7c64fcb096f82498bc3  paper.json\nWed Dec 30 10:56:20 AM UTC 2026\nstatus 0\n9153b75afdbc69612627be4e38e595937a131135d64ded9161827fdf91807d3a  progress\n",
+      "threads": 1,
+      "workflow": "om26-itph30-268d1b6a-comparison-comparison.1"
+    },
+    "damage": {
+      "args": [
+        "timeout",
+        "600",
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_phase.Phase.test_damage"
+      ],
+      "command_sha256": "8877a8399d85f9f0c2b6facc2847255cd5a2f2ed0727f3731b4e909274047750",
+      "cpu": 1,
+      "inputs": {
+        "extract.py": "53ab9dfd86051d86a9d7a31c49144234c0c5ab269d724154e0e4a057d68c6a01",
+        "phase.py": "0bcf80802e0b0eb6246b5d4e6cf0a7eecfa784ef0e3a52970cfc369b18b533b7",
+        "test_phase.py": "9174c9a59e8bf430a00789f9c936671245cf5ea529bc060f0b4cc67dcd3084ef"
+      },
+      "memory": "3Gi",
+      "output_sha256": "eed2e12d51eb255d4497e07fa13ecf99b1fb38f4dafd90604aca45a4893d0d8a",
+      "progress": "test_damage (test_phase.Phase.test_damage) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+      "receipt": "Wed Dec 30 10:52:40 AM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\n0bcf80802e0b0eb6246b5d4e6cf0a7eecfa784ef0e3a52970cfc369b18b533b7  phase.py\n53ab9dfd86051d86a9d7a31c49144234c0c5ab269d724154e0e4a057d68c6a01  extract.py\n9174c9a59e8bf430a00789f9c936671245cf5ea529bc060f0b4cc67dcd3084ef  test_phase.py\nWed Dec 30 10:52:41 AM UTC 2026\nstatus 0\need2e12d51eb255d4497e07fa13ecf99b1fb38f4dafd90604aca45a4893d0d8a  progress\n",
+      "threads": 1,
+      "workflow": "om26-itph30-268d1b6a-c-damage.1"
+    },
+    "jump16": {
+      "args": [
+        "timeout",
+        "600",
+        "python3",
+        "-B",
+        "extract.py",
+        "jump16"
+      ],
+      "command_sha256": "ba89a74a5b73e082a71887fb2d30297d0614064457e31ae41bf7a666471472fe",
+      "cpu": 1,
+      "inputs": {
+        "control.json": "a65996d24a9bd26cc80fd04a442724e6edd8884439b6e6bbc1a2819506087339",
+        "extract.py": "53ab9dfd86051d86a9d7a31c49144234c0c5ab269d724154e0e4a057d68c6a01",
+        "flux.txt.xz": "ca07469c6c43658f8b05990da434409a31ae36f6288e51f09cbcf38a65515347",
+        "pairs.bin.xz": "6b30bd1d0fe2a8ea16c830b5eeae595b20a3305336e33e3106dcaf8c48d68b79",
+        "stages.txt.xz": "be06a8d12716186ef684750dc752b7547816b8cdde26f06d05f0ff3ff69afeb7"
+      },
+      "memory": "3Gi",
+      "original_pair": "om26-ittr30-b154c738-s16-short-16-jump.1",
+      "output_sha256": "610d05096013927f13936e8c9003eeff5fafa3b7ff86f17f9853a644a1cc5e63",
+      "receipt": "Wed Dec 30 10:54:28 AM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\n53ab9dfd86051d86a9d7a31c49144234c0c5ab269d724154e0e4a057d68c6a01  extract.py\na65996d24a9bd26cc80fd04a442724e6edd8884439b6e6bbc1a2819506087339  control.json\nca07469c6c43658f8b05990da434409a31ae36f6288e51f09cbcf38a65515347  flux.txt.xz\n6b30bd1d0fe2a8ea16c830b5eeae595b20a3305336e33e3106dcaf8c48d68b79  pairs.bin.xz\nbe06a8d12716186ef684750dc752b7547816b8cdde26f06d05f0ff3ff69afeb7  stages.txt.xz\nWed Dec 30 10:54:28 AM UTC 2026\nstatus 0\n610d05096013927f13936e8c9003eeff5fafa3b7ff86f17f9853a644a1cc5e63  progress\n",
+      "threads": 1,
+      "workflow": "om26-itph30-268d1b6a-jump16-jump16.1"
+    },
+    "jump32": {
+      "args": [
+        "timeout",
+        "600",
+        "python3",
+        "-B",
+        "extract.py",
+        "jump32"
+      ],
+      "command_sha256": "fdf05326a069bc6e361075a505425a99966ea4c3a70557c6b9f399f75cd74afb",
+      "cpu": 1,
+      "inputs": {
+        "control.json": "ecfd1e5c5b8491210fd1c565d73019a8733b3104eef2f2c9ffb24cc3a0a65b4a",
+        "extract.py": "53ab9dfd86051d86a9d7a31c49144234c0c5ab269d724154e0e4a057d68c6a01",
+        "flux.txt.xz": "f101b9fa0d36b4055924965fddf46e0a00ea063d94a43cf6fe9c85eafd86156b",
+        "pairs.bin.xz": "b0829e17fd1fd95053421522a11419257dd97a815c5589acb7f4177895463618",
+        "stages.txt.xz": "bf8c009eb340eddca3b2ff3f0e357731f16896b031570db26c159b528e191898"
+      },
+      "memory": "3Gi",
+      "original_pair": "om26-ittr30-b154c738-s32-short-32-jump.1",
+      "output_sha256": "19ff3600a27936ff4615b17bf3a546349a42a92fd4b2376ea05dff2f24d91329",
+      "receipt": "Wed Dec 30 10:54:32 AM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\n53ab9dfd86051d86a9d7a31c49144234c0c5ab269d724154e0e4a057d68c6a01  extract.py\necfd1e5c5b8491210fd1c565d73019a8733b3104eef2f2c9ffb24cc3a0a65b4a  control.json\nf101b9fa0d36b4055924965fddf46e0a00ea063d94a43cf6fe9c85eafd86156b  flux.txt.xz\nb0829e17fd1fd95053421522a11419257dd97a815c5589acb7f4177895463618  pairs.bin.xz\nbf8c009eb340eddca3b2ff3f0e357731f16896b031570db26c159b528e191898  stages.txt.xz\nWed Dec 30 10:54:33 AM UTC 2026\nstatus 0\n19ff3600a27936ff4615b17bf3a546349a42a92fd4b2376ea05dff2f24d91329  progress\n",
+      "threads": 1,
+      "workflow": "om26-itph30-268d1b6a-jump32-jump32.1"
+    },
+    "ledger": {
+      "args": [
+        "timeout",
+        "600",
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_phase.Phase.test_ledger"
+      ],
+      "command_sha256": "c069054b3614ff89f9e00292c535717c8c9d552349fc51bb030f784208c5e564",
+      "cpu": 1,
+      "inputs": {
+        "extract.py": "53ab9dfd86051d86a9d7a31c49144234c0c5ab269d724154e0e4a057d68c6a01",
+        "phase.py": "0bcf80802e0b0eb6246b5d4e6cf0a7eecfa784ef0e3a52970cfc369b18b533b7",
+        "test_phase.py": "9174c9a59e8bf430a00789f9c936671245cf5ea529bc060f0b4cc67dcd3084ef"
+      },
+      "memory": "3Gi",
+      "output_sha256": "de29756e8ed4c84af49fecaa450e663f6f55e01680bcd6da049e486cdf33be17",
+      "progress": "test_ledger (test_phase.Phase.test_ledger) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+      "receipt": "Wed Dec 30 10:52:36 AM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\n0bcf80802e0b0eb6246b5d4e6cf0a7eecfa784ef0e3a52970cfc369b18b533b7  phase.py\n53ab9dfd86051d86a9d7a31c49144234c0c5ab269d724154e0e4a057d68c6a01  extract.py\n9174c9a59e8bf430a00789f9c936671245cf5ea529bc060f0b4cc67dcd3084ef  test_phase.py\nWed Dec 30 10:52:36 AM UTC 2026\nstatus 0\nde29756e8ed4c84af49fecaa450e663f6f55e01680bcd6da049e486cdf33be17  progress\n",
+      "threads": 1,
+      "workflow": "om26-itph30-268d1b6a-c-ledger.1"
+    },
+    "local16": {
+      "args": [
+        "timeout",
+        "600",
+        "python3",
+        "-B",
+        "extract.py",
+        "local16"
+      ],
+      "command_sha256": "2f2a2da9a2a031674bfccbdaa9da8740525499a8f3dfc30dc5e5f218e2c655dc",
+      "cpu": 1,
+      "inputs": {
+        "control.json": "f6161655b48d64cc60b0b5be12e4125841e80568367154f3eef5a421bdf007c5",
+        "extract.py": "53ab9dfd86051d86a9d7a31c49144234c0c5ab269d724154e0e4a057d68c6a01",
+        "flux.txt.xz": "d2f6963e725c0b195190115cf35c3ec6aeebb39bbe3cc792d9bcbc8c4bf84584",
+        "pairs.bin.xz": "099ed3764ce5f16614844692e67c1c916b6fed7249bdccab12d1c66e39703407",
+        "recovery.txt.xz": "459c96401434c5f2abc636c0bdc07522b660e51f6803efbbce916053d4545e8c",
+        "stages.txt.xz": "38a722ac42ee59b6e77d4e9d932b0cd0b01b75326e0051cde90beea788eef413"
+      },
+      "memory": "3Gi",
+      "original_pair": "om26-itrc30-f64985df-s16-short-16-local.1",
+      "output_sha256": "37bd082ab0ccf8905bf2f6a56a089b7acac1118ad14a623c41993232c5980316",
+      "receipt": "Wed Dec 30 10:54:26 AM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\n53ab9dfd86051d86a9d7a31c49144234c0c5ab269d724154e0e4a057d68c6a01  extract.py\nf6161655b48d64cc60b0b5be12e4125841e80568367154f3eef5a421bdf007c5  control.json\nd2f6963e725c0b195190115cf35c3ec6aeebb39bbe3cc792d9bcbc8c4bf84584  flux.txt.xz\n099ed3764ce5f16614844692e67c1c916b6fed7249bdccab12d1c66e39703407  pairs.bin.xz\n459c96401434c5f2abc636c0bdc07522b660e51f6803efbbce916053d4545e8c  recovery.txt.xz\n38a722ac42ee59b6e77d4e9d932b0cd0b01b75326e0051cde90beea788eef413  stages.txt.xz\nWed Dec 30 10:54:26 AM UTC 2026\nstatus 0\n37bd082ab0ccf8905bf2f6a56a089b7acac1118ad14a623c41993232c5980316  progress\n",
+      "threads": 1,
+      "workflow": "om26-itph30-268d1b6a-local16-local16.1"
+    },
+    "local32": {
+      "args": [
+        "timeout",
+        "600",
+        "python3",
+        "-B",
+        "extract.py",
+        "local32"
+      ],
+      "command_sha256": "0968b887d91b2f745ad42a30bd2e052577cfd39710890c8b81afb5197f74dbc8",
+      "cpu": 1,
+      "inputs": {
+        "control.json": "f4c6c82f084edb15deea68d689efd4c6e7efc03504187036e12410775369813d",
+        "extract.py": "53ab9dfd86051d86a9d7a31c49144234c0c5ab269d724154e0e4a057d68c6a01",
+        "flux.txt.xz": "5920113d74eb41a6db962225153bda24d5d567b07fe49212580f77b943605713",
+        "pairs.bin.xz": "5b474742c244fd3f623975f2f3e237c20cced07e6444ae690d7f3ae03effbb15",
+        "recovery.txt.xz": "f85f1a3b1692c3cbae6105119a215663308ef69689781b37af5f5c042bd572e2",
+        "stages.txt.xz": "cad8a989a4c98a341221a23c4b59d13f2a647de29226d4f0819000ac93ae2bdf"
+      },
+      "memory": "3Gi",
+      "original_pair": "om26-itl32-abd3c972-s32-short-32-local.1",
+      "output_sha256": "eb3c24bf9f57ef2b9a85a26f7ea7009d7481ed062b5ad1773205be6bcd94ad1f",
+      "receipt": "Wed Dec 30 10:54:30 AM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\n53ab9dfd86051d86a9d7a31c49144234c0c5ab269d724154e0e4a057d68c6a01  extract.py\nf4c6c82f084edb15deea68d689efd4c6e7efc03504187036e12410775369813d  control.json\n5920113d74eb41a6db962225153bda24d5d567b07fe49212580f77b943605713  flux.txt.xz\n5b474742c244fd3f623975f2f3e237c20cced07e6444ae690d7f3ae03effbb15  pairs.bin.xz\nf85f1a3b1692c3cbae6105119a215663308ef69689781b37af5f5c042bd572e2  recovery.txt.xz\ncad8a989a4c98a341221a23c4b59d13f2a647de29226d4f0819000ac93ae2bdf  stages.txt.xz\nWed Dec 30 10:54:31 AM UTC 2026\nstatus 0\neb3c24bf9f57ef2b9a85a26f7ea7009d7481ed062b5ad1773205be6bcd94ad1f  progress\n",
+      "threads": 1,
+      "workflow": "om26-itph30-268d1b6a-local32-local32.1"
+    },
+    "paper": {
+      "args": [
+        "timeout",
+        "600",
+        "python3",
+        "-B",
+        "phase.py",
+        "paper"
+      ],
+      "command_sha256": "e4e838f8bdbaf8d8ec30545b7632bc90471395e7306ccf9cd0f1a27fb5917153",
+      "cpu": 1,
+      "inputs": {
+        "extract.py": "53ab9dfd86051d86a9d7a31c49144234c0c5ab269d724154e0e4a057d68c6a01",
+        "figure-15.csv": "28eb05f255719eeb5a49ff3ebf95aa345bd6f344c040c618bd48a9adab2ce17c",
+        "page16.json": "933ee742fda5361be1a2cd2fb1b7b9d2a1dc312b3dd573f54b5ec8e6121c9b28",
+        "page32.json": "9ba88c892ad3624efb05fef9e19bf7f05b4cdfb809a38b36585f946b017aaaf6",
+        "phase.py": "0bcf80802e0b0eb6246b5d4e6cf0a7eecfa784ef0e3a52970cfc369b18b533b7"
+      },
+      "memory": "3Gi",
+      "output_sha256": "89d241a5b0d7f1dab47705ee4a8d665bf13eed42baeab7c64fcb096f82498bc3",
+      "receipt": "Wed Dec 30 10:54:24 AM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\n0bcf80802e0b0eb6246b5d4e6cf0a7eecfa784ef0e3a52970cfc369b18b533b7  phase.py\n53ab9dfd86051d86a9d7a31c49144234c0c5ab269d724154e0e4a057d68c6a01  extract.py\n28eb05f255719eeb5a49ff3ebf95aa345bd6f344c040c618bd48a9adab2ce17c  figure-15.csv\n933ee742fda5361be1a2cd2fb1b7b9d2a1dc312b3dd573f54b5ec8e6121c9b28  page16.json\n9ba88c892ad3624efb05fef9e19bf7f05b4cdfb809a38b36585f946b017aaaf6  page32.json\nWed Dec 30 10:54:24 AM UTC 2026\nstatus 0\n89d241a5b0d7f1dab47705ee4a8d665bf13eed42baeab7c64fcb096f82498bc3  progress\n",
+      "threads": 1,
+      "workflow": "om26-itph30-268d1b6a-paper-paper.1"
+    }
+  },
+  "source": "268d1b6a5ec60230172a722486a5145b32fe884c"
+}

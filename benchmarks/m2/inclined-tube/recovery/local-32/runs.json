@@ -1,0 +1,352 @@
+{
+  "base_source": "94d1484e5e1b7265d104989011b735f2d6bcfba5",
+  "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+  "protocol_source": "3823cbee0158effac1668e9a083f6ad605157d18",
+  "reader_source": "afed0f1398eaf60a16e1e3137e49d857c442a146",
+  "runs": {
+    "altered_exchange": {
+      "args": [
+        "timeout",
+        "600",
+        "./solver",
+        "--exact",
+        "moving3::frozen_tube::faces::altered_exchange",
+        "--nocapture"
+      ],
+      "command_sha256": "6cf9e00480730150b67e8eca4ddf2ea792d97eeaaa08f021bc0d4127f7a3ea65",
+      "cpu": 1,
+      "inputs": {
+        "solver": "2f3338e01b61b223cfb995562edd0d2af4cc48401d7574e8ed5966e5ae5f5d45"
+      },
+      "memory": "3Gi",
+      "output_sha256": "766089ed83507b97f164dab6295c760a047016e1313859090e0a9f4bea89a6b8",
+      "progress": "\nrunning 1 test\ntest moving3::frozen_tube::faces::altered_exchange ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 399 filtered out; finished in 0.53s\n\n",
+      "receipt": "Wed Dec 30 10:21:17 AM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\n2f3338e01b61b223cfb995562edd0d2af4cc48401d7574e8ed5966e5ae5f5d45  solver\nWed Dec 30 10:21:18 AM UTC 2026\nstatus 0\n766089ed83507b97f164dab6295c760a047016e1313859090e0a9f4bea89a6b8  progress\n",
+      "threads": 1,
+      "workflow": "om26-itl32-abd3c972-c-altered-exchange.1"
+    },
+    "changed_weights": {
+      "args": [
+        "timeout",
+        "600",
+        "./solver",
+        "--exact",
+        "moving3::stage::tube::changed_weights",
+        "--nocapture"
+      ],
+      "command_sha256": "d2a26079fa0e4af77a3d335b38e5a5ee995faba5da4cfc1457314a374f64d6ad",
+      "cpu": 1,
+      "inputs": {
+        "solver": "2f3338e01b61b223cfb995562edd0d2af4cc48401d7574e8ed5966e5ae5f5d45"
+      },
+      "memory": "3Gi",
+      "output_sha256": "3299cedc1de68fc73abeea44871ca3e60e4c5d56e8056b44f40b91342d9889f4",
+      "progress": "\nrunning 1 test\ntest moving3::stage::tube::changed_weights ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 399 filtered out; finished in 0.00s\n\n",
+      "receipt": "Wed Dec 30 10:21:19 AM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\n2f3338e01b61b223cfb995562edd0d2af4cc48401d7574e8ed5966e5ae5f5d45  solver\nWed Dec 30 10:21:20 AM UTC 2026\nstatus 0\n3299cedc1de68fc73abeea44871ca3e60e4c5d56e8056b44f40b91342d9889f4  progress\n",
+      "threads": 1,
+      "workflow": "om26-itl32-abd3c972-c-changed-weights.1"
+    },
+    "comparison": {
+      "args": [
+        "timeout",
+        "600",
+        "bash",
+        "-ec",
+        "mkdir -p face-replay weights frozen magnetic-traces recovery/local-32 short-32-local; mv measure.py face-replay; mv old.json magnetic-traces/short-32.json; mv coarse.json recovery/report.json; mv weights.json weights/report.json; mv audit.py weights; mv reduce.py frozen; mv analyze.py recovery; mv compare32.py recovery/local-32; mv pairs.bin.xz short-32-local/pairs.bin.xz; mv stages.txt.xz short-32-local/stages.txt.xz; mv flux.txt.xz short-32-local/flux.txt.xz; mv recovery.txt.xz short-32-local/recovery.txt.xz; python3 -B recovery/local-32/compare32.py ."
+      ],
+      "command_sha256": "ce3b3fb84a99027093ee08bb26c5f51dc814e1882151b97dc6a04b3fc0e6b842",
+      "cpu": 1,
+      "inputs": {
+        "analyze.py": "1e922bb3ab3804f87e306ada0cb9ee27752a506cb7afaf503823ed88bcd4c886",
+        "audit.py": "84a8db422f6fed98fb2dc7b3fff03c0177040eb4205f0de6a30a6810a8b34569",
+        "coarse.json": "f6161655b48d64cc60b0b5be12e4125841e80568367154f3eef5a421bdf007c5",
+        "compare32.py": "ea2e73184e01c406388ceb9b5afd08aaa48b6ed36177d09566aaea10856950ad",
+        "flux.txt.xz": "5920113d74eb41a6db962225153bda24d5d567b07fe49212580f77b943605713",
+        "measure.py": "67654a13eaee845c103e382f7db8f247ad04b449aa35a963fe10bc6e95410c12",
+        "old.json": "ecfd1e5c5b8491210fd1c565d73019a8733b3104eef2f2c9ffb24cc3a0a65b4a",
+        "pairs.bin.xz": "5b474742c244fd3f623975f2f3e237c20cced07e6444ae690d7f3ae03effbb15",
+        "recovery.txt.xz": "f85f1a3b1692c3cbae6105119a215663308ef69689781b37af5f5c042bd572e2",
+        "reduce.py": "014dbac260abe2541caa01713ae2b9f46f52d511e78d3cacc51fd12d274ebba5",
+        "stages.txt.xz": "cad8a989a4c98a341221a23c4b59d13f2a647de29226d4f0819000ac93ae2bdf",
+        "weights.json": "b0e81a156f445db0ada7bf82cd8fdb973b723720b552e17070b06d8dbebe8568"
+      },
+      "memory": "3Gi",
+      "output_sha256": "f4c6c82f084edb15deea68d689efd4c6e7efc03504187036e12410775369813d",
+      "receipt": "Wed Dec 30 10:42:15 AM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\n1e922bb3ab3804f87e306ada0cb9ee27752a506cb7afaf503823ed88bcd4c886  analyze.py\nea2e73184e01c406388ceb9b5afd08aaa48b6ed36177d09566aaea10856950ad  compare32.py\n67654a13eaee845c103e382f7db8f247ad04b449aa35a963fe10bc6e95410c12  measure.py\n014dbac260abe2541caa01713ae2b9f46f52d511e78d3cacc51fd12d274ebba5  reduce.py\n84a8db422f6fed98fb2dc7b3fff03c0177040eb4205f0de6a30a6810a8b34569  audit.py\necfd1e5c5b8491210fd1c565d73019a8733b3104eef2f2c9ffb24cc3a0a65b4a  old.json\nf6161655b48d64cc60b0b5be12e4125841e80568367154f3eef5a421bdf007c5  coarse.json\nb0e81a156f445db0ada7bf82cd8fdb973b723720b552e17070b06d8dbebe8568  weights.json\n5b474742c244fd3f623975f2f3e237c20cced07e6444ae690d7f3ae03effbb15  pairs.bin.xz\ncad8a989a4c98a341221a23c4b59d13f2a647de29226d4f0819000ac93ae2bdf  stages.txt.xz\n5920113d74eb41a6db962225153bda24d5d567b07fe49212580f77b943605713  flux.txt.xz\nf85f1a3b1692c3cbae6105119a215663308ef69689781b37af5f5c042bd572e2  recovery.txt.xz\nWed Dec 30 10:42:17 AM UTC 2026\nstatus 0\nf4c6c82f084edb15deea68d689efd4c6e7efc03504187036e12410775369813d  progress\n",
+      "threads": 1,
+      "workflow": "om26-itl32-afed0f13-r32-short-32-local.1"
+    },
+    "damage": {
+      "args": [
+        "timeout",
+        "600",
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_analyze.Reader.test_damage"
+      ],
+      "command_sha256": "1e25fdf5ece12ba65d2b5dc818630da173a1c53ce3122d6e61d0482894af2c13",
+      "cpu": 1,
+      "inputs": {
+        "analyze.py": "1e922bb3ab3804f87e306ada0cb9ee27752a506cb7afaf503823ed88bcd4c886",
+        "audit.py": "84a8db422f6fed98fb2dc7b3fff03c0177040eb4205f0de6a30a6810a8b34569",
+        "compare32.py": "ea2e73184e01c406388ceb9b5afd08aaa48b6ed36177d09566aaea10856950ad",
+        "measure.py": "67654a13eaee845c103e382f7db8f247ad04b449aa35a963fe10bc6e95410c12",
+        "reduce.py": "014dbac260abe2541caa01713ae2b9f46f52d511e78d3cacc51fd12d274ebba5",
+        "test_analyze.py": "71c35a59dc6a8042fe305f44411d55ec5ce8fe9331fae3c182d07a97ced65457",
+        "test_compare32.py": "2f20480eb5298b6b32e0b542a0f999a5b0ed6f3a2674acd6e3dee1ce3177f162"
+      },
+      "memory": "3Gi",
+      "output_sha256": "60aa3299d0d7f1b1861795f71e3793a8455e0c9b25fa45c3a78e4fbc3b84f572",
+      "progress": "test_damage (test_analyze.Reader.test_damage) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+      "receipt": "Wed Dec 30 10:20:06 AM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\n1e922bb3ab3804f87e306ada0cb9ee27752a506cb7afaf503823ed88bcd4c886  analyze.py\n71c35a59dc6a8042fe305f44411d55ec5ce8fe9331fae3c182d07a97ced65457  test_analyze.py\nea2e73184e01c406388ceb9b5afd08aaa48b6ed36177d09566aaea10856950ad  compare32.py\n2f20480eb5298b6b32e0b542a0f999a5b0ed6f3a2674acd6e3dee1ce3177f162  test_compare32.py\n67654a13eaee845c103e382f7db8f247ad04b449aa35a963fe10bc6e95410c12  measure.py\n014dbac260abe2541caa01713ae2b9f46f52d511e78d3cacc51fd12d274ebba5  reduce.py\n84a8db422f6fed98fb2dc7b3fff03c0177040eb4205f0de6a30a6810a8b34569  audit.py\nWed Dec 30 10:20:06 AM UTC 2026\nstatus 0\n60aa3299d0d7f1b1861795f71e3793a8455e0c9b25fa45c3a78e4fbc3b84f572  progress\n",
+      "threads": 1,
+      "workflow": "om26-itl32-afed0f13-reader-damage.1"
+    },
+    "derived_opening": {
+      "args": [
+        "timeout",
+        "600",
+        "./solver",
+        "--exact",
+        "moving3::frozen_tube::faces::derived_opening",
+        "--nocapture"
+      ],
+      "command_sha256": "8d7610167727a0207f7141d3a292d1df52e2a8f5541fa6a1993d5d8d8c279b4f",
+      "cpu": 1,
+      "inputs": {
+        "solver": "2f3338e01b61b223cfb995562edd0d2af4cc48401d7574e8ed5966e5ae5f5d45"
+      },
+      "memory": "3Gi",
+      "output_sha256": "5d8533a9e448628e7dc4e78fc60be1d33f8151159c48e5a1b8e060ce7e9fabd7",
+      "progress": "\nrunning 1 test\ntest moving3::frozen_tube::faces::derived_opening ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 399 filtered out; finished in 0.40s\n\n",
+      "receipt": "Wed Dec 30 10:21:21 AM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\n2f3338e01b61b223cfb995562edd0d2af4cc48401d7574e8ed5966e5ae5f5d45  solver\nWed Dec 30 10:21:22 AM UTC 2026\nstatus 0\n5d8533a9e448628e7dc4e78fc60be1d33f8151159c48e5a1b8e060ce7e9fabd7  progress\n",
+      "threads": 1,
+      "workflow": "om26-itl32-abd3c972-c-derived-opening.1"
+    },
+    "explicit_pairs": {
+      "args": [
+        "timeout",
+        "600",
+        "./solver",
+        "--exact",
+        "moving3::stage::tube::moments::explicit_pairs",
+        "--nocapture"
+      ],
+      "command_sha256": "77f5fd7b62143aed2ec6931d439d016333983400dd67f0b0d53a396d28e5fb19",
+      "cpu": 1,
+      "inputs": {
+        "solver": "2f3338e01b61b223cfb995562edd0d2af4cc48401d7574e8ed5966e5ae5f5d45"
+      },
+      "memory": "3Gi",
+      "output_sha256": "bcb65010dfb06e86bd57d4949f476dd739b07ab015fdcc526b01148168ac3319",
+      "progress": "\nrunning 1 test\ntest moving3::stage::tube::moments::explicit_pairs ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 399 filtered out; finished in 0.00s\n\n",
+      "receipt": "Wed Dec 30 10:21:14 AM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\n2f3338e01b61b223cfb995562edd0d2af4cc48401d7574e8ed5966e5ae5f5d45  solver\nWed Dec 30 10:21:15 AM UTC 2026\nstatus 0\nbcb65010dfb06e86bd57d4949f476dd739b07ab015fdcc526b01148168ac3319  progress\n",
+      "threads": 1,
+      "workflow": "om26-itl32-abd3c972-c-explicit-pairs.1"
+    },
+    "gaps": {
+      "args": [
+        "timeout",
+        "600",
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_compare32.Transfer.test_gaps"
+      ],
+      "command_sha256": "077b62dd82efbcb00a2608fc37513082b2770307c928393e4a9663158a9053c6",
+      "cpu": 1,
+      "inputs": {
+        "analyze.py": "1e922bb3ab3804f87e306ada0cb9ee27752a506cb7afaf503823ed88bcd4c886",
+        "audit.py": "84a8db422f6fed98fb2dc7b3fff03c0177040eb4205f0de6a30a6810a8b34569",
+        "compare32.py": "ea2e73184e01c406388ceb9b5afd08aaa48b6ed36177d09566aaea10856950ad",
+        "measure.py": "67654a13eaee845c103e382f7db8f247ad04b449aa35a963fe10bc6e95410c12",
+        "reduce.py": "014dbac260abe2541caa01713ae2b9f46f52d511e78d3cacc51fd12d274ebba5",
+        "test_analyze.py": "71c35a59dc6a8042fe305f44411d55ec5ce8fe9331fae3c182d07a97ced65457",
+        "test_compare32.py": "2f20480eb5298b6b32e0b542a0f999a5b0ed6f3a2674acd6e3dee1ce3177f162"
+      },
+      "memory": "3Gi",
+      "output_sha256": "0bac1790c70e157efce6c838ad49a36cf854f771b08393b3575c7e8db937de14",
+      "progress": "test_gaps (test_compare32.Transfer.test_gaps) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+      "receipt": "Wed Dec 30 10:19:57 AM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\n1e922bb3ab3804f87e306ada0cb9ee27752a506cb7afaf503823ed88bcd4c886  analyze.py\n71c35a59dc6a8042fe305f44411d55ec5ce8fe9331fae3c182d07a97ced65457  test_analyze.py\nea2e73184e01c406388ceb9b5afd08aaa48b6ed36177d09566aaea10856950ad  compare32.py\n2f20480eb5298b6b32e0b542a0f999a5b0ed6f3a2674acd6e3dee1ce3177f162  test_compare32.py\n67654a13eaee845c103e382f7db8f247ad04b449aa35a963fe10bc6e95410c12  measure.py\n014dbac260abe2541caa01713ae2b9f46f52d511e78d3cacc51fd12d274ebba5  reduce.py\n84a8db422f6fed98fb2dc7b3fff03c0177040eb4205f0de6a30a6810a8b34569  audit.py\nWed Dec 30 10:19:57 AM UTC 2026\nstatus 0\n0bac1790c70e157efce6c838ad49a36cf854f771b08393b3575c7e8db937de14  progress\n",
+      "threads": 1,
+      "workflow": "om26-itl32-afed0f13-reader-gaps.1"
+    },
+    "header": {
+      "args": [
+        "timeout",
+        "600",
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_compare32.Transfer.test_header"
+      ],
+      "command_sha256": "5a4f29c61332d55b224b4491428ef130433104bb580dd351cb3dca6b4b516a46",
+      "cpu": 1,
+      "inputs": {
+        "analyze.py": "1e922bb3ab3804f87e306ada0cb9ee27752a506cb7afaf503823ed88bcd4c886",
+        "audit.py": "84a8db422f6fed98fb2dc7b3fff03c0177040eb4205f0de6a30a6810a8b34569",
+        "compare32.py": "ea2e73184e01c406388ceb9b5afd08aaa48b6ed36177d09566aaea10856950ad",
+        "measure.py": "67654a13eaee845c103e382f7db8f247ad04b449aa35a963fe10bc6e95410c12",
+        "reduce.py": "014dbac260abe2541caa01713ae2b9f46f52d511e78d3cacc51fd12d274ebba5",
+        "test_analyze.py": "71c35a59dc6a8042fe305f44411d55ec5ce8fe9331fae3c182d07a97ced65457",
+        "test_compare32.py": "2f20480eb5298b6b32e0b542a0f999a5b0ed6f3a2674acd6e3dee1ce3177f162"
+      },
+      "memory": "3Gi",
+      "output_sha256": "467fde5b191f2bd64a54e9f03560b81b0ea16cde9e1487a502be1bcfdf720a88",
+      "progress": "test_header (test_compare32.Transfer.test_header) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+      "receipt": "Wed Dec 30 10:19:59 AM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\n1e922bb3ab3804f87e306ada0cb9ee27752a506cb7afaf503823ed88bcd4c886  analyze.py\n71c35a59dc6a8042fe305f44411d55ec5ce8fe9331fae3c182d07a97ced65457  test_analyze.py\nea2e73184e01c406388ceb9b5afd08aaa48b6ed36177d09566aaea10856950ad  compare32.py\n2f20480eb5298b6b32e0b542a0f999a5b0ed6f3a2674acd6e3dee1ce3177f162  test_compare32.py\n67654a13eaee845c103e382f7db8f247ad04b449aa35a963fe10bc6e95410c12  measure.py\n014dbac260abe2541caa01713ae2b9f46f52d511e78d3cacc51fd12d274ebba5  reduce.py\n84a8db422f6fed98fb2dc7b3fff03c0177040eb4205f0de6a30a6810a8b34569  audit.py\nWed Dec 30 10:19:59 AM UTC 2026\nstatus 0\n467fde5b191f2bd64a54e9f03560b81b0ea16cde9e1487a502be1bcfdf720a88  progress\n",
+      "threads": 1,
+      "workflow": "om26-itl32-afed0f13-reader-header.1"
+    },
+    "ledger": {
+      "args": [
+        "timeout",
+        "600",
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_analyze.Reader.test_ledger"
+      ],
+      "command_sha256": "efcb9e4cfc94ac3f5b4cf5002ccf979082ba2b1d8a144c10907d652564ee74f2",
+      "cpu": 1,
+      "inputs": {
+        "analyze.py": "1e922bb3ab3804f87e306ada0cb9ee27752a506cb7afaf503823ed88bcd4c886",
+        "audit.py": "84a8db422f6fed98fb2dc7b3fff03c0177040eb4205f0de6a30a6810a8b34569",
+        "compare32.py": "ea2e73184e01c406388ceb9b5afd08aaa48b6ed36177d09566aaea10856950ad",
+        "measure.py": "67654a13eaee845c103e382f7db8f247ad04b449aa35a963fe10bc6e95410c12",
+        "reduce.py": "014dbac260abe2541caa01713ae2b9f46f52d511e78d3cacc51fd12d274ebba5",
+        "test_analyze.py": "71c35a59dc6a8042fe305f44411d55ec5ce8fe9331fae3c182d07a97ced65457",
+        "test_compare32.py": "2f20480eb5298b6b32e0b542a0f999a5b0ed6f3a2674acd6e3dee1ce3177f162"
+      },
+      "memory": "3Gi",
+      "output_sha256": "9f4b6ebeca6b16a55e6e1a401538bbf5e9228aa4ba0dd0d64fecb2574b9d37e9",
+      "progress": "test_ledger (test_analyze.Reader.test_ledger) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+      "receipt": "Wed Dec 30 10:20:02 AM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\n1e922bb3ab3804f87e306ada0cb9ee27752a506cb7afaf503823ed88bcd4c886  analyze.py\n71c35a59dc6a8042fe305f44411d55ec5ce8fe9331fae3c182d07a97ced65457  test_analyze.py\nea2e73184e01c406388ceb9b5afd08aaa48b6ed36177d09566aaea10856950ad  compare32.py\n2f20480eb5298b6b32e0b542a0f999a5b0ed6f3a2674acd6e3dee1ce3177f162  test_compare32.py\n67654a13eaee845c103e382f7db8f247ad04b449aa35a963fe10bc6e95410c12  measure.py\n014dbac260abe2541caa01713ae2b9f46f52d511e78d3cacc51fd12d274ebba5  reduce.py\n84a8db422f6fed98fb2dc7b3fff03c0177040eb4205f0de6a30a6810a8b34569  audit.py\nWed Dec 30 10:20:02 AM UTC 2026\nstatus 0\n9f4b6ebeca6b16a55e6e1a401538bbf5e9228aa4ba0dd0d64fecb2574b9d37e9  progress\n",
+      "threads": 1,
+      "workflow": "om26-itl32-afed0f13-reader-ledger.1"
+    },
+    "material_identity": {
+      "args": [
+        "timeout",
+        "600",
+        "./solver",
+        "--exact",
+        "moving3::frozen_tube::faces::material_identity",
+        "--nocapture"
+      ],
+      "command_sha256": "b46f7beb2cd5e2509f9e9bc2f01b60e7c2adde6d30414ff7b8aeb4eec4b24592",
+      "cpu": 1,
+      "inputs": {
+        "solver": "2f3338e01b61b223cfb995562edd0d2af4cc48401d7574e8ed5966e5ae5f5d45"
+      },
+      "memory": "3Gi",
+      "output_sha256": "711e3b7c403f2ab7cc770591f08362c8e3b94ca468c0340635b3b703808ba709",
+      "progress": "\nrunning 1 test\ntest moving3::frozen_tube::faces::material_identity ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 399 filtered out; finished in 0.61s\n\n",
+      "receipt": "Wed Dec 30 10:21:03 AM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\n2f3338e01b61b223cfb995562edd0d2af4cc48401d7574e8ed5966e5ae5f5d45  solver\nWed Dec 30 10:21:04 AM UTC 2026\nstatus 0\n711e3b7c403f2ab7cc770591f08362c8e3b94ca468c0340635b3b703808ba709  progress\n",
+      "threads": 1,
+      "workflow": "om26-itl32-abd3c972-c-material-identity.1"
+    },
+    "scoring": {
+      "args": [
+        "timeout",
+        "600",
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_analyze.Reader.test_scoring"
+      ],
+      "command_sha256": "b52465c2a2375ec818efe8cfb28f3c1332b2708f184c5bb523f07b67dd1961c6",
+      "cpu": 1,
+      "inputs": {
+        "analyze.py": "1e922bb3ab3804f87e306ada0cb9ee27752a506cb7afaf503823ed88bcd4c886",
+        "audit.py": "84a8db422f6fed98fb2dc7b3fff03c0177040eb4205f0de6a30a6810a8b34569",
+        "compare32.py": "ea2e73184e01c406388ceb9b5afd08aaa48b6ed36177d09566aaea10856950ad",
+        "measure.py": "67654a13eaee845c103e382f7db8f247ad04b449aa35a963fe10bc6e95410c12",
+        "reduce.py": "014dbac260abe2541caa01713ae2b9f46f52d511e78d3cacc51fd12d274ebba5",
+        "test_analyze.py": "71c35a59dc6a8042fe305f44411d55ec5ce8fe9331fae3c182d07a97ced65457",
+        "test_compare32.py": "2f20480eb5298b6b32e0b542a0f999a5b0ed6f3a2674acd6e3dee1ce3177f162"
+      },
+      "memory": "3Gi",
+      "output_sha256": "b5066d9ebbdb604de4b8612a7d2b246857fb41d97e709029d824aa4a244b6d9a",
+      "progress": "test_scoring (test_analyze.Reader.test_scoring) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+      "receipt": "Wed Dec 30 10:20:04 AM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\n1e922bb3ab3804f87e306ada0cb9ee27752a506cb7afaf503823ed88bcd4c886  analyze.py\n71c35a59dc6a8042fe305f44411d55ec5ce8fe9331fae3c182d07a97ced65457  test_analyze.py\nea2e73184e01c406388ceb9b5afd08aaa48b6ed36177d09566aaea10856950ad  compare32.py\n2f20480eb5298b6b32e0b542a0f999a5b0ed6f3a2674acd6e3dee1ce3177f162  test_compare32.py\n67654a13eaee845c103e382f7db8f247ad04b449aa35a963fe10bc6e95410c12  measure.py\n014dbac260abe2541caa01713ae2b9f46f52d511e78d3cacc51fd12d274ebba5  reduce.py\n84a8db422f6fed98fb2dc7b3fff03c0177040eb4205f0de6a30a6810a8b34569  audit.py\nWed Dec 30 10:20:04 AM UTC 2026\nstatus 0\nb5066d9ebbdb604de4b8612a7d2b246857fb41d97e709029d824aa4a244b6d9a  progress\n",
+      "threads": 1,
+      "workflow": "om26-itl32-afed0f13-reader-scoring.1"
+    },
+    "short-32-local": {
+      "args": [
+        "timeout",
+        "3600",
+        "bash",
+        "-ec",
+        "./solver --ignored --exact moving3::frozen_tube::faces::local_32 --nocapture; xz -T1 -1 pairs.bin stages.txt flux.txt recovery.txt; sha256sum pairs.bin.xz stages.txt.xz flux.txt.xz recovery.txt.xz"
+      ],
+      "command_sha256": "5a6f0a65ed4068b944e449cc997aba8a8e16d64e0e9378d56d8d588b015a5f48",
+      "cpu": 4,
+      "inputs": {
+        "solver": "2f3338e01b61b223cfb995562edd0d2af4cc48401d7574e8ed5966e5ae5f5d45"
+      },
+      "memory": "16Gi",
+      "output_sha256": "587bf78b1f59a92362877e67501d356bb24fe2148efb14da265d68d619044e94",
+      "progress": "\nrunning 1 test\ntest moving3::frozen_tube::faces::local_32 ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 399 filtered out; finished in 1110.80s\n\n5b474742c244fd3f623975f2f3e237c20cced07e6444ae690d7f3ae03effbb15  pairs.bin.xz\ncad8a989a4c98a341221a23c4b59d13f2a647de29226d4f0819000ac93ae2bdf  stages.txt.xz\n5920113d74eb41a6db962225153bda24d5d567b07fe49212580f77b943605713  flux.txt.xz\nf85f1a3b1692c3cbae6105119a215663308ef69689781b37af5f5c042bd572e2  recovery.txt.xz\n",
+      "receipt": "Wed Dec 30 10:22:07 AM UTC 2026\nx86_64\n1\nmax 100000\n17179869184\n2f3338e01b61b223cfb995562edd0d2af4cc48401d7574e8ed5966e5ae5f5d45  solver\nWed Dec 30 10:40:40 AM UTC 2026\nstatus 0\n587bf78b1f59a92362877e67501d356bb24fe2148efb14da265d68d619044e94  progress\n",
+      "threads": 4,
+      "workflow": "om26-itl32-abd3c972-s32-short-32-local.1"
+    },
+    "singular_plane": {
+      "args": [
+        "timeout",
+        "600",
+        "./solver",
+        "--exact",
+        "moving3::stage::tube::moments::singular_plane",
+        "--nocapture"
+      ],
+      "command_sha256": "70af8d90e76bcb38dba6f636971adba7b074f00ed2e2dc171656540a7c590929",
+      "cpu": 1,
+      "inputs": {
+        "solver": "2f3338e01b61b223cfb995562edd0d2af4cc48401d7574e8ed5966e5ae5f5d45"
+      },
+      "memory": "3Gi",
+      "output_sha256": "c0b376b171dd4b9c51ce3dc8d4adc11b70daa7d2db9ef80193272aee6dbc2391",
+      "progress": "\nrunning 1 test\ntest moving3::stage::tube::moments::singular_plane ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 399 filtered out; finished in 0.00s\n\n",
+      "receipt": "Wed Dec 30 10:21:23 AM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\n2f3338e01b61b223cfb995562edd0d2af4cc48401d7574e8ed5966e5ae5f5d45  solver\nWed Dec 30 10:21:23 AM UTC 2026\nstatus 0\nc0b376b171dd4b9c51ce3dc8d4adc11b70daa7d2db9ef80193272aee6dbc2391  progress\n",
+      "threads": 1,
+      "workflow": "om26-itl32-abd3c972-c-singular-plane.1"
+    },
+    "spectral_modes": {
+      "args": [
+        "timeout",
+        "600",
+        "./solver",
+        "--exact",
+        "moving3::frozen_tube::faces::recovery::spectral_modes",
+        "--nocapture"
+      ],
+      "command_sha256": "43a60ee78cbe4fab49997aab19e33ae24f1c7a3ba4dfbdcacd79acabd3943128",
+      "cpu": 1,
+      "inputs": {
+        "solver": "2f3338e01b61b223cfb995562edd0d2af4cc48401d7574e8ed5966e5ae5f5d45"
+      },
+      "memory": "3Gi",
+      "output_sha256": "db70b42f04c6bea7c1c096aa622b178a58f60a4badc4dfbee1168b7d091e72fd",
+      "progress": "\nrunning 1 test\ntest moving3::frozen_tube::faces::recovery::spectral_modes ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 399 filtered out; finished in 0.25s\n\n",
+      "receipt": "Wed Dec 30 10:21:13 AM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\n2f3338e01b61b223cfb995562edd0d2af4cc48401d7574e8ed5966e5ae5f5d45  solver\nWed Dec 30 10:21:13 AM UTC 2026\nstatus 0\ndb70b42f04c6bea7c1c096aa622b178a58f60a4badc4dfbee1168b7d091e72fd  progress\n",
+      "threads": 1,
+      "workflow": "om26-itl32-abd3c972-c-spectral-modes.1"
+    }
+  },
+  "solver_sha256": "2f3338e01b61b223cfb995562edd0d2af4cc48401d7574e8ed5966e5ae5f5d45",
+  "solver_source": "abd3c972c312f3a3577f07a202e6ec387113d56f"
+}

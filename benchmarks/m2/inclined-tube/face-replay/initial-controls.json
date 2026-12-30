@@ -1,0 +1,93 @@
+{
+  "runs": {
+    "altered_exchange": {
+      "args": [
+        "timeout",
+        "600",
+        "./solver",
+        "--exact",
+        "moving3::frozen_tube::faces::altered_exchange",
+        "--nocapture"
+      ],
+      "command_sha256": "88c06177f739fd1263c5878b2d58c5572e3e858ccce44585b166b48683536d05",
+      "cpu": 1,
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "dd77f5da13526e754ab7546c3b21d4148c85047b6dab1e16e989dc9d391c0131"
+      },
+      "memory": "3Gi",
+      "progress": "\nrunning 1 test\ntest moving3::frozen_tube::faces::altered_exchange ... Error: \"face reconstruction, geometry, material or clock check\"\nFAILED\n\nfailures:\n\nfailures:\n    moving3::frozen_tube::faces::altered_exchange\n\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 387 filtered out; finished in 0.55s\n\n",
+      "receipt": "Wed Dec 30 01:48:59 AM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\ndd77f5da13526e754ab7546c3b21d4148c85047b6dab1e16e989dc9d391c0131  solver\nWed Dec 30 01:49:00 AM UTC 2026\nstatus 101\n3e43ed3fdda273138d9dae83525a74ba2972acc2673e6d55399f6c7c4fc23a8b  progress\n",
+      "state": "failed",
+      "threads": 1,
+      "workflow": "om26-itfr30-7c9c20fd-c-altered-exchange.1"
+    },
+    "compact_identity": {
+      "args": [
+        "timeout",
+        "600",
+        "./solver",
+        "--exact",
+        "moving3::frozen_tube::faces::compact_identity",
+        "--nocapture"
+      ],
+      "command_sha256": "743c1c6d9b41e6d2abdd735dcdda4b5effe937c0bea44e2a742bb6d25d20a4ab",
+      "cpu": 1,
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "dd77f5da13526e754ab7546c3b21d4148c85047b6dab1e16e989dc9d391c0131"
+      },
+      "memory": "3Gi",
+      "progress": "\nrunning 1 test\ntest moving3::frozen_tube::faces::compact_identity ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 387 filtered out; finished in 0.52s\n\n",
+      "receipt": "Wed Dec 30 01:49:26 AM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\ndd77f5da13526e754ab7546c3b21d4148c85047b6dab1e16e989dc9d391c0131  solver\nWed Dec 30 01:49:27 AM UTC 2026\nstatus 0\n2ee465327452c55a705df12e5cc474fce3a4c56fa5753d7687e0c6bb766a7caf  progress\n",
+      "state": "finished",
+      "threads": 1,
+      "workflow": "om26-itfr30-7c9c20fd-c-compact-identity.1"
+    },
+    "drift_identity": {
+      "args": [
+        "timeout",
+        "600",
+        "./solver",
+        "--exact",
+        "moving3::frozen_tube::faces::drift_identity",
+        "--nocapture"
+      ],
+      "command_sha256": "11bff18f834b64fc3d2d980e2b5e22d062d2b451e22c33cdc6c634bf9ca2f8ed",
+      "cpu": 1,
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "dd77f5da13526e754ab7546c3b21d4148c85047b6dab1e16e989dc9d391c0131"
+      },
+      "memory": "3Gi",
+      "progress": "\nrunning 1 test\ntest moving3::frozen_tube::faces::drift_identity ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 387 filtered out; finished in 0.55s\n\n",
+      "receipt": "Wed Dec 30 01:49:13 AM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\ndd77f5da13526e754ab7546c3b21d4148c85047b6dab1e16e989dc9d391c0131  solver\nWed Dec 30 01:49:14 AM UTC 2026\nstatus 0\n23bf54c876596da0f0a17b3a08296de46a766dcd7d34638eaf83d5a30a09b14e  progress\n",
+      "state": "finished",
+      "threads": 1,
+      "workflow": "om26-itfr30-7c9c20fd-c-drift-identity.1"
+    },
+    "first_face": {
+      "args": [
+        "timeout",
+        "600",
+        "./solver",
+        "--exact",
+        "moving3::frozen_tube::faces::first_face",
+        "--nocapture"
+      ],
+      "command_sha256": "122ecc37f37ea7f6b7fd68b26c315ac0bf3bdf36f1b65d5da3d00689059e5dc5",
+      "cpu": 1,
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "dd77f5da13526e754ab7546c3b21d4148c85047b6dab1e16e989dc9d391c0131"
+      },
+      "memory": "3Gi",
+      "progress": "\nrunning 1 test\ntest moving3::frozen_tube::faces::first_face ... Error: \"face reconstruction, geometry, material or clock check\"\nFAILED\n\nfailures:\n\nfailures:\n    moving3::frozen_tube::faces::first_face\n\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 387 filtered out; finished in 0.55s\n\n",
+      "receipt": "Wed Dec 30 01:49:16 AM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\ndd77f5da13526e754ab7546c3b21d4148c85047b6dab1e16e989dc9d391c0131  solver\nWed Dec 30 01:49:17 AM UTC 2026\nstatus 101\n50f989ca38c3f7fcbe9efb4920e9d6bee62c87f6369d36064c1254b14b301a71  progress\n",
+      "state": "failed",
+      "threads": 1,
+      "workflow": "om26-itfr30-7c9c20fd-c-first-face.1"
+    }
+  },
+  "solver_source": "7c9c20fd95e8185f3cc3203cb1e1683ce1e89e3e"
+}

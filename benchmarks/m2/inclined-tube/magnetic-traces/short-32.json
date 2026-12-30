@@ -1,0 +1,369 @@
+{
+  "case": "short-32",
+  "comparison": {
+    "axial": {
+      "absolute_gap": {
+        "both": 0.0008736904722072914,
+        "drift": 0.0005993345364516975,
+        "jump": 0.0008095408095824799,
+        "mean": 0.0006179696304336813
+      },
+      "both_minus_field": 8.070583090713512e-11,
+      "estimate": 0.0011169677353767503,
+      "improved": [],
+      "inside": [],
+      "interaction": 8.278475660679525e-05,
+      "jump_only": 0.0014088753460341774,
+      "mean_only": -1.863509398198379e-05,
+      "printed_interval": [
+        0.0010736588083309648,
+        0.0011480168104968397
+      ]
+    },
+    "energy": {
+      "absolute_gap": {
+        "both": 0.00029333009752652295,
+        "drift": 0.01594377793817281,
+        "jump": 0.00029350226851698746,
+        "mean": 0.01594356365078553
+      },
+      "both_minus_field": -1.7891943482339911e-09,
+      "estimate": 0.983915970197617,
+      "improved": [
+        "mean",
+        "jump",
+        "both"
+      ],
+      "inside": [
+        "jump",
+        "both"
+      ],
+      "interaction": 3.864583777435371e-07,
+      "jump_only": -0.016237280206689797,
+      "mean_only": -2.1428738727902186e-07,
+      "printed_interval": [
+        0.9832305790548809,
+        0.9846221902118792
+      ]
+    },
+    "improved_both": []
+  },
+  "frames": {
+    "both": [
+      {
+        "axial": 0.0,
+        "divergence_rms": [
+          0.00013846664684457458,
+          0.00013846664684457477,
+          0.0002774536964990689
+        ],
+        "energy": 1.0,
+        "mean_over_scale": 6.034044934746238e-20,
+        "t": 0.0,
+        "translation": 0.0
+      },
+      {
+        "axial": 0.0019906582075840417,
+        "axial_changes": {
+          "correction": 0.00504586883494535,
+          "face": 0.0017093173399621647,
+          "raw": -0.003055210627361303,
+          "recovery": 0.00028134086762188237
+        },
+        "divergence_rms": [
+          9.582235923447286e-05,
+          9.5822359234473e-05,
+          0.0001552451742520262
+        ],
+        "energy": 0.9836226401000905,
+        "energy_changes": {
+          "correction": 0.03440328284065719,
+          "face": -0.0163755868125387,
+          "raw": -0.050780642740575255,
+          "recovery": -1.7730873793642132e-06
+        },
+        "mean_over_scale": 7.7704008347417845e-19,
+        "t": 0.0625,
+        "translation": 0.017621326659751274
+      }
+    ],
+    "drift": [
+      {
+        "axial": 0.0,
+        "divergence_rms": [
+          0.00013846664684457458,
+          0.00013846664684457477,
+          0.0002774536964990689
+        ],
+        "energy": 1.0,
+        "mean_over_scale": 6.034044934746238e-20,
+        "t": 0.0,
+        "translation": 0.0
+      },
+      {
+        "axial": 0.0005176331989250528,
+        "axial_changes": {
+          "correction": 0.003478031758327212,
+          "face": 0.00045449233223684185,
+          "raw": -0.0029603985594021595,
+          "recovery": 6.314086668821078e-05
+        },
+        "divergence_rms": [
+          0.00013605814339961856,
+          0.00013605814339961872,
+          0.00022761924127827883
+        ],
+        "energy": 0.9998597481357898,
+        "energy_changes": {
+          "correction": 0.06450534851387235,
+          "face": -0.00014019166500722768,
+          "raw": -0.0646456003780641,
+          "recovery": -6.019918452615514e-08
+        },
+        "mean_over_scale": 2.057269562944615e-19,
+        "t": 0.0625,
+        "translation": 0.004097061470294078
+      }
+    ],
+    "jump": [
+      {
+        "axial": 0.0,
+        "divergence_rms": [
+          0.00013846664684457458,
+          0.00013846664684457477,
+          0.0002774536964990689
+        ],
+        "energy": 1.0,
+        "mean_over_scale": 6.034044934746238e-20,
+        "t": 0.0,
+        "translation": 0.0
+      },
+      {
+        "axial": 0.0019265085449592303,
+        "axial_changes": {
+          "correction": 0.0050758233819033025,
+          "face": 0.001659732499765849,
+          "raw": -0.0031493148369440495,
+          "recovery": 0.0002667760451934038
+        },
+        "divergence_rms": [
+          9.582098952563789e-05,
+          9.582098952563804e-05,
+          0.00015992833334818355
+        ],
+        "energy": 0.9836224679291,
+        "energy_changes": {
+          "correction": 0.03387424513701576,
+          "face": -0.016375759050001992,
+          "raw": -0.05025177720790053,
+          "recovery": -1.773020882778198e-06
+        },
+        "mean_over_scale": 4.4758606420020835e-19,
+        "t": 0.0625,
+        "translation": 0.01581443818099815
+      }
+    ],
+    "mean": [
+      {
+        "axial": 0.0,
+        "divergence_rms": [
+          0.00013846664684457458,
+          0.00013846664684457477,
+          0.0002774536964990689
+        ],
+        "energy": 1.0,
+        "mean_over_scale": 6.034044934746238e-20,
+        "t": 0.0,
+        "translation": 0.0
+      },
+      {
+        "axial": 0.0004989981049430691,
+        "axial_changes": {
+          "correction": 0.0033000488051214173,
+          "face": 0.0004249426153443932,
+          "raw": -0.002801050700178346,
+          "recovery": 7.405548959867804e-05
+        },
+        "divergence_rms": [
+          0.00013605723600425333,
+          0.0001360572360042535,
+          0.00020574972954963853
+        ],
+        "energy": 0.9998595338484025,
+        "energy_changes": {
+          "correction": 0.06459336188385156,
+          "face": -0.000140406457501574,
+          "raw": -0.06473382803543792,
+          "recovery": -5.969408478634364e-08
+        },
+        "mean_over_scale": 5.359659902791255e-19,
+        "t": 0.0625,
+        "translation": 0.013285413682498907
+      }
+    ]
+  },
+  "runs": {
+    "both": {
+      "checks": {
+        "budget": 0.0,
+        "count": 256,
+        "frame_hashes": [
+          "a214fa6aaa4714e68c169c0c25f76949830c14dcd113fb2a5c3cdaf961a2540d",
+          "01197c0021d71f6ed003b3e8959e04d39723ca4e85b755b4b032cbba8fb2578b"
+        ],
+        "max_face_dt_fraction": 0.8201026457194455,
+        "max_face_pressure_error": 4.440892098500626e-16,
+        "max_face_reference_gap": 5.211554485622879e-06,
+        "max_face_residual": 2.564551887777054e-14,
+        "max_face_target_change": 0.0027099963297884163,
+        "max_face_target_error": 2.2351400383409363e-16,
+        "max_face_target_gap": 5.590558680504673e-05,
+        "max_mean_over_scale": 1.505782336341885e-16,
+        "max_residual": 2.4331815998429558e-14,
+        "max_transfer": 9.009188673820247e-14,
+        "min_density": 0.9999997420995239,
+        "min_pressure": 0.9999995679974629,
+        "reference_sha256": "5d8bad87a7cc61de8779ea6c2ed3f23e9af5743f80c3759fa934628e7ea3f7e2"
+      },
+      "files": {
+        "flux.txt.xz": "6cfcc6f46613a677429d7d6494788d88aecae525422421db3a1c1618c6b537d1",
+        "pairs.bin.xz": "6e252d1db75035ebc00bb33b90d6b799fcb3e09243a83ee07e49223981300a4d",
+        "stages.txt.xz": "0d98ae519b55c77e7851ff8cb390a15ef7570214907efee3b0e247185ce45f82"
+      },
+      "first": {
+        "faces": "74bd440557dc9a2f0d3c6d56c747b63734077e68ad2695fda4e2ea34eaec5aba",
+        "predictor": [
+          2.958140161581123e-07,
+          1.9184266072317824e-08,
+          3.828597601750392e-20
+        ],
+        "raw": [
+          2.9572528522983986e-07,
+          2.602796530763315e-16,
+          2.795370483450466e-20
+        ],
+        "target": [
+          2.958140239346359e-07,
+          1.7306186250915315e-08,
+          7.478752246993253e-20
+        ]
+      },
+      "prefix": {
+        "flux": "e90cd708c2b7e34cc0acdbdb0790ee2c12fe05acd34cf35d5675808d1fe10cd5",
+        "frames": [
+          "4cd13745eedfaf4943449cacd185fe4501bbae1517ce983fa4fbe858f1c0a02b",
+          "b0a746fd710b8dca63482ebc6ab9828df984e31df6d7152f791100f69064b268"
+        ],
+        "stage": "f9f7d991aa7604a61645258a59c18681dce8b5d339f19b8ba03b83364bb2223d"
+      }
+    },
+    "jump": {
+      "checks": {
+        "budget": 0.0,
+        "count": 256,
+        "frame_hashes": [
+          "a214fa6aaa4714e68c169c0c25f76949830c14dcd113fb2a5c3cdaf961a2540d",
+          "01197c0021d71f6ed003b3e8959e04d39723ca4e85b755b4b032cbba8fb2578b"
+        ],
+        "max_face_dt_fraction": 0.8201026431291704,
+        "max_face_pressure_error": 4.440892098500626e-16,
+        "max_face_reference_gap": 5.211554485622879e-06,
+        "max_face_residual": 2.589649239967226e-14,
+        "max_face_target_change": 0.00273226703695727,
+        "max_face_target_error": 2.2351400383409363e-16,
+        "max_face_target_gap": 5.5907873031356136e-05,
+        "max_mean_over_scale": 1.848014777737005e-16,
+        "max_residual": 2.4331815998429558e-14,
+        "max_transfer": 9.009188673820247e-14,
+        "min_density": 0.9999997420995239,
+        "min_pressure": 0.9999995679974629,
+        "reference_sha256": "5d8bad87a7cc61de8779ea6c2ed3f23e9af5743f80c3759fa934628e7ea3f7e2"
+      },
+      "files": {
+        "flux.txt.xz": "f101b9fa0d36b4055924965fddf46e0a00ea063d94a43cf6fe9c85eafd86156b",
+        "pairs.bin.xz": "b0829e17fd1fd95053421522a11419257dd97a815c5589acb7f4177895463618",
+        "stages.txt.xz": "bf8c009eb340eddca3b2ff3f0e357731f16896b031570db26c159b528e191898"
+      },
+      "first": {
+        "faces": "faaea6ff9e2d96a5386b91faf2dc6d7d1aa7e31d7d4ba34e1b990e42a11bde9e",
+        "predictor": [
+          2.9581457238898195e-07,
+          1.9184266074237214e-08,
+          1.095453205521238e-19
+        ],
+        "raw": [
+          2.9572528522981434e-07,
+          2.579507575915313e-16,
+          5.520188761353349e-20
+        ],
+        "target": [
+          2.9581458016638595e-07,
+          1.7306186254778553e-08,
+          3.297563775697967e-20
+        ]
+      },
+      "prefix": {
+        "flux": "e1e5cdeea3232433aae2d94011f71de0d0179249412c79536e5a12218a20c7ba",
+        "frames": [
+          "4cd13745eedfaf4943449cacd185fe4501bbae1517ce983fa4fbe858f1c0a02b",
+          "452f5cdf7c6c3ee93517b3dbbac0ea6725b6121dcf1f0dffca6797d73ae4e65f"
+        ],
+        "stage": "1a9de49dfe7ab4090599d2fa7d5fb4dc1eaace4580f80801f76aaf4e8803e140"
+      }
+    },
+    "mean": {
+      "checks": {
+        "budget": 0.0,
+        "count": 256,
+        "frame_hashes": [
+          "a214fa6aaa4714e68c169c0c25f76949830c14dcd113fb2a5c3cdaf961a2540d",
+          "01197c0021d71f6ed003b3e8959e04d39723ca4e85b755b4b032cbba8fb2578b"
+        ],
+        "max_face_dt_fraction": 0.8201026516020528,
+        "max_face_pressure_error": 4.440892098500626e-16,
+        "max_face_reference_gap": 5.211554485622879e-06,
+        "max_face_residual": 2.406884138702158e-14,
+        "max_face_target_change": 0.002845574154823338,
+        "max_face_target_error": 2.424353458291876e-16,
+        "max_face_target_gap": 5.205743691623203e-06,
+        "max_mean_over_scale": 1.505782336341885e-16,
+        "max_residual": 2.4331815998429558e-14,
+        "max_transfer": 9.009188673820247e-14,
+        "min_density": 0.9999997420995239,
+        "min_pressure": 0.9999995679974629,
+        "reference_sha256": "5d8bad87a7cc61de8779ea6c2ed3f23e9af5743f80c3759fa934628e7ea3f7e2"
+      },
+      "files": {
+        "flux.txt.xz": "e7b17f707339443eb20c56aeb8088dfaf4c3036b47d7edc8497d2d367afd56bd",
+        "pairs.bin.xz": "2eee651f2d1380670042ed8ae2ff6baa9053afd23d40fb71f39cb197c1b581eb",
+        "stages.txt.xz": "b2b5fba0324d0a718e6445fe373192060ab0eb7353f319477fd43331043c91cd"
+      },
+      "first": {
+        "faces": "402825016f5e39077497366a51a563de707c80cdc3f042f32dcfbb18c51671d5",
+        "predictor": [
+          2.958661241577963e-07,
+          3.857203805518071e-09,
+          5.057715746345887e-20
+        ],
+        "raw": [
+          2.957282151186512e-07,
+          7.462292407985639e-18,
+          9.213514817469146e-21
+        ],
+        "target": [
+          2.9586612438759167e-07,
+          3.901052156064843e-09,
+          2.941068022578365e-20
+        ]
+      },
+      "prefix": {
+        "flux": "47cbb04bd802b10cb4ab673e69f193e28d31fd95cd876083ed5e6809c3a6046c",
+        "frames": [
+          "4cd13745eedfaf4943449cacd185fe4501bbae1517ce983fa4fbe858f1c0a02b",
+          "c7122e1dd4d47147618342280cebb010d6e2a2b8141428d2f34ee2f544d87290"
+        ],
+        "stage": "24663109719d7603468a2eb2d8fdebe0afa8c469e6d7cdfe7a988bab525e2732"
+      }
+    }
+  }
+}

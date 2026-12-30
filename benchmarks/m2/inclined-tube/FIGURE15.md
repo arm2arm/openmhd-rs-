@@ -118,3 +118,53 @@ reached t = 1/16 with energy ratio 0.999860 and axial ratio
 Doubling the grid reduced the energy discrepancy but increased
 the absolute axial discrepancy. Neither lies within the sensitivity
 to the printed line width.
+
+## Isolating magnetic reconstruction
+
+The [paired magnetic trace comparison](magnetic-traces/README.md)
+holds Drift gas and face solver settings fixed. At N = 32 and
+t = 1/16, replacing only the magnetic jump gave 98.3622% retained
+energy within the printed stroke. Its axial ratio of 0.001927
+exceeded the published 0.001117. The [separate N = 16 diagnostic](magnetic-traces/axis/README.md)
+used the known tube direction to isolate which part of that jump
+contributes most to the axial excess. Neither experiment establishes
+general agreement with Figure 15.
+
+The [frozen induction targets](recovery/README.md) isolate the
+N = 16 axial change during curl recovery. Two jump rules inferred
+directions from the field alone. Each reduced the energy and axial
+discrepancies against Drift and reached the printed axial stroke.
+Energy retention of 97.4223% exceeded the printed 96.7453%. The
+mean vector error against the translated seed rose by a factor of 3.2.
+
+The [N = 32 Local check](recovery/local-32/README.md) reduced both
+absolute gaps relative to Drift and Jump. Retained magnetic energy
+of 98.3988% entered the printed stroke. The axial ratio of 0.000695
+fell below the printed 0.001117. On refinement Local's axial ratio
+fell and the published estimate rose. Translation error was 3.78
+times Drift's. Neither grid matched both printed strokes.
+
+Across the [matched early histories](recovery/phase/README.md)
+the printed N = 32 axial ratio exceeds N = 16 at all 33 shared
+visible times. Drift reproduces this ordering. Local and Jump
+reverse it throughout. For Local the reversal persists at the
+last 23 times even when combining the most favorable measured
+deviations from each cell's trend. Most of the final Local
+difference enters when recovering the field as a discrete curl.
+
+At 1/16 the [paired forward probes](recovery/reciprocal/README.md)
+isolate sensitivity to the incoming magnetic state and the face
+rule. Only Drift faces on a Drift state gave a positive fine minus
+coarse axial rate, with either magnetic predictor. With Drift faces,
+switching the incoming state from Local to Drift changed that rate
+by +0.006939 per crossing, averaged over both predictors. Switching
+the predictor changed it by −0.000014. The measurements cover
+one forward interval and leave Figure 15 agreement open.
+
+The [paired intermediate states](recovery/reversal/README.md)
+locate Local's first reversal at t = 12/1024. The fine minus coarse
+axial separation was still +0.497 millionths after the face
+contribution and fell to −1.637 millionths after curl projection.
+Changing only the incoming magnetic history affected the rim most.
+Changing only the current face rule affected the exterior most.
+The printed curves are clipped at this time.
