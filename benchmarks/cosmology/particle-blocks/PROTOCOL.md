@@ -88,3 +88,29 @@ on three ranks. Require equal per-ID physical records, births, sink
 history and clock decisions, with the same source tolerances. Request
 the dark-only clock at the same η and depth on a second three-rank
 reader and require rejection with unchanged files.
+
+### Paired refinement follow-up
+
+The short active run at c4876f9ef gave changes of order 10⁻¹⁴ comoving
+Mpc/h in existing stellar positions. Those changes alone cannot separate
+the effect of subcycling from rounding. Before running a follow-up,
+extend the independent six-body test to a = 0.25025 from 0.25, keeping
+the opening configuration, mass, softening, PM field, gas field and
+outer integration fixed. Compare positions and canonical momentum per
+mass immediately before the common closing kick. There are no gas
+steps, new sources or new potential evaluations of the outer field
+in this isolated test of the particle drift.
+
+Use η = 1 for the one-bin control. For the other three production
+drifts start with η = 0.00032 and quarter it twice to halve every
+occupied interval. Require 8, 16 and 32 finest intervals. Compare
+against direct pair schedules with 512 and 1,024 equal intervals.
+Measure the maximum absolute periodic position and velocity component
+errors, overall and by species. For each of the two overall errors,
+require both successive refinement ratios to exceed 3, the finest
+error to be below the one-bin error, and the difference between
+the two direct references to be below 1% of the finest error. Require
+stellar and sink positions to move relative to the one-bin result by
+more than 10⁻¹¹ of the width. These limits apply only to this one
+manufactured drift. Keep each of the six cases in its own one-CPU,
+3 GiB REANA job and recheck the original control.
