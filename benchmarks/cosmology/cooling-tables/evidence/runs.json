@@ -1,0 +1,379 @@
+{
+  "build": {
+    "commands": [
+      {
+        "argv": [
+          "cargo",
+          "fmt",
+          "--all",
+          "--",
+          "--check"
+        ],
+        "status": 0,
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "argv": [
+          "cargo",
+          "clippy",
+          "--locked",
+          "--offline",
+          "-p",
+          "galaxy-ism",
+          "--all-targets",
+          "--all-features",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "status": 0,
+        "stderr": "8dedcfe312fd85fecd23e4244f0d509e0b66157472cb3ab2fd4795d95e5cb35b",
+        "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "argv": [
+          "cargo",
+          "test",
+          "--release",
+          "--locked",
+          "--offline",
+          "-p",
+          "galaxy-ism",
+          "--lib",
+          "--no-run",
+          "--message-format=json"
+        ],
+        "status": 0,
+        "stderr": "cf5d5f995233432b122eae5cfb23f52278db4c1899a6883f7e991b9b6d1f1a34",
+        "stdout": "fb37bfeb15f25eda4b9e6930417e6420c6ba5e693e863278521bd39a52a21b64"
+      },
+      {
+        "argv": [
+          "/tmp/gas-cooling-vg9xsyv7/source/target/release/build/galaxy-ism/03ddedfd2599a4db/out/galaxy_ism-03ddedfd2599a4db",
+          "cooling_table::",
+          "--list",
+          "--format",
+          "terse"
+        ],
+        "status": 0,
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout": "a9701b20575b0beee3ce1c9b71948b38965c2c38abb2ceafd89214a48dfea0c4"
+      }
+    ],
+    "cpu.max": "max 100000",
+    "crates": 85,
+    "executable": "687fd0a4de88a3dcd6acb8a82b5d569ad9657c98186fbd5af14f1ad98724fdbe",
+    "files": {
+      "crates/galaxy-ism/src/cooling_table.rs": "e8e86c7369d16a5e45b8229e245ceee210fed5f0cda28b323dcb16fc0392c142",
+      "crates/galaxy-ism/src/cooling_table/generate.rs": "d00e183fdbe8826ab67acc65ec97771a9ceeef12af1604a5c849ae92960cc883",
+      "crates/galaxy-ism/src/cooling_table/tests.rs": "1f9a200a377590e11fb03ceb36cb94734161c9d10966e82710a13d22e6afa3e1",
+      "crates/galaxy-ism/src/cooling_table/tests/zones.rs": "7201cbe37589be21cac5d580d4046c5b5c5d8371fdda0a29c02326ef4b624a74",
+      "crates/galaxy-ism/src/lib.rs": "2f652080888c72416cae00005eb261ab57bafde684d3d05a76ed0a697ac33c52"
+    },
+    "memory.max": "17179869184",
+    "nproc": 16,
+    "plan": "769399fe750004146ae83d11755dd40cd9bb05cc36fc374dcdb4987197667d9b",
+    "profile": {
+      "CARGO_PROFILE_RELEASE_CODEGEN_UNITS": "16",
+      "CARGO_PROFILE_RELEASE_LTO": "off"
+    },
+    "revision": "fe1b08d10f15c6d996e35f8795d3708ad4fac0f2",
+    "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)\nbinary: rustc\ncommit-hash: 4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25\ncommit-date: 2026-12-22\nhost: x86_64-unknown-linux-gnu\nrelease: 1.101.0\nLLVM version: 23.1.8\n",
+    "status": "finished",
+    "tests": [
+      "cooling_table::tests::ambiguous_interpolated_energy",
+      "cooling_table::tests::direct_primordial_with_synthetic_uv",
+      "cooling_table::tests::energy_varies_across_columns",
+      "cooling_table::tests::exact_knots",
+      "cooling_table::tests::independent_interior_and_face_values",
+      "cooling_table::tests::invalid_axes",
+      "cooling_table::tests::invalid_samples",
+      "cooling_table::tests::microwave_changes_sign_once",
+      "cooling_table::tests::no_extrapolation",
+      "cooling_table::tests::provenance_and_uv_are_bound",
+      "cooling_table::tests::sign_and_stable_root",
+      "cooling_table::tests::zones::hot_enriched",
+      "cooling_table::tests::zones::hot_knots_and_feedback_bounds",
+      "cooling_table::tests::zones::hot_zero_metal",
+      "cooling_table::tests::zones::zone_enriched_16",
+      "cooling_table::tests::zones::zone_enriched_32",
+      "cooling_table::tests::zones::zone_enriched_8",
+      "cooling_table::tests::zones::zone_hot_enriched",
+      "cooling_table::tests::zones::zone_hot_zero",
+      "cooling_table::tests::zones::zone_zero_16",
+      "cooling_table::tests::zones::zone_zero_32",
+      "cooling_table::tests::zones::zone_zero_8"
+    ],
+    "threads": 4,
+    "toolchain": {
+      "cargo": {
+        "sha256": "3e345d27736d3fd84da125f6d9023c493bceaa3a8a6d5007cb3988a28fbca20e",
+        "url": "https://static.rust-lang.org/dist/2026-12-24/cargo-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+      },
+      "clippy-preview": {
+        "sha256": "f5c4516c2e69d95a10ee2103d723470654b9b8ab17c499827736df52299ea40f",
+        "url": "https://static.rust-lang.org/dist/2026-12-24/clippy-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+      },
+      "rust-std": {
+        "sha256": "6114df92459b012144a6cdefd7779549344a115cb145d55541a51cba7719b3b4",
+        "url": "https://static.rust-lang.org/dist/2026-12-24/rust-std-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+      },
+      "rustc": {
+        "sha256": "e4b015cbd2cc8abd44ab79e97f813e9f6053069ef1cb3093829d2f25e1a6baed",
+        "url": "https://static.rust-lang.org/dist/2026-12-24/rustc-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+      },
+      "rustfmt-preview": {
+        "sha256": "e7e9e6336f64abfb6931ebf86fe53f0f5a335d9f839b7e0f8e0a50ad2ea98e05",
+        "url": "https://static.rust-lang.org/dist/2026-12-24/rustfmt-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+      }
+    }
+  },
+  "end": "2026-12-30T16:18:53",
+  "start": "2026-12-30T16:18:23",
+  "tests": [
+    {
+      "command": "set -eu\ncat unit.part* > unit\necho '687fd0a4de88a3dcd6acb8a82b5d569ad9657c98186fbd5af14f1ad98724fdbe  unit' | sha256sum -c -\nexport RUST_TEST_THREADS=1 RAYON_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1\nsha256sum unit execute.sh > receipt\nnproc >> receipt\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max >> receipt\nchmod +x unit\nrc=0\ntimeout 200 ./unit --exact cooling_table::tests::ambiguous_interpolated_energy --nocapture > progress 2>&1 || rc=$?\necho status $rc >>receipt\nsha256sum progress >>receipt\ntail -8 progress\nexit $rc\n",
+      "digest": "4fde3ea23ec21c52e7d95b9ae27f21a70de457c873c5290754325dbf88156911",
+      "end": "2026-12-30T16:19:40",
+      "progress": "\nrunning 1 test\ntest cooling_table::tests::ambiguous_interpolated_energy ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 32 filtered out; finished in 0.00s\n\n",
+      "receipt": "687fd0a4de88a3dcd6acb8a82b5d569ad9657c98186fbd5af14f1ad98724fdbe  unit\na9fb1b0dd7a8db21a6678cb6829d69373bf00eff8484bd6cd97c4b196a0151e7  execute.sh\n1\nmax 100000\n2147483648\nstatus 0\n59b83b6a7cd6b0936c5761bd3db0bf5d14ac4e4ea278f9b4eb4f08685edc6141  progress\n",
+      "start": "2026-12-30T16:19:31",
+      "status": "finished",
+      "test": "cooling_table::tests::ambiguous_interpolated_energy",
+      "workflow": "om26-ct547-769399fe75-ambiguous-interpolated-energy.1"
+    },
+    {
+      "command": "set -eu\ncat unit.part* > unit\necho '687fd0a4de88a3dcd6acb8a82b5d569ad9657c98186fbd5af14f1ad98724fdbe  unit' | sha256sum -c -\nexport RUST_TEST_THREADS=1 RAYON_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1\nsha256sum unit execute.sh > receipt\nnproc >> receipt\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max >> receipt\nchmod +x unit\nrc=0\ntimeout 200 ./unit --exact cooling_table::tests::direct_primordial_with_synthetic_uv --nocapture > progress 2>&1 || rc=$?\necho status $rc >>receipt\nsha256sum progress >>receipt\ntail -8 progress\nexit $rc\n",
+      "digest": "4fde3ea23ec21c52e7d95b9ae27f21a70de457c873c5290754325dbf88156911",
+      "end": "2026-12-30T16:19:59",
+      "progress": "\nrunning 1 test\ntest cooling_table::tests::direct_primordial_with_synthetic_uv ... TABLE 7d540c98e1b432e3947c066a6946274a69a935ad2abfe0daf2b2eceefd94d2d2\nSYNTHETIC_UV cooling 1.5645713744527612e-4\nSYNTHETIC_UV heating 1.5489769790066887e-4\nSYNTHETIC_UV energy 4.112189710969716e-8\nSYNTHETIC_UV electrons 3.1584651705163225e-7\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 32 filtered out; finished in 0.00s\n\n",
+      "receipt": "687fd0a4de88a3dcd6acb8a82b5d569ad9657c98186fbd5af14f1ad98724fdbe  unit\n5ab9ee3d7d6ba1e4372060a89bf3b515b26413516d241dc46f1ff45f0e056151  execute.sh\n1\nmax 100000\n2147483648\nstatus 0\n471afe7f2471767fa6b8fbffa332b187042cfa8504d544d7855b7ce050a3a337  progress\n",
+      "start": "2026-12-30T16:19:50",
+      "status": "finished",
+      "test": "cooling_table::tests::direct_primordial_with_synthetic_uv",
+      "workflow": "om26-ct547-769399fe75-direct-primordial-with-synthetic-uv.1"
+    },
+    {
+      "command": "set -eu\ncat unit.part* > unit\necho '687fd0a4de88a3dcd6acb8a82b5d569ad9657c98186fbd5af14f1ad98724fdbe  unit' | sha256sum -c -\nexport RUST_TEST_THREADS=1 RAYON_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1\nsha256sum unit execute.sh > receipt\nnproc >> receipt\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max >> receipt\nchmod +x unit\nrc=0\ntimeout 200 ./unit --exact cooling_table::tests::energy_varies_across_columns --nocapture > progress 2>&1 || rc=$?\necho status $rc >>receipt\nsha256sum progress >>receipt\ntail -8 progress\nexit $rc\n",
+      "digest": "4fde3ea23ec21c52e7d95b9ae27f21a70de457c873c5290754325dbf88156911",
+      "end": "2026-12-30T16:19:41",
+      "progress": "\nrunning 1 test\ntest cooling_table::tests::energy_varies_across_columns ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 32 filtered out; finished in 0.00s\n\n",
+      "receipt": "687fd0a4de88a3dcd6acb8a82b5d569ad9657c98186fbd5af14f1ad98724fdbe  unit\n477ba3e723151edbde4a3a8f21eee153fe1a88d70d44b415fdc893eb21a54976  execute.sh\n1\nmax 100000\n2147483648\nstatus 0\n3c378077be831b74214f9478092a1babdd88a563c6e7650e743dee5f1dd0f202  progress\n",
+      "start": "2026-12-30T16:19:35",
+      "status": "finished",
+      "test": "cooling_table::tests::energy_varies_across_columns",
+      "workflow": "om26-ct547-769399fe75-energy-varies-across-columns.1"
+    },
+    {
+      "command": "set -eu\ncat unit.part* > unit\necho '687fd0a4de88a3dcd6acb8a82b5d569ad9657c98186fbd5af14f1ad98724fdbe  unit' | sha256sum -c -\nexport RUST_TEST_THREADS=1 RAYON_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1\nsha256sum unit execute.sh > receipt\nnproc >> receipt\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max >> receipt\nchmod +x unit\nrc=0\ntimeout 200 ./unit --exact cooling_table::tests::exact_knots --nocapture > progress 2>&1 || rc=$?\necho status $rc >>receipt\nsha256sum progress >>receipt\ntail -8 progress\nexit $rc\n",
+      "digest": "4fde3ea23ec21c52e7d95b9ae27f21a70de457c873c5290754325dbf88156911",
+      "end": "2026-12-30T16:19:50",
+      "progress": "\nrunning 1 test\ntest cooling_table::tests::exact_knots ... TABLE e51da21fa75d0433496f698e0b3cad20a3b0cdda167839744eb9bcd25ac6ac26\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 32 filtered out; finished in 0.00s\n\n",
+      "receipt": "687fd0a4de88a3dcd6acb8a82b5d569ad9657c98186fbd5af14f1ad98724fdbe  unit\n09f68b1a76b961e8480d5363f2f0e112b5921ccb82996a60fe9a0bd0e5207f7e  execute.sh\n1\nmax 100000\n2147483648\nstatus 0\nf9a5d483f653cf17a9740d7c4d504bab9755d3f0bfbb6c83c6b6ba2bbc41382b  progress\n",
+      "start": "2026-12-30T16:19:44",
+      "status": "finished",
+      "test": "cooling_table::tests::exact_knots",
+      "workflow": "om26-ct547-769399fe75-exact-knots.1"
+    },
+    {
+      "command": "set -eu\ncat unit.part* > unit\necho '687fd0a4de88a3dcd6acb8a82b5d569ad9657c98186fbd5af14f1ad98724fdbe  unit' | sha256sum -c -\nexport RUST_TEST_THREADS=1 RAYON_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1\nsha256sum unit execute.sh > receipt\nnproc >> receipt\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max >> receipt\nchmod +x unit\nrc=0\ntimeout 200 ./unit --exact cooling_table::tests::independent_interior_and_face_values --nocapture > progress 2>&1 || rc=$?\necho status $rc >>receipt\nsha256sum progress >>receipt\ntail -8 progress\nexit $rc\n",
+      "digest": "4fde3ea23ec21c52e7d95b9ae27f21a70de457c873c5290754325dbf88156911",
+      "end": "2026-12-30T16:19:43",
+      "progress": "\nrunning 1 test\ntest cooling_table::tests::independent_interior_and_face_values ... OFF_GRID 2.220446049250313e-16\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 32 filtered out; finished in 0.00s\n\n",
+      "receipt": "687fd0a4de88a3dcd6acb8a82b5d569ad9657c98186fbd5af14f1ad98724fdbe  unit\n1b90b2dda7e87ee057d7c00943c1ffb1463cef5c85855d5efce542a9aacbf823  execute.sh\n1\nmax 100000\n2147483648\nstatus 0\ne00ed213cf815700d75864d9af92e1ea5f3a99ee32a8b582d32ce34a16d7e4d4  progress\n",
+      "start": "2026-12-30T16:19:37",
+      "status": "finished",
+      "test": "cooling_table::tests::independent_interior_and_face_values",
+      "workflow": "om26-ct547-769399fe75-independent-interior-and-face-values.1"
+    },
+    {
+      "command": "set -eu\ncat unit.part* > unit\necho '687fd0a4de88a3dcd6acb8a82b5d569ad9657c98186fbd5af14f1ad98724fdbe  unit' | sha256sum -c -\nexport RUST_TEST_THREADS=1 RAYON_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1\nsha256sum unit execute.sh > receipt\nnproc >> receipt\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max >> receipt\nchmod +x unit\nrc=0\ntimeout 200 ./unit --exact cooling_table::tests::invalid_axes --nocapture > progress 2>&1 || rc=$?\necho status $rc >>receipt\nsha256sum progress >>receipt\ntail -8 progress\nexit $rc\n",
+      "digest": "4fde3ea23ec21c52e7d95b9ae27f21a70de457c873c5290754325dbf88156911",
+      "end": "2026-12-30T16:19:54",
+      "progress": "\nrunning 1 test\ntest cooling_table::tests::invalid_axes ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 32 filtered out; finished in 0.00s\n\n",
+      "receipt": "687fd0a4de88a3dcd6acb8a82b5d569ad9657c98186fbd5af14f1ad98724fdbe  unit\n984a79066717c7153a7d92f8bbf487e40e0ea13bbfaad01790950a4a10e8ec58  execute.sh\n1\nmax 100000\n2147483648\nstatus 0\n7df590eed08b494472cd42abbb618103535947f4b18aad30dcbadd810fff4c43  progress\n",
+      "start": "2026-12-30T16:19:48",
+      "status": "finished",
+      "test": "cooling_table::tests::invalid_axes",
+      "workflow": "om26-ct547-769399fe75-invalid-axes.1"
+    },
+    {
+      "command": "set -eu\ncat unit.part* > unit\necho '687fd0a4de88a3dcd6acb8a82b5d569ad9657c98186fbd5af14f1ad98724fdbe  unit' | sha256sum -c -\nexport RUST_TEST_THREADS=1 RAYON_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1\nsha256sum unit execute.sh > receipt\nnproc >> receipt\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max >> receipt\nchmod +x unit\nrc=0\ntimeout 200 ./unit --exact cooling_table::tests::invalid_samples --nocapture > progress 2>&1 || rc=$?\necho status $rc >>receipt\nsha256sum progress >>receipt\ntail -8 progress\nexit $rc\n",
+      "digest": "4fde3ea23ec21c52e7d95b9ae27f21a70de457c873c5290754325dbf88156911",
+      "end": "2026-12-30T16:20:04",
+      "progress": "\nrunning 1 test\ntest cooling_table::tests::invalid_samples ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 32 filtered out; finished in 0.00s\n\n",
+      "receipt": "687fd0a4de88a3dcd6acb8a82b5d569ad9657c98186fbd5af14f1ad98724fdbe  unit\n40c28ca06c86f4174dbac0edbb8f9e2ec4d024a5faed5e35788a237c7b90b584  execute.sh\n1\nmax 100000\n2147483648\nstatus 0\n9aaeb0e74ce7fb6211e3e0d51003d4c0b79899d8ccd5c445fb8b726d3783002e  progress\n",
+      "start": "2026-12-30T16:19:58",
+      "status": "finished",
+      "test": "cooling_table::tests::invalid_samples",
+      "workflow": "om26-ct547-769399fe75-invalid-samples.1"
+    },
+    {
+      "command": "set -eu\ncat unit.part* > unit\necho '687fd0a4de88a3dcd6acb8a82b5d569ad9657c98186fbd5af14f1ad98724fdbe  unit' | sha256sum -c -\nexport RUST_TEST_THREADS=1 RAYON_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1\nsha256sum unit execute.sh > receipt\nnproc >> receipt\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max >> receipt\nchmod +x unit\nrc=0\ntimeout 200 ./unit --exact cooling_table::tests::microwave_changes_sign_once --nocapture > progress 2>&1 || rc=$?\necho status $rc >>receipt\nsha256sum progress >>receipt\ntail -8 progress\nexit $rc\n",
+      "digest": "4fde3ea23ec21c52e7d95b9ae27f21a70de457c873c5290754325dbf88156911",
+      "end": "2026-12-30T16:20:01",
+      "progress": "\nrunning 1 test\ntest cooling_table::tests::microwave_changes_sign_once ... CMB 2.72548e0 -2.4490732073822804e-36\nCMB 5.45096e0 0e0\nCMB 1.090192e1 4.898146414764561e-36\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 32 filtered out; finished in 0.00s\n\n",
+      "receipt": "687fd0a4de88a3dcd6acb8a82b5d569ad9657c98186fbd5af14f1ad98724fdbe  unit\n0ad6755df8fbd13a63ad08d9f5a8884de6c871171c1c86a3881cc320a8be96db  execute.sh\n1\nmax 100000\n2147483648\nstatus 0\n35d1fc69e8d8a19225d3becf84a5e044c014ec8aeb87025183e133581752896d  progress\n",
+      "start": "2026-12-30T16:19:52",
+      "status": "finished",
+      "test": "cooling_table::tests::microwave_changes_sign_once",
+      "workflow": "om26-ct547-769399fe75-microwave-changes-sign-once.1"
+    },
+    {
+      "command": "set -eu\ncat unit.part* > unit\necho '687fd0a4de88a3dcd6acb8a82b5d569ad9657c98186fbd5af14f1ad98724fdbe  unit' | sha256sum -c -\nexport RUST_TEST_THREADS=1 RAYON_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1\nsha256sum unit execute.sh > receipt\nnproc >> receipt\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max >> receipt\nchmod +x unit\nrc=0\ntimeout 200 ./unit --exact cooling_table::tests::no_extrapolation --nocapture > progress 2>&1 || rc=$?\necho status $rc >>receipt\nsha256sum progress >>receipt\ntail -8 progress\nexit $rc\n",
+      "digest": "4fde3ea23ec21c52e7d95b9ae27f21a70de457c873c5290754325dbf88156911",
+      "end": "2026-12-30T16:19:39",
+      "progress": "\nrunning 1 test\ntest cooling_table::tests::no_extrapolation ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 32 filtered out; finished in 0.00s\n\n",
+      "receipt": "687fd0a4de88a3dcd6acb8a82b5d569ad9657c98186fbd5af14f1ad98724fdbe  unit\n9b570414dfef9ed7efcb347117474f1a3283829209ab90319d27d17a018864aa  execute.sh\n1\nmax 100000\n2147483648\nstatus 0\n2808c6d67f994aa15a0e0d410f883222e69984798d941c0b5d4ec628ba3a323a  progress\n",
+      "start": "2026-12-30T16:19:33",
+      "status": "finished",
+      "test": "cooling_table::tests::no_extrapolation",
+      "workflow": "om26-ct547-769399fe75-no-extrapolation.1"
+    },
+    {
+      "command": "set -eu\ncat unit.part* > unit\necho '687fd0a4de88a3dcd6acb8a82b5d569ad9657c98186fbd5af14f1ad98724fdbe  unit' | sha256sum -c -\nexport RUST_TEST_THREADS=1 RAYON_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1\nsha256sum unit execute.sh > receipt\nnproc >> receipt\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max >> receipt\nchmod +x unit\nrc=0\ntimeout 200 ./unit --exact cooling_table::tests::provenance_and_uv_are_bound --nocapture > progress 2>&1 || rc=$?\necho status $rc >>receipt\nsha256sum progress >>receipt\ntail -8 progress\nexit $rc\n",
+      "digest": "4fde3ea23ec21c52e7d95b9ae27f21a70de457c873c5290754325dbf88156911",
+      "end": "2026-12-30T16:19:48",
+      "progress": "\nrunning 1 test\ntest cooling_table::tests::provenance_and_uv_are_bound ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 32 filtered out; finished in 0.00s\n\n",
+      "receipt": "687fd0a4de88a3dcd6acb8a82b5d569ad9657c98186fbd5af14f1ad98724fdbe  unit\n4bfc67c7257daac7a4073e319743caf70a05684dea6305823a720f500bd4249b  execute.sh\n1\nmax 100000\n2147483648\nstatus 0\n15b48fe5c10de554952fdcb1f0f9c78c1421c56e6a2ad81a986c09a0cbe15305  progress\n",
+      "start": "2026-12-30T16:19:41",
+      "status": "finished",
+      "test": "cooling_table::tests::provenance_and_uv_are_bound",
+      "workflow": "om26-ct547-769399fe75-provenance-and-uv-are-bound.1"
+    },
+    {
+      "command": "set -eu\ncat unit.part* > unit\necho '687fd0a4de88a3dcd6acb8a82b5d569ad9657c98186fbd5af14f1ad98724fdbe  unit' | sha256sum -c -\nexport RUST_TEST_THREADS=1 RAYON_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1\nsha256sum unit execute.sh > receipt\nnproc >> receipt\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max >> receipt\nchmod +x unit\nrc=0\ntimeout 200 ./unit --exact cooling_table::tests::sign_and_stable_root --nocapture > progress 2>&1 || rc=$?\necho status $rc >>receipt\nsha256sum progress >>receipt\ntail -8 progress\nexit $rc\n",
+      "digest": "4fde3ea23ec21c52e7d95b9ae27f21a70de457c873c5290754325dbf88156911",
+      "end": "2026-12-30T16:19:46",
+      "progress": "\nrunning 1 test\ntest cooling_table::tests::sign_and_stable_root ... ROOT 0 2.0000000000000004e4 2.220446049250313e-16 0e0\nROOT 0.5 1.416666666666667e4 2.220446049250313e-16 0e0\nROOT 1.31 1.0075757575757576e4 0e0 8.361967205661874e-17\nROOT 2 8.333333333333334e3 0e0 7.784991468471206e-17\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 32 filtered out; finished in 0.00s\n\n",
+      "receipt": "687fd0a4de88a3dcd6acb8a82b5d569ad9657c98186fbd5af14f1ad98724fdbe  unit\nbd0754a847c4ba79d11cf44ecdc065627f699677d38a711ab73d2916bb23ab40  execute.sh\n1\nmax 100000\n2147483648\nstatus 0\ncb9b604ce2e6b15d52a20140ca1bc5865b75126dfbeb80e013e9afa6da97dd55  progress\n",
+      "start": "2026-12-30T16:19:39",
+      "status": "finished",
+      "test": "cooling_table::tests::sign_and_stable_root",
+      "workflow": "om26-ct547-769399fe75-sign-and-stable-root.1"
+    },
+    {
+      "command": "set -eu\ncat unit.part* > unit\necho '687fd0a4de88a3dcd6acb8a82b5d569ad9657c98186fbd5af14f1ad98724fdbe  unit' | sha256sum -c -\nexport RUST_TEST_THREADS=1 RAYON_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1\nsha256sum unit execute.sh > receipt\nnproc >> receipt\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max >> receipt\nchmod +x unit\nrc=0\ntimeout 200 ./unit --exact cooling_table::tests::zones::hot_enriched --nocapture > progress 2>&1 || rc=$?\necho status $rc >>receipt\nsha256sum progress >>receipt\ntail -8 progress\nexit $rc\n",
+      "digest": "4fde3ea23ec21c52e7d95b9ae27f21a70de457c873c5290754325dbf88156911",
+      "end": "2026-12-30T16:20:04",
+      "progress": "\nrunning 1 test\ntest cooling_table::tests::zones::hot_enriched ... TABLE 13de68d20b4cf80a5c8ebfed416c0256c6a867347d678ac06d1f87538bd48904\nHOT 0.015 energy 9.378597303789973e11 9.378597303802733e11 1.3605783166781293e-12\nHOT 0.015 electrons 1.28064503043253e2 1.2806450304534033e2 1.6298962179916998e-11\nHOT 0.015 cooling 1.0536631405436285e-31 1.0535857579669639e-31 7.344687044175124e-5\nHOT 0.015 seconds 2.1807314415905595e18 2.1808916094931853e18 7.344147775556475e-5\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 32 filtered out; finished in 0.00s\n\n",
+      "receipt": "687fd0a4de88a3dcd6acb8a82b5d569ad9657c98186fbd5af14f1ad98724fdbe  unit\n1db236691714af0e3ee7b1bfc51dc86e749268ce92a0aa7298c99bf3b2b58dae  execute.sh\n1\nmax 100000\n2147483648\nstatus 0\n6cd17d7329a1f4c01162394fddada86cdf0e540d732e7a33b6d15cbe01138b00  progress\n",
+      "start": "2026-12-30T16:19:54",
+      "status": "finished",
+      "test": "cooling_table::tests::zones::hot_enriched",
+      "workflow": "om26-ct547-769399fe75-hot-enriched.1"
+    },
+    {
+      "command": "set -eu\ncat unit.part* > unit\necho '687fd0a4de88a3dcd6acb8a82b5d569ad9657c98186fbd5af14f1ad98724fdbe  unit' | sha256sum -c -\nexport RUST_TEST_THREADS=1 RAYON_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1\nsha256sum unit execute.sh > receipt\nnproc >> receipt\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max >> receipt\nchmod +x unit\nrc=0\ntimeout 200 ./unit --exact cooling_table::tests::zones::hot_knots_and_feedback_bounds --nocapture > progress 2>&1 || rc=$?\necho status $rc >>receipt\nsha256sum progress >>receipt\ntail -8 progress\nexit $rc\n",
+      "digest": "4fde3ea23ec21c52e7d95b9ae27f21a70de457c873c5290754325dbf88156911",
+      "end": "2026-12-30T16:19:55",
+      "progress": "\nrunning 1 test\ntest cooling_table::tests::zones::hot_knots_and_feedback_bounds ... TABLE 13de68d20b4cf80a5c8ebfed416c0256c6a867347d678ac06d1f87538bd48904\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 32 filtered out; finished in 0.00s\n\n",
+      "receipt": "687fd0a4de88a3dcd6acb8a82b5d569ad9657c98186fbd5af14f1ad98724fdbe  unit\nd7758c1fdd581deff2a2bcdebcc427a86abdeb4a78b8274cef11f462cd0eecd4  execute.sh\n1\nmax 100000\n2147483648\nstatus 0\n234974a90e3e6a6b4efd349a834c4038416cde3f02889fa762ccff366d3cdc2b  progress\n",
+      "start": "2026-12-30T16:19:46",
+      "status": "finished",
+      "test": "cooling_table::tests::zones::hot_knots_and_feedback_bounds",
+      "workflow": "om26-ct547-769399fe75-hot-knots-and-feedback-bounds.1"
+    },
+    {
+      "command": "set -eu\ncat unit.part* > unit\necho '687fd0a4de88a3dcd6acb8a82b5d569ad9657c98186fbd5af14f1ad98724fdbe  unit' | sha256sum -c -\nexport RUST_TEST_THREADS=1 RAYON_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1\nsha256sum unit execute.sh > receipt\nnproc >> receipt\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max >> receipt\nchmod +x unit\nrc=0\ntimeout 200 ./unit --exact cooling_table::tests::zones::hot_zero_metal --nocapture > progress 2>&1 || rc=$?\necho status $rc >>receipt\nsha256sum progress >>receipt\ntail -8 progress\nexit $rc\n",
+      "digest": "4fde3ea23ec21c52e7d95b9ae27f21a70de457c873c5290754325dbf88156911",
+      "end": "2026-12-30T16:20:03",
+      "progress": "\nrunning 1 test\ntest cooling_table::tests::zones::hot_zero_metal ... TABLE 13de68d20b4cf80a5c8ebfed416c0256c6a867347d678ac06d1f87538bd48904\nHOT 0 energy 9.4719236094342e11 9.471923609447156e11 1.3677947663381929e-12\nHOT 0 electrons 1.288994197170381e2 1.2889941971915724e2 1.6440071526346856e-11\nHOT 0 cooling 1.05433582475877e-31 1.0542556472278762e-31 7.605131744337079e-5\nHOT 0 seconds 2.201026684113985e18 2.2011940750960507e18 7.604553544804382e-5\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 32 filtered out; finished in 0.00s\n\n",
+      "receipt": "687fd0a4de88a3dcd6acb8a82b5d569ad9657c98186fbd5af14f1ad98724fdbe  unit\n5bb753d6d9f1132152b0b8d9388c456a87ca020188375533402e41ad2b337d8e  execute.sh\n1\nmax 100000\n2147483648\nstatus 0\ndbd61723dae85660a8a80c0fb80a24b4613a952ce3c3f367a69487d41d143d9b  progress\n",
+      "start": "2026-12-30T16:19:56",
+      "status": "finished",
+      "test": "cooling_table::tests::zones::hot_zero_metal",
+      "workflow": "om26-ct547-769399fe75-hot-zero-metal.1"
+    },
+    {
+      "command": "set -eu\ncat unit.part* > unit\necho '687fd0a4de88a3dcd6acb8a82b5d569ad9657c98186fbd5af14f1ad98724fdbe  unit' | sha256sum -c -\nexport RUST_TEST_THREADS=1 RAYON_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1\nsha256sum unit execute.sh > receipt\nnproc >> receipt\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max >> receipt\nchmod +x unit\nrc=0\ntimeout 200 ./unit --exact cooling_table::tests::zones::zone_enriched_16 --nocapture > progress 2>&1 || rc=$?\necho status $rc >>receipt\nsha256sum progress >>receipt\ntail -8 progress\nexit $rc\n",
+      "digest": "4fde3ea23ec21c52e7d95b9ae27f21a70de457c873c5290754325dbf88156911",
+      "end": "2026-12-30T16:20:41",
+      "progress": "\nrunning 1 test\ntest cooling_table::tests::zones::zone_enriched_16 ... TABLE e51da21fa75d0433496f698e0b3cad20a3b0cdda167839744eb9bcd25ac6ac26\nPATH 0.5 16 3.432461488452133e8 3.428568689601129e8 1.1354005719093063e-3 0e0\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 32 filtered out; finished in 0.00s\n\n",
+      "receipt": "687fd0a4de88a3dcd6acb8a82b5d569ad9657c98186fbd5af14f1ad98724fdbe  unit\n119addaa7d2049ab633f31e725097a628faf0d6212d85c6f27e2ebfd36009fe0  execute.sh\n1\nmax 100000\n2147483648\nstatus 0\ncaaf8c31f466e6ea10477bda0520541abaf832754e6f8a5dd7d3431066e49de4  progress\n",
+      "start": "2026-12-30T16:20:35",
+      "status": "finished",
+      "test": "cooling_table::tests::zones::zone_enriched_16",
+      "workflow": "om26-ct547-769399fe75-zone-enriched-16.1"
+    },
+    {
+      "command": "set -eu\ncat unit.part* > unit\necho '687fd0a4de88a3dcd6acb8a82b5d569ad9657c98186fbd5af14f1ad98724fdbe  unit' | sha256sum -c -\nexport RUST_TEST_THREADS=1 RAYON_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1\nsha256sum unit execute.sh > receipt\nnproc >> receipt\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max >> receipt\nchmod +x unit\nrc=0\ntimeout 200 ./unit --exact cooling_table::tests::zones::zone_enriched_32 --nocapture > progress 2>&1 || rc=$?\necho status $rc >>receipt\nsha256sum progress >>receipt\ntail -8 progress\nexit $rc\n",
+      "digest": "4fde3ea23ec21c52e7d95b9ae27f21a70de457c873c5290754325dbf88156911",
+      "end": "2026-12-30T16:20:37",
+      "progress": "\nrunning 1 test\ntest cooling_table::tests::zones::zone_enriched_32 ... TABLE e51da21fa75d0433496f698e0b3cad20a3b0cdda167839744eb9bcd25ac6ac26\nPATH 0.5 32 3.430524213942437e8 3.428568689601129e8 5.703617218575374e-4 2.220446049250313e-16\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 32 filtered out; finished in 0.00s\n\n",
+      "receipt": "687fd0a4de88a3dcd6acb8a82b5d569ad9657c98186fbd5af14f1ad98724fdbe  unit\n8dc14c6809774e0a02afe103c2017693446f2aa53704c231f9d07ba0b6849c5d  execute.sh\n1\nmax 100000\n2147483648\nstatus 0\ne82e11e2d0b8a0b031803a13e717abaa5d3f8605cab6a9421c3d6a65506e45bf  progress\n",
+      "start": "2026-12-30T16:20:31",
+      "status": "finished",
+      "test": "cooling_table::tests::zones::zone_enriched_32",
+      "workflow": "om26-ct547-769399fe75-zone-enriched-32.1"
+    },
+    {
+      "command": "set -eu\ncat unit.part* > unit\necho '687fd0a4de88a3dcd6acb8a82b5d569ad9657c98186fbd5af14f1ad98724fdbe  unit' | sha256sum -c -\nexport RUST_TEST_THREADS=1 RAYON_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1\nsha256sum unit execute.sh > receipt\nnproc >> receipt\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max >> receipt\nchmod +x unit\nrc=0\ntimeout 200 ./unit --exact cooling_table::tests::zones::zone_enriched_8 --nocapture > progress 2>&1 || rc=$?\necho status $rc >>receipt\nsha256sum progress >>receipt\ntail -8 progress\nexit $rc\n",
+      "digest": "4fde3ea23ec21c52e7d95b9ae27f21a70de457c873c5290754325dbf88156911",
+      "end": "2026-12-30T16:21:00",
+      "progress": "\nrunning 1 test\ntest cooling_table::tests::zones::zone_enriched_8 ... TABLE e51da21fa75d0433496f698e0b3cad20a3b0cdda167839744eb9bcd25ac6ac26\nPATH 0.5 8 3.4362824465911657e8 3.428568689601129e8 2.2498475860881495e-3 2.220446049250313e-16\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 32 filtered out; finished in 0.00s\n\n",
+      "receipt": "687fd0a4de88a3dcd6acb8a82b5d569ad9657c98186fbd5af14f1ad98724fdbe  unit\n5f40a512e6de4ebe641199610976591f85127c37f07368f83089b357fe3591d6  execute.sh\n1\nmax 100000\n2147483648\nstatus 0\ne43c4b17812c7fb107f60dcbf044cc373e002cd5a50d3a441a2db7b1a47226ee  progress\n",
+      "start": "2026-12-30T16:20:54",
+      "status": "finished",
+      "test": "cooling_table::tests::zones::zone_enriched_8",
+      "workflow": "om26-ct547-769399fe75-zone-enriched-8.1"
+    },
+    {
+      "command": "set -eu\ncat unit.part* > unit\necho '687fd0a4de88a3dcd6acb8a82b5d569ad9657c98186fbd5af14f1ad98724fdbe  unit' | sha256sum -c -\nexport RUST_TEST_THREADS=1 RAYON_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1\nsha256sum unit execute.sh > receipt\nnproc >> receipt\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max >> receipt\nchmod +x unit\nrc=0\ntimeout 200 ./unit --exact cooling_table::tests::zones::zone_hot_enriched --nocapture > progress 2>&1 || rc=$?\necho status $rc >>receipt\nsha256sum progress >>receipt\ntail -8 progress\nexit $rc\n",
+      "digest": "4fde3ea23ec21c52e7d95b9ae27f21a70de457c873c5290754325dbf88156911",
+      "end": "2026-12-30T16:20:50",
+      "progress": "\nrunning 1 test\ntest cooling_table::tests::zones::zone_hot_enriched ... TABLE 13de68d20b4cf80a5c8ebfed416c0256c6a867347d678ac06d1f87538bd48904\nHOT_PATH 0.015 4.3617832189863704e16 9.378597303802733e11 9.192853053407727e11 2.220446049250313e-16\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 32 filtered out; finished in 0.00s\n\n",
+      "receipt": "687fd0a4de88a3dcd6acb8a82b5d569ad9657c98186fbd5af14f1ad98724fdbe  unit\n5905b5d5ebc61aaf25275585bad51b64e7f464b7ca40228dc61638eec1554325  execute.sh\n1\nmax 100000\n2147483648\nstatus 0\nd8f279ea506966e1fdfb4dbde7b3408170ce09c874d7f8d6d4c76a874f686a16  progress\n",
+      "start": "2026-12-30T16:20:43",
+      "status": "finished",
+      "test": "cooling_table::tests::zones::zone_hot_enriched",
+      "workflow": "om26-ct547-769399fe75-zone-hot-enriched.1"
+    },
+    {
+      "command": "set -eu\ncat unit.part* > unit\necho '687fd0a4de88a3dcd6acb8a82b5d569ad9657c98186fbd5af14f1ad98724fdbe  unit' | sha256sum -c -\nexport RUST_TEST_THREADS=1 RAYON_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1\nsha256sum unit execute.sh > receipt\nnproc >> receipt\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max >> receipt\nchmod +x unit\nrc=0\ntimeout 200 ./unit --exact cooling_table::tests::zones::zone_hot_zero --nocapture > progress 2>&1 || rc=$?\necho status $rc >>receipt\nsha256sum progress >>receipt\ntail -8 progress\nexit $rc\n",
+      "digest": "4fde3ea23ec21c52e7d95b9ae27f21a70de457c873c5290754325dbf88156911",
+      "end": "2026-12-30T16:20:39",
+      "progress": "\nrunning 1 test\ntest cooling_table::tests::zones::zone_hot_zero ... TABLE 13de68d20b4cf80a5c8ebfed416c0256c6a867347d678ac06d1f87538bd48904\nDIRECT 1.5957171878300258e-6 2.220446049250313e-16\nHOT_PATH 0 4.4023881501921016e16 9.471923609447156e11 9.284335480775122e11 1.1102230246251565e-16\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 32 filtered out; finished in 0.00s\n\n",
+      "receipt": "687fd0a4de88a3dcd6acb8a82b5d569ad9657c98186fbd5af14f1ad98724fdbe  unit\na6d7a29b064e002b3e7970f5cd555c38bd06b261e547b46865744f62151acf9e  execute.sh\n1\nmax 100000\n2147483648\nstatus 0\n3be4d56a1459b6c432d95682f04c5f8326edaaa10b491d73c0624bb6e7b973e4  progress\n",
+      "start": "2026-12-30T16:20:33",
+      "status": "finished",
+      "test": "cooling_table::tests::zones::zone_hot_zero",
+      "workflow": "om26-ct547-769399fe75-zone-hot-zero.1"
+    },
+    {
+      "command": "set -eu\ncat unit.part* > unit\necho '687fd0a4de88a3dcd6acb8a82b5d569ad9657c98186fbd5af14f1ad98724fdbe  unit' | sha256sum -c -\nexport RUST_TEST_THREADS=1 RAYON_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1\nsha256sum unit execute.sh > receipt\nnproc >> receipt\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max >> receipt\nchmod +x unit\nrc=0\ntimeout 200 ./unit --exact cooling_table::tests::zones::zone_zero_16 --nocapture > progress 2>&1 || rc=$?\necho status $rc >>receipt\nsha256sum progress >>receipt\ntail -8 progress\nexit $rc\n",
+      "digest": "4fde3ea23ec21c52e7d95b9ae27f21a70de457c873c5290754325dbf88156911",
+      "end": "2026-12-30T16:20:47",
+      "progress": "\nrunning 1 test\ntest cooling_table::tests::zones::zone_zero_16 ... TABLE e51da21fa75d0433496f698e0b3cad20a3b0cdda167839744eb9bcd25ac6ac26\nPATH 0 16 3.560615345898425e8 3.55760156614281e8 8.471380787260507e-4 2.220446049250313e-16\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 32 filtered out; finished in 0.00s\n\n",
+      "receipt": "687fd0a4de88a3dcd6acb8a82b5d569ad9657c98186fbd5af14f1ad98724fdbe  unit\n65057f8b265d9e1a6c84297456cc5413815a877ae0a5a40b84d3c9daa84c7663  execute.sh\n1\nmax 100000\n2147483648\nstatus 0\n230ec0f9d1c0a19116a4cf9c8a149f9aba8cd8e3c484e0cb7cfc785eab255fa2  progress\n",
+      "start": "2026-12-30T16:20:41",
+      "status": "finished",
+      "test": "cooling_table::tests::zones::zone_zero_16",
+      "workflow": "om26-ct547-769399fe75-zone-zero-16.1"
+    },
+    {
+      "command": "set -eu\ncat unit.part* > unit\necho '687fd0a4de88a3dcd6acb8a82b5d569ad9657c98186fbd5af14f1ad98724fdbe  unit' | sha256sum -c -\nexport RUST_TEST_THREADS=1 RAYON_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1\nsha256sum unit execute.sh > receipt\nnproc >> receipt\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max >> receipt\nchmod +x unit\nrc=0\ntimeout 200 ./unit --exact cooling_table::tests::zones::zone_zero_32 --nocapture > progress 2>&1 || rc=$?\necho status $rc >>receipt\nsha256sum progress >>receipt\ntail -8 progress\nexit $rc\n",
+      "digest": "4fde3ea23ec21c52e7d95b9ae27f21a70de457c873c5290754325dbf88156911",
+      "end": "2026-12-30T16:20:44",
+      "progress": "\nrunning 1 test\ntest cooling_table::tests::zones::zone_zero_32 ... TABLE e51da21fa75d0433496f698e0b3cad20a3b0cdda167839744eb9bcd25ac6ac26\nPATH 0 32 3.559115520471564e8 3.55760156614281e8 4.2555477351990945e-4 2.220446049250313e-16\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 32 filtered out; finished in 0.00s\n\n",
+      "receipt": "687fd0a4de88a3dcd6acb8a82b5d569ad9657c98186fbd5af14f1ad98724fdbe  unit\nf2069b85b0a7b7776a4cf20bf62b0d47bb5e83a003d85f2a724d45a2e3c4ea96  execute.sh\n1\nmax 100000\n2147483648\nstatus 0\nc69df91b8b3a51abbd914c85b0d6dbaccaf07875d443f0b2b0880b730c6e9dfe  progress\n",
+      "start": "2026-12-30T16:20:37",
+      "status": "finished",
+      "test": "cooling_table::tests::zones::zone_zero_32",
+      "workflow": "om26-ct547-769399fe75-zone-zero-32.1"
+    },
+    {
+      "command": "set -eu\ncat unit.part* > unit\necho '687fd0a4de88a3dcd6acb8a82b5d569ad9657c98186fbd5af14f1ad98724fdbe  unit' | sha256sum -c -\nexport RUST_TEST_THREADS=1 RAYON_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1\nsha256sum unit execute.sh > receipt\nnproc >> receipt\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max >> receipt\nchmod +x unit\nrc=0\ntimeout 200 ./unit --exact cooling_table::tests::zones::zone_zero_8 --nocapture > progress 2>&1 || rc=$?\necho status $rc >>receipt\nsha256sum progress >>receipt\ntail -8 progress\nexit $rc\n",
+      "digest": "4fde3ea23ec21c52e7d95b9ae27f21a70de457c873c5290754325dbf88156911",
+      "end": "2026-12-30T16:20:48",
+      "progress": "\nrunning 1 test\ntest cooling_table::tests::zones::zone_zero_8 ... TABLE e51da21fa75d0433496f698e0b3cad20a3b0cdda167839744eb9bcd25ac6ac26\nPATH 0 8 3.563573507038322e8 3.55760156614281e8 1.6786424180679216e-3 2.220446049250313e-16\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 32 filtered out; finished in 0.00s\n\n",
+      "receipt": "687fd0a4de88a3dcd6acb8a82b5d569ad9657c98186fbd5af14f1ad98724fdbe  unit\n41588f87097cf0094aed5e64f19a4f010f019e8266071dc5bf13f1041a55215d  execute.sh\n1\nmax 100000\n2147483648\nstatus 0\nc6e3df3c1de3ec4d5fb1f67de5b04239a4c410b70190470aa5f0d52c804a4829  progress\n",
+      "start": "2026-12-30T16:20:39",
+      "status": "finished",
+      "test": "cooling_table::tests::zones::zone_zero_8",
+      "workflow": "om26-ct547-769399fe75-zone-zero-8.1"
+    }
+  ],
+  "workflow": "om26-ct547-769399fe75-build.1"
+}

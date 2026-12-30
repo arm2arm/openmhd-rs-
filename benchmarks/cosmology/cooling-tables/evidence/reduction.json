@@ -1,0 +1,11 @@
+{
+  "command": "set -eu\nexport OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1\necho '126191ef5ba93c54f7ffbc2e1dc170285841ab8ab992c40eb86fcc1436d89277  runs.json' | sha256sum -c -\necho 'a0600083c3cab7feb346fb1c60d3389c6c2c1c5db9e978b2a8f0253573cf0419  reduce.py' | sha256sum -c -\nsha256sum runs.json reduce.py execute.sh > receipt\nrc=0\npython3 -B reduce.py runs.json > results.json 2> error || rc=$?\necho status $rc >>receipt\nsha256sum results.json >>receipt\ncat receipt error\nexit $rc\n",
+  "cpu": 1,
+  "ended": "2026-12-30T16:21:27",
+  "image": "sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+  "memory": "2Gi",
+  "receipt": "126191ef5ba93c54f7ffbc2e1dc170285841ab8ab992c40eb86fcc1436d89277  runs.json\na0600083c3cab7feb346fb1c60d3389c6c2c1c5db9e978b2a8f0253573cf0419  reduce.py\n0d413630d00edb28309741cd41048497b188440b5f5ff4e51f80a9293a336c59  execute.sh\nstatus 0\ne739814ba9cdf77cb747bd56f98389c7c487e23667aeb3ad09867aff90d35659  results.json\n",
+  "started": "2026-12-30T16:21:21",
+  "status": "finished",
+  "workflow": "om26-ct547-769399fe75-reduce-a06000.1"
+}
