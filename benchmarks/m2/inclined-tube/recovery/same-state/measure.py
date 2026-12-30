@@ -40,8 +40,8 @@ def split(prior, target, projected, result, dt):
     return dict(zip(TERMS, values))
 
 
-def rule(tokens, old, dt, b2):
-    require(len(tokens) == 40 and tokens[0] in RULES and
+def rule(tokens, old, dt, b2, names=RULES):
+    require(len(tokens) == 40 and tokens[0] in names and
             all(re.fullmatch("[0-9a-f]{64}", s) for s in tokens[1:6]), "face record")
     hashes = dict(zip(("opening_flux", "predictor_flux", "target", "raw", "final"), tokens[1:6]))
     v = numbers(tokens[6:], 34)
@@ -92,7 +92,7 @@ def parse_case(job, n, step, b2, expected, anchor):
     return parse_interval(text, n, step, b2, expected, anchor)
 
 
-def parse_interval(text, n, step, b2, expected, anchor):
+def parse_interval(text, n, step, b2, expected, anchor, names=RULES):
     """Parse one native interval after the enclosing workflow has been authenticated."""
     require(anchor in ("drift", "local"), "predictor rule")
     state, = rows(text, "STATE ")
@@ -111,14 +111,14 @@ def parse_interval(text, n, step, b2, expected, anchor):
     gas = [numbers(s, 3) for s in rows(text, "GAS ")]
     require(len(gas) == 2 and all(min(x[:2]) > 0 and x[2] <= 1e-9 for x in gas), "gas stages")
     records = rows(text, "RULE ")
-    require(tuple(s[0] for s in records) == RULES, "treatment inventory")
-    parsed = {row[0]: rule(row, old, dt, b2) for row in records}
+    require(tuple(s[0] for s in records) == names, "treatment inventory")
+    parsed = {row[0]: rule(row, old, dt, b2, names) for row in records}
     hashes = [c["hashes"] for c in parsed.values()]
     require(len({h["raw"] for h in hashes}) == 1 and len({h["target"] for h in hashes}) == 3,
             "shared raw curl or repeated target")
     native_rows = rows(text, "NATIVE ")
-    require(len(native_rows) == len(RULES), "native inventory")
-    for tokens, key in zip(native_rows, RULES):
+    require(len(native_rows) == len(names), "native inventory")
+    for tokens, key in zip(native_rows, names):
         parsed[key]["native"] = native(tokens, key, parsed[anchor]["hashes"]["raw"], anchor)
     return dict(t=t, dt=dt, initial_b2=b2, field_digest=state[3], prior=old, gas=gas,
                 archive_error=discrepancy, rules=parsed)
