@@ -71,3 +71,23 @@ the same observer, four Rayon threads and CPUs and 16 GiB each.
 Use one CPU and 3 GiB for independent reader controls and comparison.
 Use one thread for the test harness and ancillary libraries. Limit
 each workflow to 600 s. Preserve failures and receipts.
+
+## First control stop and independent common curl
+
+At `390a3d360` the N = 8 Local identity workflow stopped at its
+assertion that the Drift raw curl equalled Local's on the common
+predictor. That identity was a mistaken implementation assumption.
+The modified magnetic traces propagate into the native raw rate.
+The other five Rust and four reader controls passed. No N = 16 or
+32 case was released. Preserve that failure and all earlier limits.
+
+For the retry use the existing Local raw curl R explicitly for all
+three solves. Apply the registered native two-pass frozen solver
+to T − R as in the earlier recovery check. Independently evaluate
+each rule's own native raw curl and final field from both stage
+rates and verify each against its Fourier prediction. Record both
+raw digests, the maximum difference between raw fields and between
+the two final fields. Keep native Local's original target, raw
+and final hashes and require agreement between both Local solves
+to 10⁻¹⁰ of scale. Use the common-raw solution for all comparisons.
+Repeat all controls with the updated executable and reader.
