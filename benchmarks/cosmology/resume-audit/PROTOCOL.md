@@ -47,3 +47,13 @@ and [thermal shared steps](../source-driver-mpi/README.md).
 A successful check covers restart append safety on a shared filesystem
 under one writer group. It does not certify every historical value,
 recover interrupted files or establish physical accuracy or scaling.
+
+## Diagnostic follow-up
+
+The first campaign at `ef006c8c5` passed 18 of 19 workflow checks.
+The changed-parent job exited 1 with unchanged files, but its MPI output
+stopped during the profiling report before the required diagnostic.
+Retain that failed receipt. Report an actual local cause before the ranks
+return to profiling, synchronize the failure path, then repeat all 19 cases
+on one new build with the same limits and fixtures. In particular, require
+the changed-parent case to report the birth mismatch on rank 1.

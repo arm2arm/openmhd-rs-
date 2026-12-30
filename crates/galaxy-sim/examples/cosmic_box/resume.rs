@@ -6,23 +6,32 @@ use galaxy_types::EntityId;
 use peers::{Peers, exchange_sized};
 use std::{
     fs::{self, File},
-    io::{BufRead, BufReader, Read},
+    io::{BufRead, BufReader, Read, Write},
     path::Path,
 };
 
 const BAD: &str = "invalid MPI source history";
 
 // Everyone leaves before the next exchange or before any file is opened for
-// append. Include a diagnostic on every rank, since any of them may abort MPI.
+// append. Report one detailed error before returning to the MPI profiler.
+// Otherwise another rank can abort while the diagnostic is still pending.
 fn agree<T>(local: Result<T>) -> Result<T> {
-    if peers::agree(local.is_ok()) {
-        local
-    } else {
-        Err(match local {
-            Err(e) => format!("{BAD}: {e}").into(),
-            Ok(_) => format!("{BAD} on another rank").into(),
-        })
+    let team = peers::current().ok_or(BAD)?;
+    let rank = team.rank();
+    let mut failed = [if local.is_err() { rank as f64 } else { -1. }];
+    team.most(&mut failed)?;
+    if failed[0] < 0. {
+        return local;
     }
+    let reporter = failed[0] as usize;
+    if rank == reporter
+        && let Err(error) = &local
+    {
+        let _ = writeln!(std::io::stderr().lock(), "{BAD} on rank {rank}: {error}");
+    }
+    // Wait for the reporting rank before any process starts to shut down.
+    team.sum(&mut [0])?;
+    Err(format!("{BAD} on rank {reporter}").into())
 }
 
 struct Rows(BufReader<File>);
