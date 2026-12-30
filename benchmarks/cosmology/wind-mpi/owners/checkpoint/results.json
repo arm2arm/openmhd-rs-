@@ -1,0 +1,135 @@
+{
+  "cases": {
+    "bigonce4": {
+      "checkpoint": "9a969ca89fc05fb33c5052fd21d45e7c08d00999a36bae4fbb2af56cd61e9210",
+      "domains": [
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "file": {
+        "batch_writes": 16,
+        "data_bytes": 13123584,
+        "header_bytes": 2048,
+        "max_request_bytes": 984064,
+        "pages": 512,
+        "previous_writes": 1024
+      },
+      "peak_rank_bytes": 129548288,
+      "previous_save": 1.288427763,
+      "ranks": 4,
+      "save_count": 3,
+      "seconds": {
+        "all": 20.183132979,
+        "checkpoint rows": 0.021006426,
+        "checkpoint sync": 0.140788716,
+        "save checkpoint": 0.265524638
+      }
+    },
+    "bigonce8": {
+      "checkpoint": "c01e35fd6ca127693781d667a4fc859b06259ea24babc7ef9df6083b4f3ebaa8",
+      "domains": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      ],
+      "file": {
+        "batch_writes": 24,
+        "data_bytes": 13123584,
+        "header_bytes": 2048,
+        "max_request_bytes": 918528,
+        "pages": 512,
+        "previous_writes": 1024
+      },
+      "peak_rank_bytes": 90185728,
+      "previous_save": 2.138122704,
+      "ranks": 8,
+      "save_count": 3,
+      "seconds": {
+        "all": 10.825906849,
+        "checkpoint rows": 0.231739232,
+        "checkpoint sync": 0.219074836,
+        "save checkpoint": 0.422345542
+      }
+    },
+    "resume8": {
+      "checkpoint": "5fe2aa8f246f90081963631e17ff094c32edb27ea62af07bf8d33fa44a79edf4",
+      "domains": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      ],
+      "file": {
+        "batch_writes": 24,
+        "data_bytes": 13123584,
+        "header_bytes": 2048,
+        "max_request_bytes": 918528,
+        "pages": 512,
+        "previous_writes": 1024
+      },
+      "peak_rank_bytes": 91205632,
+      "previous_save": 1.661109312,
+      "ranks": 8,
+      "save_count": 2,
+      "seconds": {
+        "all": 5.393509703,
+        "checkpoint read": 0.005386865,
+        "checkpoint rows": 0.159321258,
+        "checkpoint sync": 0.158444337,
+        "load checkpoint": 1.174442274,
+        "save checkpoint": 0.345100845
+      }
+    },
+    "smallonce8": {
+      "checkpoint": "40596b9b64717c3752e2fe4b5697db9ce36d2c6861965179e67827d022ca5671",
+      "domains": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      ],
+      "file": {
+        "batch_writes": 20,
+        "data_bytes": 1640448,
+        "header_bytes": 2048,
+        "max_request_bytes": 123008,
+        "pages": 64,
+        "previous_writes": 128
+      },
+      "peak_rank_bytes": 35053568,
+      "previous_save": 1.033911782,
+      "ranks": 8,
+      "save_count": 3,
+      "seconds": {
+        "all": 2.577483648,
+        "checkpoint rows": 0.185226077,
+        "checkpoint sync": 0.177375135,
+        "save checkpoint": 0.515439361
+      }
+    }
+  },
+  "controls": 8
+}

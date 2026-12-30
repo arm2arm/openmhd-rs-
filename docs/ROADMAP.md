@@ -1736,7 +1736,9 @@ zero-field subset of steps 1 and 2. Register each extension before running.
     The [rank placement records](../benchmarks/cosmology/wind-mpi/owners/domains/README.md)
     show one shared-memory group throughout. The driver took
     22.25 s on four ranks and 13.40 s on eight, while checkpoint
-    time grew from 1.29 s to 2.14 s. Multi-node scaling is open.
+    time grew from 1.29 s to 2.14 s. [Batching adjacent pages](../benchmarks/cosmology/wind-mpi/owners/checkpoint/README.md)
+    preserved all four physical histories and reduced the three saves
+    to 0.266 s and 0.422 s in one repeat. Multi-node scaling is open.
 - [ ] Demonstrate galaxy formation in a periodic volume with haloes resolved well enough to host the modelled galaxies. Measure cosmic star-formation-rate density, stellar mass versus halo mass, and baryon accounting across resolution. A subsequent zoom-in should reproduce its target halo in the parent dark-matter volume and quantify contamination by coarse particles.
   - The [rate reader](../benchmarks/cosmology/formation-history/README.md)
     separates processed gas, return, sampled births, seed mass and

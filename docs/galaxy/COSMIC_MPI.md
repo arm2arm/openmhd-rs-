@@ -284,10 +284,17 @@ multi-node timing result.
 
 The [placement study](../../benchmarks/cosmology/wind-mpi/owners/domains/README.md)
 recorded one shared-memory group on every run. The 32³ driver
-took 22.25 s on four ranks and 13.40 s on eight. Saving a checkpoint
-took 1.29 s and 2.14 s respectively. The four-to-eight restart
+took 22.25 s on four ranks and 13.40 s on eight. Three checkpoint
+saves took 1.29 s and 2.14 s respectively. The four-to-eight restart
 also reproduced its previous records. These individual measurements
 call for separate I/O timing on multiple nodes.
+
+The [batched checkpoint comparison](../../benchmarks/cosmology/wind-mpi/owners/checkpoint/README.md)
+repeated all four layouts with up to 32 adjacent pages per transfer.
+The same three saves took 0.266 s and 0.422 s. The physical outputs,
+checkpoint bytes and MPI traffic counters matched each earlier run,
+including the restart from four to eight ranks. Each job still ran
+in a single shared-memory group.
 
 ## Next milestones
 
