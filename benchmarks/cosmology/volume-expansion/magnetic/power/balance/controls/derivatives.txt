@@ -1,0 +1,6 @@
+test_derivatives (__main__.Balance.test_derivatives) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.009s
+
+OK
