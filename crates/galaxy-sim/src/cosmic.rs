@@ -29,6 +29,7 @@ use rayon::prelude::*;
 use std::num::NonZeroUsize;
 
 mod adapt;
+mod block_clock;
 mod order;
 pub(crate) use order::hilbert;
 mod stars;
@@ -705,13 +706,18 @@ impl Universe {
         Ok(s.longest.min(fall).min(flow))
     }
 
-    fn kick(&mut self, factor: f64) {
+    fn kick_gas(&mut self, factor: f64) {
         let own = self.gas.own();
-        let (cells, dark) = self.pull.split_at(own.len());
+        let cells = &self.pull[..own.len()];
         self.gas.cells[own]
             .par_iter_mut()
             .zip(cells)
             .for_each(|(cell, g)| cell.kick(scale(factor, *g)));
+    }
+
+    fn kick(&mut self, factor: f64) {
+        self.kick_gas(factor);
+        let dark = &self.pull[self.gas.own().len()..];
         self.dark
             .par_iter_mut()
             .zip(dark)
@@ -738,28 +744,50 @@ impl Universe {
         self.advance(end).map(|_| ())
     }
 
-    fn advance(&mut self, end: f64) -> Result<Option<Vec3>, CosmicError> {
+    fn next_epoch(&self, end: f64) -> Result<f64, CosmicError> {
         let longest = self.longest()?;
-        let next = if (end / self.a).ln() <= longest * (1.0 + 1e-9) {
+        Ok(if (end / self.a).ln() <= longest * (1.0 + 1e-9) {
             end
         } else {
             self.a * longest.exp()
-        };
+        })
+    }
+
+    fn advance(&mut self, end: f64) -> Result<Option<Vec3>, CosmicError> {
+        self.advance_to(self.next_epoch(end)?, end, None)
+    }
+
+    /// Optional dark state after its opening kick and drift, before the
+    /// common closing kick. Gas always sees the full synchronized field.
+    fn advance_to(
+        &mut self,
+        next: f64,
+        end: f64,
+        drifted: Option<Vec<Dark>>,
+    ) -> Result<Option<Vec3>, CosmicError> {
         let (first, drift, last) = self
             .background
             .step_factors(self.a, next)
             .map_err(|error| CosmicError::Gravity(error.to_string()))?;
         let adapting = self.adapts()?;
         self.gas.cool = self.accuracy.cool * self.a * self.a;
-        self.kick(first);
+        if drifted.is_some() {
+            self.kick_gas(first);
+        } else {
+            self.kick(first);
+        }
         noted("gas", || self.flow(drift, (first + last) / drift))?;
         if adapting {
             noted("adapt", || self.adapt((first + last) / drift))?;
         }
         let domain = self.gas.domain;
-        self.dark
-            .par_iter_mut()
-            .for_each(|p| p.position = domain.wrap(shift(p.position, drift, p.velocity)));
+        if let Some(dark) = drifted {
+            self.dark = dark;
+        } else {
+            self.dark
+                .par_iter_mut()
+                .for_each(|p| p.position = domain.wrap(shift(p.position, drift, p.velocity)));
+        }
         if let Some(sources) = &mut self.sources {
             for p in &mut sources.stars {
                 p.position = domain.wrap(shift(p.position, drift, p.velocity));
