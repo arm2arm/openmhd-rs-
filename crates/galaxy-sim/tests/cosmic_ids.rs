@@ -8,7 +8,6 @@ use driver::{dark_ids::DarkIds, dense_box, divide, load, save};
 use galaxy_sim::{
     cosmic::{Accuracy, Dark, GravityClock, Universe},
     gas::{Gas, Motion},
-    magnetic::carried::Carried,
 };
 use mhd_parallel::{
     partition::{KEY_BITS, hilbert_key},
@@ -273,6 +272,8 @@ fn clock_flags_do_not_request_labels() {
 
 #[test]
 fn invalid_label_count_preserves_carried_field() {
+    use galaxy_sim::magnetic::carried::Carried;
+
     let (gas, dark) = seed();
     let field = Carried::new(&gas, |x| x);
     let mut run = build(gas, dark);
