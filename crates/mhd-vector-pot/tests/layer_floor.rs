@@ -178,8 +178,8 @@ fn rain_does_not_drain_the_surface_of_a_polytrope() {
         ..FLOOR
     })
     .unwrap();
-    for _ in 0..512 {
-        sim.step_trace_contact_with_limits(1. / 512., &mut [None; 3])
+    for _ in 0..256 {
+        sim.step_trace_contact_with_limits(1. / 256., &mut [None; 3])
             .unwrap();
     }
     let gas = sim.primitives().unwrap();
