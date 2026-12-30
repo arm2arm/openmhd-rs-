@@ -128,3 +128,7 @@ and collisionless gravity. The [registered scope](PROTOCOL.md),
 [reproduction instructions](REPLAY.md) preserve the distinction
 between these replays and the original **23/24 halo counts and
 144/144 power comparisons**.
+
+The [fixed-PM midpoint experiment](../midpoint/RESULTS.md) isolates
+the clock change of a close neighbour of 246757, with two additional
+levels of local refinement and an unchanged production solver.
