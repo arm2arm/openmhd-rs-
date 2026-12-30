@@ -2,8 +2,8 @@
 
 use super::{
     ComovingParticle, CosmicError, Dark, DistributedTreePm, EntityId, LocalLayout, NonZeroUsize,
-    ParticleId, PeerLayout, Reductions, Universe, current, exchange_sized, failed, noted, peers,
-    range, shift,
+    ParticleId, PeerLayout, Reductions, Universe, Vec3, current, exchange_sized, failed, noted,
+    peers, range, shift,
 };
 use cosmology::BlockStepReport;
 
@@ -14,12 +14,14 @@ impl Universe {
     /// accuracy `eta` (fraction of the softening), up to `maximum_bin` ≤ 16.
     /// If this depth is insufficient, the box is unchanged.
     ///
-    /// For source-free gas and dark matter, either one process or an
-    /// explicitly [divided](Self::divided) box. Call on every rank with
+    /// For gas and dark matter with optional thermal G3, either one process
+    /// or an explicitly [divided](Self::divided) box. Gas, stars and stellar
+    /// transfers use the outer clock. Call on every rank with
     /// identical arguments. The global report covers only the additional
     /// dark solver, including one starting mesh evaluation for bin choice.
-    /// All clocks synchronize at return. As in [Self::step], errors during
-    /// the subsequent gas flow or final gravity solve require a restart.
+    /// All clocks synchronize at return. With G3 the complete step is
+    /// transactional. In a source-free box, errors in the subsequent gas
+    /// flow or final solve require a restart, as in [Self::step].
     pub fn step_dark_blocks(
         &mut self,
         end: f64,
@@ -27,18 +29,21 @@ impl Universe {
         maximum_bin: u8,
     ) -> Result<BlockStepReport, CosmicError> {
         let peers = current();
-        let supported = self.sources.is_none()
+        let thermal_only = self.sources().is_none_or(|s| {
+            s.config.wind.is_none() && s.wind_credits_j().is_none() && self.k08().is_none()
+        });
+        let supported = thermal_only
             && self.lightest == 0.
             && self.heaviest == 0.
             && self.gas.domain.shear == Default::default()
             && self.steps < u64::MAX
-            && self.pull.len() == self.gas.own().len() + self.dark.len()
+            && self.pull.len() == self.gas.own().len() + self.dark.len() + self.stars().len()
             && self.particles() > 0
             && self.divided.is_some() == self.gas.part().is_some()
             && (self.divided.is_some() || peers.as_ref().is_none_or(|p| p.size() == 1));
         if !peers::agree(supported) {
             return Err(CosmicError::Setup(
-                "dark blocks require a source-free gas and dark box without cell adaptation, divided for multiple ranks",
+                "dark blocks require gas and dark matter without winds, sinks or cell adaptation, divided for multiple ranks",
             ));
         }
         if !peers::alike(&[
@@ -47,6 +52,7 @@ impl Universe {
             eta,
             f64::from(maximum_bin),
             self.particles() as f64,
+            f64::from(u8::from(self.sources.is_some())),
             self.accuracy.mesh as f64,
             self.accuracy.softening,
             self.accuracy.opening,
@@ -65,6 +71,23 @@ impl Universe {
                 "invalid dark block interval, accuracy or depth",
             ));
         }
+        if self.sources.is_some() {
+            self.source_transaction(end, |trial, end| {
+                trial.advance_blocks(end, eta, maximum_bin)
+            })
+        } else {
+            self.advance_blocks(end, eta, maximum_bin)
+                .map(|(_, report)| report)
+        }
+    }
+
+    fn advance_blocks(
+        &mut self,
+        end: f64,
+        eta: f64,
+        maximum_bin: u8,
+    ) -> Result<(Option<Vec3>, BlockStepReport), CosmicError> {
+        let peers = current();
         let next = self.next_epoch(end)?;
         let (first, _, _) = self
             .background
@@ -79,8 +102,8 @@ impl Universe {
             }
         })
         .map_err(CosmicError::Gravity)?;
-        self.advance_to(next, end, Some(dark))?;
-        Ok(report)
+        let site = self.advance_to(next, end, Some(dark))?;
+        Ok((site, report))
     }
 
     fn dark_drift<L: Reductions>(
@@ -119,13 +142,21 @@ impl Universe {
                 .err()
                 .unwrap_or_else(|| "invalid dark block inputs".into()));
         }
+        // Gas converted at earlier boundaries still belongs in the
+        // non-dark share of the background density.
+        let [other_mass] = self.sum([0.], |[start]| {
+            let gas = self.gas.cells[self.gas.own()]
+                .iter()
+                .fold(start, |m, q| m + q.mass);
+            [self.stars().iter().fold(gas, |m, p| m + p.mass)]
+        });
         let (mut rows, report) = DistributedTreePm::drift_component(
             layout,
             self.background,
             self.split()?,
             self.a..next,
             particles?,
-            self.cell_masses()[2],
+            other_mass,
             eta,
             maximum_bin,
         )?;

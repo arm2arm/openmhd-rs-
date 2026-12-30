@@ -1,6 +1,7 @@
 //! Small controls for the additional short-range dark clock.
 
 use cosmology::FlatLambdaCdm;
+use galaxy_ism::wind::Wind;
 use galaxy_sim::{
     cosmic::{Accuracy, CosmicError, Dark, GAMMA, StarConfig, Universe},
     gas::{Gas, Motion, Primitive, TRACERS},
@@ -89,7 +90,7 @@ fn rejection_leaves_the_synchronized_state_untouched() {
             h: 0.678,
             target_mass: 1e-6,
             seed: [17; 32],
-            wind: None,
+            wind: Some(Wind::new(0.25, 2.).unwrap()),
         })
         .unwrap();
     assert!(trial.step_dark_blocks(END, 1., 0).is_err());

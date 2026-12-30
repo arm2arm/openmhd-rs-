@@ -280,6 +280,16 @@ impl Universe {
     // Work on a private copy through the last gravity solve. Gas::restore
     // rebuilds the same periodic tessellation without changing the live mesh.
     pub(super) fn step_with_sources(&mut self, end: f64) -> Result<(), CosmicError> {
+        self.source_transaction(end, |trial, end| trial.advance(end).map(|site| (site, ())))
+    }
+
+    /// The motion and source update share a trial state. A failed transfer
+    /// discards both the advance and any associated clock report.
+    pub(super) fn source_transaction<T>(
+        &mut self,
+        end: f64,
+        advance: impl FnOnce(&mut Self, f64) -> Result<(Option<Vec3>, T), CosmicError>,
+    ) -> Result<T, CosmicError> {
         if self.divided.is_some() {
             self.check_divided_step(end)?;
         } else {
@@ -328,10 +338,10 @@ impl Universe {
             Some(model) => model.limit(self, end)?,
             None => end,
         };
-        let site = trial.advance(end)?;
+        let (site, report) = advance(&mut trial, end)?;
         trial.form_stars(self.a, site)?;
         *self = trial;
-        Ok(())
+        Ok(report)
     }
 
     // Each gas owner advances the same physical cell model. Newborn stars
