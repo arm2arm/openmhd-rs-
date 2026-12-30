@@ -20,17 +20,19 @@ const SIDE: usize = 16;
 const N: usize = SIDE * SIDE * SIDE;
 const A: f64 = 0.01;
 const DA: f64 = 1e-7;
-const BOX: Domain = Domain::cube(1.0, true);
+#[path = "cosmic_stars/active.rs"]
+mod active;
 
 fn layout() -> (usize, usize) {
     current().map_or((0, 1), |p| (p.rank(), p.size()))
 }
 
 fn dense(divided: bool) -> (Universe, StarConfig) {
-    lattice_box(divided, false)
+    lattice_box(divided, false, 1.0)
 }
 
-fn lattice_box(divided: bool, no_dark: bool) -> (Universe, StarConfig) {
+fn lattice_box(divided: bool, no_dark: bool, width: f64) -> (Universe, StarConfig) {
+    let domain = Domain::cube(width, true);
     let side = if no_dark { 4 } else { SIDE };
     let count = side.pow(3);
     let particles = if no_dark { 0 } else { count };
@@ -39,7 +41,8 @@ fn lattice_box(divided: bool, no_dark: bool) -> (Universe, StarConfig) {
     let background = FlatLambdaCdm::new(100.0, 1.0, 43.018_708_368_144_7).unwrap();
     let density = background.mean_density_today();
     let lattice = |i: usize, offset: f64| {
-        [i % side, i / side % side, i / (side * side)].map(|k| (k as f64 + offset) / side as f64)
+        [i % side, i / side % side, i / (side * side)]
+            .map(|k| width * (k as f64 + offset) / side as f64)
     };
     let velocity = scale(A, [7.0, -3.0, 2.0]);
     // Neutral specific energy in SI, as in galaxy_ism::closure::neutral_energy.
@@ -55,11 +58,11 @@ fn lattice_box(divided: bool, no_dark: bool) -> (Universe, StarConfig) {
     let limits = bounds(count, size);
     let own = limits[rank]..limits[rank + 1];
     let sites = own.clone().map(|i| lattice(i, 0.25)).collect();
-    let volume = 1.0 / count as f64;
+    let volume = domain.volume() / count as f64;
     let gas = if divided {
         let cells = vec![conserved(&initial, volume, GAMMA); own.len()];
         Gas::divided(
-            BOX,
+            domain,
             GAMMA,
             Motion::Flow,
             count,
@@ -67,14 +70,14 @@ fn lattice_box(divided: bool, no_dark: bool) -> (Universe, StarConfig) {
             &vec![volume; own.len()],
         )
     } else {
-        Gas::new(BOX, GAMMA, Motion::Flow, sites, |_| initial)
+        Gas::new(domain, GAMMA, Motion::Flow, sites, |_| initial)
     }
     .unwrap();
     let dark = range(rank, size, particles)
         .map(|i| {
             let mut position = lattice(i, 0.75);
             if i % 4 == 1 {
-                position[0] += 0.02;
+                position[0] += 0.02 * width;
             }
             Dark {
                 mass: 0.84 * density * volume,
@@ -85,7 +88,7 @@ fn lattice_box(divided: bool, no_dark: bool) -> (Universe, StarConfig) {
         .collect();
     let accuracy = Accuracy {
         mesh: 32,
-        softening: 0.01,
+        softening: 0.01 * width,
         opening: 0.3,
         longest: 0.02,
         fall: 0.01,
@@ -171,8 +174,6 @@ fn report_hole(run: &Universe, force: &mut Fingerprint) {
     assert!(mhd_parallel::peers::alike(&values));
     assert!(values.iter().all(|v| v.is_finite()));
     assert!(hole.mass > 0.0 && hole.metals > 0.0 && model.total.seeded > 0.0);
-    assert!(hole.active_since.is_none() && model.sample.host_stars < K08::HOST_MASS);
-    assert_eq!((model.total.accreted, model.total.heat), (0.0, 0.0));
     let mut record = Fingerprint::default();
     let rank = layout().0;
     if rank == 0 {
@@ -340,7 +341,7 @@ fn rejection(run: &mut Universe) {
 fn empty_owners(mode: &str) {
     let (rank, size) = layout();
     let divided = mode == "empty";
-    let (mut run, config) = lattice_box(divided, true);
+    let (mut run, config) = lattice_box(divided, true, 1.0);
     if divided {
         assert_eq!(size, 4);
         assert_eq!(run.pull().is_empty(), rank < size - 1);
@@ -401,6 +402,12 @@ fn probe(run: &Universe) {
 }
 
 fn replay(mode: &str) {
+    if let Some(clock) = std::env::args()
+        .nth(2)
+        .and_then(|v| v.strip_prefix("--active-").map(str::to_owned))
+    {
+        return active::replay(mode, &clock);
+    }
     if matches!(mode, "empty" | "emptyref") {
         return empty_owners(mode);
     }
@@ -486,6 +493,9 @@ fn replay(mode: &str) {
             let hole = run
                 .black_hole()
                 .expect("seed missing at the accepted endpoint");
+            let model = run.k08().unwrap();
+            assert!(hole.active_since.is_none() && model.sample.host_stars < K08::HOST_MASS);
+            assert_eq!((model.total.accreted, model.total.heat), (0.0, 0.0));
             if let Some(old) = old_hole {
                 assert_ne!(hole.position, old.position);
             }
