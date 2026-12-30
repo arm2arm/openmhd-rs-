@@ -1,0 +1,134 @@
+{
+  "test_bad_rows": {
+    "args": [
+      "python3",
+      "-B",
+      "test_measure.py",
+      "Work.test_bad_rows",
+      "-v"
+    ],
+    "command_sha256": "dc18c384c20b577a85d52bf977946e251601bc4cede85df5211d07c01950d8f9",
+    "cpu": 1,
+    "end": "Wed Dec 30 02:16:42 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "cases.py": "7c446997cbfb45dc97e7e14e57966d083581274833b054626f8e0a03c4cd822a",
+      "magnetic.py": "e9d3d214a7b7aabb0c7621e6602bf7818a939ba0ba7e2d20578a8d06b681e7cc",
+      "measure.py": "d3d645d0b4d7f2532ad5adfe47d0f0f7cf19bdcf4fd76e4d9bbcb87d8775d174",
+      "review.py": "bf3921cbad53b92a9d49982e267bb555347e5c327f96f2b0727ed83aee59d794",
+      "test_measure.py": "c6f7786c20e09cae70eb39b7bd161fc270ae0d975aaac16325d6c0cf44b4ca1e"
+    },
+    "memory": "1Gi",
+    "name": "om26-c2mw6ac1e216read-test-bad-rows.1",
+    "output_sha256": "0fec9c188b97154a81d203c7a6cd8e0a4ec9d97f3dc8d6a72cdc180c35c559c2",
+    "progress": "test_bad_rows (__main__.Work.test_bad_rows) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+    "receipt": "Wed Dec 30 02:16:42 PM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\nd3d645d0b4d7f2532ad5adfe47d0f0f7cf19bdcf4fd76e4d9bbcb87d8775d174  measure.py\nc6f7786c20e09cae70eb39b7bd161fc270ae0d975aaac16325d6c0cf44b4ca1e  test_measure.py\n7c446997cbfb45dc97e7e14e57966d083581274833b054626f8e0a03c4cd822a  cases.py\ne9d3d214a7b7aabb0c7621e6602bf7818a939ba0ba7e2d20578a8d06b681e7cc  magnetic.py\nbf3921cbad53b92a9d49982e267bb555347e5c327f96f2b0727ed83aee59d794  review.py\nWed Dec 30 02:16:42 PM UTC 2026\nstatus 0\n0fec9c188b97154a81d203c7a6cd8e0a4ec9d97f3dc8d6a72cdc180c35c559c2  progress\n",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "1073741824"
+    ],
+    "start": "Wed Dec 30 02:16:42 PM UTC 2026",
+    "threads": 1
+  },
+  "test_exact_and_reversed": {
+    "args": [
+      "python3",
+      "-B",
+      "test_measure.py",
+      "Work.test_exact_and_reversed",
+      "-v"
+    ],
+    "command_sha256": "0c1ba9a535af4f23356f404261a85c459c04d34d9d70e3a4b94f8a637ec5ea58",
+    "cpu": 1,
+    "end": "Wed Dec 30 02:16:38 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "cases.py": "7c446997cbfb45dc97e7e14e57966d083581274833b054626f8e0a03c4cd822a",
+      "magnetic.py": "e9d3d214a7b7aabb0c7621e6602bf7818a939ba0ba7e2d20578a8d06b681e7cc",
+      "measure.py": "d3d645d0b4d7f2532ad5adfe47d0f0f7cf19bdcf4fd76e4d9bbcb87d8775d174",
+      "review.py": "bf3921cbad53b92a9d49982e267bb555347e5c327f96f2b0727ed83aee59d794",
+      "test_measure.py": "c6f7786c20e09cae70eb39b7bd161fc270ae0d975aaac16325d6c0cf44b4ca1e"
+    },
+    "memory": "1Gi",
+    "name": "om26-c2mw6ac1e216read-test-exact-and-reversed.1",
+    "output_sha256": "0982c4322f69bcf874fd3eeb24dfac9097bce5bdb812980529ed65711a1e87b8",
+    "progress": "test_exact_and_reversed (__main__.Work.test_exact_and_reversed) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+    "receipt": "Wed Dec 30 02:16:38 PM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\nd3d645d0b4d7f2532ad5adfe47d0f0f7cf19bdcf4fd76e4d9bbcb87d8775d174  measure.py\nc6f7786c20e09cae70eb39b7bd161fc270ae0d975aaac16325d6c0cf44b4ca1e  test_measure.py\n7c446997cbfb45dc97e7e14e57966d083581274833b054626f8e0a03c4cd822a  cases.py\ne9d3d214a7b7aabb0c7621e6602bf7818a939ba0ba7e2d20578a8d06b681e7cc  magnetic.py\nbf3921cbad53b92a9d49982e267bb555347e5c327f96f2b0727ed83aee59d794  review.py\nWed Dec 30 02:16:38 PM UTC 2026\nstatus 0\n0982c4322f69bcf874fd3eeb24dfac9097bce5bdb812980529ed65711a1e87b8  progress\n",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "1073741824"
+    ],
+    "start": "Wed Dec 30 02:16:38 PM UTC 2026",
+    "threads": 1
+  },
+  "test_inconsistent_potential": {
+    "args": [
+      "python3",
+      "-B",
+      "test_measure.py",
+      "Work.test_inconsistent_potential",
+      "-v"
+    ],
+    "command_sha256": "63ca6eddb366dbb31df88deea9544df699c23601b51ffeb9cef1824154838093",
+    "cpu": 1,
+    "end": "Wed Dec 30 02:16:44 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "cases.py": "7c446997cbfb45dc97e7e14e57966d083581274833b054626f8e0a03c4cd822a",
+      "magnetic.py": "e9d3d214a7b7aabb0c7621e6602bf7818a939ba0ba7e2d20578a8d06b681e7cc",
+      "measure.py": "d3d645d0b4d7f2532ad5adfe47d0f0f7cf19bdcf4fd76e4d9bbcb87d8775d174",
+      "review.py": "bf3921cbad53b92a9d49982e267bb555347e5c327f96f2b0727ed83aee59d794",
+      "test_measure.py": "c6f7786c20e09cae70eb39b7bd161fc270ae0d975aaac16325d6c0cf44b4ca1e"
+    },
+    "memory": "1Gi",
+    "name": "om26-c2mw6ac1e216read-test-inconsistent-potential.1",
+    "output_sha256": "c6fff2278500cac279a30701fb549a3f20ea55f150ddfa463a264f509bcb7435",
+    "progress": "test_inconsistent_potential (__main__.Work.test_inconsistent_potential) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+    "receipt": "Wed Dec 30 02:16:44 PM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\nd3d645d0b4d7f2532ad5adfe47d0f0f7cf19bdcf4fd76e4d9bbcb87d8775d174  measure.py\nc6f7786c20e09cae70eb39b7bd161fc270ae0d975aaac16325d6c0cf44b4ca1e  test_measure.py\n7c446997cbfb45dc97e7e14e57966d083581274833b054626f8e0a03c4cd822a  cases.py\ne9d3d214a7b7aabb0c7621e6602bf7818a939ba0ba7e2d20578a8d06b681e7cc  magnetic.py\nbf3921cbad53b92a9d49982e267bb555347e5c327f96f2b0727ed83aee59d794  review.py\nWed Dec 30 02:16:44 PM UTC 2026\nstatus 0\nc6fff2278500cac279a30701fb549a3f20ea55f150ddfa463a264f509bcb7435  progress\n",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "1073741824"
+    ],
+    "start": "Wed Dec 30 02:16:44 PM UTC 2026",
+    "threads": 1
+  },
+  "test_owner_redistribution": {
+    "args": [
+      "python3",
+      "-B",
+      "test_measure.py",
+      "Work.test_owner_redistribution",
+      "-v"
+    ],
+    "command_sha256": "227256d70920a753501d8062dce0c9c7092e5a363949abe9e36230d009f7618a",
+    "cpu": 1,
+    "end": "Wed Dec 30 02:16:40 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "cases.py": "7c446997cbfb45dc97e7e14e57966d083581274833b054626f8e0a03c4cd822a",
+      "magnetic.py": "e9d3d214a7b7aabb0c7621e6602bf7818a939ba0ba7e2d20578a8d06b681e7cc",
+      "measure.py": "d3d645d0b4d7f2532ad5adfe47d0f0f7cf19bdcf4fd76e4d9bbcb87d8775d174",
+      "review.py": "bf3921cbad53b92a9d49982e267bb555347e5c327f96f2b0727ed83aee59d794",
+      "test_measure.py": "c6f7786c20e09cae70eb39b7bd161fc270ae0d975aaac16325d6c0cf44b4ca1e"
+    },
+    "memory": "1Gi",
+    "name": "om26-c2mw6ac1e216read-test-owner-redistribution.1",
+    "output_sha256": "e2d6183ef85a0b959cbd6feb68cada03a9c2a12404c124c18ebf7aaf7000c930",
+    "progress": "test_owner_redistribution (__main__.Work.test_owner_redistribution) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+    "receipt": "Wed Dec 30 02:16:40 PM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\nd3d645d0b4d7f2532ad5adfe47d0f0f7cf19bdcf4fd76e4d9bbcb87d8775d174  measure.py\nc6f7786c20e09cae70eb39b7bd161fc270ae0d975aaac16325d6c0cf44b4ca1e  test_measure.py\n7c446997cbfb45dc97e7e14e57966d083581274833b054626f8e0a03c4cd822a  cases.py\ne9d3d214a7b7aabb0c7621e6602bf7818a939ba0ba7e2d20578a8d06b681e7cc  magnetic.py\nbf3921cbad53b92a9d49982e267bb555347e5c327f96f2b0727ed83aee59d794  review.py\nWed Dec 30 02:16:40 PM UTC 2026\nstatus 0\ne2d6183ef85a0b959cbd6feb68cada03a9c2a12404c124c18ebf7aaf7000c930  progress\n",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "1073741824"
+    ],
+    "start": "Wed Dec 30 02:16:40 PM UTC 2026",
+    "threads": 1
+  }
+}

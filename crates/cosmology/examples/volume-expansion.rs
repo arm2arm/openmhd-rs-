@@ -177,6 +177,14 @@ impl State {
     // The initial periodic potential vanishes, so the entire initial field
     // is harmonic. The primitive conversion includes its energy exactly once.
     fn seed(setup: Setup, mean_field: Vec3) -> Result<(PeriodicMhd3, Vec<Point>)> {
+        Self::seed_with_transverse_motion(setup, mean_field, false)
+    }
+
+    fn seed_with_transverse_motion(
+        setup: Setup,
+        mean_field: Vec3,
+        transverse: bool,
+    ) -> Result<(PeriodicMhd3, Vec<Point>)> {
         let mut sites = Vec::new();
         let mut points = Vec::new();
         for i in 0..N {
@@ -218,9 +226,16 @@ impl State {
         let gas = PeriodicMhd3::new(domain, &sites, velocity, model, |cell| {
             let (sin, cos) = (TAU * cell.generator.position[0]).sin_cos();
             let f = 1. + 0.08 * s * cos;
+            let mut velocity = [-0.06 * s * sin, 0., 0.];
+            if transverse {
+                let [_, y, z] = cell.generator.position.map(|x| TAU * x);
+                velocity[0] += 0.009 * y.sin() * z.cos();
+                velocity[1] = -0.037 * s * y.sin();
+                velocity[2] = -0.024 * s * z.sin();
+            }
             let q = Primitive {
                 density: MG * f,
-                velocity: [-0.06 * s * sin, 0., 0.],
+                velocity,
                 pressure: PRESSURE * f.powf(GAMMA),
                 magnetic: mean_field,
             };

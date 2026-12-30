@@ -1,0 +1,262 @@
+{
+  "expanding-offset-guide-4-kick": {
+    "args": [
+      "timeout",
+      "900",
+      "./solver",
+      "magnetic",
+      "expanding",
+      "offset",
+      "guide",
+      "4"
+    ],
+    "command_sha256": "04f9cf14d17ba831605ba33a17a71cc8b137131e380985664382179136e22fee",
+    "cpu": 1,
+    "end": "Wed Dec 30 02:17:18 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "solver": "4d5ce8d7cc86e00cef0dbb2fd4a99d1f5ef644274ccf7de7e1d28a45b5c71ddc"
+    },
+    "memory": "2Gi",
+    "name": "om26-c2mw6ac1e216ref-expanding-offset-guide-4-kick.1",
+    "output_sha256": "73948fe0c7bb3a582c898646be788fa3b7b0a0d6d6ae06a8e30bd369dc0eab92",
+    "receipt": "Wed Dec 30 02:16:21 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n4d5ce8d7cc86e00cef0dbb2fd4a99d1f5ef644274ccf7de7e1d28a45b5c71ddc  solver\nWed Dec 30 02:17:18 PM UTC 2026\nstatus 0\n73948fe0c7bb3a582c898646be788fa3b7b0a0d6d6ae06a8e30bd369dc0eab92  progress\n",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "2147483648"
+    ],
+    "start": "Wed Dec 30 02:16:21 PM UTC 2026",
+    "threads": 1,
+    "xz_sha256": "38578be3105abce8159de036942779c2fa535bdd8010ab04e32c467876016884"
+  },
+  "expanding-offset-zero-4-kick": {
+    "args": [
+      "timeout",
+      "900",
+      "./solver",
+      "magnetic",
+      "expanding",
+      "offset",
+      "zero",
+      "4"
+    ],
+    "command_sha256": "71db3ac75a5f844dc4a1a58b9f2e1d4fb3ff04c5dd961dffeed4fe303cb5149b",
+    "cpu": 1,
+    "end": "Wed Dec 30 02:17:22 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "solver": "4d5ce8d7cc86e00cef0dbb2fd4a99d1f5ef644274ccf7de7e1d28a45b5c71ddc"
+    },
+    "memory": "2Gi",
+    "name": "om26-c2mw6ac1e216ref-expanding-offset-zero-4-kick.1",
+    "output_sha256": "3daa519912018a613e98d890f7586da9a650089bab213dc4e0b674a6b2621cec",
+    "receipt": "Wed Dec 30 02:16:25 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n4d5ce8d7cc86e00cef0dbb2fd4a99d1f5ef644274ccf7de7e1d28a45b5c71ddc  solver\nWed Dec 30 02:17:22 PM UTC 2026\nstatus 0\n3daa519912018a613e98d890f7586da9a650089bab213dc4e0b674a6b2621cec  progress\n",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "2147483648"
+    ],
+    "start": "Wed Dec 30 02:16:25 PM UTC 2026",
+    "threads": 1,
+    "xz_sha256": "954d82faf3763b938c236ff0ad432df2ea34f32fa807c48c2b0cce2f4b31f20e"
+  },
+  "expanding-uniform-guide-2-work": {
+    "args": [
+      "timeout",
+      "900",
+      "./solver",
+      "magnetic",
+      "expanding",
+      "uniform",
+      "guide",
+      "2",
+      "--volume-work"
+    ],
+    "command_sha256": "add43bf80ff3a0d28b2c3fa06acd4438ef1e6eaa3abe0862e6dcb8210e1bf397",
+    "cpu": 1,
+    "end": "Wed Dec 30 02:17:01 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "solver": "4d5ce8d7cc86e00cef0dbb2fd4a99d1f5ef644274ccf7de7e1d28a45b5c71ddc"
+    },
+    "memory": "2Gi",
+    "name": "om26-c2mw6ac1e216ref-expanding-uniform-guide-2-work.1",
+    "output_sha256": "a1a1c4377d8b701a5b5be2d781d4489117505bdd158da6e5eef8914fb81c636c",
+    "receipt": "Wed Dec 30 02:16:23 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n4d5ce8d7cc86e00cef0dbb2fd4a99d1f5ef644274ccf7de7e1d28a45b5c71ddc  solver\nWed Dec 30 02:17:01 PM UTC 2026\nstatus 0\na1a1c4377d8b701a5b5be2d781d4489117505bdd158da6e5eef8914fb81c636c  progress\n",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "2147483648"
+    ],
+    "start": "Wed Dec 30 02:16:23 PM UTC 2026",
+    "threads": 1,
+    "xz_sha256": "7931097c4c959eb39162c6700fec5738d8782e98b75dd489034899c1ae84efe7"
+  },
+  "expanding-uniform-zero-2-work": {
+    "args": [
+      "timeout",
+      "900",
+      "./solver",
+      "magnetic",
+      "expanding",
+      "uniform",
+      "zero",
+      "2",
+      "--volume-work"
+    ],
+    "command_sha256": "3cc9c2ec366806de961b7c72ca4333c5bf6ca23ed07b13b1f77be286c88ad484",
+    "cpu": 1,
+    "end": "Wed Dec 30 02:16:57 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "solver": "4d5ce8d7cc86e00cef0dbb2fd4a99d1f5ef644274ccf7de7e1d28a45b5c71ddc"
+    },
+    "memory": "2Gi",
+    "name": "om26-c2mw6ac1e216ref-expanding-uniform-zero-2-work.1",
+    "output_sha256": "c1ac064941b2d58040577f16c0fa25f92a1b1e93b4e47f236714fe4d2d5c56ed",
+    "receipt": "Wed Dec 30 02:16:19 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n4d5ce8d7cc86e00cef0dbb2fd4a99d1f5ef644274ccf7de7e1d28a45b5c71ddc  solver\nWed Dec 30 02:16:57 PM UTC 2026\nstatus 0\nc1ac064941b2d58040577f16c0fa25f92a1b1e93b4e47f236714fe4d2d5c56ed  progress\n",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "2147483648"
+    ],
+    "start": "Wed Dec 30 02:16:19 PM UTC 2026",
+    "threads": 1,
+    "xz_sha256": "6154d90a5f457af1c781013c224bf81ff34107319062fd2ba1512e614e5c87fe"
+  },
+  "static-offset-guide-4-kick": {
+    "args": [
+      "timeout",
+      "900",
+      "./solver",
+      "magnetic",
+      "static",
+      "offset",
+      "guide",
+      "4"
+    ],
+    "command_sha256": "9a66f59707943fdc435516a021205bd09d5603011347cc4e155495d85e11f96f",
+    "cpu": 1,
+    "end": "Wed Dec 30 02:17:24 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "solver": "4d5ce8d7cc86e00cef0dbb2fd4a99d1f5ef644274ccf7de7e1d28a45b5c71ddc"
+    },
+    "memory": "2Gi",
+    "name": "om26-c2mw6ac1e216ref-static-offset-guide-4-kick.1",
+    "output_sha256": "ed5fa3d60db21cde6db79b5a7c84f54090a6a6cb346b6b275dbcf5f8bd171718",
+    "receipt": "Wed Dec 30 02:16:27 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n4d5ce8d7cc86e00cef0dbb2fd4a99d1f5ef644274ccf7de7e1d28a45b5c71ddc  solver\nWed Dec 30 02:17:24 PM UTC 2026\nstatus 0\ned5fa3d60db21cde6db79b5a7c84f54090a6a6cb346b6b275dbcf5f8bd171718  progress\n",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "2147483648"
+    ],
+    "start": "Wed Dec 30 02:16:27 PM UTC 2026",
+    "threads": 1,
+    "xz_sha256": "89e3fbad30dbd1bd9e599d711a17eeca57de281090b89d04a953474faf0b06ff"
+  },
+  "static-offset-zero-4-kick": {
+    "args": [
+      "timeout",
+      "900",
+      "./solver",
+      "magnetic",
+      "static",
+      "offset",
+      "zero",
+      "4"
+    ],
+    "command_sha256": "a6af1e26fe84fdc59e8bf3d6eb980095b3f53cb66d5a7b07b140db0fd70fb6a2",
+    "cpu": 1,
+    "end": "Wed Dec 30 02:17:27 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "solver": "4d5ce8d7cc86e00cef0dbb2fd4a99d1f5ef644274ccf7de7e1d28a45b5c71ddc"
+    },
+    "memory": "2Gi",
+    "name": "om26-c2mw6ac1e216ref-static-offset-zero-4-kick.1",
+    "output_sha256": "71e7c4a00eef3178b2a9758446bed862d6e34220ae2185fa87dff18692b60401",
+    "receipt": "Wed Dec 30 02:16:30 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n4d5ce8d7cc86e00cef0dbb2fd4a99d1f5ef644274ccf7de7e1d28a45b5c71ddc  solver\nWed Dec 30 02:17:27 PM UTC 2026\nstatus 0\n71e7c4a00eef3178b2a9758446bed862d6e34220ae2185fa87dff18692b60401  progress\n",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "2147483648"
+    ],
+    "start": "Wed Dec 30 02:16:30 PM UTC 2026",
+    "threads": 1,
+    "xz_sha256": "9d3a264d85dc9c150c2340656e05f28d969373fd8cf70290c7de30db6dc2b6bb"
+  },
+  "static-uniform-guide-2-work": {
+    "args": [
+      "timeout",
+      "900",
+      "./solver",
+      "magnetic",
+      "static",
+      "uniform",
+      "guide",
+      "2",
+      "--volume-work"
+    ],
+    "command_sha256": "53ca2dc2a19c8b35de82f82f02e2a87b67c27e340240952546b5c4b6e3f03588",
+    "cpu": 1,
+    "end": "Wed Dec 30 02:17:12 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "solver": "4d5ce8d7cc86e00cef0dbb2fd4a99d1f5ef644274ccf7de7e1d28a45b5c71ddc"
+    },
+    "memory": "2Gi",
+    "name": "om26-c2mw6ac1e216ref-static-uniform-guide-2-work.1",
+    "output_sha256": "fc710084f1f53206bf20b26c70a85d20e0aedaab4cba1d7003d5834bd173be1b",
+    "receipt": "Wed Dec 30 02:16:34 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n4d5ce8d7cc86e00cef0dbb2fd4a99d1f5ef644274ccf7de7e1d28a45b5c71ddc  solver\nWed Dec 30 02:17:12 PM UTC 2026\nstatus 0\nfc710084f1f53206bf20b26c70a85d20e0aedaab4cba1d7003d5834bd173be1b  progress\n",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "2147483648"
+    ],
+    "start": "Wed Dec 30 02:16:34 PM UTC 2026",
+    "threads": 1,
+    "xz_sha256": "2f16d4da50671b03d2bc9d7a0755280ae6aa74d3d60340d33c4b070fbeae2ce1"
+  },
+  "static-uniform-zero-2-work": {
+    "args": [
+      "timeout",
+      "900",
+      "./solver",
+      "magnetic",
+      "static",
+      "uniform",
+      "zero",
+      "2",
+      "--volume-work"
+    ],
+    "command_sha256": "e479a5dbefb9f336c5176373513663c5f0dd34bccb07c6e6ad944e7c5de3237e",
+    "cpu": 1,
+    "end": "Wed Dec 30 02:17:10 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "solver": "4d5ce8d7cc86e00cef0dbb2fd4a99d1f5ef644274ccf7de7e1d28a45b5c71ddc"
+    },
+    "memory": "2Gi",
+    "name": "om26-c2mw6ac1e216ref-static-uniform-zero-2-work.1",
+    "output_sha256": "6d682d4328f32301d0cdf26e40a7a13f9e5b59513cebb7358ad127b5084ff559",
+    "receipt": "Wed Dec 30 02:16:32 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n4d5ce8d7cc86e00cef0dbb2fd4a99d1f5ef644274ccf7de7e1d28a45b5c71ddc  solver\nWed Dec 30 02:17:10 PM UTC 2026\nstatus 0\n6d682d4328f32301d0cdf26e40a7a13f9e5b59513cebb7358ad127b5084ff559  progress\n",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "2147483648"
+    ],
+    "start": "Wed Dec 30 02:16:32 PM UTC 2026",
+    "threads": 1,
+    "xz_sha256": "63308088404e63320a87f9f69365448ce60c35ef4c07ac44be931607eb8ac1b8"
+  }
+}

@@ -3,6 +3,7 @@
 //! Gaussian long force uses the particle split without adding a short force.
 mod adjoint;
 mod balance;
+mod between;
 mod clocks;
 mod integrate;
 mod reference;
@@ -14,6 +15,7 @@ use super::interlace::{Pair, Shift, Transfer};
 
 pub use adjoint::FaceMomentum;
 pub use balance::{CicAnchor, CicBalance, CicOrigin, RemapReport};
+pub use between::{BetweenVolumes, VolumeSnapshot};
 pub use clocks::{HeldVolumeKicks, SlabKicks, VolumeKick, VolumeKickBins};
 
 pub use reference::{TreePmKick, TreePmKicks, VolumeTreePm};

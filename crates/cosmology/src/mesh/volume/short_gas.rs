@@ -249,3 +249,84 @@ pub(super) fn one_image(
     let pair = shape.image(&shape, offset, &mut w)?;
     Ok((pair, limit - w.left))
 }
+
+// Double volume integral between *different* tessellations. They need not
+// fit together. A single integral updates both transposed potential rows.
+pub(super) fn between(
+    mesh: &super::ParticleMesh,
+    states: [super::VolumeSnapshot<'_>; 2],
+    gravity: f64,
+    refinement: u32,
+    limit: usize,
+    gas: &mut [Vec<f64>; 2],
+) -> Result<usize, Error> {
+    let n = states[0].masses.len();
+    let profile = mesh
+        .split
+        .as_ref()
+        .ok_or(Error::Invalid("Gaussian split"))?
+        .short_potential();
+    let mut work = Work {
+        kernel: None,
+        floor: 2. * profile.knots[0],
+        panels: 1usize.checked_shl(refinement).ok_or(Error::Allocation)?,
+        left: limit,
+    };
+    // Evaluate both orders on equal IDs, one order on all other pairs.
+    work.charge(
+        n.checked_mul(n)
+            .and_then(|x| x.checked_add(n))
+            .and_then(|x| x.checked_mul(27))
+            .ok_or(Error::Allocation)?,
+    )?;
+    work.charge(primitive::SAMPLES)?;
+    let mut shapes = [Vec::new(), Vec::new()];
+    for (row, state) in shapes.iter_mut().zip(states) {
+        row.try_reserve_exact(n).map_err(|_| Error::Allocation)?;
+        for i in 0..n {
+            row.push(Shape::new(state.geometry, i, &mut work)?);
+        }
+    }
+    let cells = states.map(|s| s.geometry.cells());
+    let pair = |i: usize, j: usize, w: &mut Work<'_>| -> Result<f64, Error> {
+        let directed = |t: usize, l: usize, r: usize, w: &mut Work<'_>| -> Result<f64, Error> {
+            let a = &cells[t][l];
+            let b = &cells[1 - t][r];
+            let offset = sub(b.generator.position, a.generator.position);
+            let value = shapes[t][l].periodic(
+                &shapes[1 - t][r],
+                offset,
+                mesh.box_length,
+                profile.cutoff,
+                w,
+            )?[0];
+            Ok(value * (gravity / a.volume / b.volume))
+        };
+        // Match the endpoint integration order for each unordered ID pair.
+        // On the diagonal symmetrize to avoid a dependence on time direction.
+        match i.cmp(&j) {
+            std::cmp::Ordering::Less => directed(0, i, j, w),
+            std::cmp::Ordering::Greater => directed(1, j, i, w),
+            std::cmp::Ordering::Equal => Ok(0.5 * (directed(0, i, j, w)? + directed(1, j, i, w)?)),
+        }
+    };
+    let start = work.left;
+    for i in 0..n {
+        for j in 0..n {
+            pair(i, j, &mut work)?;
+        }
+    }
+    let used = limit - work.left;
+    let kernel = Primitive::new(&profile, 3. * mesh.cell_width)?;
+    work.left = start - work.left;
+    work.kernel = Some(&kernel);
+    for (i, &m) in states[0].masses.iter().enumerate() {
+        for (j, &other) in states[1].masses.iter().enumerate() {
+            let u = pair(i, j, &mut work)?;
+            gas[0][i] += other * u;
+            gas[1][j] += m * u;
+        }
+    }
+    debug_assert_eq!(work.left, 0);
+    Ok(used)
+}

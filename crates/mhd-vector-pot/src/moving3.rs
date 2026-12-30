@@ -2271,6 +2271,20 @@ impl PeriodicMhd3 {
         self.kick_instantaneous(acceleration, duration, None)
     }
 
+    /// Synchronized impulse on the accepted moving volumes. Supply the entire
+    /// energy change of this source in cell order, replacing kinetic work.
+    /// The caller accounts for any earlier kick and any work on mass crossing
+    /// faces. This leaves the current field, site velocities and time unchanged.
+    /// A failed closure or staged rate evaluation commits nothing.
+    pub fn kick_synchronized_mhd_with_work(
+        &mut self,
+        acceleration: &[Vec3],
+        duration: f64,
+        work: &[f64],
+    ) -> Result<()> {
+        self.kick_instantaneous(acceleration, duration, Some(work))
+    }
+
     /// The geometry is held fixed during this source impulse. A moving
     /// integrator may call it only between complete synchronized windows.
     fn kick_instantaneous(
@@ -2285,6 +2299,8 @@ impl PeriodicMhd3 {
             || duration <= 0.
             || acceleration.len() != self.state.len()
             || acceleration.iter().flatten().any(|v| !v.is_finite())
+            || supplied_work
+                .is_some_and(|w| w.len() != self.state.len() || w.iter().any(|v| !v.is_finite()))
         {
             return Err("invalid synchronized MHD source".into());
         }

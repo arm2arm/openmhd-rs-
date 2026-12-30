@@ -386,7 +386,7 @@ pub(super) struct Step {
     pub gcl: f64,
 }
 
-#[derive(Default)]
+#[derive(Default, Clone, Copy)]
 pub(super) struct Totals {
     pub work_error: f64,
     pub mass_error: f64,

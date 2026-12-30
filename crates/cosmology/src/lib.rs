@@ -18,10 +18,10 @@ pub use distributed::DistributedPm;
 pub use domain::{DistributedTreePm, TreePmBalance, TreePmLoad, TreePmSeconds};
 pub use galaxy_types::{EntityId, ParticleId};
 pub use mesh::{
-    CicAnchor, CicBalance, CicOrigin, CicWindow, FaceMomentum, HeldVolumeKicks, MeshEnergy,
-    ParticleMesh, RemapReport, ShortCross, ShortGas, SlabBinding, SlabKicks, SlabWork, TreePmKick,
-    TreePmKicks, VolumeCic, VolumeEnergy, VolumeForces, VolumeInteractions, VolumeKick,
-    VolumeKickBins, VolumeShort, VolumeStreamWork, VolumeTreePm, slab_range,
+    BetweenVolumes, CicAnchor, CicBalance, CicOrigin, CicWindow, FaceMomentum, HeldVolumeKicks,
+    MeshEnergy, ParticleMesh, RemapReport, ShortCross, ShortGas, SlabBinding, SlabKicks, SlabWork,
+    TreePmKick, TreePmKicks, VolumeCic, VolumeEnergy, VolumeForces, VolumeInteractions, VolumeKick,
+    VolumeKickBins, VolumeShort, VolumeSnapshot, VolumeStreamWork, VolumeTreePm, slab_range,
 };
 pub use mhd_core::Vec3;
 pub use periodic_reference::periodic_point_pair;

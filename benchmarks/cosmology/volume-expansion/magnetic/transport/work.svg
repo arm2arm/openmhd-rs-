@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="750" height="399" viewBox="0 0 1000 532" role="img" aria-labelledby="title description">
+<title id="title">Energy residual after four moving-volume steps</title>
+<desc id="description">Logarithmic horizontal distance indicates the absolute residual. All original residuals are positive and all new ones negative.</desc>
+<rect width="1000" height="532" fill="#ffffff"/>
+<g font-family="Helvetica, Arial, sans-serif">
+<text x="34" y="43" text-anchor="start" font-size="29" fill="#152e42" font-weight="700">Energy balance after four moving-volume steps</text>
+<text x="34" y="74" text-anchor="start" font-size="18" fill="#4d6270" font-weight="400">27 gas cells and 27 dark particles in a periodic cube   ·   Drift time 1/1024</text>
+<text x="34" y="119" text-anchor="start" font-size="16" fill="#4d6270" font-weight="600">Initial flow</text>
+<text x="480" y="119" text-anchor="middle" font-size="16" fill="#4d6270" font-weight="600">Absolute residual in box units</text>
+<text x="805" y="119" text-anchor="middle" font-size="16" fill="#4d6270" font-weight="600">Signed  × 10⁻¹²</text>
+<text x="964" y="119" text-anchor="end" font-size="16" fill="#4d6270" font-weight="600">Ratio</text>
+<rect x="22" y="138" width="956" height="50" rx="4" fill="#f3f6f7"/>
+<rect x="22" y="244" width="956" height="50" rx="4" fill="#f3f6f7"/>
+<rect x="22" y="350" width="956" height="50" rx="4" fill="#f3f6f7"/>
+<path d="M256 138 V400" stroke="#cfdbdf" stroke-width="1.5"/>
+<text x="256" y="425" text-anchor="middle" font-size="18" fill="#4d6270" font-weight="400">10⁻¹³</text>
+<path d="M368 138 V400" stroke="#cfdbdf" stroke-width="1.5"/>
+<text x="368" y="425" text-anchor="middle" font-size="18" fill="#4d6270" font-weight="400">10⁻¹²</text>
+<path d="M480 138 V400" stroke="#cfdbdf" stroke-width="1.5"/>
+<text x="480" y="425" text-anchor="middle" font-size="18" fill="#4d6270" font-weight="400">10⁻¹¹</text>
+<path d="M592 138 V400" stroke="#cfdbdf" stroke-width="1.5"/>
+<text x="592" y="425" text-anchor="middle" font-size="18" fill="#4d6270" font-weight="400">10⁻¹⁰</text>
+<path d="M704 138 V400" stroke="#cfdbdf" stroke-width="1.5"/>
+<text x="704" y="425" text-anchor="middle" font-size="18" fill="#4d6270" font-weight="400">10⁻⁹</text>
+<text x="34" y="169" text-anchor="start" font-size="18" fill="#152e42" font-weight="400">Static, zero field</text>
+<path d="M673.48 163 H395.11" stroke="#98adb8" stroke-width="3"/>
+<circle cx="673.48" cy="163" r="7" fill="#b65120"/>
+<rect x="388.11" y="156" width="14" height="14" fill="#006e6a"/>
+<text x="796" y="169" text-anchor="end" font-size="17" fill="#b65120" font-weight="600">+534</text>
+<text x="881" y="169" text-anchor="end" font-size="17" fill="#006e6a" font-weight="600">−1.75</text>
+<text x="964" y="169" text-anchor="end" font-size="18" fill="#152e42" font-weight="600">306×</text>
+<text x="34" y="222" text-anchor="start" font-size="18" fill="#152e42" font-weight="400">Static, guide</text>
+<path d="M673.30 216 H395.11" stroke="#98adb8" stroke-width="3"/>
+<circle cx="673.30" cy="216" r="7" fill="#b65120"/>
+<rect x="388.11" y="209" width="14" height="14" fill="#006e6a"/>
+<text x="796" y="222" text-anchor="end" font-size="17" fill="#b65120" font-weight="600">+532</text>
+<text x="881" y="222" text-anchor="end" font-size="17" fill="#006e6a" font-weight="600">−1.75</text>
+<text x="964" y="222" text-anchor="end" font-size="18" fill="#152e42" font-weight="600">305×</text>
+<text x="34" y="275" text-anchor="start" font-size="18" fill="#152e42" font-weight="400">Expanding, zero field</text>
+<path d="M606.19 269 H260.27" stroke="#98adb8" stroke-width="3"/>
+<circle cx="606.19" cy="269" r="7" fill="#b65120"/>
+<rect x="253.27" y="262" width="14" height="14" fill="#006e6a"/>
+<text x="796" y="275" text-anchor="end" font-size="17" fill="#b65120" font-weight="600">+134</text>
+<text x="881" y="275" text-anchor="end" font-size="17" fill="#006e6a" font-weight="600">−0.109</text>
+<text x="964" y="275" text-anchor="end" font-size="18" fill="#152e42" font-weight="600">1,226×</text>
+<text x="34" y="328" text-anchor="start" font-size="18" fill="#152e42" font-weight="400">Expanding, guide</text>
+<path d="M604.91 322 H260.27" stroke="#98adb8" stroke-width="3"/>
+<circle cx="604.91" cy="322" r="7" fill="#b65120"/>
+<rect x="253.27" y="315" width="14" height="14" fill="#006e6a"/>
+<text x="796" y="328" text-anchor="end" font-size="17" fill="#b65120" font-weight="600">+130</text>
+<text x="881" y="328" text-anchor="end" font-size="17" fill="#006e6a" font-weight="600">−0.109</text>
+<text x="964" y="328" text-anchor="end" font-size="18" fill="#152e42" font-weight="600">1,194×</text>
+<text x="34" y="381" text-anchor="start" font-size="18" fill="#152e42" font-weight="400">Three-axis guide</text>
+<path d="M580.15 375 H260.28" stroke="#98adb8" stroke-width="3"/>
+<circle cx="580.15" cy="375" r="7" fill="#b65120"/>
+<rect x="253.28" y="368" width="14" height="14" fill="#006e6a"/>
+<text x="796" y="381" text-anchor="end" font-size="17" fill="#b65120" font-weight="600">+78.4</text>
+<text x="881" y="381" text-anchor="end" font-size="17" fill="#006e6a" font-weight="600">−0.109</text>
+<text x="964" y="381" text-anchor="end" font-size="18" fill="#152e42" font-weight="600">718×</text>
+<circle cx="41" cy="464" r="7" fill="#b65120"/>
+<text x="59" y="470" text-anchor="start" font-size="18" fill="#b65120" font-weight="600">Kinetic work</text>
+<rect x="235" y="457" width="14" height="14" fill="#006e6a"/>
+<text x="259" y="470" text-anchor="start" font-size="18" fill="#006e6a" font-weight="600">Volume and face work</text>
+<text x="964" y="470" text-anchor="end" font-size="17" fill="#4d6270" font-weight="400">Ratio of absolute residuals</text>
+<text x="34" y="507" text-anchor="start" font-size="18" fill="#4d6270" font-weight="400">The remaining discrepancy tracks the particle–mesh work on dark matter.</text>
+</g></svg>

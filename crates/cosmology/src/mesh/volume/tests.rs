@@ -1,5 +1,6 @@
 mod adjoint;
 mod band;
+mod between;
 mod clocks;
 mod interlaced;
 mod short;
