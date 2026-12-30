@@ -86,6 +86,35 @@ fn advance(run: &mut Universe, a: f64) {
     assert_eq!(run.a, a);
 }
 
+#[test]
+fn rejected_owner_keeps_the_collective_source_step_atomic() {
+    local::run(2, |rank| {
+        let mut run = initial(rank, 2, None);
+        if rank == 1 {
+            let i = run.gas.own().last().unwrap();
+            assert_eq!(run.gas.name(i), 63);
+            let q = &mut run.gas.cells[i];
+            q.tracers[0] = 0.03 * q.mass;
+        }
+        let gas = run.gas.cells.clone();
+        let dark = run.dark.clone();
+        let err = run.step(START + 1e-7).unwrap_err();
+        if rank == 1 {
+            assert!(matches!(err, CosmicError::Source { cell: 63, .. }), "{err}");
+        } else {
+            assert!(matches!(
+                err,
+                CosmicError::Setup("another rank rejected a stellar source")
+            ));
+        }
+        assert_eq!((run.a, run.steps), (START, 0));
+        assert_eq!(run.gas.cells, gas);
+        assert_eq!(run.dark, dark);
+        assert_eq!(run.sources().unwrap().total.seconds, 0.);
+        assert!(run.stars().is_empty());
+    });
+}
+
 // Keep only the tiny test reference here. Neither file operation assembles
 // a catalogue. Include the gravity rows in all four species comparisons.
 fn same(a: &[Universe], b: &[Universe]) {

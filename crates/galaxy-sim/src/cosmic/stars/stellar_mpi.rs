@@ -8,6 +8,7 @@ use crate::{
 };
 use galaxy_types::{CellId, EntityId, ParticleId};
 use mhd_parallel::peers::{Peers, agree, alike, current, exchange_sized};
+use std::io::Write;
 
 const INCONSISTENT: CosmicError = CosmicError::Setup("inconsistent divided stellar source");
 const LOST: CosmicError = CosmicError::Setup("lost communication in divided stellar source");
@@ -170,6 +171,34 @@ impl Universe {
         old: usize,
         transfers: Result<CellTransfers, CosmicError>,
     ) -> Result<CellTransfers, CosmicError> {
+        // A peer can abort MPI as soon as the vote returns. Emit the specific
+        // owner error first, while the rejected cell still holds the input
+        // to the source step. A broken stderr must never skip the vote.
+        if let Err(error) = &transfers
+            && let Some(peers) = current()
+        {
+            let mut context = String::new();
+            if let CosmicError::Source { cell, .. } = error
+                && let Some(i) = self.gas.own().find(|&i| self.gas.name(i) == *cell)
+            {
+                let q = self.gas.cells[i];
+                context = format!(
+                    " m={:e} volume={:e} thermal={:e} metals={:e} cold={:e}",
+                    q.mass,
+                    self.gas.mesh.shapes[i].volume,
+                    q.thermal(),
+                    q.tracers[0],
+                    q.tracers[1]
+                );
+            }
+            let _ = writeln!(
+                std::io::stderr().lock(),
+                "rejected source rank={} step={} a={:e}{context}: {error}",
+                peers.rank(),
+                self.steps,
+                self.a
+            );
+        }
         // The rejected cells and provisional births are in the trial, never
         // in the live universe. All ranks leave the trial together on error.
         if !agree(transfers.is_ok()) {
