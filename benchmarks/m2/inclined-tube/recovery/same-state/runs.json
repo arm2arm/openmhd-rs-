@@ -1,0 +1,396 @@
+{
+  "solver_source": "e61269ce8935e349a6524afdaba7132894a34abe",
+  "reader_source": "4f01c900f902c12cabccef8519d59ea666d6f753",
+  "archive16": "om26-itrc30-f64985df-s16-short-16-local.1",
+  "archive32": "om26-itl32-abd3c972-s32-short-32-local.1",
+  "rust": {
+    "material_identity": {
+      "name": "om26-itsse61269cec-material-identity.1",
+      "args": [
+        "timeout",
+        "600",
+        "./solver",
+        "--exact",
+        "moving3::frozen_tube::faces::material_identity",
+        "--nocapture"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "3Gi",
+      "inputs": {
+        "solver": "e04ae2ad11b89db9239e971c7e4a3fbbcc7a8f79b7bdd397c33aa4499caaaee0"
+      },
+      "command_sha256": "64aad1d0e68f08341eeb3220cbe8cbae605888e1a2e98f207db980ec3a772ab9",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "7d654ac7d552f021aa0996f797d90fc56ac9a5d21abf28fe5cdae06cb22adfa3",
+      "start": "Wed Dec 30 11:23:05 AM UTC 2026",
+      "end": "Wed Dec 30 11:23:06 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "3221225472"
+      ],
+      "receipt": "Wed Dec 30 11:23:05 AM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\ne04ae2ad11b89db9239e971c7e4a3fbbcc7a8f79b7bdd397c33aa4499caaaee0  solver\nWed Dec 30 11:23:06 AM UTC 2026\nstatus 0\n7d654ac7d552f021aa0996f797d90fc56ac9a5d21abf28fe5cdae06cb22adfa3  progress\n",
+      "progress": "\nrunning 1 test\ntest moving3::frozen_tube::faces::material_identity ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 402 filtered out; finished in 0.65s\n\n"
+    },
+    "altered_exchange": {
+      "name": "om26-itsse61269cec-altered-exchange.1",
+      "args": [
+        "timeout",
+        "600",
+        "./solver",
+        "--exact",
+        "moving3::frozen_tube::faces::altered_exchange",
+        "--nocapture"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "3Gi",
+      "inputs": {
+        "solver": "e04ae2ad11b89db9239e971c7e4a3fbbcc7a8f79b7bdd397c33aa4499caaaee0"
+      },
+      "command_sha256": "cb5bd81f4c356bf9fbf02334ba966171990dc5afc751fdc263e02ba7ec5c2dde",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "0f5a1af7a9fe71c6c567e08c634e4077614513075c8bd490ad735bc57a00234d",
+      "start": "Wed Dec 30 11:23:02 AM UTC 2026",
+      "end": "Wed Dec 30 11:23:03 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "3221225472"
+      ],
+      "receipt": "Wed Dec 30 11:23:02 AM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\ne04ae2ad11b89db9239e971c7e4a3fbbcc7a8f79b7bdd397c33aa4499caaaee0  solver\nWed Dec 30 11:23:03 AM UTC 2026\nstatus 0\n0f5a1af7a9fe71c6c567e08c634e4077614513075c8bd490ad735bc57a00234d  progress\n",
+      "progress": "\nrunning 1 test\ntest moving3::frozen_tube::faces::altered_exchange ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 402 filtered out; finished in 0.53s\n\n"
+    },
+    "spectral_modes": {
+      "name": "om26-itsse61269cec-spectral-modes.1",
+      "args": [
+        "timeout",
+        "600",
+        "./solver",
+        "--exact",
+        "moving3::frozen_tube::faces::recovery::spectral_modes",
+        "--nocapture"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "3Gi",
+      "inputs": {
+        "solver": "e04ae2ad11b89db9239e971c7e4a3fbbcc7a8f79b7bdd397c33aa4499caaaee0"
+      },
+      "command_sha256": "42bcf8e1891267470bfc1a0b11ee2d15234cac02b5d2f5ec53736bee3d886270",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "c4bc2e19029eac5db2ec83533fc890344deb0cd3ba76ffe85b05aee0b8042844",
+      "start": "Wed Dec 30 11:23:14 AM UTC 2026",
+      "end": "Wed Dec 30 11:23:14 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "3221225472"
+      ],
+      "receipt": "Wed Dec 30 11:23:14 AM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\ne04ae2ad11b89db9239e971c7e4a3fbbcc7a8f79b7bdd397c33aa4499caaaee0  solver\nWed Dec 30 11:23:14 AM UTC 2026\nstatus 0\nc4bc2e19029eac5db2ec83533fc890344deb0cd3ba76ffe85b05aee0b8042844  progress\n",
+      "progress": "\nrunning 1 test\ntest moving3::frozen_tube::faces::recovery::spectral_modes ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 402 filtered out; finished in 0.25s\n\n"
+    },
+    "changed_weights": {
+      "name": "om26-itsse61269cec-changed-weights.1",
+      "args": [
+        "timeout",
+        "600",
+        "./solver",
+        "--exact",
+        "moving3::stage::tube::changed_weights",
+        "--nocapture"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "3Gi",
+      "inputs": {
+        "solver": "e04ae2ad11b89db9239e971c7e4a3fbbcc7a8f79b7bdd397c33aa4499caaaee0"
+      },
+      "command_sha256": "e862fd2280f3b2fb1917912ccdb860a1f8d2384a5e1cae052558e427f63df56f",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "bc288a0cd23da8dadcabcb8f095ea15d93fcd3be302cb7f676d7470b8f7b95a9",
+      "start": "Wed Dec 30 11:22:59 AM UTC 2026",
+      "end": "Wed Dec 30 11:22:59 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "3221225472"
+      ],
+      "receipt": "Wed Dec 30 11:22:59 AM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\ne04ae2ad11b89db9239e971c7e4a3fbbcc7a8f79b7bdd397c33aa4499caaaee0  solver\nWed Dec 30 11:22:59 AM UTC 2026\nstatus 0\nbc288a0cd23da8dadcabcb8f095ea15d93fcd3be302cb7f676d7470b8f7b95a9  progress\n",
+      "progress": "\nrunning 1 test\ntest moving3::stage::tube::changed_weights ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 402 filtered out; finished in 0.00s\n\n"
+    },
+    "local_identity": {
+      "name": "om26-itsse61269cec-local-identity.1",
+      "args": [
+        "timeout",
+        "600",
+        "./solver",
+        "--exact",
+        "moving3::frozen_tube::faces::recovery::common::local_identity",
+        "--nocapture"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "3Gi",
+      "inputs": {
+        "solver": "e04ae2ad11b89db9239e971c7e4a3fbbcc7a8f79b7bdd397c33aa4499caaaee0"
+      },
+      "command_sha256": "3385fef097e49bbb6eed42bf600705de5a54b9dc80e54e5091d34e6a1a63960a",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "99941f518224e1e66e5e704ae1afa38e2862262e41def6e66d3fa8eabbb51db2",
+      "start": "Wed Dec 30 11:23:11 AM UTC 2026",
+      "end": "Wed Dec 30 11:23:12 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "3221225472"
+      ],
+      "receipt": "Wed Dec 30 11:23:11 AM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\ne04ae2ad11b89db9239e971c7e4a3fbbcc7a8f79b7bdd397c33aa4499caaaee0  solver\nWed Dec 30 11:23:12 AM UTC 2026\nstatus 0\n99941f518224e1e66e5e704ae1afa38e2862262e41def6e66d3fa8eabbb51db2  progress\n",
+      "progress": "\nrunning 1 test\ntest moving3::frozen_tube::faces::recovery::common::local_identity ... STATE 8 0.00000000000000000e0 1.95312500000000000e-3 46f2af607b4eb6740b3c76a701c55de1783c3b4f8d9d6b8b9077ae48b1c0481d 1.88741739894247798e-7 0.00000000000000000e0 3.95597032971426102e-21 0.00000000000000000e0\nNATIVE drift 38a9b7597e23ed8ceab8a04757f576e3248d893c5f55f1a9547a44c07e879e2e 61cbd99ec7a6084948e46baf660a4f8e764a44bad558b785289592495b5bdf69 8.16964322152000707e-5 2.13584398798568589e-9 7.91170488461790365e-16 3.83323354170843510e-16 4.54178804821563011e-15\nRULE drift 4513b236f5c48b8e2b52143cb0dbfcabf9a2cb788e79a5c791a4aa656099ac51 1ad897729d19bdbc5f5c245643d5a9fe4f7cb446b19d771727958dfe19816138 0673ffa6ff447ee98fbb5dfb638ddbe913bddd13fcf44d22c97deac24f405e6d 12112cbd40acfc7b6b8979d6bd18db82eb69c7e4819529a8d7c3f757330326f1 d64ce27eb728289e7caf6a42b9f197b350d23d83ba92f7bda5a9e4a6bafb20e4 1.13900810844582660e-5 4.76401769016014351e-8 1.68277133939878457e-14 4.76401769015972926e-8 1.13899814540709027e-5 4.37055868292168896e-16 4.41446398611719696e-16 1.08420217248550443e-16 1.08420217248550443e-16 4.67698960953489902e-15 4.55443115163272033e-15 0.00000000000000000e0 4.44089209850062616e-16 8.20102492468546607e-1 8.20102493784530928e-1 9.17321178802507896e-5 9.17321178802508710e-5 3.33088006154943627e-4 1.88697318453573598e-7 2.84360936839650268e-8 4.27279967263337522e-21 1.44275507564492196e-3 1.88697318453573756e-7 2.84360936844018807e-8 1.56576745248930261e-20 1.44275507544135671e-3 1.88697316183987276e-7 2.32828503565837342e-8 4.77190738020744451e-21 1.44214089106763262e-3 1.88697291804390750e-7 2.32762551538345749e-8 6.05110972242343943e-21 1.44196977561758923e-3\nNATIVE local 12112cbd40acfc7b6b8979d6bd18db82eb69c7e4819529a8d7c3f757330326f1 418497454d188df6f4ae2def32197e67db4780009622747346bca2a37fae2c59 0.00000000000000000e0 8.08621501473277356e-16 1.01851547096775549e-15 4.41446398611719696e-16 4.84032533476047063e-15\nRULE local c5315c1d6cb665019e1fd5d864ea41a56a26e8ea135f6de82f68fb0613ccccfc beb0dc2b0e2a265fcd670e2ae24a2bc2aaa89064981f30444213e9f1e614311a d102d005d595a69a5348dbcffe4565517ef08ada775f1d669de69352565847b2 12112cbd40acfc7b6b8979d6bd18db82eb69c7e4819529a8d7c3f757330326f1 6d57c7bcf459ee838291209ccfd7ff262ccfc50ceb7355e2daca584374c79c80 1.14351544205074698e-5 3.11517629471694333e-7 8.60346472678749740e-12 3.11517629352893144e-7 1.14309104356293598e-5 4.47848996436357693e-16 4.41446398611719696e-16 1.21217487951527006e-16 1.21217487951527006e-16 4.80763173401289526e-15 4.83941483980878978e-15 0.00000000000000000e0 4.44089209850062616e-16 8.20102495902765738e-1 8.20102497300506439e-1 9.13635201930547956e-5 9.13635201930548634e-5 3.32232192397404608e-4 1.88276232512708440e-7 2.84232248446691077e-8 1.23482302031240157e-20 1.67333909008592486e-3 1.88276232512708175e-7 2.84235505738186510e-8 1.41812075811033795e-20 1.67333917698392581e-3 1.88276135469475023e-7 4.47376339271519529e-8 2.38849099570077043e-20 1.66904630248933912e-3 1.88276117303583105e-7 4.47158134127202957e-8 2.54249914843791570e-20 1.66890570486660610e-3\nNATIVE jump 3a161a70f302b16fd53f0f1dcbea627b04e61e2aac92adfbebc7472b0dfaba01 b44eef416b73806e662f36a6236cd4c7889b884daea6799bb7c73150d620b96a 1.16232898703032624e-5 3.84715522885707341e-10 8.95697992872715386e-16 4.37265940819700333e-16 4.67550247461943998e-15\nRULE jump 9d083be100e17b8e4c4dd64873a6b3f1809bf771f15520d0fdf3bfc6dd0ec7ac c8bba18b9950bdaf3b5baff31d8835153cea3fc17917f0c2ad7bb94f2aeab8fb 747571547fbbc19f02257a8006a6367bb2f05fab53ef122faf901d1c279409fd 12112cbd40acfc7b6b8979d6bd18db82eb69c7e4819529a8d7c3f757330326f1 fce2615bbe2ce7d40892d87e4108b3e36436ef2b3b8775494f7fc67f6525bf95 1.14376626745355871e-5 2.84607268727207109e-7 3.48349744227591251e-14 2.84607268727209756e-7 1.14341211362768239e-5 5.47495259760012230e-16 4.41446398611719696e-16 1.08420217248550443e-16 1.21217487951527006e-16 4.72256730094784580e-15 4.67431607213987406e-15 0.00000000000000000e0 4.44089209850062616e-16 8.20102495930519759e-1 8.20102497320846835e-1 9.13613953795460061e-5 9.13613953795460604e-5 3.32148522465546621e-4 1.88259772192593865e-7 7.84343870667741222e-8 1.45857132463961882e-20 1.68251224707462979e-3 1.88259772192593891e-7 7.84343870670001212e-8 2.16535093267369446e-20 1.68251224708485447e-3 1.88259691191297002e-7 7.86798371004192546e-8 1.86739558233758172e-20 1.68302663742137177e-3 1.88259673913177563e-7 7.86741873802456205e-8 5.02932778115476480e-21 1.68291106614844831e-3\nGAS 9.99999999911822091e-1 9.99999998269560320e-1 4.67698960953489902e-15\nGAS 9.99999999815670004e-1 9.99999998512633437e-1 4.38920264175371661e-15\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 402 filtered out; finished in 0.71s\n\n"
+    },
+    "damaged_field": {
+      "name": "om26-itsse61269cec-damaged-field.1",
+      "args": [
+        "timeout",
+        "600",
+        "./solver",
+        "--exact",
+        "moving3::frozen_tube::faces::recovery::common::damaged_field",
+        "--nocapture"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "3Gi",
+      "inputs": {
+        "solver": "e04ae2ad11b89db9239e971c7e4a3fbbcc7a8f79b7bdd397c33aa4499caaaee0"
+      },
+      "command_sha256": "511345b6f1333f0d57076ad18cd6ce38a63cd663fd46c28ef1f2a3808fd53544",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "3c8f49bfa694801e11d8f7b513905e8a17dfa21d74bd1b5582b043250fdf9be5",
+      "start": "Wed Dec 30 11:23:09 AM UTC 2026",
+      "end": "Wed Dec 30 11:23:10 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "3221225472"
+      ],
+      "receipt": "Wed Dec 30 11:23:09 AM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\ne04ae2ad11b89db9239e971c7e4a3fbbcc7a8f79b7bdd397c33aa4499caaaee0  solver\nWed Dec 30 11:23:10 AM UTC 2026\nstatus 0\n3c8f49bfa694801e11d8f7b513905e8a17dfa21d74bd1b5582b043250fdf9be5  progress\n",
+      "progress": "\nrunning 1 test\ntest moving3::frozen_tube::faces::recovery::common::damaged_field ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 402 filtered out; finished in 0.28s\n\n"
+    }
+  },
+  "reader": {
+    "rates": {
+      "name": "om26-itsse61269cet4f01c-rates.1",
+      "args": [
+        "timeout",
+        "600",
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_measure.Reader.test_rates"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "3Gi",
+      "inputs": {
+        "measure.py": "2f432902d8eadc3b278823d48ee38b2704c29d0418e5748f8def0f98a2431a56",
+        "extract.py": "53ab9dfd86051d86a9d7a31c49144234c0c5ab269d724154e0e4a057d68c6a01",
+        "test_measure.py": "3f60b8f57883da088f3df2cbbfda39a27392b814405fe44849e3c07dcadb772c"
+      },
+      "command_sha256": "cbff9e56277e7aec18d3a86501a97c35ca206cdc1ccfba44ad11d8043d63aec8",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "33bf72fb20a40017d4ea395b28b5adf589b61dea9db6f6567f58281e9abc083a",
+      "start": "Wed Dec 30 11:21:42 AM UTC 2026",
+      "end": "Wed Dec 30 11:21:42 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "3221225472"
+      ],
+      "receipt": "Wed Dec 30 11:21:42 AM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\n2f432902d8eadc3b278823d48ee38b2704c29d0418e5748f8def0f98a2431a56  measure.py\n53ab9dfd86051d86a9d7a31c49144234c0c5ab269d724154e0e4a057d68c6a01  extract.py\n3f60b8f57883da088f3df2cbbfda39a27392b814405fe44849e3c07dcadb772c  test_measure.py\nWed Dec 30 11:21:42 AM UTC 2026\nstatus 0\n33bf72fb20a40017d4ea395b28b5adf589b61dea9db6f6567f58281e9abc083a  progress\n",
+      "progress": "test_rates (test_measure.Reader.test_rates) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+    },
+    "norm": {
+      "name": "om26-itsse61269cet4f01c-norm.1",
+      "args": [
+        "timeout",
+        "600",
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_measure.Reader.test_norm"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "3Gi",
+      "inputs": {
+        "measure.py": "2f432902d8eadc3b278823d48ee38b2704c29d0418e5748f8def0f98a2431a56",
+        "extract.py": "53ab9dfd86051d86a9d7a31c49144234c0c5ab269d724154e0e4a057d68c6a01",
+        "test_measure.py": "3f60b8f57883da088f3df2cbbfda39a27392b814405fe44849e3c07dcadb772c"
+      },
+      "command_sha256": "8457ef1f2f60861327bd8570aa370c4ca8e85dc2ea114703fd1640109a2ccd0c",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "ee9bdc01b4180060ad7e6e43eb8016e74d05dfb6e7c02820b731382e23e55cd0",
+      "start": "Wed Dec 30 11:21:40 AM UTC 2026",
+      "end": "Wed Dec 30 11:21:40 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "3221225472"
+      ],
+      "receipt": "Wed Dec 30 11:21:40 AM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\n2f432902d8eadc3b278823d48ee38b2704c29d0418e5748f8def0f98a2431a56  measure.py\n53ab9dfd86051d86a9d7a31c49144234c0c5ab269d724154e0e4a057d68c6a01  extract.py\n3f60b8f57883da088f3df2cbbfda39a27392b814405fe44849e3c07dcadb772c  test_measure.py\nWed Dec 30 11:21:40 AM UTC 2026\nstatus 0\nee9bdc01b4180060ad7e6e43eb8016e74d05dfb6e7c02820b731382e23e55cd0  progress\n",
+      "progress": "test_norm (test_measure.Reader.test_norm) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+    },
+    "power": {
+      "name": "om26-itsse61269cet4f01c-power.1",
+      "args": [
+        "timeout",
+        "600",
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_measure.Reader.test_power"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "3Gi",
+      "inputs": {
+        "measure.py": "2f432902d8eadc3b278823d48ee38b2704c29d0418e5748f8def0f98a2431a56",
+        "extract.py": "53ab9dfd86051d86a9d7a31c49144234c0c5ab269d724154e0e4a057d68c6a01",
+        "test_measure.py": "3f60b8f57883da088f3df2cbbfda39a27392b814405fe44849e3c07dcadb772c"
+      },
+      "command_sha256": "98efe3d4d8514557762416f3ae0606399c408e2fd0693b5bc046cc5ffaa7ae1f",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "d8411d6f4531f234a6180e259b35585adeed4eccfdbaf8f7c8e8b4d167072337",
+      "start": "Wed Dec 30 11:21:47 AM UTC 2026",
+      "end": "Wed Dec 30 11:21:47 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "3221225472"
+      ],
+      "receipt": "Wed Dec 30 11:21:47 AM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\n2f432902d8eadc3b278823d48ee38b2704c29d0418e5748f8def0f98a2431a56  measure.py\n53ab9dfd86051d86a9d7a31c49144234c0c5ab269d724154e0e4a057d68c6a01  extract.py\n3f60b8f57883da088f3df2cbbfda39a27392b814405fe44849e3c07dcadb772c  test_measure.py\nWed Dec 30 11:21:47 AM UTC 2026\nstatus 0\nd8411d6f4531f234a6180e259b35585adeed4eccfdbaf8f7c8e8b4d167072337  progress\n",
+      "progress": "test_power (test_measure.Reader.test_power) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+    },
+    "pressure": {
+      "name": "om26-itsse61269cet4f01c-pressure.1",
+      "args": [
+        "timeout",
+        "600",
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_measure.Reader.test_pressure"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "3Gi",
+      "inputs": {
+        "measure.py": "2f432902d8eadc3b278823d48ee38b2704c29d0418e5748f8def0f98a2431a56",
+        "extract.py": "53ab9dfd86051d86a9d7a31c49144234c0c5ab269d724154e0e4a057d68c6a01",
+        "test_measure.py": "3f60b8f57883da088f3df2cbbfda39a27392b814405fe44849e3c07dcadb772c"
+      },
+      "command_sha256": "181071656161a34e6434fb98a0033564c7d040d0bdc29174423d0d76ccf24b28",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "b5e5d72b8b53b3127281ac1183d574541ef316a9c961f849cbf166f1558b70c1",
+      "start": "Wed Dec 30 11:21:45 AM UTC 2026",
+      "end": "Wed Dec 30 11:21:45 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "3221225472"
+      ],
+      "receipt": "Wed Dec 30 11:21:45 AM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\n2f432902d8eadc3b278823d48ee38b2704c29d0418e5748f8def0f98a2431a56  measure.py\n53ab9dfd86051d86a9d7a31c49144234c0c5ab269d724154e0e4a057d68c6a01  extract.py\n3f60b8f57883da088f3df2cbbfda39a27392b814405fe44849e3c07dcadb772c  test_measure.py\nWed Dec 30 11:21:45 AM UTC 2026\nstatus 0\nb5e5d72b8b53b3127281ac1183d574541ef316a9c961f849cbf166f1558b70c1  progress\n",
+      "progress": "test_pressure (test_measure.Reader.test_pressure) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+    },
+    "native": {
+      "name": "om26-itsse61269cet4f01c-native.1",
+      "args": [
+        "timeout",
+        "600",
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_measure.Reader.test_native"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "3Gi",
+      "inputs": {
+        "measure.py": "2f432902d8eadc3b278823d48ee38b2704c29d0418e5748f8def0f98a2431a56",
+        "extract.py": "53ab9dfd86051d86a9d7a31c49144234c0c5ab269d724154e0e4a057d68c6a01",
+        "test_measure.py": "3f60b8f57883da088f3df2cbbfda39a27392b814405fe44849e3c07dcadb772c"
+      },
+      "command_sha256": "891c700cbfac0134f8944f91c4e1e369468a9e30ae53dd2ae7be7a67456f73c2",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "c9003b2c215f8f5c3e181a234b155a859b26e3be369d3d0f3d2004de46c8231e",
+      "start": "Wed Dec 30 11:21:37 AM UTC 2026",
+      "end": "Wed Dec 30 11:21:37 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "3221225472"
+      ],
+      "receipt": "Wed Dec 30 11:21:37 AM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\n2f432902d8eadc3b278823d48ee38b2704c29d0418e5748f8def0f98a2431a56  measure.py\n53ab9dfd86051d86a9d7a31c49144234c0c5ab269d724154e0e4a057d68c6a01  extract.py\n3f60b8f57883da088f3df2cbbfda39a27392b814405fe44849e3c07dcadb772c  test_measure.py\nWed Dec 30 11:21:37 AM UTC 2026\nstatus 0\nc9003b2c215f8f5c3e181a234b155a859b26e3be369d3d0f3d2004de46c8231e  progress\n",
+      "progress": "test_native (test_measure.Reader.test_native) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+    }
+  },
+  "comparison": {
+    "name": "om26-itsse61269cea4f01c-compare.1",
+    "args": [
+      "timeout",
+      "600",
+      "python3",
+      "-B",
+      "measure.py"
+    ],
+    "threads": 1,
+    "cpu": 1,
+    "memory": "3Gi",
+    "inputs": {
+      "measure.py": "2f432902d8eadc3b278823d48ee38b2704c29d0418e5748f8def0f98a2431a56",
+      "extract.py": "53ab9dfd86051d86a9d7a31c49144234c0c5ab269d724154e0e4a057d68c6a01",
+      "measurements.json": "843b82fff477cc43c64993b0c676660e6b28b361fabb326322f472e140df9784",
+      "report16.json": "f6161655b48d64cc60b0b5be12e4125841e80568367154f3eef5a421bdf007c5",
+      "pairs16.xz": "099ed3764ce5f16614844692e67c1c916b6fed7249bdccab12d1c66e39703407",
+      "recovery16.xz": "459c96401434c5f2abc636c0bdc07522b660e51f6803efbbce916053d4545e8c",
+      "report32.json": "f4c6c82f084edb15deea68d689efd4c6e7efc03504187036e12410775369813d",
+      "pairs32.xz": "5b474742c244fd3f623975f2f3e237c20cced07e6444ae690d7f3ae03effbb15",
+      "recovery32.xz": "f85f1a3b1692c3cbae6105119a215663308ef69689781b37af5f5c042bd572e2"
+    },
+    "command_sha256": "ea276b1e17244b11bfafd7c61436f5cedd22cd57c227cddb34bb7e998d81d67a",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "output_sha256": "95e1883b711ab88ec2aa513b4a8fe271ed6d7245244bd414a5c78e4d639e03f5",
+    "start": "Wed Dec 30 11:25:59 AM UTC 2026",
+    "end": "Wed Dec 30 11:26:00 AM UTC 2026",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "3221225472"
+    ],
+    "receipt": "Wed Dec 30 11:25:59 AM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\n2f432902d8eadc3b278823d48ee38b2704c29d0418e5748f8def0f98a2431a56  measure.py\n53ab9dfd86051d86a9d7a31c49144234c0c5ab269d724154e0e4a057d68c6a01  extract.py\n843b82fff477cc43c64993b0c676660e6b28b361fabb326322f472e140df9784  measurements.json\nf6161655b48d64cc60b0b5be12e4125841e80568367154f3eef5a421bdf007c5  report16.json\n099ed3764ce5f16614844692e67c1c916b6fed7249bdccab12d1c66e39703407  pairs16.xz\n459c96401434c5f2abc636c0bdc07522b660e51f6803efbbce916053d4545e8c  recovery16.xz\nf4c6c82f084edb15deea68d689efd4c6e7efc03504187036e12410775369813d  report32.json\n5b474742c244fd3f623975f2f3e237c20cced07e6444ae690d7f3ae03effbb15  pairs32.xz\nf85f1a3b1692c3cbae6105119a215663308ef69689781b37af5f5c042bd572e2  recovery32.xz\nWed Dec 30 11:26:00 AM UTC 2026\nstatus 0\n95e1883b711ab88ec2aa513b4a8fe271ed6d7245244bd414a5c78e4d639e03f5  progress\n"
+  }
+}

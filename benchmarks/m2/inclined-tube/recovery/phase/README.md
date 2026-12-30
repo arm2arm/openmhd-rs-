@@ -139,3 +139,8 @@ The [complete measurements](report.json), [workflow records](runs.json)
 and [replay guide](REPLAY.md) cover four controls, four trajectory
 reductions, the printed paths and one joint comparison. All ten
 workflows verified on REANA.
+
+The [common-state comparison](../same-state/README.md) now measures
+all three inputs on those two archived Local states. Drift reduced
+the incompatible fraction on both meshes but left the axial rate
+difference negative at the later time.
