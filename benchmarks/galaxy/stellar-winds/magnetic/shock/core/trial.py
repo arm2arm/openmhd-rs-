@@ -41,16 +41,19 @@ def path_for(phase, tag):
 
 
 def packet(phase, tag, command):
-    path = path_for(phase, tag)
+    return checked(phase, tag, command, path_for(phase, tag), GROUPS[phase], BINARY)
+
+
+def checked(phase, tag, command, path, group, binary):
     data = path.read_bytes()
     if path.suffix == ".xz":
         data = lzma.decompress(data)
     name, digest, body = data.split(b"\n", 2)
-    require(name.decode() == f"om26-{GROUPS[phase]}-{tag}.1", tag + " workflow")
-    require(digest.decode() == sha(script(command, BINARY).encode()) + "  execute.sh", tag + " script")
+    require(name.decode() == f"om26-{group}-{tag}.1", tag + " workflow")
+    require(digest.decode() == sha(script(command, binary).encode()) + "  execute.sh", tag + " script")
     raw, receipt = body.split(b"--- REANA receipt ---\n")
     lines = receipt.decode().splitlines()
-    require(lines[-4] == BINARY + "  solver" and lines[-1] == sha(raw) + "  progress", tag + " checksums")
+    require(lines[-4] == binary + "  solver" and lines[-1] == sha(raw) + "  progress", tag + " checksums")
     text = raw.decode()
     require(text.startswith(f"\nrunning 1 test\ntest {command.split()[-1]} ... "), tag + " test")
     if phase != "controls" and "\nSTOP " in text:
