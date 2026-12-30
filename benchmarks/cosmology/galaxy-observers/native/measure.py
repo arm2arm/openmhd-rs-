@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from observers import check, digest, observe, require
 from parent_halo import Catalogue, Particle, distance
 
-ENDS = {"dense": (.0100001, .0100002), "seed": (.0100001, .0100002),
+ENDS = {"launch": (.0100001, .0100002), "dense": (.0100001, .0100002), "seed": (.0100001, .0100002),
         "active": (.0101, .010101, .010102)}
 H = .678
 UNIT = 1e10 / H
@@ -78,7 +78,7 @@ def live(root, a):
 
 def prepare(root, case):
     meta = dict(run=case, side=4, box=BOX, units="1e10 Msun/h, comoving Mpc/h")
-    spec = dict(**meta, start_a=.01, h=H, holes=case != "dense", winds=case != "dense",
+    spec = dict(**meta, start_a=.01, h=H, holes=case in ("active", "seed"), winds=case != "dense",
                 initial_baryons=live(root, .01)[3]["gas"], segments=["box"], snapshots=[])
     for a in ENDS[case]:
         info, halos, particles, *_ = live(root, a)
@@ -121,7 +121,7 @@ def audit_rates(raw, births, source):
 
 
 def audit_transfers(root, case, raw, source, mass):
-    holes = native(root, "holes") if case != "dense" else [None] * len(raw)
+    holes = native(root, "holes") if case in ("active", "seed") else [None] * len(raw)
     winds = native(root, "winds") if case != "dense" else [None] * len(raw)
     spent, launched, events, seeded, accreted = 0., 0., 0, [], []
     residuals = []
@@ -133,14 +133,22 @@ def audit_transfers(root, case, raw, source, mass):
             check(math.fsum(accreted), float(h["accreted"]), "accretion sum")
             check(float(h["heat_step"]), .005 * 299792.458**2 * accreted[-1], "feedback")
             check(float(h["heat"]), .005 * 299792.458**2 * math.fsum(accreted), "total heat")
+        if w:
             check(float(w["earned_J"]), float(w["spent_J"]) + float(w["pending_J"]), "wind")
             check(epoch["kicked_msun"], float(w["launched_kg"]) * 6.67430e-11 / 1.3271244e20,
                   "kicks")
             spent, launched, events = float(w["spent_J"]), epoch["kicked_msun"], int(w["events"])
             require(events == epoch["kick_events"], "kick count")
+            if case == "launch":
+                expected_kg = float(row["expected"]) * UNIT * 1.3271244e20 / 6.67430e-11
+                require(float(w["loading"]) == 1e8 and float(w["fraction"]) == .25, "wind setup")
+                check(spent, float(w["launched_kg"]) * float(w["earned_J"]) / (1e8 * expected_kg),
+                      "launch debit")
         total = math.fsum([float(row["gas"]), float(row["drawn"]), *seeded, *accreted])
         check(total / mass, 1, "gas change versus transfers")
         residuals.append((total - mass) / mass)
+    if case == "launch":
+        require(events > 0 and spent > 0 and launched > 0, "missing wind launch")
     return holes, dict(seed=math.fsum(seeded), accreted=math.fsum(accreted), wind_events=events,
                        kicked_msun=launched, spent_j=spent, max_transfer_residual=max(map(abs, residuals)))
 

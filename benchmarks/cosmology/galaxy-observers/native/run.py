@@ -18,7 +18,9 @@ def integrate(root, case):
     box = root / "box"
     for index, end in enumerate(ENDS[case], 1):
         args = ["stars-zero-uv", "--dense", "4", str(end), "1", str(box), "0.678", "1e-12", "17"]
-        if case != "dense":
+        if case == "launch":
+            args.extend(["--wind-fraction", "0.25", "--wind-loading", "1e8"])
+        elif case != "dense":
             radius = "245" if case == "active" else "1"
             args.extend(["--k08-bh", str(ENDS[case][0]), "0", radius,
                          "--wind-fraction", "0.1", "--wind-loading", "2"])
