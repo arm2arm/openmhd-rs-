@@ -1,3 +1,5 @@
+mod component;
+pub use component::{ShortAdvance, ShortClock, ShortLevel};
 mod crossing;
 pub use crossing::CrossingReport;
 mod trace;
@@ -274,6 +276,7 @@ impl ComovingSystem {
                     .or_else(|| self.block_short_range.clone())
             },
             tree_work: crossing,
+            component_work: None,
             tree: self.block_mesh_force.as_ref().and_then(|e| e.tree.clone()),
             pending_kicks: vec![(0.0, 0); bins.len()],
         };
@@ -352,6 +355,7 @@ struct BlockIntegrator<'a> {
     short_range: Option<Arc<ShortRange>>,
     tree: Option<Arc<TreeImpulse>>,
     tree_work: Option<&'a mut CrossingReport>,
+    component_work: Option<&'a mut [ShortLevel]>,
     pending_kicks: Vec<(f64, u64)>,
     traces: Vec<trace::ShortTrace>,
 }
@@ -433,7 +437,14 @@ impl BlockIntegrator<'_> {
                     self.particles,
                     self.background.gravitational_constant(),
                 )?;
-                mesh_kick(self.particles, &tree.acceleration, factor)?;
+                component::kick(
+                    self.particles,
+                    &tree.acceleration,
+                    factor,
+                    self.component_work
+                        .as_deref_mut()
+                        .map(|rows| &mut rows[bin]),
+                )?;
                 let (covered, exact, groups) =
                     (tree.covered_pairs, tree.exact_pairs, tree.accepted_groups);
                 return self.record_tree(bin, covered, exact, groups, multiplicity);
@@ -445,7 +456,14 @@ impl BlockIntegrator<'_> {
                 self.background.gravitational_constant(),
                 Some((self.particle_bins, bin as u8)),
             )?;
-            mesh_kick(self.particles, &field.acceleration, factor)?;
+            component::kick(
+                self.particles,
+                &field.acceleration,
+                factor,
+                self.component_work
+                    .as_deref_mut()
+                    .map(|rows| &mut rows[bin]),
+            )?;
             return self.record_tree(
                 bin,
                 field.covered_pairs,

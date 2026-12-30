@@ -100,7 +100,7 @@ pub(super) fn field(state: &State, mesh: &ParticleMesh) -> Result<Field> {
         .collect();
     let planes =
         periodic_plane_gravity(1., 1., state.grid.softening(), &edges, &masses, &particles)?;
-    let dark = State::point_field(&state.dm, mesh)?;
+    let dark = State::point_field_split(&state.dm, mesh, state.clock.is_some())?;
     let mut rows = Vec::with_capacity(n);
     let mut acceleration = Vec::with_capacity(2 * count);
     let mut potential = Vec::with_capacity(2 * count);
@@ -127,6 +127,15 @@ pub(super) fn field(state: &State, mesh: &ParticleMesh) -> Result<Field> {
         acceleration.push([gg.acceleration + gd.acceleration, 0., 0.]);
         potential.push(gg.potential + gd.potential);
     }
+    let slow = dark.slow.map(|long| {
+        let mut outer = Vec::with_capacity(2 * count);
+        outer.extend_from_slice(&acceleration);
+        for (mut g, dg) in long.into_iter().zip(&planes.particles_from_gas) {
+            g[0] += dg.acceleration;
+            outer.push(g);
+        }
+        outer
+    });
     for (i, dg) in planes.particles_from_gas.iter().enumerate() {
         let mut g = dark.acceleration[i];
         g[0] += dg.acceleration;
@@ -140,6 +149,7 @@ pub(super) fn field(state: &State, mesh: &ParticleMesh) -> Result<Field> {
         spread,
     ];
     Ok(Field {
+        slow,
         acceleration,
         potential,
         mesh_pair: dark.mesh_pair,

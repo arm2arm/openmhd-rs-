@@ -41,6 +41,11 @@ fn controls(case: Case, grid: Grid) -> [f64; 12] {
 impl State {
     pub(super) fn checkpoint(&self) -> Result<Vec<u8>> {
         let mut data = Encoder::new();
+        clock::validate(self.clock, self.grid)?;
+        if let Some(policy) = self.clock {
+            data.string("c2-dark-short-v1");
+            data.string(&clock::header(policy));
+        }
         data.string(self.grid.restart_tag(self.case));
         data.string(self.case.name());
         data.usize(self.case.side());
@@ -64,8 +69,23 @@ impl State {
     }
 
     pub(super) fn restore(case: Case, grid: Grid, bytes: &[u8]) -> Result<Self> {
+        Self::restore_clock(case, grid, None, bytes)
+    }
+
+    pub(super) fn restore_clock(
+        case: Case,
+        grid: Grid,
+        clock: Option<cosmology::ShortClock>,
+        bytes: &[u8],
+    ) -> Result<Self> {
+        clock::validate(clock, grid)?;
         let (gas, metadata) = PeriodicMhd3::from_checkpoint(bytes)?;
         let mut data = Decoder::new(&metadata);
+        if let Some(policy) = clock
+            && (data.string()? != "c2-dark-short-v1" || data.string()? != clock::header(policy))
+        {
+            return Err("incompatible dark short clock".into());
+        }
         if data.string()? != grid.restart_tag(case)
             || data.string()? != case.name()
             || data.usize()? != case.side()
@@ -117,6 +137,7 @@ impl State {
         Ok(Self {
             case,
             grid,
+            clock,
             gas,
             dm,
             j,
