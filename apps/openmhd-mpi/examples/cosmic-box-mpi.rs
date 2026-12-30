@@ -24,6 +24,7 @@ fn profile_report(rank: i32, report: profile::Report) {
         .unwrap_or_default()
         * 1024;
     println!("MPI_PEAK {rank} {peak}");
+    println!("MPI_TEAM {rank} {}", mhd_parallel::team_size());
     let rows = std::iter::once(("all", report.total)).chain(report.phases);
     for (name, row) in rows {
         println!(

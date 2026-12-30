@@ -12,11 +12,12 @@ use galaxy_ism::{
     closure::{Closure, Parameters, ThresholdGas},
     cooling::Primordial,
     photo::PhotoRates,
-    source::{Cell, Interstellar},
-    stars::RandomStars,
+    source::{Cell, Interstellar, Transfers},
+    stars::{RandomStars, StarParticle},
 };
 use galaxy_types::{CellId, EntityId, ParticleId};
 use mhd_parallel::peers::{current, profile::phase};
+use rayon::prelude::*;
 
 mod checkpoint;
 pub(super) mod k08;
@@ -373,89 +374,138 @@ impl Universe {
             ..SourceBudget::default()
         };
         let mut active = Vec::new();
-        for (local, i) in self.gas.own().enumerate() {
-            let name = self.gas.name(i);
-            let fail = |error| CosmicError::Source { cell: name, error };
-            let mut q = self.gas.cells[i];
-            let volume = self.gas.mesh.shapes[i].volume;
-            let cell = Cell {
-                gas: q.mass * mass,
-                cold: q.tracers[1] * mass,
-                thermal: q.thermal() * energy / (a * a),
-                metals: q.tracers[0] * mass,
-                volume: volume * (a * length).powi(3),
-            };
-            let fraction = cell.metals / cell.gas;
-            if !(0.0..=parameters.largest_metal_fraction).contains(&fraction) {
-                return Err(fail(IsmError::TracerRange(fraction)));
-            }
-            let parent = CellId::new(EntityId::new(0, name as u64));
-            let out = sources
-                .draws
-                .advance(
-                    &model,
-                    &cell,
-                    parent,
-                    u128::from(self.steps),
-                    start,
-                    seconds,
-                )
-                .map_err(fail)?;
-            let t = out.smooth.transfers;
-            let expected = out.expected / mass;
-            sources.expected_by_cell[local] = expected;
-            if sources.wind.is_some() && out.expected > 0.0 {
-                active.push((i, out.expected));
-            }
-            budget.expected += expected;
-            budget.formed += t.formed / mass;
-            budget.returned += parameters.returned_fraction * t.formed / mass;
-            budget.new_metals += parameters.metal_yield * expected;
-            budget.cooled += t.cooled / energy;
-            budget.heated += t.heated / energy;
-            budget.supernovae +=
-                parameters.returned_fraction * parameters.supernova_energy() * t.formed / energy;
-            if let Some(draw) = out.star {
-                let velocity = q.velocity();
-                let peculiar = scale(a.recip(), velocity);
-                let star = Star {
-                    id: ParticleId::new(EntityId::new(0, (first + sources.stars.len()) as u64)),
-                    parent,
-                    step: self.steps,
-                    birth_a: a,
-                    birth_seconds: start + seconds,
-                    mass: draw.mass / mass,
-                    metals: draw.metals / mass,
-                    thermal: draw.thermal / energy,
-                    position: self.gas.home(i),
-                    velocity,
+        // Each cell reads its own opening state. Keep only the final
+        // draw and transfers, releasing the adaptive cooling history on
+        // the worker. A bounded batch also bounds the memory on a large rank.
+        struct Update {
+            parent: CellId,
+            thermal_before: f64,
+            cell: Cell,
+            expected: f64,
+            transfers: Transfers,
+            star: Option<StarParticle>,
+        }
+        const BATCH: usize = 1024;
+        let own = self.gas.own();
+        let draws = sources.draws;
+        let parallel = mhd_parallel::team_size() > 1;
+        let mut batch = Vec::new();
+        for lo in own.clone().step_by(BATCH) {
+            let ids = lo..(lo + BATCH).min(own.end);
+            let solve = |i: usize| {
+                let name = self.gas.name(i);
+                let fail = |error| CosmicError::Source { cell: name, error };
+                let q = self.gas.cells[i];
+                let volume = self.gas.mesh.shapes[i].volume;
+                let cell = Cell {
+                    gas: q.mass * mass,
+                    cold: q.tracers[1] * mass,
+                    thermal: q.thermal() * energy / (a * a),
+                    metals: q.tracers[0] * mass,
+                    volume: volume * (a * length).powi(3),
                 };
-                budget.drawn += star.mass;
-                budget.stellar_metals += star.metals;
-                budget.stellar_momentum = shift(budget.stellar_momentum, star.mass, peculiar);
-                budget.stellar_thermal += star.thermal;
-                budget.stellar_kinetic += 0.5 * star.mass * dot(peculiar, peculiar);
-                q.mass -= star.mass;
-                q.momentum = shift(q.momentum, -star.mass, velocity);
-                q.energy -= 0.5 * star.mass * dot(velocity, velocity);
-                sources.stars.push(star);
+                let fraction = cell.metals / cell.gas;
+                if !(0.0..=parameters.largest_metal_fraction).contains(&fraction) {
+                    return Err(fail(IsmError::TracerRange(fraction)));
+                }
+                let parent = CellId::new(EntityId::new(0, name as u64));
+                let out = draws
+                    .advance(
+                        &model,
+                        &cell,
+                        parent,
+                        u128::from(self.steps),
+                        start,
+                        seconds,
+                    )
+                    .map_err(fail)?;
+                Ok(Update {
+                    parent,
+                    thermal_before: cell.thermal,
+                    cell: out.cell,
+                    expected: out.expected,
+                    transfers: out.smooth.transfers,
+                    star: out.star,
+                })
+            };
+            if parallel {
+                ids.clone()
+                    .into_par_iter()
+                    .with_min_len(8)
+                    .map(solve)
+                    .collect_into_vec(&mut batch);
+            } else {
+                batch.extend(ids.clone().map(solve));
             }
-            // OWED stays with the gas. Update entropy from the sourced heat so
-            // the next cold-flow correction cannot undo cooling or heating.
-            q.energy += (out.cell.thermal - cell.thermal) * (a * a) / energy;
-            q.tracers[0] = out.cell.metals / mass;
-            q.tracers[1] = out.cell.cold / mass;
-            q.tracers[ENTROPY] = entropy(q.thermal(), q.mass, volume, self.gas.gamma);
-            if !(q.mass > q.tracers[1]
-                && q.tracers[1] >= 0.0
-                && q.thermal() > 0.0
-                && q.energy.is_finite()
-                && q.tracers.iter().all(|v| v.is_finite())
-                && (0.0..=parameters.largest_metal_fraction).contains(&(q.tracers[0] / q.mass)))
-            {
-                return Err(fail(IsmError::InvalidInput("post-source state")));
+            // Resolve errors, assign IDs and add non-associative source
+            // budgets in exactly the original order, before any peer calls.
+            for (i, result) in ids.zip(batch.drain(..)) {
+                let out = result?;
+                let local = i - own.start;
+                let parent = out.parent;
+                let name = parent.entity().counter() as usize;
+                let mut q = self.gas.cells[i];
+                let volume = self.gas.mesh.shapes[i].volume;
+                let t = out.transfers;
+                let expected = out.expected / mass;
+                sources.expected_by_cell[local] = expected;
+                if sources.wind.is_some() && out.expected > 0.0 {
+                    active.push((i, out.expected));
+                }
+                budget.expected += expected;
+                budget.formed += t.formed / mass;
+                budget.returned += parameters.returned_fraction * t.formed / mass;
+                budget.new_metals += parameters.metal_yield * expected;
+                budget.cooled += t.cooled / energy;
+                budget.heated += t.heated / energy;
+                budget.supernovae +=
+                    parameters.returned_fraction * parameters.supernova_energy() * t.formed
+                        / energy;
+                if let Some(draw) = out.star {
+                    let velocity = q.velocity();
+                    let peculiar = scale(a.recip(), velocity);
+                    let star = Star {
+                        id: ParticleId::new(EntityId::new(0, (first + sources.stars.len()) as u64)),
+                        parent,
+                        step: self.steps,
+                        birth_a: a,
+                        birth_seconds: start + seconds,
+                        mass: draw.mass / mass,
+                        metals: draw.metals / mass,
+                        thermal: draw.thermal / energy,
+                        position: self.gas.home(i),
+                        velocity,
+                    };
+                    budget.drawn += star.mass;
+                    budget.stellar_metals += star.metals;
+                    budget.stellar_momentum = shift(budget.stellar_momentum, star.mass, peculiar);
+                    budget.stellar_thermal += star.thermal;
+                    budget.stellar_kinetic += 0.5 * star.mass * dot(peculiar, peculiar);
+                    q.mass -= star.mass;
+                    q.momentum = shift(q.momentum, -star.mass, velocity);
+                    q.energy -= 0.5 * star.mass * dot(velocity, velocity);
+                    sources.stars.push(star);
+                }
+                // OWED stays with the gas. Update entropy from the sourced heat so
+                // the next cold-flow correction cannot undo cooling or heating.
+                q.energy += (out.cell.thermal - out.thermal_before) * (a * a) / energy;
+                q.tracers[0] = out.cell.metals / mass;
+                q.tracers[1] = out.cell.cold / mass;
+                q.tracers[ENTROPY] = entropy(q.thermal(), q.mass, volume, self.gas.gamma);
+                if !(q.mass > q.tracers[1]
+                    && q.tracers[1] >= 0.0
+                    && q.thermal() > 0.0
+                    && q.energy.is_finite()
+                    && q.tracers.iter().all(|v| v.is_finite())
+                    && (0.0..=parameters.largest_metal_fraction).contains(&(q.tracers[0] / q.mass)))
+                {
+                    return Err(CosmicError::Source {
+                        cell: name,
+                        error: IsmError::InvalidInput("post-source state"),
+                    });
+                }
+                self.gas.cells[i] = q;
             }
-            self.gas.cells[i] = q;
         }
         Ok(CellTransfers { budget, active })
     }
