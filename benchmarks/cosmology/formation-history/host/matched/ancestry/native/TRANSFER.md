@@ -18,7 +18,7 @@ Use h = 0.678, target mass 0.1 in units of 10¹⁰ solar masses/h, seed
 17 and shared gravity. Choose zero radiation explicitly, with no wind,
 sink, increased UV, redshift extrapolation or source advance.
 
-Require the signed input record of the matching trajectory, the
+Require the digest-verified input record of the matching trajectory, the
 two SHA-256 bindings and checksum of the original DXID0001 companion,
 full ID permutation, nonidentity order and the matching parent digest
 in `c2-origin.txt`. Verify header, all data pages, count, motion,
