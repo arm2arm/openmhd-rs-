@@ -1,0 +1,107 @@
+{
+  "full-16": {
+    "archived_sha256": "610d7564a9a9b226fea681f90bc759fc8195d9cda74c66757dc35ea926635969",
+    "frames": [
+      {
+        "conservative_density": 0.0,
+        "differing_cells": 5297,
+        "divergence": 3.0357660829594124e-17,
+        "field_over_scale": 1.3010426069826053e-15,
+        "potential_over_scale": 5.682069747727829e-17,
+        "pressure": 0.0,
+        "step": 0
+      },
+      {
+        "conservative_density": 1.4210854715202004e-14,
+        "differing_cells": 8192,
+        "divergence": 1.2064730724875572e-14,
+        "field_over_scale": 5.450049461864992e-13,
+        "potential_over_scale": 6.836433121564592e-13,
+        "pressure": 5.88418203051333e-15,
+        "step": 64
+      },
+      {
+        "conservative_density": 4.529709940470639e-14,
+        "differing_cells": 8192,
+        "divergence": 3.321208054667818e-14,
+        "field_over_scale": 1.1804905014078798e-12,
+        "potential_over_scale": 1.6038641658352845e-12,
+        "pressure": 1.3322676295501878e-14,
+        "step": 256
+      },
+      {
+        "conservative_density": 6.927791673660977e-14,
+        "differing_cells": 8192,
+        "divergence": 3.868877874318999e-14,
+        "field_over_scale": 1.5452458213245311e-12,
+        "potential_over_scale": 1.917195841405618e-12,
+        "pressure": 1.5765166949677223e-14,
+        "step": 512
+      },
+      {
+        "conservative_density": 6.394884621840902e-14,
+        "differing_cells": 8192,
+        "divergence": 4.238829339614503e-14,
+        "field_over_scale": 1.37332586408892e-12,
+        "potential_over_scale": 1.6865914755260893e-12,
+        "pressure": 1.687538997430238e-14,
+        "step": 768
+      },
+      {
+        "conservative_density": 6.661338147750939e-14,
+        "differing_cells": 8192,
+        "divergence": 3.220278319178427e-14,
+        "field_over_scale": 1.0219900243854359e-12,
+        "potential_over_scale": 1.221822509706489e-12,
+        "pressure": 1.9317880628477724e-14,
+        "step": 1024
+      }
+    ]
+  },
+  "short-16": {
+    "archived_sha256": "bdf41699d32d74630ddd54bff0b94b6fe7f2aa7f071bc67e024627845d4581b1",
+    "frames": [
+      {
+        "conservative_density": 0.0,
+        "differing_cells": 5297,
+        "divergence": 3.0357660829594124e-17,
+        "field_over_scale": 1.3010426069826053e-15,
+        "potential_over_scale": 5.682069747727829e-17,
+        "pressure": 0.0,
+        "step": 0
+      },
+      {
+        "conservative_density": 1.2434497875801753e-14,
+        "differing_cells": 8192,
+        "divergence": 6.960577947356938e-17,
+        "field_over_scale": 4.3543913327540395e-15,
+        "potential_over_scale": 5.769851276571792e-16,
+        "pressure": 6.439293542825908e-15,
+        "step": 64
+      }
+    ]
+  },
+  "short-32": {
+    "archived_sha256": "0f9f31749a055df70b790db0bfed0e89ea98810bfbb93266e872f3b5ebb0d31a",
+    "frames": [
+      {
+        "conservative_density": 0.0,
+        "differing_cells": 32255,
+        "divergence": 1.43982048506075e-16,
+        "field_over_scale": 2.909219710836648e-15,
+        "potential_over_scale": 5.682069747727829e-17,
+        "pressure": 0.0,
+        "step": 0
+      },
+      {
+        "conservative_density": 3.6415315207705135e-14,
+        "differing_cells": 65536,
+        "divergence": 6.591949208711867e-16,
+        "field_over_scale": 1.1490497181774136e-14,
+        "potential_over_scale": 1.3111992776996838e-15,
+        "pressure": 9.769962616701378e-15,
+        "step": 128
+      }
+    ]
+  }
+}

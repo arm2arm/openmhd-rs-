@@ -714,7 +714,12 @@ The [direct transport control](../benchmarks/m2/inclined-tube/transport/README.m
 prescribed the gas velocity and retained 81.98% at N = 32 after one
 crossing, with zero measured axial field. In the short N = 16, 32, 64
 series the mean magnetic translation error fell on both clocks, while
-its relative RMS rose and then fell. Agreement with Figure 15 remains open.
+its relative RMS rose and then fell. A [paired replay](../benchmarks/m2/inclined-tube/frozen/README.md)
+kept the same gas trajectory and face fluxes. At N = 16 after one
+crossing the corrected field retained 99.80% of its starting energy,
+versus 52.36% without the induction correction. Removing the correction
+moved both measures farther from the visible fixed-grid curves at the
+common short time at N = 16 and 32. Agreement with Figure 15 remains open.
 
 The [gas-driven blast](../benchmarks/m2/c03/live-blast/RESULTS.md)
 passed all six runs through t = 0.02, including boosts and exact
