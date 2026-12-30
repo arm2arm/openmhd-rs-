@@ -1,7 +1,7 @@
 //! Synchronized, rank-owned stellar source checkpoint. No process assembles
 //! a global particle or mesh table. Only metadata and one K08 orbit are common.
 use super::{
-    Accuracy, BAD, Conserved, CosmicError as Error, Dark, Domain, FlatLambdaCdm, GAMMA, Gas, Input,
+    Accuracy, BAD, Background, Conserved, CosmicError as Error, Dark, Domain, FlatLambdaCdm, GAMMA, Gas, Input,
     K08Config, Motion, Output, Star, StarConfig, StellarSources, Universe, header,
 };
 use crate::{cosmic::GravityClock, gas::bounds};
@@ -55,7 +55,8 @@ fn team(path: &Path, write: bool) -> Result<std::sync::Arc<dyn Peers>, Error> {
 }
 
 #[derive(Clone, Copy)]
-struct Settings {
+struct Settings<'a> {
+    radiation: &'a Background,
     background: FlatLambdaCdm,
     accuracy: Accuracy,
     config: StarConfig,
@@ -63,7 +64,7 @@ struct Settings {
     clock: GravityClock,
 }
 
-impl Settings {
+impl Settings<'_> {
     fn key(self) -> Result<Output, Error> {
         let (mode, eta, depth) = self.clock.settings();
         let magic = match (self.config.wind, self.clock) {
@@ -80,7 +81,7 @@ impl Settings {
         }
         out.put(&[eta, f64::from(depth)]);
         out.0
-            .extend(header(self.background, self.accuracy, self.config, self.k08)?.0);
+            .extend(header(self.background, self.accuracy, self.config, self.k08, self.radiation)?.0);
         Ok(out)
     }
 }
@@ -138,6 +139,7 @@ impl State {
             return Err(BAD);
         }
         let settings = Settings {
+            radiation: &s.radiation,
             background: run.background,
             accuracy: run.accuracy,
             config: s.config,
@@ -197,7 +199,7 @@ impl State {
         Ok(out.0)
     }
 
-    fn decode(bytes: &[u8], settings: Settings) -> Result<Self, Error> {
+    fn decode(bytes: &[u8], settings: Settings<'_>) -> Result<Self, Error> {
         if bytes.len() != HEADER || Sha256::digest(&bytes[..END]).as_slice() != &bytes[END..] {
             return Err(BAD);
         }
@@ -234,7 +236,7 @@ impl State {
         let steps = input.number()?;
         let repeated = input.number()?;
         // Never allocate the global gas count on a reader.
-        let mut sources = Box::new(StellarSources::local(settings.config, start, 0)?);
+        let mut sources = Box::new(StellarSources::local(settings.config, start, 0, settings.radiation.clone())?);
         sources.divided_stars = Some(stars);
         sources.last = input.budget()?;
         sources.total = input.budget()?;
@@ -469,8 +471,24 @@ impl Universe {
         k08: Option<K08Config>,
         clock: GravityClock,
     ) -> Result<Self, Error> {
+        Self::from_divided_checkpoint_with_radiation(
+            path, background, accuracy, config, k08, clock, Background::zero(),
+        )
+    }
+
+    /// Collectively require the original UV history along with the gravity clock.
+    pub fn from_divided_checkpoint_with_radiation(
+        path: &Path,
+        background: FlatLambdaCdm,
+        accuracy: Accuracy,
+        config: StarConfig,
+        k08: Option<K08Config>,
+        clock: GravityClock,
+        radiation: Background,
+    ) -> Result<Self, Error> {
         let peers = team(path, false)?;
         let settings = Settings {
+            radiation: &radiation,
             background,
             accuracy,
             config,

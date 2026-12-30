@@ -3,7 +3,7 @@
 
 use super::{CellTransfers, CosmicError, SourceBudget, Star, StarConfig, StellarSources, Universe};
 use crate::{
-    cosmic::{K08, K08Config},
+    cosmic::{Background, K08, K08Config},
     gas::Gas,
 };
 use galaxy_types::{CellId, EntityId, ParticleId};
@@ -27,6 +27,15 @@ impl Universe {
     /// belongs to rank n % P, at local index n / P. Expected masses follow
     /// [`Gas::own`] order, while both source budgets describe the full box.
     pub fn enable_divided_stars(&mut self, config: StarConfig) -> Result<(), CosmicError> {
+        self.enable_divided_stars_with_radiation(config, Background::zero())
+    }
+
+    /// As [Self::enable_divided_stars], requiring the same UV history on all owners.
+    pub fn enable_divided_stars_with_radiation(
+        &mut self,
+        config: StarConfig,
+        radiation: Background,
+    ) -> Result<(), CosmicError> {
         let peers = current().ok_or(INCONSISTENT)?;
         let ready = self.divided.is_some()
             && self
@@ -45,13 +54,14 @@ impl Universe {
         }
         let mut profile = vec![self.a, config.h, config.target_mass];
         profile.extend(config.seed.map(f64::from));
+        profile.extend(radiation.identity().map(f64::from));
         if let Some(model) = config.wind {
             profile.extend([model.fraction(), model.loading()]);
         }
         if !alike(&profile) {
             return Err(INCONSISTENT);
         }
-        let mut sources = StellarSources::local(config, self.a, self.gas.own().len())?;
+        let mut sources = StellarSources::local(config, self.a, self.gas.own().len(), radiation)?;
         sources.divided_stars = Some(0);
         self.sources = Some(Box::new(sources));
         Ok(())

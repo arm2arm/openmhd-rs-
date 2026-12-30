@@ -19,6 +19,12 @@
 //!
 //! `cosmic-box stars-zero-uv START.csv GROUP END HOURS FOLDER H TARGET SEED [--k08-bh SEED_A DARK_INDEX RADIUS_KPC_H] [--wind-fraction F --wind-loading ETA]`
 //!
+//! For the same source with an evolving uniform UV background, replace the
+//! mode with `stars-test-uv` (public synthetic), `stars-fg20` (table only)
+//! or `stars-fg20-dark` (explicit dark prehistory). Select the logarithmic
+//! step bound with `--uv-dex D`, default 0.05. Each FG20 reader requires
+//! the registered private member via `OPENMHD_FG20_FILE` on every start.
+//!
 //! For a small manufactured source fixture, replace `START.csv GROUP` with
 //! `--dense SIDE`. For an MPI source start on an evolved gas box use
 //! `--c2-collapsing SNAPSHOT`, `--c2-angled SNAPSHOT` or `--c2-flow SNAPSHOT`
@@ -50,7 +56,7 @@ mod options;
 use cosmology::FlatLambdaCdm;
 use galaxy_sim::{
     cosmic::{
-        Accuracy, Dark, FAINT, GAMMA, GravityClock, K08Config, StarConfig, Universe, WEIGHED,
+        Accuracy, Background, Before, Dark, FAINT, GAMMA, GravityClock, K08Config, StarConfig, Universe, WEIGHED,
     },
     gas::{Conserved, Gas, Motion, Primitive, TRACERS, bounds, conserved},
     vector::{Vec3, add, scale, shift, sub},
@@ -402,6 +408,59 @@ fn in_step(own: std::io::Result<()>) -> Result<()> {
     collectively(own.map_err(Into::into))
 }
 
+fn select_uv(kind: &str, flags: &mut Vec<String>) -> Result<Background> {
+    let dex = if let Some(i) = flags.iter().position(|f| f == "--uv-dex") {
+        if kind == "stars-zero-uv" {
+            return Err("zero UV has no radiation clock".into());
+        }
+        let dex = flags.get(i + 1).ok_or("missing UV step bound")?.parse()?;
+        flags.drain(i..i + 2);
+        dex
+    } else {
+        0.05
+    };
+    let history = match kind {
+        "stars-zero-uv" => return Ok(Background::zero()),
+        "stars-test-uv" => Background::synthetic(dex),
+        "stars-fg20" | "stars-fg20-dark" => {
+            let policy = if kind == "stars-fg20-dark" {
+                Before::Dark
+            } else {
+                Before::Reject
+            };
+            // Never propagate an OS error, path, input token or rate sample.
+            let mut member = Vec::new();
+            std::env::var_os("OPENMHD_FG20_FILE")
+                .and_then(|path| File::open(path).ok())
+                .and_then(|f| f.take(15_211).read_to_end(&mut member).ok())
+                .ok_or("PrivateUvInputUnavailable")?;
+            Background::fg20(&member, policy, dex)
+        }
+        _ => return Err("unknown UV model".into()),
+    };
+    history.map_err(|_| "invalid UV input or step bound".into())
+}
+
+fn bind_uv(folder: &Path, receipt: Option<&str>, resumed: bool) -> Result<()> {
+    let path = folder.join("radiation.txt");
+    if resumed {
+        match receipt {
+            Some(expected) if fs::read_to_string(path)? == format!("{expected}\n") => Ok(()),
+            None if !path.try_exists()? => Ok(()),
+            _ => Err("radiation receipt mismatch".into()),
+        }
+    } else if writes() {
+        if let Some(line) = receipt {
+            writeln!(File::create_new(path)?, "{line}")?;
+        } else if path.try_exists()? {
+            return Err("unexpected radiation receipt".into());
+        }
+        Ok(())
+    } else {
+        Ok(())
+    }
+}
+
 /// A local history or checkpoint error must stop all ranks before the next solve.
 fn collectively<T>(own: Result<T>) -> Result<T> {
     let good = peers::agree(own.is_ok());
@@ -447,13 +506,14 @@ fn load(path: &Path, motion: Motion) -> Result<([f64; HEAD], Gas, Vec<Dark>)> {
     if matches!(
         head[0].to_le_bytes(),
         Universe::STELLAR_MAGIC
+            | Universe::RADIATION_MAGIC
             | Universe::WIND_MAGIC
             | Universe::K08_MAGIC
             | Universe::DIVIDED_STELLAR_MAGIC
             | Universe::PARTICLE_BLOCK_MAGIC
             | Universe::DIVIDED_WIND_MAGIC
     ) {
-        return Err("stellar checkpoint requires stars-zero-uv and its original settings".into());
+        return Err("stellar checkpoint requires its original radiation and source settings".into());
     }
     let (cells, particles) = (head[4] as usize, head[5] as usize);
     let shared = peers::current().filter(|peers| peers.size() > 1);
@@ -766,7 +826,7 @@ pub fn run(args: &[String]) -> Result<()> {
             return Err("different cosmic-box arguments across ranks".into());
         }
     }
-    const USAGE: &str = "expected {gas|gas-collapsing|gas-refined|gas-flow|dark} START.csv GROUP END HOURS FOLDER [--dark-blocks ETA MAX_BIN] or stars-zero-uv {START.csv GROUP|--dense SIDE|--c2-{flow,collapsing,angled} SNAPSHOT} END HOURS FOLDER H TARGET SEED [--k08-bh SEED_A DARK_INDEX RADIUS_KPC_H] [--wind-fraction F --wind-loading ETA] [--dark-blocks ETA MAX_BIN | --particle-blocks ETA MAX_BIN]";
+    const USAGE: &str = "expected {gas|gas-collapsing|gas-refined|gas-flow|dark} START.csv GROUP END HOURS FOLDER [--dark-blocks ETA MAX_BIN] or {stars-zero-uv|stars-test-uv|stars-fg20|stars-fg20-dark} {START.csv GROUP|--dense SIDE|--c2-{flow,collapsing,angled} SNAPSHOT} END HOURS FOLDER H TARGET SEED [--uv-dex D] [--k08-bh SEED_A DARK_INDEX RADIUS_KPC_H] [--wind-fraction F --wind-loading ETA] [--dark-blocks ETA MAX_BIN | --particle-blocks ETA MAX_BIN]";
     let [kind, input, group, end, hours, folder, extra @ ..] = args else {
         return Err(USAGE.into());
     };
@@ -774,6 +834,7 @@ pub fn run(args: &[String]) -> Result<()> {
         "gas" => "gas-angled",
         kind => kind,
     };
+    let mut radiation = Background::zero();
     let mut k08 = None;
     let mut gravity = GravityClock::Shared;
     let stars = match (kind, extra) {
@@ -784,8 +845,12 @@ pub fn run(args: &[String]) -> Result<()> {
             gravity = Some(block_clock(eta, maximum)?).into();
             None
         }
-        ("stars-zero-uv", [h, target, seed, flags @ ..]) => {
+        ("stars-zero-uv" | "stars-test-uv" | "stars-fg20" | "stars-fg20-dark", [h, target, seed, flags @ ..]) => {
             let mut flags = flags.to_vec();
+            radiation = collectively(select_uv(kind, &mut flags))?;
+            if !peers::alike(&radiation.identity().map(f64::from)) {
+                return Err("different UV histories across ranks".into());
+            }
             if let Some(i) = flags.iter().position(|f| f == "--k08-bh") {
                 let values = flags.get(i + 1..i + 4).ok_or(USAGE)?;
                 k08 = Some(K08Config {
@@ -912,17 +977,18 @@ pub fn run(args: &[String]) -> Result<()> {
         if resumed {
             let run = if divided {
                 peers::profile::phase("load checkpoint", || {
-                    Universe::from_divided_checkpoint_with_clock(
-                        &restart, background, accuracy, config, k08, gravity,
+                    Universe::from_divided_checkpoint_with_radiation(
+                        &restart, background, accuracy, config, k08, gravity, radiation,
                     )
                 })?
             } else {
-                Universe::from_source_checkpoint(
+                Universe::from_source_checkpoint_with_radiation(
                     &fs::read(&restart)?,
                     background,
                     accuracy,
                     config,
                     k08,
+                    radiation,
                 )?
             };
             if run.gas.domain != BOX
@@ -950,14 +1016,14 @@ pub fn run(args: &[String]) -> Result<()> {
             if divided {
                 let mut run =
                     Universe::divided(background, accuracy, first, gas, dark, side.pow(3))?;
-                run.enable_divided_stars(config)?;
+                run.enable_divided_stars_with_radiation(config, radiation)?;
                 if let Some(model) = k08 {
                     run.enable_divided_k08(model)?;
                 }
                 run
             } else {
                 let mut run = Universe::new(background, accuracy, first, gas, dark)?;
-                run.enable_stars(config)?;
+                run.enable_stars_with_radiation(config, radiation)?;
                 if let Some(model) = k08 {
                     run.enable_k08(model)?;
                 }
@@ -993,6 +1059,10 @@ pub fn run(args: &[String]) -> Result<()> {
     if divided {
         resume::check(folder, &universe, resumed)?;
         parent::bind(folder, parent.as_ref(), resumed)?;
+    }
+    if let Some(s) = universe.sources() {
+        let receipt = s.radiation().receipt();
+        collectively(bind_uv(folder, receipt.as_deref(), resumed))?;
     }
     let mut sources = collectively(
         stars

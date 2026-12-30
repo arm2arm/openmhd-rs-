@@ -1,7 +1,7 @@
 //! First-order endpoint coupling to the finite two-phase source of G3.
 //! The fixed cell order is also the persistent order of the stochastic streams.
 
-use super::{CosmicError, Universe};
+use super::{Background, CosmicError, Universe};
 use crate::{
     gas::{ENTROPY, Gas, entropy},
     system::{LENGTH, MASS, wind},
@@ -132,6 +132,7 @@ impl SourceBudget {
 
 #[derive(Clone)]
 pub struct StellarSources {
+    radiation: Background,
     pub config: StarConfig,
     pub start_a: f64,
     /// Here in increasing ID order. For a divided box these are only the
@@ -194,18 +195,23 @@ impl StellarSources {
         self.divided_stars.unwrap_or(self.stars.len())
     }
 
-    fn new(config: StarConfig, a: f64, cells: usize) -> Result<Self, CosmicError> {
+    /// Immutable radiation selection for the entire history.
+    pub fn radiation(&self) -> &Background {
+        &self.radiation
+    }
+
+    fn new(config: StarConfig, a: f64, cells: usize, radiation: Background) -> Result<Self, CosmicError> {
         single_process()?;
         if cells == 0 {
             return Err(CosmicError::Setup(
                 "star formation needs gas and 0 < a <= 1",
             ));
         }
-        Self::local(config, a, cells)
+        Self::local(config, a, cells, radiation)
     }
 
     // Some ranks can own no cells, even when the box contains gas.
-    fn local(config: StarConfig, a: f64, cells: usize) -> Result<Self, CosmicError> {
+    fn local(config: StarConfig, a: f64, cells: usize, radiation: Background) -> Result<Self, CosmicError> {
         if !(a > 0.0 && a <= 1.0) {
             return Err(CosmicError::Setup(
                 "star formation needs gas and 0 < a <= 1",
@@ -224,6 +230,8 @@ impl StellarSources {
             Some(w) => w.thermal(Self::original()).map_err(CosmicError::Wind)?,
             None => Self::original(),
         };
+        radiation.rates_at(a).map_err(|_| CosmicError::Setup("invalid starting UV epoch"))?;
+        // Keep the original ionized G3 threshold fixed between matched runs.
         let calibration = Primordial::new(PhotoRates::ZERO, 0.0)
             .map_err(|_| CosmicError::Setup("invalid calibration background"))?;
         let closure = parameters
@@ -232,6 +240,7 @@ impl StellarSources {
             .map_err(|_| CosmicError::Setup("failed G3 threshold calibration"))?;
         Ok(Self {
             config,
+            radiation,
             start_a: a,
             stars: Vec::new(),
             divided_stars: None,
@@ -269,6 +278,15 @@ impl Universe {
     /// Enables the G3 source on an initial undivided box. Stable cell and dark
     /// matter indices precede the append-only stellar catalogue in namespace 0.
     pub fn enable_stars(&mut self, config: StarConfig) -> Result<(), CosmicError> {
+        self.enable_stars_with_radiation(config, Background::zero())
+    }
+
+    /// As [Self::enable_stars] with an explicit UV history and clock.
+    pub fn enable_stars_with_radiation(
+        &mut self,
+        config: StarConfig,
+        radiation: Background,
+    ) -> Result<(), CosmicError> {
         if self.divided.is_some()
             || self.gas.part().is_some()
             || self.gas.domain.shear != Default::default()
@@ -283,6 +301,7 @@ impl Universe {
             config,
             self.a,
             self.gas.len(),
+            radiation,
         )?));
         Ok(())
     }
@@ -318,6 +337,9 @@ impl Universe {
                 "star formation needs an advancing step through a <= 1",
             ));
         }
+        let end = self.sources().expect("enabled stellar sources")
+            .radiation.limit(self.a, end)
+            .map_err(|_| CosmicError::Setup("invalid UV interval"))?;
         let old = &self.gas;
         let mut gas = if self.divided.is_some() {
             phase("trial mesh", || self.divided_trial())?
@@ -372,7 +394,9 @@ impl Universe {
         let a = self.a;
         let seconds = physical_interval(self.background, start_a, a)? * config.seconds();
         let start = sources.total.seconds;
-        let cooling = Primordial::new(PhotoRates::ZERO, a.recip() - 1.0)
+        let rates = sources.radiation.rates_at(a)
+            .map_err(|_| CosmicError::Setup("invalid UV epoch"))?;
+        let cooling = Primordial::new(rates, a.recip() - 1.0)
             .map_err(|_| CosmicError::Setup("invalid radiation epoch"))?
             .with_cold_gas();
         // Use the isolated galaxy's high-temperature extension for AGN heat.
