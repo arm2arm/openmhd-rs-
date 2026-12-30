@@ -28,7 +28,7 @@ the increase. Three disc items and seven cosmology items remain open.
 | M6a · magnetic sheet | 8/10 | 2 | Resolve [six failed mean Q checks](../benchmarks/discs/sheet-turbulence/README.md) with longer histories and finer grids, then compare the magnetised series. |
 | M6b · stratified disc | 9/10 | 1 | Compare stratified turbulence and dust scale heights with the published results. |
 | C1 · dark matter | 9/10 | 1 | Resolve the [coarse halo count](../benchmarks/cosmology/nonlinear-clock/softening/histories/matched-objects/RESULTS.md) at the largest softening while keeping the independent clock checks. |
-| C2 · expanding gas and MHD | 14/18 | 4 | Reconcile gravitational work, resolve the shock, test comoving induction and flux freezing, then compare a matched box. |
+| C2 · expanding gas and MHD | 14/18 | 4 | Reconcile gravitational work, resolve the shock, extend the [planar flux check](../benchmarks/cosmology/magnetic-expansion/growth/motion/flux/README.md) to general motion and compare a matched box. |
 | C3 · galaxy formation | 0/2 | 2 | Measure [MPI source scaling](galaxy/COSMIC_MPI.md) and, after C2, validate star formation and feedback in resolved haloes across mass resolutions. |
 
 The [27 December evidence](../benchmarks/roadmap-20261227/README.md) links three issues to measurements and replay commands.
@@ -740,7 +740,14 @@ Drift's magnetic field, and 76.497% when it sampled its own curl on
 the same gas history. Evolving the gas with Compact changed that
 fraction by less than 9 × 10⁻⁸. At N = 32 and t = 1/16 Compact's
 energy entered the printed stroke while its axial ratio was 78%
-high. Agreement with Figure 15 remains open.
+high. The [face selection test](../benchmarks/m2/inclined-tube/recovery/face-zones/README.md)
+found opposite contributions from the rim and exterior during
+projection. With Local [only on the rim](../benchmarks/m2/inclined-tube/recovery/rim-history/README.md),
+the N = 32 axial ratio stayed above the N = 16 ratio at 12/1024
+and 13/1024 of a crossing. Energy and translation errors fell
+relative to Local, but all three divergence estimates grew on
+both grids. These replays used the same Drift gas history.
+Agreement with Figure 15 remains open.
 
 The [gas-driven blast](../benchmarks/m2/c03/live-blast/RESULTS.md)
 passed all six runs through t = 0.02, including boosts and exact
@@ -1270,6 +1277,12 @@ The existing collisionless merger starts from two assembled galaxies in isolated
   counts in fixed-radius spheres changed by zero and one particle.
   All 144 external power bands passed. The change of softening makes
   the external comparison diagnostic. The original halo failure remains.
+  The [encounter study](../benchmarks/cosmology/nonlinear-clock/softening/histories/approaches/RESULTS.md)
+  delayed a proposed timestep increase for one long-force interval
+  when a pair crossed the softening radius. Position and momentum
+  residuals against a finer clock fell for all 20 incoming and eight
+  outgoing pairs in separate controls. The largest momentum RMS
+  change over the full box was 0.447%.
 
 - [x] [Planar 50 Mpc/h demonstration](../benchmarks/cosmology/planar/README.md).
   Six REANA workflows at 64² and 128² passed the registered controls
@@ -1611,6 +1624,15 @@ zero-field subset of steps 1 and 2. Register each extension before running.
   gas growth error fell from 0.391% to 0.138% on the 64-step guide
   pair. The particle error rose from 0.048% to 0.144%. All growth,
   phase, clock and work checks passed on these fixed cells.
+  The [moving-plane comparison](../benchmarks/cosmology/magnetic-expansion/growth/motion/COMPARISON.md)
+  preserves all eight linear and four compact growth failures at 8³.
+  With the five-cell product reconstruction all 20 cases and 468
+  restart comparisons passed. On moving cells the 64-step guide
+  gas error fell from 1.176% at 8³ to 0.330% at 16³. The dark
+  error rose from 0.052% to 0.144%. The [local flux error](../benchmarks/cosmology/magnetic-expansion/growth/motion/flux/README.md)
+  fell by a factor of 6.14 relative to the same guide-field scale.
+  The calculation assumes reflection symmetry, rectangular cells
+  and centroid gravity. General flux freezing remains open.
   The [synchronized moving-volume cases](../benchmarks/cosmology/volume-expansion/magnetic/RESULTS.md)
   passed all 32 intervals and four restart comparisons with 27 live
   gas cells and 27 particles. With a transverse guide field the
@@ -1676,4 +1698,16 @@ zero-field subset of steps 1 and 2. Register each extension before running.
     rejects mismatched histories before append. Refinement with reserves,
     general individual clocks, physical validation and multi-node source
     scaling remain open.
+  - The [optional single TreePM walk](../benchmarks/cosmology/wind-mpi/owners/single-pass/README.md)
+    uses the first particle partition for the force when births
+    change the catalogue. It preserved the physical records and
+    cut gravity-refresh traffic by 8.22% on four ranks and 12.51%
+    on eight in the manufactured 32³ test.
 - [ ] Demonstrate galaxy formation in a periodic volume with haloes resolved well enough to host the modelled galaxies. Measure cosmic star-formation-rate density, stellar mass versus halo mass, and baryon accounting across resolution. A subsequent zoom-in should reproduce its target halo in the parent dark-matter volume and quantify contamination by coarse particles.
+  - The [rate reader](../benchmarks/cosmology/formation-history/README.md)
+    separates processed gas, return, sampled births, seed mass and
+    accretion. The [group catalogue](../benchmarks/cosmology/formation-history/groups/README.md)
+    reproduced all seven mass bins in each of two dark C1 snapshots.
+    No group in any of the six source checkpoints contained more
+    than one dark particle. The 65,536 stars in the artificial
+    case therefore supply no resolved stellar mass relation.
