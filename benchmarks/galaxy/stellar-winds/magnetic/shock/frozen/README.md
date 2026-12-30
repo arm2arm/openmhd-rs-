@@ -129,3 +129,6 @@ the new geometry, with a prescribed smooth compression as a control.
 Compare that with a face-flux update of the tracer including stretching.
 The [failed convergence and six archive differences](../README.md#six-archive-comparisons-failed)
 remain open. These data give no basis for changing the solver defaults.
+
+The [four-curl replay](../split/README.md) now measures that split,
+the tracer with a transported source and two gauge controls.

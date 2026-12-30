@@ -166,7 +166,9 @@ The [substep measurements](stages/README.md) now separate the immediate
 changes in the central layer during kicks, transport and heat settlement.
 The [frozen-state replays](frozen/README.md) compare magnetic transport
 with a passive tracer and trace energy redistribution cell by cell.
-Both studies retain the archive discrepancies above.
+The [crossed fits](split/README.md) isolate how the fitted curl changes
+with potential samples and geometry in one step. All three studies
+retain the archive discrepancies above.
 
 Locating the first difference from the archived shock still requires
 a matched replay of the original executable.
