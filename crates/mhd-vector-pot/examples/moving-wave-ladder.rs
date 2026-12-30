@@ -10,7 +10,7 @@ use mhd_vector_pot::{
     },
     operators3::{independent_divergence, independent_divergences},
 };
-use moving_mesh::parallel::peers;
+use moving_mesh::parallel::{peers, profile};
 use moving_mesh::three_d::{
     Boundary3, Domain3, FaceKey3, Generator3, HalfSpaceOracle3, Image3, ValidatedGeometry3, Vec3,
     fit::{FitOrder3, SampleKey3},
@@ -307,8 +307,10 @@ fn exact_cells(g: &ValidatedGeometry3, case: &Case, time: f64) -> Result<Vec<([f
 /// Volume-weighted magnetic L1 over the amplitude, transverse gain, and the
 /// raw and paired RMS divergences for the three independent operators.
 fn observe(sim: &PeriodicMhd3, case: &Case, index: usize) -> Result<()> {
+    let _diagnostics = profile::stage("diagnostics");
     let g = sim.geometry();
     let exact = exact_field(g, case, sim.time())?;
+    profile::metric("tmp.full.exact", profile::capacity(&exact));
     let mean = case.wave.model()?.mean_field;
     let (mut l1, mut cross, mut power, mut volume) = (0., 0., 0., 0.);
     for ((cell, b), t) in g.cells().iter().zip(sim.field()).zip(&exact) {
@@ -525,6 +527,7 @@ fn execute(
     }
     let owned = use_owned_wave(case, &sim, first, trace.is_some())?;
     println!("START {first} {:.3}", clock.elapsed().as_secs_f64());
+    profile::window(1);
     if first == 0 {
         observe(&sim, case, 0)?;
     }
@@ -541,6 +544,7 @@ fn execute(
         let mut checks = Checks::default();
         let end = case.end(index, period);
         let clock = Instant::now();
+        profile::window_at(2, clock);
         let mut planning = 0.;
         let mut intervals = 0;
         let mut witnesses = 0;
@@ -555,15 +559,28 @@ fn execute(
             drop(sim);
             planning = clock.elapsed().as_secs_f64();
             for k in 0..(1usize << case.level) {
+                profile::window(3 + k);
                 let step = branch
                     .advance(generation + k as u64 + 1, |trial, _| {
                         checks.add(&trial.report, &model)
                     })?
                     .ok_or("short owned branch")?;
+                if profile::active() {
+                    profile::metric(
+                        "iterations",
+                        step.report.predictor.solve.iterations
+                            + step.report.corrector.solve.iterations,
+                    );
+                    profile::metric("endpoint", branch.time().to_bits() as usize);
+                }
                 drop(step);
                 intervals += 1;
             }
-            step_stop = Some(Instant::now());
+            profile::window(11);
+            let stop = Instant::now();
+            profile::window_at(12, stop);
+            step_stop = Some(stop);
+            let _output = profile::stage("full_output");
             sim = branch.reference_for_output()?;
         } else if case.deforming {
             let macro_clock = DyadicClock3::new(sim.time(), end - sim.time(), 1.)?;
@@ -593,6 +610,7 @@ fn execute(
                     }
                     _ => None,
                 };
+                profile::window(3 + k);
                 let Some(step) = branch.advance()? else {
                     break;
                 };
@@ -600,6 +618,14 @@ fn execute(
                     trace.close(opening, &branch, dt, &step.predictor)?;
                 }
                 checks.add(&step.report, &model)?;
+                if profile::active() {
+                    profile::metric(
+                        "iterations",
+                        step.report.predictor.solve.iterations
+                            + step.report.corrector.solve.iterations,
+                    );
+                    profile::metric("endpoint", branch.state().time().to_bits() as usize);
+                }
                 if let Some(faces) = &mut faces {
                     faces.add(&branch);
                 }
@@ -623,16 +649,19 @@ fn execute(
                 intervals += 1;
             }
         }
+        let stop = step_stop.unwrap_or_else(|| {
+            let stop = Instant::now();
+            profile::window_at(12, stop);
+            stop
+        });
+        let elapsed = stop.duration_since(clock).as_secs_f64();
         println!(
             "MACRO {} {:.17e} {intervals} {witnesses} {} {:.3} {:.3} {:.3e} {:.3e} {:.6e} {:.6e}",
             index + 1,
             sim.time(),
             checks.iterations,
             planning,
-            step_stop
-                .unwrap_or_else(Instant::now)
-                .duration_since(clock)
-                .as_secs_f64(),
+            elapsed,
             checks.gcl,
             checks.solve,
             checks.density.ok_or("empty macro interval")?,
@@ -651,10 +680,14 @@ fn execute(
         if drift > 1e-10 {
             return Err("gas budget check failed".into());
         }
+        profile::window(13);
+        let _checkpoint = profile::stage("checkpoint");
         let mut metadata = identity.to_vec();
         metadata.extend((index as u64 + 1).to_le_bytes());
         let bytes = sim.checkpoint_bytes(&metadata)?;
+        profile::metric("tmp.full.checkpoint", profile::capacity(&bytes));
         if agree(&bytes)? {
+            let _writer = profile::stage("rank0_write");
             let temporary = format!("{output}.partial");
             std::fs::write(&temporary, bytes)?;
             std::fs::rename(&temporary, output)?;

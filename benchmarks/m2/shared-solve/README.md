@@ -1,5 +1,8 @@
 # One wave run on several nodes
 
+[Rank profile and matched controls for #553](profile/README.md) separate startup,
+the eight accepted steps and output. The new comparison awaits compute approval.
+
 The 64³ wave runs spend most of their time in the linear solve that corrects the
 vector potential. That solve is limited by memory bandwidth, so more cores in
 one node barely help. Here every MPI rank keeps the complete state and the
