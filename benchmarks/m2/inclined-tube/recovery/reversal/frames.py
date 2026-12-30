@@ -28,12 +28,13 @@ def radii(n, window):
     return regions
 
 
-def read(raw, n):
+def read(raw, n, *, carried=False):
     require(n in (16, 32) and raw.readline(80) == f"PAIRED_TUBE_1 {n}\n".encode(), "pair header")
     m, count = n//16, 2*n**3
     regions = {j: radii(n, j) for j in WINDOWS}
     frames = []
-    for step in (0, *range(10*m, 13*m+1)):
+    first, label = (11, "carried") if carried else (10, "local")
+    for step in (0, *range(first*m, 13*m+1)):
         clock = raw.read(8)
         row = raw.read(208*count)
         require(clock == struct.pack("<Q", step) and len(row) == 208*count, "pair length or clock")
@@ -49,7 +50,7 @@ def read(raw, n):
         budget = max(abs(x-y)/s for x, y, s in zip(totals, gas, scales))
         require(budget <= 1e-10, "conservation")
         fields = {}
-        for name, pos in (("drift", 10), ("local", 20)):
+        for name, pos in (("drift", 10), (label, 20)):
             values = [c[pos:pos+3] for c in cells]
             digest = sha256()
             for b in values:

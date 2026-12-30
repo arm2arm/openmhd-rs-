@@ -94,7 +94,8 @@ def parse_case(job, n, step, b2, expected, anchor):
 
 def parse_interval(text, n, step, b2, expected, anchor, names=RULES):
     """Parse one native interval after the enclosing workflow has been authenticated."""
-    require(anchor in ("drift", "local"), "predictor rule")
+    require(anchor in ("drift", "local") or (anchor == "partial" and anchor in names),
+            "predictor rule")
     state, = rows(text, "STATE ")
     require(len(state) == 8 and int(state[0]) == n and re.fullmatch("[a-f0-9]{64}", state[3]),
             "input row")

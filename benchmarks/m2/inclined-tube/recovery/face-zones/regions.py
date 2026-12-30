@@ -19,9 +19,9 @@ MASKS = ("core", "rim", "exterior", "outer")
 RULES = ("drift", "local", "partial")
 
 
-def census(n):
+def census(n, tick=11):
     """Count +x,+y,+z faces independently using transverse integer phases."""
-    t = 11/1024
+    t = tick/1024
     counts = [0]*4
     for axis in range(3):
         for j in range(n):
