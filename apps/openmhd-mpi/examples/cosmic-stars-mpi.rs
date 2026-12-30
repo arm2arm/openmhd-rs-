@@ -299,6 +299,40 @@ fn empty_owners(mode: &str) {
     );
 }
 
+// The site diagnostic is separate from the source run, which keeps K08
+// disabled. Use the same positions and accepted steps as the dense replay.
+fn probe(run: &Universe) {
+    let (rank, size) = layout();
+    let config = K08Config {
+        seed_a: A + DA,
+        anchor: N - 1,
+        radius_kpc_h: 2.0,
+    };
+    if run.steps == 0 {
+        assert!(run.k08_seed_site(config).is_err());
+        return;
+    }
+    if size > 1 {
+        assert!(
+            run.k08_seed_site(K08Config {
+                anchor: rank,
+                ..config
+            })
+            .is_err()
+        );
+    }
+    let position = run.k08_seed_site(config).unwrap();
+    assert!(position.iter().all(|x| x.is_finite()));
+    assert!(mhd_parallel::peers::alike(&position));
+    if rank == 0 {
+        let bits = position.map(f64::to_bits);
+        println!(
+            "SITE {{\"step\":{},\"bits\":{bits:?},\"position\":{position:?}}}",
+            run.steps
+        );
+    }
+}
+
 fn replay(mode: &str) {
     if matches!(mode, "empty" | "emptyref") {
         return empty_owners(mode);
@@ -335,6 +369,11 @@ fn replay(mode: &str) {
     } else {
         assert_eq!(mode, "plain");
     }
+    let query = std::env::args().nth(2).as_deref() == Some("--seed-probe");
+    if query {
+        assert!(matches!(mode, "serial" | "divided"));
+        probe(&run);
+    }
     report(&run);
     let steps = if matches!(mode, "plain" | "guard") {
         1
@@ -347,6 +386,9 @@ fn replay(mode: &str) {
         let end = A + DA * k as f64;
         run.step(end).unwrap();
         assert_eq!(run.a, end);
+        if query {
+            probe(&run);
+        }
         if let Some(s) = run.sources() {
             assert!((1..N).contains(&(s.star_count() - count)));
             assert!(s.last.cooled > 0.0 && s.last.expected > 0.0 && s.last.supernovae > 0.0);
