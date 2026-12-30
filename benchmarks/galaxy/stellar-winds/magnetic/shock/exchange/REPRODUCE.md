@@ -87,6 +87,34 @@ The earlier swept-volume residual remains a separate reporting item.
 * `screens.csv` records relative reduction of the magnitude of the
   signed face error and relative change of the absolute sum. `ideal`
   is explicitly ineligible for adoption.
+* `turn.csv` splits the primary interval at the native minimum for
+  [descriptive analysis](TURN.md). The same endpoint applies to every
+  alternative. Signed and absolute totals must recombine to 10⁻¹⁰.
+
+## Observed verification
+
+All ten receipts reported `nproc=1`, CPU limit `max 100000` and
+4294967296 bytes of memory. No CPU reservation is inferred. A delayed
+status request led to an independent retrieval of the same six profile
+receipts and outputs. No cases were resubmitted.
+
+The observer preserved the exact restart. The largest direct mass
+change discrepancy was 8.77 × 10⁻¹⁷, the reference integration
+identity closed within 1.12 × 10⁻¹⁶ and the combined exchange within
+1.32 × 10⁻¹⁶. The separate cumulative swept volume residual reached
+5.44 × 10⁻⁹ h³. Area, first moment and volume checks stayed within
+2.03 × 10⁻¹⁴. Endpoint relative mass and energy changes were at most
+5.33 × 10⁻¹⁵ and 2.05 × 10⁻¹⁴ with the owed tracer included. Momentum
+changed by at most 1.16 × 10⁻¹⁵ in initial mass times speed units.
+Density and pressure at the outer endpoints exceeded 0.329 and 0.143,
+with zero retries. Magnetic divergence is inapplicable.
+
+Repeated reductions gave byte-identical CSVs and figures. The previous
+planar and historical integration reports reproduced exactly, including
+the six of eighteen archived undamped N ≥ 192 differences outside
+±0.00005. Formatting, strict galaxy-sim Clippy and all-target,
+all-feature workspace Clippy passed. The full workspace test suite
+was not run.
 
 ## Rebuild and resubmit
 

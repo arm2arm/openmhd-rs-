@@ -16,6 +16,9 @@ zero-field control against its own planar shock solution.
 The [moving-cell comparison](planar/README.md) locates the gas-only
 density shortfall and tests conservative initialization, aligned faces
 and an exact first pressure impulse.
+The [boundary mass comparison](exchange/README.md) tracks the central
+outflow and the compensating error during recovery. It tests the
+Riemann solver and spatial reconstruction at fixed motion.
 
 The [heating option](../HEAT.md) conserves energy in this collision.
 **Without damping, downstream pressure and magnetic field fail to converge.**

@@ -118,12 +118,10 @@ for the energy decomposition, separate volume residual and checks.
 
 ## Decision and scope
 
-The next comparison should isolate mass transfer across the boundary
-of the nearest pair during s t/h = 0.3–0.65. Keep the recorded face
-geometry, speeds and times fixed. Compare HLLC with an exact gas
-Riemann solve on the same reconstructed states, then vary the states
-separately. Check the net exchange with the next pair and all other
-neighbours before trying a change in a live evolution.
+The [boundary mass comparison](../exchange/README.md) now measures
+the exchange with the next pair at fixed geometry and clocks. It
+compares HLLC with an exact gas Riemann solve on the same face states
+and checks the effects of dropping spatial slopes.
 
 This short N = 96 gas-only control cannot establish a convergence
 order or explain every magnetic discrepancy. The [undamped failures](../README.md#six-archive-comparisons-failed)
