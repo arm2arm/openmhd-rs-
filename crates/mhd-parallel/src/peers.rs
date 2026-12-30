@@ -15,6 +15,19 @@ pub trait Peers: Send + Sync {
     /// entries of this process are empty and zero. All processes call this in
     /// the same order.
     fn exchange(&self, out: Vec<Vec<f64>>, counts: &[usize]) -> Result<Vec<Vec<f64>>, String>;
+    /// Like exchange, with independent local work that may run while
+    /// messages are in flight. The callback must not communicate or enter
+    /// profile stages. A synchronous transport completes the exchange first.
+    fn exchange_during(
+        &self,
+        out: Vec<Vec<f64>>,
+        counts: &[usize],
+        ready: &mut dyn FnMut(),
+    ) -> Result<Vec<Vec<f64>>, String> {
+        let found = self.exchange(out, counts)?;
+        ready();
+        Ok(found)
+    }
     /// Send one message to every other process and return the message of each,
     /// including this one. An implementation should not copy the message for
     /// every receiver, since it can be a table of the whole mesh.
