@@ -79,6 +79,8 @@ A [second study](LONG.md) has been registered to answer both points, with four l
 The paper finds its first fragments in this case. The cell that failed was not part of one: the densest cell had 7 times the mean density at that time, and this one a third of it.
 The case has not been repeated.
 
+On 30 December a run of the [long study](LONG.md) stopped in the same way, and its last state could be examined. The cell was the fastest place of a jet one cell wide. The fluxes of the reconstructed states took its heat at a rate that did not depend on how much was left, so no shorter step could help. Such a step is now done again with first-order fluxes around the cell. The stopped run then went through that moment with four repaired steps.
+
 ## Run it again
 
 ```sh

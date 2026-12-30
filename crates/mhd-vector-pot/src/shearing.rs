@@ -220,6 +220,29 @@ impl Mesh {
         plus(mean, 1., [y[2] - z[1], z[0] - x[2], x[1] - y[0]])
     }
 
+    fn primitive(
+        &self,
+        state: &[CellState3],
+        mean: Vec3,
+        eos: IdealGas,
+        i: usize,
+    ) -> Result<Primitive, String> {
+        let cell = &state[i];
+        if !cell.phi.is_finite() || !cell.potential.into_iter().all(f64::is_finite) {
+            return Err("nonfinite shearing potential or cleaning scalar".into());
+        }
+        eos.recover(
+            cell.conserved.map(|v| v / self.volume),
+            self.field(state, mean, i),
+        )
+        .map_err(|why| {
+            format!(
+                "{why} in cell {i}, density {}",
+                cell.conserved[0] / self.volume
+            )
+        })
+    }
+
     fn recover(
         &self,
         state: &[CellState3],
@@ -233,21 +256,16 @@ impl Mesh {
             magnetic: [0.; 3],
         };
         each(&self.store, state.len(), spare, |i| {
-            let cell = &state[i];
-            if !cell.phi.is_finite() || !cell.potential.into_iter().all(f64::is_finite) {
-                return Err("nonfinite shearing potential or cleaning scalar".into());
-            }
-            eos.recover(
-                cell.conserved.map(|v| v / self.volume),
-                self.field(state, mean, i),
-            )
-            .map_err(|why| {
-                format!(
-                    "{why} in cell {i}, density {}",
-                    cell.conserved[0] / self.volume
-                )
-            })
+            self.primitive(state, mean, eos, i)
         })
+    }
+
+    /// The cells without a positive density and pressure, in their order.
+    fn unphysical(&self, state: &[CellState3], mean: Vec3, eos: IdealGas) -> Vec<usize> {
+        let failed = self.store.map(state.len(), |i| {
+            self.primitive(state, mean, eos, i).is_err()
+        });
+        (0..state.len()).filter(|&i| failed[i]).collect()
     }
 }
 
@@ -687,6 +705,22 @@ enum AverageFlux {
     Balanced,
 }
 
+/// Where the first-order fluxes of the cell averages replace the reconstructed ones.
+struct Blend<'a> {
+    averages: AverageFlux,
+    /// Every face of these cells takes the first-order flux alone. In their order.
+    weak: &'a [usize],
+}
+
+impl From<AverageFlux> for Blend<'_> {
+    fn from(averages: AverageFlux) -> Self {
+        Self {
+            averages,
+            weak: &[],
+        }
+    }
+}
+
 struct Reconstruction<'a> {
     values: &'a [Values],
     slopes: &'a [[Values; 3]],
@@ -738,15 +772,16 @@ fn unresolved_jump(a: f64, b: f64, left: f64, right: f64) -> f64 {
 }
 
 impl Config {
-    fn rates(
+    fn rates<'a>(
         &self,
         mesh: &Mesh,
         snapshot: &Snapshot,
         eos: IdealGas,
         dt: f64,
-        averages: AverageFlux,
+        blend: impl Into<Blend<'a>>,
         mut sample: Option<stage_work::StageSample<'_>>,
     ) -> Result<Rate, String> {
+        let Blend { averages, weak } = blend.into();
         let time = snapshot.time;
         let disc = snapshot.disc;
         let state = &snapshot.state;
@@ -871,7 +906,10 @@ impl Config {
                     } else {
                         jump(q[i].density, q[j].density).max(jump(q[i].pressure, q[j].pressure))
                     };
-                let weight = ((9. * sensor - 1.) * 0.5).clamp(0., 1.).powi(2);
+                let mut weight = ((9. * sensor - 1.) * 0.5).clamp(0., 1.).powi(2);
+                if [i, j].iter().any(|k| weak.binary_search(k).is_ok()) {
+                    weight = 1.;
+                }
                 if weight > 0. {
                     let average = |k: usize, pressure: f64| Primitive {
                         velocity: plus(q[k].velocity, -1., mesh.auxiliary(x(k))),
@@ -1065,6 +1103,26 @@ impl Config {
             }
         }
         let mut rate = Rate { cells, exchange };
+        // Gravity's work on the gas through the faces can fall short of the work of its
+        // force on the cell, which takes heat as well. For a weak cell the neighbours pay
+        // what is missing, each by its part of their heat. Only energy moves.
+        if let Some(p) = &pull {
+            for &i in weak {
+                let v = plus(q[i].velocity, -1., mesh.auxiliary(x(i)));
+                let force = p.acceleration[i].map(|g| state[i].conserved[0] * g);
+                let sides = || mesh.contacts_of(i).map(|(id, _)| (id, mesh.contact(id)));
+                let through = sides().fold(0., |sum, (id, _)| sum + 0.5 * work(p, id));
+                let missing = dot(v, force) - through;
+                let near = || sides().filter_map(|(_, (a, _, b))| if a == i { b } else { Some(a) });
+                let heat = near().fold(0., |sum, j| sum + q[j].pressure);
+                if missing > 0. {
+                    rate.cells[i].conserved[4] += missing;
+                    for j in near() {
+                        rate.cells[j].conserved[4] -= missing * q[j].pressure / heat;
+                    }
+                }
+            }
+        }
         let mut available = 0.9;
         let mut viscous = Sum::default();
         let bound = if snapshot.transport != Transport::default() {
@@ -1081,7 +1139,10 @@ impl Config {
         if let Some(row) = &mut sample
             && let Some(trace) = &mut row.trace
         {
-            trace.limits[row.stage] = Some(StageLimit::measure(mesh, &q, &signals, bound.as_ref()));
+            trace.limits[row.stage] = Some(StageLimit {
+                repaired: weak.len(),
+                ..StageLimit::measure(mesh, &q, &signals, bound.as_ref())
+            });
         }
         if let Some(bound) = bound {
             available -= dt * bound.rate;
@@ -1109,6 +1170,9 @@ impl Config {
     }
 }
 
+/// How often a step may name more cells for first-order fluxes.
+const REPAIRS: usize = 8;
+
 fn average<const N: usize>(
     a: [f64; N],
     b: [f64; N],
@@ -1135,10 +1199,43 @@ impl ShearingBox {
         self.advance(dt, AverageFlux::Contact, None, None)
     }
 
+    /// Gas that moves fast through a cold cell can leave it without heat, however short
+    /// the step is. Such a step is done again with first-order fluxes through all faces of
+    /// that cell, as Lemaster & Stone (2009, ApJ 691, 1092) do for a cell that would lose
+    /// all its mass. Both sides of a face still see the same flux, and a step without such
+    /// a cell stays the same bit by bit.
     fn advance(
         &mut self,
         dt: f64,
         averages: AverageFlux,
+        mut work: Option<&mut [StageWork; 3]>,
+        mut trace: Option<&mut stage_work::StageTrace>,
+    ) -> Result<(), String> {
+        let mut weak = Vec::new();
+        for _ in 0..REPAIRS {
+            let mut lost = Vec::new();
+            let (work, trace) = (work.as_deref_mut(), trace.as_deref_mut());
+            let done = self.attempt(dt, averages, &weak, &mut lost, work, trace);
+            let known = weak.len();
+            weak.append(&mut lost);
+            weak.sort_unstable();
+            weak.dedup();
+            // First-order fluxes do not help against any other error.
+            if done.is_ok() || weak.len() == known {
+                return done;
+            }
+        }
+        self.attempt(dt, averages, &weak, &mut Vec::new(), work, trace)
+    }
+
+    /// One step with first-order fluxes around the `weak` cells. If it fails because it
+    /// takes the density or heat of some cells, `lost` lists them.
+    fn attempt(
+        &mut self,
+        dt: f64,
+        averages: AverageFlux,
+        weak: &[usize],
+        lost: &mut Vec<usize>,
         mut work: Option<&mut [StageWork; 3]>,
         mut trace: Option<&mut stage_work::StageTrace>,
     ) -> Result<(), String> {
@@ -1188,6 +1285,12 @@ impl ShearingBox {
         let s = cooled.as_ref().unwrap_or(s);
         let mut trial = s.copy(&self.mesh.store);
         let mut mesh = self.mesh.clone();
+        // The other blends keep their recorded behaviour.
+        let mut find = |mesh: &Mesh, s: &Snapshot| {
+            if averages == AverageFlux::TraceContact {
+                *lost = mesh.unphysical(&s.state, c.mean_at(s.time), self.eos);
+            }
+        };
         let stages = [(1., end), (0.25, s.time + 0.5 * dt), (2. / 3., end)];
         for (stage, (weight, time)) in stages.into_iter().enumerate() {
             let sample = (work.is_some() || trace.is_some()).then(|| stage_work::StageSample {
@@ -1195,7 +1298,16 @@ impl ShearingBox {
                 stage,
                 trace: trace.as_deref_mut(),
             });
-            let rate = c.rates(&mesh, &trial, self.eos, dt, averages, sample)?;
+            let rate = c
+                .rates(
+                    &mesh,
+                    &trial,
+                    self.eos,
+                    dt,
+                    Blend { averages, weak },
+                    sample,
+                )
+                .inspect_err(|_| find(&mesh, &trial))?;
             parallel::update_indexed(&mut trial.state, GRAIN, |i, b| {
                 let (a, d) = (&s.state[i], &rate.cells[i]);
                 b.conserved = average(a.conserved, b.conserved, d.conserved, dt, weight);
@@ -1260,7 +1372,7 @@ impl ShearingBox {
             mesh = mesh.at(time)?;
             trial.lift(&mesh);
         }
-        Self::cool(&mut trial, &mesh, self.eos, 0.5 * dt)?;
+        Self::cool(&mut trial, &mesh, self.eos, 0.5 * dt).inspect_err(|_| find(&mesh, &trial))?;
         let next = Self {
             snapshot: trial,
             mesh,
@@ -1270,7 +1382,9 @@ impl ShearingBox {
             .transport
             .validate_heat(next.snapshot.exchange)?;
         let s = &next.snapshot;
-        next.mesh.recover(&s.state, c.mean_at(s.time), next.eos)?;
+        next.mesh
+            .recover(&s.state, c.mean_at(s.time), next.eos)
+            .inspect_err(|_| find(&next.mesh, s))?;
         next.check_budget()?;
         let old = std::mem::replace(self, next);
         for snapshot in cooled.into_iter().chain([old.snapshot]) {

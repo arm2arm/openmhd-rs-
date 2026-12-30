@@ -152,7 +152,7 @@ impl Magnet {
     }
 }
 
-const COLUMNS: &str = "t steps halved pressure q reynolds gravity viscous maxwell kinetic magnetic potential cooled ohmic rho_min rho_max p_min open divergence seconds";
+const COLUMNS: &str = "t steps halved repaired pressure q reynolds gravity viscous maxwell kinetic magnetic potential cooled ohmic rho_min rho_max p_min open divergence seconds";
 
 fn row(sim: &ShearingBox, counts: Counts, clock: &Instant) -> Result<String> {
     let a = Sample::measure(sim)?;
@@ -181,7 +181,7 @@ fn row(sim: &ShearingBox, counts: Counts, clock: &Instant) -> Result<String> {
         open.into_iter().fold(0.0, f64::max),
         b.face_rms,
     ];
-    let mut out = format!("{}\t{}\t{}", a.time, counts[0], counts[1]);
+    let mut out = format!("{}\t{}\t{}\t{}", a.time, counts[0], counts[1], counts[2]);
     for x in values {
         out += &format!("\t{x:.9e}");
     }

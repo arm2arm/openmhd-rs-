@@ -160,7 +160,7 @@ fn start([nx, nz]: [usize; 2], seed: u64) -> Result<ShearingBox> {
     Ok(sim)
 }
 
-const COLUMNS: &str = "t steps halved density pressure q reynolds gravity kinetic potential cooled rho_min rho_max p_min hottest top moved lifted uplift open seconds";
+const COLUMNS: &str = "t steps halved repaired density pressure q reynolds gravity kinetic potential cooled rho_min rho_max p_min hottest top moved lifted uplift open seconds";
 
 fn row(sim: &ShearingBox, counts: Counts, clock: &Instant) -> Result<String> {
     let a = Sample::measure(sim)?;
@@ -193,7 +193,7 @@ fn row(sim: &ShearingBox, counts: Counts, clock: &Instant) -> Result<String> {
         b.gravity_balance / (L * L),
         open.into_iter().fold(0.0, f64::max),
     ];
-    let mut out = format!("{}\t{}\t{}", a.time, counts[0], counts[1]);
+    let mut out = format!("{}\t{}\t{}\t{}", a.time, counts[0], counts[1], counts[2]);
     for x in values {
         out += &format!("\t{x:.9e}");
     }
