@@ -127,7 +127,7 @@ def negative(case):
         "density": ("zero", "0.2", struct.pack("<dd", 0., 1e8), "record 1"),
         "nonfinite": ("zero", "0.2", struct.pack("<dd", 1e-25, math.nan), "record 1"),
         "outside": ("zero", "0.2", struct.pack("<dd", 1e-25, 1.), "record 1"),
-        "epoch": ("synthetic", "0", valid, "InvalidQuery"),
+        "epoch": ("synthetic", "0", valid, "OutOfRange"),
         "profile": ("unknown", "0.2", valid, "unknown radiation profile"),
     }
     mode, a, material, reason = config[case]

@@ -52,3 +52,13 @@ with the selected radiation history. A two-phase caller must supply
 the mass density and specific energy of the thermally active phase.
 No cosmological simulation, catalogue reduction or physical
 applicability test is released by this protocol.
+
+### Reader assertion correction, 30 December 2026 UTC
+
+The first `epoch` control expected the Rust variant `InvalidQuery` at
+a = 0. Its job failed the extra message check. The pinned
+`valid_epoch` uses `OutOfRange` for a finite nonpositive value and
+`InvalidQuery` only for nonfinite a. Correct only the expected variant
+and rerun that case on the same binary. Retain the failed workflow.
+The input, required nonzero exit, absence of a success receipt and
+all temperature limits are unchanged.
