@@ -3,8 +3,11 @@ import argparse
 import csv
 from pathlib import Path
 
-from trial import MODES, SIZES, receipts, require
-from budget import FIELD, control, profile, reference
+import location
+from trial import MODES as STARTS, SIZES, receipts, require
+from budget import FIELD, PRESSURE, RHO, SPEED, control, profile, reference
+
+MODES = STARTS + location.MODES
 
 
 def compare_flow(run, previous):
@@ -23,6 +26,16 @@ def compare_flow(run, previous):
 
 def verify():
     packets = receipts()
+    extension = location.receipts()
+    def body(data, name):
+        return data["controls"][name].split(" ... ", 1)[1].split("test result:")[0]
+
+    for name in ("balance", "replay"):
+        require(body(packets, name) == body(extension, name), name + " control changed between binaries")
+    jump = body(packets, "balance").splitlines()[0].split()
+    require(jump[0] == "BALANCE" and tuple(map(float, jump[1:])) == (FIELD, RHO, PRESSURE, SPEED),
+            "jump does not match the spatial reference")
+    packets["profiles"].update(extension["profiles"])
     test = control(packets["controls"]["replay"])
     require(packets["controls"]["balance"].count("BALANCE ") == 2, "jump and rotation")
     prior = reference()
@@ -34,7 +47,8 @@ def verify():
         differences.append(compare_flow(flow.run, prior[FIELD,"turn",n]))
         for name in ("fixed", "hold", "park"):
             require(rows[name,n].initial == flow.initial, "different initial gas or field")
-        require(rows["quiet",n].initial != flow.initial, "jitter control unchanged")
+        identities = {rows[name, n].initial for name in ("flow","quiet","inner","outer")}
+        require(len(identities) == 4, "jitter control unchanged")
         for name, pair in [("flow", "park"), ("fixed", "hold")]:
             a, b = rows[name,n], rows[pair,n]
             require(a.switch == b.switch, f"unmatched start for {name} and {pair} at {n}")
@@ -75,6 +89,14 @@ def decision(rows, mode):
     return failed
 
 
+def location_effect(rows, n):
+    order = ("flow", "inner", "outer", "quiet")
+    if any(rows[m,n].run.stop is not None for m in order):
+        return None
+    a, b, c, d = (region(rows[m,n])["Bz_per_mass"].mae for m in order)
+    return (b < c, d-b-c+a)
+
+
 def show(rows):
     for (mode, n), r in rows.items():
         if r.run.stop is not None:
@@ -87,6 +109,11 @@ def show(rows):
     for mode in MODES[1:]:
         failed = decision(rows, mode)
         print(mode, "FAIL" if failed else "PASS", *failed)
+    for n in SIZES:
+        effect = location_effect(rows, n)
+        if effect is not None:
+            wins, interaction = effect
+            print(n, "inner < outer", wins, "interaction", f"{100*interaction:+.5f} pp")
 
 
 def export(rows, directory):

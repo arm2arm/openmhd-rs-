@@ -6,6 +6,14 @@ and [transport observer](../../../../../../crates/galaxy-sim/src/magnetic/carrie
 use source `0dad69ee3`. The Linux release executable has SHA-256
 `0515032dad96235058ba750cd0c686146296ef6c9f14c1a3cdba38e89d43df9a`.
 
+The [site extension](LOCATION.md) was fixed at `b48e063ab` before
+the two additional three-resolution series. Source `84291a0ed`
+has executable SHA-256
+`c9b1ca0712deb1f2dd28c3b8427d963761a68572e857938136e4683630e0ec82`.
+The original fifteen profiles and the first controls retain their
+own source. The two releases must agree exactly on the reported
+jump, smooth damped replay and restart digests.
+
 ## Read or reduce the evidence
 
 Use Python 3 from the repository root. Only the last command needs
@@ -14,6 +22,7 @@ Matplotlib (3.9.4 on the reporting host).
 ```sh
 d=benchmarks/galaxy/stellar-winds/magnetic/shock/core
 python3 -B "$d/trial.py" receipts
+python3 -B "$d/location.py" receipts
 python3 -B "$d/compare.py" --csv results/core-report
 python3 -B "$d/plot.py" results/core-report
 ```
@@ -99,3 +108,20 @@ workflow. Only after they pass, submit the fifteen profiles the
 same way. Request four CPUs, four Rayon threads, one test, BLAS
 and OpenMP thread and 4 GiB per workflow. Use fresh run names and
 disable caching. Retain the progress file and receipt for every run.
+
+
+Rebuild in the same way at `84291a0ed` for the extension, saving
+its executable separately. Use the same resources and prerequisites
+for the six controls, including the new site check, then the six
+profiles. Each case still has its own independent workflow.
+
+```sh
+python3 -B "$d/location.py" controls results/site-solver results/site-controls
+python3 -B "$d/location.py" profiles results/site-solver results/site-profiles
+```
+
+All 96 staged files matched their submitted versions byte for byte.
+The initial transfer for `om26-msl-84291a0e-outer-96.1` failed before
+execution. Both missing input files were uploaded to that same
+unstarted workflow and downloaded for a byte comparison before
+starting it with caching disabled.

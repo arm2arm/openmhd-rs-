@@ -8,7 +8,7 @@ from trial import HERE, require
 from convergence import numbers
 
 # Reuse the read-only region and whole-box checks of the guarded ladder.
-sys.path.insert(0, str(HERE.parent / "precision"))
+sys.path.append(str(HERE.parent / "precision"))
 from reduce import Moments, parse, load as reference
 
 RHO = 1.8753435076771594
