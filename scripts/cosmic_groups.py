@@ -60,7 +60,7 @@ def snapshot(raw):
     motion, steps, _ = take("3Q")
     take("17d")  # last budget
     total = take("17d")
-    require(0 < first <= a <= 1 and (steps == 0) == (a == first) and motion in (0, 1)
+    require(0 < first <= a <= 1 and (steps == 0) == (a == first) and motion in (0, 1, 2, 3)
             and h > 0 and width > 0 and gas and dark and writers, "box settings")
     bodies = {"dark": [], "gas": [], "stars": [], "bh": []}
     if sink:

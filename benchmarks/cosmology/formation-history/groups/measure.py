@@ -19,7 +19,9 @@ from replay import sha
 
 def controls():
     doc = json.loads((HERE/"controls.json").read_bytes())
-    reader = rates.SCRIPTS/"cosmic_groups.py"
+    # These archived workflows predate the two additional motion tags.
+    # The host campaign verifies the updated reader separately.
+    original = "05cde7b2c2fb8a115c3b793c8724f22da7eaa490fb872b86e4b28fdef9e21a41"
     tests = rates.SCRIPTS/"test_cosmic_groups.py"
     methods = re.findall(r"def test_(\w+)\(", tests.read_text())
     require(set(doc["runs"]) == set(methods) and len(methods) == 7, "control inventory")
@@ -29,7 +31,7 @@ def controls():
         require(job["name"] == name and job["threads"] == job["cpu"] == 1 and
                 job["memory"] == "1Gi" and "Ran 1 test" in text and text.rstrip().endswith("OK")
                 and job["args"] == ["python3", "-B", tests.name, "Groups.test_"+key, "-v"]
-                and job["inputs"] == {p.name: sha(p.read_bytes()) for p in (reader, tests)}, key)
+                and job["inputs"] == {"cosmic_groups.py": original, tests.name: sha(tests.read_bytes())}, key)
     return len(methods)
 
 

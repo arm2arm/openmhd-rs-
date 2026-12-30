@@ -121,7 +121,6 @@ impl State {
                     .min(gas.mesh.shapes.len())
             || run.dark.len() != range(rank, size, dark).len()
             || s.stars.len() != stars.saturating_sub(rank).div_ceil(size)
-            || !matches!(gas.motion, Motion::Fixed | Motion::Flow)
             || gas.domain.shear != Default::default()
             || gas.gamma != GAMMA
             || gas.domain.width != [gas.domain.width[0]; 3]
@@ -161,7 +160,15 @@ impl State {
             gas.added,
         ]);
         out.put(&gas.floor);
-        out.number(u64::from(gas.motion == Motion::Flow));
+        // Keep the original fixed and flow bytes. Only MPI-capable motions
+        // may be restored with a different owner layout.
+        out.number(match gas.motion {
+            Motion::Fixed => 0,
+            Motion::Flow => 1,
+            Motion::Collapsing => 2,
+            Motion::Angled => 3,
+            _ => return Err(BAD),
+        });
         out.number(run.steps);
         out.number(run.repeated);
         out.budget(&s.last);
@@ -220,6 +227,8 @@ impl State {
         let motion = match input.number()? {
             0 => Motion::Fixed,
             1 => Motion::Flow,
+            2 => Motion::Collapsing,
+            3 => Motion::Angled,
             _ => return Err(BAD),
         };
         let steps = input.number()?;

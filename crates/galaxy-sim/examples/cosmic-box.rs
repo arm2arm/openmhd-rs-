@@ -20,7 +20,10 @@
 //! `cosmic-box stars-zero-uv START.csv GROUP END HOURS FOLDER H TARGET SEED [--k08-bh SEED_A DARK_INDEX RADIUS_KPC_H] [--wind-fraction F --wind-loading ETA]`
 //!
 //! For a small manufactured source fixture, replace `START.csv GROUP` with
-//! `--dense SIDE`. See `docs/galaxy/COSMIC_STARS.md`. The MPI driver
+//! `--dense SIDE`. For an MPI source start on an evolved gas box use
+//! `--c2-collapsing SNAPSHOT`, `--c2-angled SNAPSHOT` or `--c2-flow SNAPSHOT`
+//! matching its original motion. Cite the same file when resuming.
+//! See `docs/galaxy/COSMIC_STARS.md`. The MPI driver
 //! divides thermal sources and paired winds and resumes across rank counts. Select either
 //! `--dark-blocks ETA MAX_BIN` for dark pairs or `--particle-blocks ETA MAX_BIN`
 //! for all short dark, stellar and K08 pairs. Winds on an undivided
@@ -34,6 +37,8 @@
 //! `FOLDER/history.tsv` gets a row and `FOLDER/a-N.NNNN.bin` the state at each
 //! of the epochs. Units: Mpc/h, 10^10 solar masses/h and km/s.
 
+#[path = "cosmic_box/parent.rs"]
+mod parent;
 #[path = "cosmic_box/resume.rs"]
 mod resume;
 
@@ -761,7 +766,7 @@ pub fn run(args: &[String]) -> Result<()> {
             return Err("different cosmic-box arguments across ranks".into());
         }
     }
-    const USAGE: &str = "expected {gas|gas-collapsing|gas-refined|gas-flow|dark} START.csv GROUP END HOURS FOLDER [--dark-blocks ETA MAX_BIN] or stars-zero-uv {START.csv GROUP|--dense SIDE} END HOURS FOLDER H TARGET SEED [--k08-bh SEED_A DARK_INDEX RADIUS_KPC_H] [--wind-fraction F --wind-loading ETA] [--dark-blocks ETA MAX_BIN | --particle-blocks ETA MAX_BIN]";
+    const USAGE: &str = "expected {gas|gas-collapsing|gas-refined|gas-flow|dark} START.csv GROUP END HOURS FOLDER [--dark-blocks ETA MAX_BIN] or stars-zero-uv {START.csv GROUP|--dense SIDE|--c2-{flow,collapsing,angled} SNAPSHOT} END HOURS FOLDER H TARGET SEED [--k08-bh SEED_A DARK_INDEX RADIUS_KPC_H] [--wind-fraction F --wind-loading ETA] [--dark-blocks ETA MAX_BIN | --particle-blocks ETA MAX_BIN]";
     let [kind, input, group, end, hours, folder, extra @ ..] = args else {
         return Err(USAGE.into());
     };
@@ -830,13 +835,23 @@ pub fn run(args: &[String]) -> Result<()> {
         }
         _ => return Err(USAGE.into()),
     };
-    let (group, end, hours): (usize, f64, f64) = (group.parse()?, end.parse()?, hours.parse()?);
+    let parent = if stars.is_some() {
+        parent::Parent::open(input, group)?
+    } else {
+        None
+    };
+    let (end, hours): (f64, f64) = (end.parse()?, hours.parse()?);
+    let group: usize = if parent.is_some() { 0 } else { group.parse()? };
     let dense = stars.is_some() && input == "--dense";
-    let first = if dense { DENSE_FIRST } else { FIRST };
+    let first = parent
+        .as_ref()
+        .map_or(if dense { DENSE_FIRST } else { FIRST }, parent::Parent::a);
     if stars.is_some() && !(end >= first && end <= 1.0) {
         return Err("source run must end between its starting epoch and a = 1".into());
     }
-    let side = if dense {
+    let side = if let Some(p) = &parent {
+        p.side
+    } else if dense {
         if !(4..=128).contains(&group) {
             return Err("dense SIDE must be in 4..=128".into());
         }
@@ -871,6 +886,9 @@ pub fn run(args: &[String]) -> Result<()> {
         Some(_) => divided_sources(&restart, resumed)?,
         None => false,
     };
+    if parent.is_some() && !divided {
+        return Err("C2 starts need a divided source checkpoint".into());
+    }
     if !divided && gravity != GravityClock::Shared && stars.is_some_and(|s| s.wind.is_some()) {
         return Err("wind subcycling requires a divided source checkpoint".into());
     }
@@ -908,7 +926,7 @@ pub fn run(args: &[String]) -> Result<()> {
                 )?
             };
             if run.gas.domain != BOX
-                || run.gas.motion != Motion::Flow
+                || run.gas.motion != parent.as_ref().map_or(Motion::Flow, |p| p.motion)
                 || run.gas.count() != side.pow(3)
                 || run.particles() != side.pow(3)
                 || run.sources().is_none_or(|s| s.start_a != first)
@@ -918,7 +936,9 @@ pub fn run(args: &[String]) -> Result<()> {
             }
             run
         } else {
-            let (gas, dark) = if dense {
+            let (gas, dark) = if let Some(p) = &parent {
+                p.start()?
+            } else if dense {
                 if divided {
                     dense_start(side, true)?
                 } else {
@@ -972,6 +992,7 @@ pub fn run(args: &[String]) -> Result<()> {
     };
     if divided {
         resume::check(folder, &universe, resumed)?;
+        parent::bind(folder, parent.as_ref(), resumed)?;
     }
     let mut sources = collectively(
         stars
