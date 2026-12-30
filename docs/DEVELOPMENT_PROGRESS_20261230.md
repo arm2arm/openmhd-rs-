@@ -1,12 +1,12 @@
 # OpenMHD-RS development report
 
-**30 December 2026 · 11:27 UTC** · [Public main at 5b40cc8b0](https://github.com/arm2arm/openmhd-rs-/commit/5b40cc8b06660a53361daa44698b92848f70f40a) · [Roadmap](ROADMAP.md) · [Validation](VALIDATION.md)
+**30 December 2026** · [Public main at 5b40cc8b0](https://github.com/arm2arm/openmhd-rs-/commit/5b40cc8b06660a53361daa44698b92848f70f40a) · [Roadmap](ROADMAP.md) · [Validation](VALIDATION.md)
 
 **The code can run gas, dark matter, stars, star formation, paired winds and one accreting black hole together under MPI.** On the local integration branch, a 32³ expanding box activated four levels of short-range gravity and reproduced the physical records after restarting on twice as many ranks. It used manufactured dense gas and two source steps. A physically validated, magnetized galaxy-formation run from cosmological initial conditions remains a development goal.
 
 | Roadmap decisions | Open items | GitHub issues | Open pull requests |
 |---:|---:|---:|---:|
-| 132 / 142 | 10 | 5 | 0 |
+| 132 / 142 | 10 | 5 | 1 |
 
 ## 1. What runs together
 
@@ -38,12 +38,17 @@ These are opening counts. Another 32,768 stars were born at the end of the inter
 
 | 32³ on one node | Four MPI ranks | Eight MPI ranks |
 |---|---:|---:|
+| Entire profiled driver, median | 27.96 s | 16.71 s |
 | Time for two source steps, median | 18.17 s | 9.68 s |
-| Observed range | 18.04–21.80 s | 9.58–16.70 s |
+| Observed source time range | 18.04–21.80 s | 9.58–16.70 s |
+| Three checkpoint saves, median | 1.18 s | 1.82 s |
+| Peak memory per process, median of maxima | 131.04 MB | 89.76 MB |
 | Sent payload in those steps | 207.47 MB | 295.23 MB |
 | Wind pairing, median | 19.58 ms | 23.05 ms |
 
-The median source time improved by a factor of **1.88** across [three trials per layout](../benchmarks/cosmology/wind-mpi/owners/repeat/results.json). Each measurement takes the slowest rank. The jobs could share hardware. Setup and file I/O are excluded. Communication increased, including a rise from 25 to 74 offer rounds in the wind phase.
+The [three trials per layout](../benchmarks/cosmology/wind-mpi/owners/repeat/results.json) give a median speedup of **1.67 for the driver and 1.88 for source updates**. Each phase uses its own slowest rank. The source timer excludes setup and file I/O. Jobs could share hardware. Communication increased, including a rise from 25 to 74 offer rounds in the wind phase.
+
+The [per-rank breakdown](../benchmarks/cosmology/wind-mpi/owners/repeat/PROFILE.md) shows that the local cell solves and gravity recalculation took **92.65% to 99.42%** of source time on each run’s slowest source rank. The gravity update accounted for 91.53% of outgoing source data at four ranks and 84.96% at eight. Time spent in peer calls, including waiting, grew from a median 2.86% to 7.99% of total source time summed over ranks. One eight-rank trial reached 37.92%. Timing alone cannot identify the cause of the delay.
 
 A separate [16³ algorithm comparison](../benchmarks/cosmology/wind-mpi/README.md) changed how neighbours agree to launch a pair. Each rank now resolves independent local pairs before exchanging offers. On four ranks the algorithm needed 94 rounds instead of 919. The wind payload fell 88.8% and the total source payload fell 45.8%. Checkpoints at fixed layout matched byte for byte.
 
@@ -79,6 +84,15 @@ Counting the same checklist on [25 December](https://github.com/arm2arm/openmhd-
 
 [Issue #66](https://github.com/arm2arm/openmhd-rs-/issues/66) asks for matched cosmological dark matter. The [adaptive 64³ history](../benchmarks/cosmology/nonlinear-clock/MATCHED.md) agreed with GADGET-4 in all 12 power bands within 0.24%. Both halo bins passed their registered limits. The earlier shared-step histories passed only six bands and failed both halo bins. A separate [softening study](../benchmarks/cosmology/nonlinear-clock/softening/histories/RESULTS.md) passed 144 power comparisons but only 23 of 24 halo counts. At ε = 0.02 comoving Mpc/h, the coarse and tighter clocks found 35 and 42 groups. The gap of seven exceeds the limit of 6.48.
 
+The latest follow-up traces two of the seven changes in the 256–511 particle bin. Each pair of groups joins when either the particle mesh clock or the local particle clock is refined alone. Both pairs separate again under joint refinement. The table gives the first distance at which a single connected group contains a strict majority of each original set, in comoving kpc/h. A length below 312.5 gives a join. Different particle links control each transition.
+
+| Original group IDs | Coarse | Mesh only | Local only | Joint |
+|---|---:|---:|---:|---:|
+| 742 and 234278 | 334.56 | 266.64 | 272.65 | 315.61 |
+| 5580 and 1549 | 320.79 | 280.45 | 292.64 | 333.61 |
+
+Across 24 verified workflows the follow-up also tested whether a single change in output time could mimic the result. Moving each particle at its measured final velocity over at most one mesh step cannot join either coarse pair or undo either mesh-only join. A shift of +0.00125 in ln a joins 742 under joint refinement. A shift of −0.0025 separates 5580 under local refinement. A common time shift cannot explain these changes within this linear model. The five smaller crossings and any accumulated trajectory error still need investigation.
+
 The [latest 64³ gas comparison](../benchmarks/cosmology/gas-box/angle/README.md) with AREPO passed five of seven limits at redshift zero. Mean temperature is within 2.3%. The largest halo’s mass differs by **7.0% against 5% allowed**, and its temperature by **10.9% against 10%**. The gas heating problem and the [gravitational work correction](../benchmarks/cosmology/coupled-box/common-viscosity/covariance/RESULTS.md) require separate checks of momentum, force, thermal energy and entropy. In the [moving magnetic expansion control](../benchmarks/cosmology/volume-expansion/magnetic/RESULTS.md), halving the timestep changed the energy defect by only 0.027%.
 
 ### Figure 15 and the 3D magnetic benchmarks
@@ -91,6 +105,15 @@ The new paired comparison held the incoming Local state and predictor fixed. At 
 
 ![Axial-rate contributions and the part outside the curl range on identical saved Local states](images/progress-20261230/probe.png)
 
+The reciprocal experiment separated the incoming magnetic field from the predictor at t = 1/16. With the Drift face rule the incoming field contributed **+6.939006** on average and the predictor **−0.013906**. The table gives the fine-minus-coarse axial rate per crossing multiplied by 1,000. Local and Jump faces gave negative rates in all four combinations. All 27 workflows verified the short comparison. The cumulative mismatch remains.
+
+| Incoming magnetic field | Drift predictor | Local predictor |
+|---|---:|---:|
+| Drift | +0.120481 | +0.141989 |
+| Local | −6.810923 | −6.804619 |
+
+![Effect of magnetic history and predictor on the Figure 15 axial rates](images/progress-20261230/reciprocal.png)
+
 ### Magnetic discs and shock convergence
 
 [Issue #486](https://github.com/arm2arm/openmhd-rs-/issues/486) has progressed beyond the original description. The [corrected column mesh](../benchmarks/galaxy/stellar-winds/magnetic/COLUMNS.md) passed its static field check with zero missing curls and a peak of 0.0998191 μG. Motion and adaptation introduced further failures. Separate [48 pc pilots](../benchmarks/galaxy/stellar-winds/magnetic/DAMPING.md) with force, heat and damping ran for 5 Myr. Magnetic energy grew 23.12% in the thermal case and 19.26% in the kinetic case. A damped 40 pc counterpart, magnetic boundary qualification and a full matched magnetic pair remain outstanding.
@@ -98,6 +121,10 @@ The new paired comparison held the incoming Local state and predictor fixed. At 
 In the parallel **gas-only shock diagnostic**, the moving cells were 7.43% and 7.84% too dilute behind the front on two meshes. An exact gas Riemann solve worsened the selected mass error on all six tiles. Replacing just the inner pressure by the known solution restored the direction of the first upstream transfer on every tile and reduced the upstream absolute error by 69.6–81.1%. Replacing the complete inner state reduced it by 95.1–97.2%. Pressure alone overcorrected the wider interval. These fixed-trajectory substitutions locate an error. They do not provide a production correction or establish magnetic shock convergence.
 
 ![First reversal of upstream mass transfer in the six recorded shock trajectories](images/progress-20261230/reversal.png)
+
+Twelve follow-up workflows reproduced 129 gas steps and 174,712 boundary evaluations. Across 83,371 matched face pairs the analysis traced how predicted pressure becomes the next opening pressure. The accepted cell update supplied 78.4–79.5% of the absolute contributions to the first change. The cell contains some shocked gas even while its outer face is still upstream. Supplying the exact cell pressure with the existing slope increased upstream error by 9.4–10.5%. Supplying the known face-to-cell pressure ratio cut it by 73.0–83.2% in the main window, then failed the wider comparison on every tile. A live method must recover the face conditions without knowing the exact shock location.
+
+![Pressure changes on the same face and controlled substitutions at the first reversal](images/progress-20261230/handoff.png)
 
 ### Rotating magnetic collapse
 
@@ -111,24 +138,25 @@ The [32,000-element SPH and Lloyd disc comparison](../benchmarks/galaxy/isolated
 
 ## 5. Recommended order of work
 
-1. **Resolve the two external discrepancies in parallel.** For C1, isolate the failed halo-count change at fixed softening while refining each clock. For C2, separate the accepted cell pressure, spatial reconstruction and time prediction at the first reversed shock transfer. Check force accuracy alongside the work budget.
-2. **Close the magnetic comparisons.** Repeat the face intervention on the incoming Drift state. For collapse vary both kicks and recompute transport. Then test expanding moving cells for convergence of energy and the independent divergence measures before extending magnetic coupling.
+1. **Resolve the two external discrepancies in parallel.** Track the particles that form the new halo links through earlier snapshots. Test joint reconstruction of pressure, normal velocity and density at upstream, cut and downstream shock faces over the full interval. Check force accuracy alongside the work budget.
+2. **Close the magnetic comparisons.** Compare Drift and Local just before and after the first Local sign reversal at t = 12/1024. For collapse vary both kicks and recompute transport. Then test expanding moving cells for convergence of energy and the independent divergence measures before extending magnetic coupling.
 3. **Measure multi-node performance on the active source model.** Repeat the exact physical comparisons across nodes, record memory and wait time by rank, test uneven gas partitions and restart from shared storage. Track both strong scaling at fixed total size and weak scaling at fixed cells per rank.
 4. **Demonstrate galaxy formation once the prerequisites pass.** Track matched, sufficiently resolved haloes across mass resolution, softening and clock refinements. Measure cosmic star formation rate density, stellar mass against halo mass, feedback and baryon budgets. Confirm a zoom-in recovers its parent halo and quantify coarse-particle contamination.
 5. **Continue disc validation independently.** Complete the long Q study and the magnetic parameter series. Compare stratified turbulent support, dust height, box size and resolution with the prescribed limits.
 
 ## 6. Revisions and verification
 
-The public revision includes PR #541. The work below is in local development branches. The issue and pull request counts were checked on GitHub on 30 December at 11:22 UTC. No development branch in this report was pushed or merged into main during this work.
+The public revision includes PR #541. The work below is in local development branches. At 11:42 UTC on 30 December, GitHub listed five open issues and [PR #542](https://github.com/arm2arm/openmhd-rs-/pull/542) updating backlog entries for closed issues #104 and #105. No development branch in this report was pushed or merged into main during this work.
 
 | Branch | Revision used | What to inspect |
 |---|---|---|
-| `codex/cosmic-integration` | `87662256d` | [Source driver](galaxy/COSMIC_MPI.md), [wind results and commands](../benchmarks/cosmology/wind-mpi/README.md), [32³ and restart evidence](../benchmarks/cosmology/wind-mpi/owners/README.md) |
+| `codex/cosmic-integration` | `8d0078eb0` | [Source driver](galaxy/COSMIC_MPI.md), [wind results and commands](../benchmarks/cosmology/wind-mpi/README.md), [32³ and restart evidence](../benchmarks/cosmology/wind-mpi/owners/README.md), [rank profiles](../benchmarks/cosmology/wind-mpi/owners/repeat/PROFILE.md) |
 | `codex/cosmic-resume-audit` | `3c13d6532` | [History validation](../benchmarks/cosmology/resume-audit/README.md), incorporated into the local integration branch |
-| `codex/figure15-transport` | `78563d351` | `benchmarks/m2/inclined-tube/recovery/same-state/README.md` and the adjacent `phase` study |
-| `codex/magnetic-shock-convergence` | `8cc1f8ee3` | `benchmarks/galaxy/stellar-winds/magnetic/shock/front/README.md` and the adjacent `planar` and `exchange` studies |
+| `codex/figure15-transport` | `1a87adb78` | `benchmarks/m2/inclined-tube/recovery/reciprocal/README.md` and the adjacent `same-state` and `phase` studies |
+| `codex/magnetic-shock-convergence` | `cdeb904be` | `benchmarks/galaxy/stellar-winds/magnetic/shock/pressure/README.md` and the adjacent `front`, `planar` and `exchange` studies |
 | `codex/cloud-opening-audit` | `41728bcbd` | `benchmarks/gravity/blob-surface/isolated/projected/stencil/cross/RESULTS.md` and the parent study |
+| `codex/c1-pm-history-check` | `92d651e9b` | `benchmarks/cosmology/nonlinear-clock/softening/histories/bridges/RESULTS.md` and the endpoint timing checks |
 
 The 32³ performance series used the same executable from `6d7d74ae` throughout. Follow-up guards for impossible last-step launch counts and stationary histories were tested separately. The wind series has 52 initial controls, eight MPI jobs, 12 matcher controls, eight matched repeat jobs, five last-step controls, five owner jobs and six timing and restart jobs. All 96 final receipts verified. The 19 restart-preflight and six stationary controls are separate. Failed first attempts are retained.
 
-Workspace and MPI formatting, workspace Clippy with all targets and features, and strict Clippy for the two MPI source examples passed. The compiler built 113 test executables on both the integration branch and a temporary combined source tree including PR #541 and the three research branches. The Mac linker warned about the large unwind table in the MHD test binary. **The complete workspace test suite was compiled only.** New numerical tests and evolutions ran on REANA in individual workflows. A green workflow certifies execution and evidence checks. Scientific comparisons can still miss a limit.
+Workspace and MPI formatting, workspace Clippy with all targets and features, and strict Linux-target Clippy for the two MPI source examples passed. The native Mac environment lacked an MPI compiler, so the MPI examples used the existing MPICH cross-build setup. The compiler built 113 test executables on both the integration branch and a temporary combined source tree including PR #541 and the latest research code. The Mac linker warned about the large unwind table in the MHD test binary. **The complete workspace test suite was compiled only.** New numerical tests and evolutions ran on REANA in individual workflows. A green workflow certifies execution and evidence checks. Scientific comparisons can still miss a limit.
