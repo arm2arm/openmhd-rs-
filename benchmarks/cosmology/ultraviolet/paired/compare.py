@@ -53,7 +53,8 @@ def write_csv(name, rows):
         writer.writerows(rows)
 
 
-def main(cases, reference, source):
+def main(cases, reference, source, scope="both"):
+    require(scope in ("both", "lower"), "analysis scope")
     require((cases, reference, source) == tuple(map(sha, ("cases.json", "reference.json",
                                                         "compare.py"))), "input digests")
     reports = read("cases.json")
@@ -65,13 +66,16 @@ def main(cases, reference, source):
     clocks = {27: original, 54: [x for a, b in zip([.2]+original, original) for x in ((a+b)/2, b)]}
     parents = {32: "af8461883330280c0d6a83cacc11d2906c5fdd6d6c19edf2608dab7f59af98bf",
                64: "ad00da80139ff88a8ec16dd4b2630e0c45b5b96e21e17953e176166f99f173f8"}
-    require(len(reports) == len({r["run"]["name"] for r in reports.values()}) == 16,
-            "sixteen independent trajectories")
+    count = 4 if scope == "lower" else 16
+    require(len(reports) == len({r["run"]["name"] for r in reports.values()}) == count,
+            "independent trajectories")
     require(len({r["volume"]["threshold_kg_m3"] for r in reports.values()}) == 1, "G3")
-    result = dict(cases=cases, reference=reference, source=source, revision=mpi["revision"],
+    result = dict(cases=cases, reference=reference, source=source, revision=mpi["revision"], scope=scope,
                   clocks=clocks, background=[], refinement=[], runs={}, ensemble={})
     evolution, rows = [], []
     for side, seeds in ((32, (17,)), (64, (17, 18, 19))):
+        if side == 64 and scope == "lower":
+            continue
         for seed in seeds:
             run = {}
             for n in (27, 54):
@@ -124,15 +128,17 @@ def main(cases, reference, source):
             for mode in ("zero", "fine"):
                 result["refinement"].append(dict(side=side, seed=seed, background=mode,
                                                  **paired(run[54,mode], run[27,mode])))
-    baseline = reports["pair-fine-27-17"]["volume"]
-    replay = {k: baseline["rows"][k] == fine["rows"][k] for k in ("gas", "dark", "stars")}
-    replay["sources"] = baseline["source_table_sha256"] == fine["source_table_sha256"]
+    replay = {}
+    if scope == "both":
+        baseline = reports["pair-fine-27-17"]["volume"]
+        replay = {k: baseline["rows"][k] == fine["rows"][k] for k in ("gas", "dark", "stars")}
+        replay["sources"] = baseline["source_table_sha256"] == fine["source_table_sha256"]
     result["replay"] = replay
-    result["matched"] = all(replay.values())
+    result["matched"] = all(replay.values()) if replay else None
     result["max_baryon_error"] = max(max(r["volume"]["rates"]["max_relative_baryon_error"],
                                          r["volume"]["baryon_error"]) for r in reports.values())
     result["max_energy_error"] = max(r["volume"]["source_energy_residual"] for r in reports.values())
-    for n in clocks:
+    for n in (clocks if scope == "both" else ()):
         stats = {}
         for key in ("thermal", "formed_msun", "sfr_density", "star_difference"):
             sample = [r[key] for r in result["background"] if r["side"] == 64 and r["steps"] == n]

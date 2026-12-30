@@ -10,9 +10,11 @@ sys.path.insert(0, str(HERE.parent))
 from collect import collect, digest, read
 
 
-def bundle(base, folder):
+def bundle(base, folder, low_only=False):
     reports = {"mpi": collect(base, "mpi")}
     for label, seeds in (("", (17, 18, 19)), ("low-", (17,))):
+        if low_only and not label:
+            continue
         for seed in seeds:
             for n in (27, 54):
                 for mode in ("zero", "fine"):
@@ -36,14 +38,16 @@ def bundle(base, folder):
                                                 separators=(",", ":"))+"\n")
 
 
-def stage(base):
-    folder = base/"reduce-paired"
-    bundle(base, folder)
+def stage(base, low_only=False):
+    folder = base/("reduce-lower-paired" if low_only else "reduce-paired")
+    bundle(base, folder, low_only)
     shutil.copyfile(HERE.parent/"evidence/cases.json", folder/"reference.json")
     shutil.copyfile(HERE/"compare.py", folder/"compare.py")
     files = ("cases.json", "reference.json", "compare.py")
     hashes = " ".join(digest(folder/f) for f in files)
     action = f"timeout 300 python3 -Bu compare.py {hashes}"
+    if low_only:
+        action += " lower"
     step = dict(name="paired-uv", environment=read(base/"mpi/build-input.json")["image"],
                 compute_backend="kubernetes", kubernetes_cpu_request="1",
                 kubernetes_cpu_limit="1", kubernetes_memory_limit="2Gi", commands=[action])
@@ -57,4 +61,6 @@ def stage(base):
 
 
 if __name__ == "__main__":
-    stage(Path(sys.argv[1]))
+    if sys.argv[2:] not in ([], ["lower"]):
+        raise SystemExit("use ROOT [lower]")
+    stage(Path(sys.argv[1]), bool(sys.argv[2:]))

@@ -10,7 +10,7 @@ It does not measure cosmic reionization.
 
 [Interactive comparison](evidence/radiation.html) · [Registered limits](PROTOCOL.md) · [Time series](evidence/evolution.csv) ·
 [Summary](evidence/summary.json) · [Input and workflow records](evidence/cases.json) ·
-[Temperature diagnostics](evidence/measurements.json) · [Replay](REPLAY.md)
+[Temperature diagnostics](evidence/measurements.json) · [Matched clocks at 32³](paired/LOWER.md) · [Replay](REPLAY.md)
 
 ## Volume results
 

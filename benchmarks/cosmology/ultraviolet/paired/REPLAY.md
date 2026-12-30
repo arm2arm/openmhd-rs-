@@ -72,3 +72,13 @@ where each argument is the SHA-256 of the corresponding file, in order.
 For rendering, stage [report.py](report.py), `summary.json` and
 `evolution.csv` together. Run `python3 -Bu report.py RENDERER SUMMARY`
 using the first two files' SHA-256 values.
+
+## Early 32³ comparison
+
+The lower resolution can be checked as soon as its four runs finish.
+Use `python -B "$P/stage_comparison.py" "$ROOT" lower`, submit the
+printed workflow and verify the reports against the manifest and logs
+as above. An offline input replay on REANA adds `lower` after the three
+hashes on the `compare.py` command line. The [lower report](LOWER.md)
+has no 64³ replay verdict or seed ensemble. Its `matched` field
+is null until the separate reference comparison.
