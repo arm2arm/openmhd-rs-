@@ -5,10 +5,39 @@
 //! of the files. See benchmarks/cosmology/gas-box-ranks. Thermal
 //! stars-zero-uv runs use distributed restart and per-rank birth histories.
 //! See benchmarks/cosmology/source-driver-mpi for examples.
+//! Prefix the normal arguments with `--mpi-profile` to print one
+//! inclusive report per rank. See benchmarks/cosmology/source-profile.
 #[path = "../../../crates/galaxy-sim/examples/cosmic-box.rs"]
 #[allow(dead_code)]
 mod cosmic_box;
+use mhd_parallel::peers::{current, profile};
 use mpi::{Threading, traits::*};
+
+fn profile_report(rank: i32, report: profile::Report) {
+    // Linux VmHWM covers this whole process including initialization.
+    // Zero means unavailable. Do not infer this from periodic RSS samples.
+    let status = std::fs::read_to_string("/proc/self/status").unwrap_or_default();
+    let peak = status
+        .lines()
+        .find_map(|s| s.strip_prefix("VmHWM:"))
+        .and_then(|s| s.split_whitespace().next()?.parse::<u64>().ok())
+        .unwrap_or_default()
+        * 1024;
+    println!("MPI_PEAK {rank} {peak}");
+    let rows = std::iter::once(("all", report.total)).chain(report.phases);
+    for (name, row) in rows {
+        println!(
+            "MPI_PHASE {rank} {} {} {} {} {} {} {} {name}",
+            row.invocations,
+            row.elapsed.as_nanos(),
+            row.calls,
+            row.communication.as_nanos(),
+            row.sent,
+            row.received,
+            row.reduced
+        );
+    }
+}
 
 fn main() {
     let (universe, support) = mpi::initialize_with_threading(Threading::Funneled).expect("MPI");
@@ -18,8 +47,21 @@ fn main() {
         world.abort(2);
     }
     let args: Vec<_> = std::env::args().skip(1).collect();
+    let (measure, args) = match args.split_first() {
+        Some((flag, rest)) if flag == "--mpi-profile" => (true, rest),
+        _ => (false, args.as_slice()),
+    };
     let result = openmhd_mpi::peers::run_here(&world, || {
-        std::panic::catch_unwind(|| cosmic_box::run(&args).map_err(|e| e.to_string()))
+        let run = || cosmic_box::run(args).map_err(|e| e.to_string());
+        std::panic::catch_unwind(|| {
+            if measure {
+                let (out, report) = profile::measure(current().expect("MPI peers"), run);
+                profile_report(world.rank(), report);
+                out
+            } else {
+                run()
+            }
+        })
     });
     // One rank alone cannot continue, so stop all of them.
     match result {

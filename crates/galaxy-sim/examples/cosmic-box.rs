@@ -323,7 +323,9 @@ const PARTICLE: usize = 7;
 /// Processes that divide the box write their own parts.
 fn save(universe: &Universe, path: &Path, clock: GravityClock) -> Result<()> {
     if universe.sources().is_some() && universe.gas.part().is_some() {
-        return Ok(universe.write_divided_checkpoint_with_clock(path, clock)?);
+        return Ok(peers::profile::phase("save checkpoint", || {
+            universe.write_divided_checkpoint_with_clock(path, clock)
+        })?);
     }
     let part = path.with_extension("part");
     if universe.sources().is_some() {
@@ -844,9 +846,11 @@ pub fn run(args: &[String]) -> Result<()> {
     let mut universe = if let Some(config) = stars {
         if resumed {
             let run = if divided {
-                Universe::from_divided_checkpoint_with_clock(
-                    &restart, background, accuracy, config, k08, gravity,
-                )?
+                peers::profile::phase("load checkpoint", || {
+                    Universe::from_divided_checkpoint_with_clock(
+                        &restart, background, accuracy, config, k08, gravity,
+                    )
+                })?
             } else {
                 Universe::from_source_checkpoint(
                     &fs::read(&restart)?,

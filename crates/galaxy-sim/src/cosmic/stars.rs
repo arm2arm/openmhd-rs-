@@ -16,7 +16,7 @@ use galaxy_ism::{
     stars::RandomStars,
 };
 use galaxy_types::{CellId, EntityId, ParticleId};
-use mhd_parallel::peers::current;
+use mhd_parallel::peers::{current, profile::phase};
 
 mod checkpoint;
 pub(super) mod k08;
@@ -302,7 +302,7 @@ impl Universe {
         }
         let old = &self.gas;
         let mut gas = if self.divided.is_some() {
-            self.divided_trial()?
+            phase("trial mesh", || self.divided_trial())?
         } else {
             Gas::restore(
                 old.domain,
@@ -338,8 +338,8 @@ impl Universe {
             Some(model) => model.limit(self, end)?,
             None => end,
         };
-        let (site, report) = advance(&mut trial, end)?;
-        trial.form_stars(self.a, site)?;
+        let (site, report) = phase("orbit and gas", || advance(&mut trial, end))?;
+        phase("source step", || trial.form_stars(self.a, site))?;
         *self = trial;
         Ok(report)
     }
@@ -462,9 +462,9 @@ impl Universe {
 
     fn form_stars(&mut self, start_a: f64, seed_site: Option<Vec3>) -> Result<(), CosmicError> {
         let old = self.stars().len();
-        let transfers = self.source_cells(start_a);
+        let transfers = phase("source cells", || self.source_cells(start_a));
         let CellTransfers { mut budget, active } = if self.divided.is_some() {
-            self.share_births(old, transfers)?
+            phase("route births", || self.share_births(old, transfers))?
         } else {
             transfers?
         };
@@ -499,14 +499,16 @@ impl Universe {
         if let Some(model) = &mut sources.k08 {
             changed = if self.divided.is_some() {
                 let first = model.hole.is_none();
-                let changed = model.advance_divided(
-                    &mut self.gas,
-                    &sources.stars,
-                    config,
-                    a,
-                    seconds,
-                    seed_site,
-                )?;
+                let changed = phase("sink transfer", || {
+                    model.advance_divided(
+                        &mut self.gas,
+                        &sources.stars,
+                        config,
+                        a,
+                        seconds,
+                        seed_site,
+                    )
+                })?;
                 if first && model.hole.is_some() {
                     if !changed {
                         return Err(CosmicError::BlackHole("seed assembly received no gas"));
@@ -523,7 +525,7 @@ impl Universe {
             // Births and sink transfers both change the discrete pair energy.
             // Book their joint binding change once after the closing kick.
             let before = self.potential;
-            self.attract(true)?;
+            phase("mass refresh", || self.attract(true))?;
             budget.scaled_binding = a * (self.potential - before);
         }
         self.pace = self.gas.prepare().courant;
