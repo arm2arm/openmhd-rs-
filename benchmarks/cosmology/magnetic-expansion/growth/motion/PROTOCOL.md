@@ -88,3 +88,10 @@ the arithmetic faces to cancel to 1e-14. Also require all three
 operators to cancel to 1e-14 on a grid uneven in x alone, the
 symmetry of the growing mode. Rerun all eight reader controls.
 The numerical method, reader and physical limits are unchanged.
+
+The [second attempt](controls/second-attempt.json) exposed a
+0.002810025995060899 disagreement in the independent fit. Its tuple
+enumeration varied z fastest on x-fastest input, swapping the x and
+z face areas. Correct the test's indexing and reject any stencil
+whose neighbor displacement lies off its named axis or has the wrong
+sign. Repeat the same eight controls at the same limits.

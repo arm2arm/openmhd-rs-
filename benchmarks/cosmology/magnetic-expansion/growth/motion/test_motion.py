@@ -9,7 +9,8 @@ from test_growth import fixture, stationary
 
 def transverse_reference(centers, widths, n):
     """Direct weighted normal equations and face fluxes for By = cos(2πx)."""
-    cells = list(product(range(n), repeat=3))
+    # Rows are numbered x + n*y + n²*z. Component d must change along edge d.
+    cells = [(x, y, z) for z, y, x in product(range(n), repeat=3)]
     center = dict(zip(cells, centers, strict=True))
     size = dict(zip(cells, widths, strict=True))
     field = {p: math.cos(math.tau*x[0]) for p, x in center.items()}
@@ -26,6 +27,8 @@ def transverse_reference(centers, widths, n):
         for d, side in product(range(3), (-1, 1)):
             q = neighbor(p, d, side)
             delta = [math.remainder(a-b, 1.) for a, b in zip(center[q], center[p])]
+            if side*delta[d] <= 0 or any(delta[j] for j in range(3) if j != d):
+                raise ValueError("neighbor does not follow the specified axis")
             area = math.prod(h for k, h in enumerate(size[p]) if k != d)
             rows.append((area, [1., *delta, field[q]]))
         mat = [[sum(a*r[i]*r[j] for a, r in rows) for j in range(5)] for i in range(4)]
@@ -121,7 +124,7 @@ class Motion(unittest.TestCase):
         self.assertGreater(reference["div_ls"], 1e-3)
         self.assertLess(actual["div_face"], 1e-14)
         for key in m.j.DIV:
-            self.assertLess(abs(actual[key]-reference[key]), 1e-13)
+            self.assertLess(abs(actual[key]-reference[key]), 1e-13, key)
 
     def test_endpoint_geometry(self):
         row, gas, dm, modes = fixture(m.GUIDE)
