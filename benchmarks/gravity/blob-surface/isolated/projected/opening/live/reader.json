@@ -1,0 +1,215 @@
+{
+  "source": "8ff7e4aedecbe3c4e0013fab1d87efe3ccee2a17",
+  "controls": [
+    {
+      "name": "om26-cslb2260592p-test-inventory.1",
+      "args": [
+        "timeout",
+        "120",
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_live.Reader.test_inventory"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "1Gi",
+      "inputs": {
+        "check.py": "dc456e8da7ef6d05bccf437fd4850f3d0f7c6293b8316d7e534440a252abcb90",
+        "audit.py": "aecd68e8bb27ee35a5567c5ebf59b122de7a2bc23561705d01816d830db5ad29",
+        "seam.py": "e02f4eaf7e2e75aa4d6fc96d8cc3996f549facedabe8bb8ff81a6dd31b41047a",
+        "transport.py": "934a3730d7490f40f2bed5805184c847e519bf9d8c1bc1bcaec897f7965b6c79",
+        "isolated.py": "3c9d8085a085d90f3fc4a3bb98e048ee06fd293a90830a996d0dc7b480ecf214",
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "field.py": "d4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97",
+        "specific.py": "0f3c80e7c445db7a496b1b7791ac4691e022b7a3e346cc76cacb584c89001790",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24",
+        "test_live.py": "b3e7c403ce731f26c278a19e4b94803434cc8cf5a65b5dcda7ae814e83eb5f24"
+      },
+      "command_sha256": "6c334a062c8f29f01bddd93c7f9e52e17a3159378faf550d06edd60555bf4c62",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "1d26fd400daa29e9d72cedcd4e74a8df68fa2ca8b4f9c6bb7860bd68f57c1a3d",
+      "start": "Wed Dec 30 10:37:35 AM UTC 2026",
+      "end": "Wed Dec 30 10:37:35 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "receipt": "Wed Dec 30 10:37:35 AM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\ndc456e8da7ef6d05bccf437fd4850f3d0f7c6293b8316d7e534440a252abcb90  check.py\naecd68e8bb27ee35a5567c5ebf59b122de7a2bc23561705d01816d830db5ad29  audit.py\ne02f4eaf7e2e75aa4d6fc96d8cc3996f549facedabe8bb8ff81a6dd31b41047a  seam.py\n934a3730d7490f40f2bed5805184c847e519bf9d8c1bc1bcaec897f7965b6c79  transport.py\n3c9d8085a085d90f3fc4a3bb98e048ee06fd293a90830a996d0dc7b480ecf214  isolated.py\nd7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846  check_surface.py\nd4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97  field.py\n0f3c80e7c445db7a496b1b7791ac4691e022b7a3e346cc76cacb584c89001790  specific.py\n6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c  spin.py\n92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24  spin_grid.py\nb3e7c403ce731f26c278a19e4b94803434cc8cf5a65b5dcda7ae814e83eb5f24  test_live.py\nWed Dec 30 10:37:35 AM UTC 2026\nstatus 0\n1d26fd400daa29e9d72cedcd4e74a8df68fa2ca8b4f9c6bb7860bd68f57c1a3d  progress\n",
+      "progress": "test_inventory (test_live.Reader.test_inventory) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.002s\n\nOK\n"
+    },
+    {
+      "name": "om26-cslb2260592p-test-half.1",
+      "args": [
+        "timeout",
+        "120",
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_live.Reader.test_half"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "1Gi",
+      "inputs": {
+        "check.py": "dc456e8da7ef6d05bccf437fd4850f3d0f7c6293b8316d7e534440a252abcb90",
+        "audit.py": "aecd68e8bb27ee35a5567c5ebf59b122de7a2bc23561705d01816d830db5ad29",
+        "seam.py": "e02f4eaf7e2e75aa4d6fc96d8cc3996f549facedabe8bb8ff81a6dd31b41047a",
+        "transport.py": "934a3730d7490f40f2bed5805184c847e519bf9d8c1bc1bcaec897f7965b6c79",
+        "isolated.py": "3c9d8085a085d90f3fc4a3bb98e048ee06fd293a90830a996d0dc7b480ecf214",
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "field.py": "d4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97",
+        "specific.py": "0f3c80e7c445db7a496b1b7791ac4691e022b7a3e346cc76cacb584c89001790",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24",
+        "test_live.py": "b3e7c403ce731f26c278a19e4b94803434cc8cf5a65b5dcda7ae814e83eb5f24"
+      },
+      "command_sha256": "b3303bda249b959f68f24dbe0c5b1094baa48ba6afa2160f036b86526299b040",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "19da7af5bfa3dab5d9e5891941aa38ef909cdddcffa3cbf6b33bd7d1535003e3",
+      "start": "Wed Dec 30 10:37:37 AM UTC 2026",
+      "end": "Wed Dec 30 10:37:38 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "receipt": "Wed Dec 30 10:37:37 AM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\ndc456e8da7ef6d05bccf437fd4850f3d0f7c6293b8316d7e534440a252abcb90  check.py\naecd68e8bb27ee35a5567c5ebf59b122de7a2bc23561705d01816d830db5ad29  audit.py\ne02f4eaf7e2e75aa4d6fc96d8cc3996f549facedabe8bb8ff81a6dd31b41047a  seam.py\n934a3730d7490f40f2bed5805184c847e519bf9d8c1bc1bcaec897f7965b6c79  transport.py\n3c9d8085a085d90f3fc4a3bb98e048ee06fd293a90830a996d0dc7b480ecf214  isolated.py\nd7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846  check_surface.py\nd4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97  field.py\n0f3c80e7c445db7a496b1b7791ac4691e022b7a3e346cc76cacb584c89001790  specific.py\n6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c  spin.py\n92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24  spin_grid.py\nb3e7c403ce731f26c278a19e4b94803434cc8cf5a65b5dcda7ae814e83eb5f24  test_live.py\nWed Dec 30 10:37:38 AM UTC 2026\nstatus 0\n19da7af5bfa3dab5d9e5891941aa38ef909cdddcffa3cbf6b33bd7d1535003e3  progress\n",
+      "progress": "test_half (test_live.Reader.test_half) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+    },
+    {
+      "name": "om26-cslb2260592p-test-reconstruction.1",
+      "args": [
+        "timeout",
+        "120",
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_live.Reader.test_reconstruction"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "1Gi",
+      "inputs": {
+        "check.py": "dc456e8da7ef6d05bccf437fd4850f3d0f7c6293b8316d7e534440a252abcb90",
+        "audit.py": "aecd68e8bb27ee35a5567c5ebf59b122de7a2bc23561705d01816d830db5ad29",
+        "seam.py": "e02f4eaf7e2e75aa4d6fc96d8cc3996f549facedabe8bb8ff81a6dd31b41047a",
+        "transport.py": "934a3730d7490f40f2bed5805184c847e519bf9d8c1bc1bcaec897f7965b6c79",
+        "isolated.py": "3c9d8085a085d90f3fc4a3bb98e048ee06fd293a90830a996d0dc7b480ecf214",
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "field.py": "d4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97",
+        "specific.py": "0f3c80e7c445db7a496b1b7791ac4691e022b7a3e346cc76cacb584c89001790",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24",
+        "test_live.py": "b3e7c403ce731f26c278a19e4b94803434cc8cf5a65b5dcda7ae814e83eb5f24"
+      },
+      "command_sha256": "be4d2fcb4be04b1e79e0657be79900cb05ded977df55d8de4251d934a5276583",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "226474a44fb86f46036ccb975a7ae34a6e4cc2d1c2e0428fab1be85c0c3b5620",
+      "start": "Wed Dec 30 10:38:03 AM UTC 2026",
+      "end": "Wed Dec 30 10:38:03 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "receipt": "Wed Dec 30 10:38:03 AM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\ndc456e8da7ef6d05bccf437fd4850f3d0f7c6293b8316d7e534440a252abcb90  check.py\naecd68e8bb27ee35a5567c5ebf59b122de7a2bc23561705d01816d830db5ad29  audit.py\ne02f4eaf7e2e75aa4d6fc96d8cc3996f549facedabe8bb8ff81a6dd31b41047a  seam.py\n934a3730d7490f40f2bed5805184c847e519bf9d8c1bc1bcaec897f7965b6c79  transport.py\n3c9d8085a085d90f3fc4a3bb98e048ee06fd293a90830a996d0dc7b480ecf214  isolated.py\nd7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846  check_surface.py\nd4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97  field.py\n0f3c80e7c445db7a496b1b7791ac4691e022b7a3e346cc76cacb584c89001790  specific.py\n6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c  spin.py\n92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24  spin_grid.py\nb3e7c403ce731f26c278a19e4b94803434cc8cf5a65b5dcda7ae814e83eb5f24  test_live.py\nWed Dec 30 10:38:03 AM UTC 2026\nstatus 0\n226474a44fb86f46036ccb975a7ae34a6e4cc2d1c2e0428fab1be85c0c3b5620  progress\n",
+      "progress": "test_reconstruction (test_live.Reader.test_reconstruction) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+    },
+    {
+      "name": "om26-cslb2260592p-test-capacity.1",
+      "args": [
+        "timeout",
+        "120",
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_live.Reader.test_capacity"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "1Gi",
+      "inputs": {
+        "check.py": "dc456e8da7ef6d05bccf437fd4850f3d0f7c6293b8316d7e534440a252abcb90",
+        "audit.py": "aecd68e8bb27ee35a5567c5ebf59b122de7a2bc23561705d01816d830db5ad29",
+        "seam.py": "e02f4eaf7e2e75aa4d6fc96d8cc3996f549facedabe8bb8ff81a6dd31b41047a",
+        "transport.py": "934a3730d7490f40f2bed5805184c847e519bf9d8c1bc1bcaec897f7965b6c79",
+        "isolated.py": "3c9d8085a085d90f3fc4a3bb98e048ee06fd293a90830a996d0dc7b480ecf214",
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "field.py": "d4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97",
+        "specific.py": "0f3c80e7c445db7a496b1b7791ac4691e022b7a3e346cc76cacb584c89001790",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24",
+        "test_live.py": "b3e7c403ce731f26c278a19e4b94803434cc8cf5a65b5dcda7ae814e83eb5f24"
+      },
+      "command_sha256": "981ce2ff7224a52e90e07d629b13260fd7914c9fffb3f4b43348010717346de1",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "0c2aa9f7a562e7e1ffbdb109e4ade76f4067a649019a14aa104c4efd4c5cc5cb",
+      "start": "Wed Dec 30 10:37:42 AM UTC 2026",
+      "end": "Wed Dec 30 10:37:42 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "receipt": "Wed Dec 30 10:37:42 AM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\ndc456e8da7ef6d05bccf437fd4850f3d0f7c6293b8316d7e534440a252abcb90  check.py\naecd68e8bb27ee35a5567c5ebf59b122de7a2bc23561705d01816d830db5ad29  audit.py\ne02f4eaf7e2e75aa4d6fc96d8cc3996f549facedabe8bb8ff81a6dd31b41047a  seam.py\n934a3730d7490f40f2bed5805184c847e519bf9d8c1bc1bcaec897f7965b6c79  transport.py\n3c9d8085a085d90f3fc4a3bb98e048ee06fd293a90830a996d0dc7b480ecf214  isolated.py\nd7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846  check_surface.py\nd4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97  field.py\n0f3c80e7c445db7a496b1b7791ac4691e022b7a3e346cc76cacb584c89001790  specific.py\n6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c  spin.py\n92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24  spin_grid.py\nb3e7c403ce731f26c278a19e4b94803434cc8cf5a65b5dcda7ae814e83eb5f24  test_live.py\nWed Dec 30 10:37:42 AM UTC 2026\nstatus 0\n0c2aa9f7a562e7e1ffbdb109e4ade76f4067a649019a14aa104c4efd4c5cc5cb  progress\n",
+      "progress": "test_capacity (test_live.Reader.test_capacity) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+    },
+    {
+      "name": "om26-cslb2260592p-test-trace.1",
+      "args": [
+        "timeout",
+        "120",
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_live.Reader.test_trace"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "1Gi",
+      "inputs": {
+        "check.py": "dc456e8da7ef6d05bccf437fd4850f3d0f7c6293b8316d7e534440a252abcb90",
+        "audit.py": "aecd68e8bb27ee35a5567c5ebf59b122de7a2bc23561705d01816d830db5ad29",
+        "seam.py": "e02f4eaf7e2e75aa4d6fc96d8cc3996f549facedabe8bb8ff81a6dd31b41047a",
+        "transport.py": "934a3730d7490f40f2bed5805184c847e519bf9d8c1bc1bcaec897f7965b6c79",
+        "isolated.py": "3c9d8085a085d90f3fc4a3bb98e048ee06fd293a90830a996d0dc7b480ecf214",
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "field.py": "d4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97",
+        "specific.py": "0f3c80e7c445db7a496b1b7791ac4691e022b7a3e346cc76cacb584c89001790",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24",
+        "test_live.py": "b3e7c403ce731f26c278a19e4b94803434cc8cf5a65b5dcda7ae814e83eb5f24"
+      },
+      "command_sha256": "59c14f0c8f9cc23b42342d5865bd21e198bc0357f566d02c20fe55e48615efb2",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "27884af838a3f27f1af4d31045eef00fb8e1b5ffbb794610b7163058bdff0507",
+      "start": "Wed Dec 30 10:37:31 AM UTC 2026",
+      "end": "Wed Dec 30 10:37:31 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "receipt": "Wed Dec 30 10:37:31 AM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\ndc456e8da7ef6d05bccf437fd4850f3d0f7c6293b8316d7e534440a252abcb90  check.py\naecd68e8bb27ee35a5567c5ebf59b122de7a2bc23561705d01816d830db5ad29  audit.py\ne02f4eaf7e2e75aa4d6fc96d8cc3996f549facedabe8bb8ff81a6dd31b41047a  seam.py\n934a3730d7490f40f2bed5805184c847e519bf9d8c1bc1bcaec897f7965b6c79  transport.py\n3c9d8085a085d90f3fc4a3bb98e048ee06fd293a90830a996d0dc7b480ecf214  isolated.py\nd7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846  check_surface.py\nd4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97  field.py\n0f3c80e7c445db7a496b1b7791ac4691e022b7a3e346cc76cacb584c89001790  specific.py\n6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c  spin.py\n92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24  spin_grid.py\nb3e7c403ce731f26c278a19e4b94803434cc8cf5a65b5dcda7ae814e83eb5f24  test_live.py\nWed Dec 30 10:37:31 AM UTC 2026\nstatus 0\n27884af838a3f27f1af4d31045eef00fb8e1b5ffbb794610b7163058bdff0507  progress\n",
+      "progress": "test_trace (test_live.Reader.test_trace) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+    }
+  ]
+}
