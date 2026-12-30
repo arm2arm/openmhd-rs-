@@ -278,6 +278,7 @@ impl MagneticStage {
     }
 
     pub(super) fn field(&self, support: &SupportedGeometry3, a: &[Vec3]) -> Result<Vec<Vec3>> {
+        let _curl = moving_mesh::parallel::profile::stage("curl");
         Ok(match &self.curl {
             Curl::Quadratic(op) | Curl::Synchronized(op) => op.field().apply(a)?,
             Curl::Cubic { op, .. } => op.apply_field(support, &self.rates, a)?,
@@ -305,6 +306,7 @@ impl MagneticStage {
         velocity: &BTreeMap<CellId, Vec3>,
         a: &[Vec3],
     ) -> Result<Vec<Vec3>> {
+        let _curl = moving_mesh::parallel::profile::stage("curl_rate");
         Ok(match &self.curl {
             Curl::Quadratic(op) => op.apply(support, &self.rates, a)?,
             // A standalone diagnostic or serial continuation must be able

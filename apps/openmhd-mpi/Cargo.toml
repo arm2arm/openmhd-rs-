@@ -11,6 +11,7 @@ description = "MPI rank ownership and hybrid numerical drivers for OpenMHD"
 resolver = "3"
 
 [features]
+wave-profile = ["mhd-parallel/wave-profile"]
 large-geometry-budget = ["moving-mesh/large-geometry-budget"]
 
 [dependencies]
