@@ -135,7 +135,7 @@ impl Input<'_> {
             integrated += a * moving_flux(&exact, &exact, face.normal, speed, reference.gamma)[0];
             let weight = factor.abs() * a;
             group.weight += weight;
-            for (q, values) in ordered.into_iter().zip(group.means.chunks_exact_mut(3)) {
+            for (q, values) in ordered.into_iter().zip(group.means.as_chunks_mut::<3>().0) {
                 values[0] += weight * (q.density - exact.density);
                 values[1] += weight * dot(sub(q.velocity, exact.velocity), inward);
                 values[2] += weight * (q.pressure - exact.pressure);
