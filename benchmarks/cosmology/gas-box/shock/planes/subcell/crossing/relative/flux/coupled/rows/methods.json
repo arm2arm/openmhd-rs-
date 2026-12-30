@@ -1,0 +1,89 @@
+{
+  "cpu": 1,
+  "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+  "launcher_revision": "3d56b178f8306a7482c660ec93adc6b123836c2e",
+  "memory": "2Gi",
+  "runs": {
+    "boost": {
+      "args": [
+        "./unit",
+        "--exact",
+        "material::collision::tests::strain_velocity_first_step_energy_and_boost",
+        "--nocapture"
+      ],
+      "command_sha256": "a49a3224543b1989243575bded02c95da2eb2f39eb872f7dd9913cd85373857f",
+      "ended": "2026-12-30T20:45:30",
+      "name": "om26-cpl-3d56b178-boost.1",
+      "output_sha256": "0ff3e0eddd2c148170a5fab826a3a53e45c945ad0d0e1817008518bb1b017f38",
+      "outputs": {},
+      "progress": "\nrunning 1 test\ntest material::collision::tests::strain_velocity_first_step_energy_and_boost ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 81 filtered out; finished in 0.00s\n\n",
+      "receipt": "Wed Dec 30 08:45:24 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\nPython 3.11.6\na49a3224543b1989243575bded02c95da2eb2f39eb872f7dd9913cd85373857f  execute.sh\n59737fa50e6467a42e8ab1252e895595c4e89a6eb4670c05304fcebf4f0de58f  packet.tar\n81d8d7f0999530cc4266a2225dbbd472c8ebf30f3deda46a5eea6cb819d00a15  unit\nWed Dec 30 08:45:25 PM UTC 2026\nstatus 0\n0ff3e0eddd2c148170a5fab826a3a53e45c945ad0d0e1817008518bb1b017f38  progress\n",
+      "started": "2026-12-30T20:45:23"
+    },
+    "impulses": {
+      "args": [
+        "./unit",
+        "--exact",
+        "material::collision::tests::collision_impulses_cancel_pairwise",
+        "--nocapture"
+      ],
+      "command_sha256": "37e0a1d97bf3c81f30a9ca51c282d1153329a3dd0671b83758173e15c5c1814d",
+      "ended": "2026-12-30T20:45:23",
+      "name": "om26-cpl-3d56b178-impulses.1",
+      "output_sha256": "46ecfad2940ff25cf147de3286e0af3b99a428f0e055a3cc3c4995a2b6073672",
+      "outputs": {},
+      "progress": "\nrunning 1 test\ntest material::collision::tests::collision_impulses_cancel_pairwise ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 81 filtered out; finished in 0.00s\n\n",
+      "receipt": "Wed Dec 30 08:45:15 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\nPython 3.11.6\n37e0a1d97bf3c81f30a9ca51c282d1153329a3dd0671b83758173e15c5c1814d  execute.sh\n59737fa50e6467a42e8ab1252e895595c4e89a6eb4670c05304fcebf4f0de58f  packet.tar\n81d8d7f0999530cc4266a2225dbbd472c8ebf30f3deda46a5eea6cb819d00a15  unit\nWed Dec 30 08:45:15 PM UTC 2026\nstatus 0\n46ecfad2940ff25cf147de3286e0af3b99a428f0e055a3cc3c4995a2b6073672  progress\n",
+      "started": "2026-12-30T20:45:14"
+    },
+    "native": {
+      "args": [
+        "./unit",
+        "--exact",
+        "material::collision::coupled::native",
+        "--nocapture"
+      ],
+      "command_sha256": "3f54ca3c1d4a924bb8bd0ed5edb7dd9e14a3410bb065d05675a462073f087ef9",
+      "ended": "2026-12-30T20:45:30",
+      "name": "om26-cpl-3d56b178-native.1",
+      "output_sha256": "da196750a39d6edb66bd97808d7f8c44dab63a1fd98c8366157178c860077e81",
+      "outputs": {},
+      "progress": "\nrunning 1 test\ntest material::collision::coupled::native ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 81 filtered out; finished in 0.00s\n\n",
+      "receipt": "Wed Dec 30 08:45:22 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\nPython 3.11.6\n3f54ca3c1d4a924bb8bd0ed5edb7dd9e14a3410bb065d05675a462073f087ef9  execute.sh\n59737fa50e6467a42e8ab1252e895595c4e89a6eb4670c05304fcebf4f0de58f  packet.tar\n81d8d7f0999530cc4266a2225dbbd472c8ebf30f3deda46a5eea6cb819d00a15  unit\nWed Dec 30 08:45:22 PM UTC 2026\nstatus 0\nda196750a39d6edb66bd97808d7f8c44dab63a1fd98c8366157178c860077e81  progress\n",
+      "started": "2026-12-30T20:45:21"
+    },
+    "reject": {
+      "args": [
+        "./unit",
+        "--exact",
+        "material::collision::coupled::reject",
+        "--nocapture"
+      ],
+      "command_sha256": "8da0c623d2fa903e29d4ba1b18b1a225dd22a53c9f40cdd47f8c3d0374386dfd",
+      "ended": "2026-12-30T20:45:23",
+      "name": "om26-cpl-3d56b178-reject.1",
+      "output_sha256": "311d699cd4cbec65969b25d315c2846f6fe3713d3f9b53773b0e2b66f76e33f0",
+      "outputs": {},
+      "progress": "\nrunning 1 test\ntest material::collision::coupled::reject ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 81 filtered out; finished in 0.00s\n\n",
+      "receipt": "Wed Dec 30 08:45:18 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\nPython 3.11.6\n8da0c623d2fa903e29d4ba1b18b1a225dd22a53c9f40cdd47f8c3d0374386dfd  execute.sh\n59737fa50e6467a42e8ab1252e895595c4e89a6eb4670c05304fcebf4f0de58f  packet.tar\n81d8d7f0999530cc4266a2225dbbd472c8ebf30f3deda46a5eea6cb819d00a15  unit\nWed Dec 30 08:45:18 PM UTC 2026\nstatus 0\n311d699cd4cbec65969b25d315c2846f6fe3713d3f9b53773b0e2b66f76e33f0  progress\n",
+      "started": "2026-12-30T20:45:17"
+    },
+    "translated": {
+      "args": [
+        "./unit",
+        "--exact",
+        "material::collision::coupled::translated",
+        "--nocapture"
+      ],
+      "command_sha256": "9e1826266d5701a79b386999b6e863c3ba081bb74148bd5a0a236fe6d45deb19",
+      "ended": "2026-12-30T20:45:25",
+      "name": "om26-cpl-3d56b178-translated.1",
+      "output_sha256": "71e827a5d2eed97e0ae156c64e27e4a057ba5d63c4b98863ef4579b66e9b40e5",
+      "outputs": {},
+      "progress": "\nrunning 1 test\ntest material::collision::coupled::translated ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 81 filtered out; finished in 0.00s\n\n",
+      "receipt": "Wed Dec 30 08:45:20 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\nPython 3.11.6\n9e1826266d5701a79b386999b6e863c3ba081bb74148bd5a0a236fe6d45deb19  execute.sh\n59737fa50e6467a42e8ab1252e895595c4e89a6eb4670c05304fcebf4f0de58f  packet.tar\n81d8d7f0999530cc4266a2225dbbd472c8ebf30f3deda46a5eea6cb819d00a15  unit\nWed Dec 30 08:45:20 PM UTC 2026\nstatus 0\n71e827a5d2eed97e0ae156c64e27e4a057ba5d63c4b98863ef4579b66e9b40e5  progress\n",
+      "started": "2026-12-30T20:45:19"
+    }
+  },
+  "threads": 1
+}

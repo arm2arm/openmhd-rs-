@@ -1,0 +1,117 @@
+{
+  "cpu": 1,
+  "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+  "launcher_revision": "7bdfffd4cee7f86f049ef49a6d87f43b0933565c",
+  "memory": "2Gi",
+  "runs": {
+    "collision-128-16": {
+      "args": [
+        "python3",
+        "-B",
+        "history.py",
+        "collision-128-16"
+      ],
+      "command_sha256": "da9e153fc6ac9e4e7bf1e4a0034ee38c8cec4bed15719b905f8f0670f9dd4315",
+      "ended": "2026-12-30T20:25:47",
+      "name": "om26-rj-7bdfffd4-collision-128-16.1",
+      "output_sha256": "e98ad8722cc13e548d71a85013a18b94217e81cc4696aa47049cd81053a16ebb",
+      "outputs": {
+        "collision-128-16.json": "3af4c87e02136e1c02224d6a3ceb88801c32906c75f599406ff8e2e9abc4b4e4"
+      },
+      "progress": "MATCH collision-128-16 {'source': 'om26-win-9a0443a2-collision-128-16.1', 'digest': '16750379f88e3baa9cb6e912f7526a455a7c22c2aacf5b6e8a8dc44c4c9a5900', 'count': 129, 'pairs': 128, 'balance': 8.881784197001252e-15}\nplus 16 variance {'native': 0.02300519970062821, 'exact': 0.158203125, 'remap': 0.1526365019756789} work {'native': 0.008082444209460707, 'remap': 0.002103913633132711, 'frozen': 0.0017229854058881066, 'guarded': 0.00635255323672494} applied Counter({'0': 41})\nplus 17 variance {'native': 0.0232261392262802, 'exact': 0.158203125, 'remap': 0.15460954811548977} work {'native': 0.008544350217836005, 'remap': 0.00293897496522313, 'frozen': 0.0019122954689764393, 'guarded': 0.006775922450934829} applied Counter({'0': 42})\nminus 16 variance {'native': 0.023005199700617613, 'exact': 0.158203125, 'remap': 0.15263650197566178} work {'native': 0.008082444209471129, 'remap': 0.0021039136331339765, 'frozen': 0.0017229854058945801, 'guarded': 0.00635255323673312} applied Counter({'0': 41})\nminus 17 variance {'native': 0.023226139226305186, 'exact': 0.158203125, 'remap': 0.15460954811549515} work {'native': 0.008544350217851961, 'remap': 0.0029389749652487607, 'frozen': 0.0019122954689987824, 'guarded': 0.006775922450958111} applied Counter({'0': 42})\n",
+      "receipt": "Wed Dec 30 08:25:39 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\nPython 3.11.6\nda9e153fc6ac9e4e7bf1e4a0034ee38c8cec4bed15719b905f8f0670f9dd4315  execute.sh\n7af30febf3d1c40e7d5dbc81c1d415c9a8566364f7475b19dec57b71378db701  packet.tar\nWed Dec 30 08:25:39 PM UTC 2026\nstatus 0\ne98ad8722cc13e548d71a85013a18b94217e81cc4696aa47049cd81053a16ebb  progress\n3af4c87e02136e1c02224d6a3ceb88801c32906c75f599406ff8e2e9abc4b4e4  summary.json\n4e6abfd5480d0631b3523d89b6e0d2f9081f376c616850052d4271b06b4b5681  trace.json.gz\n",
+      "started": "2026-12-30T20:25:37"
+    },
+    "collision-128-32": {
+      "args": [
+        "python3",
+        "-B",
+        "history.py",
+        "collision-128-32"
+      ],
+      "command_sha256": "0dd00f1166b02a33e1b4963df305c63ac760954aefbdb7833a1acd5d92c27c7e",
+      "ended": "2026-12-30T20:25:53",
+      "name": "om26-rj-7bdfffd4-collision-128-32.1",
+      "output_sha256": "faf6a9db8a8cd4eecc1e72945e75b059f059fd3e9a48f01e896ed465f0bb3c97",
+      "outputs": {
+        "collision-128-32.json": "42be16658398baada9e3fbfe56bfc73ec2fffbb05c6ac51c02fe862bce5c2989"
+      },
+      "progress": "MATCH collision-128-32 {'source': 'om26-win-9a0443a2-collision-128-32.1', 'digest': '533ad638a48732c8f4a442f5ea788985617d72bcc1a23a1b9ec3367338f9f709', 'count': 257, 'pairs': 256, 'balance': 6.661338147750939e-16}\nplus 16 variance {'native': 0.02300330436609055, 'exact': 0.158203125, 'remap': 0.15263188511031767} work {'native': 0.008086303594679156, 'remap': 0.0021070788945087666, 'frozen': 0.0017261496279508547, 'guarded': 0.006356489357315185} applied Counter({'0': 82})\nplus 17 variance {'native': 0.023227971401956968, 'exact': 0.158203125, 'remap': 0.15460492348608074} work {'native': 0.008546238897635373, 'remap': 0.0029399205916249525, 'frozen': 0.0019112313626579232, 'guarded': 0.006824838654086505} applied Counter({'0': 81})\nminus 16 variance {'native': 0.02300330436609668, 'exact': 0.158203125, 'remap': 0.15263188511030773} work {'native': 0.008086303594662933, 'remap': 0.0021070788944962697, 'frozen': 0.0017261496279287207, 'guarded': 0.006356489357300891} applied Counter({'0': 82})\nminus 17 variance {'native': 0.02322797140195133, 'exact': 0.158203125, 'remap': 0.15460492348595478} work {'native': 0.008546238897612538, 'remap': 0.0029399205915765546, 'frozen': 0.0019112313626152093, 'guarded': 0.0068248386540695595} applied Counter({'0': 81})\n",
+      "receipt": "Wed Dec 30 08:25:45 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\nPython 3.11.6\n0dd00f1166b02a33e1b4963df305c63ac760954aefbdb7833a1acd5d92c27c7e  execute.sh\nd44fb5b3f9002ed68f35854f66db608a29a99f9d320d6aa27da19a1224ce36c6  packet.tar\nWed Dec 30 08:25:45 PM UTC 2026\nstatus 0\nfaf6a9db8a8cd4eecc1e72945e75b059f059fd3e9a48f01e896ed465f0bb3c97  progress\n42be16658398baada9e3fbfe56bfc73ec2fffbb05c6ac51c02fe862bce5c2989  summary.json\n46b50d430873c9650626a5daec0b04dde7732dd3da2ed7ae7c5483a89d4bda7d  trace.json.gz\n",
+      "started": "2026-12-30T20:25:44"
+    },
+    "collision-256-16": {
+      "args": [
+        "python3",
+        "-B",
+        "history.py",
+        "collision-256-16"
+      ],
+      "command_sha256": "a1bdc02262cd427bcc14c793e13d1c9f40190bf7b2335cd96481b89ee24ab863",
+      "ended": "2026-12-30T20:25:57",
+      "name": "om26-rj-7bdfffd4-collision-256-16.1",
+      "output_sha256": "13d74995ade19f41464b269159943799cf62bfd28cf3d7e05a01a2d06197adec",
+      "outputs": {
+        "collision-256-16.json": "e76c0d61eb4fac7e610c6efcaa79f05bfbc7d18828f7b441446ea55ede9f5356"
+      },
+      "progress": "MATCH collision-256-16 {'source': 'om26-win-9a0443a2-collision-256-16.1', 'digest': 'a6dea556821c2ea4d620af04bdcd984ec59453904e5bda398dc95cec54c0b155', 'count': 129, 'pairs': 128, 'balance': 7.549516567451064e-15}\nplus 32 variance {'native': 0.02300222486371456, 'exact': 0.158203125, 'remap': 0.15254810973710384} work {'native': 0.004925617065145712, 'remap': 0.0019329166926205848, 'frozen': 0.0017377794169008076, 'guarded': 0.004074109690387181} applied Counter({'0': 41})\nplus 33 variance {'native': 0.02323872012945186, 'exact': 0.158203125, 'remap': 0.1547024672488456} work {'native': 0.005218407385529304, 'remap': 0.0024976146897627053, 'frozen': 0.0019593119068488573, 'guarded': 0.00434030509558985} applied Counter({'0': 42, '-1': 1})\nminus 32 variance {'native': 0.023002224863692387, 'exact': 0.158203125, 'remap': 0.1525481097372565} work {'native': 0.004925617065105619, 'remap': 0.0019329166925787754, 'frozen': 0.0017377794168598128, 'guarded': 0.004074109690346671} applied Counter({'0': 41})\nminus 33 variance {'native': 0.02323872012943437, 'exact': 0.158203125, 'remap': 0.15470246724906928} work {'native': 0.005218407385466705, 'remap': 0.00249761468968805, 'frozen': 0.0019593119067813566, 'guarded': 0.004340305095517866} applied Counter({'0': 42, '-1': 1})\n",
+      "receipt": "Wed Dec 30 08:25:49 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\nPython 3.11.6\na1bdc02262cd427bcc14c793e13d1c9f40190bf7b2335cd96481b89ee24ab863  execute.sh\ncf9d0cda6463661c26eeb7f7f6d9270af80f970478326a1e39ee99e1d8752273  packet.tar\nWed Dec 30 08:25:50 PM UTC 2026\nstatus 0\n13d74995ade19f41464b269159943799cf62bfd28cf3d7e05a01a2d06197adec  progress\ne76c0d61eb4fac7e610c6efcaa79f05bfbc7d18828f7b441446ea55ede9f5356  summary.json\n26cce5d3ebe5c739eb84829375eb766712cfde5d16dd7ea185fb44fb4692c4c9  trace.json.gz\n",
+      "started": "2026-12-30T20:25:48"
+    },
+    "collision-256-32": {
+      "args": [
+        "python3",
+        "-B",
+        "history.py",
+        "collision-256-32"
+      ],
+      "command_sha256": "1558cc2ce2f268fdc11be499bfb2a7fb769a9125cf948171b9aaf9c0fe39b394",
+      "ended": "2026-12-30T20:25:55",
+      "name": "om26-rj-7bdfffd4-collision-256-32.1",
+      "output_sha256": "f8ce120b76eb7a9174c607686e8511be412daadd2e0c6aec0136d4163b597778",
+      "outputs": {
+        "collision-256-32.json": "7ba856e764dcc0fcd0316336cb48725178e66f970902edd482ce8b4297a12291"
+      },
+      "progress": "MATCH collision-256-32 {'source': 'om26-win-9a0443a2-collision-256-32.1', 'digest': '7640d3bc10f3aa35a444b0747f22e841ed186f99ed03157b5d97b479a04d25c2', 'count': 257, 'pairs': 256, 'balance': 5.329070518200751e-15}\nplus 32 variance {'native': 0.023002303166165316, 'exact': 0.158203125, 'remap': 0.1525436893057823} work {'native': 0.004931748186091817, 'remap': 0.0019380237763604287, 'frozen': 0.0017428896079919125, 'guarded': 0.004072535473326408} applied Counter({'0': 82})\nplus 33 variance {'native': 0.02323955011429404, 'exact': 0.158203125, 'remap': 0.1547006072708347} work {'native': 0.005218474410709697, 'remap': 0.002498248819084314, 'frozen': 0.001958832350999174, 'guarded': 0.004338402517084266} applied Counter({'0': 82})\nminus 32 variance {'native': 0.02300230316619359, 'exact': 0.158203125, 'remap': 0.15254368930585968} work {'native': 0.004931748186007872, 'remap': 0.0019380237763037497, 'frozen': 0.0017428896079388974, 'guarded': 0.004072535473244247} applied Counter({'0': 82})\nminus 33 variance {'native': 0.02323955011426772, 'exact': 0.158203125, 'remap': 0.15470060727103283} work {'native': 0.005218474410687965, 'remap': 0.00249824881910194, 'frozen': 0.001958832351007941, 'guarded': 0.004338402517062533} applied Counter({'0': 82})\n",
+      "receipt": "Wed Dec 30 08:25:47 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\nPython 3.11.6\n1558cc2ce2f268fdc11be499bfb2a7fb769a9125cf948171b9aaf9c0fe39b394  execute.sh\n5afabaf045041a61d1dc697965bcb8f0d5cedea91bb8e8a2621f24c61fbbd980  packet.tar\nWed Dec 30 08:25:48 PM UTC 2026\nstatus 0\nf8ce120b76eb7a9174c607686e8511be412daadd2e0c6aec0136d4163b597778  progress\n7ba856e764dcc0fcd0316336cb48725178e66f970902edd482ce8b4297a12291  summary.json\n6c0e4b5a6bee9cf18cd0e92789a7958aaa082caaeb4a31af547147180e24ec11  trace.json.gz\n",
+      "started": "2026-12-30T20:25:46"
+    },
+    "collision-64-16": {
+      "args": [
+        "python3",
+        "-B",
+        "history.py",
+        "collision-64-16"
+      ],
+      "command_sha256": "cc0997be8207dbe9f2ceb85eea04bf8bbb76e88df63f0dbf5d5207c819c42760",
+      "ended": "2026-12-30T20:25:41",
+      "name": "om26-rj-7bdfffd4-collision-64-16.1",
+      "output_sha256": "4c531fb2d928e8c8b3cf5e1b8e5dabb95c15a50b195bd6345e43fe106465c59e",
+      "outputs": {
+        "collision-64-16.json": "3f055a00a3033b407cf3e10710156bc71836f4749708bdade284e74338b137f4"
+      },
+      "progress": "MATCH collision-64-16 {'source': 'om26-win-9a0443a2-collision-64-16.1', 'digest': 'f1004e6dbd42a27c668d3aa4a78f73c7b0594bd9a408e2670edd942a34c4c47c', 'count': 129, 'pairs': 128, 'balance': 8.43769498715119e-15}\nplus 8 variance {'native': 0.02375025144717852, 'exact': 0.158203125, 'remap': 0.15269544384199482} work {'native': 0.014654604560424797, 'remap': 0.002320270432401024, 'frozen': 0.0016600222238907125, 'guarded': 0.011279783855897377} applied Counter({'0': 42, '-1': 1})\nplus 9 variance {'native': 0.023412080584685926, 'exact': 0.158203125, 'remap': 0.1549086390079811} work {'native': 0.014512440820407445, 'remap': 0.004174976151187074, 'frozen': 0.0020270735675312354, 'guarded': 0.010915394260050656} applied Counter({'0': 42, '-1': 1})\nminus 8 variance {'native': 0.023750251447187856, 'exact': 0.158203125, 'remap': 0.15269544384201342} work {'native': 0.014654604560428067, 'remap': 0.0023202704324102458, 'frozen': 0.0016600222238965963, 'guarded': 0.011279783855894425} applied Counter({'0': 42, '-1': 1})\nminus 9 variance {'native': 0.023412080584687175, 'exact': 0.158203125, 'remap': 0.15490863900797908} work {'native': 0.01451244082040716, 'remap': 0.0041749761511792206, 'frozen': 0.002027073567530112, 'guarded': 0.010915394260037445} applied Counter({'0': 42, '-1': 1})\n",
+      "receipt": "Wed Dec 30 08:25:36 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\nPython 3.11.6\ncc0997be8207dbe9f2ceb85eea04bf8bbb76e88df63f0dbf5d5207c819c42760  execute.sh\n43f2f2695547b265ecd778e36af282b979611661d4126f1b5f13af386f2c45c5  packet.tar\nWed Dec 30 08:25:37 PM UTC 2026\nstatus 0\n4c531fb2d928e8c8b3cf5e1b8e5dabb95c15a50b195bd6345e43fe106465c59e  progress\n3f055a00a3033b407cf3e10710156bc71836f4749708bdade284e74338b137f4  summary.json\n478d540447a17b7ade3430b578a606e821602e1c118fa81a057355390d696285  trace.json.gz\n",
+      "started": "2026-12-30T20:25:35"
+    },
+    "collision-64-32": {
+      "args": [
+        "python3",
+        "-B",
+        "history.py",
+        "collision-64-32"
+      ],
+      "command_sha256": "c733227d0782d36cd2fb2dd2e66b995b24dbbcdba935b70b2f6711089a8297cc",
+      "ended": "2026-12-30T20:25:48",
+      "name": "om26-rj-7bdfffd4-collision-64-32.1",
+      "output_sha256": "12104ac76f3e2408f79423444a2538d119f27196c8e459ca69ae5ad1032a0413",
+      "outputs": {
+        "collision-64-32.json": "d17b1c4fab4c0862af8ea2c2896b5ca898446ec5ef629c6bb2eff8978cb5ecdf"
+      },
+      "progress": "MATCH collision-64-32 {'source': 'om26-win-9a0443a2-collision-64-32.1', 'digest': 'd3423176d9b1e36b5665a09efd04049cd54494c9f4637966d6b6ac75818d0fb9', 'count': 257, 'pairs': 256, 'balance': 1.9984014443252818e-15}\nplus 8 variance {'native': 0.023750650836805803, 'exact': 0.158203125, 'remap': 0.15269699556931424} work {'native': 0.014653786033114973, 'remap': 0.0023213551341485124, 'frozen': 0.0016612639973962744, 'guarded': 0.011251591333741894} applied Counter({'0': 85})\nplus 9 variance {'native': 0.02340903673130115, 'exact': 0.158203125, 'remap': 0.1549092003776141} work {'native': 0.014513598587107665, 'remap': 0.00417589310634329, 'frozen': 0.002025769933031958, 'guarded': 0.010857726208940982} applied Counter({'0': 84})\nminus 8 variance {'native': 0.023750650836811455, 'exact': 0.158203125, 'remap': 0.1526969955693603} work {'native': 0.014653786033115637, 'remap': 0.0023213551341585686, 'frozen': 0.0016612639974044393, 'guarded': 0.011251591333743542} applied Counter({'0': 85})\nminus 9 variance {'native': 0.02340903673129917, 'exact': 0.158203125, 'remap': 0.15490920037762557} work {'native': 0.014513598587097366, 'remap': 0.0041758931063330135, 'frozen': 0.00202576993301938, 'guarded': 0.010857726208931173} applied Counter({'0': 84})\n",
+      "receipt": "Wed Dec 30 08:25:43 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\nPython 3.11.6\nc733227d0782d36cd2fb2dd2e66b995b24dbbcdba935b70b2f6711089a8297cc  execute.sh\n06acd346cf89e8c0150dcd1bd645e7a2b6510d50ac6a336f5ec53380bb569d70  packet.tar\nWed Dec 30 08:25:44 PM UTC 2026\nstatus 0\n12104ac76f3e2408f79423444a2538d119f27196c8e459ca69ae5ad1032a0413  progress\nd17b1c4fab4c0862af8ea2c2896b5ca898446ec5ef629c6bb2eff8978cb5ecdf  summary.json\n87e16129b29468663fc3d1880c4fec468b2be725304b69854e246207788a10a9  trace.json.gz\n",
+      "started": "2026-12-30T20:25:42"
+    }
+  },
+  "threads": 1
+}

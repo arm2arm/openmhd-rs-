@@ -1,0 +1,89 @@
+{
+  "cpu": 1,
+  "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+  "launcher_revision": "1422e299040116c5ed058a1775628766b3808db8",
+  "memory": "2Gi",
+  "runs": {
+    "edges": {
+      "args": [
+        "python3",
+        "-B",
+        "check_flux.py",
+        "edges"
+      ],
+      "command_sha256": "d4b8b662b427d34aa3cabc92ff35c186e57d2e83d3f50cc821152e6e31a34417",
+      "ended": "2026-12-30T20:34:15",
+      "name": "om26-cfx-1422e299-edges.1",
+      "output_sha256": "d1fafaa8b2d16c5c694a36533e2b83dac66ce00eb1a42d9d4fb529846f4ce0f3",
+      "outputs": {},
+      "progress": "PASS edges 2.6020852139652106e-17\n",
+      "receipt": "Wed Dec 30 08:34:10 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\nPython 3.11.6\nd4b8b662b427d34aa3cabc92ff35c186e57d2e83d3f50cc821152e6e31a34417  execute.sh\nfb7975c2c3e9513c2604bd018842658d7fb7056f2b49d4309543df5cbee62e16  packet.tar\nWed Dec 30 08:34:10 PM UTC 2026\nstatus 0\nd1fafaa8b2d16c5c694a36533e2b83dac66ce00eb1a42d9d4fb529846f4ce0f3  progress\n",
+      "started": "2026-12-30T20:34:08"
+    },
+    "limiter": {
+      "args": [
+        "python3",
+        "-B",
+        "check_flux.py",
+        "limiter"
+      ],
+      "command_sha256": "7c1f165f1f482faf83ee44eff5dfe039991ccf7698262426daaae33e5311c6f5",
+      "ended": "2026-12-30T20:34:13",
+      "name": "om26-cfx-1422e299-limiter.1",
+      "output_sha256": "f7cffa0e61225b4e7d9f4f8e4cf1f96411316201019c5d3338ac1799224111c5",
+      "outputs": {},
+      "progress": "PASS limiter 6\n",
+      "receipt": "Wed Dec 30 08:34:05 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\nPython 3.11.6\n7c1f165f1f482faf83ee44eff5dfe039991ccf7698262426daaae33e5311c6f5  execute.sh\nfb7975c2c3e9513c2604bd018842658d7fb7056f2b49d4309543df5cbee62e16  packet.tar\nWed Dec 30 08:34:05 PM UTC 2026\nstatus 0\nf7cffa0e61225b4e7d9f4f8e4cf1f96411316201019c5d3338ac1799224111c5  progress\n",
+      "started": "2026-12-30T20:34:04"
+    },
+    "riemann": {
+      "args": [
+        "python3",
+        "-B",
+        "check_flux.py",
+        "riemann"
+      ],
+      "command_sha256": "7f161c79993d382ea6e118ec2da35b5de5ef33231e4e57ecf7cff21c78440a16",
+      "ended": "2026-12-30T20:34:17",
+      "name": "om26-cfx-1422e299-riemann.1",
+      "output_sha256": "27042f096ff987baadeaa5698ceaa145d316090fdc0a6b1b9b5adcc4f2df6f5f",
+      "outputs": {},
+      "progress": "PASS riemann [(1.8802752576256454, 2.50157628332939, 4.440892098500626e-16), (2.15174683549745, 3.3225108330549675, 8.881784197001252e-16)]\n",
+      "receipt": "Wed Dec 30 08:34:12 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\nPython 3.11.6\n7f161c79993d382ea6e118ec2da35b5de5ef33231e4e57ecf7cff21c78440a16  execute.sh\nfb7975c2c3e9513c2604bd018842658d7fb7056f2b49d4309543df5cbee62e16  packet.tar\nWed Dec 30 08:34:12 PM UTC 2026\nstatus 0\n27042f096ff987baadeaa5698ceaa145d316090fdc0a6b1b9b5adcc4f2df6f5f  progress\n",
+      "started": "2026-12-30T20:34:11"
+    },
+    "sharp": {
+      "args": [
+        "python3",
+        "-B",
+        "check_flux.py",
+        "sharp"
+      ],
+      "command_sha256": "27342bfc7231d47381640127dbed82605279fdf226cdc19cabce87c9b5780a7a",
+      "ended": "2026-12-30T20:34:11",
+      "name": "om26-cfx-1422e299-sharp.1",
+      "output_sha256": "84c0385cf8333245605984010a6c2885fe6b0c4b6bfa4ebda9084c275614406c",
+      "outputs": {},
+      "progress": "PASS sharp (1.890987366692798e-13, 90, 38)\n",
+      "receipt": "Wed Dec 30 08:34:03 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\nPython 3.11.6\n27342bfc7231d47381640127dbed82605279fdf226cdc19cabce87c9b5780a7a  execute.sh\nfb7975c2c3e9513c2604bd018842658d7fb7056f2b49d4309543df5cbee62e16  packet.tar\nWed Dec 30 08:34:04 PM UTC 2026\nstatus 0\n84c0385cf8333245605984010a6c2885fe6b0c4b6bfa4ebda9084c275614406c  progress\n",
+      "started": "2026-12-30T20:34:02"
+    },
+    "translation": {
+      "args": [
+        "python3",
+        "-B",
+        "check_flux.py",
+        "translation"
+      ],
+      "command_sha256": "9fd63c83ad31658a831b95338c4a43ddfc50779212646b1f5e61206b9fedf7e4",
+      "ended": "2026-12-30T20:34:13",
+      "name": "om26-cfx-1422e299-translation.1",
+      "output_sha256": "c945e2bc8fb07756872575bf558e64739c4a8351654fe23adffd785b8638c7e3",
+      "outputs": {},
+      "progress": "PASS translation ((1.890987366692798e-13, 90, 38), (1.890987366692798e-13, 90, 38))\n",
+      "receipt": "Wed Dec 30 08:34:08 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\nPython 3.11.6\n9fd63c83ad31658a831b95338c4a43ddfc50779212646b1f5e61206b9fedf7e4  execute.sh\nfb7975c2c3e9513c2604bd018842658d7fb7056f2b49d4309543df5cbee62e16  packet.tar\nWed Dec 30 08:34:08 PM UTC 2026\nstatus 0\nc945e2bc8fb07756872575bf558e64739c4a8351654fe23adffd785b8638c7e3  progress\n",
+      "started": "2026-12-30T20:34:06"
+    }
+  },
+  "threads": 1
+}
