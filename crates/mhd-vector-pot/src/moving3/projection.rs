@@ -17,9 +17,10 @@ type Coefficients = Arc<[Vec<(usize, Vec3)>]>;
 mod spectral;
 #[cfg(test)]
 mod strips;
-pub(super) mod team;
+mod team;
 pub(super) use distributed::Partitioned;
 use spectral::PeriodicScreen;
+pub(super) use team::OwnedStage;
 pub(super) use team::follows_ranges;
 
 pub(super) struct ScreenedCurl {
@@ -670,6 +671,9 @@ pub(super) trait Normal {
     fn screen(&self) -> &ScreenedCurl;
     /// Global cell of each local entry, or `None` if they coincide.
     fn owners(&self) -> Option<&[usize]>;
+    fn strict_residual(&self) -> bool {
+        self.screen().require_true_residual
+    }
     fn global(&self, i: usize) -> usize {
         self.owners().map_or(i, |list| list[i])
     }
@@ -698,6 +702,7 @@ pub(super) trait Normal {
         weighted: &mut [Vec3],
         work: &mut [Vec3],
     ) -> Result<f64> {
+        let _residual = parallel::profile::stage("true_residual");
         self.apply_normal(x, weighted, work)?;
         for (value, &rhs) in work.iter_mut().zip(b) {
             *value = sub(rhs, *value);
@@ -919,7 +924,7 @@ pub(super) trait Normal {
                 if !true_residual.is_finite() || (done && !light && true_residual > 1e-9) {
                     return Err("screened induction true residual exceeds tolerance".into());
                 }
-                let strict = light || self.screen().require_true_residual;
+                let strict = light || self.strict_residual();
                 if strict && true_residual > SOLVE_TOLERANCE {
                     // Recursive CG residuals can round below the target
                     // before the recomputed residual does. Restart from b-Hx.

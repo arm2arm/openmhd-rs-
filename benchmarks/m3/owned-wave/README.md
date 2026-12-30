@@ -143,3 +143,15 @@ delivery and unique producer coverage before and after the crossing.
 The MHD parity control uses the same IDs with a displacement below 1/80
 cell width so that the regular Fourier shortcut does not mask the metric
 projection. Nine peers on eight planes exercise the idle projection path.
+
+### Projection handoff
+
+The predictor and corrector call #555's `ScreenedCurl::owned_parts`
+collectively with the checked ordinal range, generation, step, trial,
+stage and compact earlier vectors. The predictor uses the accepted mesh
+generation and the trial tag. The corrector uses the endpoint generation.
+Commit both parts of each solve with the corrected state. The original
+reference schedule remains selected for the reference run. No overlap
+schedule or #556 sweep mode is selected here. The owner correction
+avoids a full correction gather, while the epoch still supplies global
+operator metadata and the solver has its own setup and workspace costs.

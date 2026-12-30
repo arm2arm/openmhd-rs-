@@ -50,6 +50,10 @@ impl<T: Copy + Default> Private<T> {
     pub(super) fn sums(&self, slots: Range<usize>) -> &[T] {
         &self.sums[slots]
     }
+    pub(super) fn clear_sums(&mut self) -> &mut [T] {
+        self.sums.fill(T::default());
+        &mut self.sums
+    }
     /// Gather the input of `block` and clear the sums.
     pub(super) fn start(&mut self, block: &Block, x: &[T]) -> (&[T], &mut [T]) {
         for (value, &j) in self.input.iter_mut().zip(&block.columns) {
@@ -159,6 +163,29 @@ impl Block {
             input: vec![T::default(); self.columns.len()],
             sums: vec![T::default(); self.columns.len()],
         }
+    }
+
+    pub(super) fn sums_only<T: Copy + Default>(&self) -> Private<T> {
+        Private {
+            input: Vec::new(),
+            sums: vec![T::default(); self.columns.len()],
+        }
+    }
+
+    /// Remap only the gathered input ordinals. Column slots and the
+    /// order of all contributions stay fixed.
+    pub(super) fn remap(&mut self, slot: impl Fn(usize) -> usize) {
+        for j in &mut self.columns {
+            *j = slot(*j as usize) as u32;
+        }
+    }
+
+    pub(super) fn column(&self, slot: usize) -> usize {
+        self.columns[slot] as usize
+    }
+
+    pub(super) fn entry(&self, i: usize) -> (usize, Vec3) {
+        (self.slots[i] as usize, self.weights[i])
     }
 
     pub(super) fn slots(&self) -> &[u32] {

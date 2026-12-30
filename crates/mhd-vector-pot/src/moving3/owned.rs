@@ -82,14 +82,15 @@ const METHODS: CoupledMethods3 = CoupledMethods3 {
 };
 
 fn bounds(n: usize, size: usize) -> Result<Vec<usize>> {
-    (0..size)
-        .map(|rank| {
-            projection::team::own_cells(n, METHODS.correction, rank, size)
-                .map(|r| r.start)
-                .ok_or_else(|| "wave needs whole lattice planes".into())
-        })
-        .chain(std::iter::once(Ok(n)))
-        .collect()
+    // Whole-plane ordinals. owned_parts rechecks the cut against the
+    // projection team's independent operator and peer layout.
+    let side = (n as f64).cbrt().round() as usize;
+    if size == 0 || side == 0 || side.checked_pow(3) != Some(n) || u32::try_from(n).is_err() {
+        return Err("wave needs whole lattice planes".into());
+    }
+    Ok((0..=size)
+        .map(|r| (r * side / size) * side * side)
+        .collect())
 }
 
 fn agree(
@@ -138,13 +139,14 @@ fn project(
     dt: f64,
     earlier: &mut Option<projection::Earlier>,
 ) -> Result<(Vec<Vec3>, SolveReport)> {
-    agree(cut.peers, cut.stamp, dt, earlier)?;
-    let team = cut.vote(
-        projection::team::Team::new(screen)
-            .ok_or_else(|| "unsupported wave projection, use reference".into()),
-    )?;
-    let history = earlier.as_ref().map(|h| (h, 0..cut.own.len()));
-    let (parts, report) = noted("solve", || team.parts(&rates.defect, dt, history))?;
+    let stage = projection::OwnedStage {
+        rows: cut.own.clone(),
+        generation: cut.stamp.generation,
+        step: cut.stamp.step,
+        trial: cut.stamp.trial,
+        stage: cut.stamp.stage,
+    };
+    let (parts, report) = screen.owned_parts(stage, &rates.defect, dt, earlier.as_ref())?;
     let sum = projection::sum_of(&parts);
     parallel::profile::metric("trial.increment", parallel::profile::capacity(&sum));
     if let Some(h) = earlier {
