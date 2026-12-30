@@ -11,7 +11,9 @@ mod plane_gravity;
 mod split;
 
 pub use background::FlatLambdaCdm;
-pub use block::{BlockStepReport, BlockStepSample, CrossingReport};
+pub use block::{
+    BlockStepReport, BlockStepSample, CrossingReport, ShortAdvance, ShortClock, ShortLevel,
+};
 pub use distributed::DistributedPm;
 pub use domain::{DistributedTreePm, TreePmBalance, TreePmLoad, TreePmSeconds};
 pub use galaxy_types::{EntityId, ParticleId};
