@@ -1,5 +1,5 @@
-//! Three face rules on one archived Local state and one common predictor.
-//! See benchmarks/m2/inclined-tube/recovery/same-state/PROTOCOL.md.
+//! Three face rules on one archived state and one common predictor.
+//! See benchmarks/m2/inclined-tube/recovery/{same-state,reciprocal}/PROTOCOL.md.
 use super::*;
 
 struct Sample {
@@ -96,13 +96,36 @@ fn divergence(sim: &PeriodicMhd3, field: &[Vec3]) -> Result<Vec3> {
         .map(|v| (v.iter().map(|x| x * x).sum::<f64>() / v.len() as f64).sqrt()))
 }
 
-fn probe(s: AcceptedStages<'_>, gauge: &[Gauge], field: &[Vec3], op: &Symbol) -> Result<Vec<Vec3>> {
+#[derive(Clone, Copy, PartialEq)]
+enum Pairing {
+    Local,
+    Drift,
+    DriftLocal,
+    LocalDrift,
+}
+
+impl Pairing {
+    fn predictor(self) -> Part {
+        match self {
+            Self::Local | Self::DriftLocal => Part::Local,
+            Self::Drift | Self::LocalDrift => Part::Line,
+        }
+    }
+}
+
+fn probe(
+    s: AcceptedStages<'_>,
+    gauge: &[Gauge],
+    field: &[Vec3],
+    op: &Symbol,
+    pairing: Pairing,
+) -> Result<(Vec<Vec3>, History)> {
     let sim = s.old;
     let dt = s.dt;
-    let local = Mode::Trace(Part::Local);
-    let original = replay_faces(s, &sim.epoch, local, gauge, field)?;
+    let anchor = Mode::Trace(pairing.predictor());
+    let original = replay_faces(s, &sim.epoch, anchor, gauge, field)?;
     let predictor = {
-        let old = evaluate(s, &sim.epoch, local, gauge, field, false)?;
+        let old = evaluate(s, &sim.epoch, anchor, gauge, field, false)?;
         let mut p = advance(gauge, &old.rates, None, dt)?;
         let (shift, report) = sim.epoch.screen.correction(&old.rates.defect, dt)?;
         assert!((0. ..=1e-9).contains(&report.true_residual));
@@ -113,6 +136,13 @@ fn probe(s: AcceptedStages<'_>, gauge: &[Gauge], field: &[Vec3], op: &Symbol) ->
     };
     let predicted = curl(sim, &predictor)?;
     assert_eq!(predicted, original.pair.shadow[0]);
+    if pairing == Pairing::Drift {
+        assert_eq!(predictor, potentials(s.predictor));
+        assert_eq!(predicted, s.predictor_closure.b);
+        for (reference, stage) in original.pair.faces.iter().zip(&original.stage) {
+            assert_eq!(reference, &stage.faces);
+        }
+    }
     let endpoint = shifted_seed(sim, s.end_time)?;
     let mut drift_open = Vec::new();
     for (name, part) in [
@@ -152,7 +182,7 @@ fn probe(s: AcceptedStages<'_>, gauge: &[Gauge], field: &[Vec3], op: &Symbol) ->
         let y: Vec<_> = raw.iter().zip(shift).map(|(&x, z)| add(x, z)).collect();
         let wave = op.predict(&t, raw)?;
         assert_eq!(wave.range, predicted_native.range);
-        if part == Part::Local {
+        if part == pairing.predictor() {
             assert_eq!(q, original.pair.next);
             assert_eq!(native, original.pair.shadow[1]);
             assert_eq!(native_raw, *raw);
@@ -168,6 +198,15 @@ fn probe(s: AcceptedStages<'_>, gauge: &[Gauge], field: &[Vec3], op: &Symbol) ->
             predicted_native.raw_error,
             solve.true_residual
         );
+        if pairing != Pairing::Local {
+            let mut effect = format!("EMF {name}");
+            for f in [&native_raw, &native] {
+                for x in metrics(f)?.into_iter().chain([distance(f, &endpoint)]) {
+                    effect.push_str(&format!(" {x:.17e}"));
+                }
+            }
+            println!("{effect}");
+        }
         let error = max_error(&y, &wave.second);
         assert!(error <= 1e-10 && wave.raw_error <= 1e-10);
         let miss = rms(&t, &wave.range);
@@ -218,10 +257,16 @@ fn probe(s: AcceptedStages<'_>, gauge: &[Gauge], field: &[Vec3], op: &Symbol) ->
         }
         println!("{}", std::str::from_utf8(&line)?);
     }
-    Ok(drift_open)
+    Ok((drift_open, original))
 }
 
-fn run(mut sample: Sample, n: usize, dt: f64) -> Result<()> {
+fn run(mut sample: Sample, n: usize, dt: f64, pairing: Pairing) -> Result<()> {
+    // Restore both members first. A Drift start takes the coupled magnetic
+    // state, while a Local start retains the independently archived shadow.
+    if matches!(pairing, Pairing::Drift | Pairing::DriftLocal) {
+        sample.gauge = potentials(sample.sim.cells());
+        sample.field = sample.sim.field().to_vec();
+    }
     let sim = &mut sample.sim;
     let op = Symbol::new(sim, n)?;
     let exact = shifted_seed(sim, sim.time())?;
@@ -233,13 +278,16 @@ fn run(mut sample: Sample, n: usize, dt: f64) -> Result<()> {
         distance(&sample.field, &exact)
     );
     let initial = sim.time() == 0.;
-    let (report, opening) = sim.step_observing::<false, _>(
+    let (report, (opening, original)) = sim.step_observing::<false, _>(
         dt,
         None,
         |_| {},
-        |s| probe(s, &sample.gauge, &sample.field, &op),
+        |s| probe(s, &sample.gauge, &sample.field, &op, pairing),
     )?;
     assert_eq!(report.face_reconstruction_fallbacks, [0, 0]);
+    if pairing == Pairing::Drift {
+        check(Mode::Coupled, sim, &report, &original)?;
+    }
     if initial {
         assert_eq!(opening, report.predictor.target_field);
     }
@@ -257,9 +305,30 @@ fn run(mut sample: Sample, n: usize, dt: f64) -> Result<()> {
 #[test]
 #[ignore = "one registered time and resolution per REANA workflow"]
 fn shared() -> Result<()> {
+    archived(Pairing::Local)
+}
+
+#[test]
+#[ignore = "one registered time, resolution and pairing per REANA workflow"]
+fn reciprocal() -> Result<()> {
+    let choice = std::env::var("PAIR_RULE")?;
+    let pairing = match choice.as_str() {
+        "dd" => Pairing::Drift,
+        "dl" => Pairing::DriftLocal,
+        "ld" => Pairing::LocalDrift,
+        _ => return Err("unregistered pairing".into()),
+    };
+    println!("PAIR {choice}");
+    archived(pairing)
+}
+
+fn archived(pairing: Pairing) -> Result<()> {
     let n: u32 = std::env::var("PAIR_N")?.parse()?;
     let step: u32 = std::env::var("PAIR_STEP")?.parse()?;
-    if !matches!(n, 16 | 32) || !(step == 0 || step == 4 * n) {
+    if !matches!(n, 16 | 32)
+        || !(step == 0 || step == 4 * n)
+        || (step == 0 && matches!(pairing, Pairing::DriftLocal | Pairing::LocalDrift))
+    {
         return Err("unregistered frame".into());
     }
     parallel::with_threads(4, || {
@@ -277,18 +346,54 @@ fn shared() -> Result<()> {
         } else {
             &data[len..]
         };
-        run(recover(seed, step, dt, row)?, n as usize, dt)
+        run(recover(seed, step, dt, row)?, n as usize, dt, pairing)
     })?
 }
 
 #[test]
 fn local_identity() -> Result<()> {
+    initial_pair(Pairing::Local)
+}
+
+#[test]
+fn reciprocal_identity() -> Result<()> {
+    initial_pair(Pairing::Drift)
+}
+
+#[test]
+fn crossed() -> Result<()> {
+    let mut sim = tube(8)?;
+    let dt = 1. / 512.;
+    let (_, h) = sim.step_observing::<false, _>(
+        dt,
+        None,
+        |_| {},
+        |s| {
+            replay_faces(
+                s,
+                &s.old.epoch,
+                Mode::Trace(Part::Local),
+                &potentials(s.old.cells()),
+                s.old.field(),
+            )
+        },
+    )?;
+    assert_ne!(h.pair.shadow[1], sim.field());
+    let mut data = Vec::new();
+    frame(&mut data, 1, &sim, &h.pair.next, &h.pair.shadow[1])?;
+    for pairing in [Pairing::LocalDrift, Pairing::DriftLocal] {
+        run(recover(tube(8)?, 1, dt, &data)?, 8, dt, pairing)?;
+    }
+    Ok(())
+}
+
+fn initial_pair(pairing: Pairing) -> Result<()> {
     let sim = tube(8)?;
     let gauge = potentials(sim.cells());
     let field = sim.field().to_vec();
     let mut data = Vec::new();
     frame(&mut data, 0, &sim, &gauge, &field)?;
-    run(recover(sim, 0, 1. / 512., &data)?, 8, 1. / 512.)
+    run(recover(sim, 0, 1. / 512., &data)?, 8, 1. / 512., pairing)
 }
 
 #[test]
