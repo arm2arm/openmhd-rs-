@@ -77,9 +77,10 @@ A [second study](LONG.md) has been registered to answer both points, with four l
 
 γ = 5/3 with Ωτ = 10 stopped at Ωt = 111.18, when one cell of ordinary density (0.35) lost all its heat. It was for comparison only.
 The paper finds its first fragments in this case. The cell that failed was not part of one: the densest cell had 7 times the mean density at that time, and this one a third of it.
-The case has not been repeated.
 
 On 30 December a run of the [long study](LONG.md) stopped in the same way, and its last state could be examined. The cell was the fastest place of a jet one cell wide. The fluxes of the reconstructed states took its heat at a rate that did not depend on how much was left, so no shorter step could help. Such a step is now done again with first-order fluxes around the cell. The stopped run then went through that moment with four repaired steps.
+
+The case with γ = 5/3 has been repeated with this change on the same grid and from the same start. It reached Ωt = 600 with 142 repaired steps out of 98 943. Over Ωt = 200 to 600, α is 0.968 of the balance, the gap -3.4% and the mean Q 1.82. The densest cell reached 13 times the mean density for a short time. No fragment lasted. Numbers: [repeated-53-10.json](rows/repeated-53-10.json).
 
 ## Run it again
 

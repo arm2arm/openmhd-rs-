@@ -26,6 +26,8 @@ The program now does such a step again with first-order fluxes through the faces
 
 No limit changed.
 
+By 11:30 UTC `50-256-2` and `50-256-3` had stopped in the same way at Ωt = 166.7 and 276.3. Three others had halved more than the first step: `10-256-2`, `10-256-3` and `50-256-4`. By the rule above all five start again with the new program. No average had been looked at.
+
 ## Limits
 
 | Measure | Limit |
