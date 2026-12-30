@@ -3,7 +3,7 @@
 
 use super::{CellTransfers, CosmicError, SourceBudget, Star, StarConfig, StellarSources, Universe};
 use crate::{
-    cosmic::{Background, K08, K08Config},
+    cosmic::{Background, K08, K08Config, ThermalHistory},
     gas::Gas,
 };
 use galaxy_types::{CellId, EntityId, ParticleId};
@@ -34,8 +34,9 @@ impl Universe {
     pub fn enable_divided_stars_with_radiation(
         &mut self,
         config: StarConfig,
-        radiation: Background,
+        thermal: impl Into<ThermalHistory>,
     ) -> Result<(), CosmicError> {
+        let thermal = thermal.into();
         let peers = current().ok_or(INCONSISTENT)?;
         let ready = self.divided.is_some()
             && self
@@ -54,14 +55,15 @@ impl Universe {
         }
         let mut profile = vec![self.a, config.h, config.target_mass];
         profile.extend(config.seed.map(f64::from));
-        profile.extend(radiation.identity().map(f64::from));
+        profile.extend(thermal.uv.identity().map(f64::from));
+        profile.extend(thermal.table_identity().unwrap_or_default().map(f64::from));
         if let Some(model) = config.wind {
             profile.extend([model.fraction(), model.loading()]);
         }
         if !alike(&profile) {
             return Err(INCONSISTENT);
         }
-        let mut sources = StellarSources::local(config, self.a, self.gas.own().len(), radiation)?;
+        let mut sources = StellarSources::local(config, self.a, self.gas.own().len(), thermal)?;
         sources.divided_stars = Some(0);
         self.sources = Some(Box::new(sources));
         Ok(())

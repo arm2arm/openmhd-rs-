@@ -1,7 +1,7 @@
 //! First-order endpoint coupling to the finite two-phase source of G3.
 //! The fixed cell order is also the persistent order of the stochastic streams.
 
-use super::{Background, CosmicError, Universe};
+use super::{Background, CosmicError, ThermalHistory, Universe};
 use crate::{
     gas::{ENTROPY, Gas, entropy},
     system::{LENGTH, MASS, wind},
@@ -132,7 +132,7 @@ impl SourceBudget {
 
 #[derive(Clone)]
 pub struct StellarSources {
-    radiation: Background,
+    thermal: ThermalHistory,
     pub config: StarConfig,
     pub start_a: f64,
     /// Here in increasing ID order. For a divided box these are only the
@@ -197,14 +197,19 @@ impl StellarSources {
 
     /// Immutable radiation selection for the entire history.
     pub fn radiation(&self) -> &Background {
-        &self.radiation
+        &self.thermal.uv
+    }
+
+    /// Thermal lookup and radiation policies bound to this run.
+    pub fn thermal_history(&self) -> &ThermalHistory {
+        &self.thermal
     }
 
     fn new(
         config: StarConfig,
         a: f64,
         cells: usize,
-        radiation: Background,
+        thermal: ThermalHistory,
     ) -> Result<Self, CosmicError> {
         single_process()?;
         if cells == 0 {
@@ -212,7 +217,7 @@ impl StellarSources {
                 "star formation needs gas and 0 < a <= 1",
             ));
         }
-        Self::local(config, a, cells, radiation)
+        Self::local(config, a, cells, thermal)
     }
 
     // Some ranks can own no cells, even when the box contains gas.
@@ -220,7 +225,7 @@ impl StellarSources {
         config: StarConfig,
         a: f64,
         cells: usize,
-        radiation: Background,
+        thermal: ThermalHistory,
     ) -> Result<Self, CosmicError> {
         if !(a > 0.0 && a <= 1.0) {
             return Err(CosmicError::Setup(
@@ -240,9 +245,7 @@ impl StellarSources {
             Some(w) => w.thermal(Self::original()).map_err(CosmicError::Wind)?,
             None => Self::original(),
         };
-        radiation
-            .rates_at(a)
-            .map_err(|_| CosmicError::Setup("invalid starting UV epoch"))?;
+        thermal.check(a)?;
         // Keep the original ionized G3 threshold fixed between matched runs.
         let calibration = Primordial::new(PhotoRates::ZERO, 0.0)
             .map_err(|_| CosmicError::Setup("invalid calibration background"))?;
@@ -252,7 +255,7 @@ impl StellarSources {
             .map_err(|_| CosmicError::Setup("failed G3 threshold calibration"))?;
         Ok(Self {
             config,
-            radiation,
+            thermal,
             start_a: a,
             stars: Vec::new(),
             divided_stars: None,
@@ -297,7 +300,7 @@ impl Universe {
     pub fn enable_stars_with_radiation(
         &mut self,
         config: StarConfig,
-        radiation: Background,
+        thermal: impl Into<ThermalHistory>,
     ) -> Result<(), CosmicError> {
         if self.divided.is_some()
             || self.gas.part().is_some()
@@ -313,7 +316,7 @@ impl Universe {
             config,
             self.a,
             self.gas.len(),
-            radiation,
+            thermal.into(),
         )?));
         Ok(())
     }
@@ -352,7 +355,7 @@ impl Universe {
         let end = self
             .sources()
             .expect("enabled stellar sources")
-            .radiation
+            .radiation()
             .limit(self.a, end)
             .map_err(|_| CosmicError::Setup("invalid UV interval"))?;
         let old = &self.gas;
@@ -409,24 +412,9 @@ impl Universe {
         let a = self.a;
         let seconds = physical_interval(self.background, start_a, a)? * config.seconds();
         let start = sources.total.seconds;
-        let rates = sources
-            .radiation
-            .rates_at(a)
-            .map_err(|_| CosmicError::Setup("invalid UV epoch"))?;
-        let cooling = Primordial::new(rates, a.recip() - 1.0)
-            .map_err(|_| CosmicError::Setup("invalid radiation epoch"))?
-            .with_cold_gas();
-        // Use the isolated galaxy's high-temperature extension for AGN heat.
-        let cooling = if sources.k08.is_some() {
-            cooling.with_hot_gas()
-        } else {
-            cooling
-        };
-        let model = Interstellar {
-            closure: sources.closure,
-            cooling: &cooling,
-        };
-        let parameters = model.closure.parameters();
+        let epoch = sources.thermal.epoch(a, sources.k08.is_some())?;
+        let closure = sources.closure;
+        let parameters = closure.parameters();
         let mut budget = SourceBudget {
             seconds,
             ..SourceBudget::default()
@@ -467,6 +455,10 @@ impl Universe {
                 if !(0.0..=parameters.largest_metal_fraction).contains(&fraction) {
                     return Err(fail(IsmError::TracerRange(fraction)));
                 }
+                // The opening abundance is held fixed through the trial and
+                // its adaptive substeps. Returned metals affect the next step.
+                let cooling = epoch.bind(fraction).map_err(fail)?;
+                let model = Interstellar { closure, cooling: &cooling };
                 let parent = CellId::new(EntityId::new(0, name as u64));
                 let out = draws
                     .advance(

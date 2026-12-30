@@ -4,7 +4,7 @@ use super::{
     Accuracy, BAD, Background, Conserved, CosmicError as Error, Dark, Domain, FlatLambdaCdm, GAMMA,
     Gas, Input, K08Config, Motion, Output, Star, StarConfig, StellarSources, Universe, header,
 };
-use crate::{cosmic::GravityClock, gas::bounds};
+use crate::{cosmic::{GravityClock, ThermalHistory}, gas::bounds};
 use mhd_parallel::peers::{self, Peers, current, profile::phase, range};
 use pages::Layout;
 use sha2::{Digest, Sha256};
@@ -56,7 +56,7 @@ fn team(path: &Path, write: bool) -> Result<std::sync::Arc<dyn Peers>, Error> {
 
 #[derive(Clone, Copy)]
 struct Settings<'a> {
-    radiation: &'a Background,
+    thermal: &'a ThermalHistory,
     background: FlatLambdaCdm,
     accuracy: Accuracy,
     config: StarConfig,
@@ -86,7 +86,7 @@ impl Settings<'_> {
                 self.accuracy,
                 self.config,
                 self.k08,
-                self.radiation,
+                self.thermal,
             )?
             .0,
         );
@@ -147,7 +147,7 @@ impl State {
             return Err(BAD);
         }
         let settings = Settings {
-            radiation: &s.radiation,
+            thermal: &s.thermal,
             background: run.background,
             accuracy: run.accuracy,
             config: s.config,
@@ -248,7 +248,7 @@ impl State {
             settings.config,
             start,
             0,
-            settings.radiation.clone(),
+            settings.thermal.clone(),
         )?);
         sources.divided_stars = Some(stars);
         sources.last = input.budget()?;
@@ -503,11 +503,12 @@ impl Universe {
         config: StarConfig,
         k08: Option<K08Config>,
         clock: GravityClock,
-        radiation: Background,
+        thermal: impl Into<ThermalHistory>,
     ) -> Result<Self, Error> {
+        let thermal = thermal.into();
         let peers = team(path, false)?;
         let settings = Settings {
-            radiation: &radiation,
+            thermal: &thermal,
             background,
             accuracy,
             config,

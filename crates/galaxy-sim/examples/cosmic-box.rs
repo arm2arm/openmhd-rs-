@@ -24,6 +24,8 @@
 //! or `stars-fg20-dark` (explicit dark prehistory). Select the logarithmic
 //! step bound with `--uv-dex D`, default 0.05. Each FG20 reader requires
 //! the registered private member via `OPENMHD_FG20_FILE` on every start.
+//! `--cooling-grid z4` or `--cooling-grid z4-fine` swaps direct rates for
+//! an H/He interpolation control limited to 3.875 ≤ z ≤ 4. Metals stay passive.
 //!
 //! For a small manufactured source fixture, replace `START.csv GROUP` with
 //! `--dense SIDE`. For an MPI source start on an evolved gas box use
@@ -57,7 +59,7 @@ use cosmology::FlatLambdaCdm;
 use galaxy_sim::{
     cosmic::{
         Accuracy, Background, Before, Dark, FAINT, GAMMA, GravityClock, K08Config, StarConfig,
-        Universe, WEIGHED,
+        ThermalHistory, Universe, WEIGHED,
     },
     gas::{Conserved, Gas, Motion, Primitive, TRACERS, bounds, conserved},
     vector::{Vec3, add, scale, shift, sub},
@@ -442,19 +444,32 @@ fn select_uv(kind: &str, flags: &mut Vec<String>) -> Result<Background> {
     history.map_err(|_| "invalid UV input or step bound".into())
 }
 
-fn bind_uv(folder: &Path, receipt: Option<&str>, resumed: bool) -> Result<()> {
-    let path = folder.join("radiation.txt");
+fn select_thermal(uv: Background, flags: &mut Vec<String>) -> Result<ThermalHistory> {
+    let Some(i) = flags.iter().position(|f| f == "--cooling-grid") else {
+        return Ok(uv.into());
+    };
+    let fine = match flags.get(i + 1).map(String::as_str) {
+        Some("z4") => false,
+        Some("z4-fine") => true,
+        _ => return Err("unsupported cooling grid".into()),
+    };
+    flags.drain(i..i + 2);
+    Ok(ThermalHistory::z4_control(uv, fine)?)
+}
+
+fn bind_receipt(folder: &Path, file: &str, receipt: Option<&str>, resumed: bool) -> Result<()> {
+    let path = folder.join(file);
     if resumed {
         match receipt {
             Some(expected) if fs::read_to_string(&path)? == format!("{expected}\n") => Ok(()),
             None if !path.try_exists()? => Ok(()),
-            _ => Err("radiation receipt mismatch".into()),
+            _ => Err(format!("{} receipt mismatch", file.trim_end_matches(".txt")).into()),
         }
     } else if writes() {
         if let Some(line) = receipt {
             writeln!(File::create_new(path)?, "{line}")?;
         } else if path.try_exists()? {
-            return Err("unexpected radiation receipt".into());
+            return Err(format!("unexpected {file}").into());
         }
         Ok(())
     } else {
@@ -508,6 +523,7 @@ fn load(path: &Path, motion: Motion) -> Result<([f64; HEAD], Gas, Vec<Dark>)> {
         head[0].to_le_bytes(),
         Universe::STELLAR_MAGIC
             | Universe::RADIATION_MAGIC
+            | Universe::COOLING_MAGIC
             | Universe::WIND_MAGIC
             | Universe::K08_MAGIC
             | Universe::DIVIDED_STELLAR_MAGIC
@@ -829,7 +845,7 @@ pub fn run(args: &[String]) -> Result<()> {
             return Err("different cosmic-box arguments across ranks".into());
         }
     }
-    const USAGE: &str = "expected {gas|gas-collapsing|gas-refined|gas-flow|dark} START.csv GROUP END HOURS FOLDER [--dark-blocks ETA MAX_BIN] or {stars-zero-uv|stars-test-uv|stars-fg20|stars-fg20-dark} {START.csv GROUP|--dense SIDE|--c2-{flow,collapsing,angled} SNAPSHOT} END HOURS FOLDER H TARGET SEED [--uv-dex D] [--k08-bh SEED_A DARK_INDEX RADIUS_KPC_H] [--wind-fraction F --wind-loading ETA] [--dark-blocks ETA MAX_BIN | --particle-blocks ETA MAX_BIN]";
+    const USAGE: &str = "expected {gas|gas-collapsing|gas-refined|gas-flow|dark} START.csv GROUP END HOURS FOLDER [--dark-blocks ETA MAX_BIN] or {stars-zero-uv|stars-test-uv|stars-fg20|stars-fg20-dark} {START.csv GROUP|--dense SIDE|--c2-{flow,collapsing,angled} SNAPSHOT} END HOURS FOLDER H TARGET SEED [--uv-dex D] [--cooling-grid z4|z4-fine] [--k08-bh SEED_A DARK_INDEX RADIUS_KPC_H] [--wind-fraction F --wind-loading ETA] [--dark-blocks ETA MAX_BIN | --particle-blocks ETA MAX_BIN]";
     let [kind, input, group, end, hours, folder, extra @ ..] = args else {
         return Err(USAGE.into());
     };
@@ -837,7 +853,7 @@ pub fn run(args: &[String]) -> Result<()> {
         "gas" => "gas-angled",
         kind => kind,
     };
-    let mut radiation = Background::zero();
+    let mut thermal = ThermalHistory::default();
     let mut k08 = None;
     let mut gravity = GravityClock::Shared;
     let stars = match (kind, extra) {
@@ -853,9 +869,13 @@ pub fn run(args: &[String]) -> Result<()> {
             [h, target, seed, flags @ ..],
         ) => {
             let mut flags = flags.to_vec();
-            radiation = collectively(select_uv(kind, &mut flags))?;
+            let radiation = collectively(select_uv(kind, &mut flags))?;
             if !peers::alike(&radiation.identity().map(f64::from)) {
                 return Err("different UV histories across ranks".into());
+            }
+            thermal = collectively(select_thermal(radiation, &mut flags))?;
+            if !peers::alike(&thermal.table_identity().unwrap_or_default().map(f64::from)) {
+                return Err("different cooling grids across ranks".into());
             }
             if let Some(i) = flags.iter().position(|f| f == "--k08-bh") {
                 let values = flags.get(i + 1..i + 4).ok_or(USAGE)?;
@@ -984,7 +1004,7 @@ pub fn run(args: &[String]) -> Result<()> {
             let run = if divided {
                 peers::profile::phase("load checkpoint", || {
                     Universe::from_divided_checkpoint_with_radiation(
-                        &restart, background, accuracy, config, k08, gravity, radiation,
+                        &restart, background, accuracy, config, k08, gravity, thermal,
                     )
                 })?
             } else {
@@ -994,7 +1014,7 @@ pub fn run(args: &[String]) -> Result<()> {
                     accuracy,
                     config,
                     k08,
-                    radiation,
+                    thermal,
                 )?
             };
             if run.gas.domain != BOX
@@ -1022,14 +1042,14 @@ pub fn run(args: &[String]) -> Result<()> {
             if divided {
                 let mut run =
                     Universe::divided(background, accuracy, first, gas, dark, side.pow(3))?;
-                run.enable_divided_stars_with_radiation(config, radiation)?;
+                run.enable_divided_stars_with_radiation(config, thermal)?;
                 if let Some(model) = k08 {
                     run.enable_divided_k08(model)?;
                 }
                 run
             } else {
                 let mut run = Universe::new(background, accuracy, first, gas, dark)?;
-                run.enable_stars_with_radiation(config, radiation)?;
+                run.enable_stars_with_radiation(config, thermal)?;
                 if let Some(model) = k08 {
                     run.enable_k08(model)?;
                 }
@@ -1068,7 +1088,9 @@ pub fn run(args: &[String]) -> Result<()> {
     }
     if let Some(s) = universe.sources() {
         let receipt = s.radiation().receipt();
-        collectively(bind_uv(folder, receipt.as_deref(), resumed))?;
+        collectively(bind_receipt(folder, "radiation.txt", receipt.as_deref(), resumed))?;
+        let cooling = s.thermal_history().table_receipt();
+        collectively(bind_receipt(folder, "cooling.txt", cooling.as_deref(), resumed))?;
     }
     let mut sources = collectively(
         stars

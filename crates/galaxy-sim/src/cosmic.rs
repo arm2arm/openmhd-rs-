@@ -39,6 +39,8 @@ mod returns;
 mod seed;
 pub(crate) use order::hilbert;
 mod stars;
+mod thermal;
+pub use thermal::ThermalHistory;
 pub use galaxy_ism::radiation::{Background, Before};
 pub use stars::k08::{BlackHole, HoleBudget, K08, K08Config, K08Sample};
 pub use stars::{SourceBudget, Star, StarConfig, StellarSources};

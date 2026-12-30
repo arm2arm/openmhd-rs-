@@ -1,7 +1,7 @@
 //! Source-enabled boxes have their own versioned, checksummed format. The
 //! ordering of the fixed gas and dark catalogues, and of births, is persistent.
 use super::{
-    Background, CosmicError, SourceBudget, Star, StarConfig, StellarSources, Universe,
+    Background, CosmicError, SourceBudget, Star, StarConfig, StellarSources, ThermalHistory, Universe,
     k08::{BlackHole, HoleBudget, K08, K08Config, K08Sample},
     single_process,
 };
@@ -227,7 +227,7 @@ fn header(
     accuracy: Accuracy,
     config: StarConfig,
     k08: Option<K08Config>,
-    radiation: &Background,
+    thermal: &ThermalHistory,
 ) -> Result<Output, CosmicError> {
     let mut out = Output(match config.wind {
         Some(wind) => {
@@ -245,9 +245,15 @@ fn header(
         prefix.0.extend(out.0);
         out = prefix;
     }
-    let identity = radiation.identity();
+    let identity = thermal.uv.identity();
     if identity != [0; 32] {
         let mut prefix = Output(Universe::RADIATION_MAGIC.to_vec());
+        prefix.0.extend(identity);
+        prefix.0.extend(out.0);
+        out = prefix;
+    }
+    if let Some(identity) = thermal.table_identity() {
+        let mut prefix = Output(Universe::COOLING_MAGIC.to_vec());
         prefix.0.extend(identity);
         prefix.0.extend(out.0);
         out = prefix;
@@ -282,6 +288,8 @@ impl Universe {
     pub const K08_MAGIC: [u8; 8] = *b"C3k08v01";
     /// A named radiation history precedes the original source header.
     pub const RADIATION_MAGIC: [u8; 8] = *b"C3rad001";
+    /// Tabulated exchange precedes both radiation and source identifiers.
+    pub const COOLING_MAGIC: [u8; 8] = *b"C3tab001";
 
     /// Little-endian state at a common endpoint. The payload ends in SHA-256.
     pub fn stellar_checkpoint(&self) -> Result<Vec<u8>, CosmicError> {
@@ -298,7 +306,7 @@ impl Universe {
             self.accuracy,
             s.config,
             self.k08().map(|m| m.config),
-            &s.radiation,
+            &s.thermal,
         )?;
         let gas = &self.gas;
         out.put(&[
@@ -399,8 +407,9 @@ impl Universe {
         accuracy: Accuracy,
         config: StarConfig,
         k08: Option<K08Config>,
-        radiation: Background,
+        thermal: impl Into<ThermalHistory>,
     ) -> Result<Self, CosmicError> {
+        let thermal = thermal.into();
         single_process()?;
         let (data, digest) = bytes
             .split_at_checked(bytes.len().checked_sub(32).ok_or(BAD)?)
@@ -408,7 +417,7 @@ impl Universe {
         if Sha256::digest(data).as_slice() != digest {
             return Err(BAD);
         }
-        let key = header(background, accuracy, config, k08, &radiation)?;
+        let key = header(background, accuracy, config, k08, &thermal)?;
         let mut input = Input(
             data.strip_prefix(key.0.as_slice())
                 .ok_or(CosmicError::Setup(
@@ -437,7 +446,7 @@ impl Universe {
         let last = input.budget()?;
         let total = input.budget()?;
         let count = input.size(13)?;
-        let mut sources = StellarSources::new(config, start, count, radiation)?;
+        let mut sources = StellarSources::new(config, start, count, thermal)?;
         if !(start <= a
             && a <= 1.0
             && sources.threshold() == threshold
