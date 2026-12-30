@@ -18,9 +18,9 @@ def stage(folder, mpi):
     plan["format"] = ["apps/openmhd-mpi/examples/cosmic-box-mpi.rs"] if mpi else [
         "crates/galaxy-ism/src/"+name+".rs" for name in ("lib", "radiation", "photo")
     ] + ["crates/galaxy-sim/"+name+".rs" for name in (
-        "src/cosmic", "src/cosmic/stars", "src/cosmic/stars/checkpoint",
+        "src/cosmic", "src/cosmic/thermal", "src/cosmic/stars", "src/cosmic/stars/checkpoint",
         "src/cosmic/stars/checkpoint/divided", "src/cosmic/stars/stellar_mpi",
-        "examples/cosmic-box", "tests/cosmic_uv")]
+        "examples/cosmic-box", "tests/cosmic_uv", "tests/cosmic_cooling")]
     raw = (json.dumps(plan, sort_keys=True, indent=2)+"\n").encode()
     plan_path.write_bytes(raw)
     spec_path = folder/"reana.yaml"
@@ -29,7 +29,7 @@ def stage(folder, mpi):
     step, = spec["workflow"]["specification"]["steps"]
     step["commands"] = ["timeout 2700 python3 -Bu build.py "+sha(raw)]
     spec["outputs"]["files"] = ["build.json", "fmt.diff", "solver.gz", "clippy.log"] + (
-        ["linked.log"] if mpi else ["tests.gz"])
+        ["linked.log"] if mpi else ["tests.gz", "cooling.gz"])
     spec_path.write_text(json.dumps(spec, indent=2)+"\n")
     kind = "mpi" if mpi else "root"
     (folder/"intent").write_text("om26-uv-"+sha(raw)[:10]+"-"+kind+"\n")

@@ -14,6 +14,14 @@ METHODS = [
     "onset_stops_particle_clock_before_heat",
     "thermal_response_and_serial_restart",
 ]
+COUPLED = [
+    "divided_restart_requires_all_readers",
+    "failed_lookup_rolls_back_trial",
+    "local_metal_fraction_drives_hot_energy",
+    "peers_require_identical_table_and_uv",
+    "primordial_zero_uv_matches_direct",
+    "serial_restart_requires_original_table",
+]
 NEGATIVE = ("rank", "missing", "changed", "receipt")
 VOLUMES = ("transfer", "zero", "public", "fine", "prefix", "resume")
 PARENT = "ad00da80139ff88a8ec16dd4b2630e0c45b5b96e21e17953e176166f99f173f8"
@@ -27,9 +35,17 @@ def stage(root, case, parent=None, method=None):
     build = json.loads((base/"out/build.json").read_bytes())
     assert build["plan"] == sha256((base/"build-input.json").read_bytes()).hexdigest()
     assert build["status"] == "finished" and not any(c["status"] for c in build["commands"])
-    assert mpi or (method in METHODS and build.get("methods", METHODS) == METHODS)
-    binary = "solver" if mpi else "tests"
+    binary = "solver" if mpi else "cooling" if method in COUPLED else "tests"
+    if not mpi:
+        choices = COUPLED if binary == "cooling" else METHODS
+        assert method in choices
+        if "methods" in build:
+            assert build["methods"][binary] == choices
+        else:
+            assert binary == "tests" and build["revision"].startswith("e8cf7a3f3")
     ranks = (16 if case == "resume" else 8) if large else (2 if mpi else 1)
+    if method in (COUPLED[0], COUPLED[3]):
+        ranks = 3
     memory = "24Gi" if large else "4Gi"
     folder = root/case
     folder.mkdir()
@@ -90,13 +106,16 @@ def stage(root, case, parent=None, method=None):
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("build_folder", type=Path)
-    cli.add_argument("group", choices=["units", "negative", *NEGATIVE, "transfer", "evolve", "resume"])
+    cli.add_argument("group", choices=["units", "coupled", "negative", *NEGATIVE, "transfer", "evolve", "resume"])
     cli.add_argument("--parent", type=Path)
     args = cli.parse_args()
     base = args.build_folder
     if args.group == "units":
         for i, method in enumerate(METHODS):
             stage(base, "unit-"+str(i), method=method)
+    elif args.group == "coupled":
+        for i, method in enumerate(COUPLED):
+            stage(base, "lookup-"+str(i), method=method)
     elif args.group in NEGATIVE:
         stage(base, args.group)
     elif args.group == "negative":

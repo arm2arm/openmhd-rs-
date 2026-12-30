@@ -79,16 +79,21 @@ def main(checksum, tmp):
         linked = run("linked", ["ldd", str(files["solver"])])
         need("libmpi" in linked and "not found" not in linked, "MPI dynamic linkage")
     else:
+        targets = {"tests": ("cosmic_uv", 5), "cooling": ("cosmic_cooling", 6)}
+        selection = [arg for test, _ in targets.values() for arg in ("--test", test)]
         output = run("compile", ["cargo", "test", "--release", *frozen, *package,
-                                 "--test", "cosmic_uv", "--no-run", "--message-format=json"])
+                                 *selection, "--no-run", "--message-format=json"])
         rows = [json.loads(row) for row in output.splitlines() if row.startswith("{")]
-        binary, = [Path(row["executable"]) for row in rows
-                   if row.get("executable") and row["target"]["name"] == "cosmic_uv"]
-        files["tests"] = binary
-        names = sp.check_output([str(binary), "--list", "--format", "terse"],
-                                cwd=root, env=env, text=True)
-        record["methods"] = sorted(row[:-6] for row in names.splitlines() if row.endswith(": test"))
-        need(len(record["methods"]) == 5, "incomplete UV suite")
+        record["methods"] = {}
+        for label, (test, expected) in targets.items():
+            binary, = [Path(row["executable"]) for row in rows
+                       if row.get("executable") and row["target"]["name"] == test]
+            files[label] = binary
+            names = sp.check_output([str(binary), "--list", "--format", "terse"],
+                                    cwd=root, env=env, text=True)
+            selected = sorted(row[:-6] for row in names.splitlines() if row.endswith(": test"))
+            need(len(selected) == expected, "incomplete "+test+" suite")
+            record["methods"][label] = selected
     for key, path in files.items():
         data = path.read_bytes()
         encoded = gzip.compress(data, compresslevel=3, mtime=0)
