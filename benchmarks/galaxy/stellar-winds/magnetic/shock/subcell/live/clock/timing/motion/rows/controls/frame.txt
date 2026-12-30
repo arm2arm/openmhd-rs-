@@ -1,0 +1,18 @@
+om26-msv-cdc524ac4-frame.1
+b8d7adcff8c319bde874ce302b83fb40c8f4e435002ff507b619443f3132e1ef  execute.sh
+
+running 1 test
+test gas::planar::exchange::subcell::measure::shared_frame ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 143 filtered out; finished in 0.00s
+
+--- REANA receipt ---
+Wed Dec 30 12:40:24 PM UTC 2026
+x86_64
+1
+max 100000
+4294967296
+f1ec486568bd54091859225181d742f1531be99f4f9e9437bdb16ee8971cefd9  solver
+Wed Dec 30 12:40:24 PM UTC 2026
+status 0
+586584e2cb18d70099717ec8ef75f71e7d75285c51808b8810c703399f30cf54  progress

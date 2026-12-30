@@ -1,0 +1,18 @@
+om26-msv-cdc524ac4-rebuild.1
+70b4fbc1c25a0f8381701ab910bba8dc2138dcdd84f0d0a2bc7a4bec33ddc85c  execute.sh
+
+running 1 test
+test gas::planar::exchange::subcell::motion::polygon::rebuilt ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 143 filtered out; finished in 0.02s
+
+--- REANA receipt ---
+Wed Dec 30 12:40:26 PM UTC 2026
+x86_64
+1
+max 100000
+4294967296
+f1ec486568bd54091859225181d742f1531be99f4f9e9437bdb16ee8971cefd9  solver
+Wed Dec 30 12:40:26 PM UTC 2026
+status 0
+1149679714fd141653a6a271644b42d2c8e1f7f0ccb85bb3324c8ece9b3a7f47  progress

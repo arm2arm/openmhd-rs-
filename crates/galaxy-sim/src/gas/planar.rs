@@ -61,6 +61,7 @@ struct Track {
     two: Option<Record>,
     split: [Terms; 3],
     changes: [Terms; 2],
+    moved: [Terms; 2],
 }
 
 struct Trial {
@@ -70,6 +71,7 @@ struct Trial {
     count: usize,
     audit: bool,
     timing: bool,
+    moving: bool,
     ids: Vec<(usize, u64)>,
     tracks: Vec<Track>,
     handoff: exchange::pressure::History,
@@ -90,6 +92,7 @@ impl Observer {
             count: 0,
             audit: false,
             timing: false,
+            moving: false,
             ids: Vec::new(),
             handoff: Default::default(),
             tracker: None,
@@ -116,6 +119,11 @@ impl Observer {
     pub(crate) fn audit_crossings(&self) {
         self.audit_integration();
         ACTIVE.with_borrow_mut(|slot| slot.as_mut().unwrap().timing = true);
+    }
+
+    pub(crate) fn audit_motion(&self) {
+        self.audit_crossings();
+        ACTIVE.with_borrow_mut(|slot| slot.as_mut().unwrap().moving = true);
     }
 
     pub(crate) fn report(&self) {
@@ -217,6 +225,9 @@ pub(crate) fn record(gas: &Gas, stage: Stage<'_>) {
         let corrections = trial
             .timing
             .then(|| exchange::subcell::timing::corrections(gas, &stage, &sections, trial));
+        let moving = trial
+            .moving
+            .then(|| exchange::subcell::motion::corrections(gas, &stage, &sections, trial));
         let mut summary = [[0.; 5]; 4];
         for &(i, name) in &trial.ids {
             let slot = (column(name) - 44) * 64 + (name as usize % 512) / 8;
@@ -245,6 +256,18 @@ pub(crate) fn record(gas: &Gas, stage: Stage<'_>) {
                 if track.two.is_none() && reference.s * end >= 2. * H {
                     print!("SHIFT {name}");
                     for v in track.changes.into_iter().flatten() {
+                        print!(" {v:.16e}");
+                    }
+                    println!();
+                }
+            }
+            if let Some(changes) = &moving {
+                for (sum, row) in track.moved.iter_mut().zip(changes[i]) {
+                    accumulate(sum, delta.reference_increment(row), 1.);
+                }
+                if track.two.is_none() && reference.s * end >= 2. * H {
+                    print!("MOVED {name}");
+                    for v in track.moved.into_iter().flatten() {
                         print!(" {v:.16e}");
                     }
                     println!();
