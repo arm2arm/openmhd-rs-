@@ -1,0 +1,197 @@
+{
+  "cpu": 1,
+  "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+  "launcher_revision": "f1dac8b1e6bfa3ac8974d6db79a37f280f64d82a",
+  "memory": "2Gi",
+  "runs": {
+    "compact-64-1": {
+      "args": [
+        "timeout",
+        "1800",
+        "./solver",
+        "compact",
+        "64",
+        "1"
+      ],
+      "command_sha256": "83cd1202dac3e39071564dd40713eae6fc906ad398c62cfa4d82614fc8e03c7d",
+      "ended": "2026-12-30T16:14:28",
+      "name": "om26-inert-f1dac8b1-compact-64-1.1",
+      "output_sha256": "90d222424b82833baab6f0b97ad5bd127f8265f6dd05826959ba5a9247eef56a",
+      "progress": null,
+      "receipt": "Wed Dec 30 04:14:23 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n83cd1202dac3e39071564dd40713eae6fc906ad398c62cfa4d82614fc8e03c7d  execute.sh\nWed Dec 30 04:14:23 PM UTC 2026\nstatus 0\n90d222424b82833baab6f0b97ad5bd127f8265f6dd05826959ba5a9247eef56a  progress\n",
+      "started": "2026-12-30T16:14:21"
+    },
+    "curvature-64-1": {
+      "args": [
+        "timeout",
+        "1800",
+        "./solver",
+        "curvature",
+        "64",
+        "1"
+      ],
+      "command_sha256": "9cb2aedc30a9cc67f19a3ac76ee9f2afcaa269e878758f4a5453aa153a78a8a3",
+      "ended": "2026-12-30T16:14:36",
+      "name": "om26-inert-f1dac8b1-curvature-64-1.1",
+      "output_sha256": "99ec8c278bd6e436e34431f365d2a32348f072f5a89dabdb94f5d1a4f0095b5d",
+      "progress": null,
+      "receipt": "Wed Dec 30 04:14:31 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n9cb2aedc30a9cc67f19a3ac76ee9f2afcaa269e878758f4a5453aa153a78a8a3  execute.sh\nWed Dec 30 04:14:31 PM UTC 2026\nstatus 0\n99ec8c278bd6e436e34431f365d2a32348f072f5a89dabdb94f5d1a4f0095b5d  progress\n",
+      "started": "2026-12-30T16:14:30"
+    },
+    "local-64-1": {
+      "args": [
+        "timeout",
+        "1800",
+        "./solver",
+        "local",
+        "64",
+        "1"
+      ],
+      "command_sha256": "1e2826f98599f0b63fbc642697d7296aed7b6d8cb73620dfce45c43c65998cf3",
+      "ended": "2026-12-30T16:14:47",
+      "name": "om26-inert-f1dac8b1-local-64-1.1",
+      "output_sha256": "7af99782dfe48575024be1f2388b6f510a29ba923d9dae7836cc98d2542d55c0",
+      "progress": null,
+      "receipt": "Wed Dec 30 04:14:41 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n1e2826f98599f0b63fbc642697d7296aed7b6d8cb73620dfce45c43c65998cf3  execute.sh\nWed Dec 30 04:14:41 PM UTC 2026\nstatus 0\n7af99782dfe48575024be1f2388b6f510a29ba923d9dae7836cc98d2542d55c0  progress\n",
+      "started": "2026-12-30T16:14:40"
+    },
+    "method-0": {
+      "args": [
+        "./unit",
+        "--exact",
+        "inertia::tests::boosted_collapse_keeps_pressure_work_and_relative_velocity",
+        "--nocapture"
+      ],
+      "command_sha256": "6198c20cd800bc99a5dd915f5a6ab1fbc6b98e34ba2281527b79d5f023ab6828",
+      "ended": "2026-12-30T16:14:32",
+      "name": "om26-inert-f1dac8b1-method-0.1",
+      "output_sha256": "b5c61af27b661f2ed61c6c98c6532370d58a228545063d9f764b096f0b58de9a",
+      "progress": "\nrunning 1 test\ntest inertia::tests::boosted_collapse_keeps_pressure_work_and_relative_velocity ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s\n\n",
+      "receipt": "Wed Dec 30 04:14:27 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n6198c20cd800bc99a5dd915f5a6ab1fbc6b98e34ba2281527b79d5f023ab6828  execute.sh\nWed Dec 30 04:14:27 PM UTC 2026\nstatus 0\nb5c61af27b661f2ed61c6c98c6532370d58a228545063d9f764b096f0b58de9a  progress\n",
+      "started": "2026-12-30T16:14:26"
+    },
+    "method-1": {
+      "args": [
+        "./unit",
+        "--exact",
+        "inertia::tests::inverse_resolves_periodic_modes_and_an_impulse_at_the_seam",
+        "--nocapture"
+      ],
+      "command_sha256": "ef1121757258cd2328f829cf62a476c5efc2f5de8b7c29acce13424399d16516",
+      "ended": "2026-12-30T16:14:49",
+      "name": "om26-inert-f1dac8b1-method-1.1",
+      "output_sha256": "de2de8aadf3e74b1a1831e27fadace9b676645b8805b97872299c7ecae915e7f",
+      "progress": "\nrunning 1 test\ntest inertia::tests::inverse_resolves_periodic_modes_and_an_impulse_at_the_seam ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s\n\n",
+      "receipt": "Wed Dec 30 04:14:43 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\nef1121757258cd2328f829cf62a476c5efc2f5de8b7c29acce13424399d16516  execute.sh\nWed Dec 30 04:14:43 PM UTC 2026\nstatus 0\nde2de8aadf3e74b1a1831e27fadace9b676645b8805b97872299c7ecae915e7f  progress\n",
+      "started": "2026-12-30T16:14:43"
+    },
+    "method-2": {
+      "args": [
+        "./unit",
+        "--exact",
+        "inertia::tests::kinetic_work_and_linear_velocity_integral",
+        "--nocapture"
+      ],
+      "command_sha256": "9bd7eef396f080c2c877c59f8e9aac071a34b510d7dd5ce5b92092fde6c3484c",
+      "ended": "2026-12-30T16:14:43",
+      "name": "om26-inert-f1dac8b1-method-2.1",
+      "output_sha256": "7dec6df0d47a93f5e31acc253c6c286b30b6546c1026c26f92dee570d84f3b22",
+      "progress": "\nrunning 1 test\ntest inertia::tests::kinetic_work_and_linear_velocity_integral ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s\n\n",
+      "receipt": "Wed Dec 30 04:14:35 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n9bd7eef396f080c2c877c59f8e9aac071a34b510d7dd5ce5b92092fde6c3484c  execute.sh\nWed Dec 30 04:14:35 PM UTC 2026\nstatus 0\n7dec6df0d47a93f5e31acc253c6c286b30b6546c1026c26f92dee570d84f3b22  progress\n",
+      "started": "2026-12-30T16:14:34"
+    },
+    "method-3": {
+      "args": [
+        "./unit",
+        "--exact",
+        "tests::compact_pressure_and_work",
+        "--nocapture"
+      ],
+      "command_sha256": "a4d0e1f4e392b36e13424681b80f2f8349cc9287f7aaf744773c805791e3ce71",
+      "ended": "2026-12-30T16:14:51",
+      "name": "om26-inert-f1dac8b1-method-3.1",
+      "output_sha256": "3171ccdafbd74320e663c9262ed64f6ca74796f563cd906adcabaeb7344553ba",
+      "progress": "\nrunning 1 test\ntest tests::compact_pressure_and_work ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s\n\n",
+      "receipt": "Wed Dec 30 04:14:46 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\na4d0e1f4e392b36e13424681b80f2f8349cc9287f7aaf744773c805791e3ce71  execute.sh\nWed Dec 30 04:14:46 PM UTC 2026\nstatus 0\n3171ccdafbd74320e663c9262ed64f6ca74796f563cd906adcabaeb7344553ba  progress\n",
+      "started": "2026-12-30T16:14:45"
+    },
+    "method-4": {
+      "args": [
+        "./unit",
+        "--exact",
+        "tests::compression_and_force",
+        "--nocapture"
+      ],
+      "command_sha256": "05c68ac7004b54dbea0517255826b787efa7b4c72860dbcfedbf1a8acf0513fb",
+      "ended": "2026-12-30T16:14:43",
+      "name": "om26-inert-f1dac8b1-method-4.1",
+      "output_sha256": "22198812a495519a25634ceab871c8453b5c66a6126718668ec8d2b3ab94c797",
+      "progress": "\nrunning 1 test\ntest tests::compression_and_force ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s\n\n",
+      "receipt": "Wed Dec 30 04:14:37 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n05c68ac7004b54dbea0517255826b787efa7b4c72860dbcfedbf1a8acf0513fb  execute.sh\nWed Dec 30 04:14:37 PM UTC 2026\nstatus 0\n22198812a495519a25634ceab871c8453b5c66a6126718668ec8d2b3ab94c797  progress\n",
+      "started": "2026-12-30T16:14:36"
+    },
+    "method-5": {
+      "args": [
+        "./unit",
+        "--exact",
+        "tests::crossing_and_ties",
+        "--nocapture"
+      ],
+      "command_sha256": "3db8997e53cb444ea5fdddcf60ba3fe6f8f69f297df2c97c6a7d10386eccc70e",
+      "ended": "2026-12-30T16:14:30",
+      "name": "om26-inert-f1dac8b1-method-5.1",
+      "output_sha256": "6a2e4203fb0b0f4a218822705dd09e4bcfbce998df59fe0e56b75de4f26c2b08",
+      "progress": "\nrunning 1 test\ntest tests::crossing_and_ties ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s\n\n",
+      "receipt": "Wed Dec 30 04:14:25 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n3db8997e53cb444ea5fdddcf60ba3fe6f8f69f297df2c97c6a7d10386eccc70e  execute.sh\nWed Dec 30 04:14:25 PM UTC 2026\nstatus 0\n6a2e4203fb0b0f4a218822705dd09e4bcfbce998df59fe0e56b75de4f26c2b08  progress\n",
+      "started": "2026-12-30T16:14:23"
+    },
+    "method-6": {
+      "args": [
+        "./unit",
+        "--exact",
+        "tests::curvature_ignores_linear_compression",
+        "--nocapture"
+      ],
+      "command_sha256": "01e7913d81bbdb383f482cf870266bfeaed883ae4015f0bb6814c9371de4f5a5",
+      "ended": "2026-12-30T16:14:41",
+      "name": "om26-inert-f1dac8b1-method-6.1",
+      "output_sha256": "dd24442df8226f59ebf261fd88927977e681552c4262238b6366c403125bd15d",
+      "progress": "\nrunning 1 test\ntest tests::curvature_ignores_linear_compression ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s\n\n",
+      "receipt": "Wed Dec 30 04:14:33 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n01e7913d81bbdb383f482cf870266bfeaed883ae4015f0bb6814c9371de4f5a5  execute.sh\nWed Dec 30 04:14:33 PM UTC 2026\nstatus 0\ndd24442df8226f59ebf261fd88927977e681552c4262238b6366c403125bd15d  progress\n",
+      "started": "2026-12-30T16:14:32"
+    },
+    "method-7": {
+      "args": [
+        "./unit",
+        "--exact",
+        "tests::uniform_lattice_and_boost",
+        "--nocapture"
+      ],
+      "command_sha256": "81119bf6bb220fb6b166ee22d76f57b94d94fac7038104652ccee8e3b6e771e4",
+      "ended": "2026-12-30T16:14:34",
+      "name": "om26-inert-f1dac8b1-method-7.1",
+      "output_sha256": "5a34c18df3b6852d0b6716a107a2eaf7fa7ef6b3e7a4dfe2e3a5ef2ab5ff13e6",
+      "progress": "\nrunning 1 test\ntest tests::uniform_lattice_and_boost ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s\n\n",
+      "receipt": "Wed Dec 30 04:14:29 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n81119bf6bb220fb6b166ee22d76f57b94d94fac7038104652ccee8e3b6e771e4  execute.sh\nWed Dec 30 04:14:29 PM UTC 2026\nstatus 0\n5a34c18df3b6852d0b6716a107a2eaf7fa7ef6b3e7a4dfe2e3a5ef2ab5ff13e6  progress\n",
+      "started": "2026-12-30T16:14:28"
+    },
+    "strain-64-1": {
+      "args": [
+        "timeout",
+        "1800",
+        "./solver",
+        "strain",
+        "64",
+        "1"
+      ],
+      "command_sha256": "547c77dc4b8c0f30a0439521b3bb513e693fe128722d5b14aeeee6bda42c9d6d",
+      "ended": "2026-12-30T16:14:44",
+      "name": "om26-inert-f1dac8b1-strain-64-1.1",
+      "output_sha256": "0e7ce5c6850715acc270b26aa46dc716e63c484a674f4f05f8382abf3e7a1366",
+      "progress": null,
+      "receipt": "Wed Dec 30 04:14:39 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n547c77dc4b8c0f30a0439521b3bb513e693fe128722d5b14aeeee6bda42c9d6d  execute.sh\nWed Dec 30 04:14:40 PM UTC 2026\nstatus 0\n0e7ce5c6850715acc270b26aa46dc716e63c484a674f4f05f8382abf3e7a1366  progress\n",
+      "started": "2026-12-30T16:14:38"
+    }
+  },
+  "threads": 1
+}

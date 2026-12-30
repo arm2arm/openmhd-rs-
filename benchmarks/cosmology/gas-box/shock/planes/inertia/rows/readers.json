@@ -1,0 +1,39 @@
+{
+  "cpu": 1,
+  "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+  "launcher_revision": "f1dac8b1e6bfa3ac8974d6db79a37f280f64d82a",
+  "memory": "2Gi",
+  "runs": {
+    "analytic": {
+      "args": [
+        "python3",
+        "-B",
+        "shock/planes/inertia/reduce.py",
+        "analytic"
+      ],
+      "command_sha256": "97ed60350586cabadb3438a0c898da85fcec62455c81c9e5556d1e57f1121693",
+      "ended": "2026-12-30T16:13:55",
+      "name": "om26-inert-f1dac8b1-analytic.1",
+      "output_sha256": "63fba43b37a2bb85d23158fb8f2540577f1964016347bcd5422282dc4b6d58cc",
+      "progress": "PASS analytic linear kinetic integral, periodic shifts and boosts\n",
+      "receipt": "Wed Dec 30 04:13:51 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n97ed60350586cabadb3438a0c898da85fcec62455c81c9e5556d1e57f1121693  execute.sh\nWed Dec 30 04:13:51 PM UTC 2026\nstatus 0\n63fba43b37a2bb85d23158fb8f2540577f1964016347bcd5422282dc4b6d58cc  progress\n",
+      "started": "2026-12-30T16:13:49"
+    },
+    "baseline": {
+      "args": [
+        "python3",
+        "-B",
+        "shock/planes/inertia/reduce.py",
+        "baseline"
+      ],
+      "command_sha256": "921fb48ac277831d63133099679ca3dc37e2b7ade2475ce6cfe5b3e7d8457301",
+      "ended": "2026-12-30T16:14:01",
+      "name": "om26-inert-f1dac8b1-baseline.1",
+      "output_sha256": "d46ad29be793bdeee6920f08553346cf122f79805a8405c65b6929c5d5483824",
+      "progress": "PASS archived curvature profiles with original failures\n",
+      "receipt": "Wed Dec 30 04:13:53 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n921fb48ac277831d63133099679ca3dc37e2b7ade2475ce6cfe5b3e7d8457301  execute.sh\nWed Dec 30 04:13:53 PM UTC 2026\nstatus 0\nd46ad29be793bdeee6920f08553346cf122f79805a8405c65b6929c5d5483824  progress\n",
+      "started": "2026-12-30T16:13:52"
+    }
+  },
+  "threads": 1
+}

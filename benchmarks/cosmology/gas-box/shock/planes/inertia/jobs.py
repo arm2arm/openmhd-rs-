@@ -115,3 +115,31 @@ def stage(destination, phase, command, image, binary_dir=None, measurements=None
                 workflow=dict(type="serial",specification=dict(steps=[step])),
                 outputs=dict(files=outputs))
     (destination/"reana.yaml").write_text(json.dumps(spec, indent=2)+"\n")
+
+
+if __name__ == "__main__":
+    import argparse
+    import re
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("phase", choices=("build","readers","methods","profiles","reduce"))
+    parser.add_argument("destination", type=Path)
+    parser.add_argument("--binaries", type=Path)
+    parser.add_argument("--rows", type=Path, default=HERE/"rows")
+    args = parser.parse_args()
+    if args.phase == "build":
+        build(args.destination)
+    else:
+        script = HERE.parents[5]/"reana/remote.py"
+        image = re.search(r"^IMAGE = '([^']+@sha256:[a-f0-9]{64})'$",
+                          script.read_text(), re.M)[1]
+        report = None
+        if args.phase in ("methods","profiles"):
+            if not args.binaries:
+                parser.error("--binaries is required for executable jobs")
+            report = json.loads((args.binaries/"build.json").read_text())
+            if report["status"] != "finished":
+                parser.error("build did not finish")
+        for name, command in commands(args.phase, report):
+            stage(args.destination/name, args.phase, command, image, args.binaries, args.rows)
+            print(name, shlex.join(command))
