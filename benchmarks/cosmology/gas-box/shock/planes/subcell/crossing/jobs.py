@@ -1,10 +1,12 @@
 """Stage concurrent per-test, per-history and final decision REANA jobs."""
 import hashlib
+import io
 import json
 from pathlib import Path
 import re
 import shlex
 import shutil
+import tarfile
 
 HERE = Path(__file__).resolve().parent
 BASE = HERE.parent
@@ -60,6 +62,16 @@ def stage(destination, phase, command, image, archives, records, binary):
             upload(records/(case+".json"))
         for step in ("controls", "methods", "cases"):
             upload(records/(step+".json"))
+        # Small JSON products arrive in one raw packet to limit API round trips.
+        packet = destination/"summaries.tar"
+        with tarfile.open(packet, "w") as archive:
+            for file in files:
+                contents = (destination/file).read_bytes()
+                info = tarfile.TarInfo(file)
+                info.size = len(contents)
+                archive.addfile(info, io.BytesIO(contents))
+        files[:] = [packet.name]
+        steps[3:3] = [f"echo '{sha(packet)}  summaries.tar' | sha256sum -c -", "tar -xf summaries.tar"]
         outputs.append("summary.json")
     if phase in ("controls", "cases"):
         for path in (BASE/"piece.py", BASE/"controls.py", HERE/"material.py"):
