@@ -60,8 +60,9 @@ def main(checksum):
         if error:
             require(proc.returncode != 0 and error in text and "panicked" not in text, error)
         elif method:
-            require(proc.returncode == 0 and "1 passed; 0 failed" in text
-                    and f"test {method} ... ok" in text, "one named method")
+            require(proc.returncode == 0 and "running 1 test\n" in text
+                    and f"test {method} ... " in text
+                    and "test result: ok. 1 passed; 0 failed;" in text, "one named method")
         else:
             ranks = re.findall(rf"SOURCE rank=(\d+) size={n} pid=(\d+)", text)
             require(proc.returncode == 0 and "STOPPED" not in text
