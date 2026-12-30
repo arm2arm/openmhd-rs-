@@ -389,3 +389,54 @@ fn evolve(observer: Option<&str>, refinement: Option<u32>, audit: Option<fn(&Obs
         capture.report();
     }
 }
+
+#[test]
+#[ignore = "one ordinary outer interval of the quiet regression tile"]
+fn interval() {
+    let mode = std::env::var("PROBE").unwrap();
+    let (model, feed) = match mode.as_str() {
+        "native" => ("original", false),
+        "area" => ("live-area", false),
+        "margin" => ("live-margin", false),
+        "area-split" => ("live-area", true),
+        "margin-split" => ("live-margin", true),
+        _ => panic!("unregistered interval"),
+    };
+    let seed = 104729;
+    let jump = behind(1., 0.6, 0.);
+    let [r, p, speed] = jump;
+    println!("START original quiet {N} {seed} {r:.16e} {p:.16e} {speed:.16e}");
+    let mut s = start(seed, true, "original");
+    hashes(&s, "INPUT");
+    assert_eq!((s.settings.courant, s.settings.gas_steps), (0.3, 4));
+    assert_eq!(s.gas.floor, [0.; 2]);
+    assert_eq!(s.gas.faint, 0.);
+    let initial = s.gas.total();
+    let capture = Observer::begin(model, jump);
+    capture.interval(feed);
+    s.step(0.6).unwrap();
+    assert_eq!(s.steps, 1);
+    hashes(&s, "SWITCH");
+    let end = s.gas.total();
+    let mass = end.mass / initial.mass - 1.;
+    let impulse = norm(sub(end.momentum, initial.momentum)) / initial.mass;
+    let energy = (end.energy + end.tracers[OWED]) / initial.energy - 1.;
+    let (mut rho, mut pressure) = (f64::INFINITY, f64::INFINITY);
+    for i in 0..s.gas.len() {
+        let q = s.gas.primitive(i);
+        assert!(
+            q.density > 0. && q.pressure > 0. && q.density.is_finite() && q.pressure.is_finite()
+        );
+        assert!(q.tracers.iter().all(|x| *x == 0.));
+        rho = rho.min(q.density);
+        pressure = pressure.min(q.pressure);
+    }
+    println!(
+        "END {mode} {mass:.16e} {impulse:.16e} {energy:.16e} {rho:.16e} {pressure:.16e} {:.16e} {}",
+        s.gas.added, s.ledger.repeated
+    );
+    assert!(mass.abs() <= 1e-10 && impulse <= 1e-10 && energy.abs() <= 1e-10);
+    assert_eq!(s.ledger.repeated, 0);
+    assert_eq!(s.gas.added, 0.);
+    capture.report_interval();
+}

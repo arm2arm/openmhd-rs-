@@ -21,7 +21,7 @@ pub(crate) struct Endpoints<'a> {
     pub trial: usize,
 }
 
-type Fluxes = Vec<(Row, f64)>;
+pub(super) type Fluxes = Vec<(Row, f64)>;
 
 pub(crate) fn tracked(gas: &Gas, stage: Endpoints<'_>, mut rows: [Fluxes; 2]) -> [Fluxes; 2] {
     ACTIVE.with_borrow_mut(|slot| {
@@ -37,6 +37,7 @@ pub(crate) fn tracked(gas: &Gas, stage: Endpoints<'_>, mut rows: [Fluxes; 2]) ->
         let tracker = trial
             .tracker
             .get_or_insert_with(|| Tracker::detect(gas, stage.states[0]));
+        let mut opening = trial.feed.then(|| vec![None; gas.mesh.faces.len()]);
         for (j, fluxes) in rows.iter_mut().enumerate() {
             let (mesh, sites, dt) = if j == 0 {
                 (&gas.mesh, &gas.sites[..], 0.)
@@ -114,6 +115,11 @@ pub(crate) fn tracked(gas: &Gas, stage: Endpoints<'_>, mut rows: [Fluxes; 2]) ->
                 // One row, scattered by the ordinary gas step. Preserve
                 // the native sweep rate and all subsequent volume work.
                 fluxes[k].0 = given;
+                if j == 0
+                    && let Some(cache) = &mut opening
+                {
+                    cache[k] = Some((plane, ring));
+                }
                 count += 1;
             });
             assert!(worst <= 1e-10);
@@ -123,6 +129,9 @@ pub(crate) fn tracked(gas: &Gas, stage: Endpoints<'_>, mut rows: [Fluxes; 2]) ->
                 trial.count,
                 mesh.faces.len()
             );
+        }
+        if let Some(cache) = opening {
+            super::motion::feedback::apply(gas, &stage, &cache, &mut rows, trial.count);
         }
         tracker.elapsed += stage.dt;
     });

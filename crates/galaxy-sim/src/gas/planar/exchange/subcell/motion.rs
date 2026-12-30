@@ -1,4 +1,5 @@
 //! Moving-face quadrature contrast on a prescribed tracked trajectory.
+pub(super) mod feedback;
 mod polygon;
 use super::Plane;
 use crate::{
@@ -43,6 +44,38 @@ fn schedule(a: [f64; 3], b: [f64; 3], nodes: &mut Vec<f64>) -> bool {
         }
     }
     a[0].min(b[0]) <= 0. && a[2].max(b[2]) >= 0.
+}
+
+fn crossings(
+    plane: Plane,
+    left_speed: Vec3,
+    dt: f64,
+    face: Face,
+    after: Face,
+    before_ring: &[Vec3],
+    after_ring: &[Vec3],
+) -> Option<Vec<f64>> {
+    let v = sub(left_speed, plane.states[1].velocity);
+    let end = Plane {
+        offset: plane.offset + dt * dot(v, plane.axis),
+        spread: plane.spread + dt * plane.speed,
+        ..plane
+    };
+    let mut nodes = vec![0., 1.];
+    let mut selected = false;
+    for sign in [-1., 1.] {
+        selected |= schedule(
+            signed(plane, face, before_ring, sign),
+            signed(end, after, after_ring, sign),
+            &mut nodes,
+        );
+    }
+    if !selected {
+        return None;
+    }
+    nodes.sort_unstable_by(f64::total_cmp);
+    nodes.dedup();
+    Some(nodes)
 }
 
 fn frame(f: Face, p: Patch, speeds: &[Vec3]) -> Vec3 {
@@ -115,6 +148,29 @@ impl Path<'_> {
             }
         }
         row
+    }
+
+    fn means(&self, after: Face, nodes: &[f64], worst: &mut f64, absent: &mut usize) -> [Row; 3] {
+        for (x, f) in [(0., self.face), (1., after)] {
+            let found = self
+                .cloud
+                .face(self.face, self.delta, x)
+                .expect("paired face must exist")
+                .0;
+            *worst = worst.max(mismatch(f, found));
+        }
+        let mut sample = |x| self.gas(x, worst, absent);
+        let mut trap = [0.; 7];
+        for x in [0., 1.] {
+            accumulate(&mut trap, sample(x), 0.5);
+        }
+        let whole = gauss(&[0., 1.], &mut sample);
+        let split = if nodes.len() == 2 {
+            whole
+        } else {
+            gauss(nodes, sample)
+        };
+        [trap, whole, split]
     }
 
     // Only the work scores use the known planar pressure and trajectory.
@@ -202,26 +258,17 @@ pub(in crate::gas::planar) fn corrections(
             p
         };
         supported += 1;
-        let v = sub(speeds[l], plane.states[1].velocity);
-        let end = Plane {
-            offset: plane.offset + dt * dot(v, plane.axis),
-            spread: plane.spread + dt * plane.speed,
-            ..plane
-        };
-        let mut nodes = vec![0., 1.];
-        let mut selected = false;
-        for sign in [-1., 1.] {
-            selected |= schedule(
-                signed(plane, face, &sections[0].rings[k], sign),
-                signed(end, after, &sections[1].rings[j], sign),
-                &mut nodes,
-            );
-        }
-        if !selected {
+        let Some(nodes) = crossings(
+            plane,
+            speeds[l],
+            dt,
+            face,
+            after,
+            &sections[0].rings[k],
+            &sections[1].rings[j],
+        ) else {
             continue;
-        }
-        nodes.sort_unstable_by(f64::total_cmp);
-        nodes.dedup();
+        };
         active += 1;
         roots += nodes.len() - 2;
         let cloud =
@@ -235,24 +282,7 @@ pub(in crate::gas::planar) fn corrections(
             dt,
             gamma: gas.gamma,
         };
-        for (x, f) in [(0., face), (1., after)] {
-            let found = cloud
-                .face(face, path.delta, x)
-                .expect("paired face must exist")
-                .0;
-            worst = worst.max(mismatch(f, found));
-        }
-        let mut sample = |x| path.gas(x, &mut worst, &mut absent);
-        let mut trap = [0.; 7];
-        for x in [0., 1.] {
-            accumulate(&mut trap, sample(x), 0.5);
-        }
-        let whole = gauss(&[0., 1.], &mut sample);
-        let split = if nodes.len() == 2 {
-            whole
-        } else {
-            gauss(&nodes, sample)
-        };
+        let [trap, whole, split] = path.means(after, &nodes, &mut worst, &mut absent);
         let mut measured = [trap[6]; 3];
         for (m, row) in [whole, split].into_iter().enumerate() {
             measured[m + 1] += row[5] - trap[5];
