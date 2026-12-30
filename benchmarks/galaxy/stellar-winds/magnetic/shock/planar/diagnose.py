@@ -5,7 +5,7 @@ from math import sqrt
 from pathlib import Path
 from statistics import mean
 
-from snapshots import (BANDS,CASES,COLUMNS,EVENTS,MODES,SEEDS,STAGES,V,
+from snapshots import (BANDS,CASES,COLUMNS,EVENTS,MODES,SEEDS,STAGES,
                        check,require,verify)
 
 PAIRS=(("original","average"),("original","mirror"),("mirror","impulse"))
@@ -22,9 +22,9 @@ def groups(row,band,event):
     for k in ("pressure","density"):
         result[k+"_mae"]=mean(abs(p[k]) for p in values)
     for j,k in enumerate(COLUMNS):
-        result[k]=mean(p["error"][j]*(c["sign"] if k=="px" else 1)/V
+        result[k]=mean(p["error"][j]*(c["sign"] if k=="px" else 1)
                        for p,c in zip(values,members))
-        result[k+"_mae"]=mean(abs(p["error"][j])/V for p in values)
+        result[k+"_mae"]=mean(abs(p["error"][j]) for p in values)
     return result
 
 
@@ -37,9 +37,9 @@ def budget(row,band,event):
             start=c["points"]["ZERO"]
             q=c["points"][event]
             if stage=="initial":
-                term=[v/V for v in start["error"]]
+                term=list(start["error"])
             elif stage=="final":
-                term=[v/V for v in q["error"]]
+                term=list(q["error"])
             else:
                 term=list(q["terms"][stage])
             term[1]*=c["sign"]
