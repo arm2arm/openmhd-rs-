@@ -147,11 +147,11 @@ fn drift(x: f64, y: f64) -> f64 {
     (-x / 2.).exp() * (-((x - y) / 2.).exp_m1()) / 50.
 }
 
-fn oracle(p: &mut [Dark], bins: &[usize]) {
+fn oracle(p: &mut [Dark], bins: &[usize], end: f64) {
     let n = 1 << bins.iter().max().unwrap();
     let mut grid = vec![0.; n + 1];
     grid[0] = A.ln();
-    grid[n] = END.ln();
+    grid[n] = end.ln();
     let mut stride = n;
     while stride > 1 {
         for i in (0..n).step_by(stride) {
@@ -251,7 +251,7 @@ fn periodic_dark_stellar_sink_pairs_follow_faster_partner() {
         }
     }
     let before = expected.clone();
-    oracle(&mut expected, &bins);
+    oracle(&mut expected, &bins, END);
     let layout = LocalLayout(NonZeroUsize::MIN);
     let report = run.particle_drift(&layout, END, eta, 8).unwrap();
     let hist = |b: &[usize]| {
@@ -285,4 +285,67 @@ fn periodic_dark_stellar_sink_pairs_follow_faster_partner() {
         du / scale
     );
     assert!(dx / L < 1e-11 && du / scale < 1e-11 && residue < 1e-11);
+}
+
+// The MPI source intervals are so short that the position difference is
+// only a few ulps. Separate the short-pair drift here over a longer arc.
+const ARC: f64 = 0.25025;
+
+fn sample(points: &[Dark]) {
+    for (i, p) in points.iter().enumerate() {
+        println!("ORBIT {i} {:?} {:?}", p.position, p.velocity);
+    }
+}
+
+fn production(eta: f64, intervals: u32) {
+    let mut run = setup();
+    let report = run
+        .particle_drift(&LocalLayout(NonZeroUsize::MIN), ARC, eta, 8)
+        .unwrap();
+    println!(
+        "GRAVITY {eta:e} {intervals} {:?}",
+        report.gravity.particles_per_bin
+    );
+    assert_eq!(report.gravity.finest_intervals, intervals);
+    assert_eq!(report.gravity.particles_per_bin.iter().sum::<usize>(), 6);
+    sample(&rows(&run));
+}
+
+fn reference(level: usize) {
+    let run = setup();
+    let mut p = rows(&run);
+    let first = kick(A.ln(), (A.ln() + ARC.ln()) / 2.);
+    for (q, g) in p.iter_mut().zip(&run.pull()[64..]) {
+        for (u, a) in q.velocity.iter_mut().zip(g) {
+            *u += first * a;
+        }
+    }
+    oracle(&mut p, &[level; 6], ARC);
+    println!("REFERENCE {}", 1 << level);
+    sample(&p);
+}
+
+#[test]
+fn arc_shared() {
+    production(1., 1);
+}
+#[test]
+fn arc_8() {
+    production(0.00032, 8);
+}
+#[test]
+fn arc_16() {
+    production(0.00008, 16);
+}
+#[test]
+fn arc_32() {
+    production(0.00002, 32);
+}
+#[test]
+fn direct_512() {
+    reference(9);
+}
+#[test]
+fn direct_1024() {
+    reference(10);
 }
