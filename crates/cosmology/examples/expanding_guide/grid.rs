@@ -14,6 +14,10 @@ pub(super) enum Grid {
     PlanesProduct,
     FixedProductE32,
     PlanesProductE32,
+    FixedVolume,
+    PlanesVolume,
+    FixedVolumeE32,
+    PlanesVolumeE32,
 }
 
 impl Grid {
@@ -27,6 +31,10 @@ impl Grid {
             Some((flag, rest)) if flag == "--planes-product" => (Self::PlanesProduct, rest),
             Some((flag, rest)) if flag == "--fixed-product-e32" => (Self::FixedProductE32, rest),
             Some((flag, rest)) if flag == "--planes-product-e32" => (Self::PlanesProductE32, rest),
+            Some((flag, rest)) if flag == "--fixed-volume" => (Self::FixedVolume, rest),
+            Some((flag, rest)) if flag == "--planes-volume" => (Self::PlanesVolume, rest),
+            Some((flag, rest)) if flag == "--fixed-volume-e32" => (Self::FixedVolumeE32, rest),
+            Some((flag, rest)) if flag == "--planes-volume-e32" => (Self::PlanesVolumeE32, rest),
             _ => (Self::Original, args),
         };
         Ok((grid, Case::parse(rest)?))
@@ -42,13 +50,20 @@ impl Grid {
             Self::FixedProduct
             | Self::PlanesProduct
             | Self::FixedProductE32
-            | Self::PlanesProductE32 => FaceReconstruction3::ProductHlld,
+            | Self::PlanesProductE32
+            | Self::FixedVolume
+            | Self::PlanesVolume
+            | Self::FixedVolumeE32
+            | Self::PlanesVolumeE32 => FaceReconstruction3::ProductHlld,
         }
     }
 
     pub fn softening(self) -> f64 {
         match self {
-            Self::FixedProductE32 | Self::PlanesProductE32 => EPS / 2.,
+            Self::FixedProductE32
+            | Self::PlanesProductE32
+            | Self::FixedVolumeE32
+            | Self::PlanesVolumeE32 => EPS / 2.,
             _ => EPS,
         }
     }
@@ -56,7 +71,19 @@ impl Grid {
     pub fn moving(self) -> bool {
         matches!(
             self,
-            Self::Planes | Self::PlanesCompact | Self::PlanesProduct | Self::PlanesProductE32
+            Self::Planes
+                | Self::PlanesCompact
+                | Self::PlanesProduct
+                | Self::PlanesProductE32
+                | Self::PlanesVolume
+                | Self::PlanesVolumeE32
+        )
+    }
+
+    pub fn volume(self) -> bool {
+        matches!(
+            self,
+            Self::FixedVolume | Self::PlanesVolume | Self::FixedVolumeE32 | Self::PlanesVolumeE32
         )
     }
 
@@ -72,6 +99,10 @@ impl Grid {
             Self::PlanesProduct => "EXPANDING_PLANES_PRODUCT_V1",
             Self::FixedProductE32 => "EXPANDING_FIXED_PRODUCT_E32_V1",
             Self::PlanesProductE32 => "EXPANDING_PLANES_PRODUCT_E32_V1",
+            Self::FixedVolume => "EXPANDING_FIXED_VOLUME_V1",
+            Self::PlanesVolume => "EXPANDING_PLANES_VOLUME_V1",
+            Self::FixedVolumeE32 => "EXPANDING_FIXED_VOLUME_E32_V1",
+            Self::PlanesVolumeE32 => "EXPANDING_PLANES_VOLUME_E32_V1",
         }
     }
 
@@ -86,6 +117,10 @@ impl Grid {
             Self::PlanesProduct => "c2-expanding-planes-product-v1",
             Self::FixedProductE32 => "c2-expanding-fixed-product-e32-v1",
             Self::PlanesProductE32 => "c2-expanding-planes-product-e32-v1",
+            Self::FixedVolume => "c2-expanding-fixed-volume-v1",
+            Self::PlanesVolume => "c2-expanding-planes-volume-v1",
+            Self::FixedVolumeE32 => "c2-expanding-fixed-volume-e32-v1",
+            Self::PlanesVolumeE32 => "c2-expanding-planes-volume-e32-v1",
         }
     }
 

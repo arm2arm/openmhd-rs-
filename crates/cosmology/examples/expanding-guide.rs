@@ -26,6 +26,8 @@ mod restart;
 #[cfg(test)]
 #[path = "expanding_guide/tests.rs"]
 mod tests;
+#[path = "expanding_guide/volume.rs"]
+mod volume;
 
 const AMPLITUDE: f64 = 1e-3;
 const EPS: f64 = 1. / 16.;
@@ -177,6 +179,7 @@ struct Field {
     mesh_pair: f64,
     mesh_self: f64,
     tree: f64,
+    volume: Option<volume::Diagnostics>,
 }
 
 #[derive(Default)]
@@ -290,10 +293,17 @@ impl State {
     }
 
     fn field(&self, mesh: &ParticleMesh) -> Result<Field> {
+        if self.grid.volume() {
+            return volume::field(self, mesh);
+        }
         let points = self.catalogue()?;
-        let mut acceleration = mesh.tree_long(&points, 1.)?;
-        let short = mesh.tree_short(&points, 1.)?;
-        let energy = mesh.mesh_energy(&points, 1.)?;
+        Self::point_field(&points, mesh)
+    }
+
+    fn point_field(points: &[Point], mesh: &ParticleMesh) -> Result<Field> {
+        let mut acceleration = mesh.tree_long(points, 1.)?;
+        let short = mesh.tree_short(points, 1.)?;
+        let energy = mesh.mesh_energy(points, 1.)?;
         if short.accepted_groups != 0
             || [
                 acceleration.len(),
@@ -319,6 +329,7 @@ impl State {
             mesh_pair: energy.pairs(),
             mesh_self: energy.diagonal,
             tree: short.energy,
+            volume: None,
         })
     }
 
