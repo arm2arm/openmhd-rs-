@@ -30,6 +30,8 @@
 //! `FOLDER/history.tsv` gets a row and `FOLDER/a-N.NNNN.bin` the state at each
 //! of the epochs. Units: Mpc/h, 10^10 solar masses/h and km/s.
 
+#[path = "galaxy/catalogue.rs"]
+pub(crate) mod catalogue;
 #[path = "galaxy/options.rs"]
 mod options;
 
@@ -71,8 +73,8 @@ const EPOCHS: [f64; 12] = [20.0, 10.0, 7.0, 5.0, 4.0, 3.0, 2.0, 1.5, 1.0, 0.5, 0
 type Result<T> = std::result::Result<T, Box<dyn Error>>;
 
 /// Mass, position and velocity a v of the joined particles.
-fn read(path: &Path, group: usize) -> Result<Vec<Dark>> {
-    let mut all = vec![None; SIDE.pow(3)];
+pub(crate) fn read(path: &Path, group: usize, input_side: usize) -> Result<Vec<Dark>> {
+    let mut all = vec![None; input_side.pow(3)];
     for line in BufReader::with_capacity(1 << 20, File::open(path)?)
         .lines()
         .skip(1)
@@ -93,17 +95,17 @@ fn read(path: &Path, group: usize) -> Result<Vec<Dark>> {
             velocity: scale(FIRST, [u, v, w]),
         });
     }
-    let side = SIDE / group;
-    if side * group != SIDE {
+    let side = input_side / group;
+    if side * group != input_side {
         return Err("GROUP must divide 128".into());
     }
     // The last axis runs fastest.
-    let index = |k: Vec3Index| (k[0] * SIDE + k[1]) * SIDE + k[2];
+    let index = |k: Vec3Index| (k[0] * input_side + k[1]) * input_side + k[2];
     let near = |x: Vec3| x.map(|d| d - WIDTH * (d / WIDTH).round());
     let mut joined = Vec::with_capacity(side.pow(3));
     for i in 0..side.pow(3) {
         let corner = [i / (side * side), i / side % side, i % side].map(|k| k * group);
-        let lattice = corner.map(|k| k as f64 * WIDTH / SIDE as f64);
+        let lattice = corner.map(|k| k as f64 * WIDTH / input_side as f64);
         let (mut mass, mut place, mut velocity) = (0.0, [0.0; 3], [0.0; 3]);
         for j in 0..group.pow(3) {
             let step = [j / (group * group), j / group % group, j % group];
@@ -171,9 +173,8 @@ pub(crate) fn keep_motion(folder: &Path, kind: &str, resumed: bool) -> Result<()
     })
 }
 
-// The initial CSV loader sorts the fixed input catalogue once per rank.
-// Only local cells are tessellated. Restarts need neither the CSV nor
-// a full catalogue. The uniform volume is just the initial search guess.
+// Restarts need neither the CSV nor a full catalogue. The uniform
+// volume is just the initial search guess for the distributed mesh.
 fn gas_range(count: usize, divided: bool) -> Range<usize> {
     if divided {
         let p = peers::current().expect("divided start needs peers");
@@ -197,7 +198,13 @@ fn initial_mesh(count: usize, sites: Vec<Vec3>) -> Result<Gas> {
 }
 
 fn start(kind: &str, path: &Path, group: usize, divided: bool) -> Result<(Gas, Vec<Dark>)> {
-    let mut dark = collectively(read(path, group))?;
+    let (gas_rows, mut dark) =
+        if let Some(team) = peers::current().filter(|p| divided && p.size() > 1) {
+            let parts = catalogue::read(path, SIDE, group, &*team)?;
+            (Some(parts.gas), parts.dark)
+        } else {
+            (None, collectively(read(path, group, SIDE))?)
+        };
     let nothing = |_| Primitive {
         density: 1.0,
         velocity: [0.0; 3],
@@ -212,19 +219,19 @@ fn start(kind: &str, path: &Path, group: usize, divided: bool) -> Result<(Gas, V
     }
     let part = BARYONS / MATTER;
     let spacing = WIDTH * group as f64 / SIDE as f64;
-    let gas_ids = gas_range(dark.len(), divided);
-    let sites = dark[gas_ids.clone()]
+    let parents = gas_rows.as_deref().unwrap_or(&dark);
+    let sites = parents
         .iter()
         .map(|p| BOX.wrap(add(p.position, [-0.5 * (1.0 - part) * spacing; 3])))
         .collect();
     let mut gas = if divided {
-        initial_mesh(dark.len(), sites)?
+        initial_mesh((SIDE / group).pow(3), sites)?
     } else {
         Gas::new(BOX, GAMMA, motion(kind), sites, nothing)?
     };
     let mean = MATTER_DENSITY * part;
     let heat = 1.5 * BOLTZMANN * KELVIN / NEUTRAL * FIRST * FIRST;
-    for (i, p) in gas.own().zip(&dark[gas_ids]) {
+    for (i, p) in gas.own().zip(parents) {
         let cell = &mut gas.cells[i];
         let shape = &gas.mesh.shapes[i];
         let mass = part * p.mass;
@@ -240,7 +247,6 @@ fn start(kind: &str, path: &Path, group: usize, divided: bool) -> Result<(Gas, V
     }
     if divided {
         gas.refresh();
-        dark = dark[own_particles(dark.len())].to_vec();
     }
     for p in &mut dark {
         p.mass -= part * p.mass;
