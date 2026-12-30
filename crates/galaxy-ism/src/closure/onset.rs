@@ -58,7 +58,9 @@ impl Inventory {
     /// Refuse missing coverage, multiplicity, marginal roots and poor solves.
     pub fn single(&self) -> Option<Crossing> {
         match self.roots.as_slice() {
-            [root] if self.gaps == 0 && root.residual.abs() <= 1.0e-12 && root.direction != 0 => Some(*root),
+            [root] if self.gaps == 0 && root.residual.abs() <= 1.0e-12 && root.direction != 0 => {
+                Some(*root)
+            }
             _ => None,
         }
     }
@@ -91,9 +93,13 @@ fn scan(
         let (low, root) = if y == 0.0 {
             (x, x)
         } else if let Some((old, sign)) = left
-            && sign != 0.0 && sign.is_sign_positive() != y.is_sign_positive()
+            && sign != 0.0
+            && sign.is_sign_positive() != y.is_sign_positive()
         {
-            (old, bracketed(required, old, x, 0.0)?.ok_or(IsmError::NotConverged("onset"))?)
+            (
+                old,
+                bracketed(required, old, x, 0.0)?.ok_or(IsmError::NotConverged("onset"))?,
+            )
         } else {
             continue;
         };
@@ -129,7 +135,9 @@ fn imbalance(
 ) -> Result<f64, IsmError> {
     let exchange = gas.exchange(hot * density, hot_energy)?;
     let source = gain * (1.0 - hot) * density;
-    let scale = (exchange.cooling + exchange.heating).max(source.abs()).max(1.0e-81);
+    let scale = (exchange.cooling + exchange.heating)
+        .max(source.abs())
+        .max(1.0e-81);
     Ok((exchange.net() - source) / scale)
 }
 

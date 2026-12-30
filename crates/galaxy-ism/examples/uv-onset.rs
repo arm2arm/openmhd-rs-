@@ -23,7 +23,12 @@ fn emit(name: &str, k: i32, scan: &Inventory) {
     }
 }
 
-fn probe(gas: &Primordial, closure: Closure, factor: f64, relative: f64) -> Result<Regime, IsmError> {
+fn probe(
+    gas: &Primordial,
+    closure: Closure,
+    factor: f64,
+    relative: f64,
+) -> Result<Regime, IsmError> {
     let density = closure.threshold() * factor;
     let equilibrium = closure.equilibrium(density, gas)?;
     let cell = Cell {
@@ -33,7 +38,11 @@ fn probe(gas: &Primordial, closure: Closure, factor: f64, relative: f64) -> Resu
         metals: 0.0,
         thermal: density * relative * equilibrium.energy,
     };
-    Interstellar { closure, cooling: gas }.regime(&cell)
+    Interstellar {
+        closure,
+        cooling: gas,
+    }
+    .regime(&cell)
 }
 
 fn report(
@@ -60,7 +69,10 @@ fn report(
         let energy = gas.energy(onset, t)?;
         let e = gas.evaluate(onset, t)?.exchange();
         let residual = e.net() / (e.cooling + e.heating).max(1.0e-81);
-        println!("thermal {name} {t:.17e} {energy:.17e} {residual:.17e} {}", root.stable);
+        println!(
+            "thermal {name} {t:.17e} {energy:.17e} {residual:.17e} {}",
+            root.stable
+        );
     }
     let cap = density_from_hydrogen(1.0e4);
     for k in 0..=if ladder { 256 } else { 0 } {
@@ -73,7 +85,8 @@ fn report(
         let effective = eq.pressure / ((GAMMA - 1.0) * rho);
         println!(
             "eos {name} {k} {:.17e} {h:.17e} {hot_t:.17e} {effective:.17e} {:.17e}",
-            hydrogen_per_cm3(rho), eq.pressure
+            hydrogen_per_cm3(rho),
+            eq.pressure
         );
         if rho >= cap {
             break;
@@ -94,7 +107,10 @@ fn main() -> Result<(), Box<dyn Error>> {
         return Err("unexpected argument".into());
     }
     let gas = Primordial::new(field.rates_at(a)?, a.recip() - 1.0)?.with_cold_gas();
-    let p = Parameters { threshold_gas: ThresholdGas::Ionized, ..Parameters::default() };
+    let p = Parameters {
+        threshold_gas: ThresholdGas::Ionized,
+        ..Parameters::default()
+    };
     let dark = Primordial::new(PhotoRates::ZERO, 0.0)?.with_cold_gas();
     report(&gas, p, "fixed", p.threshold(&dark)?, false)?;
     report(&gas, p, "published", p.published_threshold(&gas)?, false)?;
