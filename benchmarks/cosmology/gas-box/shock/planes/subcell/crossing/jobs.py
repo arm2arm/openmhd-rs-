@@ -73,7 +73,19 @@ def stage(destination, phase, command, image, archives, records, binary):
             raise ValueError("observer executable mismatch")
         if phase == "methods" and command[2] not in build["tests"]:
             raise ValueError("unknown method")
-        upload(binary/"unit.gz")
+        if phase == "methods":
+            upload(binary/"unit.gz")
+        else:
+            # Limit transfer size without altering the remotely archived executable.
+            with (binary/"unit.gz").open("rb") as source:
+                index = 0
+                while data := source.read(2_000_000):
+                    name = f"observer.part{index:03d}"
+                    files.append(name)
+                    (destination/name).write_bytes(data)
+                    index += 1
+            steps += ["cat observer.part* > unit.gz",
+                      f"echo '{program['gzip']}  unit.gz' | sha256sum -c -"]
         steps += ["gzip -dc unit.gz > unit", "chmod +x unit",
                   f"""echo '{program["raw"]}  unit' | sha256sum -c -"""]
     if phase == "cases":
