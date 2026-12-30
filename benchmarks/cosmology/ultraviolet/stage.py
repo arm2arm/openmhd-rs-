@@ -1,0 +1,100 @@
+"""Stage one self-contained REANA workspace per case. No local builds or runs."""
+import argparse
+from hashlib import sha256
+import json
+from pathlib import Path
+import shutil
+
+HERE = Path(__file__).resolve().parent
+PART = 2_500_000
+NEGATIVE = ("rank", "missing", "changed", "receipt")
+VOLUMES = ("transfer", "zero", "public", "fine", "prefix", "resume")
+PARENT = "ad00da80139ff88a8ec16dd4b2630e0c45b5b96e21e17953e176166f99f173f8"
+
+
+def stage(root, case, parent=None, method=None):
+    mpi = method is None
+    large = case in VOLUMES
+    base = root/("mpi" if mpi else "root")
+    inputs = json.loads((base/"build-input.json").read_bytes())
+    build = json.loads((base/"out/build.json").read_bytes())
+    assert build["plan"] == sha256((base/"build-input.json").read_bytes()).hexdigest()
+    assert build["status"] == "finished" and not any(c["status"] for c in build["commands"])
+    assert mpi or method in build["tests"]
+    binary = "solver" if mpi else "tests"
+    ranks = (16 if case == "resume" else 8) if large else (2 if mpi else 1)
+    memory = "24Gi" if large else "4Gi"
+    folder = root/case
+    folder.mkdir()
+    plan = dict(case=case, test=method, ranks=ranks, memory=memory, inputs={},
+                revision=build["revision"], build=build["plan"], binary=build[binary])
+    files = []
+
+    def put(path):
+        dest = folder/path.name
+        shutil.copyfile(path, dest)
+        plan["inputs"][path.name] = sha256(dest.read_bytes()).hexdigest()
+        files.append(path.name)
+
+    def split(path, name, digest):
+        parts = []
+        with path.open("rb") as stream:
+            while data := stream.read(PART):
+                piece = f"{name}.part{len(parts):03d}"
+                (folder/piece).write_bytes(data)
+                files.append(piece)
+                parts.append(piece)
+        plan[name] = dict(parts=parts, sha256=digest)
+
+    put(HERE/"case.py")
+    split(base/"out"/(binary+".gz"), "program.gz", build[binary]["gz"])
+    if mpi:
+        put(base/"mpi_runtime.py")
+        plan["wheels"] = build["wheels"]
+    if large:
+        put(HERE/"volume.py")
+        put(HERE.parents[2]/"scripts/cosmic_formation.py")
+        split(parent, "parent.bin", PARENT)
+        if case == "resume":
+            previous = root/"prefix/out"
+            receipt = json.loads((previous/"result.json").read_bytes())
+            assert receipt["passed"] and receipt["plan"]["build"] == plan["build"]
+            split(previous/"state.zip", "state.zip", receipt["state_zip"])
+    sha = sha256()
+    data = (json.dumps(plan, sort_keys=True, indent=2)+"\n").encode()
+    sha.update(data)
+    checksum = sha.hexdigest()
+    (folder/"plan.json").write_bytes(data)
+    step = dict(name="uv-"+case, environment=inputs["image"], compute_backend="kubernetes",
+                kubernetes_cpu_request=str(ranks), kubernetes_cpu_limit=str(ranks),
+                kubernetes_memory_limit=memory,
+                commands=["timeout 3600 python3 -Bu case.py "+checksum])
+    outputs = ["result.json", "progress"]
+    if case == "prefix":
+        outputs.append("state.zip")
+    spec = dict(version="0.9.0", inputs=dict(files=files+["plan.json"]),
+                workflow=dict(type="serial", specification=dict(steps=[step])),
+                outputs=dict(files=outputs))
+    (folder/"reana.yaml").write_text(json.dumps(spec, indent=2)+"\n")
+    (folder/"intent").write_text(f"om26-uv-{checksum[:10]}-{case}\n")
+    print(folder)
+
+
+if __name__ == "__main__":
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("build_folder", type=Path)
+    cli.add_argument("group", choices=["units", "negative", "transfer", "evolve", "resume"])
+    cli.add_argument("--parent", type=Path)
+    args = cli.parse_args()
+    base = args.build_folder
+    if args.group == "units":
+        for i, method in enumerate(json.loads((base/"root/out/build.json").read_bytes())["tests"]):
+            stage(base, "unit"+str(i), method=method)
+    elif args.group == "negative":
+        for name in NEGATIVE:
+            stage(base, name)
+    else:
+        if not args.parent:
+            cli.error("volume cases require --parent")
+        for name in (("zero", "public", "fine", "prefix") if args.group == "evolve" else (args.group,)):
+            stage(base, name, args.parent)
