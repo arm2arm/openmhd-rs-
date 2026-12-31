@@ -218,6 +218,10 @@ fn local_density_bound_ignores_distant_extremes() {
     let k2 = 2. * 16_f64.powi(2);
     // Local ratio is 100 (dense patch or thin patch against unit gas), not
     // the global high/low ratio 10000.
-    assert!((limit.rate - k2 * 0.002 * 100.).abs() < 1e-9, "{}", limit.rate);
+    assert!(
+        (limit.rate - k2 * 0.002 * 100.).abs() < 1e-9,
+        "{}",
+        limit.rate
+    );
     assert!(limit.rate < k2 * 0.002 * 1000.);
 }
