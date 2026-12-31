@@ -19,9 +19,12 @@ cells that share it. The revised bound takes the maximum adjacent ratio,
     viscous = 2 ν R.
 
 It equals the old bound for a uniform sheet and whenever the extreme
-densities are neighbours, so the six frozen [sheet-transport controls](../sheet-transport/PROTOCOL.md)
-retain their states and assertions; the old formula remains an upper bound
-because `R ≤ max(Σ)/min(Σ)`. The other terms, including thermal conductance
+densities are neighbours. The six frozen [sheet-transport controls](../sheet-transport/PROTOCOL.md)
+have uniform or two-column densities and retain their states; one diagnostic
+assertion that required exact equality to the global formula is relaxed to
+`new ≤ old + thermal`, since the local ratio is slightly smaller when the
+extreme cells are not exactly one face pair. The old formula remains an
+upper bound because `R ≤ max(Σ)/min(Σ)`. The other terms, including thermal conductance
 against the global minimum density, are unchanged. With `split-heat` the
 conductivity is zero in the gas stage, so the long-run bound is the
 viscous and resistive part above.

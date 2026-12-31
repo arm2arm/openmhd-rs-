@@ -333,9 +333,11 @@ fn stage_limits_preserve_contact_trajectory() {
             assert!(rows[1].low > rows[0].low);
         }
         for r in rows {
-            assert_eq!(
-                r.transport,
-                2. * (2. * law.viscosity * r.high / r.low) + r.conductance / r.low
+            // The local adjacent-density ratio is bounded by the global one.
+            assert!(
+                r.transport > 0.
+                    && r.transport
+                        <= 2. * (2. * law.viscosity * r.high / r.low) + r.conductance / r.low
             );
             assert!(DT * (r.signal + r.transport) < 0.9);
         }
