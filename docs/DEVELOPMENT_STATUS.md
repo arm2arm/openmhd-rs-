@@ -9,6 +9,19 @@ an eight-rank start matched all nine particle schedules. The separate
 [128³ gas shock](../benchmarks/cosmology/gas-box/shock/STACKS.md#result-every-limit-holds)
 closed one C2 item. **Nine roadmap items remain open.**
 
+### Where the parallel work stands
+
+On 31 December at 12:25 UTC GitHub listed 17 open issues and no open
+pull requests. Ten issues cover parallel magnetic work. The roadmap
+has 135 of 144 checked items. Issues and roadmap items have different
+scopes.
+
+| Work | Evidence | What remains |
+|---|---|---|
+| Moving 3D waves in `mhd-vector-pot` [#552](https://github.com/arm2arm/openmhd-rs-/issues/552)–[#560](https://github.com/arm2arm/openmhd-rs-/issues/560) | The opt-in [owner update](../benchmarks/m3/owned-wave/README.md) handles one prescribed synchronized interval. The [geometry certificate](../benchmarks/m3/owned-geometry/README.md), [local sweeps](../benchmarks/m3/owned-sweeps/README.md), [projection](../benchmarks/m2/shared-solve/projection/README.md) and [profiler](../benchmarks/m2/shared-solve/profile/README.md) have separate controls. | Some geometry and operator metadata still scale with the whole mesh. Native output gathers state. The [earlier deforming 64³ wave](../benchmarks/m3/node-scaling/README.md) gained 12% going from four nodes to eight. Matched end-to-end timings and memory measurements on the new path are outstanding. |
+| Carried fields in `galaxy-sim` [#561](https://github.com/arm2arm/openmhd-rs-/issues/561) | The [periodic box](../benchmarks/cosmology/gas-box/magnetic/divided/README.md) checked opposite contributions on all 12,288 faces. [Adaptive short gravity](../benchmarks/cosmology/gas-box/magnetic/divided/blocks/README.md) and [eight galaxy comparisons](../benchmarks/galaxy/carried-mpi/README.md) include changes of rank count. | The galaxy path reunites state outside the magnetic update. The fixed-count experiments leave magnetic step adaptation and distributed remeshing open. Three external magnetic box limits still fail. |
+| Radiation and star formation [#546](https://github.com/arm2arm/openmhd-rs-/issues/546)–[#547](https://github.com/arm2arm/openmhd-rs-/issues/547) | [Eight manufactured feedback tests](../benchmarks/cosmology/cooling-tables/coupled/feedback/README.md) track stellar metal return and source energy. The [weak-field volumes](../benchmarks/cosmology/formation-history/magnetic/README.md) transport metals and use primordial rates. | Validate a physical radiation history, the pressure threshold and enriched rates across the relevant gas phases. Resolve enough haloes for a population comparison. |
+
 The [30 December cosmology and MPI follow-up](../benchmarks/roadmap-20261230/README.md)
 compares synthetic UV histories at matched source times, cold carbon
 cooling, particle identities, shock work and magnetic transport across
