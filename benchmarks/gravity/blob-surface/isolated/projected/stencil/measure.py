@@ -54,7 +54,7 @@ def mismatch_terms(pairs, direct, actual, reference, h):
     return norm(direct), norm(actual)
 
 
-def reconstruct(grid, before, after, prev, work, faces, logged, x, mode):
+def reconstruct(grid, before, after, prev, work, faces, logged, x, mode, frac=0.):
     pairs, h = check.opposite(grid), grid.dt/2
     start, finish = gradient(grid, prev.phi), gradient(grid, work.phi)
     if mode == "live":
@@ -63,7 +63,10 @@ def reconstruct(grid, before, after, prev, work, faces, logged, x, mode):
     else:
         changes = []
         for i, j, k in pairs:
-            correction = reduced(before, i, j) * error(before, start, i, j, k)
+            if mode == "stencil":
+                correction = reduced(before, i, j) * error(before, start, i, j, k)
+            else:
+                correction = frac * check.half_difference(before, i, j, k)
             cap = check.half_difference(before, i, j, k)
             require(min(cap, 0.)-LIMIT < correction < max(cap, 0.)+LIMIT, "opening reversal")
             changes.append((i, j, k, correction))
@@ -107,11 +110,16 @@ def reconstruct(grid, before, after, prev, work, faces, logged, x, mode):
     return opened, end, step
 
 
-def history(left, right, seed, spin, grid, trace, mode):
+def history(left, right, seed, spin, grid, trace, mode, frac=0.):
     guide = seed == "guide"
     initial, info = iso.field.opening(left, spin+"-gravity", grid, guide)
     tag = [mode.upper()+"_SEAM_V1", mode, seed, spin, str(grid.n), "32"]
-    require(numbers(right, tag, 2) == (grid.dt, iso.EPS), "live header")
+    if mode == "joint":
+        dt, eps, logged = numbers(right, tag, 3)
+        require(dt == grid.dt and eps == iso.EPS and logged == frac, "joint header")
+        frac = logged
+    else:
+        require(numbers(right, tag, 2) == (grid.dt, iso.EPS), "live header")
     prev = iso.work_frame(right, 0, grid)
     direct = iso.Direct(grid.n)
     before = initial
@@ -129,7 +137,7 @@ def history(left, right, seed, spin, grid, trace, mode):
         after = surface.frame(left, j, "gravity", grid=grid)
         x, = numbers(right, ["SCALE", str(j)], 1)
         work = iso.work_frame(right, j, grid)
-        opening, closing_cells, step = reconstruct(grid, before, after, prev, work, faces, logged, x, mode)
+        opening, closing_cells, step = reconstruct(grid, before, after, prev, work, faces, logged, x, mode, frac)
         body, row = iso.sources("kinetic", grid, opening, closing_cells, prev, work, faces, scales)
         steps.append(step)
         rows.append(dict(row, **iso.endpoints(after, work, grid, direct, j, guide)))
@@ -157,6 +165,7 @@ def history(left, right, seed, spin, grid, trace, mode):
     m1, speed = iso.sphere(before, grid, False)
     sphere = dict(initial_mass=m0, initial_inward_acceleration=inward, final_mass=m1, final_inward_speed=speed)
     result = dict(energy=iso.accounting(rows[0], rows[1:]), gravity=force, parity=parity, regions=regions,
+                  fraction=frac,
                   sphere=sphere, thermal=thermal, density_ratio=densities, steps=steps,
                   relative_field_rms=math.hypot(*parity["final_rms"])/surface.GUIDE,
                   max_cell_step_residual=max(r["max_cell_step_residual"] for r in rows[1:]),
@@ -168,12 +177,17 @@ def history(left, right, seed, spin, grid, trace, mode):
     return result, failed
 
 
-def run(mode, seed, spin, n):
-    require(mode in ("live", "stencil") and n in ("8", "16") and (mode != "live" or n == "8"),
-            "registered cases")
+def run(mode, seed, spin, n, frac=None):
+    require(mode in ("live", "stencil", "joint") and n in ("8", "16")
+            and (mode != "live" or n == "8"), "registered cases")
     args = ["./solver", "--"+mode+"-seam", seed, spin]
     if mode == "stencil":
         args.append(n)
+    if mode == "joint":
+        require(frac is not None, "joint fraction required")
+        frac = float(frac)
+        require(math.isfinite(frac) and 0. <= frac <= 1., "joint fraction range")
+        args.extend([n, repr(frac)])
     log = Path("solver.txt")
     with log.open("xb") as out, Path("live.log").open("xb") as err:
         code = subprocess.run(args, stdout=out, stderr=err).returncode
@@ -186,7 +200,7 @@ def run(mode, seed, spin, n):
         return dict(result, failed=["no accepted steps"], passed=False)
     with Path("record.faces").open("rb") as a, Path("work.txt").open("rb") as b:
         left, right = iso.Native(a), iso.Native(b)
-        row, failed = history(left, right, seed, spin, grid, accepted, mode)
+        row, failed = history(left, right, seed, spin, grid, accepted, mode, frac or 0.)
     if code == 0:
         lines = surface.link_stdout(log, name, row, prefix="isolated")
         failed.extend(iso.diagnostics(row, lines, grid, "face", seed, spin))

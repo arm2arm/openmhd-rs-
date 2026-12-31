@@ -9,6 +9,8 @@ use mhd_vector_pot::moving3::{
 use moving_mesh::three_d::FaceKey3;
 use std::{collections::BTreeMap, fs::File, num::NonZeroUsize};
 
+#[path = "isolated/joint.rs"]
+pub(super) mod joint;
 #[path = "isolated/live.rs"]
 pub(super) mod live;
 #[path = "isolated/opening.rs"]
@@ -29,6 +31,7 @@ enum Rule {
     Kinetic,
     Face,
     Projected,
+    Joint,
     Live,
     Stencil,
 }
@@ -40,6 +43,7 @@ struct Options<'a> {
     grid: Grid,
     surface: &'a str,
     work: &'a str,
+    fraction: f64,
 }
 
 fn parse(args: &[String]) -> Result<Options<'_>> {
@@ -103,6 +107,7 @@ fn options<'a>(
         grid: Grid { side, steps: 32 },
         surface,
         work,
+        fraction: 0.5,
     })
 }
 
@@ -221,6 +226,7 @@ fn advance(
     old: &ShortForces,
     rule: Rule,
     capture: bool,
+    fraction: f64,
 ) -> Result<Accepted> {
     if capture && rule != Rule::Kinetic {
         return Err("torque requires kinetic kicks".into());
@@ -230,14 +236,15 @@ fn advance(
     if rule == Rule::Stencil {
         let g = stencil::opening_force(gas.cells(), old, budget.grid)?;
         budget.source(gas, &g, None, Some(&mut opening))?;
-    } else if rule == Rule::Live {
+    } else if matches!(rule, Rule::Live | Rule::Joint) {
         let mass = gas
             .cells()
             .iter()
             .map(|x| x.conserved[0])
             .collect::<Vec<_>>();
         let mut g = old.acceleration.clone();
-        let err = opening::adjust(budget.grid.side, &mass, &mut g, 0.5);
+        let scale = if rule == Rule::Joint { fraction } else { 0.5 };
+        let err = opening::adjust(budget.grid.side, &mass, &mut g, scale);
         if !err.is_finite() || dt / 2. * err >= live::LIMIT {
             return Err("unbalanced live opening".into());
         }
@@ -274,7 +281,7 @@ fn advance(
     });
     let mut closing = vec![0.; opening.len()];
     // Keep the true direct field for the next opening kick and the audit.
-    let projected = if rule == Rule::Stencil {
+    let projected = if matches!(rule, Rule::Stencil | Rule::Joint) {
         let target = face.iter().sum::<f64>() - opening.iter().sum::<f64>();
         Some(stencil::closing(gas.cells(), &field, budget.grid, target)?)
     } else if rule == Rule::Live {
@@ -369,9 +376,11 @@ fn evolve_inner(opts: Options<'_>, label: &str, momentum: Option<&str>, save: bo
     let mut trace = momentum
         .map(|path| torque::create(path, label, grid))
         .transpose()?;
-    let mut guard =
-        matches!(opts.rule, Rule::Live | Rule::Stencil).then(|| live::Guard::new(&gas, old.energy));
-    let header = if opts.rule == Rule::Stencil {
+    let mut guard = matches!(opts.rule, Rule::Live | Rule::Stencil | Rule::Joint)
+        .then(|| live::Guard::new(&gas, old.energy));
+    let header = if opts.rule == Rule::Joint {
+        "JOINT_SEAM_V1"
+    } else if opts.rule == Rule::Stencil {
         "STENCIL_SEAM_V1"
     } else if opts.rule == Rule::Live {
         "LIVE_SEAM_V1"
@@ -380,21 +389,40 @@ fn evolve_inner(opts: Options<'_>, label: &str, momentum: Option<&str>, save: bo
     } else {
         "ISOLATED_V1"
     };
-    writeln!(
-        out,
-        "{header} {} {} {} {:.17e} {EPS:.17e}",
-        label,
-        grid.side,
-        grid.steps,
-        grid.dt()
-    )?;
+    if opts.rule == Rule::Joint {
+        writeln!(
+            out,
+            "{header} {} {} {} {:.17e} {EPS:.17e} {:.17e}",
+            label,
+            grid.side,
+            grid.steps,
+            grid.dt(),
+            opts.fraction
+        )?;
+    } else {
+        writeln!(
+            out,
+            "{header} {} {} {} {:.17e} {EPS:.17e}",
+            label,
+            grid.side,
+            grid.steps,
+            grid.dt()
+        )?;
+    }
     Work::initial(gas.cells().len()).write(&mut out, 0, gas.time(), &old)?;
     for j in 1..=grid.steps {
         if save {
             File::create_new(format!("parent-{j}.bin"))?.write_all(&gas.checkpoint_bytes(&[])?)?;
         }
-        let next = advance(&mut gas, &mut budget, &old, opts.rule, trace.is_some())
-            .map_err(|e| format!("isolated step {j}: {e}"))?;
+        let next = advance(
+            &mut gas,
+            &mut budget,
+            &old,
+            opts.rule,
+            trace.is_some(),
+            opts.fraction,
+        )
+        .map_err(|e| format!("isolated step {j}: {e}"))?;
         if let Some(guard) = &mut guard {
             guard
                 .accept(&gas, &budget, &next)
@@ -524,7 +552,7 @@ mod tests {
         let mut gas = spinning_gas(grid, Spin::Plus, Seed::Guide)?;
         let mut budget = Budget::new(&gas, Seed::Guide, grid);
         let before = field(&gas, false)?;
-        let step = advance(&mut gas, &mut budget, &before, Rule::Face, false)?;
+        let step = advance(&mut gas, &mut budget, &before, Rule::Face, false, 0.5)?;
         let du = step.field.energy - before.energy;
         assert!(du < 0.);
         assert_eq!(step.ledger.faces().len(), 3 * grid.side.pow(3));

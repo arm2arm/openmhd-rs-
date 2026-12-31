@@ -192,8 +192,8 @@ mod tests {
             let old = field(&plain, false)?;
             let mut a = Budget::new(&plain, seed, grid);
             let mut b = Budget::new(&observed, seed, grid);
-            let baseline = advance(&mut plain, &mut a, &old, Rule::Kinetic, false)?;
-            let recorded = advance(&mut observed, &mut b, &old, Rule::Kinetic, true)?;
+            let baseline = advance(&mut plain, &mut a, &old, Rule::Kinetic, false, 0.5)?;
+            let recorded = advance(&mut observed, &mut b, &old, Rule::Kinetic, true, 0.5)?;
             assert_eq!(
                 plain.checkpoint_bytes(b"")?,
                 observed.checkpoint_bytes(b"")?

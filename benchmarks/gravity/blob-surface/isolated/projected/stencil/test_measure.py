@@ -37,3 +37,16 @@ class Reader(unittest.TestCase):
 
     def test_no_saving(self):
         self.assertEqual(m.project((2., 2., 2., 0., -2.), 3., .5), (0., 0., 1))
+
+    def test_joint_fraction(self):
+        cells = [m.surface.Cell((s, 0., 0., 0., 2.), (0., 0., 0.), (a, b, 0.))
+                 for s, a, b in [(1., 4., 0.), (3., -2., 1.)]]
+        cap = m.check.half_difference(cells, 0, 1, 0)
+        self.assertEqual(cap, 5.)
+        for frac in (0., .25, .5, .75, 1.):
+            new = m.check.modify(cells, [(0, 1, 0, frac*cap)])
+            self.assertAlmostEqual(new[0].g[0] - new[1].g[0], 6. - 20./3*frac, places=14)
+            self.assertAlmostEqual(new[0].q[0]*new[0].g[0] + new[1].q[0]*new[1].g[0], -2., places=14)
+            for left, right in zip(cells, new):
+                self.assertEqual(left.q[1:], right.q[1:])
+                self.assertEqual(left.q[4], right.q[4])

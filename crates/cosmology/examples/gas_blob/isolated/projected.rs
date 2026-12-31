@@ -175,7 +175,7 @@ mod tests {
         let mut gas = spinning_gas(grid, Spin::Plus, Seed::Guide)?;
         let mut budget = Budget::new(&gas, Seed::Guide, grid);
         let old = field(&gas, false)?;
-        let step = advance(&mut gas, &mut budget, &old, Rule::Projected, false)?;
+        let step = advance(&mut gas, &mut budget, &old, Rule::Projected, false, 0.5)?;
         let scale = step.multiplier.ok_or("missing scale")?;
         assert!(scale > 0. && scale <= 2.);
         assert_eq!(field(&gas, false)?.acceleration, step.field.acceleration);

@@ -170,7 +170,7 @@ mod tests {
         let mut budget = Budget::new(&gas, Seed::Guide, grid);
         let start = field(&gas, false)?;
         let mut check = Guard::new(&gas, start.energy);
-        let step = advance(&mut gas, &mut budget, &start, Rule::Live, false)?;
+        let step = advance(&mut gas, &mut budget, &start, Rule::Live, false, 0.5)?;
         check.accept(&gas, &budget, &step)?;
         check.energy += 1.;
         assert!(check.accept(&gas, &budget, &step).is_err());

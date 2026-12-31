@@ -90,7 +90,7 @@ fn probe(
     } else {
         grid.dt() / 2. * adjust(n, &mass, &mut old.acceleration, t)
     };
-    let trial = advance(&mut gas, &mut budget, &old, Rule::Kinetic, false)?;
+    let trial = advance(&mut gas, &mut budget, &old, Rule::Kinetic, false, 0.5)?;
     let base = raw.unwrap_or(&trial);
     let chi: Vec<_> = trial
         .field
