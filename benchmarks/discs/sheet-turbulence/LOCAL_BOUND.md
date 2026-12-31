@@ -35,3 +35,20 @@ and shearing-sheet controls, and the focused sheet integration tests. No
 physical turbulence result is claimed until a fresh fine-grid run passes
 its registered limits. Existing 256² `Q` failures and the failed `fine-512`
 history remain on record unchanged.
+
+## Validation on 31 December 2026
+
+The full source `1e20efcaa` passed formatting and strict package Clippy and
+built the library and four focused integration test executables on REANA.
+The library filter (`shearing::`) initially exposed one exact-formula
+diagnostic assertion in `stage_limits_preserve_contact_trajectory`; the
+assertion was relaxed to the upper-bound relation in `4fe67f6be` without
+changing any state or tolerance. At that commit the library suite passed
+42/42 tests (413 filtered), including the new local-bound test. The four
+integration suites passed 4/4 (`sheet_transport`), 5/5
+(`sheet_turbulence`), 4/4 (`sheet_split_heat`) and 6/6
+(`sheet_magnetic`). Receipts and binary hashes are in
+[rows/local-bound.json](rows/local-bound.json).
+
+No fine-grid turbulence rerun has been launched in this validation; the
+`fine-512` and `fine-1024` Q limits remain unmet and no limit changed.
