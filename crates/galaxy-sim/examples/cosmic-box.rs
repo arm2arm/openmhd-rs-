@@ -32,7 +32,7 @@
 //! Keep the matching `.field` file with each snapshot or restart. The gas bytes alone
 //! cannot distinguish a magnetic box from a hydrodynamic one.
 //!
-//! `cosmic-box stars-zero-uv START.csv GROUP END HOURS FOLDER H TARGET SEED [--k08-bh SEED_A DARK_INDEX RADIUS_KPC_H] [--wind-fraction F --wind-loading ETA]`
+//! `cosmic-box stars-zero-uv START.csv GROUP END HOURS FOLDER H TARGET SEED [--magnetic-seed H_GAUSS] [--k08-bh SEED_A DARK_INDEX RADIUS_KPC_H] [--wind-fraction F --wind-loading ETA]`
 //!
 //! For the same source with an evolving uniform UV background, replace the
 //! mode with `stars-test-uv` (public synthetic), `stars-fg20` (table only)
@@ -41,6 +41,10 @@
 //! the registered private member via `OPENMHD_FG20_FILE` on every start.
 //! `--cooling-grid z4` or `--cooling-grid z4-fine` swaps direct rates for
 //! an H/He interpolation control limited to 3.875 ≤ z ≤ 4. Metals stay passive.
+//!
+//! With MPI, add `--magnetic-seed VALUE` to a stellar run to evolve
+//! a damped field with comoving a²B initially along +z in h gauss.
+//! The seed and gravity clock must match on every restart.
 //!
 //! For a small manufactured source fixture, replace `START.csv GROUP` with
 //! `--dense SIDE`. For an MPI source start on an evolved gas box use
@@ -84,7 +88,7 @@ mod options;
 use cosmology::FlatLambdaCdm;
 use galaxy_sim::{
     cosmic::{
-        Accuracy, Background, Before, Dark, FAINT, GAMMA, GravityClock, K08Config, StarConfig,
+        Accuracy, Background, Before, Dark, FAINT, GAMMA, GravityClock, K08Config, StarConfig, StellarField,
         ThermalHistory, Universe, WEIGHED,
     },
     gas::{Conserved, Gas, Motion, Primitive, TRACERS, bounds, conserved},
@@ -468,9 +472,7 @@ fn magnetic(path: &Path) -> PathBuf {
 /// Gauss in the units of the box, 10¹⁰ solar masses/h, Mpc/h and km/s, for B²/2 as the
 /// pressure. Numbers in h gauss do not depend on h, because this pressure goes with h².
 fn gauss() -> f64 {
-    let (mass, length, speed) = (1.988_41e43_f64, 3.085_677_6e24_f64, 1e5_f64);
-    let pressure = mass * speed.powi(2) / length.powi(3);
-    1.0 / (4.0 * std::f64::consts::PI * pressure).sqrt()
+    StellarField::gauss()
 }
 
 /// What `history.tsv` has of the magnetic field.
@@ -531,7 +533,11 @@ impl Seen {
         };
         let unit = 1.0 / (gauss() * universe.a.sqrt());
         let (b, _) = field.field(&universe.gas);
-        let path = folder.join(format!("b-{:.4}.bin", universe.a));
+        let path = if universe.sources().is_some() {
+            folder.join(format!("b-{}.bin", universe.a))
+        } else {
+            folder.join(format!("b-{:.4}.bin", universe.a))
+        };
         let gas = &universe.gas;
         in_step(if writes() {
             File::create(&path).and_then(|file| file.set_len(24 * gas.count() as u64))
@@ -692,6 +698,7 @@ pub(crate) fn load(path: &Path, motion: Motion) -> Result<([f64; HEAD], Gas, Vec
             | Universe::DIVIDED_STELLAR_MAGIC
             | Universe::PARTICLE_BLOCK_MAGIC
             | Universe::DIVIDED_WIND_MAGIC
+                | Universe::DIVIDED_MAGNETIC_MAGIC
     ) {
         return Err(
             "stellar checkpoint requires its original radiation and source settings".into(),
@@ -1007,6 +1014,7 @@ fn divided_sources(restart: &Path, resumed: bool) -> Result<bool> {
             Universe::DIVIDED_STELLAR_MAGIC
                 | Universe::PARTICLE_BLOCK_MAGIC
                 | Universe::DIVIDED_WIND_MAGIC
+                | Universe::DIVIDED_MAGNETIC_MAGIC
         ));
     }
     Ok(true)
@@ -1019,7 +1027,7 @@ pub fn run(args: &[String]) -> Result<()> {
             return Err("different cosmic-box arguments across ranks".into());
         }
     }
-    const USAGE: &str = "expected {gas|gas-collapsing|gas-refined|gas-flow|dark} START.csv GROUP END HOURS FOLDER [--dark-blocks ETA MAX_BIN | --dark-ids], gas-magnetic START.csv GROUP END HOURS FOLDER SEED [--dark-blocks ETA MAX_BIN], gas-magnetic-mpi START.csv GROUP END HOURS FOLDER SEED, gas-magnetic-mpi-blocks START.csv GROUP END HOURS FOLDER SEED ETA MAX_BIN or {stars-zero-uv|stars-test-uv|stars-fg20|stars-fg20-dark} {START.csv GROUP|--dense SIDE|--c2-{flow,collapsing,angled} SNAPSHOT} END HOURS FOLDER H TARGET SEED [--uv-dex D] [--source-stops A1,A2,...] [--cooling-grid z4|z4-fine] [--k08-bh SEED_A DARK_INDEX RADIUS_KPC_H] [--wind-fraction F --wind-loading ETA] [--dark-blocks ETA MAX_BIN | --particle-blocks ETA MAX_BIN]";
+    const USAGE: &str = "expected {gas|gas-collapsing|gas-refined|gas-flow|dark} START.csv GROUP END HOURS FOLDER [--dark-blocks ETA MAX_BIN | --dark-ids], gas-magnetic START.csv GROUP END HOURS FOLDER SEED [--dark-blocks ETA MAX_BIN], gas-magnetic-mpi START.csv GROUP END HOURS FOLDER SEED, gas-magnetic-mpi-blocks START.csv GROUP END HOURS FOLDER SEED ETA MAX_BIN or {stars-zero-uv|stars-test-uv|stars-fg20|stars-fg20-dark} {START.csv GROUP|--dense SIDE|--c2-{flow,collapsing,angled} SNAPSHOT} END HOURS FOLDER H TARGET SEED [--uv-dex D] [--source-stops A1,A2,...] [--cooling-grid z4|z4-fine] [--magnetic-seed H_GAUSS] [--k08-bh SEED_A DARK_INDEX RADIUS_KPC_H] [--wind-fraction F --wind-loading ETA] [--dark-blocks ETA MAX_BIN | --particle-blocks ETA MAX_BIN]";
     let [kind, input, group, end, hours, folder, extra @ ..] = args else {
         return Err(USAGE.into());
     };
@@ -1031,6 +1039,7 @@ pub fn run(args: &[String]) -> Result<()> {
     let mut stops = Vec::new();
     let mut k08 = None;
     let mut gravity = GravityClock::Shared;
+    let mut stellar_seed = None;
     let mut seed = None;
     let mpi_blocks = kind == "gas-magnetic-mpi-blocks";
     let mpi_field = mpi_blocks || kind == "gas-magnetic-mpi";
@@ -1075,6 +1084,16 @@ pub fn run(args: &[String]) -> Result<()> {
             [h, target, seed, flags @ ..],
         ) => {
             let mut flags = flags.to_vec();
+            if let Some(i) = flags.iter().position(|f| f == "--magnetic-seed") {
+                let value = flags.get(i + 1).ok_or(USAGE)?.parse::<f64>()?;
+                flags.drain(i..i + 2);
+                if peers::current().is_none() || !value.is_finite() || value < 0.
+                    || flags.iter().any(|f| f == "--magnetic-seed")
+                {
+                    return Err("select one finite nonnegative stellar seed with MPI".into());
+                }
+                stellar_seed = Some(value);
+            }
             stops = source_stops(&mut flags)?;
             let radiation = collectively(select_uv(kind, &mut flags))?;
             if !peers::alike(&radiation.identity().map(f64::from)) {
@@ -1201,6 +1220,10 @@ pub fn run(args: &[String]) -> Result<()> {
         Some(_) => divided_sources(&restart, resumed)?,
         None => false,
     };
+    let stellar_field = stellar_seed.map(|seed| StellarField { seed, clock: gravity });
+    if stellar_field.is_some() && (!divided || !hours.is_finite() || hours < 0.) {
+        return Err("stellar fields require a divided source run and a finite time budget".into());
+    }
     if parent.is_some() && !divided {
         return Err("C2 starts need a divided source checkpoint".into());
     }
@@ -1232,9 +1255,15 @@ pub fn run(args: &[String]) -> Result<()> {
         if resumed {
             let run = if divided {
                 peers::profile::phase("load checkpoint", || {
-                    Universe::from_divided_checkpoint_with_radiation(
-                        &restart, background, accuracy, config, k08, gravity, thermal,
-                    )
+                    if let Some(model) = stellar_field {
+                        Universe::from_divided_magnetic_checkpoint(
+                            &restart, background, accuracy, config, k08, model, thermal,
+                        )
+                    } else {
+                        Universe::from_divided_checkpoint_with_radiation(
+                            &restart, background, accuracy, config, k08, gravity, thermal,
+                        )
+                    }
                 })?
             } else {
                 Universe::from_source_checkpoint_with_radiation(
@@ -1274,6 +1303,9 @@ pub fn run(args: &[String]) -> Result<()> {
                 run.enable_divided_stars_with_radiation(config, thermal)?;
                 if let Some(model) = k08 {
                     run.enable_divided_k08(model)?;
+                }
+                if let Some(model) = stellar_field {
+                    run.enable_divided_stellar_field(model)?;
                 }
                 run
             } else {

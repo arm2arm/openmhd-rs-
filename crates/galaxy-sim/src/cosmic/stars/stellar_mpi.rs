@@ -122,6 +122,8 @@ impl Universe {
         // Reserve room for the largest possible number of new IDs. All
         // ranks must reject bad inputs before any begins the trial flow.
         let ready = same_partition
+            && sources.magnetic_seed.is_some() == self.carried.is_some()
+            && sources.magnetic_seed.is_some() == self.field_ids.is_some()
             && self.gas.domain.shear == Default::default()
             && self.adapts().is_ok_and(|adapts| !adapts)
             && sources.wind.as_ref().map(|w| w.model) == sources.config.wind

@@ -38,6 +38,7 @@ use std::num::NonZeroUsize;
 mod adapt;
 mod block_clock;
 mod field;
+pub use field::StellarField;
 mod order;
 mod particle_clock;
 pub use particle_clock::{GravityClock, ParticleStepReport};
@@ -1078,7 +1079,7 @@ impl Universe {
                 let sites = &prepared.velocities;
                 change = field.exchange(gas, now, turns, (sites, &[]), &work, 0.5 * ds);
             }
-            let moved = match gas.step(&prepared, ds) {
+            let moved = match gas.transport(&prepared, ds, self.sources.is_some()) {
                 Ok(moved) => moved,
                 Err(error) => {
                     if let Some(saved) = saved {

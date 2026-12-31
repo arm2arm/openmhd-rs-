@@ -124,6 +124,7 @@ impl Universe {
     /// is published only after all ranks have synced their assigned ranges.
     pub fn write_divided_field(&self, path: &Path, seed: f64) -> io::Result<()> {
         let valid = self.field_ids.is_some()
+            && self.sources.is_none()
             && self.divided.is_some()
             && self.gas.part().is_some()
             && self.pull.len() == self.gas.own().len() + self.dark.len()

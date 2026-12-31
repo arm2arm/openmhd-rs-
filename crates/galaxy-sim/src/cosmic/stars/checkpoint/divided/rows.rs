@@ -146,6 +146,20 @@ impl Layout {
             }
             Ok(())
         })?;
+        if let Some(table) = &self.field {
+            let field = run.carried().ok_or(BAD)?;
+            let heat = field.heat.as_ref().ok_or(BAD)?;
+            table.write(file, rank, key, |out, j| {
+                let i = own.start + j;
+                let [x, y, z] = field.potential[i];
+                let row = [x, y, z, heat.energy[i]];
+                if row[3] < 0. || !row.iter().all(|v| v.is_finite()) {
+                    return Err(BAD);
+                }
+                out.put(&row);
+                Ok(())
+            })?;
+        }
         self.dark.write(file, rank, key, |out, i| {
             let at = out.0.len();
             let p = &run.dark[i];
@@ -219,6 +233,16 @@ impl Layout {
                 state.sources.expected_by_cell.push(locked);
                 Ok(())
             })?;
+        if let Some(table) = &self.field {
+            table.read(file, bounds[rank]..bounds[rank + 1], key, |_, _, bytes| {
+                let row: [f64; 4] = Input(bytes).get()?;
+                if row[3] < 0. {
+                    return Err(BAD);
+                }
+                rows.field.push(row);
+                Ok(())
+            })?;
+        }
         self.dark
             .read(file, range(rank, size, dark), key, |_, _, bytes| {
                 rows.dark.push(particle(&mut Input(bytes), state.width)?);
@@ -277,6 +301,7 @@ pub(super) struct Rows {
     pub sites: Vec<[f64; 3]>,
     pub gas: Vec<Conserved>,
     pub volumes: Vec<f64>,
+    pub field: Vec<[f64; 4]>,
     pub dark: Vec<Dark>,
     local: Vec<Star>,
     out: Vec<Vec<f64>>,

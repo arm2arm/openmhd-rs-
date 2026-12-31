@@ -150,6 +150,7 @@ pub struct StellarSources {
     // Global pending joules for divided winds. Reading a budget, e.g.
     // for the root's history, must never start a collective.
     divided_pending: f64,
+    pub(super) magnetic_seed: Option<f64>,
     closure: Closure,
     draws: RandomStars,
 }
@@ -260,6 +261,7 @@ impl StellarSources {
             stars: Vec::new(),
             divided_stars: None,
             divided_pending: 0.,
+            magnetic_seed: None,
             last: SourceBudget::default(),
             total: SourceBudget::default(),
             expected_by_cell: vec![0.0; cells],
@@ -422,11 +424,11 @@ impl Universe {
         let mut trial = Self {
             background: self.background,
             accuracy: self.accuracy,
+            carried: self.trial_field(&gas),
             gas,
             dark: self.dark.clone(),
-            carried: None,
-            field_ids: None,
-            field_clock: super::GravityClock::Shared,
+            field_ids: self.field_ids.clone(),
+            field_clock: self.field_clock,
             sources: self.sources.clone(),
             a: self.a,
             steps: self.steps,
@@ -452,7 +454,12 @@ impl Universe {
             .sources()
             .expect("enabled stellar sources")
             .check_enriched(&trial.gas, trial.a)?;
+        // Endpoint sources exchange mass and gas energy at fixed volume.
+        // Leave A, the mean field and magnetic energy on the gas mesh.
         phase("source step", || trial.form_stars(self.a, site))?;
+        if trial.carried.is_some() {
+            trial.gas.refresh();
+        }
         trial
             .sources()
             .expect("enabled stellar sources")

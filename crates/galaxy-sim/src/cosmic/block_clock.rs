@@ -65,7 +65,7 @@ impl Universe {
                 "invalid dark block interval, accuracy or depth",
             ));
         }
-        if self.field_ids.is_some() {
+        if self.field_ids.is_some() && self.sources.is_none() {
             if end > 1. {
                 return Err(CosmicError::Setup("unsupported divided magnetic step"));
             }
