@@ -1,6 +1,13 @@
 # Distributed cosmology with stars and one black hole
 
-**30 December 2026.** A short, nonmagnetic, expanding box now exercises
+**31 December 2026.** The [magnetic source experiment](../../benchmarks/cosmology/formation-history/magnetic/README.md)
+uses the carried field in `galaxy-sim`. A manufactured box exercises
+births, winds, accretion and heating. Two evolved redshift-four parents
+test the response to synthetic UV and a primordial cooling table. Both
+use the same MPI executable. These are engineering checks independent
+of the moving-mesh `mhd-vector-pot` wave and shock tests.
+
+**30 December 2026.** A short, nonmagnetic, expanding box exercises
 moving gas cells, dark matter, stellar births, stellar gravity, one
 gas-funded black hole, thermal feedback and optional paired stellar
 winds in a common MPI run. The
@@ -135,7 +142,8 @@ cell volume. Both ratios are undefined for a zero field. On restart
 the reader verifies the magnetic sample if it coincides with the
 checkpoint. A timed save may be newer than the last sample.
 
-See the [registered MPI controls](../../benchmarks/cosmology/formation-history/magnetic/MPI.md).
+See the [registered MPI controls](../../benchmarks/cosmology/formation-history/magnetic/MPI.md)
+and [results and replay instructions](../../benchmarks/cosmology/formation-history/magnetic/README.md).
 
 ## Run and resume on a different rank count
 

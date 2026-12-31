@@ -1,6 +1,10 @@
 # Cosmology and magnetic transport on 30 December 2026
 
-**The stellar box and the magnetic box still exercise separate paths.**
+**31 December follow-up.** The [coupled MPI experiment](../cosmology/formation-history/magnetic/README.md)
+now advances the carried field and stellar sources together. The
+original measurements below used separate paths.
+
+**30 December results.** The stellar and magnetic boxes were separate.
 The former advances gas, dark matter, stars and a seed black hole with
 feedback. It supports individual particle gravity clocks. The magnetic
 controls below keep a shared clock, fixed gas count and no stellar

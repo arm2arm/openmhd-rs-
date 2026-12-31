@@ -1,8 +1,9 @@
 # Star formation in the expanding gas box
 
-Star formation is opt-in and nonmagnetic. The file-based driver supports
+Star formation is opt-in. The file-based driver supports
 a single process or [rank-owned sources](COSMIC_MPI.md), with
-a choice of gravity clocks and an optional central sink.
+a choice of gravity clocks and an optional central sink. The MPI driver
+also accepts an [initial magnetic field](COSMIC_MPI.md#magnetic-field-with-live-sources).
 Use the existing `gas` and `dark` modes for the source-free controls.
 The [G3 one-cell results](../../benchmarks/g3/one-zone/README.md) and
 [nonradiative boxes](../../benchmarks/cosmology/gas-box/README.md) have separate
@@ -110,8 +111,9 @@ in short-range gravity. Births, gas transfers and feedback always occur
 at synchronized outer boundaries. The [distributed restart](COSMIC_MPI.md#distributed-checkpoint)
 resumes at a common endpoint with a different number of ranks.
 [Paired winds](COSMIC_MPI.md#paired-stellar-winds) now run on cell
-owners. Sorting during evolution, splitting, merging and magnetic
-fields remain unsupported in this path.
+owners. With the [optional field](../../benchmarks/cosmology/formation-history/magnetic/README.md),
+gas and field updates share one Courant step. Gas reordering, splitting
+and merging remain unsupported in this path.
 
 ### Threaded cooling and births
 

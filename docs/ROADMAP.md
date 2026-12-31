@@ -4,7 +4,9 @@ Time ranges below are historical estimates. Scientific tests determine acceptanc
 See the [development status and implementation order](DEVELOPMENT_STATUS.md) and
 the [paper-to-code review](SOLVER_REVIEW.md).
 
-## Current progress, 30 December 2026
+## Current progress, 31 December 2026
+
+<a id="current-progress-30-december-2026"></a>
 
 <a id="current-progress-27-december-2026"></a>
 
@@ -1734,8 +1736,10 @@ zero-field subset of steps 1 and 2. Register each extension before running.
   restarts and bin zero against the shared clock. At the first gas step,
   2,048 dark particles used two subintervals and 2,048 used four.
   The gas and magnetic field still synchronize at each outer step.
-  Distributed coupled MHD, mesh adaptation with fields, a magnetic
-  box with stellar sources and cluster scaling remain open.
+  The [MPI box with stellar sources](../benchmarks/cosmology/formation-history/magnetic/README.md)
+  now advances the carried field with feedback at fixed gas count.
+  Distributed validation of the full MHD method, mesh adaptation with
+  fields and multi-node scaling remain open.
 
 - [x] [Gas and dark matter in a box to today](../benchmarks/cosmology/gas-box/README.md) with the separate
   gas solver that has no magnetic field. The 32³, 64³ and 128³ boxes of 50 Mpc/h passed all five
@@ -1757,6 +1761,14 @@ tracks two new physical inputs requested on 30 December. Keep the
 non-radiative C2 box and the direct primordial `stars-zero-uv` model as
 separate controls. The latter already includes the evolving microwave
 background. See [the source model](galaxy/COSMIC_STARS.md#radiation-and-cooling-in-cosmological-runs).
+
+The [31 December MPI controls](../benchmarks/cosmology/formation-history/magnetic/README.md)
+couple the field to stellar births, winds, a single black hole and
+individual short gravity steps. All eleven small comparisons matched
+exactly. Changing from eight to four ranks on the 32³ redshift-four
+parent preserved physical rows, fields and source history. A resolved
+halo population and validation of physical radiation and cooling
+inputs remain requirements for C3.
 
 The [matched synthetic UV experiment](../benchmarks/cosmology/ultraviolet/README.md)
 now runs on both source paths. The 8-to-16 rank continuation reproduces
