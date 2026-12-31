@@ -67,6 +67,10 @@ fn trajectory(table: &CoolingTable, dense: bool, z: f64, metal: f64, n: u32) -> 
             assert!(opening > metal);
         }
         let cooling = table.bind(UV, z, opening).unwrap();
+        let hot = cell.hot_energy(p.cloud_energy());
+        let loss = cooling.from_energy(cell.hot() / VOLUME, hot).unwrap();
+        let direction = loss.exchange().net().signum();
+        assert_eq!(direction, if metal == 0. { -1. } else { 1. });
         let model = Interstellar {
             closure,
             cooling: &cooling,
@@ -76,6 +80,7 @@ fn trajectory(table: &CoolingTable, dense: bool, z: f64, metal: f64, n: u32) -> 
         assert_eq!((step.steps, step.refused), (1, 0));
         assert!(step.events.is_empty());
         let next = step.cell;
+        assert_eq!(next.volume, VOLUME);
         assert_eq!(model.regime(&next).unwrap(), phase);
         let t = step.transfers;
         assert!(next.gas > next.cold && next.cold >= 0. && next.thermal > 0.);
@@ -111,7 +116,9 @@ fn trajectory(table: &CoolingTable, dense: bool, z: f64, metal: f64, n: u32) -> 
             (locked - (1. - p.returned_fraction) * t.formed) / gas,
             (next.cold + t.formed + t.evaporated - t.condensed - cell.cold) / gas,
             (next.metals + in_stars - cell.metals - p.metal_yield * locked) / gas,
-            (next.thermal + t.cooled + locked * p.cloud_energy() - cell.thermal - t.heated
+            (next.thermal + t.cooled + locked * p.cloud_energy()
+                - cell.thermal
+                - t.heated
                 - injected)
                 / initial.thermal,
         ];
@@ -131,7 +138,7 @@ fn trajectory(table: &CoolingTable, dense: bool, z: f64, metal: f64, n: u32) -> 
     if dense {
         (formed, cell.thermal)
     } else {
-        assert_eq!(u > HOT, metal == 0.);
+        assert!(if metal == 0. { u > HOT } else { u < HOT });
         let m = 100. * metal;
         let equilibrium = 1e9 * (2. + m / 4.) / (1. + m);
         let exponent = -1e-15 * (2. + z) * (1. + m) * DURATION;
