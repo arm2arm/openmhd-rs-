@@ -16,6 +16,10 @@ uses this exchange during the gas solve and retains global outer phases.
 The coupled `mhd-vector-pot` solver, adaptive cell count, stellar
 sources and individual magnetic clocks require their own evidence.
 
+The [dark gravity substep controls](blocks/README.md) extend the
+fixed-count periodic run to an adaptive dark clock. They retain this
+shared mode and its original checkpoint format.
+
 ## What moved between ranks
 
 Each gas owner builds the two rings of its quadratic fit from first-ring

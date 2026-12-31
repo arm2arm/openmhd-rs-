@@ -1,0 +1,478 @@
+{
+  "binary": "ad6b4fa1acf66b565d452307d840af16ce33f0f19cc5a09b45a54abea34036bd",
+  "code": "f44907331b2fb5b5a05279aecb648e282b637288aa4cddde9b7229ed7ccd1f60",
+  "common": "7625cb6e201a18ee53a63d0221c936d154cb459cc04ef3c52646b8d4cd606000",
+  "comparisons": {
+    "coarse": {
+      "metrics": {
+        "clock": {
+          "bits": true,
+          "identical": true,
+          "maximum": 0.0
+        },
+        "dark": {
+          "bits": true,
+          "identical": true,
+          "maximum": 0.0
+        },
+        "field": {
+          "bits": true,
+          "identical": true,
+          "maximum": 0.0
+        },
+        "gas": {
+          "bits": true,
+          "identical": true,
+          "maximum": 0.0
+        },
+        "heat": {
+          "bits": true,
+          "identical": true,
+          "maximum": 0.0
+        },
+        "history": {
+          "identical": true,
+          "maximum": 0.0
+        },
+        "ledger": {
+          "bits": true,
+          "identical": true,
+          "maximum": 0.0
+        },
+        "mass_momentum_energy_owed": {
+          "identical": true,
+          "maximum": 0.0
+        },
+        "potential": {
+          "bits": true,
+          "identical": true,
+          "maximum": 0.0
+        }
+      },
+      "passed": true,
+      "physical_bits": true,
+      "reference": "shared",
+      "schedule": true
+    },
+    "from-2-to-3": {
+      "metrics": {
+        "clock": {
+          "bits": true,
+          "identical": true,
+          "maximum": 0.0
+        },
+        "dark": {
+          "bits": true,
+          "identical": true,
+          "maximum": 0.0
+        },
+        "field": {
+          "bits": true,
+          "identical": true,
+          "maximum": 0.0
+        },
+        "gas": {
+          "bits": true,
+          "identical": true,
+          "maximum": 0.0
+        },
+        "heat": {
+          "bits": true,
+          "identical": true,
+          "maximum": 0.0
+        },
+        "history": {
+          "identical": true,
+          "maximum": 0.0
+        },
+        "ledger": {
+          "bits": true,
+          "identical": true,
+          "maximum": 0.0
+        },
+        "mass_momentum_energy_owed": {
+          "identical": true,
+          "maximum": 0.0
+        },
+        "potential": {
+          "bits": true,
+          "identical": true,
+          "maximum": 0.0
+        }
+      },
+      "passed": true,
+      "physical_bits": true,
+      "reference": "seed-reference",
+      "restart_bits": true,
+      "schedule": true
+    },
+    "from-3-to-2": {
+      "metrics": {
+        "clock": {
+          "bits": true,
+          "identical": true,
+          "maximum": 0.0
+        },
+        "dark": {
+          "bits": true,
+          "identical": true,
+          "maximum": 0.0
+        },
+        "field": {
+          "bits": true,
+          "identical": true,
+          "maximum": 0.0
+        },
+        "gas": {
+          "bits": true,
+          "identical": true,
+          "maximum": 0.0
+        },
+        "heat": {
+          "bits": true,
+          "identical": true,
+          "maximum": 0.0
+        },
+        "history": {
+          "identical": true,
+          "maximum": 0.0
+        },
+        "ledger": {
+          "bits": true,
+          "identical": true,
+          "maximum": 0.0
+        },
+        "mass_momentum_energy_owed": {
+          "identical": true,
+          "maximum": 0.0
+        },
+        "potential": {
+          "bits": true,
+          "identical": true,
+          "maximum": 0.0
+        }
+      },
+      "passed": true,
+      "physical_bits": true,
+      "reference": "seed-reference",
+      "restart_bits": true,
+      "schedule": true
+    },
+    "seed-1": {
+      "metrics": {
+        "clock": {
+          "bits": true,
+          "identical": true,
+          "maximum": 0.0
+        },
+        "dark": {
+          "bits": true,
+          "identical": true,
+          "maximum": 0.0
+        },
+        "field": {
+          "bits": true,
+          "identical": true,
+          "maximum": 0.0
+        },
+        "gas": {
+          "bits": true,
+          "identical": true,
+          "maximum": 0.0
+        },
+        "heat": {
+          "bits": true,
+          "identical": true,
+          "maximum": 0.0
+        },
+        "history": {
+          "identical": true,
+          "maximum": 0.0
+        },
+        "ledger": {
+          "bits": true,
+          "identical": true,
+          "maximum": 0.0
+        },
+        "mass_momentum_energy_owed": {
+          "identical": true,
+          "maximum": 0.0
+        },
+        "potential": {
+          "bits": true,
+          "identical": true,
+          "maximum": 0.0
+        }
+      },
+      "passed": true,
+      "physical_bits": true,
+      "reference": "seed-reference",
+      "schedule": true
+    },
+    "seed-2": {
+      "metrics": {
+        "clock": {
+          "bits": true,
+          "identical": true,
+          "maximum": 0.0
+        },
+        "dark": {
+          "bits": true,
+          "identical": true,
+          "maximum": 0.0
+        },
+        "field": {
+          "bits": true,
+          "identical": true,
+          "maximum": 0.0
+        },
+        "gas": {
+          "bits": true,
+          "identical": true,
+          "maximum": 0.0
+        },
+        "heat": {
+          "bits": true,
+          "identical": true,
+          "maximum": 0.0
+        },
+        "history": {
+          "identical": true,
+          "maximum": 0.0
+        },
+        "ledger": {
+          "bits": true,
+          "identical": true,
+          "maximum": 0.0
+        },
+        "mass_momentum_energy_owed": {
+          "identical": true,
+          "maximum": 0.0
+        },
+        "potential": {
+          "bits": true,
+          "identical": true,
+          "maximum": 0.0
+        }
+      },
+      "passed": true,
+      "physical_bits": true,
+      "reference": "seed-reference",
+      "schedule": true
+    },
+    "seed-3": {
+      "metrics": {
+        "clock": {
+          "bits": true,
+          "identical": true,
+          "maximum": 0.0
+        },
+        "dark": {
+          "bits": true,
+          "identical": true,
+          "maximum": 0.0
+        },
+        "field": {
+          "bits": true,
+          "identical": true,
+          "maximum": 0.0
+        },
+        "gas": {
+          "bits": true,
+          "identical": true,
+          "maximum": 0.0
+        },
+        "heat": {
+          "bits": true,
+          "identical": true,
+          "maximum": 0.0
+        },
+        "history": {
+          "identical": true,
+          "maximum": 0.0
+        },
+        "ledger": {
+          "bits": true,
+          "identical": true,
+          "maximum": 0.0
+        },
+        "mass_momentum_energy_owed": {
+          "identical": true,
+          "maximum": 0.0
+        },
+        "potential": {
+          "bits": true,
+          "identical": true,
+          "maximum": 0.0
+        }
+      },
+      "passed": true,
+      "physical_bits": true,
+      "reference": "seed-reference",
+      "schedule": true
+    },
+    "zero-1": {
+      "metrics": {
+        "clock": {
+          "bits": true,
+          "identical": true,
+          "maximum": 0.0
+        },
+        "dark": {
+          "bits": true,
+          "identical": true,
+          "maximum": 0.0
+        },
+        "field": {
+          "bits": true,
+          "identical": true,
+          "maximum": 0.0
+        },
+        "gas": {
+          "bits": true,
+          "identical": true,
+          "maximum": 0.0
+        },
+        "heat": {
+          "bits": true,
+          "identical": true,
+          "maximum": 0.0
+        },
+        "history": {
+          "identical": true,
+          "maximum": 0.0
+        },
+        "ledger": {
+          "bits": true,
+          "identical": true,
+          "maximum": 0.0
+        },
+        "mass_momentum_energy_owed": {
+          "identical": true,
+          "maximum": 0.0
+        },
+        "potential": {
+          "bits": true,
+          "identical": true,
+          "maximum": 0.0
+        }
+      },
+      "passed": true,
+      "physical_bits": true,
+      "reference": "zero-reference",
+      "schedule": true
+    },
+    "zero-2": {
+      "metrics": {
+        "clock": {
+          "bits": true,
+          "identical": true,
+          "maximum": 0.0
+        },
+        "dark": {
+          "bits": true,
+          "identical": true,
+          "maximum": 0.0
+        },
+        "field": {
+          "bits": true,
+          "identical": true,
+          "maximum": 0.0
+        },
+        "gas": {
+          "bits": true,
+          "identical": true,
+          "maximum": 0.0
+        },
+        "heat": {
+          "bits": true,
+          "identical": true,
+          "maximum": 0.0
+        },
+        "history": {
+          "identical": true,
+          "maximum": 0.0
+        },
+        "ledger": {
+          "bits": true,
+          "identical": true,
+          "maximum": 0.0
+        },
+        "mass_momentum_energy_owed": {
+          "identical": true,
+          "maximum": 0.0
+        },
+        "potential": {
+          "bits": true,
+          "identical": true,
+          "maximum": 0.0
+        }
+      },
+      "passed": true,
+      "physical_bits": true,
+      "reference": "zero-reference",
+      "schedule": true
+    },
+    "zero-3": {
+      "metrics": {
+        "clock": {
+          "bits": true,
+          "identical": true,
+          "maximum": 0.0
+        },
+        "dark": {
+          "bits": true,
+          "identical": true,
+          "maximum": 0.0
+        },
+        "field": {
+          "bits": true,
+          "identical": true,
+          "maximum": 0.0
+        },
+        "gas": {
+          "bits": true,
+          "identical": true,
+          "maximum": 0.0
+        },
+        "heat": {
+          "bits": true,
+          "identical": true,
+          "maximum": 0.0
+        },
+        "history": {
+          "identical": true,
+          "maximum": 0.0
+        },
+        "ledger": {
+          "bits": true,
+          "identical": true,
+          "maximum": 0.0
+        },
+        "mass_momentum_energy_owed": {
+          "identical": true,
+          "maximum": 0.0
+        },
+        "potential": {
+          "bits": true,
+          "identical": true,
+          "maximum": 0.0
+        }
+      },
+      "passed": true,
+      "physical_bits": true,
+      "reference": "zero-reference",
+      "schedule": true
+    }
+  },
+  "guards": {
+    "damage": "damaged or stale magnetic checkpoint",
+    "depth": "this run began with",
+    "eta": "this run began with",
+    "forged": "incompatible magnetic companion",
+    "shared-clock": "this run began with"
+  },
+  "manifest": "69c9b4ed129a44b7bd9f4a5f6ac1dd35120cebe35caf404f71093b3d6ff0d9ad",
+  "passed": true,
+  "revision": "68a316cbf68b613ecceb0d7d261c3d0300686476"
+}

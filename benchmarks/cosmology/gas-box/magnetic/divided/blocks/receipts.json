@@ -1,0 +1,33 @@
+{
+  "cases": "69c9b4ed129a44b7bd9f4a5f6ac1dd35120cebe35caf404f71093b3d6ff0d9ad",
+  "control_receipts": "27e281acf5ec866a9bffe00d8ce500b1b074cfa6845f86791bd6f7d6c2b3d217",
+  "reductions": [
+    {
+      "outputs": {
+        "comparison.json": "bdd822afb4bf99d2b9036ecbdce1ab7b56b7265c11e150e2ba41c6aba4bb75f7"
+      },
+      "spec": "30eba675431b0fad344095639330ebd7f938e452835a8cce54c2b15af197ad1f",
+      "workflow": {
+        "ended": "2026-12-31T11:06:51",
+        "name": "om26-mclock-173403994b-compare",
+        "run_number": "1",
+        "started": "2026-12-31T11:06:42",
+        "status": "finished"
+      }
+    },
+    {
+      "outputs": {
+        "profiles.json": "ed1538633052294996ced8e111aeab520f7b1a4750e03e97636e9b89bdc264c6",
+        "records.tar.xz": "05df26c4099d8905ada1e95ed411ddb572df76579b5dd6394fcd20156bc654eb"
+      },
+      "spec": "f260253a8123a5d4025afd8f81663025a90190818ad8db473c1915ca3ad174ef",
+      "workflow": {
+        "ended": "2026-12-31T11:07:51",
+        "name": "om26-mclock-f260253a81-audit",
+        "run_number": "1",
+        "started": "2026-12-31T11:07:42",
+        "status": "finished"
+      }
+    }
+  ]
+}

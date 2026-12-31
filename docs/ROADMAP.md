@@ -1729,6 +1729,11 @@ zero-field subset of steps 1 and 2. Register each extension before running.
   [#561](https://github.com/arm2arm/openmhd-rs-/issues/561) runs use
   the carried field with 16³ gas cells. The galaxy retains global gas
   around gravity and has final normalized divergence of 0.125 and 0.127.
+  The [distributed dark clock follow-up](../benchmarks/cosmology/gas-box/magnetic/divided/blocks/README.md)
+  matched all nine physical comparisons exactly, including two changed-rank
+  restarts and bin zero against the shared clock. At the first gas step,
+  2,048 dark particles used two subintervals and 2,048 used four.
+  The gas and magnetic field still synchronize at each outer step.
   Distributed coupled MHD, mesh adaptation with fields, a magnetic
   box with stellar sources and cluster scaling remain open.
 
