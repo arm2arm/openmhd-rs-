@@ -151,6 +151,17 @@ pub(super) fn pcg(
     unknowns: usize,
     rhs: &[f64],
 ) -> Result<Vec<f64>, SweepError3> {
+    solve_with_report(matrix, diagonal, norm_inf, unknowns, rhs).map(|(x, ..)| x)
+}
+
+/// Return the accepted iteration and the explicitly recomputed residual.
+pub(super) fn solve_with_report(
+    matrix: &impl Matrix,
+    diagonal: &[f64],
+    norm_inf: f64,
+    unknowns: usize,
+    rhs: &[f64],
+) -> Result<(Vec<f64>, usize, f64), SweepError3> {
     let mut r = rhs.to_vec();
     let mut x = vec![0.; rhs.len()];
     // The team works on the entries, which do not depend on each other. Only
@@ -179,7 +190,7 @@ pub(super) fn pcg(
         return Err(SweepError3::NonFinite);
     }
     if scale == 0. {
-        return Ok(x);
+        return Ok((x, 0, 0.));
     }
     let mut p: Vec<_> = r.iter().zip(diagonal).map(|(a, d)| a / d).collect();
     let mut rz = dot(&r, &p)?;
@@ -218,7 +229,7 @@ pub(super) fn pcg(
                 return Err(SweepError3::NonFinite);
             }
             if check <= tolerance {
-                return Ok(x);
+                return Ok((x, iteration + 1, check));
             }
             if candidate {
                 r.copy_from_slice(&product);
