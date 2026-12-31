@@ -83,9 +83,13 @@ escape from the domain.
 * **Opening fraction.** On 8³, a nine-point scan around the half reduction
   with the centered closing projection passed all 36 histories. The smallest
   combined opening and closing seam mismatch occurred at 7/16 rather than
-  1/2: the normalized ratio fell from 0.27735 to 0.25062. The force still
-  changed by about 23% of the raw impulse, no polar outflow appeared, and
-  no 16³ or 32³ run was registered. See [joint seam](blob-surface/isolated/projected/joint/RESULTS.md).
+  1/2: the normalized ratio fell from 0.27735 to 0.25062. The
+  [16³ confirmation](blob-surface/isolated/projected/joint/fine/RESULTS.md)
+  preserved that ordering: ratio 0.44844 at 7/16 versus 0.51644 at 1/2.
+  Both fractions reached 3.4246 times the mean density with the guide field
+  and had zero polar outward flux. The force still changed by about 9.2%
+  of the raw impulse at 16³, and no 32³ run is registered. See
+  [joint seam](blob-surface/isolated/projected/joint/RESULTS.md).
 * **Remaining physics.** The [5× slab trials](../m4/magnetic-collapse/README.md)
   still fail positivity. The [published rotation rate and softening](../../docs/MHD_METHOD_COMPARISON.md#a-separate-constraint-on-gravity)
   require clarification. This independent adiabatic cloud does not use
