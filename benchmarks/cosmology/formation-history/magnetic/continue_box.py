@@ -86,13 +86,62 @@ def prefix(previous, plan, workflow, original_digest):
     return segments, raw
 
 
+def repeat_lost_log(previous, plan, workflow, original_digest, args, env):
+    """The launcher timed out before it flushed stdout. Replay only to the saved boundary."""
+    import volume
+    require(not (previous/"progress").exists(), "no saved progress to reuse")
+    folder = previous/"box"
+    state = (folder/"restart.bin").read_bytes()
+    require(sha256(state[:2016]).digest() == state[2016:2048] and state[:8] == b"C3part04",
+            "timed header")
+    start = 40+len(volume.identity(plan["case"], folder))
+    a, = unpack_from("<d", state, start+240)
+    steps, = unpack_from("<Q", state, start+336)
+    source = (folder/"sources.tsv").read_bytes()
+    require(sha(source) == original_digest, "original source digest")
+    with (folder/"sources.tsv").open() as stream:
+        rows = list(DictReader(stream, delimiter="\t"))
+    require(.2 < a < .205 and steps == len(rows) and float(rows[-1]["a"]) == a,
+            "original source boundary")
+    # Keep the original state. Only its missing clock and profile transcript
+    # will come from the independent replay below.
+    shutil.copytree(folder, "box")
+    require(sha(Path("box/restart.bin").read_bytes()) == sha(state), "copied restart")
+
+    audit = args.copy()
+    i = audit.index("parent.bin")
+    require(audit[i+1:i+4] == ["0.205", "0.75", "box"], "run command")
+    audit[i+1:i+4] = [repr(a), "1.5", "prefix-check"]
+    print("Recovering profile up to", steps, a, sha(state), flush=True)
+    begun = time.monotonic()
+    proc = sp.run(audit, stdout=sp.PIPE, stderr=sp.STDOUT, env=env, timeout=6000)
+    seconds = time.monotonic()-begun
+    raw = proc.stdout
+    Path("prefix.log").write_bytes(raw)
+    require(proc.returncode == 0, "diagnostic prefix exit")
+    rank_check(raw, plan["ranks"], False)
+    require(raw.count(b"particle-blocks step=") == steps, "diagnostic prefix length")
+    check = Path("prefix-check")
+    require((check/"restart.bin").read_bytes() == state, "diagnostic prefix checkpoint differs")
+    for name in ("sources.tsv", "holes.tsv", "winds.tsv"):
+        require((check/name).read_bytes() == (folder/name).read_bytes(), "changed "+name)
+    births = lambda path: {p.name: sha(p.read_bytes()) for p in path.glob("births-rank-*.tsv")}
+    require(births(check) == births(folder), "changed stellar records")
+    segments = [dict(workflow=workflow, digest=sha(raw), bytes=len(raw), checkpoint=sha(state),
+                     steps=steps, a=a, reason="launcher timeout before progress write",
+                     replay=dict(args=audit, seconds=seconds, sources=sha(source),
+                                 checkpoint=sha((check/"restart.bin").read_bytes())))]
+    Path("segments.json").write_bytes(encoded(segments))
+    print("Verified original checkpoint and source histories", steps, flush=True)
+    return segments, raw
+
+
 def main(source, identity, previous, workflow, original_digest):
     require(sha(Path(__file__).read_bytes()) == source, "continuation script")
     root = Path(previous)
     plan = copy_inputs(root, identity)
     import volume
     import mpi_runtime
-    segments, prior = prefix(root, plan, workflow, original_digest)
     case = plan["case"]
     n = plan["ranks"]
     env = dict(os.environ, RAYON_NUM_THREADS="1", OMP_NUM_THREADS="1", MKL_NUM_THREADS="1",
@@ -104,6 +153,10 @@ def main(source, identity, previous, workflow, original_digest):
     args = ["mpiexec", "-launcher", "fork", "-iface", "lo", "-n", str(n),
             "./solver", "--mpi-profile-single-pass", *volume.command(case),
             "--magnetic-seed", str(plan["magnetic_seed"])]
+    if (root/"progress").exists():
+        segments, prior = prefix(root, plan, workflow, original_digest)
+    else:
+        segments, prior = repeat_lost_log(root, plan, workflow, original_digest, args, env)
     start = time.monotonic()
     proc = sp.run(args, stdout=sp.PIPE, stderr=sp.STDOUT, env=env, timeout=3600)
     duration = time.monotonic()-start

@@ -101,14 +101,23 @@ def schedule(name, record, progress):
     parts = []
     pos = 0
     if segments:
-        require(record["continuation"] == sha((ROOT/"continue_box.py").read_bytes()),
-                name+" continuation driver")
+        # The direct continuation was already active when the grid launcher lost
+        # its buffered output. Keep its exact driver at revision 5899a56f5.
+        timed_driver = "4b8a1cad2c728daef80a8d2136ba78edb0d0ba2f4aa25c0692109abb42d4e9db"
+        current = sha((ROOT/"continue_box.py").read_bytes())
+        allowed = {current} if any("replay" in s for s in segments) else {current, timed_driver}
+        require(record["continuation"] in allowed, name+" continuation driver")
     for entry in segments:
         end = pos+entry["bytes"]
         raw = progress[pos:end]
         require(entry["digest"] == sha(raw) and progress[:end].count(b"particle-blocks step=")
                 == entry["steps"] and history[entry["steps"]-1]["a"] == entry["a"]
-                and raw.count(b"STOPPED") == v["ranks"], name+" timed prefix")
+                and raw.count(b"STOPPED" if "replay" not in entry else b"COMPLETE") == v["ranks"],
+                name+" timed prefix")
+        if "replay" in entry:
+            require(entry["replay"]["checkpoint"] == entry["checkpoint"]
+                    and entry["reason"] == "launcher timeout before progress write"
+                    and "prefix-check" in entry["replay"]["args"], name+" diagnostic replay")
         parts.append(profile(name, v, raw.decode()))
         pos = end
     require(progress[pos:].count(b"COMPLETE") == v["ranks"], name+" completion")
