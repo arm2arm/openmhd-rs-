@@ -2,11 +2,20 @@
 use super::*;
 use galaxy_sim::cosmic::{Background, StellarField};
 
-const MODEL: StellarField = StellarField { seed: 1e-12, clock: CLOCK };
+const MODEL: StellarField = StellarField {
+    seed: 1e-12,
+    clock: CLOCK,
+};
 
 fn reload(path: &Path, model: StellarField) -> Result<Universe, CosmicError> {
     Universe::from_divided_magnetic_checkpoint(
-        path, background(), ACCURACY, config(1e8), Some(HOLE), model, Background::zero(),
+        path,
+        background(),
+        ACCURACY,
+        config(1e8),
+        Some(HOLE),
+        model,
+        Background::zero(),
     )
 }
 
@@ -17,11 +26,14 @@ fn magnetize(rank: usize, n: usize) -> Universe {
 }
 
 fn mass(runs: &[Universe]) -> f64 {
-    runs.iter().map(|u| {
-        u.gas.own().map(|i| u.gas.cells[i].mass).sum::<f64>()
-            + u.dark.iter().map(|p| p.mass).sum::<f64>()
-            + u.stars().iter().map(|p| p.mass).sum::<f64>()
-    }).sum::<f64>() + runs[0].black_hole().map_or(0., |p| p.mass)
+    runs.iter()
+        .map(|u| {
+            u.gas.own().map(|i| u.gas.cells[i].mass).sum::<f64>()
+                + u.dark.iter().map(|p| p.mass).sum::<f64>()
+                + u.stars().iter().map(|p| p.mass).sum::<f64>()
+        })
+        .sum::<f64>()
+        + runs[0].black_hole().map_or(0., |p| p.mass)
 }
 
 fn fields(runs: &[Universe]) -> Vec<([f64; 3], f64)> {
@@ -31,13 +43,30 @@ fn fields(runs: &[Universe]) -> Vec<([f64; 3], f64)> {
         let b = u.carried().unwrap();
         let heat = b.heat.as_ref().unwrap();
         let first = reference.heat.as_ref().unwrap();
-        assert_eq!((b.mean, b.work, b.linear, b.grown, b.growth, heat.given, heat.taken),
-                   (reference.mean, reference.work, reference.linear, reference.grown, reference.growth, first.given, first.taken));
+        assert_eq!(
+            (
+                b.mean, b.work, b.linear, b.grown, b.growth, heat.given, heat.taken
+            ),
+            (
+                reference.mean,
+                reference.work,
+                reference.linear,
+                reference.grown,
+                reference.growth,
+                first.given,
+                first.taken
+            )
+        );
         assert!(b.mean[2] > 0. && b.mean[2].is_finite());
         for (i, &id) in u.gas.own().zip(u.field_ids().unwrap()) {
             assert_eq!(id as usize, result.len());
             let p = u.gas.primitive(i);
-            assert!(p.density.is_finite() && p.density > 0. && p.pressure.is_finite() && p.pressure > 0.);
+            assert!(
+                p.density.is_finite()
+                    && p.density > 0.
+                    && p.pressure.is_finite()
+                    && p.pressure > 0.
+            );
             assert!(b.potential[i].iter().all(|v| v.is_finite()));
             assert!(heat.energy[i].is_finite() && heat.energy[i] >= 0.);
             result.push((b.potential[i], heat.energy[i]));
@@ -67,7 +96,8 @@ fn live_field_winds_and_sink_restart_on_new_owners() {
     let end = local::run(3, |_| {
         let mut u = reload(&path, MODEL).unwrap();
         u.step_particle_blocks(END, 1., 8).unwrap();
-        u.write_divided_checkpoint_with_clock(&final_path, CLOCK).unwrap();
+        u.write_divided_checkpoint_with_clock(&final_path, CLOCK)
+            .unwrap();
         u
     });
     let direct = local::run(1, |r| {
@@ -84,9 +114,18 @@ fn live_field_winds_and_sink_restart_on_new_owners() {
     // Canonicalize both continuations to three writers, including every
     // magnetic ledger and every particle, then compare the complete files.
     let other = dir.0.join("direct");
-    local::run(1, |_| direct[0].write_divided_checkpoint_with_clock(&other, CLOCK).unwrap());
+    local::run(1, |_| {
+        direct[0]
+            .write_divided_checkpoint_with_clock(&other, CLOCK)
+            .unwrap()
+    });
     let rewritten = dir.0.join("rewritten");
-    local::run(3, |_| reload(&other, MODEL).unwrap().write_divided_checkpoint_with_clock(&rewritten, CLOCK).unwrap());
+    local::run(3, |_| {
+        reload(&other, MODEL)
+            .unwrap()
+            .write_divided_checkpoint_with_clock(&rewritten, CLOCK)
+            .unwrap()
+    });
     assert_eq!(fs::read(final_path).unwrap(), fs::read(rewritten).unwrap());
 }
 
@@ -97,16 +136,30 @@ fn seed_clock_and_page_corruption_are_rejected() {
     local::run(2, |r| {
         let mut u = initialize(r, 2);
         let mut model = MODEL;
-        if r == 1 { model.seed *= 2.; }
+        if r == 1 {
+            model.seed *= 2.;
+        }
         assert!(u.enable_divided_stellar_field(model).is_err());
         assert!(u.carried().is_none());
         u.enable_divided_stellar_field(MODEL).unwrap();
         assert!(u.write_divided_field(&path, MODEL.seed).is_err());
-        assert!(u.write_divided_checkpoint_with_clock(&path, GravityClock::Shared).is_err());
+        assert!(
+            u.write_divided_checkpoint_with_clock(&path, GravityClock::Shared)
+                .is_err()
+        );
         u.write_divided_checkpoint_with_clock(&path, CLOCK).unwrap();
         assert!(restore(&path, config(1e8), CLOCK).is_err());
         assert!(reload(&path, StellarField { seed: 0., ..MODEL }).is_err());
-        assert!(reload(&path, StellarField { clock: GravityClock::Dark(1., 8), ..MODEL }).is_err());
+        assert!(
+            reload(
+                &path,
+                StellarField {
+                    clock: GravityClock::Dark(1., 8),
+                    ..MODEL
+                }
+            )
+            .is_err()
+        );
         assert!(reload(&path, model).is_err());
     });
     let mut bytes = fs::read(&path).unwrap();
@@ -153,11 +206,16 @@ fn all_clocks_apply_sources_and_bend_the_seed() {
                 q.momentum[0] += v * q.mass;
             }
             u.gas.refresh();
-            u.enable_divided_stellar_field(StellarField { clock, ..MODEL }).unwrap();
+            u.enable_divided_stellar_field(StellarField { clock, ..MODEL })
+                .unwrap();
             match clock {
                 GravityClock::Shared => u.step(HOLE.seed_a).unwrap(),
-                GravityClock::Dark(e, d) => { u.step_dark_blocks(HOLE.seed_a, e, d).unwrap(); }
-                GravityClock::Particles(e, d) => { u.step_particle_blocks(HOLE.seed_a, e, d).unwrap(); }
+                GravityClock::Dark(e, d) => {
+                    u.step_dark_blocks(HOLE.seed_a, e, d).unwrap();
+                }
+                GravityClock::Particles(e, d) => {
+                    u.step_particle_blocks(HOLE.seed_a, e, d).unwrap();
+                }
             }
             u
         });

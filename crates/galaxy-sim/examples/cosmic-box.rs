@@ -88,8 +88,8 @@ mod options;
 use cosmology::FlatLambdaCdm;
 use galaxy_sim::{
     cosmic::{
-        Accuracy, Background, Before, Dark, FAINT, GAMMA, GravityClock, K08Config, StarConfig, StellarField,
-        ThermalHistory, Universe, WEIGHED,
+        Accuracy, Background, Before, Dark, FAINT, GAMMA, GravityClock, K08Config, StarConfig,
+        StellarField, ThermalHistory, Universe, WEIGHED,
     },
     gas::{Conserved, Gas, Motion, Primitive, TRACERS, bounds, conserved},
     magnetic::carried::Carried,
@@ -698,7 +698,7 @@ pub(crate) fn load(path: &Path, motion: Motion) -> Result<([f64; HEAD], Gas, Vec
             | Universe::DIVIDED_STELLAR_MAGIC
             | Universe::PARTICLE_BLOCK_MAGIC
             | Universe::DIVIDED_WIND_MAGIC
-                | Universe::DIVIDED_MAGNETIC_MAGIC
+            | Universe::DIVIDED_MAGNETIC_MAGIC
     ) {
         return Err(
             "stellar checkpoint requires its original radiation and source settings".into(),
@@ -1087,7 +1087,9 @@ pub fn run(args: &[String]) -> Result<()> {
             if let Some(i) = flags.iter().position(|f| f == "--magnetic-seed") {
                 let value = flags.get(i + 1).ok_or(USAGE)?.parse::<f64>()?;
                 flags.drain(i..i + 2);
-                if peers::current().is_none() || !value.is_finite() || value < 0.
+                if peers::current().is_none()
+                    || !value.is_finite()
+                    || value < 0.
                     || flags.iter().any(|f| f == "--magnetic-seed")
                 {
                     return Err("select one finite nonnegative stellar seed with MPI".into());
@@ -1220,7 +1222,10 @@ pub fn run(args: &[String]) -> Result<()> {
         Some(_) => divided_sources(&restart, resumed)?,
         None => false,
     };
-    let stellar_field = stellar_seed.map(|seed| StellarField { seed, clock: gravity });
+    let stellar_field = stellar_seed.map(|seed| StellarField {
+        seed,
+        clock: gravity,
+    });
     if stellar_field.is_some() && (!divided || !hours.is_finite() || hours < 0.) {
         return Err("stellar fields require a divided source run and a finite time budget".into());
     }

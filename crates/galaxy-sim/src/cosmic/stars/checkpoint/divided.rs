@@ -6,8 +6,8 @@ use super::{
 };
 use crate::{
     cosmic::{GravityClock, StellarField, ThermalHistory},
-    magnetic::carried::{Carried, Heat},
     gas::bounds,
+    magnetic::carried::{Carried, Heat},
 };
 use mhd_parallel::peers::{self, Peers, current, profile::phase, range};
 use pages::Layout;
@@ -429,7 +429,8 @@ impl Universe {
             size,
             [self.gas.count(), self.particles(), s.star_count()],
             s.wind.is_some(),
-        )?.with_field(s.magnetic_seed.is_some());
+        )?
+        .with_field(s.magnetic_seed.is_some());
         let mut name = path.as_os_str().to_os_string();
         name.push(".part");
         let temp = Path::new(&name);
@@ -528,15 +529,18 @@ impl Universe {
         clock: GravityClock,
         thermal: impl Into<ThermalHistory>,
     ) -> Result<Self, Error> {
-        Self::read_source_checkpoint(path, Settings {
-            thermal: &thermal.into(),
-            background,
-            accuracy,
-            config,
-            k08,
-            clock,
-            seed: None,
-        })
+        Self::read_source_checkpoint(
+            path,
+            Settings {
+                thermal: &thermal.into(),
+                background,
+                accuracy,
+                config,
+                k08,
+                clock,
+                seed: None,
+            },
+        )
     }
 
     /// Restore the coupled MPI box. Require the exact seed and clock as
@@ -550,15 +554,18 @@ impl Universe {
         model: StellarField,
         thermal: impl Into<ThermalHistory>,
     ) -> Result<Self, Error> {
-        Self::read_source_checkpoint(path, Settings {
-            thermal: &thermal.into(),
-            background,
-            accuracy,
-            config,
-            k08,
-            clock: model.clock,
-            seed: Some(model.seed),
-        })
+        Self::read_source_checkpoint(
+            path,
+            Settings {
+                thermal: &thermal.into(),
+                background,
+                accuracy,
+                config,
+                k08,
+                clock: model.clock,
+                seed: Some(model.seed),
+            },
+        )
     }
 
     fn read_source_checkpoint(path: &Path, settings: Settings<'_>) -> Result<Self, Error> {
@@ -568,7 +575,8 @@ impl Universe {
             let mut file = File::open(path)?;
             file.read_exact(&mut bytes)?;
             let state = State::decode(&bytes, settings)?;
-            let layout = Layout::new(state.writers, state.counts, state.sources.wind.is_some())?.with_field(state.field.is_some());
+            let layout = Layout::new(state.writers, state.counts, state.sources.wind.is_some())?
+                .with_field(state.field.is_some());
             if file.metadata()?.len() != layout.length {
                 return Err(BAD);
             }

@@ -210,7 +210,12 @@ pub(super) struct Layout {
 impl Layout {
     pub(super) fn with_field(mut self, magnetic: bool) -> Self {
         if magnetic {
-            self.field = Some(Table::new(Order::Field, self.gas.count, self.gas.writers, &mut self.length));
+            self.field = Some(Table::new(
+                Order::Field,
+                self.gas.count,
+                self.gas.writers,
+                &mut self.length,
+            ));
         }
         self
     }
@@ -250,10 +255,17 @@ mod tests {
     fn page_prefixes_cover_empty_partial_and_split_runs() {
         let writers = 7;
         for count in [1, 255, 256, 257, 1024, 1025, 1791, 1792, 1793, 7183] {
-            let layout = Layout::new(writers, [count; 3], false).unwrap().with_field(true);
+            let layout = Layout::new(writers, [count; 3], false)
+                .unwrap()
+                .with_field(true);
             let gas = crate::gas::bounds(count, writers);
             let mut cursor = super::super::HEADER as u64;
-            for table in [&layout.gas, &layout.dark, &layout.stars, layout.field.as_ref().unwrap()] {
+            for table in [
+                &layout.gas,
+                &layout.dark,
+                &layout.stars,
+                layout.field.as_ref().unwrap(),
+            ] {
                 for rank in 0..writers {
                     let expected = match table.order {
                         Order::Gas { .. } | Order::Field => gas[rank + 1] - gas[rank],

@@ -48,7 +48,9 @@ impl Universe {
             && model.seed >= 0.
             && z.is_finite();
         if !peers::agree(ready) || !peers::alike(&[model.seed, mode, eta, f64::from(depth)]) {
-            return Err(CosmicError::Setup("invalid or inconsistent stellar field settings"));
+            return Err(CosmicError::Setup(
+                "invalid or inconsistent stellar field settings",
+            ));
         }
         let field = Carried::uniform(&self.gas, [0., 0., z])
             .and_then(|b| b.damped(&self.gas))
@@ -56,7 +58,11 @@ impl Universe {
         self.restore_stellar_field(model, field)
     }
 
-    pub(super) fn restore_stellar_field(&mut self, model: StellarField, field: Carried) -> Result<(), CosmicError> {
+    pub(super) fn restore_stellar_field(
+        &mut self,
+        model: StellarField,
+        field: Carried,
+    ) -> Result<(), CosmicError> {
         let ids = self.gas.own().map(|i| self.gas.name(i) as u32).collect();
         self.attach_field_mode(field, ids, model.clock, Some(model.seed))
     }
