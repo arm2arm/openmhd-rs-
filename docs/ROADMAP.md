@@ -19,19 +19,19 @@ memory limitation remain on record. The [scientific release](M5_RELEASE.md)
 replays offline. This checklist covers engineering decisions.
 It does not establish a general solution for magnetized galaxies or discs.
 
-**Across all milestones, 134 of 144 items are checked (93.1%).** The
+**Across all milestones, 135 of 144 items are checked (93.8%).** The
 [25 December graph](https://github.com/arm2arm/openmhd-rs-/blob/cb8a0cadc1d5cf2c44f0b51c21d5b8f0089839a4/docs/ROADMAP.md)
 recorded 101. Eight core and release decisions, seventeen disc items,
-six dark matter items and two gas items account for
+six dark matter items and three gas items account for
 the increase. Adding UV reionization and cooling tables to C3 brings
-the total to 144. Three disc items and seven cosmology items remain open.
+the total to 144. Three disc items and six cosmology items remain open.
 
 | Active milestone | Checked | Open | Next comparison |
 | --- | ---: | ---: | --- |
 | M6a · magnetic sheet | 8/10 | 2 | Resolve [six failed mean Q checks](../benchmarks/discs/sheet-turbulence/README.md) with longer histories and finer grids, then compare the magnetised series. |
 | M6b · stratified disc | 9/10 | 1 | Compare stratified turbulence and dust scale heights with the published results. |
 | C1 · dark matter | 10/10 | 0 | Closed by the owner on 30 December 2026 with one failed halo count on record. |
-| C2 · expanding gas and MHD | 15/18 | 3 | Resolve the shock, extend the [planar flux check](../benchmarks/cosmology/magnetic-expansion/growth/motion/flux/README.md) to general motion and compare a matched box. |
+| C2 · expanding gas and MHD | 16/18 | 2 | Extend the [planar flux check](../benchmarks/cosmology/magnetic-expansion/growth/motion/flux/README.md) to general motion and compare a matched box. |
 | [C3 · galaxy formation](https://github.com/arm2arm/openmhd-rs-/milestone/2) | 0/4 | 4 | Validate the UV background and cooling tables, measure [MPI source scaling](galaxy/COSMIC_MPI.md) and test star formation and feedback in resolved haloes across mass resolutions. |
 
 The [30 December comparison of cosmology and magnetic transport](../benchmarks/roadmap-20261230/README.md)
@@ -1473,7 +1473,7 @@ bands. Both shared-step campaigns remain failed. The adaptive histories
   pressure of the [plane collapse](../benchmarks/cosmology/gas-box/angle/heat/README.md#before-the-fold) hold together at 64³:
   energy is open by at most 0.034%, the heat is within 0.3% of the exact one and near the plane within 1.3%.
   In the full box the energy equation closes to 0.09% of the kinetic energy. The failures above stay recorded.
-- [ ] Resolve the gas shock and quantify heating before the fold.
+- [x] Resolve the gas shock and quantify heating before the fold.
   - The [affine inertia control](../benchmarks/cosmology/gas-box/shock/planes/inertia/RESULTS.md)
     on 30 December missed the 30% front and 10% heat limits with
     +47.54% and +11.67% at a = 1.20. The [subcell work check](../benchmarks/cosmology/gas-box/shock/planes/subcell/RESULTS.md)
@@ -1554,7 +1554,10 @@ bands. Both shared-step campaigns remain failed. The adaptive histories
   [third registration](../benchmarks/cosmology/gas-box/shock/HALF.md) that joins light cells runs through. At a = 1.5 its total heat is
   within 0.2% of the reference, but the profiles of density and heat miss their limits at 64³.
   A [fourth registration](../benchmarks/cosmology/gas-box/shock/STACKS.md) with smoother gravity and cells that move in stacks
-  keeps every limit at 64³ on both clocks. Its run with 128³ cells is not finished, so the item stays open.
+  keeps every limit at 64³ on both clocks and at 128³.
+  **Closed on 31 December 2026 for the 3D moving mesh of the galaxy program.** At 128³ the heat before the fold is within 0.7% of pure compression.
+  After it the profiles of density and heat are within 4.8% and 2.8% of the independent solution, and all errors fall from 32³ to 64³ to 128³.
+  This holds for a plane wave. The one-dimensional solver and the first three registrations keep their failures.
 
 - [x] [Planar pilot with gas and collisionless matter](../benchmarks/cosmology/planar-gas/README.md).
   Six REANA workflows covered uniform expansion, growth and collapse
