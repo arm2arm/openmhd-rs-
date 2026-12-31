@@ -5099,3 +5099,9 @@ The question was: "Should I tell that session to mark it ready and merge it?", a
 **15:51 UTC · Hermes in Orca (user)**
 
 > https://github.com/arm2arm/openmhd-rs-/issues/488
+
+**21:05 UTC · OpenCode in Orca (user)**
+
+> M6a go ahead and fix it
+
+The owner asked to take over and fix the open M6a disc-turbulence items. This follows a check that no M5a item exists; M6a is at 8/10 with the hydro Q mean and magnetised comparisons open.
