@@ -18,7 +18,7 @@ flowchart TD
     A["Synchronized gas, dark matter, stars and optional central sink"] --> B["Agree on controls and stage a private trial"]
     B --> C["Choose outer endpoint from gravity, gas, seed epoch and growth bounds"]
     C --> D["Opening gravity kick"]
-    D --> E["Gas flow on the Courant schedule"]
+    D --> E["Gas and optional magnetic field on the Courant schedule"]
     D --> F{"Which short gravity clock?"}
     F -->|Shared| Q["Drift dark matter, stars and sink once"]
     F -->|Dark matter| P["Subcycle dark pairs, drift stars and sink once"]
@@ -87,6 +87,55 @@ The choice depends on the evolving system and the force criterion.
 The [MPI example](../../apps/openmhd-mpi/examples/cosmic-stars-mpi.rs)
 is a benchmark driver. The [file-based driver](../../apps/openmhd-mpi/examples/cosmic-box-mpi.rs)
 accepts the same thermal and K08 controls, plus paired winds.
+
+## Magnetic field with live sources
+
+In a new MPI stellar run, add `--magnetic-seed 1e-12` to seed a uniform
+comoving a²B along +z in h gauss. Repeat the flag and value on restart.
+An explicit zero activates the same field solver with zero field.
+Omitting the flag retains the earlier hydrodynamic path. Use one or more
+MPI ranks and a fixed number of gas cells. No split, merge or gas
+reordering is supported on this path. All three gravity clocks are
+available. Only short-range collisionless gravity subcycles.
+
+The field solver uses √a times the comoving field in box units, with
+magnetic pressure B²/2 in those units. It transports the vector potential,
+applies the Lorentz force and accounts for expansion and heat exchange
+during the gas step. The endpoint source update changes the contents of
+the gas at fixed volume. The field, including its magnetic energy, remains
+on the gas mesh as stars form or the hole takes gas. There is no model
+for flux removal by these particles. Winds and thermal events affect
+subsequent field evolution through the gas. This split is experimental.
+
+Call `enable_divided_stellar_field(StellarField { seed, clock })` after
+source setup and before stepping. Each trial copies owner values to its
+new ghost layout. The gas, stellar events, gravitational state, field
+and energy accounts commit together after the source checks. Use
+`write_divided_checkpoint_with_clock` and
+`from_divided_magnetic_checkpoint` with that same clock and model.
+
+The `C3part04` file binds the seed and explicit gravity schedule to the
+source configuration. It stores the mean field, fallback count, work,
+expansion, growth and heat ledgers in the header, plus a fourth paged
+table in gas ID order. Each field row contains three binary64 potential
+components and the magnetic cell energy. The reader rebuilds ghosts
+from those owned rows. A separate gas-only `.field` file is never used.
+
+Each `b-{a}.bin` sample contains three little-endian binary64 values
+per gas ID, in h gauss. The full epoch string matches `a-{a}.bin`.
+After the 13 original columns of `history.tsv`, the solver writes the
+volume mean of |a²B|²/2, volume- and mass-weighted mean magnitudes,
+peak magnitude, two divergence ratios, peak magnetic to gas pressure,
+field energy, energy gained through expansion, work, heat given and
+taken, and the linear fallback count. Add the field energy separately
+when accounting for the total. The divergence ratios are
+Σ V V^(1/3) |D| / Σ V |B| for the trace of the fitted gradient and for
+the signed sum of face fluxes using arithmetic mean fields divided by
+cell volume. Both ratios are undefined for a zero field. On restart
+the reader verifies the magnetic sample if it coincides with the
+checkpoint. A timed save may be newer than the last sample.
+
+See the [registered MPI controls](../../benchmarks/cosmology/formation-history/magnetic/MPI.md).
 
 ## Run and resume on a different rank count
 
@@ -224,8 +273,9 @@ even with a single reader.
 For an explicit `GravityClock` use `write_divided_checkpoint_with_clock`
 and `from_divided_checkpoint_with_clock` with the same arguments,
 passing `GravityClock::Shared`, `GravityClock::Dark(eta, maximum_bin)`
-or `GravityClock::Particles(eta, maximum_bin)` last. Without winds,
-shared and dark-only runs retain `C3part01` and joint particle clocks
+or `GravityClock::Particles(eta, maximum_bin)` last. The following three
+layouts apply when no magnetic seed is supplied. Without winds, shared
+and dark-only runs retain `C3part01` and joint particle clocks
 use `C3part02`. Wind runs use `C3part03`. This layout records the clock
 type explicitly, the two wind controls and cumulative budgets, and
 adds one binary64 reserve to each gas row. A collective check compares

@@ -180,7 +180,8 @@ rates use the accepted endpoint z = 1/a − 1. Direct rates include a cold
 extension to 0.01 K. Temperatures above 10⁸ K (10¹⁰ K with K08) or metal
 fractions outside 0–2% can reject the step. Tables impose their own
 density, temperature, abundance and epoch bounds. The source omits
-molecular cooling, delayed return and magnetic fields.
+molecular cooling and delayed return. The [MPI magnetic control](COSMIC_MPI.md#magnetic-field-with-live-sources)
+keeps the field on the gas mesh during source transfers.
 
 For Mpc/h, 10¹⁰ solar masses/h and km/s, the SI conversion factors are
 L = 1000 × `system::LENGTH` / h, M = `system::MASS` / h and V = 1000.
@@ -242,6 +243,9 @@ for the registered tagged particle-block cases.
   changes above. It accumulates a² times each debit divided by MV² at the
   epoch of the kick, even if some energy was reserved at an earlier epoch.
   An event mass is independent of whether the gas ever leaves a galaxy.
+- Magnetic MPI stellar runs store the field and source state together
+  in `C3part04`. Repeat `--magnetic-seed` with the original value and
+  the same clock. The following formats apply with this flag omitted.
 - Distributed wind runs use `C3part03` for all clocks. The writer
   adds the local unspent joules to each gas record and the global
   wind budgets to the header. All readers must specify the original
