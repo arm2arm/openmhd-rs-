@@ -46,7 +46,7 @@ LOWER = "af8461883330280c0d6a83cacc11d2906c5fdd6d6c19edf2608dab7f59af98bf"
 PARENT = "ad00da80139ff88a8ec16dd4b2630e0c45b5b96e21e17953e176166f99f173f8"
 
 
-def stage(root, case, parent=None, method=None, pair=None, *, magnetic=False):
+def stage(root, case, parent=None, method=None, pair=None, *, magnetic=False, large_ranks=16):
     mpi = method is None
     low = case.startswith("low-")
     large = case.removeprefix("low-") in VOLUMES
@@ -66,7 +66,8 @@ def stage(root, case, parent=None, method=None, pair=None, *, magnetic=False):
     ranks = (16 if case == "resume" else 8) if large else (2 if mpi else 1)
     if magnetic:
         assert large and pair is None and method is None
-        ranks = (4 if case == "low-resume" else 8) if low else 16
+        assert large_ranks in (8, 16)
+        ranks = (4 if case == "low-resume" else 8) if low else large_ranks
     if method in (COUPLED[0], COUPLED[3]):
         ranks = 3
     memory = "24Gi" if large else "4Gi"
@@ -147,7 +148,10 @@ if __name__ == "__main__":
                                       "fieldcheck", "fieldbox", "fieldresume", "field64check", "field64box",
                                       "gridcheck", "gridbox", "lowcheck", "lowbox"])
     cli.add_argument("--parent", type=Path)
+    cli.add_argument("--field64-ranks", type=int, choices=(8, 16))
     args = cli.parse_args()
+    if args.field64_ranks is not None and not args.group.startswith("field64"):
+        cli.error("--field64-ranks applies only to the 64³ magnetic cases")
     base = args.build_folder
     if args.group == "units":
         for i, method in enumerate(METHODS):
@@ -176,4 +180,5 @@ if __name__ == "__main__":
                       lowcheck=["low-"+key for key in GRIDCHECK],
                       lowbox=["low-"+key for key in GRIDBOX])
         for name in groups.get(args.group, (args.group,)):
-            stage(base, name, args.parent, magnetic=args.group.startswith("field"))
+            stage(base, name, args.parent, magnetic=args.group.startswith("field"),
+                  large_ranks=args.field64_ranks or 16)

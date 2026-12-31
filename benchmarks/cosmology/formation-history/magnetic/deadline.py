@@ -63,7 +63,7 @@ def run(plan, env):
             [float(line.split()[1]) for line in src.splitlines()[1:]] == [.0100001, .0100002],
             "one source row per interval")
     physical = dict(gas=digest(data), comoving=digest(b), sources=digest(src),
-                    history=[row[:2]+row[3:] for row in rows])
+                    history=[row[:12]+row[13:] for row in rows])
     raw = (json.dumps(physical, sort_keys=True, indent=2)+"\n").encode()
     Path("physical.bin").write_bytes(raw)
     return dict(calls=calls, physical=digest(raw))
