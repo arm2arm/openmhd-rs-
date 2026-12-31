@@ -1,0 +1,68 @@
+{
+  "direct": {
+    "plan": "a09cce48958c4f791c2a675bba0449df11730860198d445d69b9efc7b025db2d",
+    "result": "1ba2519829bb7bab8d67159cb4e4c6587aea67c1677efceb3860318efaeb50f3",
+    "workflow": {
+      "ended": "2026-12-31T12:33:46",
+      "name": "om26-uv-5a2853fc18-public",
+      "run_number": "1.4",
+      "started": "2026-12-31T12:02:58",
+      "status": "finished"
+    }
+  },
+  "finetransfer": {
+    "plan": "fb3bde3e7cf1f2131198d7e4657694c8498b0d75cecec48d0224f81217a9406b",
+    "result": "e6872b33495392daabb82b32b13114bb148e74b6cae7461f5722d8ac87da48e9",
+    "workflow": {
+      "ended": "2026-12-31T12:01:09",
+      "name": "om26-uv-54bba77fa0-fine",
+      "run_number": "1.3",
+      "started": "2026-12-31T12:00:48",
+      "status": "finished"
+    }
+  },
+  "gridfine": {
+    "plan": "910ff1a388ae58619c00cf1d85edce55d061b14e319f72f29159c5dd7455d6a8",
+    "result": "0ce06ce52943f808dbf0249f1d62777baa3a2d7476a472d316839f7a00cce9fe",
+    "workflow": {
+      "ended": "2026-12-31T12:06:09",
+      "name": "om26-uv-54bba77fa0-fine",
+      "run_number": "1.4",
+      "started": "2026-12-31T12:02:56",
+      "status": "finished"
+    }
+  },
+  "transfer": {
+    "plan": "bb5cdb2b005a54efa2feb3eea241fa6bebb0eccc79249806d3d2abd03f862d8d",
+    "result": "78d4cc564472a96c6b821984f3e750ec4bae7d5d4a8aa84268fc2239197bd915",
+    "workflow": {
+      "ended": "2026-12-31T12:01:07",
+      "name": "om26-uv-153f47d4de-zero",
+      "run_number": "1.3",
+      "started": "2026-12-31T12:00:46",
+      "status": "finished"
+    }
+  },
+  "zero": {
+    "plan": "1c789ac10f49d0e7e192c09e71c9281e753c535e20808b350b72c47eb34c5db0",
+    "result": "2c368512a048cced2af4835d1615c6f87279170f1acc3135159b3070abb54167",
+    "workflow": {
+      "ended": "2026-12-31T12:06:08",
+      "name": "om26-uv-153f47d4de-zero",
+      "run_number": "1.4",
+      "started": "2026-12-31T12:02:54",
+      "status": "finished"
+    }
+  },
+  "zerotransfer": {
+    "plan": "50153a7f0a38518fb710a208c0f4e322b5aa7a782194c8a702d0e0a8928deda3",
+    "result": "c3fae5b6293d473f32c64cfad5856d7c9a6e7186e60fedaf879eeb2e951d1260",
+    "workflow": {
+      "ended": "2026-12-31T12:02:05",
+      "name": "om26-uv-5a2853fc18-public",
+      "run_number": "1.3",
+      "started": "2026-12-31T12:00:50",
+      "status": "finished"
+    }
+  }
+}

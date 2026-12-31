@@ -1,0 +1,65 @@
+{
+  "cases": "401ada770cea670f75fe0df08d28a5b5edf4568c115998f87b276391dd606c20",
+  "control_receipts": "5b471b3fce97b8e45d855978002130ca7e1eaa361bf36357418439821c0f6200",
+  "eight_cases": "4fbba964902e851f330d7dbcfc8df883f0b4e85062e205943b70675bb8c2c3e0",
+  "radiation_cases": "b823c1a8ba6fa1b0683b10cdfbc073ba42dd2d09ad755949b62603b87e12b336",
+  "reductions": [
+    {
+      "outputs": {
+        "comparison.json": "94dd8ea3370577d77b64b94c506676427ffc8336aa3baea93f706413905bdb4a",
+        "records.tar.xz": "f5d2665d4d00d0dbbc5d4299e1fad19d5a38a3846d806acdc958cbbd680ed0b3"
+      },
+      "spec": "a74609664aa8cd243f82369de1b1df6bce8220531b28895120a7faed7ba42814",
+      "workflow": {
+        "ended": "2026-12-31T11:39:26",
+        "name": "om26-g3b-e582f86041-compare",
+        "run_number": "1",
+        "started": "2026-12-31T11:39:17",
+        "status": "finished"
+      }
+    },
+    {
+      "outputs": {
+        "radiation.json": "1ef39d3814e3f5514308ed35a03b59a61506bb39af84ea16c068c1252fbea0f9",
+        "radiation.tar.xz": "9e1f03e71a904eef7ae2dd1a1039e70e9fa7512d1ea7d4d36fc0d2234bb23b10"
+      },
+      "spec": "c64625c31247dfdf714ca83ed580ff2d2679674b53aec934ecd640ee5761f76b",
+      "workflow": {
+        "ended": "2026-12-31T11:43:48",
+        "name": "om26-g3b-4bc78d03ba-compare",
+        "run_number": "1",
+        "started": "2026-12-31T11:43:42",
+        "status": "finished"
+      }
+    },
+    {
+      "outputs": {
+        "resolution.json": "da0b05575c3dd7022a3b8180aa5a52aee8097d8bd740811e870f56afd2c1dffd",
+        "resolution.tar.xz": "0121e3df7a943a8e26cf6795be586c3d2ca98505670e08529c82463c62488e29"
+      },
+      "spec": "ba3c4e8c476ddffbea82f076f990f9877259237b96fc49511aefb5ae09ef2397",
+      "workflow": {
+        "ended": "2026-12-31T12:40:05",
+        "name": "om26-g3b-b0670c4507-compare",
+        "run_number": "1",
+        "started": "2026-12-31T12:39:59",
+        "status": "finished"
+      }
+    },
+    {
+      "outputs": {
+        "eight/resolution.json": "d54a35aa26cc333782413d254f309c2e54e098228911f767230f4b53c85cf69f",
+        "eight/resolution.tar.xz": "0e29ccab46d61803e4fe24bf1c1558d74f61558453c5c10745fc177662a7e4b1"
+      },
+      "spec": "15b6a100757e330bf3586b142e5f473b16e91111a1488f2d59fe08d29c23d2af",
+      "workflow": {
+        "ended": "2026-12-31T12:34:14",
+        "name": "om26-g3b-00653a1cba-compare",
+        "run_number": "1",
+        "started": "2026-12-31T12:34:08",
+        "status": "finished"
+      }
+    }
+  ],
+  "resolution_cases": "436b56f3c1e0e96b249b3b92ba41e0f6663311926a3c47478d4b2456ad5360b2"
+}
