@@ -205,6 +205,8 @@ pub struct Universe {
     carried: Option<Carried>,
     /// Persistent labels of the owned magnetic gas rows, in the current curve order.
     field_ids: Option<Vec<u32>>,
+    /// The only permitted gravity schedule for an attached divided field.
+    field_clock: GravityClock,
     /// Scale factor.
     pub a: f64,
     pub steps: u64,
@@ -329,6 +331,7 @@ impl Universe {
             sources,
             carried: None,
             field_ids: None,
+            field_clock: GravityClock::Shared,
             a,
             steps: 0,
             repeated: 0,
@@ -878,6 +881,7 @@ impl Universe {
     // A rank selecting the wrong method must not enter a different solver.
     fn matching_step(&self, end: f64, clock: GravityClock) -> bool {
         let (mode, eta, maximum) = clock.settings();
+        let selected = self.field_ids.is_none() || self.field_clock == clock;
         self.accuracy.matches(
             self.background,
             &self.gas,
@@ -896,8 +900,9 @@ impl Universe {
                 self.lightest,
                 self.heaviest,
                 f64::from(self.field_ids.is_some()),
+                f64::from(selected),
             ],
-        )
+        ) && selected
     }
 
     /// Advances by one step that ends at the scale factor `end` at the latest.

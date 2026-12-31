@@ -19,8 +19,10 @@
 //! `motion.txt` and must match on restart. See [`Universe::step_dark_blocks`].
 //!
 //! With MPI, opt in via `gas-magnetic-mpi START.csv GROUP END HOURS FOLDER SEED`.
-//! Use the common clock. Keep each .field companion next to the native
-//! snapshot. The companion contains the owned row labels and heat ledger.
+//! This uses the common clock. For dark substeps instead, use
+//! `gas-magnetic-mpi-blocks START.csv GROUP END HOURS FOLDER SEED ETA MAX_BIN`.
+//! Keep each .field companion with its native snapshot. It binds the clock,
+//! ordered row labels and heat ledger, including across rank changes.
 //!
 //! `cosmic-box gas-magnetic START.csv GROUP END HOURS FOLDER SEED` is `gas` with a magnetic
 //! field, see `benchmarks/cosmology/gas-box/magnetic/PROTOCOL.md`. At the start it is the same
@@ -193,7 +195,7 @@ type Vec3Index = [usize; 3];
 fn motion(kind: &str) -> Motion {
     match kind {
         "gas-collapsing" | "gas-refined" => Motion::Collapsing,
-        "gas-angled" | "gas-magnetic" | "gas-magnetic-mpi" => Motion::Angled,
+        "gas-angled" | "gas-magnetic" | "gas-magnetic-mpi" | "gas-magnetic-mpi-blocks" => Motion::Angled,
         _ => Motion::Flow,
     }
 }
@@ -1015,7 +1017,7 @@ pub fn run(args: &[String]) -> Result<()> {
             return Err("different cosmic-box arguments across ranks".into());
         }
     }
-    const USAGE: &str = "expected {gas|gas-collapsing|gas-refined|gas-flow|dark} START.csv GROUP END HOURS FOLDER [--dark-blocks ETA MAX_BIN | --dark-ids], gas-magnetic START.csv GROUP END HOURS FOLDER SEED [--dark-blocks ETA MAX_BIN], gas-magnetic-mpi START.csv GROUP END HOURS FOLDER SEED or {stars-zero-uv|stars-test-uv|stars-fg20|stars-fg20-dark} {START.csv GROUP|--dense SIDE|--c2-{flow,collapsing,angled} SNAPSHOT} END HOURS FOLDER H TARGET SEED [--uv-dex D] [--source-stops A1,A2,...] [--cooling-grid z4|z4-fine] [--k08-bh SEED_A DARK_INDEX RADIUS_KPC_H] [--wind-fraction F --wind-loading ETA] [--dark-blocks ETA MAX_BIN | --particle-blocks ETA MAX_BIN]";
+    const USAGE: &str = "expected {gas|gas-collapsing|gas-refined|gas-flow|dark} START.csv GROUP END HOURS FOLDER [--dark-blocks ETA MAX_BIN | --dark-ids], gas-magnetic START.csv GROUP END HOURS FOLDER SEED [--dark-blocks ETA MAX_BIN], gas-magnetic-mpi START.csv GROUP END HOURS FOLDER SEED, gas-magnetic-mpi-blocks START.csv GROUP END HOURS FOLDER SEED ETA MAX_BIN or {stars-zero-uv|stars-test-uv|stars-fg20|stars-fg20-dark} {START.csv GROUP|--dense SIDE|--c2-{flow,collapsing,angled} SNAPSHOT} END HOURS FOLDER H TARGET SEED [--uv-dex D] [--source-stops A1,A2,...] [--cooling-grid z4|z4-fine] [--k08-bh SEED_A DARK_INDEX RADIUS_KPC_H] [--wind-fraction F --wind-loading ETA] [--dark-blocks ETA MAX_BIN | --particle-blocks ETA MAX_BIN]";
     let [kind, input, group, end, hours, folder, extra @ ..] = args else {
         return Err(USAGE.into());
     };
@@ -1028,10 +1030,15 @@ pub fn run(args: &[String]) -> Result<()> {
     let mut k08 = None;
     let mut gravity = GravityClock::Shared;
     let mut seed = None;
-    let mpi_field = kind == "gas-magnetic-mpi";
+    let mpi_blocks = kind == "gas-magnetic-mpi-blocks";
+    let mpi_field = mpi_blocks || kind == "gas-magnetic-mpi";
     let stars = match (kind, extra) {
-        ("gas-magnetic" | "gas-magnetic-mpi", [value, flags @ ..]) => {
-            if mpi_field && (peers::current().is_none() || !flags.is_empty()) {
+        ("gas-magnetic" | "gas-magnetic-mpi" | "gas-magnetic-mpi-blocks", [value, flags @ ..]) => {
+            if mpi_blocks {
+                if peers::current().is_none() {
+                    return Err("gas-magnetic-mpi-blocks requires MPI".into());
+                }
+            } else if mpi_field && (peers::current().is_none() || !flags.is_empty()) {
                 return Err("gas-magnetic-mpi requires MPI and the shared clock".into());
             }
             if !mpi_field && peers::current().is_some_and(|p| p.size() > 1) {
@@ -1043,8 +1050,11 @@ pub fn run(args: &[String]) -> Result<()> {
             }
             seed = Some(field);
             match flags {
-                [] => {}
-                [flag, eta, maximum] if flag == "--dark-blocks" => {
+                [eta, maximum] if mpi_blocks => {
+                    gravity = Some(block_clock(eta, maximum)?).into();
+                }
+                [] if !mpi_blocks => {}
+                [flag, eta, maximum] if !mpi_blocks && flag == "--dark-blocks" => {
                     gravity = Some(block_clock(eta, maximum)?).into();
                 }
                 _ => return Err(USAGE.into()),
@@ -1311,7 +1321,7 @@ pub fn run(args: &[String]) -> Result<()> {
         }
         if let Some(seed) = seed {
             if mpi_field && resumed {
-                run.read_divided_field(&restart, seed)?;
+                run.read_divided_field_with_clock(&restart, seed, gravity)?;
             } else {
                 let field = if resumed {
                     Carried::from_bytes(&fs::read(magnetic(&restart))?, &fs::read(&restart)?)?
@@ -1320,7 +1330,7 @@ pub fn run(args: &[String]) -> Result<()> {
                     Carried::uniform(&run.gas, mean)?.damped(&run.gas)?
                 };
                 if mpi_field {
-                    run.carry_divided(field)?;
+                    run.carry_divided_with_clock(field, gravity)?;
                 } else {
                     run.carry(field)?;
                 }
@@ -1452,7 +1462,13 @@ pub fn run(args: &[String]) -> Result<()> {
                     }
                 }
                 GravityClock::Dark(eta, maximum) => {
-                    let report = universe.step_dark_blocks(boundary, eta, maximum)?;
+                    let report = if mpi_field {
+                        peers::profile::phase("magnetic step", || {
+                            universe.step_dark_blocks(boundary, eta, maximum)
+                        })?
+                    } else {
+                        universe.step_dark_blocks(boundary, eta, maximum)?
+                    };
                     if writes() {
                         println!(
                             "dark-blocks step={} a={} bins={:?} kicks={:?} drifts={}",

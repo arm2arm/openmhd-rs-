@@ -1,7 +1,7 @@
 //! Magnetic companion for the native periodic gas file. Ranks read and write
 //! disjoint row ranges. Only the writer streams the two files for the SHA-256
 //! binding. That verification does not load either catalogue into memory.
-use super::{Carried, Universe, current, peers};
+use super::{Carried, GravityClock, Universe, current, peers, valid_clock};
 use crate::magnetic::carried::Heat;
 use sha2::{Digest, Sha256};
 use std::fs::{File, OpenOptions, rename};
@@ -9,6 +9,21 @@ use std::io::{self, Error, Read, Seek, SeekFrom, Write};
 use std::path::Path;
 
 const MAGIC: &[u8; 8] = b"FMPI0001";
+const BLOCK_MAGIC: &[u8; 8] = b"FMPI0002";
+
+fn tag(clock: GravityClock) -> &'static [u8; 8] {
+    if clock == GravityClock::Shared {
+        MAGIC
+    } else {
+        BLOCK_MAGIC
+    }
+}
+
+fn same_controls(seed: f64, clock: GravityClock) -> bool {
+    let (mode, eta, depth) = clock.settings();
+    peers::alike(&[seed, mode, eta, f64::from(depth)])
+}
+
 const META: usize = 16;
 const HEAD: u64 = 8 + 32 + 32 + 8 * META as u64;
 const CELL: usize = 9;
@@ -50,9 +65,16 @@ fn put(out: &mut impl Write, values: impl IntoIterator<Item = f64>) -> io::Resul
 }
 
 impl Universe {
-    fn field_config(&self, seed: f64) -> [u8; 32] {
+    fn field_config(&self, seed: f64, clock: GravityClock) -> [u8; 32] {
         let s = self.accuracy;
         let mut hash = Sha256::new();
+        // Preserve the original shared-clock bytes. For a block clock
+        // bind the exact schedule even if the motion label is replaced.
+        if let GravityClock::Dark(eta, depth) = clock {
+            hash.update(BLOCK_MAGIC);
+            hash.update(eta.to_le_bytes());
+            hash.update([depth]);
+        }
         let controls = [
             seed,
             self.a,
@@ -106,9 +128,10 @@ impl Universe {
             && self.gas.part().is_some()
             && self.pull.len() == self.gas.own().len() + self.dark.len()
             && self.loads.len() == self.pull.len()
+            && valid_clock(self.field_clock, self.particles())
             && seed.is_finite()
             && current().is_some();
-        if !peers::agree(valid) || !peers::alike(&[seed]) {
+        if !peers::agree(valid) || !same_controls(seed, self.field_clock) {
             return Err(Error::other("not a divided magnetic snapshot"));
         }
         let primary = current().unwrap().rank() == 0;
@@ -120,9 +143,9 @@ impl Universe {
             if primary {
                 let mut file = File::create(&tmp)?;
                 file.set_len(end + 32)?;
-                file.write_all(MAGIC)?;
+                file.write_all(tag(self.field_clock))?;
                 file.write_all(&stream(File::open(path)?)?)?;
-                file.write_all(&self.field_config(seed))?;
+                file.write_all(&self.field_config(seed, self.field_clock))?;
                 let [x, y, z] = field.mean;
                 let meta: [f64; META] = [
                     f64::from_bits(field.linear),
@@ -193,28 +216,40 @@ impl Universe {
     /// corresponding native gas, dark particles and clock. Each rank reads
     /// only its assigned range of potential and previous gravity data.
     pub fn read_divided_field(&mut self, path: &Path, seed: f64) -> io::Result<()> {
+        self.read_divided_field_with_clock(path, seed, GravityClock::Shared)
+    }
+
+    /// Restore a divided field with the gravity schedule used by its writer.
+    /// Rank counts can change, but the selected clock and seed must match.
+    pub fn read_divided_field_with_clock(
+        &mut self,
+        path: &Path,
+        seed: f64,
+        clock: GravityClock,
+    ) -> io::Result<()> {
         let valid = self.divided.is_some()
+            && valid_clock(clock, self.particles())
             && self.carried.is_none()
             && self.sources.is_none()
             && self.gas.part().is_some()
             && current().is_some()
             && seed.is_finite();
-        if !peers::agree(valid) || !peers::alike(&[seed]) {
+        if !peers::agree(valid) || !same_controls(seed, clock) {
             return Err(Error::other("not a divided gas restart"));
         }
         let rank = current().unwrap().rank();
         let (start, dark, end) = self.field_offsets();
         let mut file = vote(File::open(path.with_extension("field")))?;
         let metadata = vote((|| {
-            let mut tag = [0; 8];
+            let mut magic = [0; 8];
             let mut native = [0; 32];
             let mut config = [0; 32];
-            file.read_exact(&mut tag)?;
+            file.read_exact(&mut magic)?;
             file.read_exact(&mut native)?;
             file.read_exact(&mut config)?;
-            if &tag != MAGIC
+            if &magic != tag(clock)
                 || file.metadata()?.len() != end + 32
-                || config != self.field_config(seed)
+                || config != self.field_config(seed, clock)
             {
                 return Err(Error::other("incompatible magnetic companion"));
             }
@@ -307,7 +342,7 @@ impl Universe {
             grown,
             growth,
         };
-        self.restore_divided_field(field, labels)
+        self.attach_field(field, labels, clock)
             .map_err(|e| Error::other(e.to_string()))?;
         (self.pace, self.weighed, self.potential, self.released) =
             (pace, weighed, potential, released);

@@ -1,7 +1,15 @@
 //! Collective opt-in for a field with fixed, persistent gas identities.
-use super::{Carried, CosmicError, Universe, current, exchange_sized, peers};
+use super::{Carried, CosmicError, GravityClock, Universe, current, exchange_sized, peers};
 
 mod checkpoint;
+
+fn valid_clock(clock: GravityClock, dark: usize) -> bool {
+    match clock {
+        GravityClock::Shared => true,
+        GravityClock::Dark(eta, depth) => dark > 0 && eta.is_finite() && eta > 0. && depth <= 16,
+        GravityClock::Particles(..) => false,
+    }
+}
 
 impl Universe {
     /// Attach the same damped magnetic model as the reference gas box. Every
@@ -9,11 +17,22 @@ impl Universe {
     /// The initial global gas row is the cell's label, independent of later
     /// Hilbert sorting. Restart via [Self::restore_divided_field].
     pub fn carry_divided(&mut self, field: Carried) -> Result<(), CosmicError> {
+        self.carry_divided_with_clock(field, GravityClock::Shared)
+    }
+
+    /// Pin the gravity schedule before the first divided magnetic step.
+    /// Use [Self::step] for a shared clock, [Self::step_dark_blocks] for
+    /// short-range dark gravity. The gas and field always advance together.
+    pub fn carry_divided_with_clock(
+        &mut self,
+        field: Carried,
+        clock: GravityClock,
+    ) -> Result<(), CosmicError> {
         if !peers::agree(self.steps == 0) {
             return Err(CosmicError::Setup("cannot seed a field after stepping"));
         }
         let ids = self.gas.own().map(|i| self.gas.name(i) as u32).collect();
-        self.restore_divided_field(field, ids)
+        self.attach_field(field, ids, clock)
     }
 
     /// The stable labels of the owned magnetic gas rows in current order.
@@ -30,9 +49,20 @@ impl Universe {
         field: Carried,
         ids: Vec<u32>,
     ) -> Result<(), CosmicError> {
+        self.attach_field(field, ids, GravityClock::Shared)
+    }
+
+    fn attach_field(
+        &mut self,
+        field: Carried,
+        ids: Vec<u32>,
+        clock: GravityClock,
+    ) -> Result<(), CosmicError> {
         let peers = current().ok_or(CosmicError::Setup("missing magnetic peers"))?;
+        let (mode, eta, depth) = clock.settings();
         let gas = &self.gas;
-        let ready = self.divided.is_some()
+        let ready = valid_clock(clock, self.particles())
+            && self.divided.is_some()
             && self.sources.is_none()
             && self.carried.is_none()
             && self.field_ids.is_none()
@@ -72,6 +102,9 @@ impl Universe {
             heat.given,
             heat.taken,
             self.a,
+            mode,
+            eta,
+            f64::from(depth),
         ];
         let valid = controls.iter().all(|v| v.is_finite())
             && heat.given >= 0.0
@@ -121,6 +154,7 @@ impl Universe {
         ) {
             return Err(CosmicError::Setup("stale magnetic ghost"));
         }
+        self.field_clock = clock;
         self.field_ids = Some(ids);
         self.carried = Some(field);
         Ok(())

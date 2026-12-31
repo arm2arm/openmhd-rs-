@@ -426,6 +426,7 @@ impl Universe {
             dark: self.dark.clone(),
             carried: None,
             field_ids: None,
+            field_clock: super::GravityClock::Shared,
             sources: self.sources.clone(),
             a: self.a,
             steps: self.steps,

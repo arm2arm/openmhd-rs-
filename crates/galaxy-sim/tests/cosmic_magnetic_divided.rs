@@ -1,7 +1,7 @@
 //! Reference and collective controls for the fixed-catalogue magnetic gas.
-use cosmology::FlatLambdaCdm;
+use cosmology::{BlockStepReport, FlatLambdaCdm};
 use galaxy_sim::{
-    cosmic::{Accuracy, Dark, GAMMA, Universe},
+    cosmic::{Accuracy, CosmicError, Dark, GAMMA, GravityClock, Universe},
     gas::{Gas, Motion, Primitive, TRACERS, bounds, conserved},
     magnetic::carried::Carried,
     vector::Vec3,
@@ -20,6 +20,10 @@ fn point(i: usize, side: usize, offset: f64) -> Vec3 {
 }
 
 fn initial(side: usize) -> Universe {
+    initial_state(side, false)
+}
+
+fn initial_state(side: usize, pair: bool) -> Universe {
     let count = side.pow(3);
     let peers = current();
     let (rank, size) = peers.as_ref().map_or((0, 1), |p| (p.rank(), p.size()));
@@ -62,7 +66,17 @@ fn initial(side: usize) -> Universe {
     let dark = range(rank, size, count)
         .map(|i| Dark {
             mass: 0.84 * volume,
-            position: point(i, side, 0.75),
+            position: {
+                let mut x = point(i, side, 0.75);
+                // Across the cut of the two dark owners. The force and
+                // initial acceleration must see the displaced pair.
+                if pair && i == count / 2 - side * side {
+                    x[2] += 0.4 / side as f64;
+                } else if pair && i == count / 2 {
+                    x[2] -= 0.4 / side as f64;
+                }
+                x
+            },
             velocity: [0.; 3],
         })
         .collect();
@@ -230,6 +244,11 @@ fn trajectory(side: usize, amplitude: f64) -> Vec<Sample> {
 fn verify(side: usize, size: usize, amplitude: f64) {
     let reference = trajectory(side, amplitude);
     let parts = mhd_parallel::peers::local::run(size, |_| trajectory(side, amplitude));
+    check_states(side, amplitude, &reference, &parts);
+}
+
+fn check_states(side: usize, amplitude: f64, reference: &[Sample], parts: &[Vec<Sample>]) {
+    let size = parts.len();
     let n = side.pow(3);
     let cuts = bounds(n, size);
     for (time, expected) in reference.iter().enumerate() {
@@ -308,6 +327,145 @@ fn zero_three() {
 #[test]
 fn empty_owner() {
     verify(8, 3, 1e-3)
+}
+
+const ETA: f64 = 1e-7;
+const DEPTH: u8 = 8;
+
+fn magnetic_blocks(side: usize) -> (Vec<Sample>, Vec<BlockStepReport>) {
+    let mut run = initial_state(side, true);
+    let field = seed(&run.gas, 1e-3);
+    if run.gas.part().is_some() {
+        run.carry_divided_with_clock(field, GravityClock::Dark(ETA, DEPTH))
+            .unwrap();
+    } else {
+        run.carry(field).unwrap();
+    }
+    let mut states = vec![sample(&run)];
+    let mut reports = Vec::new();
+    for end in [0.2001, END] {
+        let report = run.step_dark_blocks(end, ETA, DEPTH).unwrap();
+        assert_eq!(run.a, end);
+        reports.push(report);
+        states.push(sample(&run));
+        if end < END {
+            run.sort().unwrap();
+            states.push(sample(&run));
+        }
+    }
+    (states, reports)
+}
+
+fn check_blocks(side: usize, size: usize) {
+    let (reference, expected) = magnetic_blocks(side);
+    let parts = mhd_parallel::peers::local::run(size, |_| magnetic_blocks(side));
+    for report in &expected {
+        let counts = &report.particles_per_bin;
+        assert_eq!(counts.iter().sum::<usize>(), side.pow(3));
+        assert!(counts.iter().filter(|&&n| n > 0).count() >= 2);
+        assert!(report.pair_kicks_per_bin.iter().skip(1).any(|&n| n > 0));
+        assert!(report.finest_intervals > 1);
+    }
+    let samples: Vec<_> = parts
+        .into_iter()
+        .map(|(states, reports)| {
+            assert_eq!(reports, expected);
+            states
+        })
+        .collect();
+    println!("CLOCK side={side} ranks={size} reports={expected:?}");
+    check_states(side, 1e-3, &reference, &samples);
+}
+
+#[test]
+fn blocks_one_owner() {
+    check_blocks(SIDE, 1);
+}
+
+#[test]
+fn blocks_two_owners() {
+    check_blocks(SIDE, 2);
+}
+
+#[test]
+fn blocks_uneven_owners() {
+    check_blocks(SIDE, 3);
+}
+
+#[test]
+fn blocks_empty_owner() {
+    check_blocks(8, 3);
+}
+
+#[test]
+fn bin_zero_matches_shared_field() {
+    mhd_parallel::peers::local::run(3, |_| {
+        let mut shared = initial_state(SIDE, true);
+        let mut blocks = shared.clone();
+        let field = seed(&shared.gas, 1e-3);
+        shared.carry_divided(field.clone()).unwrap();
+        blocks
+            .carry_divided_with_clock(field, GravityClock::Dark(1., 0))
+            .unwrap();
+        shared.step(END).unwrap();
+        let report = blocks.step_dark_blocks(END, 1., 0).unwrap();
+        assert_eq!(report.particles_per_bin, [SIDE.pow(3)]);
+        assert_eq!(report.finest_intervals, 1);
+        assert_eq!(sample(&shared), sample(&blocks));
+        assert_eq!(shared.pull(), blocks.pull());
+    });
+}
+
+#[test]
+fn reject_clock_changes_and_failed_trials_collectively() {
+    mhd_parallel::peers::local::run(3, |rank| {
+        let start = initial_state(SIDE, true);
+        let mut run = start.clone();
+        let field = seed(&run.gas, 1e-3);
+        let wrong = if rank == 1 { 2. * ETA } else { ETA };
+        for clock in [
+            GravityClock::Dark(wrong, DEPTH),
+            GravityClock::Dark(0., DEPTH),
+            GravityClock::Dark(ETA, 17),
+            GravityClock::Particles(ETA, DEPTH),
+        ] {
+            assert!(run.carry_divided_with_clock(field.clone(), clock).is_err());
+            assert!(run.carried().is_none() && run.field_ids().is_none());
+        }
+        run.carry_divided_with_clock(field.clone(), GravityClock::Dark(ETA, DEPTH))
+            .unwrap();
+        let before = sample(&run);
+        assert!(run.step(END).is_err());
+        assert!(run.step_dark_blocks(END, wrong, DEPTH).is_err());
+        assert!(run.step_dark_blocks(END, ETA, DEPTH - 1).is_err());
+        assert!(run.step_dark_blocks(END, ETA * 2., DEPTH).is_err());
+        assert!(run.step_dark_blocks(1.1, ETA, DEPTH).is_err());
+        run.heaviest = 0.1;
+        assert!(run.step_dark_blocks(END, ETA, DEPTH).is_err());
+        run.heaviest = 0.;
+        assert_eq!(sample(&run), before);
+        run.step_dark_blocks(END, ETA, DEPTH).unwrap();
+
+        let mut shallow = start.clone();
+        shallow
+            .carry_divided_with_clock(field, GravityClock::Dark(ETA, 0))
+            .unwrap();
+        let before = sample(&shallow);
+        let error = shallow.step_dark_blocks(END, ETA, 0).unwrap_err();
+        assert!(error.to_string().contains("requires a finer bin"));
+        assert_eq!(sample(&shallow), before);
+
+        let mut strong = start;
+        let field = seed(&strong.gas, 1.);
+        strong
+            .carry_divided_with_clock(field, GravityClock::Dark(ETA, DEPTH))
+            .unwrap();
+        let before = sample(&strong);
+        let error = strong.step_dark_blocks(END, ETA, DEPTH).unwrap_err();
+        assert!(matches!(error, CosmicError::Field(_)), "{error}");
+        assert_eq!(before, sample(&strong));
+        assert_eq!(strong.pull(), shallow.pull());
+    });
 }
 
 #[test]
