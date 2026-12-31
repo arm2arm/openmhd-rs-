@@ -158,7 +158,7 @@ impl std::fmt::Display for MotionRateError3 {
 
 impl std::error::Error for MotionRateError3 {}
 
-fn face_rate(
+pub(super) fn face_rate(
     face: &SharedFace3,
     separation: Vec3,
     pair: Option<(Vec3, Vec3)>,

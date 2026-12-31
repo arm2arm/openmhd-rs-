@@ -18,6 +18,7 @@ pub mod motion_io;
 pub mod operator_mesh;
 mod oracle;
 mod oriented;
+pub mod owned_fixture;
 mod persistent_vertex;
 mod polygon_motion;
 mod remap;

@@ -159,6 +159,12 @@ fn field_gradient(fit: &MeshFit3, field: &[Vec3]) -> Result<Tensor3, FitError3> 
     if fit.fit.order != FitOrder3::Linear || fit.owners.iter().any(|&j| j >= field.len()) {
         return Err(FitError3::InvalidSample);
     }
+    sample_gradient(fit, field)
+}
+fn sample_gradient(
+    fit: &MeshFit3,
+    field: &(impl std::ops::Index<usize, Output = Vec3> + ?Sized),
+) -> Result<Tensor3, FitError3> {
     let mut rows = [[0.; 3]; 3];
     for (k, row) in rows.iter_mut().enumerate() {
         let values: Vec<_> = fit.owners.iter().map(|&j| field[j][k]).collect();
@@ -387,39 +393,62 @@ fn divergence_rows<'a>(
         let Some(fit) = linear(i) else {
             return Ok((f64::NAN, [[f64::NAN; 3]; 3]));
         };
-        let mut low = b[i];
-        let mut high = b[i];
-        let grad = field_gradient(fit, b)?;
-        let mut alpha = [1.0_f64; 3];
-        for k in 0..3 {
-            for &j in &fit.owners {
-                let q = b[j][k];
-                low[k] = low[k].min(q);
-                high[k] = high[k].max(q);
-            }
+        if fit.fit.order != moving_mesh::three_d::fit::FitOrder3::Linear
+            || fit.owners.iter().any(|&j| j >= b.len())
+        {
+            return Err(FitError3::InvalidSample);
         }
-        for &(fi, forward) in mesh.incidences(i) {
-            let f = &mesh.faces()[fi];
-            let center = if forward {
-                mesh.cells()[i].centroid
-            } else {
-                mesh.lifted(i, f.right_image)
-            };
-            let dx = sub(f.centroid, center);
-            for k in 0..3 {
-                let v = dot(grad[k], dx);
-                if v > 0. {
-                    alpha[k] = alpha[k].min((high[k] - b[i][k]) / v);
-                } else if v < 0. {
-                    alpha[k] = alpha[k].min((low[k] - b[i][k]) / v);
-                }
-            }
-        }
-        let limited = std::array::from_fn::<_, 3, _>(|k| grad[k].map(|x| x * alpha[k]));
-        Ok((trace(grad), limited))
+        divergence_gradient(mesh, i, fit, b)
     })
     .into_iter()
     .collect::<Result<Vec<_>, _>>()?;
+    divergence_sums(mesh, b, |i| gradients[i], own)
+}
+
+pub(crate) fn divergence_gradient(
+    mesh: &OperatorMesh3,
+    i: usize,
+    fit: &MeshFit3,
+    b: &(impl std::ops::Index<usize, Output = Vec3> + ?Sized),
+) -> Result<(f64, Tensor3), FitError3> {
+    let mut low = b[i];
+    let mut high = b[i];
+    let grad = sample_gradient(fit, b)?;
+    let mut alpha = [1.0_f64; 3];
+    for k in 0..3 {
+        for &j in &fit.owners {
+            let q = b[j][k];
+            low[k] = low[k].min(q);
+            high[k] = high[k].max(q);
+        }
+    }
+    for &(fi, forward) in mesh.incidences(i) {
+        let f = &mesh.faces()[fi];
+        let center = if forward {
+            mesh.cells()[i].centroid
+        } else {
+            mesh.lifted(i, f.right_image)
+        };
+        let dx = sub(f.centroid, center);
+        for k in 0..3 {
+            let v = dot(grad[k], dx);
+            if v > 0. {
+                alpha[k] = alpha[k].min((high[k] - b[i][k]) / v);
+            } else if v < 0. {
+                alpha[k] = alpha[k].min((low[k] - b[i][k]) / v);
+            }
+        }
+    }
+    let limited = std::array::from_fn::<_, 3, _>(|k| grad[k].map(|x| x * alpha[k]));
+    Ok((trace(grad), limited))
+}
+
+pub(crate) fn divergence_sums(
+    mesh: &OperatorMesh3,
+    b: &(impl std::ops::Index<usize, Output = Vec3> + Sync + ?Sized),
+    gradients: impl Fn(usize) -> (f64, Tensor3) + Sync,
+    own: std::ops::Range<usize>,
+) -> Result<Vec<Vec3>, FitError3> {
     // Outward from the left cell of the face.
     let flux = |f: &OperatorFace3| -> Result<[f64; 2], FitError3> {
         let l = f.left;
@@ -428,7 +457,7 @@ fn divergence_rows<'a>(
         let dr = sub(f.centroid, mesh.lifted(r, f.right_image));
         let midpoint = std::array::from_fn(|k| 0.5 * (b[l][k] + b[r][k]));
         let at_face = std::array::from_fn(|k| {
-            midpoint[k] + 0.5 * (dot(gradients[l].1[k], dl) + dot(gradients[r].1[k], dr))
+            midpoint[k] + 0.5 * (dot(gradients(l).1[k], dl) + dot(gradients(r).1[k], dr))
         });
         Ok([midpoint, at_face].map(|b| f.area * dot(f.normal, b)))
     };
@@ -448,14 +477,14 @@ fn divergence_rows<'a>(
         if !mean.is_finite() || !limited.is_finite() {
             return Err(FitError3::NonFinite);
         }
-        Ok([gradients[i].0, mean, limited])
+        Ok([gradients(i).0, mean, limited])
     })
     .into_iter()
     .collect()
 }
 
 impl IndependentDivergence3 {
-    fn from_rows(rows: Vec<[f64; 3]>) -> Self {
+    pub(crate) fn from_rows(rows: Vec<[f64; 3]>) -> Self {
         let column = |k: usize| rows.iter().map(|row| row[k]).collect();
         Self {
             cell_ls: column(0),
