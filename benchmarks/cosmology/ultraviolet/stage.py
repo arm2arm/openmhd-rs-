@@ -65,11 +65,13 @@ def stage(root, case, parent=None, method=None, pair=None, *, magnetic=False):
             assert binary == "tests" and build["revision"].startswith("e8cf7a3f3")
     ranks = (16 if case == "resume" else 8) if large else (2 if mpi else 1)
     if magnetic:
-        assert low and large and pair is None and method is None
-        ranks = 4 if case == "low-resume" else 8
+        assert large and pair is None and method is None
+        ranks = (4 if case == "low-resume" else 8) if low else 16
     if method in (COUPLED[0], COUPLED[3]):
         ranks = 3
     memory = "24Gi" if large else "4Gi"
+    if magnetic and not low:
+        memory = "32Gi"
     label = case if pair is None else f"pair-{case}-{len(pair['epochs'])}-{pair['seed']}"
     folder = root/label
     folder.mkdir()
@@ -142,7 +144,7 @@ if __name__ == "__main__":
     cli.add_argument("build_folder", type=Path)
     cli.add_argument("group", choices=["units", "coupled", "blocks", "magnetic", "negative",
                                       *NEGATIVE, "transfer", "evolve", "resume",
-                                      "fieldcheck", "fieldbox", "fieldresume",
+                                      "fieldcheck", "fieldbox", "fieldresume", "field64check", "field64box",
                                       "gridcheck", "gridbox", "lowcheck", "lowbox"])
     cli.add_argument("--parent", type=Path)
     args = cli.parse_args()
@@ -167,6 +169,8 @@ if __name__ == "__main__":
         groups = dict(fieldcheck=("low-transfer", "low-zerotransfer", "low-finetransfer"),
                       fieldbox=("low-zero", "low-direct", "low-gridfine", "low-prefix"),
                       fieldresume=("low-resume",),
+                      field64check=("transfer", "zerotransfer", "finetransfer"),
+                      field64box=("zero", "direct", "gridfine"),
                       evolve=("zero", "public", "fine", "prefix"),
                       gridcheck=GRIDCHECK, gridbox=GRIDBOX,
                       lowcheck=["low-"+key for key in GRIDCHECK],
