@@ -1,12 +1,21 @@
 # OpenMHD-RS development review
 
+**31 December 2026.** [The expanding MPI box](../benchmarks/cosmology/formation-history/magnetic/README.md)
+now includes a carried magnetic field alongside live stellar sources,
+winds and one black hole. Gravity subcycles for collisionless particles.
+Gas and field share the outer step. Eleven small physical comparisons
+matched exactly. A 32³ redshift-four continuation on four ranks after
+an eight-rank start matched all nine particle schedules. The separate
+[128³ gas shock](../benchmarks/cosmology/gas-box/shock/STACKS.md#result-every-limit-holds)
+closed one C2 item. **Nine roadmap items remain open.**
+
 The [30 December cosmology and MPI follow-up](../benchmarks/roadmap-20261230/README.md)
 compares synthetic UV histories at matched source times, cold carbon
 cooling, particle identities, shock work and magnetic transport across
 MPI ranks. The galaxy and periodic magnetic tests use a shared clock
 without stellar sources.
 
-The [latest simulation report](SIMULATION_FOLLOWUP_20261230.md) covers
+The [30 December simulation report](SIMULATION_FOLLOWUP_20261230.md) covers
 the 64³ halo runs, adaptive clocks, magnetic work and Figure 15.
 The [perpendicular magnetic shock](../benchmarks/m2/planar-motion/perpendicular/README.md)
 passed the registered profile test on the moving mesh. The fixed mesh
@@ -181,9 +190,9 @@ The counts measure neither general scientific validity nor time remaining.
 ## What changed since the 25 December snapshot?
 
 The [earlier inventory](https://github.com/arm2arm/openmhd-rs-/blob/cb8a0cadc1d5cf2c44f0b51c21d5b8f0089839a4/docs/ROADMAP.md)
-had 101 items checked. The increase of 32 comprises three in M2, one
-in M3, two in M4, two in M5, eight in M6a, nine in M6b, five in
-C1 and two in C2. The 128³ gas box reached
+had 101 items checked. The increase of 34 comprises three in M2, one
+in M3, two in M4, two in M5, eight in M6a, nine in M6b, six in
+C1 and three in C2. The 128³ gas box reached
 redshift zero, but its five endpoint checks do not resolve the
 matched-box and magnetic tests.
 

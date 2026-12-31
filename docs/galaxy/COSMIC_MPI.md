@@ -141,6 +141,12 @@ the signed sum of face fluxes using arithmetic mean fields divided by
 cell volume. Both ratios are undefined for a zero field. On restart
 the reader verifies the magnetic sample if it coincides with the
 checkpoint. A timed save may be newer than the last sample.
+The [time-limit tests](../../benchmarks/cosmology/formation-history/magnetic/OUTPUT.md)
+cover an outer endpoint reached on the last allowed step and the final
+snapshot after a rank change. As of `9182f95d8`, the stellar driver
+rejects a missing quadratic diagnostic before writing a placeholder
+as a physical field value. The original measurements used the earlier
+`854d6ffe2` release.
 
 See the [registered MPI controls](../../benchmarks/cosmology/formation-history/magnetic/MPI.md)
 and [results and replay instructions](../../benchmarks/cosmology/formation-history/magnetic/README.md).

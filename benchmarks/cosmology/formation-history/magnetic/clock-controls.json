@@ -1,0 +1,15 @@
+{
+  "clock": "390aee00a1262383ad6775a9c7ee8aaa6dfccde87c039fd9e7c90381f7bce852",
+  "direct": "224ac690afd717b98fb821239e724b777c0408167c60ca59f8f332f4887183fe",
+  "refused": [
+    "endpoint",
+    "dyadic levels",
+    "opening sink",
+    "opening particle inventory",
+    "opening particle inventory",
+    "teams",
+    "completion"
+  ],
+  "restart_exact": true,
+  "steps": 9
+}
