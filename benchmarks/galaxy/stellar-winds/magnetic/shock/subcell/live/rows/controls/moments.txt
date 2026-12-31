@@ -1,0 +1,18 @@
+om26-mst-c21670867-moments.1
+40ce8ac623f26beece3d527f8be4f664bb80c4422401368d18421ffe7197ee93  execute.sh
+
+running 1 test
+test gas::planar::exchange::subcell::moments ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 129 filtered out; finished in 0.00s
+
+--- REANA receipt ---
+Wed Dec 30 12:01:55 PM UTC 2026
+x86_64
+1
+max 100000
+4294967296
+c7906d63b2482ba864a13eaf7011c9ecb43a1354adf6f4005856a3f4a3b127f6  solver
+Wed Dec 30 12:01:56 PM UTC 2026
+status 0
+1bf7a0a7b0a9991c902af7efc442ccc314a83634938055948164d850fd66e268  progress

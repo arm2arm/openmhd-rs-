@@ -1,0 +1,287 @@
+{
+  "source": "2dd890557f2eab542eb56cb553649bb350799106",
+  "driver": "6e2e5381974f869010127eafa131eebb39c1681e",
+  "controls_sha256": "02fc2b50604a8b17adda966372fba4004ba0a5b3efe4b99b046974217bbd1040",
+  "runs": {
+    "face-guide-minus-16": {
+      "name": "om26-copa2dd89055m-face-guide-minus-16.1",
+      "args": [
+        "timeout",
+        "900",
+        "python3",
+        "-B",
+        "case.py",
+        "face-guide-minus-16"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "6Gi",
+      "inputs": {
+        "solver": "d9ef3a8a6ffaf620eb5b169745052f9f0552562e5e9f6f80f5b872603a7cb9e3",
+        "case.py": "599ea09b792aa3cd3c5887f3e7c6562bf5b776878773448856df054f4e0fe818",
+        "entropy.json": "71b6cc9d0e016b2b7b3c4e3fe3ca3fe3ff1162ab9400c668305f55f91c5dbff2",
+        "capacity.json": "22c4c3f24e67be76296a334d2d3f038219d04f0bffa413ebc2f21f8b26f01fd9",
+        "deficit.json": "8fef9a6ce45d3c62f0896c01002b785185c614fc7f4d9546a46063a38f6980ff",
+        "transport.py": "934a3730d7490f40f2bed5805184c847e519bf9d8c1bc1bcaec897f7965b6c79",
+        "seam.py": "e02f4eaf7e2e75aa4d6fc96d8cc3996f549facedabe8bb8ff81a6dd31b41047a"
+      },
+      "command_sha256": "6fcce11ff596ab1ebc154eafc1b4f8384667ec301e3fd5ff32864b9d643c8361",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "a53722ce686cf118b234ac54419f06cb9d53d51ecccd09fa38b323d9cdf75bf1",
+      "start": "Wed Dec 30 10:27:30 AM UTC 2026",
+      "end": "Wed Dec 30 10:29:39 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "6442450944"
+      ],
+      "receipt": "Wed Dec 30 10:27:30 AM UTC 2026\nx86_64\n1\nmax 100000\n6442450944\nd9ef3a8a6ffaf620eb5b169745052f9f0552562e5e9f6f80f5b872603a7cb9e3  solver\n599ea09b792aa3cd3c5887f3e7c6562bf5b776878773448856df054f4e0fe818  case.py\n71b6cc9d0e016b2b7b3c4e3fe3ca3fe3ff1162ab9400c668305f55f91c5dbff2  entropy.json\n22c4c3f24e67be76296a334d2d3f038219d04f0bffa413ebc2f21f8b26f01fd9  capacity.json\n8fef9a6ce45d3c62f0896c01002b785185c614fc7f4d9546a46063a38f6980ff  deficit.json\n934a3730d7490f40f2bed5805184c847e519bf9d8c1bc1bcaec897f7965b6c79  transport.py\ne02f4eaf7e2e75aa4d6fc96d8cc3996f549facedabe8bb8ff81a6dd31b41047a  seam.py\nWed Dec 30 10:29:39 AM UTC 2026\nstatus 0\na53722ce686cf118b234ac54419f06cb9d53d51ecccd09fa38b323d9cdf75bf1  progress\n"
+    },
+    "face-guide-minus-8": {
+      "name": "om26-copa2dd89055m-face-guide-minus-8.1",
+      "args": [
+        "timeout",
+        "900",
+        "python3",
+        "-B",
+        "case.py",
+        "face-guide-minus-8"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "6Gi",
+      "inputs": {
+        "solver": "d9ef3a8a6ffaf620eb5b169745052f9f0552562e5e9f6f80f5b872603a7cb9e3",
+        "case.py": "599ea09b792aa3cd3c5887f3e7c6562bf5b776878773448856df054f4e0fe818",
+        "entropy.json": "71b6cc9d0e016b2b7b3c4e3fe3ca3fe3ff1162ab9400c668305f55f91c5dbff2",
+        "capacity.json": "22c4c3f24e67be76296a334d2d3f038219d04f0bffa413ebc2f21f8b26f01fd9",
+        "deficit.json": "8fef9a6ce45d3c62f0896c01002b785185c614fc7f4d9546a46063a38f6980ff",
+        "transport.py": "934a3730d7490f40f2bed5805184c847e519bf9d8c1bc1bcaec897f7965b6c79",
+        "seam.py": "e02f4eaf7e2e75aa4d6fc96d8cc3996f549facedabe8bb8ff81a6dd31b41047a"
+      },
+      "command_sha256": "4a6ab8582b57b89847252072972095d27689e6cab26480af974464547914aba5",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "aa1e53653b08692fe861decf7f15d5c84ccac9ce231b7f79314648e536749275",
+      "start": "Wed Dec 30 10:27:21 AM UTC 2026",
+      "end": "Wed Dec 30 10:27:34 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "6442450944"
+      ],
+      "receipt": "Wed Dec 30 10:27:21 AM UTC 2026\nx86_64\n1\nmax 100000\n6442450944\nd9ef3a8a6ffaf620eb5b169745052f9f0552562e5e9f6f80f5b872603a7cb9e3  solver\n599ea09b792aa3cd3c5887f3e7c6562bf5b776878773448856df054f4e0fe818  case.py\n71b6cc9d0e016b2b7b3c4e3fe3ca3fe3ff1162ab9400c668305f55f91c5dbff2  entropy.json\n22c4c3f24e67be76296a334d2d3f038219d04f0bffa413ebc2f21f8b26f01fd9  capacity.json\n8fef9a6ce45d3c62f0896c01002b785185c614fc7f4d9546a46063a38f6980ff  deficit.json\n934a3730d7490f40f2bed5805184c847e519bf9d8c1bc1bcaec897f7965b6c79  transport.py\ne02f4eaf7e2e75aa4d6fc96d8cc3996f549facedabe8bb8ff81a6dd31b41047a  seam.py\nWed Dec 30 10:27:34 AM UTC 2026\nstatus 0\naa1e53653b08692fe861decf7f15d5c84ccac9ce231b7f79314648e536749275  progress\n"
+    },
+    "face-guide-plus-16": {
+      "name": "om26-copa2dd89055m-face-guide-plus-16.1",
+      "args": [
+        "timeout",
+        "900",
+        "python3",
+        "-B",
+        "case.py",
+        "face-guide-plus-16"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "6Gi",
+      "inputs": {
+        "solver": "d9ef3a8a6ffaf620eb5b169745052f9f0552562e5e9f6f80f5b872603a7cb9e3",
+        "case.py": "599ea09b792aa3cd3c5887f3e7c6562bf5b776878773448856df054f4e0fe818",
+        "entropy.json": "71b6cc9d0e016b2b7b3c4e3fe3ca3fe3ff1162ab9400c668305f55f91c5dbff2",
+        "capacity.json": "22c4c3f24e67be76296a334d2d3f038219d04f0bffa413ebc2f21f8b26f01fd9",
+        "deficit.json": "8fef9a6ce45d3c62f0896c01002b785185c614fc7f4d9546a46063a38f6980ff",
+        "transport.py": "934a3730d7490f40f2bed5805184c847e519bf9d8c1bc1bcaec897f7965b6c79",
+        "seam.py": "e02f4eaf7e2e75aa4d6fc96d8cc3996f549facedabe8bb8ff81a6dd31b41047a"
+      },
+      "command_sha256": "c31c345b92b0f2794127e37e89572c17823f3629654c01832b4a505488d14a06",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "41deb0a9910dc5f805057c10c27c10dc5147cb4b03ad92d802029fee4af18fec",
+      "start": "Wed Dec 30 10:28:01 AM UTC 2026",
+      "end": "Wed Dec 30 10:30:09 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "6442450944"
+      ],
+      "receipt": "Wed Dec 30 10:28:01 AM UTC 2026\nx86_64\n1\nmax 100000\n6442450944\nd9ef3a8a6ffaf620eb5b169745052f9f0552562e5e9f6f80f5b872603a7cb9e3  solver\n599ea09b792aa3cd3c5887f3e7c6562bf5b776878773448856df054f4e0fe818  case.py\n71b6cc9d0e016b2b7b3c4e3fe3ca3fe3ff1162ab9400c668305f55f91c5dbff2  entropy.json\n22c4c3f24e67be76296a334d2d3f038219d04f0bffa413ebc2f21f8b26f01fd9  capacity.json\n8fef9a6ce45d3c62f0896c01002b785185c614fc7f4d9546a46063a38f6980ff  deficit.json\n934a3730d7490f40f2bed5805184c847e519bf9d8c1bc1bcaec897f7965b6c79  transport.py\ne02f4eaf7e2e75aa4d6fc96d8cc3996f549facedabe8bb8ff81a6dd31b41047a  seam.py\nWed Dec 30 10:30:09 AM UTC 2026\nstatus 0\n41deb0a9910dc5f805057c10c27c10dc5147cb4b03ad92d802029fee4af18fec  progress\n"
+    },
+    "face-guide-plus-8": {
+      "name": "om26-copa2dd89055m-face-guide-plus-8.1",
+      "args": [
+        "timeout",
+        "900",
+        "python3",
+        "-B",
+        "case.py",
+        "face-guide-plus-8"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "6Gi",
+      "inputs": {
+        "solver": "d9ef3a8a6ffaf620eb5b169745052f9f0552562e5e9f6f80f5b872603a7cb9e3",
+        "case.py": "599ea09b792aa3cd3c5887f3e7c6562bf5b776878773448856df054f4e0fe818",
+        "entropy.json": "71b6cc9d0e016b2b7b3c4e3fe3ca3fe3ff1162ab9400c668305f55f91c5dbff2",
+        "capacity.json": "22c4c3f24e67be76296a334d2d3f038219d04f0bffa413ebc2f21f8b26f01fd9",
+        "deficit.json": "8fef9a6ce45d3c62f0896c01002b785185c614fc7f4d9546a46063a38f6980ff",
+        "transport.py": "934a3730d7490f40f2bed5805184c847e519bf9d8c1bc1bcaec897f7965b6c79",
+        "seam.py": "e02f4eaf7e2e75aa4d6fc96d8cc3996f549facedabe8bb8ff81a6dd31b41047a"
+      },
+      "command_sha256": "dcf20c7afd37cf345ea876a54b8c859a4d3ba45028a72ba568e6bf8c7e1f2903",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "0a140f20a92ca74492a82879ff434e242ef287ce31d88dc0bd3ff5f15afa1180",
+      "start": "Wed Dec 30 10:27:08 AM UTC 2026",
+      "end": "Wed Dec 30 10:27:21 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "6442450944"
+      ],
+      "receipt": "Wed Dec 30 10:27:08 AM UTC 2026\nx86_64\n1\nmax 100000\n6442450944\nd9ef3a8a6ffaf620eb5b169745052f9f0552562e5e9f6f80f5b872603a7cb9e3  solver\n599ea09b792aa3cd3c5887f3e7c6562bf5b776878773448856df054f4e0fe818  case.py\n71b6cc9d0e016b2b7b3c4e3fe3ca3fe3ff1162ab9400c668305f55f91c5dbff2  entropy.json\n22c4c3f24e67be76296a334d2d3f038219d04f0bffa413ebc2f21f8b26f01fd9  capacity.json\n8fef9a6ce45d3c62f0896c01002b785185c614fc7f4d9546a46063a38f6980ff  deficit.json\n934a3730d7490f40f2bed5805184c847e519bf9d8c1bc1bcaec897f7965b6c79  transport.py\ne02f4eaf7e2e75aa4d6fc96d8cc3996f549facedabe8bb8ff81a6dd31b41047a  seam.py\nWed Dec 30 10:27:21 AM UTC 2026\nstatus 0\n0a140f20a92ca74492a82879ff434e242ef287ce31d88dc0bd3ff5f15afa1180  progress\n"
+    },
+    "face-zero-minus-16": {
+      "name": "om26-copa2dd89055m-face-zero-minus-16.1",
+      "args": [
+        "timeout",
+        "900",
+        "python3",
+        "-B",
+        "case.py",
+        "face-zero-minus-16"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "6Gi",
+      "inputs": {
+        "solver": "d9ef3a8a6ffaf620eb5b169745052f9f0552562e5e9f6f80f5b872603a7cb9e3",
+        "case.py": "599ea09b792aa3cd3c5887f3e7c6562bf5b776878773448856df054f4e0fe818",
+        "entropy.json": "71b6cc9d0e016b2b7b3c4e3fe3ca3fe3ff1162ab9400c668305f55f91c5dbff2",
+        "capacity.json": "22c4c3f24e67be76296a334d2d3f038219d04f0bffa413ebc2f21f8b26f01fd9",
+        "deficit.json": "8fef9a6ce45d3c62f0896c01002b785185c614fc7f4d9546a46063a38f6980ff",
+        "transport.py": "934a3730d7490f40f2bed5805184c847e519bf9d8c1bc1bcaec897f7965b6c79",
+        "seam.py": "e02f4eaf7e2e75aa4d6fc96d8cc3996f549facedabe8bb8ff81a6dd31b41047a"
+      },
+      "command_sha256": "0b4ef433d58c81a46d318eab82d980a04dfab05da2c96d83f6eed4d8c7b49264",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "91363307b0badf6a410412456817b2cf011edbcec06153f893a9a57edf558c9d",
+      "start": "Wed Dec 30 10:28:27 AM UTC 2026",
+      "end": "Wed Dec 30 10:30:30 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "6442450944"
+      ],
+      "receipt": "Wed Dec 30 10:28:27 AM UTC 2026\nx86_64\n1\nmax 100000\n6442450944\nd9ef3a8a6ffaf620eb5b169745052f9f0552562e5e9f6f80f5b872603a7cb9e3  solver\n599ea09b792aa3cd3c5887f3e7c6562bf5b776878773448856df054f4e0fe818  case.py\n71b6cc9d0e016b2b7b3c4e3fe3ca3fe3ff1162ab9400c668305f55f91c5dbff2  entropy.json\n22c4c3f24e67be76296a334d2d3f038219d04f0bffa413ebc2f21f8b26f01fd9  capacity.json\n8fef9a6ce45d3c62f0896c01002b785185c614fc7f4d9546a46063a38f6980ff  deficit.json\n934a3730d7490f40f2bed5805184c847e519bf9d8c1bc1bcaec897f7965b6c79  transport.py\ne02f4eaf7e2e75aa4d6fc96d8cc3996f549facedabe8bb8ff81a6dd31b41047a  seam.py\nWed Dec 30 10:30:30 AM UTC 2026\nstatus 0\n91363307b0badf6a410412456817b2cf011edbcec06153f893a9a57edf558c9d  progress\n"
+    },
+    "face-zero-minus-8": {
+      "name": "om26-copa2dd89055m-face-zero-minus-8.1",
+      "args": [
+        "timeout",
+        "900",
+        "python3",
+        "-B",
+        "case.py",
+        "face-zero-minus-8"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "6Gi",
+      "inputs": {
+        "solver": "d9ef3a8a6ffaf620eb5b169745052f9f0552562e5e9f6f80f5b872603a7cb9e3",
+        "case.py": "599ea09b792aa3cd3c5887f3e7c6562bf5b776878773448856df054f4e0fe818",
+        "entropy.json": "71b6cc9d0e016b2b7b3c4e3fe3ca3fe3ff1162ab9400c668305f55f91c5dbff2",
+        "capacity.json": "22c4c3f24e67be76296a334d2d3f038219d04f0bffa413ebc2f21f8b26f01fd9",
+        "deficit.json": "8fef9a6ce45d3c62f0896c01002b785185c614fc7f4d9546a46063a38f6980ff",
+        "transport.py": "934a3730d7490f40f2bed5805184c847e519bf9d8c1bc1bcaec897f7965b6c79",
+        "seam.py": "e02f4eaf7e2e75aa4d6fc96d8cc3996f549facedabe8bb8ff81a6dd31b41047a"
+      },
+      "command_sha256": "21ebf914fa9a9af51a5d21053c6e011c95e6da3e61ae34cbab365990cfeef09c",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "25bdeb3213b0f797b669e3a7fa9bfa0f68e8f8935b15e9363b987a14a1ff6546",
+      "start": "Wed Dec 30 10:27:32 AM UTC 2026",
+      "end": "Wed Dec 30 10:27:44 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "6442450944"
+      ],
+      "receipt": "Wed Dec 30 10:27:32 AM UTC 2026\nx86_64\n1\nmax 100000\n6442450944\nd9ef3a8a6ffaf620eb5b169745052f9f0552562e5e9f6f80f5b872603a7cb9e3  solver\n599ea09b792aa3cd3c5887f3e7c6562bf5b776878773448856df054f4e0fe818  case.py\n71b6cc9d0e016b2b7b3c4e3fe3ca3fe3ff1162ab9400c668305f55f91c5dbff2  entropy.json\n22c4c3f24e67be76296a334d2d3f038219d04f0bffa413ebc2f21f8b26f01fd9  capacity.json\n8fef9a6ce45d3c62f0896c01002b785185c614fc7f4d9546a46063a38f6980ff  deficit.json\n934a3730d7490f40f2bed5805184c847e519bf9d8c1bc1bcaec897f7965b6c79  transport.py\ne02f4eaf7e2e75aa4d6fc96d8cc3996f549facedabe8bb8ff81a6dd31b41047a  seam.py\nWed Dec 30 10:27:44 AM UTC 2026\nstatus 0\n25bdeb3213b0f797b669e3a7fa9bfa0f68e8f8935b15e9363b987a14a1ff6546  progress\n"
+    },
+    "face-zero-plus-16": {
+      "name": "om26-copa2dd89055m-face-zero-plus-16.1",
+      "args": [
+        "timeout",
+        "900",
+        "python3",
+        "-B",
+        "case.py",
+        "face-zero-plus-16"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "6Gi",
+      "inputs": {
+        "solver": "d9ef3a8a6ffaf620eb5b169745052f9f0552562e5e9f6f80f5b872603a7cb9e3",
+        "case.py": "599ea09b792aa3cd3c5887f3e7c6562bf5b776878773448856df054f4e0fe818",
+        "entropy.json": "71b6cc9d0e016b2b7b3c4e3fe3ca3fe3ff1162ab9400c668305f55f91c5dbff2",
+        "capacity.json": "22c4c3f24e67be76296a334d2d3f038219d04f0bffa413ebc2f21f8b26f01fd9",
+        "deficit.json": "8fef9a6ce45d3c62f0896c01002b785185c614fc7f4d9546a46063a38f6980ff",
+        "transport.py": "934a3730d7490f40f2bed5805184c847e519bf9d8c1bc1bcaec897f7965b6c79",
+        "seam.py": "e02f4eaf7e2e75aa4d6fc96d8cc3996f549facedabe8bb8ff81a6dd31b41047a"
+      },
+      "command_sha256": "8278e6975e62927806355a18216b9442d182149bb7f3ccf985ce5228d74a448c",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "a73bc3e4680770624220ca6af4aed4caeae708fc71919db2413cd39cd19a82e5",
+      "start": "Wed Dec 30 10:28:21 AM UTC 2026",
+      "end": "Wed Dec 30 10:30:24 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "6442450944"
+      ],
+      "receipt": "Wed Dec 30 10:28:21 AM UTC 2026\nx86_64\n1\nmax 100000\n6442450944\nd9ef3a8a6ffaf620eb5b169745052f9f0552562e5e9f6f80f5b872603a7cb9e3  solver\n599ea09b792aa3cd3c5887f3e7c6562bf5b776878773448856df054f4e0fe818  case.py\n71b6cc9d0e016b2b7b3c4e3fe3ca3fe3ff1162ab9400c668305f55f91c5dbff2  entropy.json\n22c4c3f24e67be76296a334d2d3f038219d04f0bffa413ebc2f21f8b26f01fd9  capacity.json\n8fef9a6ce45d3c62f0896c01002b785185c614fc7f4d9546a46063a38f6980ff  deficit.json\n934a3730d7490f40f2bed5805184c847e519bf9d8c1bc1bcaec897f7965b6c79  transport.py\ne02f4eaf7e2e75aa4d6fc96d8cc3996f549facedabe8bb8ff81a6dd31b41047a  seam.py\nWed Dec 30 10:30:24 AM UTC 2026\nstatus 0\na73bc3e4680770624220ca6af4aed4caeae708fc71919db2413cd39cd19a82e5  progress\n"
+    },
+    "face-zero-plus-8": {
+      "name": "om26-copa2dd89055m-face-zero-plus-8.1",
+      "args": [
+        "timeout",
+        "900",
+        "python3",
+        "-B",
+        "case.py",
+        "face-zero-plus-8"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "6Gi",
+      "inputs": {
+        "solver": "d9ef3a8a6ffaf620eb5b169745052f9f0552562e5e9f6f80f5b872603a7cb9e3",
+        "case.py": "599ea09b792aa3cd3c5887f3e7c6562bf5b776878773448856df054f4e0fe818",
+        "entropy.json": "71b6cc9d0e016b2b7b3c4e3fe3ca3fe3ff1162ab9400c668305f55f91c5dbff2",
+        "capacity.json": "22c4c3f24e67be76296a334d2d3f038219d04f0bffa413ebc2f21f8b26f01fd9",
+        "deficit.json": "8fef9a6ce45d3c62f0896c01002b785185c614fc7f4d9546a46063a38f6980ff",
+        "transport.py": "934a3730d7490f40f2bed5805184c847e519bf9d8c1bc1bcaec897f7965b6c79",
+        "seam.py": "e02f4eaf7e2e75aa4d6fc96d8cc3996f549facedabe8bb8ff81a6dd31b41047a"
+      },
+      "command_sha256": "d2aeca6ed3a0b0ef011a9fa0857c68be3fc1c9731879fc2d4614a322aa4f1d03",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "cce493014e30567a718c5b470c74ba6cb202cf4ced3f1a9570454c5b095d3bf4",
+      "start": "Wed Dec 30 10:28:25 AM UTC 2026",
+      "end": "Wed Dec 30 10:28:38 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "6442450944"
+      ],
+      "receipt": "Wed Dec 30 10:28:25 AM UTC 2026\nx86_64\n1\nmax 100000\n6442450944\nd9ef3a8a6ffaf620eb5b169745052f9f0552562e5e9f6f80f5b872603a7cb9e3  solver\n599ea09b792aa3cd3c5887f3e7c6562bf5b776878773448856df054f4e0fe818  case.py\n71b6cc9d0e016b2b7b3c4e3fe3ca3fe3ff1162ab9400c668305f55f91c5dbff2  entropy.json\n22c4c3f24e67be76296a334d2d3f038219d04f0bffa413ebc2f21f8b26f01fd9  capacity.json\n8fef9a6ce45d3c62f0896c01002b785185c614fc7f4d9546a46063a38f6980ff  deficit.json\n934a3730d7490f40f2bed5805184c847e519bf9d8c1bc1bcaec897f7965b6c79  transport.py\ne02f4eaf7e2e75aa4d6fc96d8cc3996f549facedabe8bb8ff81a6dd31b41047a  seam.py\nWed Dec 30 10:28:38 AM UTC 2026\nstatus 0\ncce493014e30567a718c5b470c74ba6cb202cf4ced3f1a9570454c5b095d3bf4  progress\n"
+    }
+  }
+}

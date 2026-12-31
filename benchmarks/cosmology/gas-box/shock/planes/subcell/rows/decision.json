@@ -1,0 +1,27 @@
+{
+  "cpu": 1,
+  "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+  "launcher_revision": "b45b650e59eb56660334dcb1ba29c28085bc5f69",
+  "memory": "2Gi",
+  "runs": {
+    "verdict": {
+      "args": [
+        "python3",
+        "-B",
+        "decide.py",
+        "verdict"
+      ],
+      "command_sha256": "6d6ba38ff94d1cc3715ab14992a0358bed8cf5f1b0d8aadbc67cd99861d60546",
+      "ended": "2026-12-30T16:28:14",
+      "name": "om26-pcs-b45b650e-verdict.1",
+      "output_sha256": "7647b63c505ab071defeab5532c31131867a4b215181a52916f11e283277095b",
+      "outputs": {
+        "verdict.json": "13210f61747b05daeaa027034fe8dd2336f3ee64bbf93ee1ecb2e2401f8576a2"
+      },
+      "progress": "gas-2048-1.20 minus f 0.4337326172102234 0.5259303316825271 0.5259303316825271 energy ratios 0.8584991627459941 0.2975795291291906 between 0.9732842445499782\ngas-2048-1.20 plus f 0.43373261721075096 0.5259303316848096 0.5259303316848096 energy ratios 0.8584991627455366 0.29757952912943564 between 0.9732842445510019\ngas-2048-1.35 minus f 0.43238573005574743 0.5089078883327354 0.5089078883327354 energy ratios 0.8947334145132644 0.30626324006137595 between 0.9724214466390338\ngas-2048-1.35 plus f 0.43238573005662495 0.5089078883352909 0.5089078883352909 energy ratios 0.8947334145115796 0.3062632400609846 between 0.972421446641479\ngas-2048-1.50 minus f 0.5228223377399104 0.5725967833819913 0.5725967833819913 energy ratios 0.9526533527270316 0.3321591083271727 between 0.9690972580055677\ngas-2048-1.50 plus f 0.5228223377408483 0.5725967833802557 0.5725967833802557 energy ratios 0.9526533527208387 0.3321591083272783 between 0.9690972580075092\ngas-4096-1.20 minus f 0.43690695840155236 0.524350137852527 0.524350137852527 energy ratios 0.8887305138670485 0.29947847038484954 between 0.9886083765002703\ngas-4096-1.20 plus f 0.43690695840098215 0.5243501378496268 0.5243501378496268 energy ratios 0.8887305138692057 0.299478470384811 between 0.9886083764991579\ngas-4096-1.35 minus f 0.43695375129920144 0.5067843085126086 0.5067843085126086 energy ratios 0.9262897319268273 0.3080957146946851 between 0.9891230708833008\ngas-4096-1.35 plus f 0.43695375130009495 0.5067843085139284 0.5067843085139284 energy ratios 0.9262897319216659 0.3080957146944704 between 0.9891230708850816\ngas-4096-1.50 minus f 0.5277085547091964 0.5701753651497936 0.5701753651497936 energy ratios 0.980587376882501 0.3319101168832377 between 0.9851546699952738\ngas-4096-1.50 plus f 0.5277085547085925 0.5701753651500095 0.5701753651500095 energy ratios 0.9805873768809831 0.3319101168832557 between 0.9851546699942432\ncollision-64-16 minus work 2.62999 cross/away 15 17 profile % {'density': -31.79394, 'heat': -13.88165, 'pressure': -29.71136, 'velocity': -13.40794} failed ['work']\ncollision-64-16 plus work 2.62999 cross/away 15 17 profile % {'density': -31.79394, 'heat': -13.88165, 'pressure': -29.71136, 'velocity': -13.40794} failed ['work']\ncollision-64-32 minus work 2.81936 cross/away 15 19 profile % {'density': -31.79026, 'heat': -13.88048, 'pressure': -29.70838, 'velocity': -13.40682} failed ['work']\ncollision-64-32 plus work 2.81936 cross/away 15 19 profile % {'density': -31.79026, 'heat': -13.88048, 'pressure': -29.70838, 'velocity': -13.40682} failed ['work']\ncollision-128-16 minus work -1.13023 cross/away 0 32 profile % {'density': -2.69126, 'heat': 20.3128, 'pressure': -2.48779, 'velocity': 0.0} failed ['no crossing', 'heat']\ncollision-128-16 plus work -1.13023 cross/away 0 32 profile % {'density': -2.69126, 'heat': 20.3128, 'pressure': -2.48779, 'velocity': 0.0} failed ['no crossing', 'heat']\ncollision-128-32 minus work -1.21807 cross/away 0 32 profile % {'density': -2.68893, 'heat': 20.31079, 'pressure': -2.48585, 'velocity': 0.0} failed ['no crossing', 'heat']\ncollision-128-32 plus work -1.21807 cross/away 0 32 profile % {'density': -2.68893, 'heat': 20.31079, 'pressure': -2.48585, 'velocity': 0.0} failed ['no crossing', 'heat']\ncollision-256-16 minus work -0.99323 cross/away 0 32 profile % {'density': -2.96216, 'heat': 18.44298, 'pressure': -2.3865, 'velocity': 0.0} failed ['no crossing', 'heat']\ncollision-256-16 plus work -0.99323 cross/away 0 32 profile % {'density': -2.96216, 'heat': 18.44298, 'pressure': -2.3865, 'velocity': 0.0} failed ['no crossing', 'heat']\ncollision-256-32 minus work -1.06805 cross/away 0 32 profile % {'density': -2.96017, 'heat': 18.44277, 'pressure': -2.38502, 'velocity': 0.0} failed ['no crossing', 'heat']\ncollision-256-32 plus work -1.06805 cross/away 0 32 profile % {'density': -2.96017, 'heat': 18.44277, 'pressure': -2.38502, 'velocity': 0.0} failed ['no crossing', 'heat']\nadvance False pairs 198 closure 4.440892098500626e-16 impulse work residual 1.962998855261841e-17\n",
+      "receipt": "Wed Dec 30 04:28:06 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\nPython 3.11.6\n6d6ba38ff94d1cc3715ab14992a0358bed8cf5f1b0d8aadbc67cd99861d60546  execute.sh\nWed Dec 30 04:28:07 PM UTC 2026\nstatus 0\n7647b63c505ab071defeab5532c31131867a4b215181a52916f11e283277095b  progress\n13210f61747b05daeaa027034fe8dd2336f3ee64bbf93ee1ecb2e2401f8576a2  summary.json\n",
+      "started": "2026-12-30T16:28:05"
+    }
+  },
+  "threads": 1
+}

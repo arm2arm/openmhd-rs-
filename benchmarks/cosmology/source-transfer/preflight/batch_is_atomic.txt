@@ -1,0 +1,6 @@
+test_batch_is_atomic (__main__.Transfers.test_batch_is_atomic) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

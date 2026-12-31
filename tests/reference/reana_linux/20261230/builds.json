@@ -1,0 +1,273 @@
+{
+  "mpi": {
+    "build_receipt_sha256": "96638f41f920d3481e082e08d1fe63345d31a2175054768ad6b96e34ba14c348",
+    "created": "2026-12-30T14:49:03",
+    "ended": "2026-12-30T14:58:47",
+    "inputs": {
+      "archives": {
+        "registry.tar": {
+          "parts": [
+            "registry.tar.part000",
+            "registry.tar.part001",
+            "registry.tar.part002",
+            "registry.tar.part003",
+            "registry.tar.part004"
+          ],
+          "sha256": "9b21bee423e6281df2542723b59db4c638d85c2611d228e31174b87363a95d3c"
+        },
+        "source.tar": {
+          "parts": [
+            "source.tar.part000",
+            "source.tar.part001",
+            "source.tar.part002",
+            "source.tar.part003",
+            "source.tar.part004"
+          ],
+          "sha256": "8513c7525865ac872953d4fa28637ae2f908d8762f2072b4cab19cafd3be952c"
+        }
+      },
+      "cpu": 4,
+      "drivers": {
+        "compile_linux.py": "945bfd3b728690b652d271ba14d909a6b3bad2be890b4bd7b37e6eff92e628d4",
+        "locked_dependencies.py": "3bec140df64ead7ff0bbb7ed6afe88283b5b7806390f3ecbd183ff179ee347ed",
+        "mpi_runtime.py": "5f0df32083a16b12851275ae2e6c2d7715bbf8030edefca53e2f2daeea30c527",
+        "remote.py": "b006b5899fdc22624796442d37006a41f21c0c5bc4dea0238a854a876a6e3456"
+      },
+      "example": "cosmic-box-mpi",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "memory": "16Gi",
+      "mpi": true,
+      "package": null,
+      "source_revision": "01d13a012bb4485c2e9f61f77dd10bd3d633684d"
+    },
+    "reviewed": {
+      "commands": [
+        {
+          "argv": [
+            "cargo",
+            "fmt",
+            "--all",
+            "--",
+            "--check"
+          ],
+          "log": "build-0.log",
+          "seconds": 3.232581536998623,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": 0,
+          "warnings": 0
+        },
+        {
+          "argv": [
+            "cargo",
+            "clippy",
+            "--locked",
+            "--offline",
+            "--all-targets",
+            "--all-features"
+          ],
+          "log": "build-1.log",
+          "seconds": 55.081751759000326,
+          "sha256": "f6e95e8e6080cf7d0ac72847b5bcaf04d2c6289759f12868c79f091d555fe78e",
+          "status": 0,
+          "warnings": 0
+        },
+        {
+          "argv": [
+            "cargo",
+            "build",
+            "--locked",
+            "--offline",
+            "--release",
+            "--example",
+            "cosmic-box-mpi"
+          ],
+          "log": "build-2.log",
+          "seconds": 244.28429325199977,
+          "sha256": "60f9e7365940f4547dc905dda849ca7fd89306be0af9d82e0013a06a29026bba",
+          "status": 0,
+          "warnings": 0
+        },
+        {
+          "argv": [
+            "ldd",
+            "<source>/apps/openmhd-mpi/target/release/examples/cosmic-box-mpi"
+          ],
+          "log": "build-3.log",
+          "seconds": 0.028809413000999484,
+          "sha256": "a8188c3ad427f06e28bd2d60e88a5602bfddea53220292985512a88616f83884",
+          "status": 0,
+          "warnings": 0
+        }
+      ],
+      "cpu.max": "max 100000",
+      "input_sha256": "2f4bf0f7817aa2e2cd72357c3fa55ca1c4de2e4374ccd1f383dc087e1f72da98",
+      "jobs": 4,
+      "memory.max": "17179869184",
+      "mpi_wheels": {
+        "libclang": [
+          "https://files.pythonhosted.org/packages/1d/fc/716c1e62e512ef1c160e7984a73a5fc7df45166f2ff3f254e71c58076f7c/libclang-18.1.1-py2.py3-none-manylinux2010_x86_64.whl",
+          "c533091d8a3bbf7460a00cb6c1a71da93bffe148f172c7d03b1c31fbf8aa2a0b"
+        ],
+        "mpich": [
+          "https://files.pythonhosted.org/packages/37/08/1db028ca5a84ce9413c7ff6d9cf7f55b9b2d9aa2fe7caaa40a8ef20edc15/mpich-5.0.3-py3-none-manylinux_2_28_x86_64.whl",
+          "6d92a4fc3783b23b661edb0237da274bf7818287c81cde6a24184113d6278b1c"
+        ]
+      },
+      "nproc": 16,
+      "platform": "Linux-5.14.0-741.33.1.el9_9.x86_64-x86_64-with-glibc2.35",
+      "registry_archives": 111,
+      "revision": "01d13a012bb4485c2e9f61f77dd10bd3d633684d",
+      "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)\nbinary: rustc\ncommit-hash: 4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25\ncommit-date: 2026-12-22\nhost: x86_64-unknown-linux-gnu\nrelease: 1.101.0\nLLVM version: 23.1.8\n",
+      "solver_sha256": "e570eaf9f8dbc9a992dfe50db399d2f41646240958172ad6f1a9a006ef65149e",
+      "status": "finished",
+      "toolchain": {
+        "cargo": {
+          "sha256": "3e345d27736d3fd84da125f6d9023c493bceaa3a8a6d5007cb3988a28fbca20e",
+          "url": "https://static.rust-lang.org/dist/2026-12-24/cargo-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+        },
+        "clippy-preview": {
+          "sha256": "f5c4516c2e69d95a10ee2103d723470654b9b8ab17c499827736df52299ea40f",
+          "url": "https://static.rust-lang.org/dist/2026-12-24/clippy-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+        },
+        "rust-std": {
+          "sha256": "6114df92459b012144a6cdefd7779549344a115cb145d55541a51cba7719b3b4",
+          "url": "https://static.rust-lang.org/dist/2026-12-24/rust-std-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+        },
+        "rustc": {
+          "sha256": "e4b015cbd2cc8abd44ab79e97f813e9f6053069ef1cb3093829d2f25e1a6baed",
+          "url": "https://static.rust-lang.org/dist/2026-12-24/rustc-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+        },
+        "rustfmt-preview": {
+          "sha256": "e7e9e6336f64abfb6931ebf86fe53f0f5a335d9f839b7e0f8e0a50ad2ea98e05",
+          "url": "https://static.rust-lang.org/dist/2026-12-24/rustfmt-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+        }
+      }
+    },
+    "started": "2026-12-30T14:49:48",
+    "workflow": "om26-linux30-01d13a012-mpi.1"
+  },
+  "root": {
+    "build_receipt_sha256": "a3ba6c210c108c6ee2075f100416438833869de4f5bc0ae304f866b379382a76",
+    "created": "2026-12-30T14:49:03",
+    "ended": "2026-12-30T15:07:26",
+    "inputs": {
+      "archives": {
+        "registry.tar": {
+          "parts": [
+            "registry.tar.part000",
+            "registry.tar.part001",
+            "registry.tar.part002",
+            "registry.tar.part003"
+          ],
+          "sha256": "acff18fbeae699952046aa635a71965b0fe3d2ef40bf905a81bb90b04e725814"
+        },
+        "source.tar": {
+          "parts": [
+            "source.tar.part000",
+            "source.tar.part001",
+            "source.tar.part002",
+            "source.tar.part003",
+            "source.tar.part004"
+          ],
+          "sha256": "8513c7525865ac872953d4fa28637ae2f908d8762f2072b4cab19cafd3be952c"
+        }
+      },
+      "cpu": 4,
+      "drivers": {
+        "compile_linux.py": "945bfd3b728690b652d271ba14d909a6b3bad2be890b4bd7b37e6eff92e628d4",
+        "locked_dependencies.py": "3bec140df64ead7ff0bbb7ed6afe88283b5b7806390f3ecbd183ff179ee347ed",
+        "mpi_runtime.py": "5f0df32083a16b12851275ae2e6c2d7715bbf8030edefca53e2f2daeea30c527",
+        "remote.py": "b006b5899fdc22624796442d37006a41f21c0c5bc4dea0238a854a876a6e3456"
+      },
+      "example": null,
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "memory": "16Gi",
+      "mpi": false,
+      "package": null,
+      "source_revision": "01d13a012bb4485c2e9f61f77dd10bd3d633684d"
+    },
+    "reviewed": {
+      "commands": [
+        {
+          "argv": [
+            "cargo",
+            "fmt",
+            "--all",
+            "--",
+            "--check"
+          ],
+          "log": "build-0.log",
+          "seconds": 3.0637248540006112,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": 0,
+          "warnings": 0
+        },
+        {
+          "argv": [
+            "cargo",
+            "clippy",
+            "--locked",
+            "--offline",
+            "--all-targets",
+            "--all-features"
+          ],
+          "log": "build-1.log",
+          "seconds": 47.353259259998595,
+          "sha256": "1f52e3fef75b35840d4434f9bb416eb4a58c68a58fca48a55be1dfd33c3276f5",
+          "status": 0,
+          "warnings": 0
+        },
+        {
+          "argv": [
+            "cargo",
+            "test",
+            "--workspace",
+            "--locked",
+            "--offline",
+            "--no-run"
+          ],
+          "log": "build-2.log",
+          "seconds": 801.3904179370002,
+          "sha256": "de693310b3f10d3980b362e11edcfd7830fc2cb78c738b309fe01dfa73bd9459",
+          "status": 0,
+          "warnings": 0
+        }
+      ],
+      "cpu.max": "max 100000",
+      "input_sha256": "a64d3e0d3f61449dfc0c01e9fa56ed8562eb17a5dea4ff3a45cff68169ca5430",
+      "jobs": 4,
+      "memory.max": "17179869184",
+      "nproc": 16,
+      "platform": "Linux-5.14.0-741.33.1.el9_9.x86_64-x86_64-with-glibc2.35",
+      "registry_archives": 85,
+      "revision": "01d13a012bb4485c2e9f61f77dd10bd3d633684d",
+      "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)\nbinary: rustc\ncommit-hash: 4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25\ncommit-date: 2026-12-22\nhost: x86_64-unknown-linux-gnu\nrelease: 1.101.0\nLLVM version: 23.1.8\n",
+      "status": "finished",
+      "test_programs": 115,
+      "toolchain": {
+        "cargo": {
+          "sha256": "3e345d27736d3fd84da125f6d9023c493bceaa3a8a6d5007cb3988a28fbca20e",
+          "url": "https://static.rust-lang.org/dist/2026-12-24/cargo-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+        },
+        "clippy-preview": {
+          "sha256": "f5c4516c2e69d95a10ee2103d723470654b9b8ab17c499827736df52299ea40f",
+          "url": "https://static.rust-lang.org/dist/2026-12-24/clippy-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+        },
+        "rust-std": {
+          "sha256": "6114df92459b012144a6cdefd7779549344a115cb145d55541a51cba7719b3b4",
+          "url": "https://static.rust-lang.org/dist/2026-12-24/rust-std-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+        },
+        "rustc": {
+          "sha256": "e4b015cbd2cc8abd44ab79e97f813e9f6053069ef1cb3093829d2f25e1a6baed",
+          "url": "https://static.rust-lang.org/dist/2026-12-24/rustc-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+        },
+        "rustfmt-preview": {
+          "sha256": "e7e9e6336f64abfb6931ebf86fe53f0f5a335d9f839b7e0f8e0a50ad2ea98e05",
+          "url": "https://static.rust-lang.org/dist/2026-12-24/rustfmt-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+        }
+      }
+    },
+    "started": "2026-12-30T14:49:41",
+    "workflow": "om26-linux30-01d13a012-root.1"
+  }
+}

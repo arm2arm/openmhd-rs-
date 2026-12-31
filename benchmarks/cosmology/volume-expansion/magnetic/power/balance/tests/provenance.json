@@ -1,0 +1,614 @@
+{
+  "binaries": {
+    "volume-expansion-tests": "561a2751d9791e75d7da37bda01e2683af30fba358560dd840978eb2342bfdfb"
+  },
+  "build_job": "local-cross-musl",
+  "codegen_units": 16,
+  "lto": "off",
+  "profile": "release",
+  "revision": "98340d096b818d2c06995f91af3d33407fcf3a83",
+  "runs": {
+    "balance_scope": {
+      "archived_sha256": "39487f78e380cbd1ab3089a4baf9dc57c916656f7fbe752d03020017b035a8ce",
+      "args": [
+        "./solver",
+        "power::tests::balance_scope",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "96ff64222a66c9f2152dd0c674b2f2531034cc415e1ae4f7a908ca4c9fe9f1ef",
+      "cpu": 1,
+      "end": "Wed Dec 30 01:54:27 AM UTC 2026",
+      "group": "baltests1",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "561a2751d9791e75d7da37bda01e2683af30fba358560dd840978eb2342bfdfb"
+      },
+      "memory": "2Gi",
+      "name": "c2d30x-baltests1-balance-scope.1",
+      "output_sha256": "e7818b63a75a04f9df60f83e87bc86009cf329a1d4183e46814949290e03ab92",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Wed Dec 30 01:54:27 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "checkpoint_identity": {
+      "archived_sha256": "e0635fea2fe6b83db1f44d32a6182d06ace47ac1b6bfd982a5d7d9a4e5551fa2",
+      "args": [
+        "./solver",
+        "tests::checkpoint_identity",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "b6113c54c58563ef0438708ee55dddf436b495b45a49c78980692d71dfbc3c6f",
+      "cpu": 1,
+      "end": "Wed Dec 30 01:53:20 AM UTC 2026",
+      "group": "baltests1",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "561a2751d9791e75d7da37bda01e2683af30fba358560dd840978eb2342bfdfb"
+      },
+      "memory": "2Gi",
+      "name": "c2d30x-baltests1-checkpoint-identity.1",
+      "output_sha256": "310553e3134122bdeb5ff4a1d0223cc6271b197b21fb127791639b75501ed1cf",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Wed Dec 30 01:53:20 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "common_grid": {
+      "archived_sha256": "e5275051219091410ae8604f4d344d30f94f6c4c5d6e661c26d9677a95aaa389",
+      "args": [
+        "./solver",
+        "power::short::tests::common_grid",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "9769c0c667854295b4d36d9489bb6801bde988856a3695b6fcfd656235efa66b",
+      "cpu": 1,
+      "end": "Wed Dec 30 01:54:51 AM UTC 2026",
+      "group": "baltests1",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "561a2751d9791e75d7da37bda01e2683af30fba358560dd840978eb2342bfdfb"
+      },
+      "memory": "2Gi",
+      "name": "c2d30x-baltests1-common-grid.1",
+      "output_sha256": "4f5297597ef566d68c1a70fe63fac8fd424d30f02a8cc2b2f97770e56b6cf39f",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Wed Dec 30 01:54:51 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "eds_factors_and_impulses": {
+      "archived_sha256": "d4fb1368c968113c20dc8f23bf8b580084a82cb6dce7b27b951952bbcbf90696",
+      "args": [
+        "./solver",
+        "tests::eds_factors_and_impulses",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "3203013d18527b0f872a0afe7e5e8869d2854ccb80a0231a331f1f9304f11fe4",
+      "cpu": 1,
+      "end": "Wed Dec 30 01:53:38 AM UTC 2026",
+      "group": "baltests1",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "561a2751d9791e75d7da37bda01e2683af30fba358560dd840978eb2342bfdfb"
+      },
+      "memory": "2Gi",
+      "name": "c2d30x-baltests1-eds-factors-and-impulses.1",
+      "output_sha256": "981c6b2bac96b7e975651f24ceb4f4d29af1876ecd9aec5dc2b5685b1653ce5d",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Wed Dec 30 01:53:38 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "finite_volume_modes": {
+      "archived_sha256": "32e48e2048cd999d53703c0b1b30b081c4edfc9da18508c25a93840d4fadbaf4",
+      "args": [
+        "./solver",
+        "tests::finite_volume_modes",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "3715dd6bfed62f5c7abfb23fe447cc18143292868ab5c10217fa0b949db9f42f",
+      "cpu": 1,
+      "end": "Wed Dec 30 01:54:00 AM UTC 2026",
+      "group": "baltests1",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "561a2751d9791e75d7da37bda01e2683af30fba358560dd840978eb2342bfdfb"
+      },
+      "memory": "2Gi",
+      "name": "c2d30x-baltests1-finite-volume-modes.1",
+      "output_sha256": "fa23e2b2868803886411725f84dde5f43f38fd4b888943371acf90d2dd77bf97",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Wed Dec 30 01:54:00 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "late_rejection_rolls_back": {
+      "archived_sha256": "71017ee3a1506a99eda8a11022163652ef8363414a34f80e5f27042a6faa0d9a",
+      "args": [
+        "./solver",
+        "tests::late_rejection_rolls_back",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "5b81da1e88af8fa71beca28c554d493a39c55d00d2d1737768d10e01b18b46f5",
+      "cpu": 1,
+      "end": "Wed Dec 30 01:52:54 AM UTC 2026",
+      "group": "baltests1",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "561a2751d9791e75d7da37bda01e2683af30fba358560dd840978eb2342bfdfb"
+      },
+      "memory": "2Gi",
+      "name": "c2d30x-baltests1-late-rejection-rolls-back.1",
+      "output_sha256": "22a8ada01fd33ae480abe003c370c00ca4d45c080148bbeb00c013b541fcc76e",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Wed Dec 30 01:52:54 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "longitudinal_source": {
+      "archived_sha256": "cad84363d57f955679cba2f5b7702b18b84fa3ad254a73ebd5f1d8892a4ec906",
+      "args": [
+        "./solver",
+        "power::tests::longitudinal_source",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "31354e048f8fd9fcc3fb4ddded62ef61e33e934730729365f84377ced37d763e",
+      "cpu": 1,
+      "end": "Wed Dec 30 01:54:37 AM UTC 2026",
+      "group": "baltests1",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "561a2751d9791e75d7da37bda01e2683af30fba358560dd840978eb2342bfdfb"
+      },
+      "memory": "2Gi",
+      "name": "c2d30x-baltests1-longitudinal-source.1",
+      "output_sha256": "e777446f14b1c5babdc11fb76b0b97f6b80b8ae4548fbdc2b77c56658d14b8f3",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Wed Dec 30 01:54:37 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "magnetic_checkpoint_identity": {
+      "archived_sha256": "5a2857913e5680db326fa2770067b68fc8399c5d44707fb7273a434c411e5e48",
+      "args": [
+        "./solver",
+        "magnetic::tests::magnetic_checkpoint_identity",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "2b5ccd38597ceadeb999a5c53555cea11224b6ab2450371708a751f189307cde",
+      "cpu": 1,
+      "end": "Wed Dec 30 01:54:19 AM UTC 2026",
+      "group": "baltests1",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "561a2751d9791e75d7da37bda01e2683af30fba358560dd840978eb2342bfdfb"
+      },
+      "memory": "2Gi",
+      "name": "c2d30x-baltests1-magnetic-checkpoint-identity.1",
+      "output_sha256": "4d7ac8bd4da5fc072c7ade45e7d55acb73694b421b93298923a8b25aa26c36b6",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Wed Dec 30 01:54:19 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "matched_long_force": {
+      "archived_sha256": "ed3265a2ab243a6d4869c49250e276ad794b80ced426a1892f31d960aee92d26",
+      "args": [
+        "./solver",
+        "sites::tests::matched_long_force",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "1113c423377101e2054f5b072fa378194f2e8adc69e028dd8cf078a9d66286af",
+      "cpu": 1,
+      "end": "Wed Dec 30 01:54:13 AM UTC 2026",
+      "group": "baltests1",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "561a2751d9791e75d7da37bda01e2683af30fba358560dd840978eb2342bfdfb"
+      },
+      "memory": "2Gi",
+      "name": "c2d30x-baltests1-matched-long-force.1",
+      "output_sha256": "9d876dca08cfa48f3260baf4ec9734d453ba68ed7bb0b5dbfb6663f235889336",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Wed Dec 30 01:54:13 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "paired_material_and_harmonic_energy": {
+      "archived_sha256": "eca31764e9ea7b936d0916334aa7d2ea14c122d784967a5e65ca9760841062a3",
+      "args": [
+        "./solver",
+        "magnetic::tests::paired_material_and_harmonic_energy",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "1debb81a852db720f145bc43d434354dc370735750650799f9251d4fae9f7772",
+      "cpu": 1,
+      "end": "Wed Dec 30 01:54:10 AM UTC 2026",
+      "group": "baltests1",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "561a2751d9791e75d7da37bda01e2683af30fba358560dd840978eb2342bfdfb"
+      },
+      "memory": "2Gi",
+      "name": "c2d30x-baltests1-paired-material-and-harmonic-energy.1",
+      "output_sha256": "a44345e331ca80b462d9c316beb4788eed25ae4d92e0e4d6f678d7b00b194fcc",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Wed Dec 30 01:54:09 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "particle_inventory": {
+      "archived_sha256": "c4a2cc218960855d050317d9ad3e3f6eb2366688ad6035c0a00b9a65a6e5cc04",
+      "args": [
+        "./solver",
+        "power::tests::particle_inventory",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "25805d331f79699812dbe480c0dc55732c29682cc2fb6fd2bebfa4ef5e901cd9",
+      "cpu": 1,
+      "end": "Wed Dec 30 08:51:28 AM UTC 2026",
+      "group": "baltests1",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "561a2751d9791e75d7da37bda01e2683af30fba358560dd840978eb2342bfdfb"
+      },
+      "memory": "2Gi",
+      "name": "c2d30x-baltests1-particle-inventory.1",
+      "output_sha256": "8ed257d9aba3faf6e7527f00f33a4ae9b0dbe2a80754db8bf1bd5ee565c8b60d",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Wed Dec 30 08:51:27 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "policy_matrix": {
+      "archived_sha256": "6f753d5408b71795a1606fb57f19c96f3d059a71fc4bc0140a530cff6516b862",
+      "args": [
+        "./solver",
+        "sampling::tests::policy_matrix",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "91ca1b1251ac9922399587d14af393354455649e5c7c903e2ff3d708c7b61e0b",
+      "cpu": 1,
+      "end": "Wed Dec 30 02:28:58 AM UTC 2026",
+      "group": "baltests1",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "561a2751d9791e75d7da37bda01e2683af30fba358560dd840978eb2342bfdfb"
+      },
+      "memory": "2Gi",
+      "name": "c2d30x-baltests1-policy-matrix.1",
+      "output_sha256": "ea9cb56bc1d895a2fc403fda309424931812e0360920419bc12d55f765f92984",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Wed Dec 30 02:28:58 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "power_seed_identity": {
+      "archived_sha256": "c39bae0a353b6809343dcfcb0d2180dca0530f7c029c5504f184a3c8cfbd2ca8",
+      "args": [
+        "./solver",
+        "power::tests::power_seed_identity",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "5f8af06bd71da5ad95b471412ba31d26abe952eb7b650e196c5cc8e7f3e440fe",
+      "cpu": 1,
+      "end": "Wed Dec 30 01:54:34 AM UTC 2026",
+      "group": "baltests1",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "561a2751d9791e75d7da37bda01e2683af30fba358560dd840978eb2342bfdfb"
+      },
+      "memory": "2Gi",
+      "name": "c2d30x-baltests1-power-seed-identity.1",
+      "output_sha256": "299c78fc96150d97e6200d20e3e16543abe8452ef3f54b1e64bff474ef9447a3",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Wed Dec 30 01:54:33 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "registered_arguments": {
+      "archived_sha256": "e4449bf6a39a5f69e7cdd2eca921a09d54566925daf64f938dd0c49c68b72c5e",
+      "args": [
+        "./solver",
+        "tests::registered_arguments",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "c5f678b9f88877ef76216fc2d2e15fba0b7246ae7f08b9a97c70803599e04c1f",
+      "cpu": 1,
+      "end": "Wed Dec 30 01:52:45 AM UTC 2026",
+      "group": "baltests1",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "561a2751d9791e75d7da37bda01e2683af30fba358560dd840978eb2342bfdfb"
+      },
+      "memory": "2Gi",
+      "name": "c2d30x-baltests1-registered-arguments.1",
+      "output_sha256": "92d0820a9706f1ad2843fa1c051e92d3e8f39e294eaf4894c60d87d4a003ece3",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Wed Dec 30 01:52:45 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "registered_cases": {
+      "archived_sha256": "86f533d0d27fbc53d89955bd809074e537ef45161c2f06cb2cf4e92d29701b40",
+      "args": [
+        "./solver",
+        "magnetic::tests::registered_cases",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "a14f579b9db0be98214e0716ac805c4206fa3ec41cf20aa9020c17aa95d7b559",
+      "cpu": 1,
+      "end": "Wed Dec 30 01:54:15 AM UTC 2026",
+      "group": "baltests1",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "561a2751d9791e75d7da37bda01e2683af30fba358560dd840978eb2342bfdfb"
+      },
+      "memory": "2Gi",
+      "name": "c2d30x-baltests1-registered-cases.1",
+      "output_sha256": "6a9b4658cfaea63c35a0fc9ddb3bf897b1b6698c0225cb0420714929a4309069",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Wed Dec 30 01:54:15 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "retained_shape_and_fresh_width": {
+      "archived_sha256": "793e73326324ba7e2b23a16c9f5abd2bad8b30ced932a5337415b172d4006b45",
+      "args": [
+        "./solver",
+        "sites::tests::retained_shape_and_fresh_width",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "6b1550cd7c2145e43d2112f7c7ca8f8379467950e6ab1265c73fa3260e56fb26",
+      "cpu": 1,
+      "end": "Wed Dec 30 01:53:50 AM UTC 2026",
+      "group": "baltests1",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "561a2751d9791e75d7da37bda01e2683af30fba358560dd840978eb2342bfdfb"
+      },
+      "memory": "2Gi",
+      "name": "c2d30x-baltests1-retained-shape-and-fresh-width.1",
+      "output_sha256": "d49717fa9f76552562e3f63e662773f8b65cd62000a0a343b5719cc72b43437b",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Wed Dec 30 01:53:50 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "sampled_exchange_is_atomic": {
+      "archived_sha256": "3bce804ffdb74ca4ff17e7907b928545429a337811304d6e863c93b61798b80c",
+      "args": [
+        "./solver",
+        "sampling::tests::sampled_exchange_is_atomic",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "b38de0b7ba78c50333286386dd0c020439c5cdc8f442f38e679f09ed04a05a80",
+      "cpu": 1,
+      "end": "Wed Dec 30 01:54:17 AM UTC 2026",
+      "group": "baltests1",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "561a2751d9791e75d7da37bda01e2683af30fba358560dd840978eb2342bfdfb"
+      },
+      "memory": "2Gi",
+      "name": "c2d30x-baltests1-sampled-exchange-is-atomic.1",
+      "output_sha256": "d0b80dc3a978013ac00aa4514b0031b4dca612251f830756467333fd58f09f9b",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Wed Dec 30 01:54:16 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "short_scope": {
+      "archived_sha256": "b4f52a467bdb7280e0235c59fec9abbd7fe9fd2ef20764f5d968f8809bce1e3f",
+      "args": [
+        "./solver",
+        "power::short::tests::short_scope",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "8f348dbebb343d5204a78fb34f5276819956e9bb1e7dfae1b73968261aa17fe3",
+      "cpu": 1,
+      "end": "Wed Dec 30 01:54:52 AM UTC 2026",
+      "group": "baltests1",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "561a2751d9791e75d7da37bda01e2683af30fba358560dd840978eb2342bfdfb"
+      },
+      "memory": "2Gi",
+      "name": "c2d30x-baltests1-short-scope.1",
+      "output_sha256": "68b444a17f85228c24a6c98813f19dc61bd1048d7488896c6e7a2fcbec6707f6",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Wed Dec 30 01:54:52 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "source_order_and_kick_work": {
+      "archived_sha256": "305c19a996def3db0368c7ed5ad8844fd79bc1e284f1ac5194c78251adc91f12",
+      "args": [
+        "./solver",
+        "magnetic::tests::source_order_and_kick_work",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "f35cb30d972ec5f698e4c9df7000f930b84b029a668a2c9d662ffa2093ffd809",
+      "cpu": 1,
+      "end": "Wed Dec 30 02:29:33 AM UTC 2026",
+      "group": "baltests1",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "561a2751d9791e75d7da37bda01e2683af30fba358560dd840978eb2342bfdfb"
+      },
+      "memory": "2Gi",
+      "name": "c2d30x-baltests1-source-order-and-kick-work.1",
+      "output_sha256": "8592fc0293031dcee16cfd3375032c44f8f90044adad15dc6cce0a87708f5c2e",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Wed Dec 30 02:29:33 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "tetrahedral_moments": {
+      "archived_sha256": "db8b999db1bd1fbab62c3365a4d1baa121bed67adca5abed53331084c445a38f",
+      "args": [
+        "./solver",
+        "sites::tests::tetrahedral_moments",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "fa24af017babf082a6bed96ed40c8a4a83352a721f62a5fa16e471ceeb380063",
+      "cpu": 1,
+      "end": "Wed Dec 30 01:53:01 AM UTC 2026",
+      "group": "baltests1",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "561a2751d9791e75d7da37bda01e2683af30fba358560dd840978eb2342bfdfb"
+      },
+      "memory": "2Gi",
+      "name": "c2d30x-baltests1-tetrahedral-moments.1",
+      "output_sha256": "933226bc1d03faf90ebdf8e902f582fcda365ebefe17d6b3198a9174ff7beddf",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Wed Dec 30 01:53:01 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    }
+  },
+  "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+  "source_tgz_sha256": "8f7f801e3c0036d6e06f4d0e1eebf9da8c66452c7b7061fd8c871a690f3cde6d"
+}

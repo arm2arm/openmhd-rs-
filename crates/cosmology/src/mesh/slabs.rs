@@ -145,14 +145,39 @@ impl ParticleMesh {
         local: &[ComovingParticle],
         gravity: f64,
     ) -> Result<SlabBinding> {
+        self.point_energy(layout, local, gravity, None)
+    }
+
+    /// Return the global binding and local specific potentials of disjoint
+    /// point particles in input order. Like [Self::mesh_energy], this removes
+    /// the complete assignment self term and includes the gravitational
+    /// constant. All ranks participate, even those with no input rows.
+    pub fn distributed_mesh_potentials(
+        &self,
+        layout: &impl Reductions,
+        local: &[ComovingParticle],
+        gravity: f64,
+    ) -> Result<(SlabBinding, Vec<f64>)> {
+        let mut values = Vec::new();
+        let energy = self.point_energy(layout, local, gravity, Some(&mut values))?;
+        Ok((energy, values))
+    }
+
+    fn point_energy(
+        &self,
+        layout: &impl Reductions,
+        local: &[ComovingParticle],
+        gravity: f64,
+        specific: Option<&mut Vec<f64>>,
+    ) -> Result<SlabBinding> {
         let (energy, _) = match self.assignment {
             Assignment::Cic => {
                 let rows = stencils(layout, local, |x| self.stencil(x))?;
-                self.slab_binding(layout, gravity, self.point_sources(&rows, local))
+                self.slab_energy(layout, gravity, self.point_sources(&rows, local), specific)
             }
             Assignment::Tsc => {
                 let rows = stencils(layout, local, |x| self.tsc_stencil(x))?;
-                self.slab_binding(layout, gravity, self.point_sources(&rows, local))
+                self.slab_energy(layout, gravity, self.point_sources(&rows, local), specific)
             }
         }?;
         Ok(energy)

@@ -1,0 +1,239 @@
+{
+  "revision": "5d64ac4f1627732107b4cae0a9bedcef5b522a34",
+  "runs": {
+    "chord": {
+      "archived_sha256": "5a2cfeff594ef997ae52d26027ec8feae9932476b09a5d254cd98cf12a3f7a14",
+      "args": [
+        "python3",
+        "-B",
+        "test_balance.py",
+        "Balance.test_chord",
+        "-v"
+      ],
+      "command_sha256": "774bbe7ce9b9200b55ca53e406633fb6fe9b34c8be7737de5dcf1666aa0d702f",
+      "cpu": 1,
+      "end": "Wed Dec 30 01:54:45 AM UTC 2026",
+      "group": "balpy1",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "balance.py": "faa4ae67ca0df0c03459ccc7cf79ed9d0765f326f726515142eab7ac969b41ea",
+        "centroids.py": "3fb34c2324210fae0f688fa62681bbffb24dec3a769c0d8e655395f9d17890ea",
+        "layers.py": "cf7d8b6053437ddf2d36392eeb7bf65d1b0cf387768e0cc37f96ac99dcffb6ea",
+        "long_work.py": "f16e3e9a6dff48393a9b0b06c56fb4f568e00350168b1376830b30dc18d4236c",
+        "planar.py": "0f430e7f8e5114ed0856e899c0aa27001fb1f15da7b1af76f7cfa03b046eaa1f",
+        "power.py": "8df17b258a2132a0548e3f21517b17b9042be60dc9016f4d3922ce027c00f4c9",
+        "probe.py": "94306f01af3087dda5e3f7f3468aa0278611a40509f048f9030998828b3dff2b",
+        "slab.py": "686e05fa372c2b2b869a169993aa9368b630b32d146ed629c1ba10fce75bfe05",
+        "test_balance.py": "bf2dd33a77698bc702fc5b361d2734303f9f15811081c64d4981dd72652ec66e"
+      },
+      "memory": "1Gi",
+      "name": "c2d30x-balpy1-chord.1",
+      "output_sha256": "5a2cfeff594ef997ae52d26027ec8feae9932476b09a5d254cd98cf12a3f7a14",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Wed Dec 30 01:54:45 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "constant": {
+      "archived_sha256": "cd657b095f4b5b8092f5d5791df2252f642ae66c7e85b7f62d2ed2d5788a00c4",
+      "args": [
+        "python3",
+        "-B",
+        "test_balance.py",
+        "Balance.test_constant",
+        "-v"
+      ],
+      "command_sha256": "f72b5cf1edd4dff00597d42726b719e4fd4ac24b810bd147f37ebc1121c6777a",
+      "cpu": 1,
+      "end": "Wed Dec 30 01:54:39 AM UTC 2026",
+      "group": "balpy1",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "balance.py": "faa4ae67ca0df0c03459ccc7cf79ed9d0765f326f726515142eab7ac969b41ea",
+        "centroids.py": "3fb34c2324210fae0f688fa62681bbffb24dec3a769c0d8e655395f9d17890ea",
+        "layers.py": "cf7d8b6053437ddf2d36392eeb7bf65d1b0cf387768e0cc37f96ac99dcffb6ea",
+        "long_work.py": "f16e3e9a6dff48393a9b0b06c56fb4f568e00350168b1376830b30dc18d4236c",
+        "planar.py": "0f430e7f8e5114ed0856e899c0aa27001fb1f15da7b1af76f7cfa03b046eaa1f",
+        "power.py": "8df17b258a2132a0548e3f21517b17b9042be60dc9016f4d3922ce027c00f4c9",
+        "probe.py": "94306f01af3087dda5e3f7f3468aa0278611a40509f048f9030998828b3dff2b",
+        "slab.py": "686e05fa372c2b2b869a169993aa9368b630b32d146ed629c1ba10fce75bfe05",
+        "test_balance.py": "bf2dd33a77698bc702fc5b361d2734303f9f15811081c64d4981dd72652ec66e"
+      },
+      "memory": "1Gi",
+      "name": "c2d30x-balpy1-constant.1",
+      "output_sha256": "cd657b095f4b5b8092f5d5791df2252f642ae66c7e85b7f62d2ed2d5788a00c4",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Wed Dec 30 01:54:39 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "derivatives": {
+      "archived_sha256": "e47e1a21734675167d07905d943a79aa5a4991621aaa69e0c82a8b8b22098cf2",
+      "args": [
+        "python3",
+        "-B",
+        "test_balance.py",
+        "Balance.test_derivatives",
+        "-v"
+      ],
+      "command_sha256": "656cccfa37c8c50ed952eb7f7bd38740ac9483f21119c69a665300b4e7670df8",
+      "cpu": 1,
+      "end": "Wed Dec 30 01:54:41 AM UTC 2026",
+      "group": "balpy1",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "balance.py": "faa4ae67ca0df0c03459ccc7cf79ed9d0765f326f726515142eab7ac969b41ea",
+        "centroids.py": "3fb34c2324210fae0f688fa62681bbffb24dec3a769c0d8e655395f9d17890ea",
+        "layers.py": "cf7d8b6053437ddf2d36392eeb7bf65d1b0cf387768e0cc37f96ac99dcffb6ea",
+        "long_work.py": "f16e3e9a6dff48393a9b0b06c56fb4f568e00350168b1376830b30dc18d4236c",
+        "planar.py": "0f430e7f8e5114ed0856e899c0aa27001fb1f15da7b1af76f7cfa03b046eaa1f",
+        "power.py": "8df17b258a2132a0548e3f21517b17b9042be60dc9016f4d3922ce027c00f4c9",
+        "probe.py": "94306f01af3087dda5e3f7f3468aa0278611a40509f048f9030998828b3dff2b",
+        "slab.py": "686e05fa372c2b2b869a169993aa9368b630b32d146ed629c1ba10fce75bfe05",
+        "test_balance.py": "bf2dd33a77698bc702fc5b361d2734303f9f15811081c64d4981dd72652ec66e"
+      },
+      "memory": "1Gi",
+      "name": "c2d30x-balpy1-derivatives.1",
+      "output_sha256": "e47e1a21734675167d07905d943a79aa5a4991621aaa69e0c82a8b8b22098cf2",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Wed Dec 30 01:54:41 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "faces": {
+      "archived_sha256": "41c688326b40822abf61013a14706c2933ad1e88a69183649f86aa04fddc2532",
+      "args": [
+        "python3",
+        "-B",
+        "test_balance.py",
+        "Balance.test_faces",
+        "-v"
+      ],
+      "command_sha256": "0c630413798b33a04bb6d637645cb80fd6f344080f7c707155aa9cabef1b0c81",
+      "cpu": 1,
+      "end": "Wed Dec 30 01:54:48 AM UTC 2026",
+      "group": "balpy1",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "balance.py": "faa4ae67ca0df0c03459ccc7cf79ed9d0765f326f726515142eab7ac969b41ea",
+        "centroids.py": "3fb34c2324210fae0f688fa62681bbffb24dec3a769c0d8e655395f9d17890ea",
+        "layers.py": "cf7d8b6053437ddf2d36392eeb7bf65d1b0cf387768e0cc37f96ac99dcffb6ea",
+        "long_work.py": "f16e3e9a6dff48393a9b0b06c56fb4f568e00350168b1376830b30dc18d4236c",
+        "planar.py": "0f430e7f8e5114ed0856e899c0aa27001fb1f15da7b1af76f7cfa03b046eaa1f",
+        "power.py": "8df17b258a2132a0548e3f21517b17b9042be60dc9016f4d3922ce027c00f4c9",
+        "probe.py": "94306f01af3087dda5e3f7f3468aa0278611a40509f048f9030998828b3dff2b",
+        "slab.py": "686e05fa372c2b2b869a169993aa9368b630b32d146ed629c1ba10fce75bfe05",
+        "test_balance.py": "bf2dd33a77698bc702fc5b361d2734303f9f15811081c64d4981dd72652ec66e"
+      },
+      "memory": "1Gi",
+      "name": "c2d30x-balpy1-faces.1",
+      "output_sha256": "41c688326b40822abf61013a14706c2933ad1e88a69183649f86aa04fddc2532",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Wed Dec 30 01:54:47 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "partial": {
+      "archived_sha256": "c1a6f8034f13e066d03797f40eb364d07a10eb88eb194e95f9160504df1011d9",
+      "args": [
+        "python3",
+        "-B",
+        "test_balance.py",
+        "Balance.test_partial",
+        "-v"
+      ],
+      "command_sha256": "c114d3ec683fcaa9b268c72cfd7507386a2036cfab4184b8b49e1cbdcd68820d",
+      "cpu": 1,
+      "end": "Wed Dec 30 01:54:35 AM UTC 2026",
+      "group": "balpy1",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "balance.py": "faa4ae67ca0df0c03459ccc7cf79ed9d0765f326f726515142eab7ac969b41ea",
+        "centroids.py": "3fb34c2324210fae0f688fa62681bbffb24dec3a769c0d8e655395f9d17890ea",
+        "layers.py": "cf7d8b6053437ddf2d36392eeb7bf65d1b0cf387768e0cc37f96ac99dcffb6ea",
+        "long_work.py": "f16e3e9a6dff48393a9b0b06c56fb4f568e00350168b1376830b30dc18d4236c",
+        "planar.py": "0f430e7f8e5114ed0856e899c0aa27001fb1f15da7b1af76f7cfa03b046eaa1f",
+        "power.py": "8df17b258a2132a0548e3f21517b17b9042be60dc9016f4d3922ce027c00f4c9",
+        "probe.py": "94306f01af3087dda5e3f7f3468aa0278611a40509f048f9030998828b3dff2b",
+        "slab.py": "686e05fa372c2b2b869a169993aa9368b630b32d146ed629c1ba10fce75bfe05",
+        "test_balance.py": "bf2dd33a77698bc702fc5b361d2734303f9f15811081c64d4981dd72652ec66e"
+      },
+      "memory": "1Gi",
+      "name": "c2d30x-balpy1-partial.1",
+      "output_sha256": "c1a6f8034f13e066d03797f40eb364d07a10eb88eb194e95f9160504df1011d9",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Wed Dec 30 01:54:35 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "uniform": {
+      "archived_sha256": "f5436823aee350bb6264b9cf27e8974758484c0716fca069d85e5d2d4e8379ed",
+      "args": [
+        "python3",
+        "-B",
+        "test_balance.py",
+        "Balance.test_uniform",
+        "-v"
+      ],
+      "command_sha256": "5bc300b4794a8836fe886b98b929a9401d228bd5de8665b11da7eb69437c1985",
+      "cpu": 1,
+      "end": "Wed Dec 30 01:54:43 AM UTC 2026",
+      "group": "balpy1",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "balance.py": "faa4ae67ca0df0c03459ccc7cf79ed9d0765f326f726515142eab7ac969b41ea",
+        "centroids.py": "3fb34c2324210fae0f688fa62681bbffb24dec3a769c0d8e655395f9d17890ea",
+        "layers.py": "cf7d8b6053437ddf2d36392eeb7bf65d1b0cf387768e0cc37f96ac99dcffb6ea",
+        "long_work.py": "f16e3e9a6dff48393a9b0b06c56fb4f568e00350168b1376830b30dc18d4236c",
+        "planar.py": "0f430e7f8e5114ed0856e899c0aa27001fb1f15da7b1af76f7cfa03b046eaa1f",
+        "power.py": "8df17b258a2132a0548e3f21517b17b9042be60dc9016f4d3922ce027c00f4c9",
+        "probe.py": "94306f01af3087dda5e3f7f3468aa0278611a40509f048f9030998828b3dff2b",
+        "slab.py": "686e05fa372c2b2b869a169993aa9368b630b32d146ed629c1ba10fce75bfe05",
+        "test_balance.py": "bf2dd33a77698bc702fc5b361d2734303f9f15811081c64d4981dd72652ec66e"
+      },
+      "memory": "1Gi",
+      "name": "c2d30x-balpy1-uniform.1",
+      "output_sha256": "f5436823aee350bb6264b9cf27e8974758484c0716fca069d85e5d2d4e8379ed",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Wed Dec 30 01:54:43 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    }
+  }
+}

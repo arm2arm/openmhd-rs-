@@ -1,0 +1,14 @@
+--- a/crates/mhd-vector-pot/src/shearing.rs
++++ b/crates/mhd-vector-pot/src/shearing.rs
+@@ -914,10 +914,7 @@
+             });
+             let div = grad[0][0] + grad[1][1] + grad[2][2];
+             let sound = (eos.gamma() * q[i].pressure / q[i].density).sqrt();
+-            // Without a divergence and a scalar there is nothing to clean. That is so
+-            // in a gas without field, and in a sheet whose field lies in its plane.
+-            let clean = div == 0. && cell.phi == 0.;
+-            if !clean && dt > cleaning.bounds(sound, radius)?.diffusive {
++            if dt > cleaning.bounds(sound, radius)?.diffusive {
+                 return Err("step exceeds shearing cleaning bound".into());
+             }
+             // D_U A = u x B - (grad U)^T A + grad phi. The curl of

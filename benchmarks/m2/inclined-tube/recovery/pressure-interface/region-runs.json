@@ -1,0 +1,149 @@
+{
+  "source": "1f9bfc0cf89e2d875f063f0ba0db92a4c0175613",
+  "controls": {
+    "periodic": {
+      "name": "om26-itedge6d3b56bfr1f9bfc-periodic.1",
+      "args": [
+        "timeout",
+        "300",
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_regions.Check.test_periodic"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "3Gi",
+      "inputs": {
+        "regions.py": "bf8b1db0dacbf68088d8c09212caa2c8cd4c234613a0a10989b9712b266341b4",
+        "observe.py": "e8f5ccf271d17fadd4e30780486fc07b2d105e06b3dadbdfbb4d2d3a98acda8a",
+        "census.py": "fc1f0417d95b135c17be2499d881c318628c961ec62d43363242e092f7ed7ae3",
+        "frames.py": "610e602d9ca665e788b3dacd2569dc58b492def8dc15aa0b5288c8f0b493910c",
+        "test_regions.py": "c8ea0e74d7358f3f289a992118fddf92051e1fc9d07beee5baa1c2d47aa7d2af"
+      },
+      "command_sha256": "c5c0753c9ec97216d0399205492d1b3ff5edd6ce686d1796f4a18edeb7f50a92",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "de52509f2a04979e220771191e57fc6217616c3954d1b994c20fcdfb192963f3",
+      "start": "Wed Dec 30 02:31:48 PM UTC 2026",
+      "end": "Wed Dec 30 02:31:49 PM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "3221225472"
+      ],
+      "receipt": "Wed Dec 30 02:31:48 PM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\nbf8b1db0dacbf68088d8c09212caa2c8cd4c234613a0a10989b9712b266341b4  regions.py\ne8f5ccf271d17fadd4e30780486fc07b2d105e06b3dadbdfbb4d2d3a98acda8a  observe.py\nfc1f0417d95b135c17be2499d881c318628c961ec62d43363242e092f7ed7ae3  census.py\n610e602d9ca665e788b3dacd2569dc58b492def8dc15aa0b5288c8f0b493910c  frames.py\nc8ea0e74d7358f3f289a992118fddf92051e1fc9d07beee5baa1c2d47aa7d2af  test_regions.py\nWed Dec 30 02:31:49 PM UTC 2026\nstatus 0\nde52509f2a04979e220771191e57fc6217616c3954d1b994c20fcdfb192963f3  progress\n",
+      "progress": "test_periodic (test_regions.Check.test_periodic) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.246s\n\nOK\n"
+    },
+    "components": {
+      "name": "om26-itedge6d3b56bfr1f9bfc-components.1",
+      "args": [
+        "timeout",
+        "300",
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_regions.Check.test_components"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "3Gi",
+      "inputs": {
+        "regions.py": "bf8b1db0dacbf68088d8c09212caa2c8cd4c234613a0a10989b9712b266341b4",
+        "observe.py": "e8f5ccf271d17fadd4e30780486fc07b2d105e06b3dadbdfbb4d2d3a98acda8a",
+        "census.py": "fc1f0417d95b135c17be2499d881c318628c961ec62d43363242e092f7ed7ae3",
+        "frames.py": "610e602d9ca665e788b3dacd2569dc58b492def8dc15aa0b5288c8f0b493910c",
+        "test_regions.py": "c8ea0e74d7358f3f289a992118fddf92051e1fc9d07beee5baa1c2d47aa7d2af"
+      },
+      "command_sha256": "48aead87e99bbb39aa30d78bc93f377c276e1adf9f338a4a1d9a7e782a6cbf89",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "b38ddd343e09e2c8864930a4147c227efb348b1dd8d192e7fc093df6d208fc5c",
+      "start": "Wed Dec 30 02:31:49 PM UTC 2026",
+      "end": "Wed Dec 30 02:31:49 PM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "3221225472"
+      ],
+      "receipt": "Wed Dec 30 02:31:49 PM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\nbf8b1db0dacbf68088d8c09212caa2c8cd4c234613a0a10989b9712b266341b4  regions.py\ne8f5ccf271d17fadd4e30780486fc07b2d105e06b3dadbdfbb4d2d3a98acda8a  observe.py\nfc1f0417d95b135c17be2499d881c318628c961ec62d43363242e092f7ed7ae3  census.py\n610e602d9ca665e788b3dacd2569dc58b492def8dc15aa0b5288c8f0b493910c  frames.py\nc8ea0e74d7358f3f289a992118fddf92051e1fc9d07beee5baa1c2d47aa7d2af  test_regions.py\nWed Dec 30 02:31:49 PM UTC 2026\nstatus 0\nb38ddd343e09e2c8864930a4147c227efb348b1dd8d192e7fc093df6d208fc5c  progress\n",
+      "progress": "test_components (test_regions.Check.test_components) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+    }
+  },
+  "regions": {
+    "16": {
+      "name": "om26-itedge6d3b56bfr1f9bfn16-interface16.1",
+      "args": [
+        "timeout",
+        "300",
+        "python3",
+        "-B",
+        "regions.py",
+        "16"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "3Gi",
+      "inputs": {
+        "regions.py": "bf8b1db0dacbf68088d8c09212caa2c8cd4c234613a0a10989b9712b266341b4",
+        "observe.py": "e8f5ccf271d17fadd4e30780486fc07b2d105e06b3dadbdfbb4d2d3a98acda8a",
+        "census.py": "fc1f0417d95b135c17be2499d881c318628c961ec62d43363242e092f7ed7ae3",
+        "frames.py": "610e602d9ca665e788b3dacd2569dc58b492def8dc15aa0b5288c8f0b493910c",
+        "measured": "fa09837904e45c4b2dd78614dc7d42ec3a2db32705fe8c950befa8774ed9db64",
+        "history.bin.xz": "bc1085694db6915643af540adf0d128bd9893b31cc3c54f87998f59ab9acebe6"
+      },
+      "command_sha256": "348adf8b387941e2b5479b3e26b4248d28986a51cdbb66323facdc7920349d06",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "173e81e581e69cfa3bfe7afbf397b49dadca2e67de2f3247858cfbfb1f94a95d",
+      "start": "Wed Dec 30 02:32:24 PM UTC 2026",
+      "end": "Wed Dec 30 02:32:24 PM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "3221225472"
+      ],
+      "receipt": "Wed Dec 30 02:32:24 PM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\nbf8b1db0dacbf68088d8c09212caa2c8cd4c234613a0a10989b9712b266341b4  regions.py\ne8f5ccf271d17fadd4e30780486fc07b2d105e06b3dadbdfbb4d2d3a98acda8a  observe.py\nfc1f0417d95b135c17be2499d881c318628c961ec62d43363242e092f7ed7ae3  census.py\n610e602d9ca665e788b3dacd2569dc58b492def8dc15aa0b5288c8f0b493910c  frames.py\nfa09837904e45c4b2dd78614dc7d42ec3a2db32705fe8c950befa8774ed9db64  measured\nbc1085694db6915643af540adf0d128bd9893b31cc3c54f87998f59ab9acebe6  history.bin.xz\nWed Dec 30 02:32:24 PM UTC 2026\nstatus 0\n173e81e581e69cfa3bfe7afbf397b49dadca2e67de2f3247858cfbfb1f94a95d  progress\n",
+      "progress": "{\n  \"archive\": \"bc1085694db6915643af540adf0d128bd9893b31cc3c54f87998f59ab9acebe6\",\n  \"bands\": [\n    \"axis\",\n    \"interior\",\n    \"rim\",\n    \"exterior\"\n  ],\n  \"n\": 16,\n  \"rows\": [\n    {\n      \"axial\": [\n        8.994633925229329e-06,\n        0.0002737641888482456,\n        0.0003211119783104574,\n        0.00029306691172383074\n      ],\n      \"cells\": [\n        64,\n        1472,\n        2208,\n        4448\n      ],\n      \"error\": 2.168404344971009e-19,\n      \"marks\": [\n        64,\n        224,\n        1392,\n        0\n      ],\n      \"tick\": 32\n    },\n    {\n      \"axial\": [\n        1.867309440463456e-05,\n        0.000274698329792271,\n        0.00036456073290822905,\n        0.00036252204986765124\n      ],\n      \"cells\": [\n        96,\n        1504,\n        2208,\n        4384\n      ],\n      \"error\": 2.168404344971009e-19,\n      \"marks\": [\n        96,\n        416,\n        1200,\n        80\n      ],\n      \"tick\": 48\n    },\n    {\n      \"axial\": [\n        2.5203849704870022e-05,\n        0.0003084854132707886,\n        0.000409428948234764,\n        0.00042090126677372404\n      ],\n      \"cells\": [\n        128,\n        1472,\n        2240,\n        4352\n      ],\n      \"error\": 2.168404344971009e-19,\n      \"tick\": 64\n    }\n  ]\n}\n"
+    },
+    "32": {
+      "name": "om26-itedge6d3b56bfr1f9bfn32-interface32.1",
+      "args": [
+        "timeout",
+        "300",
+        "python3",
+        "-B",
+        "regions.py",
+        "32"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "3Gi",
+      "inputs": {
+        "regions.py": "bf8b1db0dacbf68088d8c09212caa2c8cd4c234613a0a10989b9712b266341b4",
+        "observe.py": "e8f5ccf271d17fadd4e30780486fc07b2d105e06b3dadbdfbb4d2d3a98acda8a",
+        "census.py": "fc1f0417d95b135c17be2499d881c318628c961ec62d43363242e092f7ed7ae3",
+        "frames.py": "610e602d9ca665e788b3dacd2569dc58b492def8dc15aa0b5288c8f0b493910c",
+        "measured": "f1f9945e590b4a3810f0fa24e1bf7bbed167ea909104a1f8eee683339b7c79eb",
+        "history.bin.xz": "2d4b7e87120e81e59171773c53ee6aa14f3e8c91c72ecdd57f0414fbf934f6e9"
+      },
+      "command_sha256": "6cc61d6ff6e605a269aece21ec987129f394e5ef48131c5a45728bcc7962469c",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "1a23800dfd6336bbae35732f2fc3cc93b5e35a22b61fb670c9d8d6fd1816f7e9",
+      "start": "Wed Dec 30 02:32:38 PM UTC 2026",
+      "end": "Wed Dec 30 02:32:39 PM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "3221225472"
+      ],
+      "receipt": "Wed Dec 30 02:32:38 PM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\nbf8b1db0dacbf68088d8c09212caa2c8cd4c234613a0a10989b9712b266341b4  regions.py\ne8f5ccf271d17fadd4e30780486fc07b2d105e06b3dadbdfbb4d2d3a98acda8a  observe.py\nfc1f0417d95b135c17be2499d881c318628c961ec62d43363242e092f7ed7ae3  census.py\n610e602d9ca665e788b3dacd2569dc58b492def8dc15aa0b5288c8f0b493910c  frames.py\nf1f9945e590b4a3810f0fa24e1bf7bbed167ea909104a1f8eee683339b7c79eb  measured\n2d4b7e87120e81e59171773c53ee6aa14f3e8c91c72ecdd57f0414fbf934f6e9  history.bin.xz\nWed Dec 30 02:32:39 PM UTC 2026\nstatus 0\n1a23800dfd6336bbae35732f2fc3cc93b5e35a22b61fb670c9d8d6fd1816f7e9  progress\n",
+      "progress": "{\n  \"archive\": \"2d4b7e87120e81e59171773c53ee6aa14f3e8c91c72ecdd57f0414fbf934f6e9\",\n  \"bands\": [\n    \"axis\",\n    \"interior\",\n    \"rim\",\n    \"exterior\"\n  ],\n  \"n\": 32,\n  \"rows\": [\n    {\n      \"axial\": [\n        2.219997040173292e-05,\n        0.0002472986253480232,\n        0.00039010508917033975,\n        0.00026651148534871015\n      ],\n      \"cells\": [\n        896,\n        12288,\n        17152,\n        35200\n      ],\n      \"error\": 2.168404344971009e-19,\n      \"marks\": [\n        768,\n        0,\n        6208,\n        5216\n      ],\n      \"tick\": 32\n    },\n    {\n      \"axial\": [\n        1.6203345010424066e-05,\n        0.0002567057041144656,\n        0.0004417275349930908,\n        0.00031515123336705464\n      ],\n      \"cells\": [\n        768,\n        12224,\n        17216,\n        35328\n      ],\n      \"error\": 2.168404344971009e-19,\n      \"marks\": [\n        512,\n        128,\n        6528,\n        8192\n      ],\n      \"tick\": 48\n    },\n    {\n      \"axial\": [\n        2.079782218530104e-05,\n        0.00027630075335039205,\n        0.00044290499780809547,\n        0.0003199291379549949\n      ],\n      \"cells\": [\n        896,\n        12288,\n        17152,\n        35200\n      ],\n      \"error\": 2.168404344971009e-19,\n      \"tick\": 64\n    }\n  ]\n}\n"
+    }
+  }
+}

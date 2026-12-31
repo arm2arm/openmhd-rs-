@@ -1,0 +1,252 @@
+{
+  "direct-direct": {
+    "args": [
+      "timeout",
+      "960",
+      "python3",
+      "-B",
+      "force_probe.py"
+    ],
+    "command_sha256": "a4c80c336320f880978e8115e994d3946a927e3a98c0d1f989a3281686f7f2f8",
+    "cpu": 8,
+    "end": "Wed Dec 30 01:34:47 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "force_probe.py": "32abe19493c361374b51fd8dc9ea646a5006c47602323a81a67c3ccf38c38fde",
+      "packed.bin": "63daf08c0fdab35488cc47026039240d7b4f433d48d92430144ed290a83a2dbe",
+      "packet.py": "db4b459598d185a41bb54d3c2e98e7b10ed97557b3921f8d2590966b390c0385",
+      "plan.json": "119403095f1b85c1b2f2e5e49356a552f335ff95a260e2a174a77beff4cb6d17",
+      "solver": "3e630aba765920663f40d234927aa905a07b0b1204aa0ef4ebaa5308eae146ce"
+    },
+    "memory": "20Gi",
+    "name": "om26-tccbd04cd12bdirectdirect-trace.1",
+    "output_sha256": "394c38f8ea25ea29b763a77ca4c6091a4a5f3cd918067188a0bb0404984e36bb",
+    "plan": {
+      "command": [
+        "./solver",
+        "--threads",
+        "8",
+        "--gaussian-split-tsc",
+        "0.02",
+        "--initial-forces",
+        "initial.csv",
+        "100",
+        "512",
+        "0.308",
+        "100",
+        "43.0187083681447",
+        "0.5953472766758828",
+        "0",
+        "0",
+        "0"
+      ],
+      "initial": "3d17f1e9c0192d143f17e34c6d0dedf36e4c9c09447149fdaf802c3821b78836",
+      "key": "direct-direct",
+      "packed": "63daf08c0fdab35488cc47026039240d7b4f433d48d92430144ed290a83a2dbe",
+      "packet": "direct.bin",
+      "scales": [
+        0.5953472766758828,
+        0.5960919260806461
+      ]
+    },
+    "progress": "{\"binary\": \"3e630aba765920663f40d234927aa905a07b0b1204aa0ef4ebaa5308eae146ce\", \"forces\": \"4456e671d6259bbbfa8246372b880929e2c58b721848d1f1c9c78e0fb2dad1b8\", \"key\": \"direct-direct\", \"trace\": \"335fe23fd069c92228c1d21d02397f8be36a1d564b0baf6137bc091c319c2140\"}\n",
+    "receipt": "Wed Dec 30 01:34:38 PM UTC 2026\nx86_64\n1\nmax 100000\n21474836480\n3e630aba765920663f40d234927aa905a07b0b1204aa0ef4ebaa5308eae146ce  solver\ndb4b459598d185a41bb54d3c2e98e7b10ed97557b3921f8d2590966b390c0385  packet.py\n32abe19493c361374b51fd8dc9ea646a5006c47602323a81a67c3ccf38c38fde  force_probe.py\n119403095f1b85c1b2f2e5e49356a552f335ff95a260e2a174a77beff4cb6d17  plan.json\n63daf08c0fdab35488cc47026039240d7b4f433d48d92430144ed290a83a2dbe  packed.bin\nWed Dec 30 01:34:47 PM UTC 2026\nstatus 0\n394c38f8ea25ea29b763a77ca4c6091a4a5f3cd918067188a0bb0404984e36bb  progress\n",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "21474836480"
+    ],
+    "start": "Wed Dec 30 01:34:38 PM UTC 2026",
+    "threads": 8
+  },
+  "direct-quad": {
+    "args": [
+      "timeout",
+      "960",
+      "python3",
+      "-B",
+      "force_probe.py"
+    ],
+    "command_sha256": "b510b1dd33f6c9a04525ff24d255519360b4234dbc465ca32253e4c2be54c341",
+    "cpu": 8,
+    "end": "Wed Dec 30 01:34:55 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "force_probe.py": "32abe19493c361374b51fd8dc9ea646a5006c47602323a81a67c3ccf38c38fde",
+      "packed.bin": "63daf08c0fdab35488cc47026039240d7b4f433d48d92430144ed290a83a2dbe",
+      "packet.py": "db4b459598d185a41bb54d3c2e98e7b10ed97557b3921f8d2590966b390c0385",
+      "plan.json": "3c1d3f5fcc9aa6c6b10c6cc03ddbdfb37694ee588a6bb2d695f11a2ac72e2ec3",
+      "solver": "3e630aba765920663f40d234927aa905a07b0b1204aa0ef4ebaa5308eae146ce"
+    },
+    "memory": "20Gi",
+    "name": "om26-tccbd04cd12bdirectquad-trace.1",
+    "output_sha256": "f80c5bdd91c9e4a9e46804db9cdca10a0255544c97bbd26afc30ea8764234a5c",
+    "plan": {
+      "command": [
+        "./solver",
+        "--threads",
+        "8",
+        "--treepm-quadrupole",
+        "0.02",
+        "0.3",
+        "--tree-lanes",
+        "4",
+        "--initial-forces",
+        "initial.csv",
+        "100",
+        "512",
+        "0.308",
+        "100",
+        "43.0187083681447",
+        "0.5953472766758828",
+        "0",
+        "0",
+        "0"
+      ],
+      "initial": "3d17f1e9c0192d143f17e34c6d0dedf36e4c9c09447149fdaf802c3821b78836",
+      "key": "direct-quad",
+      "packed": "63daf08c0fdab35488cc47026039240d7b4f433d48d92430144ed290a83a2dbe",
+      "packet": "direct.bin",
+      "scales": [
+        0.5953472766758828,
+        0.5960919260806461
+      ]
+    },
+    "progress": "{\"binary\": \"3e630aba765920663f40d234927aa905a07b0b1204aa0ef4ebaa5308eae146ce\", \"forces\": \"40ec557e66288e0f520ab8917a65d33e802547493072d3ac4cc02732a81b91a4\", \"key\": \"direct-quad\", \"trace\": \"4e23274ebcc8903079d40c97248e2e3e367d8932d75ed647104421745992ce27\"}\n",
+    "receipt": "Wed Dec 30 01:34:44 PM UTC 2026\nx86_64\n1\nmax 100000\n21474836480\n3e630aba765920663f40d234927aa905a07b0b1204aa0ef4ebaa5308eae146ce  solver\ndb4b459598d185a41bb54d3c2e98e7b10ed97557b3921f8d2590966b390c0385  packet.py\n32abe19493c361374b51fd8dc9ea646a5006c47602323a81a67c3ccf38c38fde  force_probe.py\n3c1d3f5fcc9aa6c6b10c6cc03ddbdfb37694ee588a6bb2d695f11a2ac72e2ec3  plan.json\n63daf08c0fdab35488cc47026039240d7b4f433d48d92430144ed290a83a2dbe  packed.bin\nWed Dec 30 01:34:55 PM UTC 2026\nstatus 0\nf80c5bdd91c9e4a9e46804db9cdca10a0255544c97bbd26afc30ea8764234a5c  progress\n",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "21474836480"
+    ],
+    "start": "Wed Dec 30 01:34:44 PM UTC 2026",
+    "threads": 8
+  },
+  "quad-direct": {
+    "args": [
+      "timeout",
+      "960",
+      "python3",
+      "-B",
+      "force_probe.py"
+    ],
+    "command_sha256": "418212a58fd2c4cd4a7b0d5269d68078aad48e6de1df05fceec55db686f3bf99",
+    "cpu": 8,
+    "end": "Wed Dec 30 01:34:51 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "force_probe.py": "32abe19493c361374b51fd8dc9ea646a5006c47602323a81a67c3ccf38c38fde",
+      "packed.bin": "1a236dbd5408a5724e736aa442af401ed08037cccb21e11cf1932d16c86e599b",
+      "packet.py": "db4b459598d185a41bb54d3c2e98e7b10ed97557b3921f8d2590966b390c0385",
+      "plan.json": "7c91f5e80da78440b3b11afcb69c04ba5d68bfe835ab435b49602417297fc44d",
+      "solver": "3e630aba765920663f40d234927aa905a07b0b1204aa0ef4ebaa5308eae146ce"
+    },
+    "memory": "20Gi",
+    "name": "om26-tccbd04cd12bquaddirect-trace.1",
+    "output_sha256": "b827d95dcfc2eeaf517fa7fa33db625995626c52d9dcd93445fc9a515cdc9117",
+    "plan": {
+      "command": [
+        "./solver",
+        "--threads",
+        "8",
+        "--gaussian-split-tsc",
+        "0.02",
+        "--initial-forces",
+        "initial.csv",
+        "100",
+        "512",
+        "0.308",
+        "100",
+        "43.0187083681447",
+        "0.5953472766758828",
+        "0",
+        "0",
+        "0"
+      ],
+      "initial": "36d9558474e71968b7661483782aab0afe8ee08c830b7862042554ae03cdeb2a",
+      "key": "quad-direct",
+      "packed": "1a236dbd5408a5724e736aa442af401ed08037cccb21e11cf1932d16c86e599b",
+      "packet": "quad.bin",
+      "scales": [
+        0.5953472766758828,
+        0.5960919260806461
+      ]
+    },
+    "progress": "{\"binary\": \"3e630aba765920663f40d234927aa905a07b0b1204aa0ef4ebaa5308eae146ce\", \"forces\": \"4e8e44aab3043ce0e987fcb897380281a35df6d4952b825af8940fed649286cf\", \"key\": \"quad-direct\", \"trace\": \"dd8565b71ef1de280ee05ba4235283378f05af6fa959eff73048ac05a7e970dd\"}\n",
+    "receipt": "Wed Dec 30 01:34:42 PM UTC 2026\nx86_64\n1\nmax 100000\n21474836480\n3e630aba765920663f40d234927aa905a07b0b1204aa0ef4ebaa5308eae146ce  solver\ndb4b459598d185a41bb54d3c2e98e7b10ed97557b3921f8d2590966b390c0385  packet.py\n32abe19493c361374b51fd8dc9ea646a5006c47602323a81a67c3ccf38c38fde  force_probe.py\n7c91f5e80da78440b3b11afcb69c04ba5d68bfe835ab435b49602417297fc44d  plan.json\n1a236dbd5408a5724e736aa442af401ed08037cccb21e11cf1932d16c86e599b  packed.bin\nWed Dec 30 01:34:51 PM UTC 2026\nstatus 0\nb827d95dcfc2eeaf517fa7fa33db625995626c52d9dcd93445fc9a515cdc9117  progress\n",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "21474836480"
+    ],
+    "start": "Wed Dec 30 01:34:42 PM UTC 2026",
+    "threads": 8
+  },
+  "quad-quad": {
+    "args": [
+      "timeout",
+      "960",
+      "python3",
+      "-B",
+      "force_probe.py"
+    ],
+    "command_sha256": "74120d84cd9a412cedd73228e0d6b8093df52b310a92931acf7062127bec7009",
+    "cpu": 8,
+    "end": "Wed Dec 30 01:34:51 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "force_probe.py": "32abe19493c361374b51fd8dc9ea646a5006c47602323a81a67c3ccf38c38fde",
+      "packed.bin": "1a236dbd5408a5724e736aa442af401ed08037cccb21e11cf1932d16c86e599b",
+      "packet.py": "db4b459598d185a41bb54d3c2e98e7b10ed97557b3921f8d2590966b390c0385",
+      "plan.json": "8487804baa0d34f367c905b2114f288de5482e83412874364ec8f370b68f5c5a",
+      "solver": "3e630aba765920663f40d234927aa905a07b0b1204aa0ef4ebaa5308eae146ce"
+    },
+    "memory": "20Gi",
+    "name": "om26-tccbd04cd12bquadquad-trace.1",
+    "output_sha256": "6b8427b027044ed9d8f623008e4fdfc31b3c317f2d94e034f1d0d8a4efd1cef1",
+    "plan": {
+      "command": [
+        "./solver",
+        "--threads",
+        "8",
+        "--treepm-quadrupole",
+        "0.02",
+        "0.3",
+        "--tree-lanes",
+        "4",
+        "--initial-forces",
+        "initial.csv",
+        "100",
+        "512",
+        "0.308",
+        "100",
+        "43.0187083681447",
+        "0.5953472766758828",
+        "0",
+        "0",
+        "0"
+      ],
+      "initial": "36d9558474e71968b7661483782aab0afe8ee08c830b7862042554ae03cdeb2a",
+      "key": "quad-quad",
+      "packed": "1a236dbd5408a5724e736aa442af401ed08037cccb21e11cf1932d16c86e599b",
+      "packet": "quad.bin",
+      "scales": [
+        0.5953472766758828,
+        0.5960919260806461
+      ]
+    },
+    "progress": "{\"binary\": \"3e630aba765920663f40d234927aa905a07b0b1204aa0ef4ebaa5308eae146ce\", \"forces\": \"fc17f862cfa101d5c6fe90b417ae8839caefd3f6a84a00a71bd42753d554e6d9\", \"key\": \"quad-quad\", \"trace\": \"423d7045a258fac47716dbb930d5e4a87f1bf1ad966de1210c8e9f0e1bd5809e\"}\n",
+    "receipt": "Wed Dec 30 01:34:40 PM UTC 2026\nx86_64\n1\nmax 100000\n21474836480\n3e630aba765920663f40d234927aa905a07b0b1204aa0ef4ebaa5308eae146ce  solver\ndb4b459598d185a41bb54d3c2e98e7b10ed97557b3921f8d2590966b390c0385  packet.py\n32abe19493c361374b51fd8dc9ea646a5006c47602323a81a67c3ccf38c38fde  force_probe.py\n8487804baa0d34f367c905b2114f288de5482e83412874364ec8f370b68f5c5a  plan.json\n1a236dbd5408a5724e736aa442af401ed08037cccb21e11cf1932d16c86e599b  packed.bin\nWed Dec 30 01:34:51 PM UTC 2026\nstatus 0\n6b8427b027044ed9d8f623008e4fdfc31b3c317f2d94e034f1d0d8a4efd1cef1  progress\n",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "21474836480"
+    ],
+    "start": "Wed Dec 30 01:34:40 PM UTC 2026",
+    "threads": 8
+  }
+}

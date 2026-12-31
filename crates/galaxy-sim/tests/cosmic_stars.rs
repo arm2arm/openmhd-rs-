@@ -527,3 +527,6 @@ fn wind_driver_reports_the_reservoir_and_rejects_an_ambiguous_restart() {
     }
     std::fs::remove_dir_all(temp).unwrap();
 }
+
+#[path = "cosmic_stars/threads.rs"]
+mod threads;

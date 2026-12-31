@@ -1,0 +1,6 @@
+test_catalogue (__main__.Observers.test_catalogue) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK

@@ -1,0 +1,358 @@
+{
+  "codegen_units": 16,
+  "compiler": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+  "lto": "off",
+  "platform": "x86_64-unknown-linux-gnu",
+  "profile": "compact",
+  "revision": "758a2d3a36fcda1fb7e758909767c4c7517b9d3c",
+  "runs": {
+    "fixed-compact-guide": {
+      "args": [
+        "./solver",
+        "--fixed-compact",
+        "guide",
+        "32"
+      ],
+      "command_sha256": "39bde297ecc9222598dcf1a2ac610d596476703cf33957547dcd190a228a8e48",
+      "cpu": 1,
+      "end": "Wed Dec 30 12:14:04 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "a138a71d72fdff703fda0584e095b3e32e97505e12fd36b969dfd694a16b1e3e"
+      },
+      "memory": "2Gi",
+      "name": "om26-cmcp30758a2d3anull-fixed-compact-guide.1",
+      "output_sha256": "aefeba295189c755f852f064d46023d6917a09bbe95569471c7a8ca6f035dca6",
+      "receipt": "Wed Dec 30 12:13:59 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\na138a71d72fdff703fda0584e095b3e32e97505e12fd36b969dfd694a16b1e3e  solver\nWed Dec 30 12:14:04 PM UTC 2026\nstatus 0\naefeba295189c755f852f064d46023d6917a09bbe95569471c7a8ca6f035dca6  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "start": "Wed Dec 30 12:13:59 PM UTC 2026",
+      "threads": 1,
+      "transfer_recovered": false
+    },
+    "fixed-compact-warm-guide-8-32": {
+      "args": [
+        "./solver",
+        "--fixed-compact",
+        "warm-guide",
+        "8",
+        "32"
+      ],
+      "command_sha256": "8f8a5a41ffe6c64dd132b690c6759f5ee9c02d52147743ca501adc1d0ecacdd0",
+      "cpu": 1,
+      "end": "Wed Dec 30 12:17:58 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "a138a71d72fdff703fda0584e095b3e32e97505e12fd36b969dfd694a16b1e3e"
+      },
+      "memory": "2Gi",
+      "name": "om26-cmcp30758a2d3an8-fixed-compact-warm-guide-8-32.1",
+      "output_sha256": "1b54e1eaf553445ff5b7abd3a187c87ab78a085484e5098ee1726ea169edf61f",
+      "receipt": "Wed Dec 30 12:17:53 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\na138a71d72fdff703fda0584e095b3e32e97505e12fd36b969dfd694a16b1e3e  solver\nWed Dec 30 12:17:58 PM UTC 2026\nstatus 0\n1b54e1eaf553445ff5b7abd3a187c87ab78a085484e5098ee1726ea169edf61f  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "start": "Wed Dec 30 12:17:53 PM UTC 2026",
+      "threads": 1,
+      "transfer_recovered": false
+    },
+    "fixed-compact-warm-guide-8-64": {
+      "args": [
+        "./solver",
+        "--fixed-compact",
+        "warm-guide",
+        "8",
+        "64"
+      ],
+      "command_sha256": "176d634bb534f469c90c9a036075b4f1643cbcb2aff537d393042b34b1e4cfef",
+      "cpu": 1,
+      "end": "Wed Dec 30 12:17:54 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "a138a71d72fdff703fda0584e095b3e32e97505e12fd36b969dfd694a16b1e3e"
+      },
+      "memory": "2Gi",
+      "name": "om26-cmcp30758a2d3an8-fixed-compact-warm-guide-8-64.1",
+      "output_sha256": "ae70732bbc39a42e634eb039024f93ff6a4b017491d517c58085ba8705148c60",
+      "receipt": "Wed Dec 30 12:17:45 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\na138a71d72fdff703fda0584e095b3e32e97505e12fd36b969dfd694a16b1e3e  solver\nWed Dec 30 12:17:54 PM UTC 2026\nstatus 0\nae70732bbc39a42e634eb039024f93ff6a4b017491d517c58085ba8705148c60  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "start": "Wed Dec 30 12:17:45 PM UTC 2026",
+      "threads": 1,
+      "transfer_recovered": false
+    },
+    "fixed-compact-warm-zero-8-32": {
+      "args": [
+        "./solver",
+        "--fixed-compact",
+        "warm-zero",
+        "8",
+        "32"
+      ],
+      "command_sha256": "2e20537692bcfa9a8f1677829adb5445daf1014f45612f070ca9a6c7fd873e06",
+      "cpu": 1,
+      "end": "Wed Dec 30 12:17:54 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "a138a71d72fdff703fda0584e095b3e32e97505e12fd36b969dfd694a16b1e3e"
+      },
+      "memory": "2Gi",
+      "name": "om26-cmcp30758a2d3an8-fixed-compact-warm-zero-8-32.1",
+      "output_sha256": "c5d45a590d8f6e90a51750adcd8845b398ff69d20d79474678f33a7045863258",
+      "receipt": "Wed Dec 30 12:17:49 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\na138a71d72fdff703fda0584e095b3e32e97505e12fd36b969dfd694a16b1e3e  solver\nWed Dec 30 12:17:54 PM UTC 2026\nstatus 0\nc5d45a590d8f6e90a51750adcd8845b398ff69d20d79474678f33a7045863258  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "start": "Wed Dec 30 12:17:49 PM UTC 2026",
+      "threads": 1,
+      "transfer_recovered": false
+    },
+    "fixed-compact-warm-zero-8-64": {
+      "args": [
+        "./solver",
+        "--fixed-compact",
+        "warm-zero",
+        "8",
+        "64"
+      ],
+      "command_sha256": "8e44d18df30da47bc6613fec226e5b7f72efa77abaa8a20c2751a59b31cd0f7e",
+      "cpu": 1,
+      "end": "Wed Dec 30 12:18:15 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "a138a71d72fdff703fda0584e095b3e32e97505e12fd36b969dfd694a16b1e3e"
+      },
+      "memory": "2Gi",
+      "name": "om26-cmcp30758a2d3an8-fixed-compact-warm-zero-8-64.1",
+      "output_sha256": "1fd1688c542597b9e315352dd223232db41223d839d45ce7ad49093d777766c1",
+      "receipt": "Wed Dec 30 12:18:06 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\na138a71d72fdff703fda0584e095b3e32e97505e12fd36b969dfd694a16b1e3e  solver\nWed Dec 30 12:18:15 PM UTC 2026\nstatus 0\n1fd1688c542597b9e315352dd223232db41223d839d45ce7ad49093d777766c1  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "start": "Wed Dec 30 12:18:06 PM UTC 2026",
+      "threads": 1,
+      "transfer_recovered": false
+    },
+    "fixed-compact-zero": {
+      "args": [
+        "./solver",
+        "--fixed-compact",
+        "zero",
+        "32"
+      ],
+      "command_sha256": "7bfefd784b8a436d1b70d90a04f6c5f8b2020301db1c272efa398a9cc87a9e98",
+      "cpu": 1,
+      "end": "Wed Dec 30 12:13:37 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "a138a71d72fdff703fda0584e095b3e32e97505e12fd36b969dfd694a16b1e3e"
+      },
+      "memory": "2Gi",
+      "name": "om26-cmcp30758a2d3anull-fixed-compact-zero.1",
+      "output_sha256": "4203d72b53078d2d59174b54b83a9142714ede183db85341daac53530b83cf43",
+      "receipt": "Wed Dec 30 12:13:32 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\na138a71d72fdff703fda0584e095b3e32e97505e12fd36b969dfd694a16b1e3e  solver\nWed Dec 30 12:13:37 PM UTC 2026\nstatus 0\n4203d72b53078d2d59174b54b83a9142714ede183db85341daac53530b83cf43  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "start": "Wed Dec 30 12:13:32 PM UTC 2026",
+      "threads": 1,
+      "transfer_recovered": false
+    },
+    "planes-compact-guide": {
+      "args": [
+        "./solver",
+        "--planes-compact",
+        "guide",
+        "32"
+      ],
+      "command_sha256": "ed2ab138fe1d64a0bd291e0e59b98e75f6135f458bc57adb10272873849f567c",
+      "cpu": 1,
+      "end": "Wed Dec 30 12:13:44 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "a138a71d72fdff703fda0584e095b3e32e97505e12fd36b969dfd694a16b1e3e"
+      },
+      "memory": "2Gi",
+      "name": "om26-cmcp30758a2d3anull-planes-compact-guide.1",
+      "output_sha256": "710698028b2ceeff5cd725b2f30b0a26c498dee72ff3fd40ad853f8c11653d54",
+      "receipt": "Wed Dec 30 12:13:30 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\na138a71d72fdff703fda0584e095b3e32e97505e12fd36b969dfd694a16b1e3e  solver\nWed Dec 30 12:13:44 PM UTC 2026\nstatus 0\n710698028b2ceeff5cd725b2f30b0a26c498dee72ff3fd40ad853f8c11653d54  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "start": "Wed Dec 30 12:13:30 PM UTC 2026",
+      "threads": 1,
+      "transfer_recovered": false
+    },
+    "planes-compact-warm-guide-8-32": {
+      "args": [
+        "./solver",
+        "--planes-compact",
+        "warm-guide",
+        "8",
+        "32"
+      ],
+      "command_sha256": "988aa983686875b858717a4298a92ebf0300f3a9387a75a16fba76579e848f33",
+      "cpu": 1,
+      "end": "Wed Dec 30 12:18:01 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "a138a71d72fdff703fda0584e095b3e32e97505e12fd36b969dfd694a16b1e3e"
+      },
+      "memory": "2Gi",
+      "name": "om26-cmcp30758a2d3an8-planes-compact-warm-guide-8-32.1",
+      "output_sha256": "6267b5fbcb6f145f97b768b62561f6de0a8022218b46754921d7949b73eaaff1",
+      "receipt": "Wed Dec 30 12:17:47 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\na138a71d72fdff703fda0584e095b3e32e97505e12fd36b969dfd694a16b1e3e  solver\nWed Dec 30 12:18:01 PM UTC 2026\nstatus 0\n6267b5fbcb6f145f97b768b62561f6de0a8022218b46754921d7949b73eaaff1  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "start": "Wed Dec 30 12:17:47 PM UTC 2026",
+      "threads": 1,
+      "transfer_recovered": false
+    },
+    "planes-compact-warm-guide-8-64": {
+      "args": [
+        "./solver",
+        "--planes-compact",
+        "warm-guide",
+        "8",
+        "64"
+      ],
+      "command_sha256": "b14e010a21de0bc6786356c601b804b0e8f5880b02c736e03329798f6ad6cb1e",
+      "cpu": 1,
+      "end": "Wed Dec 30 12:18:42 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "a138a71d72fdff703fda0584e095b3e32e97505e12fd36b969dfd694a16b1e3e"
+      },
+      "memory": "2Gi",
+      "name": "om26-cmcp30758a2d3an8-planes-compact-warm-guide-8-64.1",
+      "output_sha256": "d0dde2b2894baf15b96c21c00b96e6ed0c6b6fefeae756592e8f5e74580662f6",
+      "receipt": "Wed Dec 30 12:18:14 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\na138a71d72fdff703fda0584e095b3e32e97505e12fd36b969dfd694a16b1e3e  solver\nWed Dec 30 12:18:42 PM UTC 2026\nstatus 0\nd0dde2b2894baf15b96c21c00b96e6ed0c6b6fefeae756592e8f5e74580662f6  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "start": "Wed Dec 30 12:18:14 PM UTC 2026",
+      "threads": 1,
+      "transfer_recovered": false
+    },
+    "planes-compact-warm-zero-8-32": {
+      "args": [
+        "./solver",
+        "--planes-compact",
+        "warm-zero",
+        "8",
+        "32"
+      ],
+      "command_sha256": "fbdb33c10d3a40ef7630fc95c4c4ad8c024cde7086e68cfa9330ae65a1416411",
+      "cpu": 1,
+      "end": "Wed Dec 30 12:18:22 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "a138a71d72fdff703fda0584e095b3e32e97505e12fd36b969dfd694a16b1e3e"
+      },
+      "memory": "2Gi",
+      "name": "om26-cmcp30758a2d3an8-planes-compact-warm-zero-8-32.1",
+      "output_sha256": "cd14cf1cacef4a1ac202c1b9752fd0c06ea475cd848c625882068e8e022414f6",
+      "receipt": "Wed Dec 30 12:18:08 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\na138a71d72fdff703fda0584e095b3e32e97505e12fd36b969dfd694a16b1e3e  solver\nWed Dec 30 12:18:22 PM UTC 2026\nstatus 0\ncd14cf1cacef4a1ac202c1b9752fd0c06ea475cd848c625882068e8e022414f6  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "start": "Wed Dec 30 12:18:08 PM UTC 2026",
+      "threads": 1,
+      "transfer_recovered": false
+    },
+    "planes-compact-warm-zero-8-64": {
+      "args": [
+        "./solver",
+        "--planes-compact",
+        "warm-zero",
+        "8",
+        "64"
+      ],
+      "command_sha256": "9a57e2eec564bfbe68acde9a809caef9fe89ce1a5fd247f7baf8f15e5441bc54",
+      "cpu": 1,
+      "end": "Wed Dec 30 12:18:23 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "a138a71d72fdff703fda0584e095b3e32e97505e12fd36b969dfd694a16b1e3e"
+      },
+      "memory": "2Gi",
+      "name": "om26-cmcp30758a2d3an8-planes-compact-warm-zero-8-64.1",
+      "output_sha256": "6893e67873cecf9248490660b46a0f0efa18955301cb8668cc62d0192b88d4a6",
+      "receipt": "Wed Dec 30 12:17:55 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\na138a71d72fdff703fda0584e095b3e32e97505e12fd36b969dfd694a16b1e3e  solver\nWed Dec 30 12:18:23 PM UTC 2026\nstatus 0\n6893e67873cecf9248490660b46a0f0efa18955301cb8668cc62d0192b88d4a6  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "start": "Wed Dec 30 12:17:55 PM UTC 2026",
+      "threads": 1,
+      "transfer_recovered": false
+    },
+    "planes-compact-zero": {
+      "args": [
+        "./solver",
+        "--planes-compact",
+        "zero",
+        "32"
+      ],
+      "command_sha256": "ecca980503e26b8696336cc2236af3d83be3c2bfc30348910e4ed196da153df1",
+      "cpu": 1,
+      "end": "Wed Dec 30 12:13:48 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "a138a71d72fdff703fda0584e095b3e32e97505e12fd36b969dfd694a16b1e3e"
+      },
+      "memory": "2Gi",
+      "name": "om26-cmcp30758a2d3anull-planes-compact-zero.1",
+      "output_sha256": "c5e68419d53bbdf6f626da8a6b6b14c41132b87e0b7d6cd0148b0814b8e49f66",
+      "receipt": "Wed Dec 30 12:13:35 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\na138a71d72fdff703fda0584e095b3e32e97505e12fd36b969dfd694a16b1e3e  solver\nWed Dec 30 12:13:48 PM UTC 2026\nstatus 0\nc5e68419d53bbdf6f626da8a6b6b14c41132b87e0b7d6cd0148b0814b8e49f66  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "start": "Wed Dec 30 12:13:35 PM UTC 2026",
+      "threads": 1,
+      "transfer_recovered": false
+    }
+  },
+  "solver": "a138a71d72fdff703fda0584e095b3e32e97505e12fd36b969dfd694a16b1e3e",
+  "target": "cosmology/expanding-guide",
+  "through": "n8",
+  "unit_solver": "e83b85eff0a69f7dbea20fce6aee98b0017e36f57f78a0d41b798c75636ced8b"
+}

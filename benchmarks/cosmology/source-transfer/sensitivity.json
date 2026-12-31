@@ -1,0 +1,34 @@
+{
+  "bare": {
+    "debit_field": 0.0,
+    "duplicate_sn": 0.09964589825654366,
+    "energy_scale": 1.0502927103632111e+46,
+    "omit_jump": 4.49531675443697e-06,
+    "sn_heat": 1.0465736055644201e+45,
+    "spurious_field_loss": 0.0
+  },
+  "dense": {
+    "debit_field": 0.0005310089128168254,
+    "duplicate_sn": 0.08552812829934309,
+    "energy_scale": 1.224292710363211e+46,
+    "omit_jump": 2.9812918301174423e-06,
+    "sn_heat": 1.047114640078952e+45,
+    "spurious_field_loss": 6.501103410995331e+42
+  },
+  "drift": {
+    "debit_field": 9.354721408022756e-05,
+    "duplicate_sn": 0.011620470700004746,
+    "energy_scale": 9.00629271036321e+46,
+    "omit_jump": 5.242332854974267e-07,
+    "sn_heat": 1.0465736055644201e+45,
+    "spurious_field_loss": 8.425135922455402e+42
+  },
+  "early": {
+    "debit_field": 0.0006881635291249848,
+    "duplicate_sn": 0.08548393670121038,
+    "energy_scale": 1.224292710363211e+46,
+    "omit_jump": 3.856429412667223e-06,
+    "sn_heat": 1.0465736055644201e+45,
+    "spurious_field_loss": 8.425135922455402e+42
+  }
+}

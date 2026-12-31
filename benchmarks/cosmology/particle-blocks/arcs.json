@@ -1,0 +1,219 @@
+{
+  "arc30a504c1f3-c0": {
+    "args": [
+      "timeout",
+      "420",
+      "./solver",
+      "--exact",
+      "cosmic::particle_clock::tests::periodic_dark_stellar_sink_pairs_follow_faster_partner",
+      "--nocapture"
+    ],
+    "command_sha256": "5b5ffeead0d1babfb76abff6c1a7b3611ec5027e702012d7920619b5aabf9265",
+    "cpu": 1,
+    "end": "Wed Dec 30 10:17:49 AM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "solver": "f5a6acd899da5c29b176d5a09ba4cbf55fef9173176a2d56cd62be207992ff7e"
+    },
+    "memory": "3Gi",
+    "name": "om26-arc30a504c1f3-c0.1",
+    "output_sha256": "b532a961ba12bffbb4fb64a2fe1badbb9b885f04ac03260cf3883ece3011930f",
+    "progress": "\nrunning 1 test\ntest cosmic::particle_clock::tests::periodic_dark_stellar_sink_pairs_follow_faster_partner ... eta=3.2386634149765384e-6 bins=[2, 3, 1, 3, 1, 3] dx/L=0e0 du/scale=2.976699162340581e-15 dp=8.203907982251106e-17\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 106 filtered out; finished in 0.03s\n\n",
+    "receipt": "Wed Dec 30 10:17:49 AM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\nf5a6acd899da5c29b176d5a09ba4cbf55fef9173176a2d56cd62be207992ff7e  solver\nWed Dec 30 10:17:49 AM UTC 2026\nstatus 0\nb532a961ba12bffbb4fb64a2fe1badbb9b885f04ac03260cf3883ece3011930f  progress\n",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "3221225472"
+    ],
+    "source": "a504c1f378e97362f11b743e4a0028c1dbf2be0c",
+    "start": "Wed Dec 30 10:17:49 AM UTC 2026",
+    "threads": 1
+  },
+  "arc30a504c1f3-c1": {
+    "args": [
+      "timeout",
+      "420",
+      "./solver",
+      "--exact",
+      "cosmic::particle_clock::tests::arc_shared",
+      "--nocapture"
+    ],
+    "command_sha256": "10245f6af638da67aa61c6cafb6f3699dcf552648f539fc6420a3e05572221a6",
+    "cpu": 1,
+    "end": "Wed Dec 30 10:17:45 AM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "solver": "f5a6acd899da5c29b176d5a09ba4cbf55fef9173176a2d56cd62be207992ff7e"
+    },
+    "memory": "3Gi",
+    "name": "om26-arc30a504c1f3-c1.1",
+    "output_sha256": "71fbbdc13ce0605433809295120f54491c6737ac08003c650d61f00e63d7e3fa",
+    "progress": "\nrunning 1 test\ntest cosmic::particle_clock::tests::arc_shared ... GRAVITY 1e0 1 [6]\nORBIT 0 [49.80116030881043, 25.001075318513852, 25.00031194113451] [58.058948477848155, 53.80624677821971, 15.608753543691227]\nORBIT 1 [0.7969307825744465, 25.099943210992443, 25.000143959477263] [-153.5759573446496, -2.841579788281564, 7.2033718939686695]\nORBIT 2 [5.999766100630613, 25.000047310938182, 25.000004503192358] [-11.703738965096804, 2.3673209215598243, 0.22532847360775413]\nORBIT 3 [49.6029878736854, 25.297443831682962, 25.000304354912036] [149.5057202005665, -127.90426417986279, 15.229157960273298]\nORBIT 4 [3.9999033272417983, 25.99981665670101, 25.000011637281137] [-4.837262836573026, -9.174039750485674, 0.5823004186218665]\nORBIT 5 [49.99936338434573, 25.297556009926762, 25.29684635053577] [-31.85465381227003, -122.29114565599265, -157.8007252162427]\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 106 filtered out; finished in 0.03s\n\n",
+    "receipt": "Wed Dec 30 10:17:45 AM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\nf5a6acd899da5c29b176d5a09ba4cbf55fef9173176a2d56cd62be207992ff7e  solver\nWed Dec 30 10:17:45 AM UTC 2026\nstatus 0\n71fbbdc13ce0605433809295120f54491c6737ac08003c650d61f00e63d7e3fa  progress\n",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "3221225472"
+    ],
+    "source": "a504c1f378e97362f11b743e4a0028c1dbf2be0c",
+    "start": "Wed Dec 30 10:17:45 AM UTC 2026",
+    "threads": 1
+  },
+  "arc30a504c1f3-c2": {
+    "args": [
+      "timeout",
+      "420",
+      "./solver",
+      "--exact",
+      "cosmic::particle_clock::tests::arc_8",
+      "--nocapture"
+    ],
+    "command_sha256": "2ab82a8de10d38fa418e37a95da29541e7262e716a937705db3aca45ac54b7b1",
+    "cpu": 1,
+    "end": "Wed Dec 30 10:17:41 AM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "solver": "f5a6acd899da5c29b176d5a09ba4cbf55fef9173176a2d56cd62be207992ff7e"
+    },
+    "memory": "3Gi",
+    "name": "om26-arc30a504c1f3-c2.1",
+    "output_sha256": "1506570e80e6ff31f8b6091f7997843964e1276ea165dd782320cca38e5d6f40",
+    "progress": "\nrunning 1 test\ntest cosmic::particle_clock::tests::arc_8 ... GRAVITY 3.2e-4 8 [0, 2, 1, 3]\nORBIT 0 [49.80116189348773, 25.001074241830732, 25.000311681462815] [57.89662730638436, 53.911336920336254, 15.634627511188855]\nORBIT 1 [0.7969273317973973, 25.099943226276164, 25.000143982906433] [-153.22235540474733, -2.8435672679411956, 7.200597886898544]\nORBIT 2 [5.999766104522796, 25.000047309905085, 25.000004503260232] [-11.703902443955743, 2.3672941216041963, 0.22532845205963345]\nORBIT 3 [49.602988033078084, 25.29744690041594, 25.000304126937866] [149.4822719680085, -128.2025341608074, 15.249656144959383]\nORBIT 4 [3.9999033492713014, 25.9998166702169, 25.000011636785082] [-4.839447502894765, -9.174913975281783, 0.5823207051284629]\nORBIT 5 [49.999365391289736, 25.29755773395814, 25.296848438103222] [-32.04876873414138, -122.46001055940584, -158.00305203295036]\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 106 filtered out; finished in 0.02s\n\n",
+    "receipt": "Wed Dec 30 10:17:41 AM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\nf5a6acd899da5c29b176d5a09ba4cbf55fef9173176a2d56cd62be207992ff7e  solver\nWed Dec 30 10:17:41 AM UTC 2026\nstatus 0\n1506570e80e6ff31f8b6091f7997843964e1276ea165dd782320cca38e5d6f40  progress\n",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "3221225472"
+    ],
+    "source": "a504c1f378e97362f11b743e4a0028c1dbf2be0c",
+    "start": "Wed Dec 30 10:17:41 AM UTC 2026",
+    "threads": 1
+  },
+  "arc30a504c1f3-c3": {
+    "args": [
+      "timeout",
+      "420",
+      "./solver",
+      "--exact",
+      "cosmic::particle_clock::tests::arc_16",
+      "--nocapture"
+    ],
+    "command_sha256": "73d227c3d5a95232db4bbebade0e676bdd84b51635a0c4131ef82faa92b4f1bd",
+    "cpu": 1,
+    "end": "Wed Dec 30 10:17:47 AM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "solver": "f5a6acd899da5c29b176d5a09ba4cbf55fef9173176a2d56cd62be207992ff7e"
+    },
+    "memory": "3Gi",
+    "name": "om26-arc30a504c1f3-c3.1",
+    "output_sha256": "16eeffa608fd126c2d72487f5c64fd2e999fce622736ed79c7ec2ae3fb6f8e9a",
+    "progress": "\nrunning 1 test\ntest cosmic::particle_clock::tests::arc_16 ... GRAVITY 8e-5 16 [0, 0, 2, 1, 3]\nORBIT 0 [49.801161912729626, 25.00107422903412, 25.000311678290874] [57.89469347264623, 53.91259883687065, 15.634933796737108]\nORBIT 1 [0.7969272912380806, 25.099943226570957, 25.00014398318326] [-153.21807772455168, -2.843579095279365, 7.2005647474087535]\nORBIT 2 [5.999766104449278, 25.00004730973269, 25.00000450328401] [-11.703824583230233, 2.367281675253416, 0.22532765832905774]\nORBIT 3 [49.60298803378726, 25.297446936706077, 25.000304124193185] [149.48187888271204, -128.2061213045073, 15.249901109902536]\nORBIT 4 [3.999903348603299, 25.99981667040046, 25.000011636780457] [-4.839615951722495, -9.174938521974154, 0.5823180916216438]\nORBIT 5 [49.9993654144642, 25.297557754827356, 25.296848463491287] [-32.051179621894974, -122.46201559560295, -158.0054435826676]\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 106 filtered out; finished in 0.02s\n\n",
+    "receipt": "Wed Dec 30 10:17:47 AM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\nf5a6acd899da5c29b176d5a09ba4cbf55fef9173176a2d56cd62be207992ff7e  solver\nWed Dec 30 10:17:47 AM UTC 2026\nstatus 0\n16eeffa608fd126c2d72487f5c64fd2e999fce622736ed79c7ec2ae3fb6f8e9a  progress\n",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "3221225472"
+    ],
+    "source": "a504c1f378e97362f11b743e4a0028c1dbf2be0c",
+    "start": "Wed Dec 30 10:17:47 AM UTC 2026",
+    "threads": 1
+  },
+  "arc30a504c1f3-c4": {
+    "args": [
+      "timeout",
+      "420",
+      "./solver",
+      "--exact",
+      "cosmic::particle_clock::tests::arc_32",
+      "--nocapture"
+    ],
+    "command_sha256": "4f0e4eebf3f5358fc92962fbf1cab1e6ab69848a215b578a2508dd65d884a83b",
+    "cpu": 1,
+    "end": "Wed Dec 30 10:17:43 AM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "solver": "f5a6acd899da5c29b176d5a09ba4cbf55fef9173176a2d56cd62be207992ff7e"
+    },
+    "memory": "3Gi",
+    "name": "om26-arc30a504c1f3-c4.1",
+    "output_sha256": "4e195714e5dc016d6e90c2de238e69dbe6ab8a6688ec55ec7f2cba285f0f9f42",
+    "progress": "\nrunning 1 test\ntest cosmic::particle_clock::tests::arc_32 ... GRAVITY 2e-5 32 [0, 0, 0, 2, 1, 3]\nORBIT 0 [49.801161917540256, 25.001074225834724, 25.00031167749776] [57.89421000548699, 53.912914318610405, 15.635010371559893]\nORBIT 1 [0.7969272810978894, 25.099943226644648, 25.00014398325245] [-153.21700828202503, -2.843582051041208, 7.200556462023137]\nORBIT 2 [5.999766104430887, 25.000047309689577, 25.00000450328996] [-11.703805117681853, 2.367278563592967, 0.22532745989535533]\nORBIT 3 [49.60298803396437, 25.297446945779036, 25.000304123506893] [149.48178061269667, -128.20701809039414, 15.249962354553418]\nORBIT 4 [3.999903348436298, 25.999816670446343, 25.000011636779295] [-4.839658064381915, -9.174944658362403, 0.5823174382529177]\nORBIT 5 [49.9993654202586, 25.29755776004552, 25.296848469839357] [-32.05178237281753, -122.46251687668489, -158.0060414976645]\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 106 filtered out; finished in 0.02s\n\n",
+    "receipt": "Wed Dec 30 10:17:43 AM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\nf5a6acd899da5c29b176d5a09ba4cbf55fef9173176a2d56cd62be207992ff7e  solver\nWed Dec 30 10:17:43 AM UTC 2026\nstatus 0\n4e195714e5dc016d6e90c2de238e69dbe6ab8a6688ec55ec7f2cba285f0f9f42  progress\n",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "3221225472"
+    ],
+    "source": "a504c1f378e97362f11b743e4a0028c1dbf2be0c",
+    "start": "Wed Dec 30 10:17:43 AM UTC 2026",
+    "threads": 1
+  },
+  "arc30a504c1f3-c5": {
+    "args": [
+      "timeout",
+      "420",
+      "./solver",
+      "--exact",
+      "cosmic::particle_clock::tests::direct_512",
+      "--nocapture"
+    ],
+    "command_sha256": "0eab46e44cc453ca2ea9ebd1121ecdfaf953771eb6d4a46adcf97b90cffb722d",
+    "cpu": 1,
+    "end": "Wed Dec 30 10:17:54 AM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "solver": "f5a6acd899da5c29b176d5a09ba4cbf55fef9173176a2d56cd62be207992ff7e"
+    },
+    "memory": "3Gi",
+    "name": "om26-arc30a504c1f3-c5.1",
+    "output_sha256": "69460fd7babe763f99dca12cadcd583a352f6aa1981e79c1677b94f2873703ec",
+    "progress": "\nrunning 1 test\ntest cosmic::particle_clock::tests::direct_512 ... REFERENCE 512\nORBIT 0 [49.80116191913767, 25.001074224772445, 25.00031167723437] [57.8940494787959, 53.91301907186767, 15.635035796253588]\nORBIT 1 [0.7969272777311958, 25.099943226669193, 25.000143983275407] [-153.21665317175888, -2.8435830286667225, 7.20055371097093]\nORBIT 2 [5.999766104424756, 25.000047309675207, 25.000004503291947] [-11.703798628903876, 2.36727752653189, 0.22532739375484268]\nORBIT 3 [49.6029880340228, 25.29744694879149, 25.000304123279008] [149.48174794740075, -128.20731586287363, 15.2499826899844]\nORBIT 4 [3.9999033483805544, 25.999816670461584, 25.000011636778947] [-4.839672092776676, -9.174946700337168, 0.5823172204004382]\nORBIT 5 [49.999365422182265, 25.297557761778236, 25.29684847194724] [-32.051982537132744, -122.46268331603399, -158.00624001871583]\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 106 filtered out; finished in 0.02s\n\n",
+    "receipt": "Wed Dec 30 10:17:54 AM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\nf5a6acd899da5c29b176d5a09ba4cbf55fef9173176a2d56cd62be207992ff7e  solver\nWed Dec 30 10:17:54 AM UTC 2026\nstatus 0\n69460fd7babe763f99dca12cadcd583a352f6aa1981e79c1677b94f2873703ec  progress\n",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "3221225472"
+    ],
+    "source": "a504c1f378e97362f11b743e4a0028c1dbf2be0c",
+    "start": "Wed Dec 30 10:17:54 AM UTC 2026",
+    "threads": 1
+  },
+  "arc30a504c1f3-c6": {
+    "args": [
+      "timeout",
+      "420",
+      "./solver",
+      "--exact",
+      "cosmic::particle_clock::tests::direct_1024",
+      "--nocapture"
+    ],
+    "command_sha256": "069a31adfa8b752e12235182c4f5f88ea8b3ea6945e335e7cf359844610b2fa0",
+    "cpu": 1,
+    "end": "Wed Dec 30 10:17:51 AM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "solver": "f5a6acd899da5c29b176d5a09ba4cbf55fef9173176a2d56cd62be207992ff7e"
+    },
+    "memory": "3Gi",
+    "name": "om26-arc30a504c1f3-c6.1",
+    "output_sha256": "a6925f85dc2a70ebc2b63713c6e719538c0304ecc12166570f1d55436875be4c",
+    "progress": "\nrunning 1 test\ntest cosmic::particle_clock::tests::direct_1024 ... REFERENCE 1024\nORBIT 0 [49.80116191914234, 25.00107422476925, 25.000311677233686] [57.894049006446195, 53.913019377537566, 15.635035871658134]\nORBIT 1 [0.7969272777211457, 25.099943226669204, 25.0001439832755] [-153.2166521423184, -2.8435830343182635, 7.200553702885979]\nORBIT 2 [5.9997661044247765, 25.000047309675224, 25.000004503291937] [-11.703798629075584, 2.3672775264077557, 0.22532739375184882]\nORBIT 3 [49.60298803402331, 25.29744694880041, 25.000304123278365] [149.48174787893214, -128.20731672998713, 15.249982749815171]\nORBIT 4 [3.999903348380614, 25.999816670461627, 25.000011636778865] [-4.839672099675619, -9.174946702934214, 0.582317220447625]\nORBIT 5 [49.99936542218809, 25.2975577617833, 25.296848471953453] [-32.051983103580945, -122.46268380827432, -158.00624060849609]\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 106 filtered out; finished in 0.02s\n\n",
+    "receipt": "Wed Dec 30 10:17:51 AM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\nf5a6acd899da5c29b176d5a09ba4cbf55fef9173176a2d56cd62be207992ff7e  solver\nWed Dec 30 10:17:51 AM UTC 2026\nstatus 0\na6925f85dc2a70ebc2b63713c6e719538c0304ecc12166570f1d55436875be4c  progress\n",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "3221225472"
+    ],
+    "source": "a504c1f378e97362f11b743e4a0028c1dbf2be0c",
+    "start": "Wed Dec 30 10:17:51 AM UTC 2026",
+    "threads": 1
+  }
+}

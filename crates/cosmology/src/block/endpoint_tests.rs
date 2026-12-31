@@ -1,7 +1,7 @@
 use super::*;
 use crate::{EntityId, Multipole, ParticleId};
 
-fn fixture(order: Multipole) -> ComovingSystem {
+pub(super) fn fixture(order: Multipole) -> ComovingSystem {
     let background = FlatLambdaCdm::new(1.0, 0.3, 1.0).unwrap();
     let mesh = ParticleMesh::gaussian_split_tsc(32, 1., 0.003)
         .unwrap()
@@ -127,4 +127,96 @@ fn mixed_tree_clocks_restart_into_a_uniform_step() {
     assert_eq!(a.pair_kicks_per_bin, [pairs]);
     check_equal(&s, &p, &force);
     check_equal(&reset, &p, &force);
+}
+
+#[test]
+fn sparse_trace_does_not_change_mixed_tree_steps() {
+    let mut plain = fixture(Multipole::Quadrupole);
+    let mut traced = fixture(Multipole::Quadrupole);
+    let ids = [plain.particles[95].id(), plain.particles[18].id()];
+    for end in [1.001, 1.002] {
+        let start = plain.particles.clone();
+        let forces = plain.force.clone();
+        let expected = plain.block_step_to(end, 0.001, 12).unwrap();
+        let (actual, rows) = traced.block_step_to_traced(end, 0.001, 12, &ids).unwrap();
+        assert_eq!(expected, actual);
+        check_equal(&traced, plain.particles(), plain.forces());
+        assert_eq!(rows.len(), 2);
+        for (i, row) in [18, 95].into_iter().zip(rows) {
+            assert_eq!(row.start, start[i]);
+            assert_eq!(row.start_force, forces[i]);
+            assert_eq!(row.end, plain.particles[i]);
+            assert_eq!(row.end_force, plain.force[i]);
+            assert_eq!(
+                row.end_mesh_force,
+                plain.block_mesh_force.as_ref().unwrap().long[i]
+            );
+            assert_eq!(row.short_impulses.len(), actual.particles_per_bin.len());
+            assert!(
+                row.short_impulses[..usize::from(row.bin)]
+                    .iter()
+                    .all(|q| *q == [0.; 3])
+            );
+            for k in 0..3 {
+                let total = row.short_impulses.iter().map(|q| q[k]).sum::<f64>();
+                assert!((total - (row.before_closing[k] - row.after_opening[k])).abs() < 1e-13);
+            }
+        }
+    }
+}
+
+#[test]
+fn slower_particle_records_the_faster_pair_clock_across_the_seam() {
+    let background = FlatLambdaCdm::new(1., 0.3, 1.).unwrap();
+    let mesh = ParticleMesh::gaussian_split_tsc(32, 1., 0.01).unwrap();
+    let pair = [(7, 0.99, 0.99), (3, 0.01, 0.01)].map(|(i, weight, x)| {
+        ComovingParticle::from_canonical_momentum(
+            ParticleId::new(EntityId::new(1, i)),
+            weight * background.mean_density_today(),
+            [x, 0.5, 0.5],
+            [0.; 3],
+        )
+        .unwrap()
+    });
+    let mut s = ComovingSystem::new(background, mesh, 1., pair.to_vec()).unwrap();
+    let ids = pair.map(|p| p.id());
+    let (_, rows) = s.block_step_to_traced(1.002, 0.001, 12, &ids).unwrap();
+    let [fast, slow] = &rows[..] else {
+        panic!("incomplete trace")
+    };
+    assert!(fast.bin > slow.bin);
+    assert_eq!(fast.start.id(), ids[1]);
+    let index = usize::from(fast.bin);
+    for row in [slow, fast] {
+        assert!(row.short_impulses[..index].iter().all(|q| *q == [0.; 3]));
+        assert!(row.short_impulses[index][0].abs() > 0.);
+        let (open, _, close) = background.step_factors(1., 1.002).unwrap();
+        for k in 0..3 {
+            assert_eq!(row.after_opening[k], open * row.start_mesh_force[k]);
+            assert_eq!(
+                row.end.canonical_momentum()[k],
+                row.before_closing[k] + close * row.end_mesh_force[k]
+            );
+            let sum = fast.start.mass() * fast.short_impulses[index][k]
+                + slow.start.mass() * slow.short_impulses[index][k];
+            assert!(sum.abs() < 1e-15);
+        }
+    }
+}
+
+#[test]
+fn sparse_trace_rejects_bad_requests_without_advancing() {
+    let mut s = fixture(Multipole::Quadrupole);
+    let first = s.particles[0].id();
+    let unknown = ParticleId::new(EntityId::new(2, 0));
+    let before = s.particles.clone();
+    let forces = s.force.clone();
+    for ids in [[first, first], [unknown, first]] {
+        assert!(s.block_step_to_traced(1.001, 0.001, 12, &ids).is_err());
+    }
+    assert!(s.block_step_to_traced(1.001, 1e-18, 0, &[first]).is_err());
+    check_equal(&s, &before, &forces);
+    assert_eq!(s.scale_factor(), 1.);
+    let (_, empty) = s.block_step_to_traced(1.001, 0.001, 12, &[]).unwrap();
+    assert!(empty.is_empty());
 }

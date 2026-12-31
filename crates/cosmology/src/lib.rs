@@ -7,21 +7,25 @@ mod distributed;
 mod domain;
 mod mesh;
 mod periodic_reference;
+mod plane_gravity;
 mod split;
 
 pub use background::FlatLambdaCdm;
-pub use block::BlockStepReport;
+pub use block::{
+    BlockStepReport, BlockStepSample, CrossingReport, ShortAdvance, ShortClock, ShortLevel,
+};
 pub use distributed::DistributedPm;
 pub use domain::{DistributedTreePm, TreePmBalance, TreePmLoad, TreePmSeconds};
 pub use galaxy_types::{EntityId, ParticleId};
 pub use mesh::{
-    CicAnchor, CicBalance, CicOrigin, CicWindow, FaceMomentum, HeldVolumeKicks, MeshEnergy,
-    ParticleMesh, RemapReport, ShortCross, ShortGas, SlabBinding, SlabKicks, SlabWork, TreePmKick,
-    TreePmKicks, VolumeCic, VolumeEnergy, VolumeForces, VolumeInteractions, VolumeKick,
-    VolumeKickBins, VolumeShort, VolumeStreamWork, VolumeTreePm, slab_range,
+    BetweenVolumes, CicAnchor, CicBalance, CicOrigin, CicWindow, FaceMomentum, HeldVolumeKicks,
+    MeshEnergy, ParticleMesh, RemapReport, ShortCross, ShortGas, SlabBinding, SlabKicks, SlabWork,
+    TreePmKick, TreePmKicks, VolumeCic, VolumeEnergy, VolumeForces, VolumeInteractions, VolumeKick,
+    VolumeKickBins, VolumeShort, VolumeSnapshot, VolumeStreamWork, VolumeTreePm, slab_range,
 };
 pub use mhd_core::Vec3;
 pub use periodic_reference::periodic_point_pair;
+pub use plane_gravity::{PlaneField, PlaneGravity, periodic_plane_gravity};
 pub use split::tree::{
     Matter, Multipole, OwnPull, Pull, ShortForces, isolated_own_pull, isolated_pull,
     isolated_share, isolated_share_with_lanes,

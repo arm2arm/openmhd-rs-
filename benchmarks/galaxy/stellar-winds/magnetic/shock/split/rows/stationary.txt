@@ -1,0 +1,20 @@
+om26-msx-c69a55f9b-stationary.1
+1b5c82cc50196e00741710c43ec9e0dc840d771c27744883404950ac15f34db9  execute.sh
+
+running 1 test
+test magnetic::carried::heat::tests::split::stationary_samples_and_curls_agree ... MAP 8 0.0000000000000000e0 2.0000000000000000e-2 1.9109229723884007e-2 4.1867560673039907e-2
+CONSTANT 8.6736173798840355e-16
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 83 filtered out; finished in 0.18s
+
+--- REANA receipt ---
+Wed Dec 30 01:48:09 AM UTC 2026
+x86_64
+1
+max 100000
+4294967296
+d04f27712df61cbd185f7fba738df161afc061a3249fd9f05a4f6bb5ef852eaf  solver
+Wed Dec 30 01:48:09 AM UTC 2026
+status 0
+535c80db7738e0108c2bbdc50a6453b8a8ffc694009be9616c7ae081fff36ce6  progress

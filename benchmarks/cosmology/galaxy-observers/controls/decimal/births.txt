@@ -1,0 +1,6 @@
+test_births (__main__.Observers.test_births) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.003s
+
+OK

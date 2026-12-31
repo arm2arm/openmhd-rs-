@@ -1,0 +1,313 @@
+{
+  "preflight": "cb757d09a54caaddc579b54c3564922003fe8ef6",
+  "live": "cb757d09a54caaddc579b54c3564922003fe8ef6",
+  "source_sha256": {
+    "crates/galaxy-sim/src/cosmic/stars/k08.rs": "f11bccf39ac4818c40a4c04fb41ae014b66e402dab8fb199d745ecb3e3112819",
+    "crates/galaxy-sim/src/cosmic/stars/k08/divided.rs": "9829da9dcc1f8d9ab7726a732cc05af017cfe1ac08e900398724b506410a055a",
+    "benchmarks/cosmology/k08/mpi/k08-gas-mpi.rs": "713669dbe566fd4cf767a98d816b012fce4ee5bb004955ef5b3814d7b5cebba2",
+    "benchmarks/cosmology/k08/mpi/PROTOCOL.md": "300537dbb8fbd82db5ebe0987ecfa72e13303e5e6792e58eb4a24cbaff9f01a1",
+    "Cargo.lock": "b2a6b6733605fb8fa117a41949cd397f9d27bdb8976ec2dc502b88f927d663fe",
+    "apps/openmhd-mpi/Cargo.lock": "efbe6fc9a2af2478c53d46d8594967bb26447bb95805fc87798f807a3391fd93"
+  },
+  "runs": {
+    "rates": {
+      "name": "om26-bh30cb757d09-rates.1",
+      "args": [
+        "timeout",
+        "300",
+        "./solver",
+        "--exact",
+        "--nocapture",
+        "cosmic::stars::k08::tests::rates_and_feedback_match_both_physical_limits"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "4Gi",
+      "inputs": {
+        "solver": "8ad40747a5597a4367cd8a2f72490974208b23eabe207e1c48292db038da6685"
+      },
+      "command_sha256": "883369fef40555734f8708bc8b3f0819ecf0201788457b6bdae7853d9a00fbd1",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "state": "finished",
+      "receipt_sha256": "e08354dc4eec0c3341e19c93854861ef3c96395ed55023c4a85383346c9fae18",
+      "receipt": "Wed Dec 30 08:58:20 AM UTC 2026\nx86_64\n1\nmax 100000\n4294967296\n8ad40747a5597a4367cd8a2f72490974208b23eabe207e1c48292db038da6685  solver\nWed Dec 30 08:58:20 AM UTC 2026\nstatus 0\n121b1b78e92b00dc0cbd46667f29bb2cde77e8b95ce845867cf42bd9aca6f7c5  progress\n",
+      "progress": "\nrunning 1 test\ntest cosmic::stars::k08::tests::rates_and_feedback_match_both_physical_limits ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 82 filtered out; finished in 0.00s\n\n"
+    },
+    "host": {
+      "name": "om26-bh30cb757d09-host.1",
+      "args": [
+        "timeout",
+        "300",
+        "./solver",
+        "--exact",
+        "--nocapture",
+        "cosmic::stars::k08::tests::periodic_host_threshold_latches_without_backdating_heat"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "4Gi",
+      "inputs": {
+        "solver": "8ad40747a5597a4367cd8a2f72490974208b23eabe207e1c48292db038da6685"
+      },
+      "command_sha256": "0f3f6d367451c5dad47b17108284af985d58bb2b1261975e5e77ba8699e802d8",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "state": "finished",
+      "receipt_sha256": "b22469a88a826a00e18f0e217ff9d2bc58927ed18fb2ae8b46959f5de612223c",
+      "receipt": "Wed Dec 30 08:58:24 AM UTC 2026\nx86_64\n1\nmax 100000\n4294967296\n8ad40747a5597a4367cd8a2f72490974208b23eabe207e1c48292db038da6685  solver\nWed Dec 30 08:58:24 AM UTC 2026\nstatus 0\na77e0fd6525df0527ffa2d2e4a7a1e033ea77d562da7c44ef01f375cc5090e31  progress\n",
+      "progress": "\nrunning 1 test\ntest cosmic::stars::k08::tests::periodic_host_threshold_latches_without_backdating_heat ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 82 filtered out; finished in 0.00s\n\n"
+    },
+    "limit": {
+      "name": "om26-bh30cb757d09-limit.1",
+      "args": [
+        "timeout",
+        "300",
+        "./solver",
+        "--exact",
+        "--nocapture",
+        "cosmic::stars::k08::tests::insufficient_gas_limits_all_transfers_and_delays_activation"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "4Gi",
+      "inputs": {
+        "solver": "8ad40747a5597a4367cd8a2f72490974208b23eabe207e1c48292db038da6685"
+      },
+      "command_sha256": "a9eaf4f5c7a41c8e00284cf4f176dd604653d0eca3cdc4c89d719fcff7c9cfe0",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "state": "finished",
+      "receipt_sha256": "68813bad651c9bb2e62a0c377c3146bce47944a214a8050a05741c59d34299ca",
+      "receipt": "Wed Dec 30 08:58:26 AM UTC 2026\nx86_64\n1\nmax 100000\n4294967296\n8ad40747a5597a4367cd8a2f72490974208b23eabe207e1c48292db038da6685  solver\nWed Dec 30 08:58:26 AM UTC 2026\nstatus 0\n0ebca0a2fb6bc56d527238076089ac7b983618e713a09c54b4b6a7325af813e6  progress\n",
+      "progress": "\nrunning 1 test\ntest cosmic::stars::k08::tests::insufficient_gas_limits_all_transfers_and_delays_activation ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 82 filtered out; finished in 0.00s\n\n"
+    },
+    "clock": {
+      "name": "om26-bh30cb757d09-clock.1",
+      "args": [
+        "timeout",
+        "300",
+        "./solver",
+        "--exact",
+        "--nocapture",
+        "cosmic::stars::k08::tests::late_time_step_respects_physical_eddington_clock"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "4Gi",
+      "inputs": {
+        "solver": "8ad40747a5597a4367cd8a2f72490974208b23eabe207e1c48292db038da6685"
+      },
+      "command_sha256": "9656aa462626f7b84f15bcbcb9fc5427e25736ecd771e26c73cdff3cac2be035",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "state": "finished",
+      "receipt_sha256": "10baa217ac5b7ca99186f0f2b76e6040bbe1372828ddbae33209bce7cfd592e4",
+      "receipt": "Wed Dec 30 08:58:22 AM UTC 2026\nx86_64\n1\nmax 100000\n4294967296\n8ad40747a5597a4367cd8a2f72490974208b23eabe207e1c48292db038da6685  solver\nWed Dec 30 08:58:22 AM UTC 2026\nstatus 0\n3e10c39534acc6a63ec3ddf6b77a846c3f8a9b5b9c1319be39544e49d91198c1  progress\n",
+      "progress": "\nrunning 1 test\ntest cosmic::stars::k08::tests::late_time_step_respects_physical_eddington_clock ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 82 filtered out; finished in 0.01s\n\n"
+    },
+    "growth": {
+      "name": "om26-bh30cb757d09-growth.1",
+      "args": [
+        "timeout",
+        "300",
+        "./solver",
+        "--exact",
+        "--nocapture",
+        "cosmic::stars::k08::tests::eddington_growth_converges_at_first_order"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "4Gi",
+      "inputs": {
+        "solver": "8ad40747a5597a4367cd8a2f72490974208b23eabe207e1c48292db038da6685"
+      },
+      "command_sha256": "636da0f0899bf88b42297d1ad0b079a088e7f7a4197c8a8fd11b78fe91a8049b",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "state": "finished",
+      "receipt_sha256": "d3e835f375bb8cd52aec4d16db14afc12702e78cb86160f62fd0f741ca38e832",
+      "receipt": "Wed Dec 30 08:58:17 AM UTC 2026\nx86_64\n1\nmax 100000\n4294967296\n8ad40747a5597a4367cd8a2f72490974208b23eabe207e1c48292db038da6685  solver\nWed Dec 30 08:58:17 AM UTC 2026\nstatus 0\n4924fed736e8b72d8eff0207641f9201b64f95264808f4650d73f0ed700cb640  progress\n",
+      "progress": "\nrunning 1 test\ntest cosmic::stars::k08::tests::eddington_growth_converges_at_first_order ... steps 8 relative error 2.456078169309e-3\nsteps 16 relative error 1.238911937232e-3\nsteps 32 relative error 6.222143239785e-4\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 82 filtered out; finished in 0.00s\n\n"
+    },
+    "empty": {
+      "name": "om26-bh30cb757d09-empty.1",
+      "args": [
+        "timeout",
+        "300",
+        "./solver",
+        "--exact",
+        "--nocapture",
+        "cosmic::stars::k08::tests::divided_empty_owners_match_serial_including_cap"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "4Gi",
+      "inputs": {
+        "solver": "8ad40747a5597a4367cd8a2f72490974208b23eabe207e1c48292db038da6685"
+      },
+      "command_sha256": "67e7909f6e52956ad54fb573241b6e979af12dbe4b0998bdd17bc28392499d76",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "state": "finished",
+      "receipt_sha256": "dab946d122345935aaa46003d9976cfb885650442d4a8e1d647ff25f4962ec37",
+      "receipt": "Wed Dec 30 08:58:15 AM UTC 2026\nx86_64\n1\nmax 100000\n4294967296\n8ad40747a5597a4367cd8a2f72490974208b23eabe207e1c48292db038da6685  solver\nWed Dec 30 08:58:16 AM UTC 2026\nstatus 0\nc628b0994e754cba708cb743c005c77115196783f65c08f3559285a658fa88ec  progress\n",
+      "progress": "\nrunning 1 test\ntest cosmic::stars::k08::tests::divided_empty_owners_match_serial_including_cap ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 82 filtered out; finished in 0.00s\n\n"
+    },
+    "atomic": {
+      "name": "om26-bh30cb757d09-atomic.1",
+      "args": [
+        "timeout",
+        "300",
+        "./solver",
+        "--exact",
+        "--nocapture",
+        "cosmic::stars::k08::tests::divided_rejection_is_collective_and_atomic"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "4Gi",
+      "inputs": {
+        "solver": "8ad40747a5597a4367cd8a2f72490974208b23eabe207e1c48292db038da6685"
+      },
+      "command_sha256": "b4b838179d12009f909b3cfe43be64e300eee359f889ce2bf286e73932a33beb",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "state": "finished",
+      "receipt_sha256": "98b361ac081d6d65c5e65fa35120b741c9b774a5d076319b4813aae278e87aac",
+      "receipt": "Wed Dec 30 08:58:28 AM UTC 2026\nx86_64\n1\nmax 100000\n4294967296\n8ad40747a5597a4367cd8a2f72490974208b23eabe207e1c48292db038da6685  solver\nWed Dec 30 08:58:28 AM UTC 2026\nstatus 0\n5eb5caa10bf03abadee1f53480ba42cb427d96db73da48840de7a3075dd8a9a4  progress\n",
+      "progress": "\nrunning 1 test\ntest cosmic::stars::k08::tests::divided_rejection_is_collective_and_atomic ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 82 filtered out; finished in 0.00s\n\n"
+    },
+    "exact": {
+      "name": "om26-bh30cb757d09-exact.1",
+      "args": [
+        "timeout",
+        "300",
+        "./solver",
+        "--exact",
+        "--nocapture",
+        "cosmic::stars::k08::divided::exact_host_mass_rounds_once_under_repartition"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "4Gi",
+      "inputs": {
+        "solver": "8ad40747a5597a4367cd8a2f72490974208b23eabe207e1c48292db038da6685"
+      },
+      "command_sha256": "40ff8d9d202044b08c9eae56109b9d040e099f38e66c79f5bf50ee2a98f5335a",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "state": "finished",
+      "receipt_sha256": "4236d152cf1e5817b2e8ceaf0f3dfb1540c79d820703edec77042849b2542cf8",
+      "receipt": "Wed Dec 30 08:58:30 AM UTC 2026\nx86_64\n1\nmax 100000\n4294967296\n8ad40747a5597a4367cd8a2f72490974208b23eabe207e1c48292db038da6685  solver\nWed Dec 30 08:58:30 AM UTC 2026\nstatus 0\n04b9be90c97e5e96f24ddbed7d73417c610ee46ae4a7e69f5f7a226ccc2e5887  progress\n",
+      "progress": "\nrunning 1 test\ntest cosmic::stars::k08::divided::exact_host_mass_rounds_once_under_repartition ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 82 filtered out; finished in 0.00s\n\n"
+    },
+    "serial": {
+      "name": "om26-bhmp30cb757d09p0-box.1",
+      "args": [
+        "timeout",
+        "300",
+        "bash",
+        "-ec",
+        "tar xf mpi.tar; export LD_LIBRARY_PATH=\"$PWD/lib:$PWD/lib/mpich\" UCX_TLS=self,sysv,tcp; exec ./solver serial"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "4Gi",
+      "inputs": {
+        "solver": "50333bb0aaf5bb2cc296f433e9c8bde052fdfafaa040f96e720eb10bb677935d",
+        "mpi.tar": "8a311d773305e02e310380531e8c11b4a420df5952b31dca7cfad22ee4933095"
+      },
+      "command_sha256": "d3deb847047b0179892c7affd8c87f85d717b5581608a5ae42c339a5d2bc8488",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "state": "finished",
+      "receipt_sha256": "62f09ee5968ef80ecdd3e728a36b2eb5c7a2944331d748dad0d09672f3db6c2e",
+      "receipt": "Wed Dec 30 09:00:21 AM UTC 2026\nx86_64\n1\nmax 100000\n4294967296\n50333bb0aaf5bb2cc296f433e9c8bde052fdfafaa040f96e720eb10bb677935d  solver\n8a311d773305e02e310380531e8c11b4a420df5952b31dca7cfad22ee4933095  mpi.tar\nWed Dec 30 09:00:22 AM UTC 2026\nstatus 0\n2c2cd60ea796dc8b0630d5c352bfc08f40afdf94ed1e1f18c7cd8eb13392cace  progress\n",
+      "progress": "WORKER rank=0 size=1 pid=23 own=4096 copies=0\nSTEP prior gas=1b7f80dc62212dc2858fda5d69782909eaf6884a99f1bae2a2115d8e0d98e8e2 sink=3e7f8ab4f148610ee32c92cc222ca87e32730de3f0ef19d742884b55107581d1 owners=0 debits=0 peak=0.00000000000000000e0 residual=0.00000000000000000e0 host=0.00000000000000000e0 seeded=0.00000000000000000e0 accreted=0.00000000000000000e0 heat=0.00000000000000000e0 swallowed=0.00000000000000000e0 bondi=0.00000000000000000e0 eddington=0.00000000000000000e0\nSTEP seed gas=b75f616e58171d2295ae0bb6d617098b472d0891dc2eb1a9a780524c533aa9a5 sink=db4f3deba9adceda4670a7a65ab9b53dcb39009f99f50054570ff19d588e8558 owners=1 debits=32 peak=2.14913861932898076e-1 residual=1.48065885514518215e-16 host=-0.00000000000000000e0 seeded=2.00000000000000004e-3 accreted=0.00000000000000000e0 heat=0.00000000000000000e0 swallowed=6.87260485461030912e-2 bondi=0.00000000000000000e0 eddington=0.00000000000000000e0\nSTEP frozen gas=b75f616e58171d2295ae0bb6d617098b472d0891dc2eb1a9a780524c533aa9a5 sink=2cf1efeead6e7c38afbb6d913d2c0b4c91ea94d7782cc3ceb6ea082d4a51c00b owners=0 debits=0 peak=0.00000000000000000e0 residual=0.00000000000000000e0 host=5.99999999999999978e-1 seeded=0.00000000000000000e0 accreted=0.00000000000000000e0 heat=0.00000000000000000e0 swallowed=0.00000000000000000e0 bondi=0.00000000000000000e0 eddington=0.00000000000000000e0\nSTEP latch gas=b75f616e58171d2295ae0bb6d617098b472d0891dc2eb1a9a780524c533aa9a5 sink=a32cf800944d0f128cef218e6f6a6e4eff137e871f736ad2e59d0e2246bafd1b owners=0 debits=0 peak=0.00000000000000000e0 residual=0.00000000000000000e0 host=1.19999999999999996e0 seeded=0.00000000000000000e0 accreted=0.00000000000000000e0 heat=0.00000000000000000e0 swallowed=0.00000000000000000e0 bondi=0.00000000000000000e0 eddington=0.00000000000000000e0\nSTEP heat gas=0ce786d066646b4c130177eae1f60eb9573bce0edd95862a7067e0797c666503 sink=3fc2d5012d05a24a7b17dff1a80ba40e22ca580a48a3b69d4486ac9d75450f7e owners=1 debits=32 peak=1.84948484177083206e-3 residual=1.89640806353126573e-14 host=1.19999999999999996e0 seeded=0.00000000000000000e0 accreted=1.40682629974587767e-5 heat=6.32196211239880995e3 swallowed=4.59420237088908553e-4 bondi=5.87696060059764450e25 eddington=4.12588097459043917e22\nSTEP cap gas=0cf5fe673834216778d61445cce39b81d87badcef2ca916537b5616e9149615e sink=817578b10af589c46f071d4db411017cac6c2e2aa6475bd30db08e60d918b335 owners=1 debits=32 peak=5.00000000000000000e-1 residual=1.86799740755936129e-14 host=1.19999999999999996e0 seeded=0.00000000000000000e0 accreted=3.79753361948014607e-3 heat=1.70652650346747623e6 swallowed=2.53842681705215864e3 bondi=3.82672719952720896e17 eddington=4.15490296391381339e22\nCOMPLETE rank=0\n"
+    },
+    "mpi1": {
+      "name": "om26-bhmp30cb757d09p1-box.1",
+      "args": [
+        "timeout",
+        "300",
+        "bash",
+        "-ec",
+        "tar xf mpi.tar; export LD_LIBRARY_PATH=\"$PWD/lib:$PWD/lib/mpich\" UCX_TLS=self,sysv,tcp; exec ./bin/mpiexec -launcher fork -iface lo -n 1 ./solver"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "4Gi",
+      "inputs": {
+        "solver": "50333bb0aaf5bb2cc296f433e9c8bde052fdfafaa040f96e720eb10bb677935d",
+        "mpi.tar": "8a311d773305e02e310380531e8c11b4a420df5952b31dca7cfad22ee4933095"
+      },
+      "command_sha256": "7ca7cb91911df7900264c59ce38c1769065fa7e1b77afd0a9cd5ca30fcde7e1f",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "state": "finished",
+      "receipt_sha256": "3322046527d5e415f830e801186853b5a37180acb0b2a6a922a74d504efea579",
+      "receipt": "Wed Dec 30 08:59:39 AM UTC 2026\nx86_64\n1\nmax 100000\n4294967296\n50333bb0aaf5bb2cc296f433e9c8bde052fdfafaa040f96e720eb10bb677935d  solver\n8a311d773305e02e310380531e8c11b4a420df5952b31dca7cfad22ee4933095  mpi.tar\nWed Dec 30 08:59:40 AM UTC 2026\nstatus 0\n8dff39cab5cd2f9bf2d65eb8de8b3777509de870f3bca3899c1908acee195809  progress\n",
+      "progress": "WORKER rank=0 size=1 pid=26 own=4096 copies=0\nSTEP prior gas=1b7f80dc62212dc2858fda5d69782909eaf6884a99f1bae2a2115d8e0d98e8e2 sink=3e7f8ab4f148610ee32c92cc222ca87e32730de3f0ef19d742884b55107581d1 owners=0 debits=0 peak=0.00000000000000000e0 residual=0.00000000000000000e0 host=0.00000000000000000e0 seeded=0.00000000000000000e0 accreted=0.00000000000000000e0 heat=0.00000000000000000e0 swallowed=0.00000000000000000e0 bondi=0.00000000000000000e0 eddington=0.00000000000000000e0\nSTEP seed gas=b75f616e58171d2295ae0bb6d617098b472d0891dc2eb1a9a780524c533aa9a5 sink=db4f3deba9adceda4670a7a65ab9b53dcb39009f99f50054570ff19d588e8558 owners=1 debits=32 peak=2.14913861932898076e-1 residual=1.48065885514518215e-16 host=-0.00000000000000000e0 seeded=2.00000000000000004e-3 accreted=0.00000000000000000e0 heat=0.00000000000000000e0 swallowed=6.87260485461030912e-2 bondi=0.00000000000000000e0 eddington=0.00000000000000000e0\nSTEP frozen gas=b75f616e58171d2295ae0bb6d617098b472d0891dc2eb1a9a780524c533aa9a5 sink=2cf1efeead6e7c38afbb6d913d2c0b4c91ea94d7782cc3ceb6ea082d4a51c00b owners=0 debits=0 peak=0.00000000000000000e0 residual=0.00000000000000000e0 host=5.99999999999999978e-1 seeded=0.00000000000000000e0 accreted=0.00000000000000000e0 heat=0.00000000000000000e0 swallowed=0.00000000000000000e0 bondi=0.00000000000000000e0 eddington=0.00000000000000000e0\nSTEP latch gas=b75f616e58171d2295ae0bb6d617098b472d0891dc2eb1a9a780524c533aa9a5 sink=a32cf800944d0f128cef218e6f6a6e4eff137e871f736ad2e59d0e2246bafd1b owners=0 debits=0 peak=0.00000000000000000e0 residual=0.00000000000000000e0 host=1.19999999999999996e0 seeded=0.00000000000000000e0 accreted=0.00000000000000000e0 heat=0.00000000000000000e0 swallowed=0.00000000000000000e0 bondi=0.00000000000000000e0 eddington=0.00000000000000000e0\nSTEP heat gas=0ce786d066646b4c130177eae1f60eb9573bce0edd95862a7067e0797c666503 sink=3fc2d5012d05a24a7b17dff1a80ba40e22ca580a48a3b69d4486ac9d75450f7e owners=1 debits=32 peak=1.84948484177083206e-3 residual=1.89640806353126573e-14 host=1.19999999999999996e0 seeded=0.00000000000000000e0 accreted=1.40682629974587767e-5 heat=6.32196211239880995e3 swallowed=4.59420237088908553e-4 bondi=5.87696060059764450e25 eddington=4.12588097459043917e22\nSTEP cap gas=0cf5fe673834216778d61445cce39b81d87badcef2ca916537b5616e9149615e sink=817578b10af589c46f071d4db411017cac6c2e2aa6475bd30db08e60d918b335 owners=1 debits=32 peak=5.00000000000000000e-1 residual=1.86799740755936129e-14 host=1.19999999999999996e0 seeded=0.00000000000000000e0 accreted=3.79753361948014607e-3 heat=1.70652650346747623e6 swallowed=2.53842681705215864e3 bondi=3.82672719952720896e17 eddington=4.15490296391381339e22\nCOMPLETE rank=0\nTIME 0 0.000 9 copies\nTIME 0 0.021 1 mesh cells\nMEMORY 0 0.017 mesh cells\nTIME 0 0.000 1 mesh faces\nTIME 0 0.001 1 mesh import\nTIME 0 0.001 2 mesh search\nTIME 0 0.000 1 mesh wait\n"
+    },
+    "mpi2": {
+      "name": "om26-bhmp30cb757d09p2-box.1",
+      "args": [
+        "timeout",
+        "300",
+        "bash",
+        "-ec",
+        "tar xf mpi.tar; export LD_LIBRARY_PATH=\"$PWD/lib:$PWD/lib/mpich\" UCX_TLS=self,sysv,tcp; exec ./bin/mpiexec -launcher fork -iface lo -n 2 ./solver"
+      ],
+      "threads": 1,
+      "cpu": 2,
+      "memory": "4Gi",
+      "inputs": {
+        "solver": "50333bb0aaf5bb2cc296f433e9c8bde052fdfafaa040f96e720eb10bb677935d",
+        "mpi.tar": "8a311d773305e02e310380531e8c11b4a420df5952b31dca7cfad22ee4933095"
+      },
+      "command_sha256": "f269b636002cefa1c7756e61c9b760b012080de02fc917d716dcfc9603aafde3",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "state": "finished",
+      "receipt_sha256": "4f33b5e7a3867b8c426e7e6abe7cb1dabe36859eab2fbf8fcaf0dec37ea8a891",
+      "receipt": "Wed Dec 30 09:00:51 AM UTC 2026\nx86_64\n1\nmax 100000\n4294967296\n50333bb0aaf5bb2cc296f433e9c8bde052fdfafaa040f96e720eb10bb677935d  solver\n8a311d773305e02e310380531e8c11b4a420df5952b31dca7cfad22ee4933095  mpi.tar\nWed Dec 30 09:00:51 AM UTC 2026\nstatus 0\n4066fca2b1d64273e4bedf0196e2913a3474857a6dc9a7402d6e6985e04dadcc  progress\n",
+      "progress": "WORKER rank=0 size=2 pid=26 own=2048 copies=512\nWORKER rank=1 size=2 pid=27 own=2048 copies=512\nSTEP prior gas=1b7f80dc62212dc2858fda5d69782909eaf6884a99f1bae2a2115d8e0d98e8e2 sink=3e7f8ab4f148610ee32c92cc222ca87e32730de3f0ef19d742884b55107581d1 owners=0 debits=0 peak=0.00000000000000000e0 residual=0.00000000000000000e0 host=0.00000000000000000e0 seeded=0.00000000000000000e0 accreted=0.00000000000000000e0 heat=0.00000000000000000e0 swallowed=0.00000000000000000e0 bondi=0.00000000000000000e0 eddington=0.00000000000000000e0\nSTEP seed gas=b75f616e58171d2295ae0bb6d617098b472d0891dc2eb1a9a780524c533aa9a5 sink=db4f3deba9adceda4670a7a65ab9b53dcb39009f99f50054570ff19d588e8558 owners=2 debits=32 peak=2.14913861932898076e-1 residual=1.48065885514518215e-16 host=-0.00000000000000000e0 seeded=2.00000000000000004e-3 accreted=0.00000000000000000e0 heat=0.00000000000000000e0 swallowed=6.87260485461030912e-2 bondi=0.00000000000000000e0 eddington=0.00000000000000000e0\nSTEP frozen gas=b75f616e58171d2295ae0bb6d617098b472d0891dc2eb1a9a780524c533aa9a5 sink=2cf1efeead6e7c38afbb6d913d2c0b4c91ea94d7782cc3ceb6ea082d4a51c00b owners=0 debits=0 peak=0.00000000000000000e0 residual=0.00000000000000000e0 host=5.99999999999999978e-1 seeded=0.00000000000000000e0 accreted=0.00000000000000000e0 heat=0.00000000000000000e0 swallowed=0.00000000000000000e0 bondi=0.00000000000000000e0 eddington=0.00000000000000000e0\nSTEP latch gas=b75f616e58171d2295ae0bb6d617098b472d0891dc2eb1a9a780524c533aa9a5 sink=a32cf800944d0f128cef218e6f6a6e4eff137e871f736ad2e59d0e2246bafd1b owners=0 debits=0 peak=0.00000000000000000e0 residual=0.00000000000000000e0 host=1.19999999999999996e0 seeded=0.00000000000000000e0 accreted=0.00000000000000000e0 heat=0.00000000000000000e0 swallowed=0.00000000000000000e0 bondi=0.00000000000000000e0 eddington=0.00000000000000000e0\nSTEP heat gas=0ce786d066646b4c130177eae1f60eb9573bce0edd95862a7067e0797c666503 sink=3fc2d5012d05a24a7b17dff1a80ba40e22ca580a48a3b69d4486ac9d75450f7e owners=2 debits=32 peak=1.84948484177083206e-3 residual=1.89640806353126573e-14 host=1.19999999999999996e0 seeded=0.00000000000000000e0 accreted=1.40682629974587767e-5 heat=6.32196211239880995e3 swallowed=4.59420237088908553e-4 bondi=5.87696060059764450e25 eddington=4.12588097459043917e22\nSTEP cap gas=0cf5fe673834216778d61445cce39b81d87badcef2ca916537b5616e9149615e sink=817578b10af589c46f071d4db411017cac6c2e2aa6475bd30db08e60d918b335 owners=2 debits=32 peak=5.00000000000000000e-1 residual=1.86799740755936129e-14 host=1.19999999999999996e0 seeded=0.00000000000000000e0 accreted=3.79753361948014607e-3 heat=1.70652650346747623e6 swallowed=2.53842681705215864e3 bondi=3.82672719952720896e17 eddington=4.15490296391381339e22\nCOMPLETE rank=0\nCOMPLETE rank=1\nTIME 1 0.000 9 copies\nTIME 1 0.013 1 mesh cells\nMEMORY 1 0.019 mesh cells\nTIME 1 0.000 1 mesh faces\nTIME 1 0.001 1 mesh import\nTIME 1 0.000 2 mesh search\nTIME 1 0.000 1 mesh wait\nTIME 0 0.000 9 copies\nTIME 0 0.013 1 mesh cells\nMEMORY 0 0.019 mesh cells\nTIME 0 0.000 1 mesh faces\nTIME 0 0.001 1 mesh import\nTIME 0 0.000 2 mesh search\nTIME 0 0.000 1 mesh wait\n"
+    },
+    "mpi3": {
+      "name": "om26-bhmp30cb757d09p3-box.1",
+      "args": [
+        "timeout",
+        "300",
+        "bash",
+        "-ec",
+        "tar xf mpi.tar; export LD_LIBRARY_PATH=\"$PWD/lib:$PWD/lib/mpich\" UCX_TLS=self,sysv,tcp; exec ./bin/mpiexec -launcher fork -iface lo -n 3 ./solver"
+      ],
+      "threads": 1,
+      "cpu": 3,
+      "memory": "4Gi",
+      "inputs": {
+        "solver": "50333bb0aaf5bb2cc296f433e9c8bde052fdfafaa040f96e720eb10bb677935d",
+        "mpi.tar": "8a311d773305e02e310380531e8c11b4a420df5952b31dca7cfad22ee4933095"
+      },
+      "command_sha256": "5a98b4ccb5fa549432e433312a8ee8d1ca1acff23a55c87490b984fd60232270",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "state": "finished",
+      "receipt_sha256": "71a80bad9e85e1e1c00667d567ce5f5600ae07565dc3f1174d3be0b3f246892d",
+      "receipt": "Wed Dec 30 08:59:50 AM UTC 2026\nx86_64\n1\nmax 100000\n4294967296\n50333bb0aaf5bb2cc296f433e9c8bde052fdfafaa040f96e720eb10bb677935d  solver\n8a311d773305e02e310380531e8c11b4a420df5952b31dca7cfad22ee4933095  mpi.tar\nWed Dec 30 08:59:51 AM UTC 2026\nstatus 0\n7d57ec50316cd83c53ac124cf676b75fd44e2c88d1ac6350827f822ee7cea4b7  progress\n",
+      "progress": "WORKER rank=0 size=3 pid=26 own=1024 copies=512\nWORKER rank=1 size=3 pid=27 own=1024 copies=512\nWORKER rank=2 size=3 pid=28 own=2048 copies=512\nSTEP prior gas=1b7f80dc62212dc2858fda5d69782909eaf6884a99f1bae2a2115d8e0d98e8e2 sink=3e7f8ab4f148610ee32c92cc222ca87e32730de3f0ef19d742884b55107581d1 owners=0 debits=0 peak=0.00000000000000000e0 residual=0.00000000000000000e0 host=0.00000000000000000e0 seeded=0.00000000000000000e0 accreted=0.00000000000000000e0 heat=0.00000000000000000e0 swallowed=0.00000000000000000e0 bondi=0.00000000000000000e0 eddington=0.00000000000000000e0\nSTEP seed gas=b75f616e58171d2295ae0bb6d617098b472d0891dc2eb1a9a780524c533aa9a5 sink=db4f3deba9adceda4670a7a65ab9b53dcb39009f99f50054570ff19d588e8558 owners=2 debits=32 peak=2.14913861932898076e-1 residual=1.48065885514518215e-16 host=-0.00000000000000000e0 seeded=2.00000000000000004e-3 accreted=0.00000000000000000e0 heat=0.00000000000000000e0 swallowed=6.87260485461030912e-2 bondi=0.00000000000000000e0 eddington=0.00000000000000000e0\nSTEP frozen gas=b75f616e58171d2295ae0bb6d617098b472d0891dc2eb1a9a780524c533aa9a5 sink=2cf1efeead6e7c38afbb6d913d2c0b4c91ea94d7782cc3ceb6ea082d4a51c00b owners=0 debits=0 peak=0.00000000000000000e0 residual=0.00000000000000000e0 host=5.99999999999999978e-1 seeded=0.00000000000000000e0 accreted=0.00000000000000000e0 heat=0.00000000000000000e0 swallowed=0.00000000000000000e0 bondi=0.00000000000000000e0 eddington=0.00000000000000000e0\nSTEP latch gas=b75f616e58171d2295ae0bb6d617098b472d0891dc2eb1a9a780524c533aa9a5 sink=a32cf800944d0f128cef218e6f6a6e4eff137e871f736ad2e59d0e2246bafd1b owners=0 debits=0 peak=0.00000000000000000e0 residual=0.00000000000000000e0 host=1.19999999999999996e0 seeded=0.00000000000000000e0 accreted=0.00000000000000000e0 heat=0.00000000000000000e0 swallowed=0.00000000000000000e0 bondi=0.00000000000000000e0 eddington=0.00000000000000000e0\nSTEP heat gas=0ce786d066646b4c130177eae1f60eb9573bce0edd95862a7067e0797c666503 sink=3fc2d5012d05a24a7b17dff1a80ba40e22ca580a48a3b69d4486ac9d75450f7e owners=2 debits=32 peak=1.84948484177083206e-3 residual=1.89640806353126573e-14 host=1.19999999999999996e0 seeded=0.00000000000000000e0 accreted=1.40682629974587767e-5 heat=6.32196211239880995e3 swallowed=4.59420237088908553e-4 bondi=5.87696060059764450e25 eddington=4.12588097459043917e22\nSTEP cap gas=0cf5fe673834216778d61445cce39b81d87badcef2ca916537b5616e9149615e sink=817578b10af589c46f071d4db411017cac6c2e2aa6475bd30db08e60d918b335 owners=2 debits=32 peak=5.00000000000000000e-1 residual=1.86799740755936129e-14 host=1.19999999999999996e0 seeded=0.00000000000000000e0 accreted=3.79753361948014607e-3 heat=1.70652650346747623e6 swallowed=2.53842681705215864e3 bondi=3.82672719952720896e17 eddington=4.15490296391381339e22\nCOMPLETE rank=0\nTIME 0 0.001 9 copies\nTIME 0 0.006 1 mesh cells\nTIME 0 0.000 1 mesh faces\nTIME 0 0.003 1 mesh import\nTIME 0 0.000 2 mesh search\nTIME 0 0.007 1 mesh wait\nCOMPLETE rank=1\nTIME 1 0.001 9 copies\nTIME 1 0.005 1 mesh cells\nTIME 1 0.000 1 mesh faces\nTIME 1 0.003 1 mesh import\nTIME 1 0.000 2 mesh search\nTIME 1 0.008 1 mesh wait\nCOMPLETE rank=2\nTIME 2 0.000 9 copies\nTIME 2 0.013 1 mesh cells\nMEMORY 2 0.017 mesh cells\nTIME 2 0.000 1 mesh faces\nTIME 2 0.003 1 mesh import\nTIME 2 0.001 2 mesh search\nTIME 2 0.000 1 mesh wait\n"
+    },
+    "mpi4": {
+      "name": "om26-bhmp30cb757d09p4-box.1",
+      "args": [
+        "timeout",
+        "300",
+        "bash",
+        "-ec",
+        "tar xf mpi.tar; export LD_LIBRARY_PATH=\"$PWD/lib:$PWD/lib/mpich\" UCX_TLS=self,sysv,tcp; exec ./bin/mpiexec -launcher fork -iface lo -n 4 ./solver"
+      ],
+      "threads": 1,
+      "cpu": 4,
+      "memory": "4Gi",
+      "inputs": {
+        "solver": "50333bb0aaf5bb2cc296f433e9c8bde052fdfafaa040f96e720eb10bb677935d",
+        "mpi.tar": "8a311d773305e02e310380531e8c11b4a420df5952b31dca7cfad22ee4933095"
+      },
+      "command_sha256": "df8dd664bfccec5514f8593e63c17372eb029514f55833d89cd578b13c04b11f",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "state": "finished",
+      "receipt_sha256": "133cbcff3e88c51fd0e949ea97a9133d11384aead38be9fe02bc532250a6e36a",
+      "receipt": "Wed Dec 30 08:59:41 AM UTC 2026\nx86_64\n1\nmax 100000\n4294967296\n50333bb0aaf5bb2cc296f433e9c8bde052fdfafaa040f96e720eb10bb677935d  solver\n8a311d773305e02e310380531e8c11b4a420df5952b31dca7cfad22ee4933095  mpi.tar\nWed Dec 30 08:59:42 AM UTC 2026\nstatus 0\n0e87f1d8ada213aa84b4e826cd9c575ed7ab66cfe5b3fc72d2556136304bfa47  progress\n",
+      "progress": "WORKER rank=0 size=4 pid=26 own=1024 copies=512\nWORKER rank=1 size=4 pid=27 own=1024 copies=512\nWORKER rank=2 size=4 pid=28 own=1024 copies=512\nWORKER rank=3 size=4 pid=29 own=1024 copies=512\nSTEP prior gas=1b7f80dc62212dc2858fda5d69782909eaf6884a99f1bae2a2115d8e0d98e8e2 sink=3e7f8ab4f148610ee32c92cc222ca87e32730de3f0ef19d742884b55107581d1 owners=0 debits=0 peak=0.00000000000000000e0 residual=0.00000000000000000e0 host=0.00000000000000000e0 seeded=0.00000000000000000e0 accreted=0.00000000000000000e0 heat=0.00000000000000000e0 swallowed=0.00000000000000000e0 bondi=0.00000000000000000e0 eddington=0.00000000000000000e0\nSTEP seed gas=b75f616e58171d2295ae0bb6d617098b472d0891dc2eb1a9a780524c533aa9a5 sink=db4f3deba9adceda4670a7a65ab9b53dcb39009f99f50054570ff19d588e8558 owners=2 debits=32 peak=2.14913861932898076e-1 residual=1.48065885514518215e-16 host=-0.00000000000000000e0 seeded=2.00000000000000004e-3 accreted=0.00000000000000000e0 heat=0.00000000000000000e0 swallowed=6.87260485461030912e-2 bondi=0.00000000000000000e0 eddington=0.00000000000000000e0\nSTEP frozen gas=b75f616e58171d2295ae0bb6d617098b472d0891dc2eb1a9a780524c533aa9a5 sink=2cf1efeead6e7c38afbb6d913d2c0b4c91ea94d7782cc3ceb6ea082d4a51c00b owners=0 debits=0 peak=0.00000000000000000e0 residual=0.00000000000000000e0 host=5.99999999999999978e-1 seeded=0.00000000000000000e0 accreted=0.00000000000000000e0 heat=0.00000000000000000e0 swallowed=0.00000000000000000e0 bondi=0.00000000000000000e0 eddington=0.00000000000000000e0\nSTEP latch gas=b75f616e58171d2295ae0bb6d617098b472d0891dc2eb1a9a780524c533aa9a5 sink=a32cf800944d0f128cef218e6f6a6e4eff137e871f736ad2e59d0e2246bafd1b owners=0 debits=0 peak=0.00000000000000000e0 residual=0.00000000000000000e0 host=1.19999999999999996e0 seeded=0.00000000000000000e0 accreted=0.00000000000000000e0 heat=0.00000000000000000e0 swallowed=0.00000000000000000e0 bondi=0.00000000000000000e0 eddington=0.00000000000000000e0\nSTEP heat gas=0ce786d066646b4c130177eae1f60eb9573bce0edd95862a7067e0797c666503 sink=3fc2d5012d05a24a7b17dff1a80ba40e22ca580a48a3b69d4486ac9d75450f7e owners=2 debits=32 peak=1.84948484177083206e-3 residual=1.89640806353126573e-14 host=1.19999999999999996e0 seeded=0.00000000000000000e0 accreted=1.40682629974587767e-5 heat=6.32196211239880995e3 swallowed=4.59420237088908553e-4 bondi=5.87696060059764450e25 eddington=4.12588097459043917e22\nSTEP cap gas=0cf5fe673834216778d61445cce39b81d87badcef2ca916537b5616e9149615e sink=817578b10af589c46f071d4db411017cac6c2e2aa6475bd30db08e60d918b335 owners=2 debits=32 peak=5.00000000000000000e-1 residual=1.86799740755936129e-14 host=1.19999999999999996e0 seeded=0.00000000000000000e0 accreted=3.79753361948014607e-3 heat=1.70652650346747623e6 swallowed=2.53842681705215864e3 bondi=3.82672719952720896e17 eddington=4.15490296391381339e22\nCOMPLETE rank=0\nCOMPLETE rank=1\nCOMPLETE rank=2\nCOMPLETE rank=3\nTIME 0 0.000 9 copies\nTIME 0 0.007 1 mesh cells\nTIME 0 0.000 1 mesh faces\nTIME 0 0.001 1 mesh import\nTIME 0 0.000 2 mesh search\nTIME 0 0.000 1 mesh wait\nTIME 1 0.000 9 copies\nTIME 1 0.005 1 mesh cells\nTIME 1 0.000 1 mesh faces\nTIME 1 0.001 1 mesh import\nTIME 1 0.000 2 mesh search\nTIME 1 0.002 1 mesh wait\nTIME 2 0.000 9 copies\nTIME 2 0.005 1 mesh cells\nTIME 2 0.000 1 mesh faces\nTIME 2 0.001 1 mesh import\nTIME 2 0.000 2 mesh search\nTIME 2 0.002 1 mesh wait\nTIME 3 0.000 9 copies\nTIME 3 0.006 1 mesh cells\nTIME 3 0.000 1 mesh faces\nTIME 3 0.001 1 mesh import\nTIME 3 0.000 2 mesh search\nTIME 3 0.001 1 mesh wait\n"
+    }
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "cold1": {
+    "final": {
+      "baryon_error": 5.918995218335597e-15,
+      "dark": 901100.4118274453,
+      "epoch": 0.016,
+      "gas": 167178.75230978776,
+      "hashes": {
+        "dark": "db64610069a14587afc3bd7431f5d05cee3781c57fc74571c64492fc2b58cf85",
+        "gas": "a11598335a77b97de20de49844ec80ffcd7c1368f6820996b942132a0720f316",
+        "stars": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "metal_error": 0.0,
+      "pages": 32,
+      "repeated": 0,
+      "sfr_msun_yr": 0.0,
+      "stars": 0,
+      "steps": 2
+    },
+    "initial_baryon_error": 4.874466650394026e-15,
+    "initial_hashes": {
+      "dark": "1096884f03ffeb219661cbad61bffedd678d278e427ca1cc40b132e99452fcc7",
+      "gas": "71f8ff21daad0a028ace7c9bf9076ca035dc7f32a24cf949b6795073a93c5061",
+      "stars": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "initial_metal_error": 0.0,
+    "initial_pages": 32,
+    "partitions": []
+  },
+  "cold3": {
+    "final": {
+      "baryon_error": 5.918995218335597e-15,
+      "dark": 901100.4118274453,
+      "epoch": 0.016,
+      "gas": 167178.75230978776,
+      "hashes": {
+        "dark": "db64610069a14587afc3bd7431f5d05cee3781c57fc74571c64492fc2b58cf85",
+        "gas": "a11598335a77b97de20de49844ec80ffcd7c1368f6820996b942132a0720f316",
+        "stars": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "metal_error": 0.0,
+      "pages": 34,
+      "repeated": 0,
+      "sfr_msun_yr": 0.0,
+      "stars": 0,
+      "steps": 2
+    },
+    "initial_baryon_error": 4.874466650394026e-15,
+    "initial_hashes": {
+      "dark": "1096884f03ffeb219661cbad61bffedd678d278e427ca1cc40b132e99452fcc7",
+      "gas": "71f8ff21daad0a028ace7c9bf9076ca035dc7f32a24cf949b6795073a93c5061",
+      "stars": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "initial_metal_error": 0.0,
+    "initial_pages": 34,
+    "partitions": [
+      {
+        "assigned_bytes": 96736808,
+        "dark": 1365,
+        "gas": 1024,
+        "joined": 1365,
+        "rank": 0,
+        "raw": 702264,
+        "spatial": 1366
+      },
+      {
+        "assigned_bytes": 96736808,
+        "dark": 1365,
+        "gas": 1024,
+        "joined": 1365,
+        "rank": 1,
+        "raw": 697366,
+        "spatial": 1365
+      },
+      {
+        "assigned_bytes": 96736809,
+        "dark": 1366,
+        "gas": 2048,
+        "joined": 1366,
+        "rank": 2,
+        "raw": 697522,
+        "spatial": 1365
+      }
+    ]
+  },
+  "controls": [
+    "permuted_groups_across_rows_and_periodic_edges",
+    "stable_ties_uneven_slices_and_empty_cell_owners",
+    "malformed_single_reader_and_incomplete_groups_fail_together"
+  ],
+  "max_relative_source_difference": 0.0
+}

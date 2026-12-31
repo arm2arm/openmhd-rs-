@@ -1,0 +1,5 @@
+running 1 test
+test a_magnetic_step_subcycles_only_the_dark_pairs ... BlockStepReport { particles_per_bin: [62, 0, 0, 2], pair_kicks_per_bin: [0, 0, 0, 144], finest_intervals: 8, mesh_evaluations: 1 }, total momentum [2.574186066265022e-21, 2.5808035111654463e-22, -8.07328277851755e-22], absolute sum 3.8827265024004044e-5
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.10s

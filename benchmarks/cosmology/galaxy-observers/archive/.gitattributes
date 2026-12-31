@@ -1,0 +1,3 @@
+# Preserve byte-exact REANA stdout, including libtest's trailing empty line.
+*.progress.txt -text whitespace=-blank-at-eof
+*.receipt.txt -text

@@ -1,0 +1,18 @@
+om26-msp-c743bc4ab-normal.1
+53b31f55b71441dfae4a10b283e8d2c1ace453cfb54b8bc32b23ad1a06bf393f  execute.sh
+
+running 1 test
+test gas::planar::exchange::riemann::normal_flux ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 120 filtered out; finished in 0.00s
+
+--- REANA receipt ---
+Wed Dec 30 11:38:06 AM UTC 2026
+x86_64
+1
+max 100000
+4294967296
+f8a879b38a654e28b0581ae3d8e8c6e091e2a52615c39b69352076562845050e  solver
+Wed Dec 30 11:38:06 AM UTC 2026
+status 0
+396a05cae17c28bd4da50b9e0ce8e5006b91f436ceaa7ef09fa762623235c02b  progress

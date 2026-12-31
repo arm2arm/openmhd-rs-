@@ -1,0 +1,185 @@
+{
+  "cases": {
+    "both-mesh": {
+      "checks": {
+        "count": 128,
+        "max_mean_over_scale": 6.058733539974522e-17,
+        "max_residual": 1.7125377347716373e-14,
+        "max_transfer": 1.563218385638892e-14,
+        "min_density": 0.9999997841856682,
+        "min_pressure": 0.9999996448459938,
+        "reference_sha256": "502d1b4b22f14f0a56ed1b2c74a2be253e7d463698cd6829d09ff182af91d79f"
+      },
+      "endpoint": {
+        "axial": 0.0005103854524351718,
+        "divergence_rms": [
+          9.94450727399163e-05,
+          9.944507273991642e-05,
+          0.00017576101362169988
+        ],
+        "energy": 0.9997829508174698,
+        "mean_over_scale": 1.1392011981628895e-18,
+        "translation": 0.0051706587986423925
+      },
+      "files": {
+        "pairs.bin.xz": "0626ace924a447b3be53e4c9bd3a6e9d155f5ae5826a85a293e45c43830a8eaa",
+        "stages.txt.xz": "d90d20ea3a6a92d5e64a0b5116c4c4f4b3803d243c2c214e961ff5fae092a0bf",
+        "weights.txt.xz": "a4f46f706e1b915bfea22cae9ad9ce7ac44bbc8523d505511c84188b0a31b37e"
+      },
+      "solver": {
+        "iterations": 0,
+        "max_norm": [
+          1.1065098056626648e-05,
+          5.789485095845047e-07
+        ],
+        "max_residual": 1.7125377347716373e-14,
+        "max_rhs": 4.562983161413459e-07,
+        "min_norm": [
+          4.953784379857011e-06,
+          1.569623692488726e-07
+        ],
+        "weight": 0.0024607833005759246
+      }
+    },
+    "both-one": {
+      "checks": {
+        "count": 128,
+        "max_mean_over_scale": 6.058733539974522e-17,
+        "max_residual": 1.7125377347716373e-14,
+        "max_transfer": 1.563218385638892e-14,
+        "min_density": 0.9999997841856682,
+        "min_pressure": 0.9999996448459938,
+        "reference_sha256": "502d1b4b22f14f0a56ed1b2c74a2be253e7d463698cd6829d09ff182af91d79f"
+      },
+      "endpoint": {
+        "axial": 0.0002803647925727006,
+        "divergence_rms": [
+          9.572839914782981e-05,
+          9.572839914782996e-05,
+          0.00016920822625316492
+        ],
+        "energy": 0.9931419470374261,
+        "mean_over_scale": 1.892216086974478e-18,
+        "translation": 0.006385663362343101
+      },
+      "files": {
+        "pairs.bin.xz": "47c6a0649fa9c39c2673da00f5d7e311b14a411fcea0d672ba157543b61d7d63",
+        "stages.txt.xz": "3c6647fbdb79e16a4ce100d8a396b0b75e3a0d792777059c8347e0b5d0a3409d",
+        "weights.txt.xz": "421aa38ec8e5d1741216695dffe41fbd88b1011c838352bbf162750898396538"
+      },
+      "solver": {
+        "iterations": 0,
+        "max_norm": [
+          6.39487088045312e-06,
+          2.039221511332784e-06
+        ],
+        "max_residual": 7.287659749380694e-16,
+        "max_rhs": 4.562983161413459e-07,
+        "min_norm": [
+          2.96496561463443e-06,
+          9.000991489908749e-07
+        ],
+        "weight": 1.0
+      }
+    },
+    "first-mesh": {
+      "checks": {
+        "count": 128,
+        "max_mean_over_scale": 8.668164173814619e-17,
+        "max_residual": 1.7125377347716373e-14,
+        "max_transfer": 1.563218385638892e-14,
+        "min_density": 0.9999997841856682,
+        "min_pressure": 0.9999996448459938,
+        "reference_sha256": "502d1b4b22f14f0a56ed1b2c74a2be253e7d463698cd6829d09ff182af91d79f"
+      },
+      "endpoint": {
+        "axial": 0.000504546347368582,
+        "divergence_rms": [
+          9.93578935537092e-05,
+          9.935789355370934e-05,
+          0.00017562315046141413
+        ],
+        "energy": 0.9997100820187167,
+        "mean_over_scale": 7.4577192754405965e-19,
+        "translation": 0.005155527782885396
+      },
+      "files": {
+        "pairs.bin.xz": "6fb3fdb77cd8fe0b0cffcb83f31e2874c196d12e5cfff377a6b935beb4672b32",
+        "stages.txt.xz": "f0293839fb2532764bc381e7857d7abc16ef0cb8185e2bd88171a3cf43e28b41",
+        "weights.txt.xz": "129bc83a61c7360da887eb3bcc0921a4653167b222bec1e9eb2de067f5c347b9"
+      },
+      "solver": {
+        "iterations": 0,
+        "max_norm": [
+          1.1065098056626648e-05,
+          5.789485095845047e-07
+        ],
+        "max_residual": 1.7125377347716373e-14,
+        "max_rhs": 4.562983161413459e-07,
+        "min_norm": [
+          4.973913183191356e-06,
+          1.6195185078642536e-07
+        ],
+        "weight": 0.0024607833005759246
+      }
+    },
+    "first-one": {
+      "checks": {
+        "count": 128,
+        "max_mean_over_scale": 6.058733539974522e-17,
+        "max_residual": 1.7125377347716373e-14,
+        "max_transfer": 1.563218385638892e-14,
+        "min_density": 0.9999997841856682,
+        "min_pressure": 0.9999996448459938,
+        "reference_sha256": "502d1b4b22f14f0a56ed1b2c74a2be253e7d463698cd6829d09ff182af91d79f"
+      },
+      "endpoint": {
+        "axial": 0.00018587464477560285,
+        "divergence_rms": [
+          8.901156622127982e-05,
+          8.901156622127995e-05,
+          0.00016313696149546677
+        ],
+        "energy": 0.9801241638884998,
+        "mean_over_scale": 4.540079630128083e-19,
+        "translation": 0.011573961418510127
+      },
+      "files": {
+        "pairs.bin.xz": "46a114314b63ee6ce0e107f1952a65d9270171c9dce121e7749dafbd4ec1ee77",
+        "stages.txt.xz": "0b6ae5d10d59f57ba9ef9c72a899c576681deadc99c208fcc100474b4d0d0c6f",
+        "weights.txt.xz": "19f60eafcce1897924f78353c28981a3ea037c467e013f7a1e09f2816a61d971"
+      },
+      "solver": {
+        "iterations": 0,
+        "max_norm": [
+          7.2931535255480665e-06,
+          2.243129913913999e-06
+        ],
+        "max_residual": 7.407283891060225e-16,
+        "max_rhs": 4.918636033647653e-07,
+        "min_norm": [
+          2.8767843685383426e-06,
+          8.633009417833417e-07
+        ],
+        "weight": 1.0
+      }
+    }
+  },
+  "change_from_second": {
+    "axial": {
+      "difference": 8.865104273050791e-05,
+      "mesh": 5.8391050665898645e-06,
+      "one": 9.449014779709777e-05
+    },
+    "energy": {
+      "difference": 0.012944914350173198,
+      "mesh": 7.286879875312291e-05,
+      "one": 0.01301778314892632
+    },
+    "translation": {
+      "difference": -0.005203429071924022,
+      "mesh": 1.5131015756996227e-05,
+      "one": -0.005188298056167026
+    }
+  }
+}

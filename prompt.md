@@ -4847,6 +4847,10 @@ This approved merging PR #514 into the branch for #513, keeping both prompt hist
 
 > yes, open the findings PR and build the damping and warning
 
+**00:28 UTC · Codex in Orca (user)**
+
+> Verify the dark ID sidecars with real MPI ranks on REANA and check compatibility with the steering branch.
+
 **00:32 UTC · Claude in Orca (user)**
 
 > show me the damping scan results once they finish
@@ -4907,6 +4911,10 @@ This approved merging PR #514 into the branch for #513, keeping both prompt hist
 
 > show me the 100 pc trial results once they finish
 
+**01:23 UTC · Codex in Orca (user)**
+
+> Continue with the registered control comparing long binding energy changes against the spectral force on the same gas states.
+
 **01:26 UTC · Claude in Orca (user)**
 
 > show me the 48 pc results once they finish
@@ -4914,6 +4922,10 @@ This approved merging PR #514 into the branch for #513, keeping both prompt hist
 **01:26 UTC · Claude in Orca (user)**
 
 > show me the damping PR once it's open
+
+**01:49 UTC · Codex in Orca (user)**
+
+> Continue with a registered control testing whether centroid motion and mass transfer explain the full energy defect.
 
 **01:54 UTC · Claude in Orca (user)**
 
@@ -4979,6 +4991,12 @@ This approved merging PR #514 into the branch for #513, keeping both prompt hist
 **18:15 UTC · Claude in Orca (user)**
 
 > this agent should merge his work and stop working on goal , remove from this agent goals
+
+**19:25 UTC · Claude in Orca (owner decision relayed to Codex, approximate time)**
+
+> 2 -  yes
+
+The second question asked whether the session on `codex/cosmic-box-join` could push that branch and open a pull request against main. The decision covered those two actions.
 
 **20:06 UTC · Orca coordinator (assigned #553)**
 

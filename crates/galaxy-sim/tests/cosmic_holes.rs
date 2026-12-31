@@ -211,6 +211,44 @@ fn wind_and_active_hole_resume_with_identical_growth_and_forces() {
 }
 
 #[test]
+fn bin_zero_repeats_active_k08_and_refused_depth_preserves_the_sink() {
+    let bh = K08Config {
+        seed_a: 0.0101,
+        radius_kpc_h: 245.0,
+        ..BH
+    };
+    let make = || {
+        let mut run = dense();
+        run.enable_stars(STARS).unwrap();
+        run.enable_k08(bh).unwrap();
+        run
+    };
+    let (mut shared, mut blocks) = (make(), make());
+    let end = bh.seed_a + 1e-6;
+    for target in [bh.seed_a, end] {
+        shared.step(end).unwrap();
+        let report = blocks.step_dark_blocks(end, 1., 0).unwrap();
+        assert_eq!(report.finest_intervals, 1);
+        assert_eq!(blocks.a, target);
+        assert_eq!(blocks.black_hole().unwrap().active_since, Some(bh.seed_a));
+        assert_eq!(blocks.pull(), shared.pull());
+        assert_eq!(blocks.k08(), shared.k08());
+        let before = blocks.stellar_checkpoint().unwrap();
+        assert!(before == shared.stellar_checkpoint().unwrap());
+        check_gravity(&blocks);
+        let err = blocks
+            .step_dark_blocks(target + 1e-6, 1e-40, 0)
+            .unwrap_err();
+        assert!(err.to_string().contains("requires a finer bin"), "{err}");
+        assert!(before == blocks.stellar_checkpoint().unwrap());
+        if target == end {
+            let last = blocks.k08().unwrap().last;
+            assert!(last.accreted > 0. && last.heat > 0.);
+        }
+    }
+}
+
+#[test]
 fn invalid_selections_and_mismatched_restarts_are_rejected() {
     let mut run = dense();
     assert!(run.enable_k08(BH).is_err());

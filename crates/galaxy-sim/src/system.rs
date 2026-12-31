@@ -9,6 +9,12 @@
 
 pub mod wind;
 
+#[cfg(test)]
+use crate::magnetic::carried::{
+    frozen::Audit,
+    stages::{Stage, crossing::Observer},
+};
+
 use crate::{
     gas::{Conserved, ENTROPY, Gas, GasError, OWED, least, sorted},
     holes::{Holes, Meal},
@@ -754,10 +760,43 @@ impl System {
             let count = (left / (1.1 * safe)).ceil().max(1.0);
             let dt = left / count;
             let signs = pushes.map(|pushes| pushes.signs);
+            #[cfg(test)]
+            let mut trace = self
+                .carried
+                .as_ref()
+                .zip(known.as_ref())
+                .and_then(|(f, (fits, _))| {
+                    Observer::begin(
+                        &self.gas,
+                        &self.names,
+                        fits,
+                        f,
+                        self.time + (whole - left),
+                        dt,
+                    )
+                });
+            #[cfg(test)]
+            let mut audit = known.as_ref().and_then(|(fits, _)| {
+                Audit::begin(&mut self.gas, fits, self.time + (whole - left), dt)
+            });
             let (mut rest, mut work) = (None, Vec::new());
             if let (Some(field), Some(pushes)) = (&mut self.carried, pushes) {
                 rest = Some((self.gas.cells.clone(), field.work));
                 work = field.push(&mut self.gas, &pushes.forces, 0.5 * dt);
+                #[cfg(test)]
+                if let (Some(a), Some((fits, _))) = (&mut audit, &known) {
+                    a.opened(
+                        &mut self.gas,
+                        fits,
+                        field,
+                        rest.as_ref().unwrap(),
+                        &mut work,
+                    );
+                }
+                #[cfg(test)]
+                if let (Some(row), Some((fits, _))) = (&mut trace, &known) {
+                    row.read(Stage::First, &self.gas, fits, field, &work);
+                }
                 prepared = self.gas.prepare();
             }
             let mut change = Vec::new();
@@ -772,6 +811,10 @@ impl System {
                 }
                 before
             });
+            #[cfg(test)]
+            crate::gas::planar::arm(&self.names, self.time + (whole - left));
+            #[cfg(test)]
+            let mut flux = crate::gas::shock_entropy::Replay::begin(&self.gas, dt);
             let moved = match self.gas.step(&prepared, dt) {
                 Ok(moved) => moved,
                 Err(error) => {
@@ -787,6 +830,10 @@ impl System {
                     continue;
                 }
             };
+            #[cfg(test)]
+            if let Some(trial) = &mut flux {
+                trial.verify(&self.gas);
+            }
             // The kicks do the work of the momentum. The rest is that of the
             // mass that moved between the cells (Springel 2010 has a similar term).
             let (floor, pull) = (self.gas.floor, &self.pull);
@@ -804,15 +851,48 @@ impl System {
             if self.carried.as_ref().is_some_and(|field| field.force) {
                 known = self.magnetic()?;
                 if let (Some(field), Some((fits, Some(pushes)))) = (&mut self.carried, &known) {
+                    #[cfg(test)]
+                    if let Some(row) = &mut trace {
+                        row.read(Stage::Transport, &self.gas, fits, field, &[]);
+                    }
+                    #[cfg(test)]
+                    if let Some(a) = &audit {
+                        a.transported(&self.gas, fits, field);
+                    }
                     let work = field.push(&mut self.gas, &pushes.forces, 0.5 * dt);
+                    #[cfg(test)]
+                    if let Some(row) = &mut trace {
+                        row.read(Stage::Second, &self.gas, fits, field, &work);
+                    }
                     field.book(&change);
                     let (now, sites) = ((fits, pushes), &moved.velocities[1]);
                     let slips = &moved.slips;
                     let change =
                         field.exchange(&self.gas, now, None, (sites, slips), &work, 0.5 * dt);
                     field.book(&change);
+                    #[cfg(test)]
+                    let payment = audit
+                        .as_ref()
+                        .and_then(|a| a.before(&self.gas, fits, field));
+                    #[cfg(test)]
+                    if let Some(trial) = &mut flux {
+                        trial.before_heat(&self.gas);
+                    }
                     field.settle(&mut self.gas, fits);
+                    #[cfg(test)]
+                    if let Some(a) = audit {
+                        a.finish(&mut self.gas, fits, payment);
+                    }
+                    #[cfg(test)]
+                    if let Some(mut row) = trace {
+                        row.read(Stage::Heat, &self.gas, fits, field, &[]);
+                        row.finish();
+                    }
                 }
+            }
+            #[cfg(test)]
+            if let Some(trial) = flux {
+                trial.commit(&self.gas, &self.names, self.time + (whole - left), dt);
             }
             left = if count == 1.0 { 0.0 } else { left - dt };
             part = 1.0;

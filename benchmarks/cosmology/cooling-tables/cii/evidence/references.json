@@ -1,0 +1,54 @@
+[
+  {
+    "command": "set -eu\nexport OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1\necho 'be8402ba26db197c5259f502804a5f7bd668cf5514f5ffc0da03510cd7667889  measure.py' | sha256sum -c -\necho 'ac72e81642526c66482bcbfc3f1e0d0463e6df29269ef855b828a880219b1e86  reduce.py' | sha256sum -c -\nsha256sum measure.py reduce.py execute.sh > receipt\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max >> receipt\nrc=0\ntimeout 200 python3 -B measure.py rk4 cool 256 > progress 2> error || rc=$?\necho status $rc >>receipt\nsha256sum progress >>receipt\ncat receipt error\nexit $rc\n",
+    "cpu": 1,
+    "digest": "0c12b4a8874e1cc22022023b66e12d561466af8c1ce348f46a03c23e95b1f689",
+    "end": "2026-12-30T19:26:59",
+    "image": "sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "memory": "2Gi",
+    "progress": "{\n  \"case\": \"cool\",\n  \"duration\": \"233811273322661.783840257206833283455963078333592285781782103877468068718684828050452527907\",\n  \"energy\": \"3656540.76145906220918938117526099633222209713320248259645121877095792776592291647780186012\",\n  \"kelvin\": \"360.721816243392993242930966701558043135143542980736709293302738018365222903037824978723543\",\n  \"steps\": 256,\n  \"u\": \"4054693.22542094588162839095419189162758206876535893469942946732301264438055120426481098288\"\n}\n",
+    "receipt": "be8402ba26db197c5259f502804a5f7bd668cf5514f5ffc0da03510cd7667889  measure.py\nac72e81642526c66482bcbfc3f1e0d0463e6df29269ef855b828a880219b1e86  reduce.py\nf216f63762edf88d19a419e0f422b74b7e2df8a180e5bcbce56a8b892458e170  execute.sh\nmax 100000\n2147483648\nstatus 0\na0cb76e601d2311de9e59caf23814a78d4d7fff0bd208e9f3c348f8986ac0528  progress\n",
+    "start": "2026-12-30T19:26:52",
+    "status": "finished",
+    "workflow": "om26-ct547-0ea06ee245-rk4-cool-256.1"
+  },
+  {
+    "command": "set -eu\nexport OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1\necho 'be8402ba26db197c5259f502804a5f7bd668cf5514f5ffc0da03510cd7667889  measure.py' | sha256sum -c -\necho 'ac72e81642526c66482bcbfc3f1e0d0463e6df29269ef855b828a880219b1e86  reduce.py' | sha256sum -c -\nsha256sum measure.py reduce.py execute.sh > receipt\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max >> receipt\nrc=0\ntimeout 200 python3 -B measure.py rk4 cool 512 > progress 2> error || rc=$?\necho status $rc >>receipt\nsha256sum progress >>receipt\ncat receipt error\nexit $rc\n",
+    "cpu": 1,
+    "digest": "0c12b4a8874e1cc22022023b66e12d561466af8c1ce348f46a03c23e95b1f689",
+    "end": "2026-12-30T19:26:58",
+    "image": "sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "memory": "2Gi",
+    "progress": "{\n  \"case\": \"cool\",\n  \"duration\": \"233811273322661.783840257206833283455963078333592285781782103877468068718684828050452527907\",\n  \"energy\": \"3656540.76145906218723290949583140577893203771222906951356530493604442715310424884661702116\",\n  \"kelvin\": \"360.721816243392991076900595597451971801538519442201144539440130826331727650936493310658258\",\n  \"steps\": 512,\n  \"u\": \"4054693.22542094588162839095419189162758206876535893469942946732301264438055120426481098288\"\n}\n",
+    "receipt": "be8402ba26db197c5259f502804a5f7bd668cf5514f5ffc0da03510cd7667889  measure.py\nac72e81642526c66482bcbfc3f1e0d0463e6df29269ef855b828a880219b1e86  reduce.py\n900c73a8dc3f2702981a8b722d75eb59795baaed97081f9cf0734259eaa35bcb  execute.sh\nmax 100000\n2147483648\nstatus 0\nee8b41db0d34b2f3c4e45fe4e0a0a3e90a16031e857b6f775f637b7712b66ced  progress\n",
+    "start": "2026-12-30T19:26:48",
+    "status": "finished",
+    "workflow": "om26-ct547-0ea06ee245-rk4-cool-512.1"
+  },
+  {
+    "command": "set -eu\nexport OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1\necho 'be8402ba26db197c5259f502804a5f7bd668cf5514f5ffc0da03510cd7667889  measure.py' | sha256sum -c -\necho 'ac72e81642526c66482bcbfc3f1e0d0463e6df29269ef855b828a880219b1e86  reduce.py' | sha256sum -c -\nsha256sum measure.py reduce.py execute.sh > receipt\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max >> receipt\nrc=0\ntimeout 200 python3 -B measure.py rk4 heat 256 > progress 2> error || rc=$?\necho status $rc >>receipt\nsha256sum progress >>receipt\ncat receipt error\nexit $rc\n",
+    "cpu": 1,
+    "digest": "0c12b4a8874e1cc22022023b66e12d561466af8c1ce348f46a03c23e95b1f689",
+    "end": "2026-12-30T19:26:57",
+    "image": "sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "memory": "2Gi",
+    "progress": "{\n  \"case\": \"heat\",\n  \"duration\": \"667805728288935.62783854817064938643203263253172800570060475246069878511385669522467695418\",\n  \"energy\": \"1214788.45202124810090514692934455837102837460151513770530544148366336542716902839552836068\",\n  \"kelvin\": \"119.840232982867153367572951614080678556287103569840682814831055951929314901564439819351548\",\n  \"steps\": 256,\n  \"u\": \"1115040.63699076011744780751240277019758506891047370704234310351382847720465158117282302029\"\n}\n",
+    "receipt": "be8402ba26db197c5259f502804a5f7bd668cf5514f5ffc0da03510cd7667889  measure.py\nac72e81642526c66482bcbfc3f1e0d0463e6df29269ef855b828a880219b1e86  reduce.py\n811b6597e24df54953552ee5c809e2a4addde4c467402b6d015bde948dbb9dd0  execute.sh\nmax 100000\n2147483648\nstatus 0\n963a7b35d738fba46b5e57d3799fafdc189ffadfab0a8e6c0d9d50f6fe3a6a14  progress\n",
+    "start": "2026-12-30T19:26:51",
+    "status": "finished",
+    "workflow": "om26-ct547-0ea06ee245-rk4-heat-256.1"
+  },
+  {
+    "command": "set -eu\nexport OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1\necho 'be8402ba26db197c5259f502804a5f7bd668cf5514f5ffc0da03510cd7667889  measure.py' | sha256sum -c -\necho 'ac72e81642526c66482bcbfc3f1e0d0463e6df29269ef855b828a880219b1e86  reduce.py' | sha256sum -c -\nsha256sum measure.py reduce.py execute.sh > receipt\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max >> receipt\nrc=0\ntimeout 200 python3 -B measure.py rk4 heat 512 > progress 2> error || rc=$?\necho status $rc >>receipt\nsha256sum progress >>receipt\ncat receipt error\nexit $rc\n",
+    "cpu": 1,
+    "digest": "0c12b4a8874e1cc22022023b66e12d561466af8c1ce348f46a03c23e95b1f689",
+    "end": "2026-12-30T19:26:52",
+    "image": "sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "memory": "2Gi",
+    "progress": "{\n  \"case\": \"heat\",\n  \"duration\": \"667805728288935.62783854817064938643203263253172800570060475246069878511385669522467695418\",\n  \"energy\": \"1214788.45202124833420775677378582371183999096512060858873127804965468983058805333323458036\",\n  \"kelvin\": \"119.840232982867176383135103813202977135154277906308202479994251168496661956062132942859216\",\n  \"steps\": 512,\n  \"u\": \"1115040.63699076011744780751240277019758506891047370704234310351382847720465158117282302029\"\n}\n",
+    "receipt": "be8402ba26db197c5259f502804a5f7bd668cf5514f5ffc0da03510cd7667889  measure.py\nac72e81642526c66482bcbfc3f1e0d0463e6df29269ef855b828a880219b1e86  reduce.py\n7ffa7ec254c1bbec0c92415d2119967024956c29249f6b57cc3c75c8f441c457  execute.sh\nmax 100000\n2147483648\nstatus 0\ne11533a9bfae1f74325694e014d84e60df1e53318ed3f5afcc0745cdce71f6bf  progress\n",
+    "start": "2026-12-30T19:26:46",
+    "status": "finished",
+    "workflow": "om26-ct547-0ea06ee245-rk4-heat-512.1"
+  }
+]

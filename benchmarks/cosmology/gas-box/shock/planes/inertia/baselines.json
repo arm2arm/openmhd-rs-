@@ -1,0 +1,53 @@
+{
+  "commit": "23cf29e0114b5d4131fad54c0e722528fba39932",
+  "runs": {
+    "compact-64-1": {
+      "args": [
+        "timeout",
+        "1800",
+        "./solver",
+        "compact",
+        "64",
+        "1"
+      ],
+      "name": "om26-c2b29compactrunsa-compact-64-1.1",
+      "output_sha256": "90d222424b82833baab6f0b97ad5bd127f8265f6dd05826959ba5a9247eef56a"
+    },
+    "curvature-64-1": {
+      "args": [
+        "timeout",
+        "1800",
+        "./solver",
+        "curvature",
+        "64",
+        "1"
+      ],
+      "name": "om26-c2b29curverunsa-curvature-64-1.1",
+      "output_sha256": "99ec8c278bd6e436e34431f365d2a32348f072f5a89dabdb94f5d1a4f0095b5d"
+    },
+    "local-64-1": {
+      "args": [
+        "timeout",
+        "1800",
+        "./solver",
+        "local",
+        "64",
+        "1"
+      ],
+      "name": "om26-c2b29coldrunsa-local-64-1.1",
+      "output_sha256": "7af99782dfe48575024be1f2388b6f510a29ba923d9dae7836cc98d2542d55c0"
+    },
+    "strain-64-1": {
+      "args": [
+        "timeout",
+        "1800",
+        "./solver",
+        "strain",
+        "64",
+        "1"
+      ],
+      "name": "om26-c2b29coldrunsa-strain-64-1.1",
+      "output_sha256": "0e7ce5c6850715acc270b26aa46dc716e63c484a674f4f05f8382abf3e7a1366"
+    }
+  }
+}

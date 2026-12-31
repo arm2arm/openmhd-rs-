@@ -1,0 +1,2234 @@
+{
+  "advance": false,
+  "audit": {
+    "common_frames": 34,
+    "matched_steps": 1152,
+    "max_closure": 7.494005416219807e-16,
+    "max_energy": 8.881784197001252e-15,
+    "max_exchange": 3.3306690738754696e-16
+  },
+  "components": {
+    "material_losses": 54,
+    "midpoint_variance_ratio": [
+      0.14539677938531487,
+      0.15012757072157365
+    ],
+    "mixed_losses": 0,
+    "observed_transitions": 2304,
+    "raw_pressure_range": [
+      1.4570396235165006,
+      1.569578262583949
+    ],
+    "supported": 2304,
+    "transfers": {
+      "measured": {
+        "dd": {
+          "count": 2304,
+          "losses": 716,
+          "max_ds": 0.002316590759204845,
+          "min_ds": -0.0008658534826893188
+        },
+        "ud": {
+          "count": 2304,
+          "losses": 0,
+          "max_ds": 0.18510781215970895,
+          "min_ds": 0.14726594662805828
+        },
+        "uu": {
+          "count": 2304,
+          "losses": 796,
+          "max_ds": 0.0041023146892365985,
+          "min_ds": -0.001978619115095337
+        }
+      },
+      "predicted": {
+        "dd": {
+          "count": 2304,
+          "losses": 0,
+          "max_ds": 6.106226635438361e-16,
+          "min_ds": -6.245004513516506e-16
+        },
+        "ud": {
+          "count": 2304,
+          "losses": 0,
+          "max_ds": 0.18462761839850875,
+          "min_ds": 0.14581300949946968
+        },
+        "uu": {
+          "count": 2304,
+          "losses": 0,
+          "max_ds": 6.106226635438361e-16,
+          "min_ds": -6.245004513516506e-16
+        }
+      }
+    }
+  },
+  "results": {
+    "collision-128-16-minus-0": {
+      "material": {
+        "corrected": 44,
+        "failures": [
+          "work"
+        ],
+        "offsets": {
+          "0": 44,
+          "1": 17
+        },
+        "percent": {
+          "crossing": 4.246557042510624,
+          "density": -35.743697039823616,
+          "heat": -19.672818047863327,
+          "pressure": -33.58369634626291,
+          "velocity": -16.084565579347153,
+          "work": 4.741013740558997
+        },
+        "quarters": [
+          {
+            "changed": 16,
+            "work": -4.239926962971296
+          },
+          {
+            "changed": 16,
+            "work": 1.4850804400383444
+          },
+          {
+            "changed": 12,
+            "work": 12.21065017177143
+          },
+          {
+            "changed": 0,
+            "work": 14.418205779107375
+          }
+        ],
+        "reasons": {
+          "corrected": 44,
+          "reversible": 20
+        }
+      },
+      "midpoint": {
+        "corrected": 49,
+        "failures": [
+          "work"
+        ],
+        "offsets": {
+          "0": 49,
+          "1": 32
+        },
+        "percent": {
+          "crossing": 14.49217102067819,
+          "density": -35.743697039823616,
+          "heat": -19.67084603571041,
+          "pressure": -33.60336256843846,
+          "velocity": -16.084565579347153,
+          "work": 6.469098561623743
+        },
+        "quarters": [
+          {
+            "changed": 16,
+            "work": 2.779911007500413
+          },
+          {
+            "changed": 16,
+            "work": 4.007452257414834
+          },
+          {
+            "changed": 16,
+            "work": 18.529932752849266
+          },
+          {
+            "changed": 1,
+            "work": 2.6678306803592067
+          }
+        ],
+        "reasons": {
+          "corrected": 49,
+          "reversible": 15
+        }
+      },
+      "peak": 5.828670879282072e-16
+    },
+    "collision-128-16-minus-1": {
+      "material": {
+        "corrected": 44,
+        "failures": [
+          "work"
+        ],
+        "offsets": {
+          "0": 44,
+          "1": 17
+        },
+        "percent": {
+          "crossing": 4.36670357945339,
+          "density": -36.02367214921429,
+          "heat": -20.10100157249335,
+          "pressure": -34.87495336440377,
+          "velocity": -15.999753302333087,
+          "work": 4.529487638049212
+        },
+        "quarters": [
+          {
+            "changed": 16,
+            "work": -3.6886387414736155
+          },
+          {
+            "changed": 16,
+            "work": 1.565756904652904
+          },
+          {
+            "changed": 12,
+            "work": 14.827679334913292
+          },
+          {
+            "changed": 0,
+            "work": 11.666442784364461
+          }
+        ],
+        "reasons": {
+          "corrected": 44,
+          "reversible": 20
+        }
+      },
+      "midpoint": {
+        "corrected": 50,
+        "failures": [
+          "work"
+        ],
+        "offsets": {
+          "0": 50,
+          "1": 32
+        },
+        "percent": {
+          "crossing": 15.27790263227018,
+          "density": -36.02367214921429,
+          "heat": -20.098706359564076,
+          "pressure": -34.89567242566491,
+          "velocity": -15.999753302333087,
+          "work": 6.334055827171503
+        },
+        "quarters": [
+          {
+            "changed": 16,
+            "work": 2.159566447949701
+          },
+          {
+            "changed": 16,
+            "work": 4.1222041219708405
+          },
+          {
+            "changed": 16,
+            "work": 22.166770828276626
+          },
+          {
+            "changed": 2,
+            "work": 3.223872055868471
+          }
+        ],
+        "reasons": {
+          "corrected": 50,
+          "reversible": 14
+        }
+      },
+      "peak": 6.661338147750939e-16
+    },
+    "collision-128-16-plus-0": {
+      "material": {
+        "corrected": 44,
+        "failures": [
+          "work"
+        ],
+        "offsets": {
+          "0": 44,
+          "1": 17
+        },
+        "percent": {
+          "crossing": 4.246557042553323,
+          "density": -35.743697039810876,
+          "heat": -19.672818047884878,
+          "pressure": -33.58369634625903,
+          "velocity": -16.08456557933825,
+          "work": 4.741013740580713
+        },
+        "quarters": [
+          {
+            "changed": 16,
+            "work": -4.239926962993534
+          },
+          {
+            "changed": 16,
+            "work": 1.485080440062858
+          },
+          {
+            "changed": 12,
+            "work": 12.210650171823412
+          },
+          {
+            "changed": 0,
+            "work": 14.418205779081394
+          }
+        ],
+        "reasons": {
+          "corrected": 44,
+          "reversible": 20
+        }
+      },
+      "midpoint": {
+        "corrected": 49,
+        "failures": [
+          "work"
+        ],
+        "offsets": {
+          "0": 49,
+          "1": 32
+        },
+        "percent": {
+          "crossing": 14.492171020724953,
+          "density": -35.743697039810876,
+          "heat": -19.67084603573236,
+          "pressure": -33.60336256843478,
+          "velocity": -16.08456557933825,
+          "work": 6.469098561642661
+        },
+        "quarters": [
+          {
+            "changed": 16,
+            "work": 2.7799110075200195
+          },
+          {
+            "changed": 16,
+            "work": 4.007452257430955
+          },
+          {
+            "changed": 16,
+            "work": 18.52993275290322
+          },
+          {
+            "changed": 1,
+            "work": 2.6678306803311846
+          }
+        ],
+        "reasons": {
+          "corrected": 49,
+          "reversible": 15
+        }
+      },
+      "peak": 5.828670879282072e-16
+    },
+    "collision-128-16-plus-1": {
+      "material": {
+        "corrected": 44,
+        "failures": [
+          "work"
+        ],
+        "offsets": {
+          "0": 44,
+          "1": 17
+        },
+        "percent": {
+          "crossing": 4.366703579465692,
+          "density": -36.023672149210086,
+          "heat": -20.101001572487686,
+          "pressure": -34.874953364388986,
+          "velocity": -15.999753302302244,
+          "work": 4.529487638064222
+        },
+        "quarters": [
+          {
+            "changed": 16,
+            "work": -3.688638741474637
+          },
+          {
+            "changed": 16,
+            "work": 1.5657569046540365
+          },
+          {
+            "changed": 12,
+            "work": 14.82767933497502
+          },
+          {
+            "changed": 0,
+            "work": 11.666442784406982
+          }
+        ],
+        "reasons": {
+          "corrected": 44,
+          "reversible": 20
+        }
+      },
+      "midpoint": {
+        "corrected": 50,
+        "failures": [
+          "work"
+        ],
+        "offsets": {
+          "0": 50,
+          "1": 32
+        },
+        "percent": {
+          "crossing": 15.277902632273666,
+          "density": -36.023672149210086,
+          "heat": -20.09870635955856,
+          "pressure": -34.895672425650204,
+          "velocity": -15.999753302302244,
+          "work": 6.334055827191154
+        },
+        "quarters": [
+          {
+            "changed": 16,
+            "work": 2.15956644796762
+          },
+          {
+            "changed": 16,
+            "work": 4.122204121969042
+          },
+          {
+            "changed": 16,
+            "work": 22.166770828357762
+          },
+          {
+            "changed": 2,
+            "work": 3.2238720558884326
+          }
+        ],
+        "reasons": {
+          "corrected": 50,
+          "reversible": 14
+        }
+      },
+      "peak": 5.828670879282072e-16
+    },
+    "collision-128-32-minus-0": {
+      "material": {
+        "corrected": 88,
+        "failures": [
+          "work"
+        ],
+        "offsets": {
+          "0": 88,
+          "1": 34
+        },
+        "percent": {
+          "crossing": 4.239556153385715,
+          "density": -35.744677796922666,
+          "heat": -19.681032078075855,
+          "pressure": -33.59815458034456,
+          "velocity": -16.085741801907115,
+          "work": 4.730384517146047
+        },
+        "quarters": [
+          {
+            "changed": 32,
+            "work": -4.2261345808348505
+          },
+          {
+            "changed": 32,
+            "work": 1.4819171663727815
+          },
+          {
+            "changed": 24,
+            "work": 12.204811322192066
+          },
+          {
+            "changed": 0,
+            "work": 14.376726413739238
+          }
+        ],
+        "reasons": {
+          "corrected": 88,
+          "reversible": 40
+        }
+      },
+      "midpoint": {
+        "corrected": 99,
+        "failures": [
+          "work"
+        ],
+        "offsets": {
+          "0": 99,
+          "1": 65
+        },
+        "percent": {
+          "crossing": 14.852468257195174,
+          "density": -35.744677796922666,
+          "heat": -19.679681446772456,
+          "pressure": -33.6077844456801,
+          "velocity": -16.085741801907115,
+          "work": 6.621664471712241
+        },
+        "quarters": [
+          {
+            "changed": 32,
+            "work": 2.7736476399057075
+          },
+          {
+            "changed": 32,
+            "work": 4.082122237287322
+          },
+          {
+            "changed": 32,
+            "work": 18.552453361275735
+          },
+          {
+            "changed": 3,
+            "work": 3.320415861646353
+          }
+        ],
+        "reasons": {
+          "corrected": 99,
+          "reversible": 29
+        }
+      },
+      "peak": 6.661338147750939e-16
+    },
+    "collision-128-32-minus-1": {
+      "material": {
+        "corrected": 88,
+        "failures": [
+          "work"
+        ],
+        "offsets": {
+          "0": 88,
+          "1": 34
+        },
+        "percent": {
+          "crossing": 4.3698714636288605,
+          "density": -36.03088905545832,
+          "heat": -20.11031585431955,
+          "pressure": -34.89300791941954,
+          "velocity": -16.002799047850814,
+          "work": 4.5239372010524415
+        },
+        "quarters": [
+          {
+            "changed": 32,
+            "work": -3.678131672524232
+          },
+          {
+            "changed": 32,
+            "work": 1.5689321906379394
+          },
+          {
+            "changed": 24,
+            "work": 14.805037246685405
+          },
+          {
+            "changed": 0,
+            "work": 11.63336426691719
+          }
+        ],
+        "reasons": {
+          "corrected": 88,
+          "reversible": 40
+        }
+      },
+      "midpoint": {
+        "corrected": 99,
+        "failures": [
+          "work"
+        ],
+        "offsets": {
+          "0": 99,
+          "1": 65
+        },
+        "percent": {
+          "crossing": 14.903942457852203,
+          "density": -36.03088905545832,
+          "heat": -20.108831330052567,
+          "pressure": -34.903175803494435,
+          "velocity": -16.002799047850814,
+          "work": 6.223016347372146
+        },
+        "quarters": [
+          {
+            "changed": 32,
+            "work": 2.1572224322806033
+          },
+          {
+            "changed": 32,
+            "work": 4.210777402724464
+          },
+          {
+            "changed": 32,
+            "work": 22.16257890477651
+          },
+          {
+            "changed": 3,
+            "work": 2.672706096553501
+          }
+        ],
+        "reasons": {
+          "corrected": 99,
+          "reversible": 29
+        }
+      },
+      "peak": 6.522560269672795e-16
+    },
+    "collision-128-32-plus-0": {
+      "material": {
+        "corrected": 88,
+        "failures": [
+          "work"
+        ],
+        "offsets": {
+          "0": 88,
+          "1": 34
+        },
+        "percent": {
+          "crossing": 4.239556153357604,
+          "density": -35.74467779679091,
+          "heat": -19.68103207803442,
+          "pressure": -33.598154580223394,
+          "velocity": -16.085741801889476,
+          "work": 4.730384517115338
+        },
+        "quarters": [
+          {
+            "changed": 32,
+            "work": -4.226134580831853
+          },
+          {
+            "changed": 32,
+            "work": 1.481917166368385
+          },
+          {
+            "changed": 24,
+            "work": 12.204811321946973
+          },
+          {
+            "changed": 0,
+            "work": 14.376726413864137
+          }
+        ],
+        "reasons": {
+          "corrected": 88,
+          "reversible": 40
+        }
+      },
+      "midpoint": {
+        "corrected": 99,
+        "failures": [
+          "work"
+        ],
+        "offsets": {
+          "0": 99,
+          "1": 65
+        },
+        "percent": {
+          "crossing": 14.852468257143837,
+          "density": -35.74467779679091,
+          "heat": -19.679681446730957,
+          "pressure": -33.60778444555885,
+          "velocity": -16.085741801889476,
+          "work": 6.621664471680866
+        },
+        "quarters": [
+          {
+            "changed": 32,
+            "work": 2.7736476398916743
+          },
+          {
+            "changed": 32,
+            "work": 4.082122237267605
+          },
+          {
+            "changed": 32,
+            "work": 18.552453360918353
+          },
+          {
+            "changed": 3,
+            "work": 3.32041586169185
+          }
+        ],
+        "reasons": {
+          "corrected": 99,
+          "reversible": 29
+        }
+      },
+      "peak": 6.661338147750939e-16
+    },
+    "collision-128-32-plus-1": {
+      "material": {
+        "corrected": 88,
+        "failures": [
+          "work"
+        ],
+        "offsets": {
+          "0": 88,
+          "1": 34
+        },
+        "percent": {
+          "crossing": 4.36987146357779,
+          "density": -36.03088905533882,
+          "heat": -20.110315854157356,
+          "pressure": -34.89300791927903,
+          "velocity": -16.002799047836714,
+          "work": 4.523937201021999
+        },
+        "quarters": [
+          {
+            "changed": 32,
+            "work": -3.6781316725360447
+          },
+          {
+            "changed": 32,
+            "work": 1.56893219061498
+          },
+          {
+            "changed": 24,
+            "work": 14.805037246712649
+          },
+          {
+            "changed": 0,
+            "work": 11.633364266854308
+          }
+        ],
+        "reasons": {
+          "corrected": 88,
+          "reversible": 40
+        }
+      },
+      "midpoint": {
+        "corrected": 99,
+        "failures": [
+          "work"
+        ],
+        "offsets": {
+          "0": 99,
+          "1": 65
+        },
+        "percent": {
+          "crossing": 14.90394245779596,
+          "density": -36.03088905533882,
+          "heat": -20.108831329890265,
+          "pressure": -34.903175803353825,
+          "velocity": -16.002799047836714,
+          "work": 6.2230163473351086
+        },
+        "quarters": [
+          {
+            "changed": 32,
+            "work": 2.1572224322644384
+          },
+          {
+            "changed": 32,
+            "work": 4.210777402673327
+          },
+          {
+            "changed": 32,
+            "work": 22.16257890484472
+          },
+          {
+            "changed": 3,
+            "work": 2.6727060965408
+          }
+        ],
+        "reasons": {
+          "corrected": 99,
+          "reversible": 29
+        }
+      },
+      "peak": 6.106226635438361e-16
+    },
+    "collision-256-16-minus-0": {
+      "material": {
+        "corrected": 44,
+        "failures": [
+          "work"
+        ],
+        "offsets": {
+          "0": 44,
+          "1": 17
+        },
+        "percent": {
+          "crossing": 4.0180716391462035,
+          "density": -31.987943161695664,
+          "heat": -18.19105416757314,
+          "pressure": -29.808326870682055,
+          "velocity": -15.239292463759668,
+          "work": 3.8297590801477988
+        },
+        "quarters": [
+          {
+            "changed": 16,
+            "work": -3.5684013107942003
+          },
+          {
+            "changed": 16,
+            "work": 1.0874467861718529
+          },
+          {
+            "changed": 12,
+            "work": 11.129499161182355
+          },
+          {
+            "changed": 0,
+            "work": 11.287142790542015
+          }
+        ],
+        "reasons": {
+          "corrected": 44,
+          "reversible": 20
+        }
+      },
+      "midpoint": {
+        "corrected": 50,
+        "failures": [
+          "work"
+        ],
+        "offsets": {
+          "0": 50,
+          "1": 32
+        },
+        "percent": {
+          "crossing": 14.966669736576964,
+          "density": -31.987943161695664,
+          "heat": -18.18722438513827,
+          "pressure": -29.824968246735807,
+          "velocity": -15.239292463759668,
+          "work": 5.4666201168548145
+        },
+        "quarters": [
+          {
+            "changed": 16,
+            "work": 2.191316156971257
+          },
+          {
+            "changed": 16,
+            "work": 3.0732888500791145
+          },
+          {
+            "changed": 16,
+            "work": 16.92532704913745
+          },
+          {
+            "changed": 2,
+            "work": 3.1605693713544047
+          }
+        ],
+        "reasons": {
+          "corrected": 50,
+          "reversible": 14
+        }
+      },
+      "peak": 6.106226635438361e-16
+    },
+    "collision-256-16-minus-1": {
+      "material": {
+        "corrected": 44,
+        "failures": [
+          "work"
+        ],
+        "offsets": {
+          "0": 44,
+          "1": 17
+        },
+        "percent": {
+          "crossing": 4.473601764133139,
+          "density": -33.5667569277368,
+          "heat": -18.284011637035135,
+          "pressure": -31.124737796842616,
+          "velocity": -14.969345363351295,
+          "work": 3.7437670635731557
+        },
+        "quarters": [
+          {
+            "changed": 16,
+            "work": -3.0058447303179303
+          },
+          {
+            "changed": 16,
+            "work": 1.5221249392188385
+          },
+          {
+            "changed": 12,
+            "work": 11.219014240105807
+          },
+          {
+            "changed": 0,
+            "work": 8.954222442767023
+          }
+        ],
+        "reasons": {
+          "corrected": 44,
+          "reversible": 20
+        }
+      },
+      "midpoint": {
+        "corrected": 50,
+        "failures": [
+          "work"
+        ],
+        "offsets": {
+          "0": 50,
+          "1": 32
+        },
+        "percent": {
+          "crossing": 15.420567867576175,
+          "density": -33.5667569277368,
+          "heat": -18.282518777619128,
+          "pressure": -31.143542241413602,
+          "velocity": -14.969345363351295,
+          "work": 5.234810132870948
+        },
+        "quarters": [
+          {
+            "changed": 16,
+            "work": 1.8122235779323592
+          },
+          {
+            "changed": 16,
+            "work": 3.9396359096041556
+          },
+          {
+            "changed": 16,
+            "work": 16.743810467803023
+          },
+          {
+            "changed": 2,
+            "work": 2.4514357891346483
+          }
+        ],
+        "reasons": {
+          "corrected": 50,
+          "reversible": 14
+        }
+      },
+      "peak": 5.828670879282072e-16
+    },
+    "collision-256-16-plus-0": {
+      "material": {
+        "corrected": 44,
+        "failures": [
+          "work"
+        ],
+        "offsets": {
+          "0": 44,
+          "1": 17
+        },
+        "percent": {
+          "crossing": 4.018071639221876,
+          "density": -31.987943161694112,
+          "heat": -18.19105416756175,
+          "pressure": -29.808326870574795,
+          "velocity": -15.239292463698773,
+          "work": 3.8297590801437353
+        },
+        "quarters": [
+          {
+            "changed": 16,
+            "work": -3.5684013107390777
+          },
+          {
+            "changed": 16,
+            "work": 1.0874467861762716
+          },
+          {
+            "changed": 12,
+            "work": 11.129499161152268
+          },
+          {
+            "changed": 0,
+            "work": 11.287142790490702
+          }
+        ],
+        "reasons": {
+          "corrected": 44,
+          "reversible": 20
+        }
+      },
+      "midpoint": {
+        "corrected": 50,
+        "failures": [
+          "work"
+        ],
+        "offsets": {
+          "0": 50,
+          "1": 32
+        },
+        "percent": {
+          "crossing": 14.96666973653813,
+          "density": -31.987943161694112,
+          "heat": -18.18722438512721,
+          "pressure": -29.824968246628703,
+          "velocity": -15.239292463698773,
+          "work": 5.4666201167958395
+        },
+        "quarters": [
+          {
+            "changed": 16,
+            "work": 2.191316156930001
+          },
+          {
+            "changed": 16,
+            "work": 3.073288850030842
+          },
+          {
+            "changed": 16,
+            "work": 16.92532704897818
+          },
+          {
+            "changed": 2,
+            "work": 3.160569371339217
+          }
+        ],
+        "reasons": {
+          "corrected": 50,
+          "reversible": 14
+        }
+      },
+      "peak": 6.661338147750939e-16
+    },
+    "collision-256-16-plus-1": {
+      "material": {
+        "corrected": 44,
+        "failures": [
+          "work"
+        ],
+        "offsets": {
+          "0": 44,
+          "1": 17
+        },
+        "percent": {
+          "crossing": 4.4736017641773484,
+          "density": -33.56675692780119,
+          "heat": -18.284011637085285,
+          "pressure": -31.124737796829415,
+          "velocity": -14.96934536329,
+          "work": 3.743767063553949
+        },
+        "quarters": [
+          {
+            "changed": 16,
+            "work": -3.005844730267093
+          },
+          {
+            "changed": 16,
+            "work": 1.5221249392169067
+          },
+          {
+            "changed": 12,
+            "work": 11.21901423996363
+          },
+          {
+            "changed": 0,
+            "work": 8.95422244270776
+          }
+        ],
+        "reasons": {
+          "corrected": 44,
+          "reversible": 20
+        }
+      },
+      "midpoint": {
+        "corrected": 50,
+        "failures": [
+          "work"
+        ],
+        "offsets": {
+          "0": 50,
+          "1": 32
+        },
+        "percent": {
+          "crossing": 15.420567867609659,
+          "density": -33.56675692780119,
+          "heat": -18.28251877766923,
+          "pressure": -31.14354224140038,
+          "velocity": -14.96934536329,
+          "work": 5.234810132825718
+        },
+        "quarters": [
+          {
+            "changed": 16,
+            "work": 1.812223577913863
+          },
+          {
+            "changed": 16,
+            "work": 3.93963590961226
+          },
+          {
+            "changed": 16,
+            "work": 16.74381046754241
+          },
+          {
+            "changed": 2,
+            "work": 2.451435789114509
+          }
+        ],
+        "reasons": {
+          "corrected": 50,
+          "reversible": 14
+        }
+      },
+      "peak": 5.551115123125783e-16
+    },
+    "collision-256-32-minus-0": {
+      "material": {
+        "corrected": 88,
+        "failures": [
+          "work"
+        ],
+        "offsets": {
+          "0": 88,
+          "1": 34
+        },
+        "percent": {
+          "crossing": 4.015647458500471,
+          "density": -31.994365149726512,
+          "heat": -18.197253526228952,
+          "pressure": -29.822980191515214,
+          "velocity": -15.2426241995671,
+          "work": 3.819463565932768
+        },
+        "quarters": [
+          {
+            "changed": 32,
+            "work": -3.5484105274625644
+          },
+          {
+            "changed": 32,
+            "work": 1.086551688958659
+          },
+          {
+            "changed": 24,
+            "work": 11.162195634518323
+          },
+          {
+            "changed": 0,
+            "work": 11.212290260096914
+          }
+        ],
+        "reasons": {
+          "corrected": 88,
+          "reversible": 40
+        }
+      },
+      "midpoint": {
+        "corrected": 99,
+        "failures": [
+          "work"
+        ],
+        "offsets": {
+          "0": 99,
+          "1": 65
+        },
+        "percent": {
+          "crossing": 14.597962578630419,
+          "density": -31.994365149726512,
+          "heat": -18.195020238544824,
+          "pressure": -29.831131753531047,
+          "velocity": -15.2426241995671,
+          "work": 5.365578423658834
+        },
+        "quarters": [
+          {
+            "changed": 32,
+            "work": 2.180803069128401
+          },
+          {
+            "changed": 32,
+            "work": 3.1334030430524518
+          },
+          {
+            "changed": 32,
+            "work": 16.999546609338402
+          },
+          {
+            "changed": 3,
+            "work": 2.629353566110315
+          }
+        ],
+        "reasons": {
+          "corrected": 99,
+          "reversible": 29
+        }
+      },
+      "peak": 7.494005416219807e-16
+    },
+    "collision-256-32-minus-1": {
+      "material": {
+        "corrected": 88,
+        "failures": [
+          "work"
+        ],
+        "offsets": {
+          "0": 88,
+          "1": 34
+        },
+        "percent": {
+          "crossing": 4.478599472571476,
+          "density": -33.570436653272836,
+          "heat": -18.29053879271204,
+          "pressure": -31.129854470583616,
+          "velocity": -14.968853491015421,
+          "work": 3.7404332230923876
+        },
+        "quarters": [
+          {
+            "changed": 32,
+            "work": -2.9985479905257573
+          },
+          {
+            "changed": 32,
+            "work": 1.5300619479454047
+          },
+          {
+            "changed": 24,
+            "work": 11.151286527775039
+          },
+          {
+            "changed": 0,
+            "work": 8.934643309197575
+          }
+        ],
+        "reasons": {
+          "corrected": 88,
+          "reversible": 40
+        }
+      },
+      "midpoint": {
+        "corrected": 99,
+        "failures": [
+          "work"
+        ],
+        "offsets": {
+          "0": 99,
+          "1": 64
+        },
+        "percent": {
+          "crossing": 15.051758256179749,
+          "density": -33.570436653272836,
+          "heat": -18.28948788617121,
+          "pressure": -31.139085326244974,
+          "velocity": -14.968853491015421,
+          "work": 5.129119428181994
+        },
+        "quarters": [
+          {
+            "changed": 32,
+            "work": 1.8138641205302841
+          },
+          {
+            "changed": 32,
+            "work": 3.9584848973118536
+          },
+          {
+            "changed": 32,
+            "work": 16.66619129213034
+          },
+          {
+            "changed": 3,
+            "work": 2.03097662478664
+          }
+        ],
+        "reasons": {
+          "corrected": 99,
+          "reversible": 29
+        }
+      },
+      "peak": 6.661338147750939e-16
+    },
+    "collision-256-32-plus-0": {
+      "material": {
+        "corrected": 88,
+        "failures": [
+          "work"
+        ],
+        "offsets": {
+          "0": 88,
+          "1": 34
+        },
+        "percent": {
+          "crossing": 4.015647458369265,
+          "density": -31.99436514955618,
+          "heat": -18.197253526240644,
+          "pressure": -29.822980191227956,
+          "velocity": -15.242624199486421,
+          "work": 3.819463565846215
+        },
+        "quarters": [
+          {
+            "changed": 32,
+            "work": -3.5484105274486866
+          },
+          {
+            "changed": 32,
+            "work": 1.0865516888856064
+          },
+          {
+            "changed": 24,
+            "work": 11.162195633999762
+          },
+          {
+            "changed": 0,
+            "work": 11.212290260055436
+          }
+        ],
+        "reasons": {
+          "corrected": 88,
+          "reversible": 40
+        }
+      },
+      "midpoint": {
+        "corrected": 99,
+        "failures": [
+          "work"
+        ],
+        "offsets": {
+          "0": 99,
+          "1": 65
+        },
+        "percent": {
+          "crossing": 14.597962578478786,
+          "density": -31.99436514955618,
+          "heat": -18.195020238555838,
+          "pressure": -29.831131753243355,
+          "velocity": -15.242624199486421,
+          "work": 5.365578423537576
+        },
+        "quarters": [
+          {
+            "changed": 32,
+            "work": 2.180803069126447
+          },
+          {
+            "changed": 32,
+            "work": 3.133403042928351
+          },
+          {
+            "changed": 32,
+            "work": 16.999546608627103
+          },
+          {
+            "changed": 3,
+            "work": 2.6293535661195744
+          }
+        ],
+        "reasons": {
+          "corrected": 99,
+          "reversible": 29
+        }
+      },
+      "peak": 6.106226635438361e-16
+    },
+    "collision-256-32-plus-1": {
+      "material": {
+        "corrected": 88,
+        "failures": [
+          "work"
+        ],
+        "offsets": {
+          "0": 88,
+          "1": 34
+        },
+        "percent": {
+          "crossing": 4.478599472485567,
+          "density": -33.570436653651946,
+          "heat": -18.290538792796063,
+          "pressure": -31.129854470748185,
+          "velocity": -14.96885349089876,
+          "work": 3.740433223066275
+        },
+        "quarters": [
+          {
+            "changed": 32,
+            "work": -2.998547990534739
+          },
+          {
+            "changed": 32,
+            "work": 1.5300619478681332
+          },
+          {
+            "changed": 24,
+            "work": 11.151286528132598
+          },
+          {
+            "changed": 0,
+            "work": 8.934643309118663
+          }
+        ],
+        "reasons": {
+          "corrected": 88,
+          "reversible": 40
+        }
+      },
+      "midpoint": {
+        "corrected": 99,
+        "failures": [
+          "work"
+        ],
+        "offsets": {
+          "0": 99,
+          "1": 64
+        },
+        "percent": {
+          "crossing": 15.051758256252112,
+          "density": -33.570436653651946,
+          "heat": -18.28948788625465,
+          "pressure": -31.139085326409354,
+          "velocity": -14.96885349089876,
+          "work": 5.129119428180995
+        },
+        "quarters": [
+          {
+            "changed": 32,
+            "work": 1.8138641205289963
+          },
+          {
+            "changed": 32,
+            "work": 3.9584848972791464
+          },
+          {
+            "changed": 32,
+            "work": 16.666191292681344
+          },
+          {
+            "changed": 3,
+            "work": 2.0309766247765593
+          }
+        ],
+        "reasons": {
+          "corrected": 99,
+          "reversible": 29
+        }
+      },
+      "peak": 6.661338147750939e-16
+    },
+    "collision-64-16-minus-0": {
+      "material": {
+        "corrected": 45,
+        "failures": [
+          "work"
+        ],
+        "offsets": {
+          "0": 45,
+          "1": 16
+        },
+        "percent": {
+          "crossing": 4.4565781451748165,
+          "density": -40.3457501684521,
+          "heat": -21.608855283885063,
+          "pressure": -39.30582440799455,
+          "velocity": -17.030660672102616,
+          "work": 5.18225068480711
+        },
+        "quarters": [
+          {
+            "changed": 16,
+            "work": -4.6207052843589835
+          },
+          {
+            "changed": 16,
+            "work": 1.5254873507153377
+          },
+          {
+            "changed": 13,
+            "work": 16.116962103538878
+          },
+          {
+            "changed": 0,
+            "work": 15.326159554096265
+          }
+        ],
+        "reasons": {
+          "corrected": 45,
+          "reversible": 19
+        }
+      },
+      "midpoint": {
+        "corrected": 51,
+        "failures": [
+          "work"
+        ],
+        "offsets": {
+          "0": 51,
+          "1": 31
+        },
+        "percent": {
+          "crossing": 16.60697776177249,
+          "density": -40.3457501684521,
+          "heat": -21.608522531389884,
+          "pressure": -39.330761832533,
+          "velocity": -17.030660672102616,
+          "work": 7.78889653078072
+        },
+        "quarters": [
+          {
+            "changed": 16,
+            "work": 2.412208483969458
+          },
+          {
+            "changed": 16,
+            "work": 5.28162424378773
+          },
+          {
+            "changed": 16,
+            "work": 23.56418357061072
+          },
+          {
+            "changed": 3,
+            "work": 5.7700689500280955
+          }
+        ],
+        "reasons": {
+          "corrected": 51,
+          "reversible": 13
+        }
+      },
+      "peak": 4.85722573273506e-16
+    },
+    "collision-64-16-minus-1": {
+      "material": {
+        "corrected": 44,
+        "failures": [
+          "work"
+        ],
+        "offsets": {
+          "0": 44,
+          "1": 16
+        },
+        "percent": {
+          "crossing": 4.266779479227578,
+          "density": -38.56515846075686,
+          "heat": -20.784820134795634,
+          "pressure": -36.38188026159763,
+          "velocity": -16.759111639330758,
+          "work": 5.113593728765786
+        },
+        "quarters": [
+          {
+            "changed": 16,
+            "work": -4.694405734452845
+          },
+          {
+            "changed": 16,
+            "work": 1.8951795111504355
+          },
+          {
+            "changed": 12,
+            "work": 12.531473580948727
+          },
+          {
+            "changed": 0,
+            "work": 15.386146418742918
+          }
+        ],
+        "reasons": {
+          "corrected": 44,
+          "reversible": 20
+        }
+      },
+      "midpoint": {
+        "corrected": 50,
+        "failures": [
+          "work"
+        ],
+        "offsets": {
+          "0": 50,
+          "1": 32
+        },
+        "percent": {
+          "crossing": 16.186255156935747,
+          "density": -38.56515846075686,
+          "heat": -20.784809174865536,
+          "pressure": -36.40374228082523,
+          "velocity": -16.75911163933077,
+          "work": 7.814171539751458
+        },
+        "quarters": [
+          {
+            "changed": 16,
+            "work": 3.1948515889840268
+          },
+          {
+            "changed": 16,
+            "work": 5.4662979327945616
+          },
+          {
+            "changed": 16,
+            "work": 20.898333799214463
+          },
+          {
+            "changed": 2,
+            "work": 4.170760684961272
+          }
+        ],
+        "reasons": {
+          "corrected": 50,
+          "reversible": 14
+        }
+      },
+      "peak": 6.661338147750939e-16
+    },
+    "collision-64-16-plus-0": {
+      "material": {
+        "corrected": 45,
+        "failures": [
+          "work"
+        ],
+        "offsets": {
+          "0": 45,
+          "1": 16
+        },
+        "percent": {
+          "crossing": 4.456578145167511,
+          "density": -40.345750168409424,
+          "heat": -21.608855283864326,
+          "pressure": -39.30582440797706,
+          "velocity": -17.030660672097586,
+          "work": 5.182250684804712
+        },
+        "quarters": [
+          {
+            "changed": 16,
+            "work": -4.620705284354121
+          },
+          {
+            "changed": 16,
+            "work": 1.5254873507173805
+          },
+          {
+            "changed": 13,
+            "work": 16.116962103508257
+          },
+          {
+            "changed": 0,
+            "work": 15.326159554113072
+          }
+        ],
+        "reasons": {
+          "corrected": 45,
+          "reversible": 19
+        }
+      },
+      "midpoint": {
+        "corrected": 51,
+        "failures": [
+          "work"
+        ],
+        "offsets": {
+          "0": 51,
+          "1": 31
+        },
+        "percent": {
+          "crossing": 16.606977761761854,
+          "density": -40.345750168409424,
+          "heat": -21.6085225313691,
+          "pressure": -39.33076183251547,
+          "velocity": -17.030660672097586,
+          "work": 7.788896530780942
+        },
+        "quarters": [
+          {
+            "changed": 16,
+            "work": 2.4122084839717894
+          },
+          {
+            "changed": 16,
+            "work": 5.281624243790328
+          },
+          {
+            "changed": 16,
+            "work": 23.56418357058081
+          },
+          {
+            "changed": 3,
+            "work": 5.770068950037621
+          }
+        ],
+        "reasons": {
+          "corrected": 51,
+          "reversible": 13
+        }
+      },
+      "peak": 6.106226635438361e-16
+    },
+    "collision-64-16-plus-1": {
+      "material": {
+        "corrected": 44,
+        "failures": [
+          "work"
+        ],
+        "offsets": {
+          "0": 44,
+          "1": 16
+        },
+        "percent": {
+          "crossing": 4.266779479236504,
+          "density": -38.56515846075389,
+          "heat": -20.784820134781214,
+          "pressure": -36.38188026159463,
+          "velocity": -16.759111639329692,
+          "work": 5.113593728770538
+        },
+        "quarters": [
+          {
+            "changed": 16,
+            "work": -4.694405734448425
+          },
+          {
+            "changed": 16,
+            "work": 1.8951795111589398
+          },
+          {
+            "changed": 12,
+            "work": 12.531473580954655
+          },
+          {
+            "changed": 0,
+            "work": 15.386146418721713
+          }
+        ],
+        "reasons": {
+          "corrected": 44,
+          "reversible": 20
+        }
+      },
+      "midpoint": {
+        "corrected": 50,
+        "failures": [
+          "work"
+        ],
+        "offsets": {
+          "0": 50,
+          "1": 32
+        },
+        "percent": {
+          "crossing": 16.186255156927132,
+          "density": -38.56515846075389,
+          "heat": -20.78480917485117,
+          "pressure": -36.403742280822236,
+          "velocity": -16.759111639329692,
+          "work": 7.814171539748438
+        },
+        "quarters": [
+          {
+            "changed": 16,
+            "work": 3.1948515889826723
+          },
+          {
+            "changed": 16,
+            "work": 5.466297932792918
+          },
+          {
+            "changed": 16,
+            "work": 20.898333799221035
+          },
+          {
+            "changed": 2,
+            "work": 4.1707606849552326
+          }
+        ],
+        "reasons": {
+          "corrected": 50,
+          "reversible": 14
+        }
+      },
+      "peak": 6.661338147750939e-16
+    },
+    "collision-64-32-minus-0": {
+      "material": {
+        "corrected": 90,
+        "failures": [
+          "work"
+        ],
+        "offsets": {
+          "0": 90,
+          "1": 31
+        },
+        "percent": {
+          "crossing": 4.459169888170278,
+          "density": -40.34809307246361,
+          "heat": -21.622267576988076,
+          "pressure": -39.32273242999359,
+          "velocity": -17.033529398151735,
+          "work": 5.058554163287532
+        },
+        "quarters": [
+          {
+            "changed": 32,
+            "work": -4.609683937745834
+          },
+          {
+            "changed": 32,
+            "work": 1.5278471504042157
+          },
+          {
+            "changed": 26,
+            "work": 16.087405180051984
+          },
+          {
+            "changed": 0,
+            "work": 14.765881603167209
+          }
+        ],
+        "reasons": {
+          "corrected": 90,
+          "reversible": 38
+        }
+      },
+      "midpoint": {
+        "corrected": 101,
+        "failures": [
+          "work"
+        ],
+        "offsets": {
+          "0": 101,
+          "1": 63
+        },
+        "percent": {
+          "crossing": 16.209836511822484,
+          "density": -40.34809307246361,
+          "heat": -21.62294323463485,
+          "pressure": -39.33533120806487,
+          "velocity": -17.033529398151735,
+          "work": 7.6554745500731824
+        },
+        "quarters": [
+          {
+            "changed": 32,
+            "work": 2.4132844010792853
+          },
+          {
+            "changed": 32,
+            "work": 5.286589136687803
+          },
+          {
+            "changed": 32,
+            "work": 23.68856043020977
+          },
+          {
+            "changed": 5,
+            "work": 5.048295965410965
+          }
+        ],
+        "reasons": {
+          "corrected": 101,
+          "reversible": 27
+        }
+      },
+      "peak": 6.106226635438361e-16
+    },
+    "collision-64-32-minus-1": {
+      "material": {
+        "corrected": 89,
+        "failures": [
+          "work"
+        ],
+        "offsets": {
+          "0": 89,
+          "1": 32
+        },
+        "percent": {
+          "crossing": 4.675020552545406,
+          "density": -38.58905493040362,
+          "heat": -20.78852283445941,
+          "pressure": -36.41630744903658,
+          "velocity": -16.75811647161177,
+          "work": 5.272927920874615
+        },
+        "quarters": [
+          {
+            "changed": 32,
+            "work": -4.683844031484541
+          },
+          {
+            "changed": 32,
+            "work": 1.8918198562582589
+          },
+          {
+            "changed": 25,
+            "work": 13.28518218923518
+          },
+          {
+            "changed": 0,
+            "work": 15.359519477670913
+          }
+        ],
+        "reasons": {
+          "corrected": 89,
+          "reversible": 39
+        }
+      },
+      "midpoint": {
+        "corrected": 99,
+        "failures": [
+          "work"
+        ],
+        "offsets": {
+          "0": 99,
+          "1": 64
+        },
+        "percent": {
+          "crossing": 15.806439508114046,
+          "density": -38.58905493040362,
+          "heat": -20.79003627423187,
+          "pressure": -36.42808802623535,
+          "velocity": -16.75811647161177,
+          "work": 7.659581132051052
+        },
+        "quarters": [
+          {
+            "changed": 32,
+            "work": 3.194968312825619
+          },
+          {
+            "changed": 32,
+            "work": 5.463793836125608
+          },
+          {
+            "changed": 32,
+            "work": 20.893731087912947
+          },
+          {
+            "changed": 3,
+            "work": 3.4709669196269832
+          }
+        ],
+        "reasons": {
+          "corrected": 99,
+          "reversible": 29
+        }
+      },
+      "peak": 6.661338147750939e-16
+    },
+    "collision-64-32-plus-0": {
+      "material": {
+        "corrected": 90,
+        "failures": [
+          "work"
+        ],
+        "offsets": {
+          "0": 90,
+          "1": 31
+        },
+        "percent": {
+          "crossing": 4.459169888163506,
+          "density": -40.34809307237429,
+          "heat": -21.62226757699469,
+          "pressure": -39.322732429982274,
+          "velocity": -17.03352939815964,
+          "work": 5.05855416328258
+        },
+        "quarters": [
+          {
+            "changed": 32,
+            "work": -4.609683937746157
+          },
+          {
+            "changed": 32,
+            "work": 1.527847150395778
+          },
+          {
+            "changed": 26,
+            "work": 16.08740518005165
+          },
+          {
+            "changed": 0,
+            "work": 14.765881603162878
+          }
+        ],
+        "reasons": {
+          "corrected": 90,
+          "reversible": 38
+        }
+      },
+      "midpoint": {
+        "corrected": 101,
+        "failures": [
+          "work"
+        ],
+        "offsets": {
+          "0": 101,
+          "1": 63
+        },
+        "percent": {
+          "crossing": 16.209836511807897,
+          "density": -40.34809307237429,
+          "heat": -21.62294323464148,
+          "pressure": -39.33533120805356,
+          "velocity": -17.03352939815964,
+          "work": 7.655474550068142
+        },
+        "quarters": [
+          {
+            "changed": 32,
+            "work": 2.4132844010765098
+          },
+          {
+            "changed": 32,
+            "work": 5.286589136675213
+          },
+          {
+            "changed": 32,
+            "work": 23.688560430211147
+          },
+          {
+            "changed": 5,
+            "work": 5.0482959654091
+          }
+        ],
+        "reasons": {
+          "corrected": 101,
+          "reversible": 27
+        }
+      },
+      "peak": 6.661338147750939e-16
+    },
+    "collision-64-32-plus-1": {
+      "material": {
+        "corrected": 89,
+        "failures": [
+          "work"
+        ],
+        "offsets": {
+          "0": 89,
+          "1": 32
+        },
+        "percent": {
+          "crossing": 4.675020552560172,
+          "density": -38.58905493041301,
+          "heat": -20.788522834444812,
+          "pressure": -36.416307449030384,
+          "velocity": -16.75811647161536,
+          "work": 5.2729279208775015
+        },
+        "quarters": [
+          {
+            "changed": 32,
+            "work": -4.683844031481465
+          },
+          {
+            "changed": 32,
+            "work": 1.891819856263699
+          },
+          {
+            "changed": 25,
+            "work": 13.285182189248301
+          },
+          {
+            "changed": 0,
+            "work": 15.35951947763381
+          }
+        ],
+        "reasons": {
+          "corrected": 89,
+          "reversible": 39
+        }
+      },
+      "midpoint": {
+        "corrected": 99,
+        "failures": [
+          "work"
+        ],
+        "offsets": {
+          "0": 99,
+          "1": 64
+        },
+        "percent": {
+          "crossing": 15.806439508113268,
+          "density": -38.58905493041301,
+          "heat": -20.790036274217304,
+          "pressure": -36.428088026229176,
+          "velocity": -16.75811647161536,
+          "work": 7.659581132044435
+        },
+        "quarters": [
+          {
+            "changed": 32,
+            "work": 3.194968312822599
+          },
+          {
+            "changed": 32,
+            "work": 5.463793836115105
+          },
+          {
+            "changed": 32,
+            "work": 20.893731087919278
+          },
+          {
+            "changed": 3,
+            "work": 3.4709669196178794
+          }
+        ],
+        "reasons": {
+          "corrected": 99,
+          "reversible": 29
+        }
+      },
+      "peak": 6.106226635438361e-16
+    }
+  },
+  "statistics": {
+    "material": {
+      "changes": {
+        "crossing": [
+          4.015647458369265,
+          4.675020552560172
+        ],
+        "density": [
+          -40.34809307246361,
+          -31.987943161694112
+        ],
+        "heat": [
+          -21.62226757699469,
+          -18.19105416756175
+        ],
+        "pressure": [
+          -39.32273242999359,
+          -29.808326870574795
+        ],
+        "velocity": [
+          -17.03352939815964,
+          -14.96885349089876
+        ],
+        "work": [
+          3.740433223066275,
+          5.2729279208775015
+        ]
+      },
+      "corrected": [
+        44,
+        90
+      ],
+      "failure_counts": {
+        "work": 24
+      },
+      "offsets": {
+        "0": 1592,
+        "1": 598
+      },
+      "passes": 0,
+      "quarters": [
+        {
+          "corrected": [
+            16,
+            32
+          ],
+          "work": [
+            -4.694405734452845,
+            -2.9985479905257573
+          ]
+        },
+        {
+          "corrected": [
+            16,
+            32
+          ],
+          "work": [
+            1.0865516888856064,
+            1.8951795111589398
+          ]
+        },
+        {
+          "corrected": [
+            12,
+            26
+          ],
+          "work": [
+            11.129499161152268,
+            16.116962103538878
+          ]
+        },
+        {
+          "corrected": [
+            0,
+            0
+          ],
+          "work": [
+            8.934643309118663,
+            15.386146418742918
+          ]
+        }
+      ],
+      "reasons": {
+        "corrected": 1592,
+        "reversible": 712
+      }
+    },
+    "midpoint": {
+      "changes": {
+        "crossing": [
+          14.49217102067819,
+          16.60697776177249
+        ],
+        "density": [
+          -40.34809307246361,
+          -31.987943161694112
+        ],
+        "heat": [
+          -21.62294323464148,
+          -18.18722438512721
+        ],
+        "pressure": [
+          -39.33533120806487,
+          -29.824968246628703
+        ],
+        "velocity": [
+          -17.03352939815964,
+          -14.96885349089876
+        ],
+        "work": [
+          5.129119428180995,
+          7.814171539751458
+        ]
+      },
+      "corrected": [
+        49,
+        101
+      ],
+      "failure_counts": {
+        "work": 24
+      },
+      "offsets": {
+        "0": 1792,
+        "1": 1154
+      },
+      "passes": 0,
+      "quarters": [
+        {
+          "corrected": [
+            16,
+            32
+          ],
+          "work": [
+            1.812223577913863,
+            3.194968312825619
+          ]
+        },
+        {
+          "corrected": [
+            16,
+            32
+          ],
+          "work": [
+            3.073288850030842,
+            5.4662979327945616
+          ]
+        },
+        {
+          "corrected": [
+            16,
+            32
+          ],
+          "work": [
+            16.66619129213034,
+            23.688560430211147
+          ]
+        },
+        {
+          "corrected": [
+            1,
+            5
+          ],
+          "work": [
+            2.0309766247765593,
+            5.770068950037621
+          ]
+        }
+      ],
+      "reasons": {
+        "corrected": 1792,
+        "reversible": 512
+      }
+    }
+  }
+}

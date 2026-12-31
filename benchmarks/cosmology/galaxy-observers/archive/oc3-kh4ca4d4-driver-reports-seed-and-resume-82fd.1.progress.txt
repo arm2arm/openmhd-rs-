@@ -1,0 +1,8 @@
+
+running 1 test
+test driver_reports_seed_and_resumes_only_in_the_selected_mode ... COMPLETE a = 0.0100 in 1 steps, 0.01 s for each of the last 1
+COMPLETE a = 0.0100 in 2 steps, 0.02 s for each of the last 1
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.09s
+

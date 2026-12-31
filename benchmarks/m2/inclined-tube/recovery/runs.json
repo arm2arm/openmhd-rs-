@@ -1,0 +1,383 @@
+{
+  "base_source": "29169752d906298d62c265c7f19e57774e3d1b01",
+  "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+  "protocol_source": "8f22741ba9ac14d1a8e9c07d7652f9a510552f28",
+  "reader_source": "038f8a14a033d98a12dea1d412d906231b44c741",
+  "runs": {
+    "altered_exchange": {
+      "args": [
+        "timeout",
+        "600",
+        "./solver",
+        "--exact",
+        "moving3::frozen_tube::faces::altered_exchange",
+        "--nocapture"
+      ],
+      "command_sha256": "9dd878d76aef9321308e5530e8c11de34318849468b5e051adc174137225f5e0",
+      "cpu": 1,
+      "inputs": {
+        "solver": "f4251a65247225620536106e1a62e443b8c76e0431a03865254380001644a87b"
+      },
+      "memory": "3Gi",
+      "output_sha256": "2254c17a4ffa0cdcf9bb03a5f86350c94a3bb58a60efabef62fe04aaa4e24b4e",
+      "progress": "\nrunning 1 test\ntest moving3::frozen_tube::faces::altered_exchange ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 398 filtered out; finished in 0.53s\n\n",
+      "receipt": "Wed Dec 30 10:07:08 AM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\nf4251a65247225620536106e1a62e443b8c76e0431a03865254380001644a87b  solver\nWed Dec 30 10:07:09 AM UTC 2026\nstatus 0\n2254c17a4ffa0cdcf9bb03a5f86350c94a3bb58a60efabef62fe04aaa4e24b4e  progress\n",
+      "threads": 1,
+      "workflow": "om26-itrc30-f64985df-c-altered-exchange.1"
+    },
+    "changed_weights": {
+      "args": [
+        "timeout",
+        "600",
+        "./solver",
+        "--exact",
+        "moving3::stage::tube::changed_weights",
+        "--nocapture"
+      ],
+      "command_sha256": "864826a38afb6248d347fd4b58603bf0ae36a85a68b9423e0ff7dcf9bbc6019b",
+      "cpu": 1,
+      "inputs": {
+        "solver": "f4251a65247225620536106e1a62e443b8c76e0431a03865254380001644a87b"
+      },
+      "memory": "3Gi",
+      "output_sha256": "2d9baa81420515430c95e130ed54f0572181f27b654bcbb9ee604c1fd17f5f78",
+      "progress": "\nrunning 1 test\ntest moving3::stage::tube::changed_weights ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 398 filtered out; finished in 0.00s\n\n",
+      "receipt": "Wed Dec 30 10:07:16 AM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\nf4251a65247225620536106e1a62e443b8c76e0431a03865254380001644a87b  solver\nWed Dec 30 10:07:16 AM UTC 2026\nstatus 0\n2d9baa81420515430c95e130ed54f0572181f27b654bcbb9ee604c1fd17f5f78  progress\n",
+      "threads": 1,
+      "workflow": "om26-itrc30-f64985df-c-changed-weights.1"
+    },
+    "damage": {
+      "args": [
+        "timeout",
+        "600",
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_analyze.Reader.test_damage"
+      ],
+      "command_sha256": "6ada8d5bce4031eb0790f5e04ec95e75b5f3afbbf9d3d7acd8276afa4fbf3acd",
+      "cpu": 1,
+      "inputs": {
+        "analyze.py": "3cad3a9ebf1bdbfc71ac4c20638eb99666d42a3ea898330401434bcdbd461147",
+        "audit.py": "84a8db422f6fed98fb2dc7b3fff03c0177040eb4205f0de6a30a6810a8b34569",
+        "measure.py": "67654a13eaee845c103e382f7db8f247ad04b449aa35a963fe10bc6e95410c12",
+        "reduce.py": "014dbac260abe2541caa01713ae2b9f46f52d511e78d3cacc51fd12d274ebba5",
+        "test_analyze.py": "71c35a59dc6a8042fe305f44411d55ec5ce8fe9331fae3c182d07a97ced65457"
+      },
+      "memory": "3Gi",
+      "output_sha256": "60aa3299d0d7f1b1861795f71e3793a8455e0c9b25fa45c3a78e4fbc3b84f572",
+      "progress": "test_damage (test_analyze.Reader.test_damage) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+      "receipt": "Wed Dec 30 10:11:20 AM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\n3cad3a9ebf1bdbfc71ac4c20638eb99666d42a3ea898330401434bcdbd461147  analyze.py\n71c35a59dc6a8042fe305f44411d55ec5ce8fe9331fae3c182d07a97ced65457  test_analyze.py\n67654a13eaee845c103e382f7db8f247ad04b449aa35a963fe10bc6e95410c12  measure.py\n014dbac260abe2541caa01713ae2b9f46f52d511e78d3cacc51fd12d274ebba5  reduce.py\n84a8db422f6fed98fb2dc7b3fff03c0177040eb4205f0de6a30a6810a8b34569  audit.py\nWed Dec 30 10:11:20 AM UTC 2026\nstatus 0\n60aa3299d0d7f1b1861795f71e3793a8455e0c9b25fa45c3a78e4fbc3b84f572  progress\n",
+      "threads": 1,
+      "workflow": "om26-itrc30-038f8a14-reader-damage.1"
+    },
+    "derived_opening": {
+      "args": [
+        "timeout",
+        "600",
+        "./solver",
+        "--exact",
+        "moving3::frozen_tube::faces::derived_opening",
+        "--nocapture"
+      ],
+      "command_sha256": "66d65cb8dc360ae02a5b4deaaeebd46eee5d24faa1c7c3641f2848216348f8dd",
+      "cpu": 1,
+      "inputs": {
+        "solver": "f4251a65247225620536106e1a62e443b8c76e0431a03865254380001644a87b"
+      },
+      "memory": "3Gi",
+      "output_sha256": "735775179b547ce69c8ca9519e18f5aaab0876f3f0824626dc8088388904e6a2",
+      "progress": "\nrunning 1 test\ntest moving3::frozen_tube::faces::derived_opening ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 398 filtered out; finished in 0.40s\n\n",
+      "receipt": "Wed Dec 30 10:07:10 AM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\nf4251a65247225620536106e1a62e443b8c76e0431a03865254380001644a87b  solver\nWed Dec 30 10:07:11 AM UTC 2026\nstatus 0\n735775179b547ce69c8ca9519e18f5aaab0876f3f0824626dc8088388904e6a2  progress\n",
+      "threads": 1,
+      "workflow": "om26-itrc30-f64985df-c-derived-opening.1"
+    },
+    "explicit_pairs": {
+      "args": [
+        "timeout",
+        "600",
+        "./solver",
+        "--exact",
+        "moving3::stage::tube::moments::explicit_pairs",
+        "--nocapture"
+      ],
+      "command_sha256": "86cef653344e61f700796313b2a6ccd00063d56c9b8aa7d72e021f111b4adda6",
+      "cpu": 1,
+      "inputs": {
+        "solver": "f4251a65247225620536106e1a62e443b8c76e0431a03865254380001644a87b"
+      },
+      "memory": "3Gi",
+      "output_sha256": "ac1e7fbedf69f6c58695dc61e5b1e19ebc5b82b71b637ce186e94ca1b3f7517d",
+      "progress": "\nrunning 1 test\ntest moving3::stage::tube::moments::explicit_pairs ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 398 filtered out; finished in 0.00s\n\n",
+      "receipt": "Wed Dec 30 10:07:26 AM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\nf4251a65247225620536106e1a62e443b8c76e0431a03865254380001644a87b  solver\nWed Dec 30 10:07:26 AM UTC 2026\nstatus 0\nac1e7fbedf69f6c58695dc61e5b1e19ebc5b82b71b637ce186e94ca1b3f7517d  progress\n",
+      "threads": 1,
+      "workflow": "om26-itrc30-f64985df-c-explicit-pairs.1"
+    },
+    "ledger": {
+      "args": [
+        "timeout",
+        "600",
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_analyze.Reader.test_ledger"
+      ],
+      "command_sha256": "6f321a4561c17da6f62604055c0f482f9aad95d50b572f0b3662338e623517db",
+      "cpu": 1,
+      "inputs": {
+        "analyze.py": "3cad3a9ebf1bdbfc71ac4c20638eb99666d42a3ea898330401434bcdbd461147",
+        "audit.py": "84a8db422f6fed98fb2dc7b3fff03c0177040eb4205f0de6a30a6810a8b34569",
+        "measure.py": "67654a13eaee845c103e382f7db8f247ad04b449aa35a963fe10bc6e95410c12",
+        "reduce.py": "014dbac260abe2541caa01713ae2b9f46f52d511e78d3cacc51fd12d274ebba5",
+        "test_analyze.py": "71c35a59dc6a8042fe305f44411d55ec5ce8fe9331fae3c182d07a97ced65457"
+      },
+      "memory": "3Gi",
+      "output_sha256": "9f4b6ebeca6b16a55e6e1a401538bbf5e9228aa4ba0dd0d64fecb2574b9d37e9",
+      "progress": "test_ledger (test_analyze.Reader.test_ledger) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+      "receipt": "Wed Dec 30 10:11:18 AM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\n3cad3a9ebf1bdbfc71ac4c20638eb99666d42a3ea898330401434bcdbd461147  analyze.py\n71c35a59dc6a8042fe305f44411d55ec5ce8fe9331fae3c182d07a97ced65457  test_analyze.py\n67654a13eaee845c103e382f7db8f247ad04b449aa35a963fe10bc6e95410c12  measure.py\n014dbac260abe2541caa01713ae2b9f46f52d511e78d3cacc51fd12d274ebba5  reduce.py\n84a8db422f6fed98fb2dc7b3fff03c0177040eb4205f0de6a30a6810a8b34569  audit.py\nWed Dec 30 10:11:18 AM UTC 2026\nstatus 0\n9f4b6ebeca6b16a55e6e1a401538bbf5e9228aa4ba0dd0d64fecb2574b9d37e9  progress\n",
+      "threads": 1,
+      "workflow": "om26-itrc30-038f8a14-reader-ledger.1"
+    },
+    "material_identity": {
+      "args": [
+        "timeout",
+        "600",
+        "./solver",
+        "--exact",
+        "moving3::frozen_tube::faces::material_identity",
+        "--nocapture"
+      ],
+      "command_sha256": "be02c22670c6ca67bf2eca1752de5077e2d0d19d89c1529de1ca261ba83a66fb",
+      "cpu": 1,
+      "inputs": {
+        "solver": "f4251a65247225620536106e1a62e443b8c76e0431a03865254380001644a87b"
+      },
+      "memory": "3Gi",
+      "output_sha256": "f2b27a53cabc2ab026e16ba57e1a7d88c907f724d56ec6b52a7306065e845a60",
+      "progress": "\nrunning 1 test\ntest moving3::frozen_tube::faces::material_identity ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 398 filtered out; finished in 0.66s\n\n",
+      "receipt": "Wed Dec 30 10:07:13 AM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\nf4251a65247225620536106e1a62e443b8c76e0431a03865254380001644a87b  solver\nWed Dec 30 10:07:14 AM UTC 2026\nstatus 0\nf2b27a53cabc2ab026e16ba57e1a7d88c907f724d56ec6b52a7306065e845a60  progress\n",
+      "threads": 1,
+      "workflow": "om26-itrc30-f64985df-c-material-identity.1"
+    },
+    "scoring": {
+      "args": [
+        "timeout",
+        "600",
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_analyze.Reader.test_scoring"
+      ],
+      "command_sha256": "206dfc2e0110649ed85feb0405f3e68a52dff72b26283787dc15a4e9bf9fe643",
+      "cpu": 1,
+      "inputs": {
+        "analyze.py": "3cad3a9ebf1bdbfc71ac4c20638eb99666d42a3ea898330401434bcdbd461147",
+        "audit.py": "84a8db422f6fed98fb2dc7b3fff03c0177040eb4205f0de6a30a6810a8b34569",
+        "measure.py": "67654a13eaee845c103e382f7db8f247ad04b449aa35a963fe10bc6e95410c12",
+        "reduce.py": "014dbac260abe2541caa01713ae2b9f46f52d511e78d3cacc51fd12d274ebba5",
+        "test_analyze.py": "71c35a59dc6a8042fe305f44411d55ec5ce8fe9331fae3c182d07a97ced65457"
+      },
+      "memory": "3Gi",
+      "output_sha256": "b5066d9ebbdb604de4b8612a7d2b246857fb41d97e709029d824aa4a244b6d9a",
+      "progress": "test_scoring (test_analyze.Reader.test_scoring) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+      "receipt": "Wed Dec 30 10:11:22 AM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\n3cad3a9ebf1bdbfc71ac4c20638eb99666d42a3ea898330401434bcdbd461147  analyze.py\n71c35a59dc6a8042fe305f44411d55ec5ce8fe9331fae3c182d07a97ced65457  test_analyze.py\n67654a13eaee845c103e382f7db8f247ad04b449aa35a963fe10bc6e95410c12  measure.py\n014dbac260abe2541caa01713ae2b9f46f52d511e78d3cacc51fd12d274ebba5  reduce.py\n84a8db422f6fed98fb2dc7b3fff03c0177040eb4205f0de6a30a6810a8b34569  audit.py\nWed Dec 30 10:11:22 AM UTC 2026\nstatus 0\nb5066d9ebbdb604de4b8612a7d2b246857fb41d97e709029d824aa4a244b6d9a  progress\n",
+      "threads": 1,
+      "workflow": "om26-itrc30-038f8a14-reader-scoring.1"
+    },
+    "short-16": {
+      "args": [
+        "timeout",
+        "600",
+        "bash",
+        "-ec",
+        "mkdir -p face-replay weights frozen magnetic-traces/axis recovery; mv measure.py face-replay; mv old.json magnetic-traces/short-16.json; mv axis.json magnetic-traces/axis/report.json; mv weights.json weights/report.json; mv audit.py weights; mv reduce.py frozen; mv analyze.py recovery; mkdir short-16-jump; mv jump-pairs.bin.xz short-16-jump/pairs.bin.xz; mv jump-stages.txt.xz short-16-jump/stages.txt.xz; mv jump-flux.txt.xz short-16-jump/flux.txt.xz; mv jump-recovery.txt.xz short-16-jump/recovery.txt.xz; mkdir short-16-transverse; mv transverse-pairs.bin.xz short-16-transverse/pairs.bin.xz; mv transverse-stages.txt.xz short-16-transverse/stages.txt.xz; mv transverse-flux.txt.xz short-16-transverse/flux.txt.xz; mv transverse-recovery.txt.xz short-16-transverse/recovery.txt.xz; mkdir short-16-projected; mv projected-pairs.bin.xz short-16-projected/pairs.bin.xz; mv projected-stages.txt.xz short-16-projected/stages.txt.xz; mv projected-flux.txt.xz short-16-projected/flux.txt.xz; mv projected-recovery.txt.xz short-16-projected/recovery.txt.xz; mkdir short-16-local; mv local-pairs.bin.xz short-16-local/pairs.bin.xz; mv local-stages.txt.xz short-16-local/stages.txt.xz; mv local-flux.txt.xz short-16-local/flux.txt.xz; mv local-recovery.txt.xz short-16-local/recovery.txt.xz; mkdir short-16-global; mv global-pairs.bin.xz short-16-global/pairs.bin.xz; mv global-stages.txt.xz short-16-global/stages.txt.xz; mv global-flux.txt.xz short-16-global/flux.txt.xz; mv global-recovery.txt.xz short-16-global/recovery.txt.xz; python3 -B recovery/analyze.py ."
+      ],
+      "command_sha256": "4dafa6d47badc29a7b772b5f4c0756a2b96fd66f520bcc3f8e876dcd0c4105be",
+      "cpu": 1,
+      "inputs": {
+        "analyze.py": "3cad3a9ebf1bdbfc71ac4c20638eb99666d42a3ea898330401434bcdbd461147",
+        "audit.py": "84a8db422f6fed98fb2dc7b3fff03c0177040eb4205f0de6a30a6810a8b34569",
+        "axis.json": "26607a96024d7feacf215862d08aec18acaf4abde6d71273488fb4f0b30b4512",
+        "global-flux.txt.xz": "fdd92e326ee072af17997912e612962b51bb081070c67521b5e2d666159c427b",
+        "global-pairs.bin.xz": "8aa1cf881cf17f3033d0f0049961f3f4b0a1060085b6c2f129716f402edc3850",
+        "global-recovery.txt.xz": "eed8c5398aba5f6e52e4730ce50ccd5f9c68ffc3cea80e6c37f4579a65c99514",
+        "global-stages.txt.xz": "1aafa1fe93ad0422ea52a631a59b1cba0c93708e110f85aab780717f9c793ccf",
+        "jump-flux.txt.xz": "ca07469c6c43658f8b05990da434409a31ae36f6288e51f09cbcf38a65515347",
+        "jump-pairs.bin.xz": "6b30bd1d0fe2a8ea16c830b5eeae595b20a3305336e33e3106dcaf8c48d68b79",
+        "jump-recovery.txt.xz": "f25280442b0ed70c23b46b5cb1675a80fb9e411bf975208d095dbdf2df336516",
+        "jump-stages.txt.xz": "be06a8d12716186ef684750dc752b7547816b8cdde26f06d05f0ff3ff69afeb7",
+        "local-flux.txt.xz": "d2f6963e725c0b195190115cf35c3ec6aeebb39bbe3cc792d9bcbc8c4bf84584",
+        "local-pairs.bin.xz": "099ed3764ce5f16614844692e67c1c916b6fed7249bdccab12d1c66e39703407",
+        "local-recovery.txt.xz": "459c96401434c5f2abc636c0bdc07522b660e51f6803efbbce916053d4545e8c",
+        "local-stages.txt.xz": "38a722ac42ee59b6e77d4e9d932b0cd0b01b75326e0051cde90beea788eef413",
+        "measure.py": "67654a13eaee845c103e382f7db8f247ad04b449aa35a963fe10bc6e95410c12",
+        "old.json": "a65996d24a9bd26cc80fd04a442724e6edd8884439b6e6bbc1a2819506087339",
+        "projected-flux.txt.xz": "c970a4eb7bbb188f171401b9ef1dee5bb371ac680bcccfec5ce3066b2b698d96",
+        "projected-pairs.bin.xz": "f638af5e31174c6e1114ba9fcc16840547e537a42ea97bca82cda7ae57cf7404",
+        "projected-recovery.txt.xz": "9d72eebe704b125c3a2f9e7a48b919dc82ca40996f012084b2a84c55d0fb78ca",
+        "projected-stages.txt.xz": "6096ee7ef315ea969fd49ba076cf03d677f6634a1b8cb340df448ccd038c7571",
+        "reduce.py": "014dbac260abe2541caa01713ae2b9f46f52d511e78d3cacc51fd12d274ebba5",
+        "transverse-flux.txt.xz": "659b4b0d8c432349e8b3d3ae9e3232aa872bb4d7cb7f04c2529fdee9b51618d9",
+        "transverse-pairs.bin.xz": "06bf533050d274309f5530288e1eeb168fc7fd3af41d4ddfeee5eed6364b52dc",
+        "transverse-recovery.txt.xz": "9cb8a904e24420c4fd6761e169f7342afac773d2ce0a987986105ace6a5492bd",
+        "transverse-stages.txt.xz": "7d273a56789b86edfcde68490cd0afa5cefcb27826529f9b1d55f5a72853102a",
+        "weights.json": "b0e81a156f445db0ada7bf82cd8fdb973b723720b552e17070b06d8dbebe8568"
+      },
+      "memory": "3Gi",
+      "output_sha256": "f6161655b48d64cc60b0b5be12e4125841e80568367154f3eef5a421bdf007c5",
+      "receipt": "Wed Dec 30 10:15:07 AM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\n3cad3a9ebf1bdbfc71ac4c20638eb99666d42a3ea898330401434bcdbd461147  analyze.py\n67654a13eaee845c103e382f7db8f247ad04b449aa35a963fe10bc6e95410c12  measure.py\n014dbac260abe2541caa01713ae2b9f46f52d511e78d3cacc51fd12d274ebba5  reduce.py\n84a8db422f6fed98fb2dc7b3fff03c0177040eb4205f0de6a30a6810a8b34569  audit.py\na65996d24a9bd26cc80fd04a442724e6edd8884439b6e6bbc1a2819506087339  old.json\n26607a96024d7feacf215862d08aec18acaf4abde6d71273488fb4f0b30b4512  axis.json\nb0e81a156f445db0ada7bf82cd8fdb973b723720b552e17070b06d8dbebe8568  weights.json\n6b30bd1d0fe2a8ea16c830b5eeae595b20a3305336e33e3106dcaf8c48d68b79  jump-pairs.bin.xz\nbe06a8d12716186ef684750dc752b7547816b8cdde26f06d05f0ff3ff69afeb7  jump-stages.txt.xz\nca07469c6c43658f8b05990da434409a31ae36f6288e51f09cbcf38a65515347  jump-flux.txt.xz\nf25280442b0ed70c23b46b5cb1675a80fb9e411bf975208d095dbdf2df336516  jump-recovery.txt.xz\n06bf533050d274309f5530288e1eeb168fc7fd3af41d4ddfeee5eed6364b52dc  transverse-pairs.bin.xz\n7d273a56789b86edfcde68490cd0afa5cefcb27826529f9b1d55f5a72853102a  transverse-stages.txt.xz\n659b4b0d8c432349e8b3d3ae9e3232aa872bb4d7cb7f04c2529fdee9b51618d9  transverse-flux.txt.xz\n9cb8a904e24420c4fd6761e169f7342afac773d2ce0a987986105ace6a5492bd  transverse-recovery.txt.xz\nf638af5e31174c6e1114ba9fcc16840547e537a42ea97bca82cda7ae57cf7404  projected-pairs.bin.xz\n6096ee7ef315ea969fd49ba076cf03d677f6634a1b8cb340df448ccd038c7571  projected-stages.txt.xz\nc970a4eb7bbb188f171401b9ef1dee5bb371ac680bcccfec5ce3066b2b698d96  projected-flux.txt.xz\n9d72eebe704b125c3a2f9e7a48b919dc82ca40996f012084b2a84c55d0fb78ca  projected-recovery.txt.xz\n099ed3764ce5f16614844692e67c1c916b6fed7249bdccab12d1c66e39703407  local-pairs.bin.xz\n38a722ac42ee59b6e77d4e9d932b0cd0b01b75326e0051cde90beea788eef413  local-stages.txt.xz\nd2f6963e725c0b195190115cf35c3ec6aeebb39bbe3cc792d9bcbc8c4bf84584  local-flux.txt.xz\n459c96401434c5f2abc636c0bdc07522b660e51f6803efbbce916053d4545e8c  local-recovery.txt.xz\n8aa1cf881cf17f3033d0f0049961f3f4b0a1060085b6c2f129716f402edc3850  global-pairs.bin.xz\n1aafa1fe93ad0422ea52a631a59b1cba0c93708e110f85aab780717f9c793ccf  global-stages.txt.xz\nfdd92e326ee072af17997912e612962b51bb081070c67521b5e2d666159c427b  global-flux.txt.xz\need8c5398aba5f6e52e4730ce50ccd5f9c68ffc3cea80e6c37f4579a65c99514  global-recovery.txt.xz\nWed Dec 30 10:15:08 AM UTC 2026\nstatus 0\nf6161655b48d64cc60b0b5be12e4125841e80568367154f3eef5a421bdf007c5  progress\n",
+      "threads": 1,
+      "workflow": "om26-itrc30-038f8a14-r16-short-16.1"
+    },
+    "short-16-global": {
+      "args": [
+        "timeout",
+        "3600",
+        "bash",
+        "-ec",
+        "export FACE_INPUTS=global; ./solver --ignored --exact moving3::frozen_tube::faces::frozen_targets --nocapture; xz -T1 -1 pairs.bin stages.txt flux.txt recovery.txt; sha256sum pairs.bin.xz stages.txt.xz flux.txt.xz recovery.txt.xz"
+      ],
+      "command_sha256": "be8b59d652575ba73172bea0fee97cb4668c683ed6ad8fcec0216e5fe9c3a5a7",
+      "cpu": 4,
+      "inputs": {
+        "solver": "f4251a65247225620536106e1a62e443b8c76e0431a03865254380001644a87b"
+      },
+      "memory": "6Gi",
+      "output_sha256": "4ca34ff4bf611bbf070582bf660fff15ab3cba5c2fcc9cdcd83cf41ecc210790",
+      "progress": "\nrunning 1 test\ntest moving3::frozen_tube::faces::frozen_targets ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 398 filtered out; finished in 80.43s\n\n8aa1cf881cf17f3033d0f0049961f3f4b0a1060085b6c2f129716f402edc3850  pairs.bin.xz\n1aafa1fe93ad0422ea52a631a59b1cba0c93708e110f85aab780717f9c793ccf  stages.txt.xz\nfdd92e326ee072af17997912e612962b51bb081070c67521b5e2d666159c427b  flux.txt.xz\need8c5398aba5f6e52e4730ce50ccd5f9c68ffc3cea80e6c37f4579a65c99514  recovery.txt.xz\n",
+      "receipt": "Wed Dec 30 10:12:34 AM UTC 2026\nx86_64\n1\nmax 100000\n6442450944\nf4251a65247225620536106e1a62e443b8c76e0431a03865254380001644a87b  solver\nWed Dec 30 10:13:55 AM UTC 2026\nstatus 0\n4ca34ff4bf611bbf070582bf660fff15ab3cba5c2fcc9cdcd83cf41ecc210790  progress\n",
+      "threads": 4,
+      "workflow": "om26-itrc30-f64985df-s16-short-16-global.1"
+    },
+    "short-16-jump": {
+      "args": [
+        "timeout",
+        "3600",
+        "bash",
+        "-ec",
+        "export FACE_INPUTS=jump; ./solver --ignored --exact moving3::frozen_tube::faces::frozen_targets --nocapture; xz -T1 -1 pairs.bin stages.txt flux.txt recovery.txt; sha256sum pairs.bin.xz stages.txt.xz flux.txt.xz recovery.txt.xz"
+      ],
+      "command_sha256": "f84cf677a3136c286c46363a458eba16d01571293ac406aba958d0f473e613ef",
+      "cpu": 4,
+      "inputs": {
+        "solver": "f4251a65247225620536106e1a62e443b8c76e0431a03865254380001644a87b"
+      },
+      "memory": "6Gi",
+      "output_sha256": "1ce07bbd860c498de75dca5217524f060fcd26d5b07c14804d205e21baf17a49",
+      "progress": "\nrunning 1 test\ntest moving3::frozen_tube::faces::frozen_targets ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 398 filtered out; finished in 81.25s\n\n6b30bd1d0fe2a8ea16c830b5eeae595b20a3305336e33e3106dcaf8c48d68b79  pairs.bin.xz\nbe06a8d12716186ef684750dc752b7547816b8cdde26f06d05f0ff3ff69afeb7  stages.txt.xz\nca07469c6c43658f8b05990da434409a31ae36f6288e51f09cbcf38a65515347  flux.txt.xz\nf25280442b0ed70c23b46b5cb1675a80fb9e411bf975208d095dbdf2df336516  recovery.txt.xz\n",
+      "receipt": "Wed Dec 30 10:12:37 AM UTC 2026\nx86_64\n1\nmax 100000\n6442450944\nf4251a65247225620536106e1a62e443b8c76e0431a03865254380001644a87b  solver\nWed Dec 30 10:13:59 AM UTC 2026\nstatus 0\n1ce07bbd860c498de75dca5217524f060fcd26d5b07c14804d205e21baf17a49  progress\n",
+      "threads": 4,
+      "workflow": "om26-itrc30-f64985df-s16-short-16-jump.1"
+    },
+    "short-16-local": {
+      "args": [
+        "timeout",
+        "3600",
+        "bash",
+        "-ec",
+        "export FACE_INPUTS=local; ./solver --ignored --exact moving3::frozen_tube::faces::frozen_targets --nocapture; xz -T1 -1 pairs.bin stages.txt flux.txt recovery.txt; sha256sum pairs.bin.xz stages.txt.xz flux.txt.xz recovery.txt.xz"
+      ],
+      "command_sha256": "eeefebd58d3c10ead56f03a3d72337f7b2db29d60c8c5685072429aecb3770ed",
+      "cpu": 4,
+      "inputs": {
+        "solver": "f4251a65247225620536106e1a62e443b8c76e0431a03865254380001644a87b"
+      },
+      "memory": "6Gi",
+      "output_sha256": "4d661ae3f78b1b04cadf6da7adc5591047ef14bd465a3eb999040bcc8995c59d",
+      "progress": "\nrunning 1 test\ntest moving3::frozen_tube::faces::frozen_targets ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 398 filtered out; finished in 79.15s\n\n099ed3764ce5f16614844692e67c1c916b6fed7249bdccab12d1c66e39703407  pairs.bin.xz\n38a722ac42ee59b6e77d4e9d932b0cd0b01b75326e0051cde90beea788eef413  stages.txt.xz\nd2f6963e725c0b195190115cf35c3ec6aeebb39bbe3cc792d9bcbc8c4bf84584  flux.txt.xz\n459c96401434c5f2abc636c0bdc07522b660e51f6803efbbce916053d4545e8c  recovery.txt.xz\n",
+      "receipt": "Wed Dec 30 10:12:51 AM UTC 2026\nx86_64\n1\nmax 100000\n6442450944\nf4251a65247225620536106e1a62e443b8c76e0431a03865254380001644a87b  solver\nWed Dec 30 10:14:11 AM UTC 2026\nstatus 0\n4d661ae3f78b1b04cadf6da7adc5591047ef14bd465a3eb999040bcc8995c59d  progress\n",
+      "threads": 4,
+      "workflow": "om26-itrc30-f64985df-s16-short-16-local.1"
+    },
+    "short-16-projected": {
+      "args": [
+        "timeout",
+        "3600",
+        "bash",
+        "-ec",
+        "export FACE_INPUTS=projected; ./solver --ignored --exact moving3::frozen_tube::faces::frozen_targets --nocapture; xz -T1 -1 pairs.bin stages.txt flux.txt recovery.txt; sha256sum pairs.bin.xz stages.txt.xz flux.txt.xz recovery.txt.xz"
+      ],
+      "command_sha256": "6263073e4a45df680e90faa3a7b449819c1f0e420e1b240d1ecae6e23a9e2644",
+      "cpu": 4,
+      "inputs": {
+        "solver": "f4251a65247225620536106e1a62e443b8c76e0431a03865254380001644a87b"
+      },
+      "memory": "6Gi",
+      "output_sha256": "06f1f332edf3ba33fb06cf64e0b177da4a7672c483047970d8fa4ca8698c9198",
+      "progress": "\nrunning 1 test\ntest moving3::frozen_tube::faces::frozen_targets ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 398 filtered out; finished in 81.06s\n\nf638af5e31174c6e1114ba9fcc16840547e537a42ea97bca82cda7ae57cf7404  pairs.bin.xz\n6096ee7ef315ea969fd49ba076cf03d677f6634a1b8cb340df448ccd038c7571  stages.txt.xz\nc970a4eb7bbb188f171401b9ef1dee5bb371ac680bcccfec5ce3066b2b698d96  flux.txt.xz\n9d72eebe704b125c3a2f9e7a48b919dc82ca40996f012084b2a84c55d0fb78ca  recovery.txt.xz\n",
+      "receipt": "Wed Dec 30 10:12:39 AM UTC 2026\nx86_64\n1\nmax 100000\n6442450944\nf4251a65247225620536106e1a62e443b8c76e0431a03865254380001644a87b  solver\nWed Dec 30 10:14:01 AM UTC 2026\nstatus 0\n06f1f332edf3ba33fb06cf64e0b177da4a7672c483047970d8fa4ca8698c9198  progress\n",
+      "threads": 4,
+      "workflow": "om26-itrc30-f64985df-s16-short-16-projected.1"
+    },
+    "short-16-transverse": {
+      "args": [
+        "timeout",
+        "3600",
+        "bash",
+        "-ec",
+        "export FACE_INPUTS=transverse; ./solver --ignored --exact moving3::frozen_tube::faces::frozen_targets --nocapture; xz -T1 -1 pairs.bin stages.txt flux.txt recovery.txt; sha256sum pairs.bin.xz stages.txt.xz flux.txt.xz recovery.txt.xz"
+      ],
+      "command_sha256": "9d67b990a5f5af1f6de88a05225e95c37fca662cea31a754635eff66881a5c89",
+      "cpu": 4,
+      "inputs": {
+        "solver": "f4251a65247225620536106e1a62e443b8c76e0431a03865254380001644a87b"
+      },
+      "memory": "6Gi",
+      "output_sha256": "5e9c2f16dfbd6cc9d524f082457e9328583007664e79839a7da6385eb30210ff",
+      "progress": "\nrunning 1 test\ntest moving3::frozen_tube::faces::frozen_targets ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 398 filtered out; finished in 80.25s\n\n06bf533050d274309f5530288e1eeb168fc7fd3af41d4ddfeee5eed6364b52dc  pairs.bin.xz\n7d273a56789b86edfcde68490cd0afa5cefcb27826529f9b1d55f5a72853102a  stages.txt.xz\n659b4b0d8c432349e8b3d3ae9e3232aa872bb4d7cb7f04c2529fdee9b51618d9  flux.txt.xz\n9cb8a904e24420c4fd6761e169f7342afac773d2ce0a987986105ace6a5492bd  recovery.txt.xz\n",
+      "receipt": "Wed Dec 30 10:12:41 AM UTC 2026\nx86_64\n1\nmax 100000\n6442450944\nf4251a65247225620536106e1a62e443b8c76e0431a03865254380001644a87b  solver\nWed Dec 30 10:14:02 AM UTC 2026\nstatus 0\n5e9c2f16dfbd6cc9d524f082457e9328583007664e79839a7da6385eb30210ff  progress\n",
+      "threads": 4,
+      "workflow": "om26-itrc30-f64985df-s16-short-16-transverse.1"
+    },
+    "singular_plane": {
+      "args": [
+        "timeout",
+        "600",
+        "./solver",
+        "--exact",
+        "moving3::stage::tube::moments::singular_plane",
+        "--nocapture"
+      ],
+      "command_sha256": "9943fb8608314858ea696beabd4f3cb3d1ef7d12b691ee867c827ec0a1e1bae2",
+      "cpu": 1,
+      "inputs": {
+        "solver": "f4251a65247225620536106e1a62e443b8c76e0431a03865254380001644a87b"
+      },
+      "memory": "3Gi",
+      "output_sha256": "3b9e4ae86da2e9e4e84205d0cf99e9b02a3388873bf83edce1ceb8008e440978",
+      "progress": "\nrunning 1 test\ntest moving3::stage::tube::moments::singular_plane ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 398 filtered out; finished in 0.00s\n\n",
+      "receipt": "Wed Dec 30 10:07:12 AM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\nf4251a65247225620536106e1a62e443b8c76e0431a03865254380001644a87b  solver\nWed Dec 30 10:07:12 AM UTC 2026\nstatus 0\n3b9e4ae86da2e9e4e84205d0cf99e9b02a3388873bf83edce1ceb8008e440978  progress\n",
+      "threads": 1,
+      "workflow": "om26-itrc30-f64985df-c-singular-plane.1"
+    },
+    "spectral_modes": {
+      "args": [
+        "timeout",
+        "600",
+        "./solver",
+        "--exact",
+        "moving3::frozen_tube::faces::recovery::spectral_modes",
+        "--nocapture"
+      ],
+      "command_sha256": "467f7cda912c281f41f7c6490b7cf2dd6372dfeb80b3926ed3ea5505222519f9",
+      "cpu": 1,
+      "inputs": {
+        "solver": "f4251a65247225620536106e1a62e443b8c76e0431a03865254380001644a87b"
+      },
+      "memory": "3Gi",
+      "output_sha256": "fdef26e825f3207b514c76d8d533cb80c8e7d0dd64053e66ef733914a60f57af",
+      "progress": "\nrunning 1 test\ntest moving3::frozen_tube::faces::recovery::spectral_modes ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 398 filtered out; finished in 0.26s\n\n",
+      "receipt": "Wed Dec 30 10:07:24 AM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\nf4251a65247225620536106e1a62e443b8c76e0431a03865254380001644a87b  solver\nWed Dec 30 10:07:25 AM UTC 2026\nstatus 0\nfdef26e825f3207b514c76d8d533cb80c8e7d0dd64053e66ef733914a60f57af  progress\n",
+      "threads": 1,
+      "workflow": "om26-itrc30-f64985df-c-spectral-modes.1"
+    }
+  },
+  "solver_sha256": "f4251a65247225620536106e1a62e443b8c76e0431a03865254380001644a87b",
+  "solver_source": "f64985df829694c1ad24cd9d881be03bf57e71f2"
+}

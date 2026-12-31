@@ -1,0 +1,129 @@
+{
+  "revision": "9f40d100a3d84f3de847282919e50b20650e7418",
+  "runs": {
+    "budget": {
+      "args": [
+        "python3",
+        "-B",
+        "test_slab.py",
+        "Slab.test_budget",
+        "-v"
+      ],
+      "command_sha256": "a5f13ba0de86f91a23e236b24b355b651201f7223a64d1ccbb5b79d4118b464a",
+      "cpu": 1,
+      "end": "Wed Dec 30 01:12:42 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "opening.py": "194b47f84170b0a067fd1b69e9459bf12c3cc4a2db7d132d58e39799f1f5f031",
+        "slab.py": "eff30cb05bbada704e10337b0835dd55fb33dceca872b44eaa36ab8699ced7a5",
+        "test_slab.py": "61efffa019231c59f6f797c684ca4b99912e3f1c15bbbb13d837be813201ebcf"
+      },
+      "memory": "1Gi",
+      "name": "om26-c2slab309f40d100-budget.1",
+      "output_sha256": "1abaae11ea962d445971c98cce9feec01418f459264b3eb95a9052a4983a02cb",
+      "progress": "test_budget (__main__.Slab.test_budget) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK\n",
+      "receipt": "Wed Dec 30 01:12:42 PM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\n194b47f84170b0a067fd1b69e9459bf12c3cc4a2db7d132d58e39799f1f5f031  opening.py\neff30cb05bbada704e10337b0835dd55fb33dceca872b44eaa36ab8699ced7a5  slab.py\n61efffa019231c59f6f797c684ca4b99912e3f1c15bbbb13d837be813201ebcf  test_slab.py\nWed Dec 30 01:12:42 PM UTC 2026\nstatus 0\n1abaae11ea962d445971c98cce9feec01418f459264b3eb95a9052a4983a02cb  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "start": "Wed Dec 30 01:12:42 PM UTC 2026",
+      "threads": 1
+    },
+    "periodic": {
+      "args": [
+        "python3",
+        "-B",
+        "test_slab.py",
+        "Slab.test_periodic",
+        "-v"
+      ],
+      "command_sha256": "69662eb2626dd1416a015e1e6c74d2887b07edf7cdf135f662344736db72b1e1",
+      "cpu": 1,
+      "end": "Wed Dec 30 01:12:40 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "opening.py": "194b47f84170b0a067fd1b69e9459bf12c3cc4a2db7d132d58e39799f1f5f031",
+        "slab.py": "eff30cb05bbada704e10337b0835dd55fb33dceca872b44eaa36ab8699ced7a5",
+        "test_slab.py": "61efffa019231c59f6f797c684ca4b99912e3f1c15bbbb13d837be813201ebcf"
+      },
+      "memory": "1Gi",
+      "name": "om26-c2slab309f40d100-periodic.1",
+      "output_sha256": "5506e3c0d1966e4ab7473cb0326955421672e314a1d2097ac471efd8e475faa0",
+      "progress": "test_periodic (__main__.Slab.test_periodic) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+      "receipt": "Wed Dec 30 01:12:40 PM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\n194b47f84170b0a067fd1b69e9459bf12c3cc4a2db7d132d58e39799f1f5f031  opening.py\neff30cb05bbada704e10337b0835dd55fb33dceca872b44eaa36ab8699ced7a5  slab.py\n61efffa019231c59f6f797c684ca4b99912e3f1c15bbbb13d837be813201ebcf  test_slab.py\nWed Dec 30 01:12:40 PM UTC 2026\nstatus 0\n5506e3c0d1966e4ab7473cb0326955421672e314a1d2097ac471efd8e475faa0  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "start": "Wed Dec 30 01:12:40 PM UTC 2026",
+      "threads": 1
+    },
+    "primitive": {
+      "args": [
+        "python3",
+        "-B",
+        "test_slab.py",
+        "Slab.test_primitive",
+        "-v"
+      ],
+      "command_sha256": "ed25d45fc0b34e2c8b2bc526f398ea6973c7bd0132dc7ae643d8ef6805d86ee8",
+      "cpu": 1,
+      "end": "Wed Dec 30 01:12:36 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "opening.py": "194b47f84170b0a067fd1b69e9459bf12c3cc4a2db7d132d58e39799f1f5f031",
+        "slab.py": "eff30cb05bbada704e10337b0835dd55fb33dceca872b44eaa36ab8699ced7a5",
+        "test_slab.py": "61efffa019231c59f6f797c684ca4b99912e3f1c15bbbb13d837be813201ebcf"
+      },
+      "memory": "1Gi",
+      "name": "om26-c2slab309f40d100-primitive.1",
+      "output_sha256": "f059d8f6a17efd5b801fdfe5ad33a96a230426c68692c5bba438b4637e0b691e",
+      "progress": "test_primitive (__main__.Slab.test_primitive) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+      "receipt": "Wed Dec 30 01:12:36 PM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\n194b47f84170b0a067fd1b69e9459bf12c3cc4a2db7d132d58e39799f1f5f031  opening.py\neff30cb05bbada704e10337b0835dd55fb33dceca872b44eaa36ab8699ced7a5  slab.py\n61efffa019231c59f6f797c684ca4b99912e3f1c15bbbb13d837be813201ebcf  test_slab.py\nWed Dec 30 01:12:36 PM UTC 2026\nstatus 0\nf059d8f6a17efd5b801fdfe5ad33a96a230426c68692c5bba438b4637e0b691e  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "start": "Wed Dec 30 01:12:36 PM UTC 2026",
+      "threads": 1
+    },
+    "radial": {
+      "args": [
+        "python3",
+        "-B",
+        "test_slab.py",
+        "Slab.test_radial",
+        "-v"
+      ],
+      "command_sha256": "91fd5e0b115e02c9b7280a45f9bd7bf9b1489d4468e6b61c39b5db91607a8a40",
+      "cpu": 1,
+      "end": "Wed Dec 30 01:12:38 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "opening.py": "194b47f84170b0a067fd1b69e9459bf12c3cc4a2db7d132d58e39799f1f5f031",
+        "slab.py": "eff30cb05bbada704e10337b0835dd55fb33dceca872b44eaa36ab8699ced7a5",
+        "test_slab.py": "61efffa019231c59f6f797c684ca4b99912e3f1c15bbbb13d837be813201ebcf"
+      },
+      "memory": "1Gi",
+      "name": "om26-c2slab309f40d100-radial.1",
+      "output_sha256": "199b6a441e60e4129e7f61d6ebbb7d883bd0e9da55eeb742cb9b2041771a0040",
+      "progress": "test_radial (__main__.Slab.test_radial) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.011s\n\nOK\n",
+      "receipt": "Wed Dec 30 01:12:38 PM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\n194b47f84170b0a067fd1b69e9459bf12c3cc4a2db7d132d58e39799f1f5f031  opening.py\neff30cb05bbada704e10337b0835dd55fb33dceca872b44eaa36ab8699ced7a5  slab.py\n61efffa019231c59f6f797c684ca4b99912e3f1c15bbbb13d837be813201ebcf  test_slab.py\nWed Dec 30 01:12:38 PM UTC 2026\nstatus 0\n199b6a441e60e4129e7f61d6ebbb7d883bd0e9da55eeb742cb9b2041771a0040  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "start": "Wed Dec 30 01:12:38 PM UTC 2026",
+      "threads": 1
+    }
+  }
+}

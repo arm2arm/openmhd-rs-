@@ -1,0 +1,238 @@
+{
+  "controls": {
+    "source_sha256": {
+      "observers.py": "ff4991aef70caa43f4be325f5ce507e943191d1a9f8b6e4aa2bc41ed5c3057b8",
+      "parent_halo.py": "31518a14084135acd2ab3d2a727ac58232d20dd4869ebd017d6fe151c6e5544d",
+      "test_observers.py": "b59d016902e2bc48e14996cbe6065017b163128211a3368dd98c5641c9473f8f"
+    },
+    "tests": [
+      "births",
+      "budget",
+      "catalogue",
+      "coeval",
+      "driver",
+      "entity",
+      "overlap",
+      "periodic",
+      "rates",
+      "resolution",
+      "restart",
+      "steps",
+      "transfers",
+      "unavailable"
+    ]
+  },
+  "gas": [
+    {
+      "archived_final_check": {
+        "limit": 1e-10,
+        "passed": true,
+        "value": 0.0
+      },
+      "box": 50,
+      "exact_replay": true,
+      "final_gas": 167178.7523098,
+      "gas_range": [
+        167178.7523098,
+        167178.7523098
+      ],
+      "initial_gas": 167178.7523098,
+      "max_abs_drift": 0.0,
+      "max_at_a": 0.015625,
+      "peak_at_a1": {
+        "gas_share": 0.1470366080624252,
+        "gas_strictly_inside": 1744.4806446588473,
+        "m200": 11864.26066029909,
+        "r200": 0.7954799335895543
+      },
+      "rows": 207,
+      "sfr_density": null,
+      "side": 32,
+      "signed_final_drift": 0.0,
+      "stellar_measurements": null,
+      "stellar_sources": false
+    },
+    {
+      "archived_final_check": {
+        "limit": 1e-10,
+        "passed": true,
+        "value": 1.794564497004103e-12
+      },
+      "box": 50,
+      "exact_replay": true,
+      "final_gas": 167178.7523098,
+      "gas_range": [
+        167178.7523095,
+        167178.7523098
+      ],
+      "initial_gas": 167178.7523095,
+      "max_abs_drift": 1.794564497004103e-12,
+      "max_at_a": 0.015941,
+      "peak_at_a1": {
+        "gas_share": 0.13994590450571565,
+        "gas_strictly_inside": 1914.0745237102803,
+        "m200": 13677.24572198614,
+        "r200": 0.8378867390635315
+      },
+      "rows": 202,
+      "sfr_density": null,
+      "side": 64,
+      "signed_final_drift": 1.794564497004103e-12,
+      "stellar_measurements": null,
+      "stellar_sources": false
+    },
+    {
+      "archived_final_check": {
+        "limit": 1e-10,
+        "passed": true,
+        "value": 2.8711699684436098e-11
+      },
+      "box": 50,
+      "exact_replay": true,
+      "final_gas": 167178.7523098,
+      "gas_range": [
+        167178.7523098,
+        167178.7523146
+      ],
+      "initial_gas": 167178.7523146,
+      "max_abs_drift": 2.8711699684436098e-11,
+      "max_at_a": 0.016591,
+      "peak_at_a1": {
+        "gas_share": 0.14664625542207893,
+        "gas_strictly_inside": 1932.8067806402785,
+        "m200": 13180.062287149794,
+        "r200": 0.8276655838459707
+      },
+      "rows": 85,
+      "sfr_density": null,
+      "side": 128,
+      "signed_final_drift": -2.8711699684436098e-11,
+      "stellar_measurements": null,
+      "stellar_sources": false
+    }
+  ],
+  "inputs_sha256": {
+    "benchmarks/cosmology/galaxy-observers/archive/oc3-kh4ca4d4-driver-reports-seed-and-resume-82fd.1.progress.txt": "0887a97db8b9c79bdef7505175a58f37a18a01d359afa995b3b1b1856b519c00",
+    "benchmarks/cosmology/galaxy-observers/archive/oc3-kh4ca4d4-driver-reports-seed-and-resume-82fd.1.receipt.txt": "c4614421bca0abd484db46ff7158b4bccbfa7321540fc3f7cd82d37f887124f1",
+    "benchmarks/cosmology/galaxy-observers/archive/oc3-kh4ca4d4-wind-and-active-hole-resume-wi-da0a.1.progress.txt": "8446e42f742925878fe9dcd666122f6819bbab9c923b3165a26f1da5fb6ea1e3",
+    "benchmarks/cosmology/galaxy-observers/archive/oc3-kh4ca4d4-wind-and-active-hole-resume-wi-da0a.1.receipt.txt": "61bb9ed65efa2eca3c91066edd95187b7560d06911616be33c8a96d7e8422204",
+    "benchmarks/cosmology/galaxy-observers/archive/oc3-ks4ca4d4-dense-driver-records-births-an-85eb.1.progress.txt": "521bb6eb2b1a9880cf9c55f4e3a085cf8ab495c26c21ac9e784fb2d67498b5a0",
+    "benchmarks/cosmology/galaxy-observers/archive/oc3-ks4ca4d4-dense-driver-records-births-an-85eb.1.receipt.txt": "7d2f374059a549033a29be961da9b16675e1bd352de6f766244d7d605b516d73",
+    "benchmarks/cosmology/galaxy-observers/archive/oc3-ks4ca4d4-wind-driver-reports-the-reserv-144b.1.progress.txt": "1ae0eee8f9edddf5c9b8ffef7e04a06cc910257683a2ae142e94681f3591c7b0",
+    "benchmarks/cosmology/galaxy-observers/archive/oc3-ks4ca4d4-wind-driver-reports-the-reserv-144b.1.receipt.txt": "ef93eef06d9f2c0d3013b596a1131ef778bee74fe56ae38787d0908ab4c4578a",
+    "benchmarks/cosmology/galaxy-observers/controls/obsbuild02.json": "ffed8a1f708976750bad9999b0c972c349a3a1cfdbd14250f856d23b135fbe75",
+    "benchmarks/cosmology/galaxy-observers/controls/obstests02.json": "821a53a7f74eb3ab4ae6e021ac8e0e0c3a7c3dd9672eca916527215cb0dcd88b",
+    "benchmarks/cosmology/gas-box/rows/box128-history.tsv": "51433cb9fe688baf2784e78a0d7bc27a773223db910cf722f4739a54eda4a22c",
+    "benchmarks/cosmology/gas-box/rows/box128.json": "6d1bbe8a17bab9f58fc674ab9fabe5b57a029420d9cff9c84c81af1a04485a5b",
+    "benchmarks/cosmology/gas-box/rows/box32-history.tsv": "33e86011a9178a7c3536a336a4e14b050b0c2c52a0c803202e6326f303b98989",
+    "benchmarks/cosmology/gas-box/rows/box32.json": "410c94c5d0ec761ab75122fdfc9eedadf7aee4cad7486f2ea5909e6c21bbf3a2",
+    "benchmarks/cosmology/gas-box/rows/box64-history.tsv": "232b306069113b83b405cadefd2a388951b2eec09e64692dd4640a1106a98a58",
+    "benchmarks/cosmology/gas-box/rows/box64.json": "9d26d3942aca9fd5255aa3504323d19999f80f977a4d8c924ab525fef24cdcce",
+    "benchmarks/cosmology/k08/README.md": "3a442b2b8f1ba7ff5e00027d5240699c25d893c2b116ca05ef60ebd1f65b56df",
+    "benchmarks/cosmology/k08/checks.json": "52d93f4764a4ed64436901e839a7eee8b6c1941b72a40807b2453a14a991dc6a",
+    "benchmarks/cosmology/parent-halo/report.json.gz": "11039a74ea3be466c6ffc008aa0a72ce57e08c252b0a86dc7d8f6831edb9344a",
+    "crates/galaxy-sim/tests/cosmic_holes.rs": "5fc06dd5065f6548fbf9feb9af2f08f29e53735365df0b4d1ee3d3575dca65ee",
+    "crates/galaxy-sim/tests/cosmic_stars.rs": "cd99abd5f3ffd0d59541c9f00f46c2e34a44430b70e961c41723da9f724ba0a9"
+  },
+  "k08": {
+    "baryon_residual": null,
+    "box": 50,
+    "dm_fof": null,
+    "epochs": [
+      {
+        "a": 0.0101,
+        "agrees_with_table": true,
+        "aperture_stars": 7.018153553785828,
+        "delta_hole": null,
+        "difference": null,
+        "hole": 0.002,
+        "last_accreted": 0.0,
+        "last_heat": 0.0
+      },
+      {
+        "a": 0.010100999999999999,
+        "agrees_with_table": true,
+        "aperture_stars": 7.0881831803407715,
+        "delta_hole": 1.1594630296846153e-07,
+        "difference": -1.4512056666630318e-19,
+        "hole": 0.0020001159463029685,
+        "last_accreted": 1.1594630296860665e-07,
+        "last_heat": 52.10367012421164
+      },
+      {
+        "a": 0.010102,
+        "agrees_with_table": true,
+        "aperture_stars": 7.158198911232725,
+        "delta_hole": 1.1595876452412043e-07,
+        "difference": 6.8464084939789e-20,
+        "hole": 0.0020002319050674926,
+        "last_accreted": 1.1595876452405197e-07,
+        "last_heat": 52.10927006795743
+      }
+    ],
+    "evidence": [
+      {
+        "case": "dense_driver_records_births_and_resumes_only_in_the_same_mode",
+        "progress_sha256": "521bb6eb2b1a9880cf9c55f4e3a085cf8ab495c26c21ac9e784fb2d67498b5a0",
+        "solver_sha256": "eeff7b1a4c067a497d92af391a02e90818c2885302a84619b8336aa4dc23298a",
+        "step_counts": [
+          1,
+          2
+        ],
+        "workflow": "oc3-ks4ca4d4-dense-driver-records-births-an-85eb.1"
+      },
+      {
+        "case": "wind_driver_reports_the_reservoir_and_rejects_an_ambiguous_restart",
+        "progress_sha256": "1ae0eee8f9edddf5c9b8ffef7e04a06cc910257683a2ae142e94681f3591c7b0",
+        "solver_sha256": "eeff7b1a4c067a497d92af391a02e90818c2885302a84619b8336aa4dc23298a",
+        "step_counts": [
+          1,
+          2
+        ],
+        "workflow": "oc3-ks4ca4d4-wind-driver-reports-the-reserv-144b.1"
+      },
+      {
+        "case": "driver_reports_seed_and_resumes_only_in_the_selected_mode",
+        "progress_sha256": "0887a97db8b9c79bdef7505175a58f37a18a01d359afa995b3b1b1856b519c00",
+        "solver_sha256": "71d3135140daf36a874e594eeecea23e50596c0a6700ac5cfbe402817a03b8c2",
+        "step_counts": [
+          1,
+          2
+        ],
+        "workflow": "oc3-kh4ca4d4-driver-reports-seed-and-resume-82fd.1"
+      },
+      {
+        "case": "wind_and_active_hole_resume_with_identical_growth_and_forces",
+        "progress_sha256": "8446e42f742925878fe9dcd666122f6819bbab9c923b3165a26f1da5fb6ea1e3",
+        "solver_sha256": "71d3135140daf36a874e594eeecea23e50596c0a6700ac5cfbe402817a03b8c2",
+        "workflow": "oc3-kh4ca4d4-wind-and-active-hole-resume-wi-da0a.1"
+      }
+    ],
+    "exported_mass": null,
+    "gas": null,
+    "gross": null,
+    "h": 0.678,
+    "physical_aperture_kpc_h": 245,
+    "retained": null,
+    "sfr_density": null,
+    "side": 4,
+    "source_sha256": "4ca4d454920c7dc447a6186369aebb98616d48e0e66392af221826d64a5222f0",
+    "wind_launches": null
+  },
+  "parent": {
+    "a": 1,
+    "available_stellar_pairs": 0,
+    "box": 100.0,
+    "retained": 294,
+    "side": 64,
+    "target": {
+      "dm_fof": 11280.04732640017,
+      "gas": null,
+      "holes": null,
+      "leader": 39454,
+      "r90": 1.0144992607379542,
+      "stars": null
+    }
+  },
+  "units": "1e10 Msun/h, comoving Mpc/h, energy in mass units times (km/s)^2"
+}

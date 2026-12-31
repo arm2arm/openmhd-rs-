@@ -1,0 +1,766 @@
+{
+  "advance": false,
+  "failures": {
+    "collision-128-16-minus": [
+      "no crossing",
+      "heat"
+    ],
+    "collision-128-16-plus": [
+      "no crossing",
+      "heat"
+    ],
+    "collision-128-32-minus": [
+      "no crossing",
+      "heat"
+    ],
+    "collision-128-32-plus": [
+      "no crossing",
+      "heat"
+    ],
+    "collision-256-16-minus": [
+      "no crossing",
+      "heat"
+    ],
+    "collision-256-16-plus": [
+      "no crossing",
+      "heat"
+    ],
+    "collision-256-32-minus": [
+      "no crossing",
+      "heat"
+    ],
+    "collision-256-32-plus": [
+      "no crossing",
+      "heat"
+    ],
+    "collision-64-16-minus": [
+      "work"
+    ],
+    "collision-64-16-plus": [
+      "work"
+    ],
+    "collision-64-32-minus": [
+      "work"
+    ],
+    "collision-64-32-plus": [
+      "work"
+    ]
+  },
+  "max_closure": 4.440892098500626e-16,
+  "max_residual": 1.962998855261841e-17,
+  "pairs": 198,
+  "results": {
+    "collision-128-16-minus": {
+      "away": -0.017543690396102818,
+      "changes": {
+        "density": -0.026912557960881434,
+        "heat": 0.20312797307670616,
+        "pressure": -0.024877861432860637,
+        "velocity": 0.0
+      },
+      "corrected": 0,
+      "crossing": 0.0,
+      "crossing_reasons": {
+        "inner boundary": 1,
+        "reversible": 31
+      },
+      "elsewhere": 32,
+      "failures": [
+        "no crossing",
+        "heat"
+      ],
+      "peak": 4.440892098500626e-16,
+      "peak_away_pressure_change": 0.059872923011301316,
+      "phase": {
+        "by_phase": {
+          "1.0": {
+            "crossing_delta": 0.0,
+            "heat_delta": 0.02891284018308984,
+            "work_delta": -4.509594485866458e-05
+          }
+        },
+        "offsets": {
+          "1": {
+            "count": 32,
+            "high": 0.059872923011301316,
+            "low": -0.05509750484723486
+          }
+        },
+        "transitions": {
+          "1.0 inner boundary": 1,
+          "1.0 reversible": 31
+        }
+      },
+      "work": -0.011302298218762385
+    },
+    "collision-128-16-plus": {
+      "away": -0.01754369039623871,
+      "changes": {
+        "density": -0.026912557960823702,
+        "heat": 0.20312797307668684,
+        "pressure": -0.024877861432797466,
+        "velocity": 0.0
+      },
+      "corrected": 0,
+      "crossing": 0.0,
+      "crossing_reasons": {
+        "inner boundary": 1,
+        "reversible": 31
+      },
+      "elsewhere": 32,
+      "failures": [
+        "no crossing",
+        "heat"
+      ],
+      "peak": 4.440892098500626e-16,
+      "peak_away_pressure_change": 0.059872923011054846,
+      "phase": {
+        "by_phase": {
+          "1.0": {
+            "crossing_delta": 0.0,
+            "heat_delta": 0.02891284018308931,
+            "work_delta": -4.509594485884819e-05
+          }
+        },
+        "offsets": {
+          "1": {
+            "count": 32,
+            "high": 0.059872923011054846,
+            "low": -0.055097504847437584
+          }
+        },
+        "transitions": {
+          "1.0 inner boundary": 1,
+          "1.0 reversible": 31
+        }
+      },
+      "work": -0.01130229821883233
+    },
+    "collision-128-32-minus": {
+      "away": -0.018924252625820648,
+      "changes": {
+        "density": -0.02688925641047757,
+        "heat": 0.20310787166080102,
+        "pressure": -0.024858452044243085,
+        "velocity": 0.0
+      },
+      "corrected": 0,
+      "crossing": 0.0,
+      "crossing_reasons": {
+        "inner boundary": 1,
+        "reversible": 31
+      },
+      "elsewhere": 32,
+      "failures": [
+        "no crossing",
+        "heat"
+      ],
+      "peak": 4.440892098500626e-16,
+      "peak_away_pressure_change": 0.058109724549011865,
+      "phase": {
+        "by_phase": {
+          "1.0": {
+            "crossing_delta": 0.0,
+            "heat_delta": 0.028912209427615455,
+            "work_delta": -2.440431230352681e-05
+          }
+        },
+        "offsets": {
+          "1": {
+            "count": 32,
+            "high": 0.057412181907603,
+            "low": -0.058109724549011865
+          }
+        },
+        "transitions": {
+          "1.0 inner boundary": 1,
+          "1.0 reversible": 31
+        }
+      },
+      "work": -0.012180674105362277
+    },
+    "collision-128-32-plus": {
+      "away": -0.018924252625817872,
+      "changes": {
+        "density": -0.026889256410595586,
+        "heat": 0.2031078716608843,
+        "pressure": -0.02485845204434911,
+        "velocity": 0.0
+      },
+      "corrected": 0,
+      "crossing": 0.0,
+      "crossing_reasons": {
+        "inner boundary": 1,
+        "reversible": 31
+      },
+      "elsewhere": 32,
+      "failures": [
+        "no crossing",
+        "heat"
+      ],
+      "peak": 4.440892098500626e-16,
+      "peak_away_pressure_change": 0.05810972454844543,
+      "phase": {
+        "by_phase": {
+          "1.0": {
+            "crossing_delta": 0.0,
+            "heat_delta": 0.028912209427620534,
+            "work_delta": -2.440431230341314e-05
+          }
+        },
+        "offsets": {
+          "1": {
+            "count": 32,
+            "high": 0.057412181907891435,
+            "low": -0.05810972454844543
+          }
+        },
+        "transitions": {
+          "1.0 inner boundary": 1,
+          "1.0 reversible": 31
+        }
+      },
+      "work": -0.012180674105349398
+    },
+    "collision-256-16-minus": {
+      "away": -0.01405199160599424,
+      "changes": {
+        "density": -0.029621625894146186,
+        "heat": 0.18442982964229238,
+        "pressure": -0.02386501568211874,
+        "velocity": 0.0
+      },
+      "corrected": 0,
+      "crossing": 0.0,
+      "crossing_reasons": {
+        "reversible": 32
+      },
+      "elsewhere": 32,
+      "failures": [
+        "no crossing",
+        "heat"
+      ],
+      "peak": 4.440892098500626e-16,
+      "peak_away_pressure_change": 0.059872923011139,
+      "phase": {
+        "by_phase": {
+          "1.0": {
+            "crossing_delta": 0.0,
+            "heat_delta": 0.014471658007015917,
+            "work_delta": -2.4156532066913742e-05
+          }
+        },
+        "offsets": {
+          "1": {
+            "count": 32,
+            "high": 0.059872923011139,
+            "low": -0.05381173517320681
+          }
+        },
+        "transitions": {
+          "1.0 reversible": 32
+        }
+      },
+      "work": -0.00993229766756476
+    },
+    "collision-256-16-plus": {
+      "away": -0.014051991605963043,
+      "changes": {
+        "density": -0.029621625894318937,
+        "heat": 0.1844298296418827,
+        "pressure": -0.023865015682184354,
+        "velocity": 0.0
+      },
+      "corrected": 0,
+      "crossing": 0.0,
+      "crossing_reasons": {
+        "reversible": 32
+      },
+      "elsewhere": 32,
+      "failures": [
+        "no crossing",
+        "heat"
+      ],
+      "peak": 4.440892098500626e-16,
+      "peak_away_pressure_change": 0.059872923011379475,
+      "phase": {
+        "by_phase": {
+          "1.0": {
+            "crossing_delta": 0.0,
+            "heat_delta": 0.014471658007008838,
+            "work_delta": -2.415653206688188e-05
+          }
+        },
+        "offsets": {
+          "1": {
+            "count": 32,
+            "high": 0.059872923011379475,
+            "low": -0.053811735173280306
+          }
+        },
+        "transitions": {
+          "1.0 reversible": 32
+        }
+      },
+      "work": -0.00993229766754622
+    },
+    "collision-256-32-minus": {
+      "away": -0.015124665886673383,
+      "changes": {
+        "density": -0.029601749531279475,
+        "heat": 0.18442766858518156,
+        "pressure": -0.02385020037873209,
+        "velocity": 0.0
+      },
+      "corrected": 0,
+      "crossing": 0.0,
+      "crossing_reasons": {
+        "reversible": 32
+      },
+      "elsewhere": 32,
+      "failures": [
+        "no crossing",
+        "heat"
+      ],
+      "peak": 4.440892098500626e-16,
+      "peak_away_pressure_change": 0.05741218190821229,
+      "phase": {
+        "by_phase": {
+          "1.0": {
+            "crossing_delta": 0.0,
+            "heat_delta": 0.014471312491725266,
+            "work_delta": -1.3036895218026892e-05
+          }
+        },
+        "offsets": {
+          "1": {
+            "count": 32,
+            "high": 0.05741218190821229,
+            "low": -0.056808641000309024
+          }
+        },
+        "transitions": {
+          "1.0 reversible": 32
+        }
+      },
+      "work": -0.010680488417478373
+    },
+    "collision-256-32-plus": {
+      "away": -0.015124665886744326,
+      "changes": {
+        "density": -0.029601749531449895,
+        "heat": 0.18442766858507142,
+        "pressure": -0.023850200378882858,
+        "velocity": 0.0
+      },
+      "corrected": 0,
+      "crossing": 0.0,
+      "crossing_reasons": {
+        "reversible": 32
+      },
+      "elsewhere": 32,
+      "failures": [
+        "no crossing",
+        "heat"
+      ],
+      "peak": 4.440892098500626e-16,
+      "peak_away_pressure_change": 0.05741218190653696,
+      "phase": {
+        "by_phase": {
+          "1.0": {
+            "crossing_delta": 0.0,
+            "heat_delta": 0.014471312491708438,
+            "work_delta": -1.3036895218026438e-05
+          }
+        },
+        "offsets": {
+          "1": {
+            "count": 32,
+            "high": 0.05741218190653696,
+            "low": -0.05680864100219751
+          }
+        },
+        "transitions": {
+          "1.0 reversible": 32
+        }
+      },
+      "work": -0.010680488417525225
+    },
+    "collision-64-16-minus": {
+      "away": -0.006333767400695467,
+      "changes": {
+        "density": -0.3179394199316524,
+        "heat": -0.13881645479431948,
+        "pressure": -0.2971136377670375,
+        "velocity": -0.1340793705068246
+      },
+      "corrected": 15,
+      "crossing": 0.07159300560570703,
+      "crossing_reasons": {
+        "corrected": 15,
+        "inner boundary": 2,
+        "reversible": 15
+      },
+      "elsewhere": 17,
+      "failures": [
+        "work"
+      ],
+      "peak": 4.440892098500626e-16,
+      "peak_away_pressure_change": 0.21996589856300963,
+      "phase": {
+        "by_phase": {
+          "0.5": {
+            "crossing_delta": 0.00020464531861922916,
+            "heat_delta": -0.06992634215319993,
+            "work_delta": 0.00021177381641738577
+          },
+          "1.0": {
+            "crossing_delta": 0.0,
+            "heat_delta": 0.028701990208147544,
+            "work_delta": -3.225657582398196e-05
+          }
+        },
+        "offsets": {
+          "0": {
+            "count": 15,
+            "high": -0.09554621573703637,
+            "low": -0.17097545241396817
+          },
+          "1": {
+            "count": 17,
+            "high": 0.21996589856300963,
+            "low": -0.048351946195530404
+          }
+        },
+        "transitions": {
+          "0.5 corrected": 15,
+          "0.5 inner boundary": 1,
+          "1.0 inner boundary": 1,
+          "1.0 reversible": 15
+        }
+      },
+      "work": 0.02629991199105408
+    },
+    "collision-64-16-plus": {
+      "away": -0.006333767400656831,
+      "changes": {
+        "density": -0.31793941993156793,
+        "heat": -0.13881645479430582,
+        "pressure": -0.2971136377669288,
+        "velocity": -0.13407937050681307
+      },
+      "corrected": 15,
+      "crossing": 0.07159300560567994,
+      "crossing_reasons": {
+        "corrected": 15,
+        "inner boundary": 2,
+        "reversible": 15
+      },
+      "elsewhere": 17,
+      "failures": [
+        "work"
+      ],
+      "peak": 4.440892098500626e-16,
+      "peak_away_pressure_change": 0.21996589856296833,
+      "phase": {
+        "by_phase": {
+          "0.5": {
+            "crossing_delta": 0.00020464531861913278,
+            "heat_delta": -0.06992634215320151,
+            "work_delta": 0.00021177381641731248
+          },
+          "1.0": {
+            "crossing_delta": 0.0,
+            "heat_delta": 0.028701990208146042,
+            "work_delta": -3.225657582390505e-05
+          }
+        },
+        "offsets": {
+          "0": {
+            "count": 15,
+            "high": -0.09554621573691979,
+            "low": -0.1709754524139302
+          },
+          "1": {
+            "count": 17,
+            "high": 0.21996589856296833,
+            "low": -0.04835194619569738
+          }
+        },
+        "transitions": {
+          "0.5 corrected": 15,
+          "0.5 inner boundary": 1,
+          "1.0 inner boundary": 1,
+          "1.0 reversible": 15
+        }
+      },
+      "work": 0.026299911991023217
+    },
+    "collision-64-32-minus": {
+      "away": -0.003609929604538431,
+      "changes": {
+        "density": -0.31790264247740707,
+        "heat": -0.13880480807924778,
+        "pressure": -0.2970837503372502,
+        "velocity": -0.13406823852928074
+      },
+      "corrected": 15,
+      "crossing": 0.07229018808796384,
+      "crossing_reasons": {
+        "corrected": 15,
+        "inner boundary": 2,
+        "reversible": 15
+      },
+      "elsewhere": 19,
+      "failures": [
+        "work"
+      ],
+      "peak": 4.440892098500626e-16,
+      "peak_away_pressure_change": 0.21985839750357927,
+      "phase": {
+        "by_phase": {
+          "0.5": {
+            "crossing_delta": 0.00010340765132429828,
+            "heat_delta": -0.06992373803835189,
+            "work_delta": 0.00011415307505951897
+          },
+          "1.0": {
+            "crossing_delta": 0.0,
+            "heat_delta": 0.02870151051723562,
+            "work_delta": -1.7905242994019477e-05
+          }
+        },
+        "offsets": {
+          "0": {
+            "count": 15,
+            "high": -0.09707342956955012,
+            "low": -0.17250998593438993
+          },
+          "1": {
+            "count": 19,
+            "high": 0.21985839750357927,
+            "low": -0.05149793127783475
+          }
+        },
+        "transitions": {
+          "0.5 corrected": 15,
+          "0.5 inner boundary": 1,
+          "1.0 inner boundary": 1,
+          "1.0 reversible": 15
+        }
+      },
+      "work": 0.028193585527223508
+    },
+    "collision-64-32-plus": {
+      "away": -0.0036099296045213336,
+      "changes": {
+        "density": -0.3179026424773166,
+        "heat": -0.1388048080792288,
+        "pressure": -0.2970837503373369,
+        "velocity": -0.1340682385292924
+      },
+      "corrected": 15,
+      "crossing": 0.07229018808791854,
+      "crossing_reasons": {
+        "corrected": 15,
+        "inner boundary": 2,
+        "reversible": 15
+      },
+      "elsewhere": 19,
+      "failures": [
+        "work"
+      ],
+      "peak": 4.440892098500626e-16,
+      "peak_away_pressure_change": 0.21985839750357672,
+      "phase": {
+        "by_phase": {
+          "0.5": {
+            "crossing_delta": 0.00010340765132427974,
+            "heat_delta": -0.069923738038347,
+            "work_delta": 0.00011415307505950191
+          },
+          "1.0": {
+            "crossing_delta": 0.0,
+            "heat_delta": 0.028701510517233863,
+            "work_delta": -1.7905242993979334e-05
+          }
+        },
+        "offsets": {
+          "0": {
+            "count": 15,
+            "high": -0.09707342956950837,
+            "low": -0.17250998593422984
+          },
+          "1": {
+            "count": 19,
+            "high": 0.21985839750357672,
+            "low": -0.05149793127822355
+          }
+        },
+        "transitions": {
+          "0.5 corrected": 15,
+          "0.5 inner boundary": 1,
+          "1.0 inner boundary": 1,
+          "1.0 reversible": 15
+        }
+      },
+      "work": 0.028193585527242604
+    },
+    "gas-2048-1.20-minus": {
+      "failures": [],
+      "fraction_between": 0.9732842445499782,
+      "fraction_error": 0.09219771447230374,
+      "layer": 11,
+      "native": 0.4337326172102234,
+      "observable": 0.5259303316825271,
+      "observable_energy_ratio": 0.2975795291291906,
+      "peak": 3.469446951953614e-18,
+      "primal": 0.5259303316825271,
+      "primal_energy_ratio": 0.8584991627459941,
+      "used_ratio": 0.2975795291291906
+    },
+    "gas-2048-1.20-plus": {
+      "failures": [],
+      "fraction_between": 0.9732842445510019,
+      "fraction_error": 0.09219771447405867,
+      "layer": 11,
+      "native": 0.43373261721075096,
+      "observable": 0.5259303316848096,
+      "observable_energy_ratio": 0.29757952912943564,
+      "peak": 1.3877787807814457e-17,
+      "primal": 0.5259303316848096,
+      "primal_energy_ratio": 0.8584991627455366,
+      "used_ratio": 0.29757952912943564
+    },
+    "gas-2048-1.35-minus": {
+      "failures": [],
+      "fraction_between": 0.9724214466390338,
+      "fraction_error": 0.07652215827698794,
+      "layer": 14,
+      "native": 0.43238573005574743,
+      "observable": 0.5089078883327354,
+      "observable_energy_ratio": 0.30626324006137595,
+      "peak": 2.7755575615628914e-17,
+      "primal": 0.5089078883327354,
+      "primal_energy_ratio": 0.8947334145132644,
+      "used_ratio": 0.306263240061376
+    },
+    "gas-2048-1.35-plus": {
+      "failures": [],
+      "fraction_between": 0.972421446641479,
+      "fraction_error": 0.07652215827866593,
+      "layer": 14,
+      "native": 0.43238573005662495,
+      "observable": 0.5089078883352909,
+      "observable_energy_ratio": 0.3062632400609846,
+      "peak": 1.734723475976807e-18,
+      "primal": 0.5089078883352909,
+      "primal_energy_ratio": 0.8947334145115796,
+      "used_ratio": 0.3062632400609847
+    },
+    "gas-2048-1.50-minus": {
+      "failures": [],
+      "fraction_between": 0.9690972580055677,
+      "fraction_error": 0.04977444564208089,
+      "layer": 16,
+      "native": 0.5228223377399104,
+      "observable": 0.5725967833819913,
+      "observable_energy_ratio": 0.3321591083271727,
+      "peak": 6.938893903907228e-18,
+      "primal": 0.5725967833819913,
+      "primal_energy_ratio": 0.9526533527270316,
+      "used_ratio": 0.33215910832717266
+    },
+    "gas-2048-1.50-plus": {
+      "failures": [],
+      "fraction_between": 0.9690972580075092,
+      "fraction_error": 0.04977444563940736,
+      "layer": 16,
+      "native": 0.5228223377408483,
+      "observable": 0.5725967833802557,
+      "observable_energy_ratio": 0.3321591083272783,
+      "peak": 6.938893903907228e-18,
+      "primal": 0.5725967833802557,
+      "primal_energy_ratio": 0.9526533527208387,
+      "used_ratio": 0.3321591083272783
+    },
+    "gas-4096-1.20-minus": {
+      "failures": [],
+      "fraction_between": 0.9886083765002703,
+      "fraction_error": 0.08744317945097468,
+      "layer": 11,
+      "native": 0.43690695840155236,
+      "observable": 0.524350137852527,
+      "observable_energy_ratio": 0.29947847038484954,
+      "peak": 2.7755575615628914e-17,
+      "primal": 0.524350137852527,
+      "primal_energy_ratio": 0.8887305138670485,
+      "used_ratio": 0.29947847038484954
+    },
+    "gas-4096-1.20-plus": {
+      "failures": [],
+      "fraction_between": 0.9886083764991579,
+      "fraction_error": 0.08744317944864466,
+      "layer": 11,
+      "native": 0.43690695840098215,
+      "observable": 0.5243501378496268,
+      "observable_energy_ratio": 0.299478470384811,
+      "peak": 2.7755575615628914e-17,
+      "primal": 0.5243501378496268,
+      "primal_energy_ratio": 0.8887305138692057,
+      "used_ratio": 0.29947847038481096
+    },
+    "gas-4096-1.35-minus": {
+      "failures": [],
+      "fraction_between": 0.9891230708833008,
+      "fraction_error": 0.06983055721340714,
+      "layer": 14,
+      "native": 0.43695375129920144,
+      "observable": 0.5067843085126086,
+      "observable_energy_ratio": 0.3080957146946851,
+      "peak": 3.469446951953614e-18,
+      "primal": 0.5067843085126086,
+      "primal_energy_ratio": 0.9262897319268273,
+      "used_ratio": 0.30809571469468505
+    },
+    "gas-4096-1.35-plus": {
+      "failures": [],
+      "fraction_between": 0.9891230708850816,
+      "fraction_error": 0.06983055721383347,
+      "layer": 14,
+      "native": 0.43695375130009495,
+      "observable": 0.5067843085139284,
+      "observable_energy_ratio": 0.3080957146944704,
+      "peak": 4.440892098500626e-16,
+      "primal": 0.5067843085139284,
+      "primal_energy_ratio": 0.9262897319216659,
+      "used_ratio": 0.3080957146944704
+    },
+    "gas-4096-1.50-minus": {
+      "failures": [],
+      "fraction_between": 0.9851546699952738,
+      "fraction_error": 0.04246681044059719,
+      "layer": 16,
+      "native": 0.5277085547091964,
+      "observable": 0.5701753651497936,
+      "observable_energy_ratio": 0.3319101168832377,
+      "peak": 6.938893903907228e-18,
+      "primal": 0.5701753651497936,
+      "primal_energy_ratio": 0.980587376882501,
+      "used_ratio": 0.3319101168832376
+    },
+    "gas-4096-1.50-plus": {
+      "failures": [],
+      "fraction_between": 0.9851546699942432,
+      "fraction_error": 0.04246681044141709,
+      "layer": 16,
+      "native": 0.5277085547085925,
+      "observable": 0.5701753651500095,
+      "observable_energy_ratio": 0.3319101168832557,
+      "peak": 2.7755575615628914e-17,
+      "primal": 0.5701753651500095,
+      "primal_energy_ratio": 0.9805873768809831,
+      "used_ratio": 0.33191011688325567
+    }
+  }
+}

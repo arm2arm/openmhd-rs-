@@ -1,0 +1,380 @@
+{
+  "epochs": {
+    "s1": {
+      "delayed": {
+        "inward": 9,
+        "outward": 5
+      },
+      "pairs": [
+        {
+          "choice": "selected",
+          "direction": "inward",
+          "first": 110645,
+          "middle": 0.008340469801503115,
+          "opening": 3,
+          "proposed": 2,
+          "second": 118774,
+          "start": 0.020786770254018563
+        },
+        {
+          "choice": "selected",
+          "direction": "inward",
+          "first": 80546,
+          "middle": 0.009151434245137811,
+          "opening": 3,
+          "proposed": 2,
+          "second": 80739,
+          "start": 0.020622390291688275
+        },
+        {
+          "choice": "selected",
+          "direction": "inward",
+          "first": 287,
+          "middle": 0.011847972097683648,
+          "opening": 3,
+          "proposed": 2,
+          "second": 4253,
+          "start": 0.02059887134427927
+        },
+        {
+          "choice": "selected",
+          "direction": "inward",
+          "first": 226219,
+          "middle": 0.012170621071123905,
+          "opening": 3,
+          "proposed": 2,
+          "second": 230250,
+          "start": 0.023731211054162777
+        },
+        {
+          "choice": "selected",
+          "direction": "inward",
+          "first": 186936,
+          "middle": 0.01322859730781714,
+          "opening": 3,
+          "proposed": 2,
+          "second": 195256,
+          "start": 0.029080836024517956
+        },
+        {
+          "choice": "selected",
+          "direction": "inward",
+          "first": 101931,
+          "middle": 0.01418154510244487,
+          "opening": 3,
+          "proposed": 2,
+          "second": 106092,
+          "start": 0.027872331774733156
+        },
+        {
+          "choice": "nearby",
+          "direction": "outward",
+          "first": 4382,
+          "middle": 0.023268175456080155,
+          "opening": 3,
+          "proposed": 2,
+          "second": 254047,
+          "start": 0.017492951152820537
+        },
+        {
+          "choice": "selected",
+          "direction": "outward",
+          "first": 3607,
+          "middle": 0.03513903432809718,
+          "opening": 3,
+          "proposed": 2,
+          "second": 15891,
+          "start": 0.01846725450956978
+        },
+        {
+          "choice": "selected",
+          "direction": "outward",
+          "first": 83130,
+          "middle": 0.027661131619891394,
+          "opening": 3,
+          "proposed": 2,
+          "second": 87229,
+          "start": 0.019327315829080607
+        },
+        {
+          "choice": "selected",
+          "direction": "outward",
+          "first": 189783,
+          "middle": 0.027222150676097488,
+          "opening": 3,
+          "proposed": 2,
+          "second": 189846,
+          "start": 0.019946965949877427
+        }
+      ]
+    },
+    "s2": {
+      "delayed": {
+        "inward": 20,
+        "outward": 5
+      },
+      "pairs": [
+        {
+          "choice": "prior",
+          "direction": "inward",
+          "first": 246757,
+          "middle": 0.008028345798183848,
+          "opening": 3,
+          "proposed": 2,
+          "second": 246758,
+          "start": 0.026167305033257912
+        },
+        {
+          "choice": "selected",
+          "direction": "inward",
+          "first": 246684,
+          "middle": 0.010532959884345446,
+          "opening": 3,
+          "proposed": 2,
+          "second": 250654,
+          "start": 0.023741464474844966
+        },
+        {
+          "choice": "selected",
+          "direction": "inward",
+          "first": 165125,
+          "middle": 0.011676507984975604,
+          "opening": 3,
+          "proposed": 2,
+          "second": 173381,
+          "start": 0.020739707555814963
+        },
+        {
+          "choice": "selected",
+          "direction": "inward",
+          "first": 32892,
+          "middle": 0.012241789275080354,
+          "opening": 3,
+          "proposed": 2,
+          "second": 36861,
+          "start": 0.02273398099059087
+        },
+        {
+          "choice": "selected",
+          "direction": "inward",
+          "first": 63314,
+          "middle": 0.012385127150316035,
+          "opening": 3,
+          "proposed": 2,
+          "second": 63504,
+          "start": 0.03422394947788024
+        },
+        {
+          "choice": "selected",
+          "direction": "inward",
+          "first": 213330,
+          "middle": 0.012847490574260472,
+          "opening": 3,
+          "proposed": 2,
+          "second": 217492,
+          "start": 0.025000064649957153
+        },
+        {
+          "choice": "selected",
+          "direction": "inward",
+          "first": 210432,
+          "middle": 0.01367700117442172,
+          "opening": 3,
+          "proposed": 2,
+          "second": 214401,
+          "start": 0.02338532006548208
+        },
+        {
+          "choice": "selected",
+          "direction": "inward",
+          "first": 74882,
+          "middle": 0.014265897898143018,
+          "opening": 3,
+          "proposed": 2,
+          "second": 87423,
+          "start": 0.024270630375172544
+        },
+        {
+          "choice": "selected",
+          "direction": "inward",
+          "first": 38912,
+          "middle": 0.01434169974036025,
+          "opening": 3,
+          "proposed": 2,
+          "second": 42940,
+          "start": 0.02394787224825476
+        },
+        {
+          "choice": "selected",
+          "direction": "inward",
+          "first": 138812,
+          "middle": 0.01446319309406994,
+          "opening": 3,
+          "proposed": 2,
+          "second": 138878,
+          "start": 0.020303149989376244
+        },
+        {
+          "choice": "selected",
+          "direction": "outward",
+          "first": 131547,
+          "middle": 0.028292736772258787,
+          "opening": 3,
+          "proposed": 2,
+          "second": 135834,
+          "start": 0.01599613591004583
+        },
+        {
+          "choice": "selected",
+          "direction": "inward",
+          "first": 118806,
+          "middle": 0.016369338618857077,
+          "opening": 3,
+          "proposed": 2,
+          "second": 126933,
+          "start": 0.02584600228591288
+        },
+        {
+          "choice": "selected",
+          "direction": "outward",
+          "first": 98176,
+          "middle": 0.027362792355659322,
+          "opening": 3,
+          "proposed": 2,
+          "second": 106241,
+          "start": 0.016633081632321578
+        },
+        {
+          "choice": "selected",
+          "direction": "inward",
+          "first": 137331,
+          "middle": 0.016752013157848748,
+          "opening": 3,
+          "proposed": 2,
+          "second": 137519,
+          "start": 0.02852590547981826
+        },
+        {
+          "choice": "nearby",
+          "direction": "inward",
+          "first": 155579,
+          "middle": 0.016788730189636013,
+          "opening": 3,
+          "proposed": 2,
+          "second": 159549,
+          "start": 0.020474820427254903
+        },
+        {
+          "choice": "nearby",
+          "direction": "inward",
+          "first": 155257,
+          "middle": 0.017039790423500165,
+          "opening": 3,
+          "proposed": 2,
+          "second": 159227,
+          "start": 0.022410032165352013
+        },
+        {
+          "choice": "selected",
+          "direction": "outward",
+          "first": 88770,
+          "middle": 0.021682313375511058,
+          "opening": 3,
+          "proposed": 2,
+          "second": 92738,
+          "start": 0.017067050586176857
+        },
+        {
+          "choice": "nearby",
+          "direction": "inward",
+          "first": 30400,
+          "middle": 0.017178496391936603,
+          "opening": 3,
+          "proposed": 2,
+          "second": 38909,
+          "start": 0.032839465355529646
+        },
+        {
+          "choice": "selected",
+          "direction": "outward",
+          "first": 196779,
+          "middle": 0.0213549681253863,
+          "opening": 3,
+          "proposed": 2,
+          "second": 217388,
+          "start": 0.017247582289399755
+        },
+        {
+          "choice": "selected",
+          "direction": "inward",
+          "first": 104851,
+          "middle": 0.017773426897157257,
+          "opening": 3,
+          "proposed": 2,
+          "second": 109008,
+          "start": 0.02046515656279652
+        },
+        {
+          "choice": "selected",
+          "direction": "inward",
+          "first": 182782,
+          "middle": 0.018852619839143513,
+          "opening": 3,
+          "proposed": 2,
+          "second": 186942,
+          "start": 0.02262405079964884
+        },
+        {
+          "choice": "selected",
+          "direction": "outward",
+          "first": 240267,
+          "middle": 0.023020075346663796,
+          "opening": 3,
+          "proposed": 2,
+          "second": 248461,
+          "start": 0.019077494080155542
+        },
+        {
+          "choice": "selected",
+          "direction": "inward",
+          "first": 150133,
+          "middle": 0.019699838693130925,
+          "opening": 3,
+          "proposed": 2,
+          "second": 158392,
+          "start": 0.026427738473421593
+        }
+      ]
+    }
+  },
+  "excluded": [
+    872,
+    1612,
+    1613,
+    1868,
+    5580,
+    9998,
+    10125,
+    13223,
+    17803,
+    21900,
+    30033,
+    234470,
+    242471,
+    242791,
+    246563,
+    246757,
+    246758,
+    247015,
+    250983,
+    259723
+  ],
+  "jobs": [
+    "s2-inward",
+    "s2-outward",
+    "s1-inward",
+    "s1-outward",
+    "s1-finer",
+    "s1-finest"
+  ]
+}

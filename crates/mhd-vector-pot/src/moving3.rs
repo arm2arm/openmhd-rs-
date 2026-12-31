@@ -8,6 +8,8 @@ pub use checkpoint::{ParentAssembly3, ParentWork3, StoredState3};
 pub mod event;
 mod expansion;
 mod fluid_motion;
+#[cfg(test)]
+mod frozen_tube;
 mod gauge_rates;
 pub use fluid_motion::MeshMotion3;
 pub use gauge_rates::{GaugeRate3, ScreenRate3};
@@ -228,6 +230,9 @@ pub enum FaceReconstruction3 {
     CartesianCenteredHlld,
     /// Isolate the normal bulk speed in a conservative ALE transport term.
     CartesianDriftHlld,
+    /// Smooth fifth-order line averages on periodic rectangular products.
+    /// Requires six distinct owners and a maximum 2:1 width range per stencil.
+    ProductHlld,
     /// Average the wide quadratic and compact refitted gradients.
     BlendedCellAverages,
     /// Combine the wide face-pair mean with the compact conserved jump.
@@ -594,6 +599,8 @@ struct Epoch {
 }
 
 struct StageGeometry<'a> {
+    #[cfg(test)]
+    tube: Option<stage::tube::Replay>,
     epoch: &'a Epoch,
     magnetic: &'a MagneticStage,
 }
@@ -767,6 +774,8 @@ impl Epoch {
             _ => &self.magnetic,
         };
         StageGeometry {
+            #[cfg(test)]
+            tube: None,
             epoch: self,
             magnetic,
         }
@@ -1020,7 +1029,8 @@ impl Epoch {
             .transpose()?;
         let lines = matches!(
             methods.face,
-            FaceReconstruction3::CartesianAdaptiveHlld
+            FaceReconstruction3::ProductHlld
+                | FaceReconstruction3::CartesianAdaptiveHlld
                 | FaceReconstruction3::CartesianColdHlld
                 | FaceReconstruction3::CartesianResolvedHlld
                 | FaceReconstruction3::CartesianGuideHlld
@@ -1029,6 +1039,9 @@ impl Epoch {
                 | FaceReconstruction3::CartesianDriftHlld
         )
         .then(|| {
+            if methods.face == FaceReconstruction3::ProductHlld {
+                return cartesian::Lines::product(mesh);
+            }
             cartesian::Lines::build(
                 mesh,
                 matches!(
@@ -2260,6 +2273,20 @@ impl PeriodicMhd3 {
         self.kick_instantaneous(acceleration, duration, None)
     }
 
+    /// Synchronized impulse on the accepted moving volumes. Supply the entire
+    /// energy change of this source in cell order, replacing kinetic work.
+    /// The caller accounts for any earlier kick and any work on mass crossing
+    /// faces. This leaves the current field, site velocities and time unchanged.
+    /// A failed closure or staged rate evaluation commits nothing.
+    pub fn kick_synchronized_mhd_with_work(
+        &mut self,
+        acceleration: &[Vec3],
+        duration: f64,
+        work: &[f64],
+    ) -> Result<()> {
+        self.kick_instantaneous(acceleration, duration, Some(work))
+    }
+
     /// The geometry is held fixed during this source impulse. A moving
     /// integrator may call it only between complete synchronized windows.
     fn kick_instantaneous(
@@ -2274,6 +2301,8 @@ impl PeriodicMhd3 {
             || duration <= 0.
             || acceleration.len() != self.state.len()
             || acceleration.iter().flatten().any(|v| !v.is_finite())
+            || supplied_work
+                .is_some_and(|w| w.len() != self.state.len() || w.iter().any(|v| !v.is_finite()))
         {
             return Err("invalid synchronized MHD source".into());
         }

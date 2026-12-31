@@ -18,11 +18,11 @@ WHEELS = {
     ),
 }
 
-def environment(root, env, build=False):
+def environment(root, env, build=False, *, wheels=WHEELS):
     root = Path(root).resolve()
     root.mkdir(parents=True, exist_ok=True)
     for name in (["mpich", "libclang"] if build else ["mpich"]):
-        url, expected = WHEELS[name]
+        url, expected = wheels[name]
         archive = root / url.split("/")[-1]
         if not archive.exists():
             for attempt in range(4):

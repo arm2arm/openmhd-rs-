@@ -59,6 +59,53 @@ fn one_rank_repeats_the_serial_force_bits() {
 }
 
 #[test]
+fn point_potentials_match_serial_even_with_empty_owners() {
+    let points = points();
+    for mesh in [
+        ParticleMesh::new(5, 2.),
+        ParticleMesh::gaussian_split(31, 2., 0.01),
+        ParticleMesh::gaussian_split_tsc(32, 2., 0.01),
+    ] {
+        let mesh = mesh.unwrap();
+        for p in [&points[..], &points[..1]] {
+            let serial = mesh.mesh_energy(p, 1.3).unwrap();
+            let wanted = serial
+                .potential
+                .iter()
+                .map(|x| x.to_bits())
+                .collect::<Vec<_>>();
+            for size in [1, 2, 5] {
+                let found = local::run(size, |rank| {
+                    let layout = PeerLayout::new(current().unwrap());
+                    let own = &p[block(p.len(), rank, size)];
+                    let (binding, values) =
+                        mesh.distributed_mesh_potentials(&layout, own, 1.3).unwrap();
+                    assert_eq!(binding.deposited.to_bits(), serial.deposited.to_bits());
+                    assert_eq!(
+                        binding.particle_diagonal.to_bits(),
+                        serial.diagonal.to_bits()
+                    );
+                    assert_eq!(own.len(), values.len());
+                    values
+                });
+                let bits = found
+                    .into_iter()
+                    .flatten()
+                    .map(f64::to_bits)
+                    .collect::<Vec<_>>();
+                assert_eq!(
+                    bits,
+                    wanted,
+                    "side {} size {size} rows {}",
+                    mesh.side,
+                    p.len()
+                );
+            }
+        }
+    }
+}
+
+#[test]
 fn half_of_the_modes_gives_the_serial_force() {
     let points = points();
     for mesh in [

@@ -1,0 +1,141 @@
+{
+  "commands": [
+    {
+      "argv": [
+        "cargo",
+        "fmt",
+        "-p",
+        "galaxy-ism"
+      ],
+      "status": 0,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "status": 0,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "cargo",
+        "clippy",
+        "--locked",
+        "--offline",
+        "-p",
+        "galaxy-ism",
+        "--all-targets",
+        "--all-features",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "status": 0,
+      "stderr": "2284c7e5919c0e018ee0e1b1fe409909993bc123f7609941322390cf24d44b44",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "cargo",
+        "test",
+        "--release",
+        "--locked",
+        "--offline",
+        "-p",
+        "galaxy-ism",
+        "--lib",
+        "--no-run",
+        "--message-format=json"
+      ],
+      "status": 0,
+      "stderr": "d30d87a40289e5fb8d3dcf2a0258046de06cc95382630bda72726fe560c3850d",
+      "stdout": "2f981b720e9417f7a0b41cc49504079af1fe100ea2bf08da51e8b7a63636652d"
+    },
+    {
+      "argv": [
+        "/tmp/gas-cooling-sq64ze5o/source/target/release/build/galaxy-ism/03ddedfd2599a4db/out/galaxy_ism-03ddedfd2599a4db",
+        "cooling_table::",
+        "--list",
+        "--format",
+        "terse"
+      ],
+      "status": 0,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "a9701b20575b0beee3ce1c9b71948b38965c2c38abb2ceafd89214a48dfea0c4"
+    }
+  ],
+  "cpu.max": "max 100000",
+  "crates": 85,
+  "executable": "27986d2fc106715d72d05d86f0181e8936732484bd2a8a92efda293a8b589a19",
+  "files": {
+    "crates/galaxy-ism/src/cooling_table.rs": "e8e86c7369d16a5e45b8229e245ceee210fed5f0cda28b323dcb16fc0392c142",
+    "crates/galaxy-ism/src/cooling_table/generate.rs": "d00e183fdbe8826ab67acc65ec97771a9ceeef12af1604a5c849ae92960cc883",
+    "crates/galaxy-ism/src/cooling_table/tests.rs": "1f9a200a377590e11fb03ceb36cb94734161c9d10966e82710a13d22e6afa3e1",
+    "crates/galaxy-ism/src/cooling_table/tests/zones.rs": "7201cbe37589be21cac5d580d4046c5b5c5d8371fdda0a29c02326ef4b624a74",
+    "crates/galaxy-ism/src/lib.rs": "2f652080888c72416cae00005eb261ab57bafde684d3d05a76ed0a697ac33c52"
+  },
+  "memory.max": "17179869184",
+  "nproc": 16,
+  "plan": "a21037fcf1dd7c9b8e26a68aa079bf9d848c135865890fb19bd525e6e69df2c3",
+  "profile": {
+    "CARGO_PROFILE_RELEASE_CODEGEN_UNITS": "16",
+    "CARGO_PROFILE_RELEASE_LTO": "off"
+  },
+  "revision": "4d68e568ca29012fc2ff9178d3dcad1300b7ae2a",
+  "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)\nbinary: rustc\ncommit-hash: 4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25\ncommit-date: 2026-12-22\nhost: x86_64-unknown-linux-gnu\nrelease: 1.101.0\nLLVM version: 23.1.8\n",
+  "status": "finished",
+  "tests": [
+    "cooling_table::tests::ambiguous_interpolated_energy",
+    "cooling_table::tests::direct_primordial_with_synthetic_uv",
+    "cooling_table::tests::energy_varies_across_columns",
+    "cooling_table::tests::exact_knots",
+    "cooling_table::tests::independent_interior_and_face_values",
+    "cooling_table::tests::invalid_axes",
+    "cooling_table::tests::invalid_samples",
+    "cooling_table::tests::microwave_changes_sign_once",
+    "cooling_table::tests::no_extrapolation",
+    "cooling_table::tests::provenance_and_uv_are_bound",
+    "cooling_table::tests::sign_and_stable_root",
+    "cooling_table::tests::zones::hot_enriched",
+    "cooling_table::tests::zones::hot_knots_and_feedback_bounds",
+    "cooling_table::tests::zones::hot_zero_metal",
+    "cooling_table::tests::zones::zone_enriched_16",
+    "cooling_table::tests::zones::zone_enriched_32",
+    "cooling_table::tests::zones::zone_enriched_8",
+    "cooling_table::tests::zones::zone_hot_enriched",
+    "cooling_table::tests::zones::zone_hot_zero",
+    "cooling_table::tests::zones::zone_zero_16",
+    "cooling_table::tests::zones::zone_zero_32",
+    "cooling_table::tests::zones::zone_zero_8"
+  ],
+  "threads": 4,
+  "toolchain": {
+    "cargo": {
+      "sha256": "3e345d27736d3fd84da125f6d9023c493bceaa3a8a6d5007cb3988a28fbca20e",
+      "url": "https://static.rust-lang.org/dist/2026-12-24/cargo-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+    },
+    "clippy-preview": {
+      "sha256": "f5c4516c2e69d95a10ee2103d723470654b9b8ab17c499827736df52299ea40f",
+      "url": "https://static.rust-lang.org/dist/2026-12-24/clippy-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+    },
+    "rust-std": {
+      "sha256": "6114df92459b012144a6cdefd7779549344a115cb145d55541a51cba7719b3b4",
+      "url": "https://static.rust-lang.org/dist/2026-12-24/rust-std-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+    },
+    "rustc": {
+      "sha256": "e4b015cbd2cc8abd44ab79e97f813e9f6053069ef1cb3093829d2f25e1a6baed",
+      "url": "https://static.rust-lang.org/dist/2026-12-24/rustc-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+    },
+    "rustfmt-preview": {
+      "sha256": "e7e9e6336f64abfb6931ebf86fe53f0f5a335d9f839b7e0f8e0a50ad2ea98e05",
+      "url": "https://static.rust-lang.org/dist/2026-12-24/rustfmt-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+    }
+  }
+}

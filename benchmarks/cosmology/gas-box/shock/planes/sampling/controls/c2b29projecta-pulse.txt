@@ -1,0 +1,6 @@
+test_pulse (__main__.Restriction.test_pulse) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.012s
+
+OK

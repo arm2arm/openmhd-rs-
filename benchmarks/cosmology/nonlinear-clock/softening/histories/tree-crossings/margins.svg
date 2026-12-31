@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="750" height="315" viewBox="0 0 1000 420" font-family="Arial, Helvetica, sans-serif">
+<title>Force approximation shifts three clocks across a bin boundary</title>
+<desc>At identical particle positions, two particles slow and one speeds up when the tree opening angle changes the force approximation.</desc>
+<rect width="1000" height="420" fill="white"/>
+<text x="35" y="42" text-anchor="start" font-size="27" font-weight="700" fill="#182f40">Three clock changes at the same particle positions</text>
+<text x="35" y="73" text-anchor="start" font-size="18" font-weight="400" fill="#182f40">Signed acceleration margin relative to the bin threshold, in parts per million</text>
+<circle cx="45" cy="106" r="7" fill="#18558a"/>
+<text x="62" y="112" text-anchor="start" font-size="17" font-weight="600" fill="#18558a">Direct</text>
+<rect x="162" y="99" width="14" height="14" fill="#ae471b"/>
+<text x="185" y="112" text-anchor="start" font-size="17" font-weight="600" fill="#ae471b">TreePM  θ = 0.30</text>
+<text x="35" y="154" text-anchor="start" font-size="15" font-weight="600" fill="#182f40">Particle</text>
+<text x="395" y="154" text-anchor="middle" font-size="16" font-weight="600" fill="#182f40">Coarser bin</text>
+<text x="745" y="154" text-anchor="middle" font-size="16" font-weight="600" fill="#182f40">Finer bin</text>
+<path d="M 215.0 170 V 360" stroke="#d9e3ea" stroke-width="1.5"/>
+<text x="215.0" y="385" text-anchor="middle" font-size="16" font-weight="400" fill="#182f40">-300</text>
+<path d="M 340.0 170 V 360" stroke="#d9e3ea" stroke-width="1.5"/>
+<text x="340.0" y="385" text-anchor="middle" font-size="16" font-weight="400" fill="#182f40">-200</text>
+<path d="M 465.0 170 V 360" stroke="#d9e3ea" stroke-width="1.5"/>
+<text x="465.0" y="385" text-anchor="middle" font-size="16" font-weight="400" fill="#182f40">-100</text>
+<path d="M 590.0 170 V 360" stroke="#536777" stroke-width="1.5"/>
+<text x="590.0" y="385" text-anchor="middle" font-size="16" font-weight="400" fill="#182f40">0</text>
+<path d="M 715.0 170 V 360" stroke="#d9e3ea" stroke-width="1.5"/>
+<text x="715.0" y="385" text-anchor="middle" font-size="16" font-weight="400" fill="#182f40">100</text>
+<path d="M 840.0 170 V 360" stroke="#d9e3ea" stroke-width="1.5"/>
+<text x="840.0" y="385" text-anchor="middle" font-size="16" font-weight="400" fill="#182f40">200</text>
+<text x="35" y="207" text-anchor="start" font-size="18" font-weight="600" fill="#182f40">4416</text>
+<path d="M 621.56 201 H 490.9" stroke="#7991a4" stroke-width="3"/>
+<circle cx="621.56" cy="201" r="8" fill="#18558a"/>
+<rect x="483.9" y="194" width="14" height="14" fill="#ae471b"/>
+<text x="636.56" y="207" text-anchor="start" font-size="17" font-weight="600" fill="#18558a">+25.3</text>
+<text x="475.9" y="207" text-anchor="end" font-size="17" font-weight="600" fill="#ae471b">-79.3</text>
+<text x="35" y="267" text-anchor="start" font-size="18" font-weight="600" fill="#182f40">31493</text>
+<path d="M 796.17 261 H 520.83" stroke="#7991a4" stroke-width="3"/>
+<circle cx="796.17" cy="261" r="8" fill="#18558a"/>
+<rect x="513.83" y="254" width="14" height="14" fill="#ae471b"/>
+<text x="811.17" y="267" text-anchor="start" font-size="17" font-weight="600" fill="#18558a">+164.9</text>
+<text x="505.83000000000004" y="267" text-anchor="end" font-size="17" font-weight="600" fill="#ae471b">-55.3</text>
+<text x="35" y="327" text-anchor="start" font-size="18" font-weight="600" fill="#182f40">215643</text>
+<path d="M 250.53 321 H 633.23" stroke="#7991a4" stroke-width="3"/>
+<circle cx="250.53" cy="321" r="8" fill="#18558a"/>
+<rect x="626.23" y="314" width="14" height="14" fill="#ae471b"/>
+<text x="235.53" y="327" text-anchor="end" font-size="17" font-weight="600" fill="#18558a">-271.6</text>
+<text x="648.23" y="327" text-anchor="start" font-size="17" font-weight="600" fill="#ae471b">+34.6</text>
+</svg>

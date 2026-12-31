@@ -24,6 +24,8 @@ use std::time::Instant;
 mod magnetic;
 #[path = "volume_expansion/measure.rs"]
 mod measure;
+#[path = "volume_expansion/power.rs"]
+mod power;
 #[path = "volume_expansion/sampling.rs"]
 mod sampling;
 #[path = "volume_expansion/sites.rs"]
@@ -177,26 +179,37 @@ impl State {
     // The initial periodic potential vanishes, so the entire initial field
     // is harmonic. The primitive conversion includes its energy exactly once.
     fn seed(setup: Setup, mean_field: Vec3) -> Result<(PeriodicMhd3, Vec<Point>)> {
+        Self::seed_with_transverse_motion(setup, mean_field, false)
+    }
+
+    fn seed_with_transverse_motion(
+        setup: Setup,
+        mean_field: Vec3,
+        transverse: bool,
+    ) -> Result<(PeriodicMhd3, Vec<Point>)> {
+        Self::product_seed(setup, mean_field, 3, 3, 0., 0., transverse)
+    }
+
+    fn product_seed(
+        setup: Setup,
+        mean_field: Vec3,
+        nx: usize,
+        nd: usize,
+        ax: f64,
+        phi: f64,
+        transverse: bool,
+    ) -> Result<(PeriodicMhd3, Vec<Point>)> {
         let mut sites = Vec::new();
-        let mut points = Vec::new();
-        for i in 0..N {
-            let at = [i % 3, i / 3 % 3, i / 9];
+        let n = nx as f64;
+        for i in 0..9 * nx {
+            let at = [i % nx, i / nx % 3, i / (3 * nx)];
             sites.push(Generator3 {
                 id: CellId::new(EntityId::new(1, i as u64)),
-                position: at.map(|j| (j as f64 + 0.5) / 3.),
+                position: from_fn(|k| (at[k] as f64 + 0.5) / [n, 3., 3.][k]),
                 winding: Image3::ZERO,
             });
-            let mut x = at.map(|j| j as f64 / 3.);
-            if setup.offset {
-                x[0] = wrapped(x[0] - 0.06 * (TAU * x[0] - 1.).sin() / TAU);
-            }
-            points.push(Point::from_canonical_momentum(
-                ParticleId::new(EntityId::new(2, i as u64)),
-                MD / N as f64,
-                x,
-                [0.; 3],
-            )?);
         }
+        let points = Self::point_seed(setup, nd)?;
         let eos = IdealGas::new(GAMMA)?;
         let model = Model3 {
             eos,
@@ -210,7 +223,7 @@ impl State {
             boundary: Boundary3::Periodic,
         };
         let s = if setup.offset {
-            (PI / 3.).sin() / (PI / 3.)
+            (PI / n).sin() / (PI / n)
         } else {
             0.
         };
@@ -218,19 +231,44 @@ impl State {
         let gas = PeriodicMhd3::new(domain, &sites, velocity, model, |cell| {
             let (sin, cos) = (TAU * cell.generator.position[0]).sin_cos();
             let f = 1. + 0.08 * s * cos;
+            let mut velocity = [-0.06 * s * sin, 0., 0.];
+            if transverse {
+                let [_, y, z] = cell.generator.position.map(|x| TAU * x);
+                velocity[0] += 0.009 * y.sin() * z.cos();
+                velocity[1] = -0.037 * s * y.sin();
+                velocity[2] = -0.024 * s * z.sin();
+            }
             let q = Primitive {
                 density: MG * f,
-                velocity: [-0.06 * s * sin, 0., 0.],
+                velocity,
                 pressure: PRESSURE * f.powf(GAMMA),
                 magnetic: mean_field,
             };
             Ok(CellState3 {
                 conserved: eos.conservative(q)?.map(|x| x * cell.volume),
-                potential: [0.; 3],
-                phi: 0.,
+                potential: [if ax == 0. { 0. } else { ax * sin }, 0., 0.],
+                phi,
             })
         })?;
         Ok((gas, points))
+    }
+
+    fn point_seed(setup: Setup, nd: usize) -> Result<Vec<Point>> {
+        let mut points = Vec::new();
+        for i in 0..9 * nd {
+            let at = [i % nd, i / nd % 3, i / (3 * nd)];
+            let mut x = from_fn(|k| at[k] as f64 / [nd as f64, 3., 3.][k]);
+            if setup.offset {
+                x[0] = wrapped(x[0] - 0.06 * (TAU * x[0] - 1.).sin() / TAU);
+            }
+            points.push(Point::from_canonical_momentum(
+                ParticleId::new(EntityId::new(2, i as u64)),
+                MD / (9 * nd) as f64,
+                x,
+                [0.; 3],
+            )?);
+        }
+        Ok(points)
     }
 
     fn new(setup: Setup) -> Result<Self> {
@@ -272,6 +310,16 @@ impl State {
         time: f64,
         metadata: &[u8],
     ) -> Result<(usize, Vec<Point>)> {
+        Self::read_inventory(tag, setup, time, metadata, N)
+    }
+
+    fn read_inventory(
+        tag: &str,
+        setup: Setup,
+        time: f64,
+        metadata: &[u8],
+        count: usize,
+    ) -> Result<(usize, Vec<Point>)> {
         let mut r = Decoder::new(metadata);
         check(
             r.string()? == tag
@@ -285,18 +333,18 @@ impl State {
         check(
             step <= setup.steps
                 && r.float()? == setup.a(step)
-                && r.usize()? == N
+                && r.usize()? == count
                 && time == setup.time(step)?,
             "wrong checkpoint clock or inventory",
         )?;
         let mut points = Vec::new();
-        for i in 0..N {
+        for i in 0..count {
             let id = EntityId::new(r.u64()?, r.u64()?);
             let m = r.float()?;
             let x = r.floats()?;
             check(
                 id == EntityId::new(2, i as u64)
-                    && m == MD / N as f64
+                    && m == MD / count as f64
                     && x.iter().all(|u| (0.0..1.0).contains(u)),
                 "wrong checkpoint particle",
             )?;
@@ -565,6 +613,13 @@ fn peak_kib() -> Result<usize> {
 fn main() -> Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
     let fields = args.iter().map(String::as_str).collect::<Vec<_>>();
+    if let ["short-probe", rest @ ..] = fields.as_slice() {
+        return mhd_parallel::with_threads(1, || power::short::run(rest))?;
+    }
+    if let [command @ ("power" | "balance"), rest @ ..] = fields.as_slice() {
+        let case = power::Case::parse(rest)?;
+        return mhd_parallel::with_threads(1, || power::run(case, *command == "balance"))?;
+    }
     if let ["magnetic", rest @ ..] = fields.as_slice() {
         let case = magnetic::Case::parse(rest)?;
         return mhd_parallel::with_threads(1, || magnetic::run(case))?;

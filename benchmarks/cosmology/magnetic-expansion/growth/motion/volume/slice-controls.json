@@ -1,0 +1,67 @@
+{
+  "revision": "a53218267523312e00f6110cd7c243d2758f3537",
+  "runs": {
+    "native_records": {
+      "args": [
+        "python3",
+        "-B",
+        "test_slices.py",
+        "Slices.test_native_records",
+        "-v"
+      ],
+      "command_sha256": "62f79a5887d34ecbc7b8231e944951632e78099cc3b188274aaafc570d26105b",
+      "cpu": 1,
+      "end": "Wed Dec 30 01:32:44 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "planes-volume-zero.xz": "40a70cb2323a42c7bcc7024e408eea009e0a4917c372f293428a7ce15aab7dca",
+        "slices.py": "6b9ddf6f99cc670d510313996fe9d601222a76170d310b2d70b443d485a95091",
+        "test_slices.py": "3cf8fcb554b2a3df54965aa0daf7be22a4405a7bd1c229be6fe64111507aaaf0"
+      },
+      "memory": "1Gi",
+      "name": "om26-c2slicer30a5321826-native-records.1",
+      "output_sha256": "e2dc279e3d779932fcc79df40897c1bd3aeefba9bec31a61cbd788846389bd39",
+      "progress": "test_native_records (__main__.Slices.test_native_records) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.004s\n\nOK\n",
+      "receipt": "Wed Dec 30 01:32:44 PM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\n6b9ddf6f99cc670d510313996fe9d601222a76170d310b2d70b443d485a95091  slices.py\n3cf8fcb554b2a3df54965aa0daf7be22a4405a7bd1c229be6fe64111507aaaf0  test_slices.py\n40a70cb2323a42c7bcc7024e408eea009e0a4917c372f293428a7ce15aab7dca  planes-volume-zero.xz\nWed Dec 30 01:32:44 PM UTC 2026\nstatus 0\ne2dc279e3d779932fcc79df40897c1bd3aeefba9bec31a61cbd788846389bd39  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "start": "Wed Dec 30 01:32:44 PM UTC 2026",
+      "threads": 1
+    },
+    "wrong_indices_and_width": {
+      "args": [
+        "python3",
+        "-B",
+        "test_slices.py",
+        "Slices.test_wrong_indices_and_width",
+        "-v"
+      ],
+      "command_sha256": "cb7095b110afd5628cb29e844c37cdd044c49728acd8ff635f8b13dbe7e24cbb",
+      "cpu": 1,
+      "end": "Wed Dec 30 01:32:47 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "planes-volume-zero.xz": "40a70cb2323a42c7bcc7024e408eea009e0a4917c372f293428a7ce15aab7dca",
+        "slices.py": "6b9ddf6f99cc670d510313996fe9d601222a76170d310b2d70b443d485a95091",
+        "test_slices.py": "3cf8fcb554b2a3df54965aa0daf7be22a4405a7bd1c229be6fe64111507aaaf0"
+      },
+      "memory": "1Gi",
+      "name": "om26-c2slicer30a5321826-wrong-indices-and-width.1",
+      "output_sha256": "4a19745da4a830197b3c27c7a21fb2634291a4b2a27771ec437ec6dea3487aa5",
+      "progress": "test_wrong_indices_and_width (__main__.Slices.test_wrong_indices_and_width) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+      "receipt": "Wed Dec 30 01:32:47 PM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\n6b9ddf6f99cc670d510313996fe9d601222a76170d310b2d70b443d485a95091  slices.py\n3cf8fcb554b2a3df54965aa0daf7be22a4405a7bd1c229be6fe64111507aaaf0  test_slices.py\n40a70cb2323a42c7bcc7024e408eea009e0a4917c372f293428a7ce15aab7dca  planes-volume-zero.xz\nWed Dec 30 01:32:47 PM UTC 2026\nstatus 0\n4a19745da4a830197b3c27c7a21fb2634291a4b2a27771ec437ec6dea3487aa5  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "start": "Wed Dec 30 01:32:47 PM UTC 2026",
+      "threads": 1
+    }
+  }
+}

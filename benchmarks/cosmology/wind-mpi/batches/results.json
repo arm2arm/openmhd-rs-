@@ -1,0 +1,99 @@
+{
+  "comparisons": {
+    "launch1": {
+      "after": {
+        "rounds": 0,
+        "sent_bytes": 0
+      },
+      "before": {
+        "rounds": 919,
+        "sent_bytes": 0
+      },
+      "checkpoint_sha256": "d37515586479b600ff119600abd65b48cead0e97859273745fccb63856f85b2b",
+      "events": 4092,
+      "files_checked": 6
+    },
+    "launch2": {
+      "after": {
+        "rounds": 50,
+        "sent_bytes": 983040
+      },
+      "before": {
+        "rounds": 919,
+        "sent_bytes": 15220736
+      },
+      "checkpoint_sha256": "6397d5887daa2945ef36cad766901ea3d2c03ec40978034dd9719cbbff5ef7ed",
+      "events": 4092,
+      "files_checked": 7
+    },
+    "launch4": {
+      "after": {
+        "rounds": 94,
+        "sent_bytes": 3407872
+      },
+      "before": {
+        "rounds": 919,
+        "sent_bytes": 30441472
+      },
+      "checkpoint_sha256": "d64147a13e3acde8e62d5de75224ac81308a27492e7fc38c7890ac7000890d85",
+      "events": 4092,
+      "files_checked": 9
+    },
+    "resume3": {
+      "after": {
+        "rounds": 85,
+        "sent_bytes": 2211840
+      },
+      "before": {
+        "rounds": 694,
+        "sent_bytes": 17178624
+      },
+      "checkpoint_sha256": "b42cb932d339cba7dcd6054de77acc9a836a8fca4986832179a3f89815ff3a83",
+      "events": 4092,
+      "files_checked": 8
+    },
+    "seed2": {
+      "after": {
+        "rounds": 1,
+        "sent_bytes": 98304
+      },
+      "before": {
+        "rounds": 225,
+        "sent_bytes": 3768320
+      },
+      "checkpoint_sha256": "12e5fd87718963858b80c33e0e2bb9013ad134e61fe8e584316da057af1fd0a0",
+      "events": 2048,
+      "files_checked": 7
+    },
+    "store1": {
+      "after": {
+        "rounds": 0,
+        "sent_bytes": 0
+      },
+      "before": {
+        "rounds": 0,
+        "sent_bytes": 0
+      },
+      "checkpoint_sha256": "dce275cd879245f88b4f6fbbd1b00ffa5a27b30617dac33cb2896b29b62f69df",
+      "events": 0,
+      "files_checked": 6
+    },
+    "store4": {
+      "after": {
+        "rounds": 0,
+        "sent_bytes": 327680
+      },
+      "before": {
+        "rounds": 0,
+        "sent_bytes": 327680
+      },
+      "checkpoint_sha256": "14c03bc9c5265037f59cec9c109081f6ba9f83b0ab55ad5f28151559e0f3ad29",
+      "events": 0,
+      "files_checked": 9
+    }
+  },
+  "controls": 12,
+  "refused": [
+    "mismatch3"
+  ]
+}

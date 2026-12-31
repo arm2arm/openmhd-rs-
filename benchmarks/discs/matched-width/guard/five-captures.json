@@ -1,0 +1,899 @@
+{
+  "audit_sha256": "96ff342b78badc086c30b183ba43d3c507b7183237708f0611ee5d4c4a297d18",
+  "captures": true,
+  "cases": {
+    "conditional 2-20-512-1": {
+      "budget_exact_on_overlap": false,
+      "candidate": {
+        "end": 8.25,
+        "halved": 2,
+        "max_open": "3.637978807E-14",
+        "min_density": "0.04868834036",
+        "min_pressure": "0.01046995446",
+        "peak_density": "5.157601167",
+        "repeated": 0.000360555255092843,
+        "rows": 34,
+        "steps": 5547,
+        "violations": {}
+      },
+      "candidate_sha256": "02a5df557ee3b5b221ee670a87a82f5cff2f1356771ebb97d722be1fb4d7467a",
+      "clocks_equal_on_overlap": false,
+      "differences": {
+        "beyond_print": {
+          "cooled": {
+            "count": 1,
+            "first": {
+              "candidate": "9.706395192E-9",
+              "field": "cooled",
+              "line": 35,
+              "one_digit": "1E-18",
+              "reference": "9.706395187E-9",
+              "time": 8.25
+            },
+            "largest": {
+              "candidate": "9.706395192E-9",
+              "field": "cooled",
+              "line": 35,
+              "one_digit": "1E-18",
+              "reference": "9.706395187E-9",
+              "time": 8.25
+            },
+            "max_abs": "5E-18"
+          },
+          "gravity": {
+            "count": 1,
+            "first": {
+              "candidate": "0.03308606234",
+              "field": "gravity",
+              "line": 35,
+              "one_digit": "1E-11",
+              "reference": "0.03308606205",
+              "time": 8.25
+            },
+            "largest": {
+              "candidate": "0.03308606234",
+              "field": "gravity",
+              "line": 35,
+              "one_digit": "1E-11",
+              "reference": "0.03308606205",
+              "time": 8.25
+            },
+            "max_abs": "2.9E-10"
+          },
+          "kinetic": {
+            "count": 1,
+            "first": {
+              "candidate": "0.2272150173",
+              "field": "kinetic",
+              "line": 35,
+              "one_digit": "1E-10",
+              "reference": "0.2272149991",
+              "time": 8.25
+            },
+            "largest": {
+              "candidate": "0.2272150173",
+              "field": "kinetic",
+              "line": 35,
+              "one_digit": "1E-10",
+              "reference": "0.2272149991",
+              "time": 8.25
+            },
+            "max_abs": "1.82E-8"
+          },
+          "potential": {
+            "count": 1,
+            "first": {
+              "candidate": "-0.1572788299",
+              "field": "potential",
+              "line": 35,
+              "one_digit": "1E-10",
+              "reference": "-0.1572788284",
+              "time": 8.25
+            },
+            "largest": {
+              "candidate": "-0.1572788299",
+              "field": "potential",
+              "line": 35,
+              "one_digit": "1E-10",
+              "reference": "-0.1572788284",
+              "time": 8.25
+            },
+            "max_abs": "1.5E-9"
+          },
+          "pressure": {
+            "count": 1,
+            "first": {
+              "candidate": "1.661115978",
+              "field": "pressure",
+              "line": 35,
+              "one_digit": "1E-9",
+              "reference": "1.661115999",
+              "time": 8.25
+            },
+            "largest": {
+              "candidate": "1.661115978",
+              "field": "pressure",
+              "line": 35,
+              "one_digit": "1E-9",
+              "reference": "1.661115999",
+              "time": 8.25
+            },
+            "max_abs": "2.1E-8"
+          },
+          "q": {
+            "count": 1,
+            "first": {
+              "candidate": "2.715169134",
+              "field": "q",
+              "line": 35,
+              "one_digit": "1E-9",
+              "reference": "2.715169188",
+              "time": 8.25
+            },
+            "largest": {
+              "candidate": "2.715169134",
+              "field": "q",
+              "line": 35,
+              "one_digit": "1E-9",
+              "reference": "2.715169188",
+              "time": 8.25
+            },
+            "max_abs": "5.4E-8"
+          },
+          "reynolds": {
+            "count": 1,
+            "first": {
+              "candidate": "0.06184296472",
+              "field": "reynolds",
+              "line": 35,
+              "one_digit": "1E-11",
+              "reference": "0.06184295721",
+              "time": 8.25
+            },
+            "largest": {
+              "candidate": "0.06184296472",
+              "field": "reynolds",
+              "line": 35,
+              "one_digit": "1E-11",
+              "reference": "0.06184295721",
+              "time": 8.25
+            },
+            "max_abs": "7.51E-9"
+          },
+          "viscous": {
+            "count": 1,
+            "first": {
+              "candidate": "0.001482919697",
+              "field": "viscous",
+              "line": 35,
+              "one_digit": "1E-12",
+              "reference": "0.001482919628",
+              "time": 8.25
+            },
+            "largest": {
+              "candidate": "0.001482919697",
+              "field": "viscous",
+              "line": 35,
+              "one_digit": "1E-12",
+              "reference": "0.001482919628",
+              "time": 8.25
+            },
+            "max_abs": "6.9E-11"
+          }
+        },
+        "budget": {
+          "open": {
+            "count": 14,
+            "first": {
+              "candidate": "6.543160111E-19",
+              "field": "open",
+              "line": 5,
+              "reference": "1.818989404E-14",
+              "time": 0.75
+            },
+            "largest": {
+              "candidate": "1.350031198E-15",
+              "field": "open",
+              "line": 26,
+              "reference": "3.637978807E-14",
+              "time": 6.0
+            },
+            "max_abs": "3.5029756872E-14"
+          }
+        },
+        "clocks": {
+          "halved": {
+            "count": 1,
+            "first": {
+              "candidate": "2",
+              "field": "halved",
+              "line": 35,
+              "reference": "4",
+              "time": 8.25
+            },
+            "largest": {
+              "candidate": "2",
+              "field": "halved",
+              "line": 35,
+              "reference": "4",
+              "time": 8.25
+            },
+            "max_abs": "2"
+          },
+          "steps": {
+            "count": 1,
+            "first": {
+              "candidate": "5547",
+              "field": "steps",
+              "line": 35,
+              "reference": "5580",
+              "time": 8.25
+            },
+            "largest": {
+              "candidate": "5547",
+              "field": "steps",
+              "line": 35,
+              "reference": "5580",
+              "time": 8.25
+            },
+            "max_abs": "33"
+          }
+        },
+        "extrema": {
+          "p_min": {
+            "count": 1,
+            "first": {
+              "candidate": "0.1436909119",
+              "field": "p_min",
+              "line": 35,
+              "reference": "0.1436908822",
+              "time": 8.25
+            },
+            "largest": {
+              "candidate": "0.1436909119",
+              "field": "p_min",
+              "line": 35,
+              "reference": "0.1436908822",
+              "time": 8.25
+            },
+            "max_abs": "2.97E-8"
+          },
+          "rho_max": {
+            "count": 1,
+            "first": {
+              "candidate": "3.274873758",
+              "field": "rho_max",
+              "line": 35,
+              "reference": "3.274887145",
+              "time": 8.25
+            },
+            "largest": {
+              "candidate": "3.274873758",
+              "field": "rho_max",
+              "line": 35,
+              "reference": "3.274887145",
+              "time": 8.25
+            },
+            "max_abs": "0.000013387"
+          },
+          "rho_min": {
+            "count": 1,
+            "first": {
+              "candidate": "0.2198176281",
+              "field": "rho_min",
+              "line": 35,
+              "reference": "0.2198176475",
+              "time": 8.25
+            },
+            "largest": {
+              "candidate": "0.2198176281",
+              "field": "rho_min",
+              "line": 35,
+              "reference": "0.2198176475",
+              "time": 8.25
+            },
+            "max_abs": "1.94E-8"
+          }
+        },
+        "one_digit": {
+          "potential": {
+            "count": 1,
+            "first": {
+              "candidate": "-0.1256496086",
+              "field": "potential",
+              "line": 9,
+              "one_digit": "1E-10",
+              "reference": "-0.1256496085",
+              "time": 1.75
+            },
+            "largest": {
+              "candidate": "-0.1256496086",
+              "field": "potential",
+              "line": 9,
+              "one_digit": "1E-10",
+              "reference": "-0.1256496085",
+              "time": 1.75
+            },
+            "max_abs": "1E-10"
+          }
+        }
+      },
+      "exact_science_on_overlap": false,
+      "first": {
+        "beyond_print": {
+          "candidate": "1.661115978",
+          "field": "pressure",
+          "line": 35,
+          "one_digit": "1E-9",
+          "reference": "1.661115999",
+          "time": 8.25
+        },
+        "budget": {
+          "candidate": "6.543160111E-19",
+          "field": "open",
+          "line": 5,
+          "reference": "1.818989404E-14",
+          "time": 0.75
+        },
+        "clocks": {
+          "candidate": "5547",
+          "field": "steps",
+          "line": 35,
+          "reference": "5580",
+          "time": 8.25
+        },
+        "extrema": {
+          "candidate": "0.2198176281",
+          "field": "rho_min",
+          "line": 35,
+          "reference": "0.2198176475",
+          "time": 8.25
+        },
+        "one_digit": {
+          "candidate": "-0.1256496086",
+          "field": "potential",
+          "line": 9,
+          "one_digit": "1E-10",
+          "reference": "-0.1256496085",
+          "time": 1.75
+        }
+      },
+      "first_split": {
+        "candidate": "5547",
+        "field": "steps",
+        "line": 35,
+        "reference": "5580",
+        "time": 8.25
+      },
+      "overlap_rows": 34,
+      "physical_checks": true,
+      "print_science_on_overlap": false,
+      "reference": {
+        "end": 117.0,
+        "halved": 1458,
+        "max_open": "1.455191523E-13",
+        "min_density": "0.04868834036",
+        "min_pressure": "0.01046995446",
+        "peak_density": "5.157601167",
+        "repeated": 0.02010535315369977,
+        "rows": 469,
+        "steps": 72518,
+        "violations": {}
+      },
+      "reference_covered": false,
+      "reference_sha256": "3921030b883589e2fa2072a0efe4203cf245b1c32a047880ad92b4e339be1ed0",
+      "status": "failed",
+      "workflow": "dct29r1-extg1rc2-cont1conditional2.1"
+    },
+    "conditional 53-20-512-1": {
+      "budget_exact_on_overlap": false,
+      "candidate": {
+        "end": 8.5,
+        "halved": 2,
+        "max_open": "1.818989404E-14",
+        "min_density": "0.04676356818",
+        "min_pressure": "0.01505447539",
+        "peak_density": "8.199345867",
+        "repeated": 0.00040412204485754696,
+        "rows": 35,
+        "steps": 4949,
+        "violations": {}
+      },
+      "candidate_sha256": "1e5f087b99fd00260184a3e947d8c217ab05a610afe52439eea6863e5eb28e8c",
+      "clocks_equal_on_overlap": false,
+      "differences": {
+        "beyond_print": {
+          "gravity": {
+            "count": 1,
+            "first": {
+              "candidate": "0.03123168116",
+              "field": "gravity",
+              "line": 36,
+              "one_digit": "1E-11",
+              "reference": "0.03123167675",
+              "time": 8.5
+            },
+            "largest": {
+              "candidate": "0.03123168116",
+              "field": "gravity",
+              "line": 36,
+              "one_digit": "1E-11",
+              "reference": "0.03123167675",
+              "time": 8.5
+            },
+            "max_abs": "4.41E-9"
+          },
+          "kinetic": {
+            "count": 1,
+            "first": {
+              "candidate": "0.2920090010",
+              "field": "kinetic",
+              "line": 36,
+              "one_digit": "1E-10",
+              "reference": "0.2920087710",
+              "time": 8.5
+            },
+            "largest": {
+              "candidate": "0.2920090010",
+              "field": "kinetic",
+              "line": 36,
+              "one_digit": "1E-10",
+              "reference": "0.2920087710",
+              "time": 8.5
+            },
+            "max_abs": "2.300E-7"
+          },
+          "potential": {
+            "count": 1,
+            "first": {
+              "candidate": "-0.1617187438",
+              "field": "potential",
+              "line": 36,
+              "one_digit": "1E-10",
+              "reference": "-0.1617187217",
+              "time": 8.5
+            },
+            "largest": {
+              "candidate": "-0.1617187438",
+              "field": "potential",
+              "line": 36,
+              "one_digit": "1E-10",
+              "reference": "-0.1617187217",
+              "time": 8.5
+            },
+            "max_abs": "2.21E-8"
+          },
+          "pressure": {
+            "count": 1,
+            "first": {
+              "candidate": "1.609996076",
+              "field": "pressure",
+              "line": 36,
+              "one_digit": "1E-9",
+              "reference": "1.609996230",
+              "time": 8.5
+            },
+            "largest": {
+              "candidate": "1.609996076",
+              "field": "pressure",
+              "line": 36,
+              "one_digit": "1E-9",
+              "reference": "1.609996230",
+              "time": 8.5
+            },
+            "max_abs": "1.54E-7"
+          },
+          "q": {
+            "count": 1,
+            "first": {
+              "candidate": "2.454378050",
+              "field": "q",
+              "line": 36,
+              "one_digit": "1E-9",
+              "reference": "2.454378364",
+              "time": 8.5
+            },
+            "largest": {
+              "candidate": "2.454378050",
+              "field": "q",
+              "line": 36,
+              "one_digit": "1E-9",
+              "reference": "2.454378364",
+              "time": 8.5
+            },
+            "max_abs": "3.14E-7"
+          },
+          "reynolds": {
+            "count": 1,
+            "first": {
+              "candidate": "0.07989639573",
+              "field": "reynolds",
+              "line": 36,
+              "one_digit": "1E-11",
+              "reference": "0.07989631625",
+              "time": 8.5
+            },
+            "largest": {
+              "candidate": "0.07989639573",
+              "field": "reynolds",
+              "line": 36,
+              "one_digit": "1E-11",
+              "reference": "0.07989631625",
+              "time": 8.5
+            },
+            "max_abs": "7.948E-8"
+          },
+          "viscous": {
+            "count": 1,
+            "first": {
+              "candidate": "0.001467630936",
+              "field": "viscous",
+              "line": 36,
+              "one_digit": "1E-12",
+              "reference": "0.001467630695",
+              "time": 8.5
+            },
+            "largest": {
+              "candidate": "0.001467630936",
+              "field": "viscous",
+              "line": 36,
+              "one_digit": "1E-12",
+              "reference": "0.001467630695",
+              "time": 8.5
+            },
+            "max_abs": "2.41E-10"
+          }
+        },
+        "budget": {
+          "open": {
+            "count": 30,
+            "first": {
+              "candidate": "2.664535259E-17",
+              "field": "open",
+              "line": 3,
+              "reference": "8.881784197E-18",
+              "time": 0.25
+            },
+            "largest": {
+              "candidate": "1.865174681E-16",
+              "field": "open",
+              "line": 35,
+              "reference": "3.637978807E-14",
+              "time": 8.25
+            },
+            "max_abs": "3.61932706019E-14"
+          }
+        },
+        "clocks": {
+          "halved": {
+            "count": 1,
+            "first": {
+              "candidate": "2",
+              "field": "halved",
+              "line": 36,
+              "reference": "7",
+              "time": 8.5
+            },
+            "largest": {
+              "candidate": "2",
+              "field": "halved",
+              "line": 36,
+              "reference": "7",
+              "time": 8.5
+            },
+            "max_abs": "5"
+          },
+          "steps": {
+            "count": 1,
+            "first": {
+              "candidate": "4949",
+              "field": "steps",
+              "line": 36,
+              "reference": "5027",
+              "time": 8.5
+            },
+            "largest": {
+              "candidate": "4949",
+              "field": "steps",
+              "line": 36,
+              "reference": "5027",
+              "time": 8.5
+            },
+            "max_abs": "78"
+          }
+        },
+        "extrema": {
+          "p_min": {
+            "count": 1,
+            "first": {
+              "candidate": "0.1496451576",
+              "field": "p_min",
+              "line": 36,
+              "reference": "0.1496453182",
+              "time": 8.5
+            },
+            "largest": {
+              "candidate": "0.1496451576",
+              "field": "p_min",
+              "line": 36,
+              "reference": "0.1496453182",
+              "time": 8.5
+            },
+            "max_abs": "1.606E-7"
+          },
+          "rho_max": {
+            "count": 1,
+            "first": {
+              "candidate": "4.407776240",
+              "field": "rho_max",
+              "line": 36,
+              "reference": "4.407772343",
+              "time": 8.5
+            },
+            "largest": {
+              "candidate": "4.407776240",
+              "field": "rho_max",
+              "line": 36,
+              "reference": "4.407772343",
+              "time": 8.5
+            },
+            "max_abs": "0.000003897"
+          },
+          "rho_min": {
+            "count": 1,
+            "first": {
+              "candidate": "0.2482068485",
+              "field": "rho_min",
+              "line": 36,
+              "reference": "0.2482079778",
+              "time": 8.5
+            },
+            "largest": {
+              "candidate": "0.2482068485",
+              "field": "rho_min",
+              "line": 36,
+              "reference": "0.2482079778",
+              "time": 8.5
+            },
+            "max_abs": "0.0000011293"
+          }
+        },
+        "one_digit": {}
+      },
+      "exact_science_on_overlap": false,
+      "first": {
+        "beyond_print": {
+          "candidate": "1.609996076",
+          "field": "pressure",
+          "line": 36,
+          "one_digit": "1E-9",
+          "reference": "1.609996230",
+          "time": 8.5
+        },
+        "budget": {
+          "candidate": "2.664535259E-17",
+          "field": "open",
+          "line": 3,
+          "reference": "8.881784197E-18",
+          "time": 0.25
+        },
+        "clocks": {
+          "candidate": "4949",
+          "field": "steps",
+          "line": 36,
+          "reference": "5027",
+          "time": 8.5
+        },
+        "extrema": {
+          "candidate": "0.2482068485",
+          "field": "rho_min",
+          "line": 36,
+          "reference": "0.2482079778",
+          "time": 8.5
+        }
+      },
+      "first_split": {
+        "candidate": "4949",
+        "field": "steps",
+        "line": 36,
+        "reference": "5027",
+        "time": 8.5
+      },
+      "overlap_rows": 35,
+      "physical_checks": true,
+      "print_science_on_overlap": false,
+      "reference": {
+        "end": 138.25,
+        "halved": 1448,
+        "max_open": "3.456079867E-13",
+        "min_density": "0.04676356818",
+        "min_pressure": "0.01505447539",
+        "peak_density": "8.199345867",
+        "repeated": 0.020027662517289074,
+        "rows": 554,
+        "steps": 72300,
+        "violations": {}
+      },
+      "reference_covered": false,
+      "reference_sha256": "2ce0eaa344ab807628a02868f22bc72f779c503749e7d6ac097e90b6b55ffff8",
+      "status": "failed",
+      "workflow": "dct29r1-gr1c53-conditional53.1"
+    },
+    "unconditional 2-20-512-1": {
+      "budget_exact_on_overlap": false,
+      "candidate": {
+        "end": 8.25,
+        "halved": 4,
+        "max_open": "3.637978807E-14",
+        "min_density": "0.04868834036",
+        "min_pressure": "0.01046995446",
+        "peak_density": "5.157601167",
+        "repeated": 0.0007168458781362007,
+        "rows": 34,
+        "steps": 5580,
+        "violations": {}
+      },
+      "candidate_sha256": "f684431c2d8477ea04d4be907ce084698f5a4b4a70fd71d828e01988e6b82de4",
+      "clocks_equal_on_overlap": true,
+      "differences": {
+        "beyond_print": {},
+        "budget": {
+          "open": {
+            "count": 14,
+            "first": {
+              "candidate": "6.543160111E-19",
+              "field": "open",
+              "line": 5,
+              "reference": "1.818989404E-14",
+              "time": 0.75
+            },
+            "largest": {
+              "candidate": "1.350031198E-15",
+              "field": "open",
+              "line": 26,
+              "reference": "3.637978807E-14",
+              "time": 6.0
+            },
+            "max_abs": "3.5029756872E-14"
+          }
+        },
+        "clocks": {},
+        "extrema": {},
+        "one_digit": {
+          "potential": {
+            "count": 1,
+            "first": {
+              "candidate": "-0.1256496086",
+              "field": "potential",
+              "line": 9,
+              "one_digit": "1E-10",
+              "reference": "-0.1256496085",
+              "time": 1.75
+            },
+            "largest": {
+              "candidate": "-0.1256496086",
+              "field": "potential",
+              "line": 9,
+              "one_digit": "1E-10",
+              "reference": "-0.1256496085",
+              "time": 1.75
+            },
+            "max_abs": "1E-10"
+          }
+        }
+      },
+      "exact_science_on_overlap": false,
+      "first": {
+        "budget": {
+          "candidate": "6.543160111E-19",
+          "field": "open",
+          "line": 5,
+          "reference": "1.818989404E-14",
+          "time": 0.75
+        },
+        "one_digit": {
+          "candidate": "-0.1256496086",
+          "field": "potential",
+          "line": 9,
+          "one_digit": "1E-10",
+          "reference": "-0.1256496085",
+          "time": 1.75
+        }
+      },
+      "first_split": null,
+      "overlap_rows": 34,
+      "physical_checks": true,
+      "print_science_on_overlap": true,
+      "reference": {
+        "end": 117.0,
+        "halved": 1458,
+        "max_open": "1.455191523E-13",
+        "min_density": "0.04868834036",
+        "min_pressure": "0.01046995446",
+        "peak_density": "5.157601167",
+        "repeated": 0.02010535315369977,
+        "rows": 469,
+        "steps": 72518,
+        "violations": {}
+      },
+      "reference_covered": false,
+      "reference_sha256": "3921030b883589e2fa2072a0efe4203cf245b1c32a047880ad92b4e339be1ed0",
+      "status": "incomplete",
+      "workflow": "dct29r1-extg1ru2-cont1unconditional2.1"
+    },
+    "unconditional 53-20-512-1": {
+      "budget_exact_on_overlap": false,
+      "candidate": {
+        "end": 8.5,
+        "halved": 7,
+        "max_open": "1.818989404E-14",
+        "min_density": "0.04676356818",
+        "min_pressure": "0.01505447539",
+        "peak_density": "8.199345867",
+        "repeated": 0.0013924806047344342,
+        "rows": 35,
+        "steps": 5027,
+        "violations": {}
+      },
+      "candidate_sha256": "c78d47a755e53738ac003f51e3a4d0dff2b58f977b6fd6606bcb323b09ca7155",
+      "clocks_equal_on_overlap": true,
+      "differences": {
+        "beyond_print": {},
+        "budget": {
+          "open": {
+            "count": 29,
+            "first": {
+              "candidate": "2.664535259E-17",
+              "field": "open",
+              "line": 3,
+              "reference": "8.881784197E-18",
+              "time": 0.25
+            },
+            "largest": {
+              "candidate": "1.865174681E-16",
+              "field": "open",
+              "line": 35,
+              "reference": "3.637978807E-14",
+              "time": 8.25
+            },
+            "max_abs": "3.61932706019E-14"
+          }
+        },
+        "clocks": {},
+        "extrema": {},
+        "one_digit": {}
+      },
+      "exact_science_on_overlap": true,
+      "first": {
+        "budget": {
+          "candidate": "2.664535259E-17",
+          "field": "open",
+          "line": 3,
+          "reference": "8.881784197E-18",
+          "time": 0.25
+        }
+      },
+      "first_split": null,
+      "overlap_rows": 35,
+      "physical_checks": true,
+      "print_science_on_overlap": true,
+      "reference": {
+        "end": 138.25,
+        "halved": 1448,
+        "max_open": "3.456079867E-13",
+        "min_density": "0.04676356818",
+        "min_pressure": "0.01505447539",
+        "peak_density": "8.199345867",
+        "repeated": 0.020027662517289074,
+        "rows": 554,
+        "steps": 72300,
+        "violations": {}
+      },
+      "reference_covered": false,
+      "reference_sha256": "2ce0eaa344ab807628a02868f22bc72f779c503749e7d6ac097e90b6b55ffff8",
+      "status": "incomplete",
+      "workflow": "dct29r1-extg1ru53-cont1unconditional53.1"
+    }
+  },
+  "status": "failed"
+}

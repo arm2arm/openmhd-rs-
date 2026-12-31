@@ -1,0 +1,22 @@
+om26-msj-c6f63bc90-labels.1
+873ec04c9665e3579d74fa1d098c840e1e909ad4ca275741a32b55071b6eda35  execute.sh
+
+running 1 test
+test magnetic::carried::heat::tests::crossing::paired_seeds_keep_the_labels_and_the_observer_is_read_only ... TILE 11 d6185bd88cf0f8a207997155a3e9d1f8c5e36a4d2a7fe999eb4d553720505319
+TILE 104729 95c824c20906915d5580e4d34b49c5e52882836f5b43aa0cc78dc6a8082c70a1
+TILE 130363 754d8fb68d73638f9d1b5fde3e0ed860405b89d93a6e4b985908718fad07c8f9
+TILE 155921 b358f433aa5986942d608529aab4907e439a453314040100389cb0576a3a728f
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 101 filtered out; finished in 5.79s
+
+--- REANA receipt ---
+Wed Dec 30 10:06:42 AM UTC 2026
+x86_64
+1
+max 100000
+4294967296
+c1f9d14be8e3a06ffa98f6fc43f1647600f251337828d22d4a7e52154658337e  solver
+Wed Dec 30 10:06:48 AM UTC 2026
+status 0
+1e956ecf99e582b73f21498805e3ca032960c577ce7141c49f1462cfbbf0a949  progress

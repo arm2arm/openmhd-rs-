@@ -1,0 +1,157 @@
+{
+  "ct303755ec02b-c1": {
+    "args": [
+      "timeout",
+      "420",
+      "./solver",
+      "--exact",
+      "domain::evolve::tests::balance_scope_restores_on_unwind",
+      "--nocapture"
+    ],
+    "command_sha256": "ad53747006df3a4020650a4e2621515e1abdd0d4c36fed395d74b18c60ef0914",
+    "cpu": 1,
+    "end": "Wed Dec 30 10:40:30 AM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "solver": "e42de85fa8f28a1bafbab7c08a8661c6d86f10ccb6567e38158a7f84508b8fbd"
+    },
+    "memory": "3Gi",
+    "name": "om26-ct303755ec02b-c1.1",
+    "output_sha256": "8360a7b0e73015d3b5c554fede12d4224b06c9f886c748d365b23906da8fef08",
+    "progress": "\nrunning 1 test\ntest domain::evolve::tests::balance_scope_restores_on_unwind ... \nthread 'domain::evolve::tests::balance_scope_restores_on_unwind' (19) panicked at crates/cosmology/src/domain/evolve.rs:950:45:\ninterrupted walk\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 115 filtered out; finished in 0.00s\n\n",
+    "receipt": "Wed Dec 30 10:40:30 AM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\ne42de85fa8f28a1bafbab7c08a8661c6d86f10ccb6567e38158a7f84508b8fbd  solver\nWed Dec 30 10:40:30 AM UTC 2026\nstatus 0\n8360a7b0e73015d3b5c554fede12d4224b06c9f886c748d365b23906da8fef08  progress\n",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "3221225472"
+    ],
+    "source": "3755ec024294d3dec397dcb292f66cc8adc06c7d",
+    "start": "Wed Dec 30 10:40:30 AM UTC 2026",
+    "threads": 1
+  },
+  "ct303755ec02b-c2": {
+    "args": [
+      "timeout",
+      "420",
+      "./solver",
+      "--exact",
+      "domain::evolve::tests::levels_follow_the_dyadic_clocks",
+      "--nocapture"
+    ],
+    "command_sha256": "31efbbcbb4cfbe0f4220301aa0cce240fbf2232a62867e67fc609dbe4e91483d",
+    "cpu": 1,
+    "end": "Wed Dec 30 10:40:37 AM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "solver": "e42de85fa8f28a1bafbab7c08a8661c6d86f10ccb6567e38158a7f84508b8fbd"
+    },
+    "memory": "3Gi",
+    "name": "om26-ct303755ec02b-c2.1",
+    "output_sha256": "09e23a7a4f8598bc0e328eeaa670cff300ccc01d03aea9e54c7f20aa22ef0665",
+    "progress": "\nrunning 1 test\ntest domain::evolve::tests::levels_follow_the_dyadic_clocks ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 115 filtered out; finished in 0.00s\n\n",
+    "receipt": "Wed Dec 30 10:40:36 AM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\ne42de85fa8f28a1bafbab7c08a8661c6d86f10ccb6567e38158a7f84508b8fbd  solver\nWed Dec 30 10:40:37 AM UTC 2026\nstatus 0\n09e23a7a4f8598bc0e328eeaa670cff300ccc01d03aea9e54c7f20aa22ef0665  progress\n",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "3221225472"
+    ],
+    "source": "3755ec024294d3dec397dcb292f66cc8adc06c7d",
+    "start": "Wed Dec 30 10:40:36 AM UTC 2026",
+    "threads": 1
+  },
+  "ct303755ec02b-c3": {
+    "args": [
+      "timeout",
+      "420",
+      "./solver",
+      "--exact",
+      "domain::evolve::tests::short_walks_keep_the_boundaries",
+      "--nocapture"
+    ],
+    "command_sha256": "f037e367de1a41c1f1a73595c29fbea9c863c0cd8c03544c5afc22bd5342e5a9",
+    "cpu": 1,
+    "end": "Wed Dec 30 10:40:39 AM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "solver": "e42de85fa8f28a1bafbab7c08a8661c6d86f10ccb6567e38158a7f84508b8fbd"
+    },
+    "memory": "3Gi",
+    "name": "om26-ct303755ec02b-c3.1",
+    "output_sha256": "2674d779c41839fffce513c509eb3547801020b1d5f78c0ec67961cc4cd2936d",
+    "progress": "\nrunning 1 test\ntest domain::evolve::tests::short_walks_keep_the_boundaries ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 115 filtered out; finished in 0.00s\n\n",
+    "receipt": "Wed Dec 30 10:40:39 AM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\ne42de85fa8f28a1bafbab7c08a8661c6d86f10ccb6567e38158a7f84508b8fbd  solver\nWed Dec 30 10:40:39 AM UTC 2026\nstatus 0\n2674d779c41839fffce513c509eb3547801020b1d5f78c0ec67961cc4cd2936d  progress\n",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "3221225472"
+    ],
+    "source": "3755ec024294d3dec397dcb292f66cc8adc06c7d",
+    "start": "Wed Dec 30 10:40:39 AM UTC 2026",
+    "threads": 1
+  },
+  "ct303755ec02b-c4": {
+    "args": [
+      "timeout",
+      "420",
+      "./solver",
+      "--exact",
+      "domain::evolve::tests::pace_is_relative_and_bounded",
+      "--nocapture"
+    ],
+    "command_sha256": "dc00474399970314dbeedb1acceb1f5c35417503016d613659db3276f5f36393",
+    "cpu": 1,
+    "end": "Wed Dec 30 10:40:32 AM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "solver": "e42de85fa8f28a1bafbab7c08a8661c6d86f10ccb6567e38158a7f84508b8fbd"
+    },
+    "memory": "3Gi",
+    "name": "om26-ct303755ec02b-c4.1",
+    "output_sha256": "ec4e52bcbfb3c154b4b1a8a7837f9298b6f644c98f0f83b017e31abf8d8070ae",
+    "progress": "\nrunning 1 test\ntest domain::evolve::tests::pace_is_relative_and_bounded ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 115 filtered out; finished in 0.00s\n\n",
+    "receipt": "Wed Dec 30 10:40:32 AM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\ne42de85fa8f28a1bafbab7c08a8661c6d86f10ccb6567e38158a7f84508b8fbd  solver\nWed Dec 30 10:40:32 AM UTC 2026\nstatus 0\nec4e52bcbfb3c154b4b1a8a7837f9298b6f644c98f0f83b017e31abf8d8070ae  progress\n",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "3221225472"
+    ],
+    "source": "3755ec024294d3dec397dcb292f66cc8adc06c7d",
+    "start": "Wed Dec 30 10:40:32 AM UTC 2026",
+    "threads": 1
+  },
+  "ct303755ec02s-c0": {
+    "args": [
+      "timeout",
+      "420",
+      "./solver",
+      "--exact",
+      "domain::evolve::tests::balance_scope_is_rank_thread_local",
+      "--nocapture"
+    ],
+    "command_sha256": "0397853984b6fe2dbe2a002612f2361ecd96c6c0c254a17d98b0a210e4755827",
+    "cpu": 2,
+    "end": "Wed Dec 30 10:40:35 AM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "solver": "e42de85fa8f28a1bafbab7c08a8661c6d86f10ccb6567e38158a7f84508b8fbd"
+    },
+    "memory": "3Gi",
+    "name": "om26-ct303755ec02s-c0.1",
+    "output_sha256": "f1cbde3fb4e5037705ea792257a9558f599fc962ac2125f3bbdc37757d048cda",
+    "progress": "\nrunning 1 test\ntest domain::evolve::tests::balance_scope_is_rank_thread_local ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 115 filtered out; finished in 0.00s\n\n",
+    "receipt": "Wed Dec 30 10:40:35 AM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\ne42de85fa8f28a1bafbab7c08a8661c6d86f10ccb6567e38158a7f84508b8fbd  solver\nWed Dec 30 10:40:35 AM UTC 2026\nstatus 0\nf1cbde3fb4e5037705ea792257a9558f599fc962ac2125f3bbdc37757d048cda  progress\n",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "3221225472"
+    ],
+    "source": "3755ec024294d3dec397dcb292f66cc8adc06c7d",
+    "start": "Wed Dec 30 10:40:35 AM UTC 2026",
+    "threads": 1
+  }
+}

@@ -167,7 +167,7 @@ impl Primordial {
         Ok(self.assemble(species, temperature, energy))
     }
 
-    fn assemble(&self, species: Species, temperature: f64, energy: f64) -> Evaluation {
+    pub(super) fn assemble(&self, species: Species, temperature: f64, energy: f64) -> Evaluation {
         let s = &species;
         let targets = [
             s.hi,

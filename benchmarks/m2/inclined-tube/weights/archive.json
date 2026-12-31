@@ -1,0 +1,20 @@
+{
+  "full-16": {
+    "frames": 6,
+    "identical_reference_frames": true,
+    "identical_reference_stages": true,
+    "stages": 2048
+  },
+  "short-16": {
+    "frames": 2,
+    "identical_reference_frames": true,
+    "identical_reference_stages": true,
+    "stages": 128
+  },
+  "short-32": {
+    "frames": 2,
+    "identical_reference_frames": true,
+    "identical_reference_stages": true,
+    "stages": 256
+  }
+}

@@ -1,0 +1,6 @@
+test_transfers (__main__.Observers.test_transfers) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.008s
+
+OK

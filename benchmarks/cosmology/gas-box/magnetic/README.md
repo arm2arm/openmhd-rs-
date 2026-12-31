@@ -5,6 +5,10 @@ The rules are in [PROTOCOL.md](PROTOCOL.md). They were written on 30 December 20
 **The first comparison fails.** All limits on the boxes of this project hold, but three of thirteen against AREPO do not.
 In thin gas the field is up to 1.7 times too strong. There the right answer is known without any code, and AREPO has it.
 
+The [dark gravity clock study](clocks/README.md) uses small manufactured
+boxes to test the driver and restart files. The comparisons below used the
+shared clock and retain their original limits.
+
 ## The boxes of this project
 
 <!-- replay: python3 tables.py own -->

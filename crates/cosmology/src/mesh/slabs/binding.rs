@@ -1,5 +1,5 @@
-//! Scalar volume binding on distributed grids. The inverse transform is
-//! needed only for a compact table of particle self-interaction lags.
+//! Scalar volume binding on distributed grids. The compact lag table
+//! removes self-interactions. Point queries also invert the density field.
 use super::{exchange::transpose_block, *};
 
 /// Global values on each participating rank. Gas is a continuous source.
@@ -77,7 +77,11 @@ impl Lags {
         Ok(result)
     }
 
-    fn diagonal(&self, sources: &Sources<'_>) -> Result<Vec<f64>> {
+    fn diagonal(
+        &self,
+        sources: &Sources<'_>,
+        mut specific: Option<&mut Vec<f64>>,
+    ) -> Result<Vec<f64>> {
         let mut terms = Vec::with_capacity(sources.points.len());
         for (i, &(row, m)) in sources.points.iter().enumerate() {
             let mut u = self.product(row, row, false)?;
@@ -87,7 +91,14 @@ impl Lags {
                     * (u + self.product(other, other, false)?
                         + 2. * self.product(other, row, true)?);
             }
-            terms.push(0.5 * m * (m * u));
+            let own = m * u;
+            if let Some(values) = specific.as_mut() {
+                values[i] -= own;
+                if !values[i].is_finite() {
+                    return Err("nonfinite distributed PM potential".into());
+                }
+            }
+            terms.push(0.5 * m * own);
         }
         Ok(terms)
     }
@@ -100,7 +111,29 @@ impl ParticleMesh {
         gravity: f64,
         sources: Sources<'_>,
     ) -> Result<(SlabBinding, SlabWork)> {
-        let (exchange, scale) = self.slab_plan(l, gravity, &sources, b"pm-slab-binding-v1")?;
+        self.slab_energy(l, gravity, sources, None)
+    }
+
+    /// As the scalar binding, optionally also returning one self-subtracted
+    /// potential per point in local input order. The extra inverse transform
+    /// and sample exchange are only needed for a point potential query.
+    pub(super) fn slab_energy(
+        &self,
+        l: &impl Reductions,
+        gravity: f64,
+        sources: Sources<'_>,
+        mut specific: Option<&mut Vec<f64>>,
+    ) -> Result<(SlabBinding, SlabWork)> {
+        let label: &[u8] = if specific.is_some() {
+            b"pm-slab-specific-v1"
+        } else {
+            b"pm-slab-binding-v1"
+        };
+        let (exchange, scale) = self.slab_plan(l, gravity, &sources, label)?;
+        // Only point_energy requests the specific potential.
+        debug_assert!(
+            specific.is_none() || (sources.gas.is_empty() && sources.transfer.pair.is_none())
+        );
         let n = self.side;
         let z = Cut::new(n, l, false);
         let y = Cut::new(n, l, sources.transfer.pair.is_some());
@@ -110,6 +143,14 @@ impl ParticleMesh {
             l,
             allocate(y.len(), Complex64::default()).map_err(|e| e.to_string()),
         )?;
+        let mut potential = if specific.is_some() {
+            Some(joined(
+                l,
+                allocate(y.len(), Complex64::default()).map_err(|e| e.to_string()),
+            )?)
+        } else {
+            None
+        };
         for (i, &b) in y.local().iter().enumerate() {
             for c in 0..n {
                 for a in 0..n {
@@ -125,6 +166,9 @@ impl ParticleMesh {
                     }
                     // Apply the spectral filter once to the kernel, never
                     // to the density before squaring its modulus.
+                    if let Some(values) = &mut potential {
+                        values[j] = modes[j] * weight;
+                    }
                     modes[j] = Complex64::new(modes[j].norm_sqr() * weight, 0.);
                     kernel[j] = Complex64::new(weight, 0.);
                     if let Some(pair) = &sources.transfer.pair {
@@ -140,7 +184,16 @@ impl ParticleMesh {
         let grid = self.inverse_kernel(&exchange, &z, &y, kernel)?;
         let lags = Lags::collect(l, &z, &grid);
         drop(grid);
-        let self_terms = joined(l, lags.diagonal(&sources))?;
+        let mut extra_nodes = 0;
+        let mut extra_lines = 0;
+        if let (Some(values), Some(out)) = (potential, specific.as_deref_mut()) {
+            let grid = self.inverse_kernel(&exchange, &z, &y, values)?;
+            let (rows, sampled) = sources.sample(&exchange, &z, &[grid])?;
+            extra_nodes = sampled;
+            extra_lines = 2 * z.len() + y.len();
+            *out = rows.into_flattened();
+        }
+        let self_terms = joined(l, lags.diagonal(&sources, specific))?;
         // Match the serial f64 sum identity, including the sign of
         // the diagonal for a gas-only box with no particle terms.
         let mut totals = [std::iter::empty::<f64>().sum::<f64>(); 2];
@@ -167,8 +220,8 @@ impl ParticleMesh {
             deposited_nodes: z.len(),
             spectral_nodes: y.len(),
             inverse_nodes: z.len(),
-            sampled_nodes: lags.values.len(),
-            fft_lines: (4 * z.len() + 2 * y.len()) / n,
+            sampled_nodes: lags.values.len() + extra_nodes,
+            fft_lines: (4 * z.len() + 2 * y.len() + extra_lines) / n,
         };
         Ok((energy, work))
     }

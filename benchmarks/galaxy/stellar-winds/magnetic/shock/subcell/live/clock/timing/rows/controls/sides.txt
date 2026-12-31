@@ -1,0 +1,18 @@
+om26-msu-c9fb9918c-sides.1
+1e082764d92e36cdc8f077d10602fa286bbbf6f33e19552ce248e3086f06c7dd  execute.sh
+
+running 1 test
+test gas::planar::exchange::front::one_side ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 138 filtered out; finished in 0.00s
+
+--- REANA receipt ---
+Wed Dec 30 12:30:48 PM UTC 2026
+x86_64
+1
+max 100000
+4294967296
+05d2af62a6b84298f3ee8c67860df88bbd183e54458111c9cd8d08b4434fa770  solver
+Wed Dec 30 12:30:49 PM UTC 2026
+status 0
+d252ac6c16bf99af3d12b80fcf97e7b862e0aea6c95f6ed9367d805fb6c57c5d  progress

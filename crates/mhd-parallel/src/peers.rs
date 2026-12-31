@@ -85,6 +85,10 @@ pub trait Peers: Send + Sync {
     }
     /// Take note of the wall time of a kernel. Kernels may contain others.
     fn record(&self, _kernel: &'static str, _seconds: f64) {}
+    /// Present only inside an opt-in [profile::measure] scope.
+    fn profiler(&self) -> Option<&profile::Meter> {
+        None
+    }
 }
 
 /// Run `work` and report its wall time to `peers`.
@@ -94,7 +98,7 @@ pub fn timed<T>(peers: Option<&dyn Peers>, kernel: &'static str, work: impl FnOn
         return work();
     };
     let start = std::time::Instant::now();
-    let value = work();
+    let value = profile::within(peers, kernel, work);
     peers.record(kernel, start.elapsed().as_secs_f64());
     value
 }
@@ -182,6 +186,7 @@ pub fn current() -> Option<Arc<dyn Peers>> {
 }
 
 mod layout;
+pub mod profile;
 pub use layout::PeerLayout;
 mod part;
 pub use part::{Part, ordered};

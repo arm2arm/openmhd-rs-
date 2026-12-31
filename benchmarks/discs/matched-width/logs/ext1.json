@@ -1,0 +1,86 @@
+[
+  {
+    "args": [
+      "python3",
+      "-B",
+      "test_exterior.py",
+      "Exterior.test_cadence",
+      "-v"
+    ],
+    "command_sha256": "fed28a11ff3a3913a32489fe2db29a38f06b57793e554bf1440ea07845ae7631",
+    "cpu": 1,
+    "end": "Tue Dec 29 11:53:55 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "exterior.py": "4ea63e14874fe66d6bb2284ba5aaee4d9876f2d13994761c78653b922484391b",
+      "test_exterior.py": "3fb13239c6082f74a5bd5d8ad99879d881572e7c719928f7433875c0f8430a86"
+    },
+    "memory": "2Gi",
+    "name": "dct29r1-ext1-cadence.1",
+    "output_sha256": "f4a6cfc85aecb03833933c7e1bbc4b72b17f80281ad138e0406490bceaeb019c",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "2147483648"
+    ],
+    "start": "Tue Dec 29 11:53:55 PM UTC 2026",
+    "threads": 1
+  },
+  {
+    "args": [
+      "python3",
+      "-B",
+      "test_exterior.py",
+      "Exterior.test_uniform",
+      "-v"
+    ],
+    "command_sha256": "df6ae8ea9e49e38cf511283b1ee2fb67c4d69b8978229d7cb7ee887076852afe",
+    "cpu": 1,
+    "end": "Tue Dec 29 11:53:52 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "exterior.py": "4ea63e14874fe66d6bb2284ba5aaee4d9876f2d13994761c78653b922484391b",
+      "test_exterior.py": "3fb13239c6082f74a5bd5d8ad99879d881572e7c719928f7433875c0f8430a86"
+    },
+    "memory": "2Gi",
+    "name": "dct29r1-ext1-uniform.1",
+    "output_sha256": "91d8ac47aedae88673d5a160ff106d80b1bb6d2546921d4ab3e27523342366bb",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "2147483648"
+    ],
+    "start": "Tue Dec 29 11:53:52 PM UTC 2026",
+    "threads": 1
+  },
+  {
+    "args": [
+      "python3",
+      "-B",
+      "test_exterior.py",
+      "Exterior.test_wave",
+      "-v"
+    ],
+    "command_sha256": "0832afa4d707ea3711d37040e05fbaaaf1ae01405123a373b3f48719830fb428",
+    "cpu": 1,
+    "end": "Tue Dec 29 11:53:57 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "exterior.py": "4ea63e14874fe66d6bb2284ba5aaee4d9876f2d13994761c78653b922484391b",
+      "test_exterior.py": "3fb13239c6082f74a5bd5d8ad99879d881572e7c719928f7433875c0f8430a86"
+    },
+    "memory": "2Gi",
+    "name": "dct29r1-ext1-wave.1",
+    "output_sha256": "d68b1fef2129cf7d41ed7b9411164d3069ac953503e87079a878e309da23bee1",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "2147483648"
+    ],
+    "start": "Tue Dec 29 11:53:57 PM UTC 2026",
+    "threads": 1
+  }
+]

@@ -1,0 +1,185 @@
+{
+  "source": "2dd890557f2eab542eb56cb553649bb350799106",
+  "controls": [
+    {
+      "name": "om26-copa2dd89055t-ctrl0.1",
+      "args": [
+        "timeout",
+        "120",
+        "./solver",
+        "--exact",
+        "isolated::opening::tests::reciprocal_opening",
+        "--nocapture"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "799f29d2f6393f12611a84e9d1a25c196f07dcb5f3b14f6a445349c2ccffef72"
+      },
+      "command_sha256": "2b433b2ca2837fe3a70796725f265d134553577285a6314f72c28468399d4143",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "6690428024c19332fd465f8d9c6506267a166ae01b25a75560b1e333da5dd90e",
+      "start": "Wed Dec 30 10:26:04 AM UTC 2026",
+      "end": "Wed Dec 30 10:26:04 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "receipt": "Wed Dec 30 10:26:04 AM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n799f29d2f6393f12611a84e9d1a25c196f07dcb5f3b14f6a445349c2ccffef72  solver\nWed Dec 30 10:26:04 AM UTC 2026\nstatus 0\n6690428024c19332fd465f8d9c6506267a166ae01b25a75560b1e333da5dd90e  progress\n",
+      "progress": "\nrunning 1 test\ntest isolated::opening::tests::reciprocal_opening ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 26 filtered out; finished in 0.00s\n\n"
+    },
+    {
+      "name": "om26-copa2dd89055t-ctrl1.1",
+      "args": [
+        "timeout",
+        "120",
+        "./solver",
+        "--exact",
+        "isolated::opening::tests::signed_transport",
+        "--nocapture"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "799f29d2f6393f12611a84e9d1a25c196f07dcb5f3b14f6a445349c2ccffef72"
+      },
+      "command_sha256": "f533fb31fc14a2fa5aefd67974ff3444a7d1161366a0b3da6de41999815c6c55",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "0dcec4cdcd9b4bdee2821e3fa0b1a0b8fe219bf05c9a2e2b1b4ef032576ba3e4",
+      "start": "Wed Dec 30 10:26:08 AM UTC 2026",
+      "end": "Wed Dec 30 10:26:08 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "receipt": "Wed Dec 30 10:26:08 AM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n799f29d2f6393f12611a84e9d1a25c196f07dcb5f3b14f6a445349c2ccffef72  solver\nWed Dec 30 10:26:08 AM UTC 2026\nstatus 0\n0dcec4cdcd9b4bdee2821e3fa0b1a0b8fe219bf05c9a2e2b1b4ef032576ba3e4  progress\n",
+      "progress": "\nrunning 1 test\ntest isolated::opening::tests::signed_transport ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 26 filtered out; finished in 0.00s\n\n"
+    },
+    {
+      "name": "om26-copa2dd89055t-ctrl2.1",
+      "args": [
+        "timeout",
+        "120",
+        "./solver",
+        "--exact",
+        "isolated::tests::finite_cube_has_no_periodic_images_or_self_force",
+        "--nocapture"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "799f29d2f6393f12611a84e9d1a25c196f07dcb5f3b14f6a445349c2ccffef72"
+      },
+      "command_sha256": "0c572d8a79e8c8db0c9ea226ea6656767ad51c6b955a3ccca67da0e8960a045e",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "387c54d5adb096f52e3ca3922c99abc62fd3a02142fe060776a96b6af60821da",
+      "start": "Wed Dec 30 10:26:06 AM UTC 2026",
+      "end": "Wed Dec 30 10:26:06 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "receipt": "Wed Dec 30 10:26:06 AM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n799f29d2f6393f12611a84e9d1a25c196f07dcb5f3b14f6a445349c2ccffef72  solver\nWed Dec 30 10:26:06 AM UTC 2026\nstatus 0\n387c54d5adb096f52e3ca3922c99abc62fd3a02142fe060776a96b6af60821da  progress\n",
+      "progress": "\nrunning 1 test\ntest isolated::tests::finite_cube_has_no_periodic_images_or_self_force ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 26 filtered out; finished in 0.00s\n\n"
+    },
+    {
+      "name": "om26-copa2dd89055t-ctrl3.1",
+      "args": [
+        "timeout",
+        "120",
+        "./solver",
+        "--exact",
+        "isolated::tests::heun_work_closes_the_pair_energy",
+        "--nocapture"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "799f29d2f6393f12611a84e9d1a25c196f07dcb5f3b14f6a445349c2ccffef72"
+      },
+      "command_sha256": "3f8f1aab90406117452584d7b0c6f629304a3f6aa1fe2877b668207ada4cf2d1",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "5d0d5974366d329ae1c655df9ad7ce5014f8e8ba1e72e1c71291bb3578baade4",
+      "start": "Wed Dec 30 10:25:45 AM UTC 2026",
+      "end": "Wed Dec 30 10:25:45 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "receipt": "Wed Dec 30 10:25:45 AM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n799f29d2f6393f12611a84e9d1a25c196f07dcb5f3b14f6a445349c2ccffef72  solver\nWed Dec 30 10:25:45 AM UTC 2026\nstatus 0\n5d0d5974366d329ae1c655df9ad7ce5014f8e8ba1e72e1c71291bb3578baade4  progress\n",
+      "progress": "\nrunning 1 test\ntest isolated::tests::heun_work_closes_the_pair_energy ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 26 filtered out; finished in 0.00s\n\n"
+    },
+    {
+      "name": "om26-copa2dd89055t-ctrl4.1",
+      "args": [
+        "timeout",
+        "120",
+        "./solver",
+        "--exact",
+        "isolated::tests::magnetic_step_exchanges_gas_and_potential_energy",
+        "--nocapture"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "799f29d2f6393f12611a84e9d1a25c196f07dcb5f3b14f6a445349c2ccffef72"
+      },
+      "command_sha256": "9b19e08878986bf61f10cf1a7415ce7051c128b08453ee70c069beffe905c4f5",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "386877a189df1df0f6fe2a98aca425f8d9699984ea5b7de763feaf63517ee6b3",
+      "start": "Wed Dec 30 10:26:02 AM UTC 2026",
+      "end": "Wed Dec 30 10:26:02 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "receipt": "Wed Dec 30 10:26:02 AM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n799f29d2f6393f12611a84e9d1a25c196f07dcb5f3b14f6a445349c2ccffef72  solver\nWed Dec 30 10:26:02 AM UTC 2026\nstatus 0\n386877a189df1df0f6fe2a98aca425f8d9699984ea5b7de763feaf63517ee6b3  progress\n",
+      "progress": "\nrunning 1 test\ntest isolated::tests::magnetic_step_exchanges_gas_and_potential_energy ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 26 filtered out; finished in 0.11s\n\n"
+    },
+    {
+      "name": "om26-copa2dd89055t-ctrl5.1",
+      "args": [
+        "timeout",
+        "120",
+        "./solver",
+        "--exact",
+        "isolated::tests::isolated_options_are_closed",
+        "--nocapture"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "799f29d2f6393f12611a84e9d1a25c196f07dcb5f3b14f6a445349c2ccffef72"
+      },
+      "command_sha256": "f9f7cdfc0b321f7f9d4e8b64efd15b30fdfb686de9389c5746cb5c54d59870f3",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "5d7468101e3a419fe6be046b7b5c3ba25137c11336fae665fed7f872370d1ad3",
+      "start": "Wed Dec 30 10:25:59 AM UTC 2026",
+      "end": "Wed Dec 30 10:25:59 AM UTC 2026",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "receipt": "Wed Dec 30 10:25:59 AM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n799f29d2f6393f12611a84e9d1a25c196f07dcb5f3b14f6a445349c2ccffef72  solver\nWed Dec 30 10:25:59 AM UTC 2026\nstatus 0\n5d7468101e3a419fe6be046b7b5c3ba25137c11336fae665fed7f872370d1ad3  progress\n",
+      "progress": "\nrunning 1 test\ntest isolated::tests::isolated_options_are_closed ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 26 filtered out; finished in 0.00s\n\n"
+    }
+  ]
+}

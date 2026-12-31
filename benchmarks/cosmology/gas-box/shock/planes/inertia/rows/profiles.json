@@ -1,0 +1,60 @@
+{
+  "cpu": 1,
+  "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+  "launcher_revision": "03295c40d45849c76fc3fca62a61e9b096b761fa",
+  "memory": "2Gi",
+  "runs": {
+    "affine-32-1": {
+      "args": [
+        "timeout",
+        "1800",
+        "./solver",
+        "affine",
+        "32",
+        "1"
+      ],
+      "command_sha256": "acd1edc7a59860672376bce60af3f7ff7409431f657faa950d75ee53ae25031e",
+      "ended": "2026-12-30T16:15:25",
+      "name": "om26-inert-03295c40-affine-32-1.1",
+      "output_sha256": "82a63c1d9724a5ea7af8b49f1f7e9beb6f549ac10bb716d9827fd1093ec244da",
+      "progress": null,
+      "receipt": "Wed Dec 30 04:15:17 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\nacd1edc7a59860672376bce60af3f7ff7409431f657faa950d75ee53ae25031e  execute.sh\nWed Dec 30 04:15:17 PM UTC 2026\nstatus 0\n82a63c1d9724a5ea7af8b49f1f7e9beb6f549ac10bb716d9827fd1093ec244da  progress\n8e2a75e722836f403bbc571e893ade250395ee00b24838263cccb3e41696c20d  profile.gz\n",
+      "started": "2026-12-30T16:15:16"
+    },
+    "affine-64-1": {
+      "args": [
+        "timeout",
+        "1800",
+        "./solver",
+        "affine",
+        "64",
+        "1"
+      ],
+      "command_sha256": "9763564a00b90734111dada6a8222fc911d3c5a43beccf2923a56447bce511cc",
+      "ended": "2026-12-30T16:15:21",
+      "name": "om26-inert-03295c40-affine-64-1.1",
+      "output_sha256": "358ac1191ab3130d0a2c88a199d8b65e267653d7c37ff7e3d5e01c264de9f105",
+      "progress": null,
+      "receipt": "Wed Dec 30 04:15:15 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n9763564a00b90734111dada6a8222fc911d3c5a43beccf2923a56447bce511cc  execute.sh\nWed Dec 30 04:15:16 PM UTC 2026\nstatus 0\n358ac1191ab3130d0a2c88a199d8b65e267653d7c37ff7e3d5e01c264de9f105  progress\n2d41b2fb2aeeb52e387d0779df518406d0e853903e035cb9eb473c7ffe8a044e  profile.gz\n",
+      "started": "2026-12-30T16:15:15"
+    },
+    "affine-64-2": {
+      "args": [
+        "timeout",
+        "1800",
+        "./solver",
+        "affine",
+        "64",
+        "2"
+      ],
+      "command_sha256": "07b5e13f7d73e6b3003ce4e9e611556e76878de243487927c6ff39ebc297e7e1",
+      "ended": "2026-12-30T16:15:21",
+      "name": "om26-inert-03295c40-affine-64-2.1",
+      "output_sha256": "cf3944c68f3611361d2d03418c2aff5997a7aee5f8cf42ec78196cda8ac9d2cc",
+      "progress": null,
+      "receipt": "Wed Dec 30 04:15:13 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n07b5e13f7d73e6b3003ce4e9e611556e76878de243487927c6ff39ebc297e7e1  execute.sh\nWed Dec 30 04:15:13 PM UTC 2026\nstatus 0\ncf3944c68f3611361d2d03418c2aff5997a7aee5f8cf42ec78196cda8ac9d2cc  progress\n8f513924b763502fed52b974ebd00f9fe8682fc23ee13245d4a46140d210bbe6  profile.gz\n",
+      "started": "2026-12-30T16:15:12"
+    }
+  },
+  "threads": 1
+}

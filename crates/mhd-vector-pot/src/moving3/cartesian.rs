@@ -1,15 +1,17 @@
-//! Optional high-order face **averages** on regular periodic cubes.
+//! Optional high-order face **averages** on regular periodic cubes or
+//! explicitly checked rectangular products.
 //! A one-dimensional reconstruction of the transversely integrated quantity
 //! needs only cell averages on the line normal to the face.
 use super::*;
 use moving_mesh::three_d::operator_mesh::OperatorMesh3;
+mod product;
 
 struct Line {
     owners: [usize; 16],
     width: usize,
 }
 
-pub(super) struct Lines(Vec<Line>);
+pub(super) struct Lines(Vec<Line>, Option<Vec<product::Pair>>);
 
 /// Each side needs width-1 cells. Use only a stencil whose union fits
 /// before the first wrap, even in a rectangular periodic domain.
@@ -28,6 +30,10 @@ fn distinct_width(owners: &[usize; 16]) -> usize {
 }
 
 impl Lines {
+    pub(super) fn product(mesh: &OperatorMesh3) -> Result<Self> {
+        product::build(mesh)
+    }
+
     pub(super) fn build(mesh: &OperatorMesh3, distinct: bool) -> Result<Self> {
         let h = mesh.cells()[0].volume.cbrt();
         let err = "Cartesian HLLD requires uniform periodic cubic cells";
@@ -77,7 +83,7 @@ impl Lines {
                 }
             })
             .collect();
-        Ok(Self(lines))
+        Ok(Self(lines, None))
     }
 
     pub(super) fn stencil(&self, j: usize) -> &[usize] {
@@ -105,6 +111,19 @@ impl Lines {
             if weight == 0. {
                 break;
             }
+        }
+        if let Some(coeff) = &self.1 {
+            if weight == 0. {
+                return compact;
+            }
+            return std::array::from_fn(|s| {
+                std::array::from_fn(|k| {
+                    let high = face_average(&coeff[face][s], 1., |i| {
+                        averages[line[if s == 0 { i } else { 5 - i }]][k]
+                    });
+                    compact[s][k] + weight * (high - compact[s][k])
+                })
+            });
         }
         // The narrow union is used only when six distinct owners exist.
         let compact = if weight < 1. && slip > 0. && *width >= 6 {
@@ -527,16 +546,19 @@ mod tests {
         assert_eq!(slip_weight(-0.5, 0., 1.5, b, a), 0.5);
         assert_eq!(slip_weight(0.5, 0.5, 1.5, a, b), 0.);
         let ids = std::array::from_fn(|i| i);
-        let lines = Lines(vec![
-            Line {
-                owners: ids,
-                width: 16,
-            },
-            Line {
-                owners: std::array::from_fn(|i| 15 - i),
-                width: 16,
-            },
-        ]);
+        let lines = Lines(
+            vec![
+                Line {
+                    owners: ids,
+                    width: 16,
+                },
+                Line {
+                    owners: std::array::from_fn(|i| 15 - i),
+                    width: 16,
+                },
+            ],
+            None,
+        );
         let mut gas = [a; 16];
         for (i, q) in gas.iter_mut().enumerate() {
             q[1] = (i as f64) / 8.;

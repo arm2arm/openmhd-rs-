@@ -1,4 +1,5 @@
 //! Checks A to C of benchmarks/cosmology/treepm/distributed/PROTOCOL.md.
+mod single_pass;
 mod threads;
 use cosmology::{
     ComovingParticle, ComovingSystem, DistributedTreePm, EntityId, FlatLambdaCdm, Multipole,

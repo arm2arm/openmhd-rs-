@@ -1,0 +1,684 @@
+{
+  "archives": {
+    "a-0.0156.bin.gz": "55839733e330ade1f8510134a858598b4959113082e922653a75b4511b6fa264",
+    "a-0.0156.bin.ids.gz": "8b19f46be4afde847dcb1ba2bd2929e04edd54df93d8e6765c72ca8e12faeab2",
+    "a-0.0157.bin.gz": "d8d2276108ab8734b540aab7585aba82053c3c4cd9f138ca5ba44418aef05a57",
+    "a-0.0157.bin.ids.gz": "244ba1b8377e98c9723b9b0af3a7d9cbd1609df0bee87c20c2fb9b930521650d",
+    "motion.txt.gz": "81bbfcb1e2257e3982114b71c926cce8db0973d278b624b3a4ba270399c6ce4e",
+    "restart.bin.gz": "90f35025466c80138108d79046d9c864212a90032366ca747d4f0135cfdd1324",
+    "restart.bin.ids.gz": "f084e839bccb01c67da4a78e905b030279fb748d93cacd32737c878be427ce94"
+  },
+  "builds": {
+    "base": {
+      "commit": "0f3f417460c33716ea8497fad80bdfd88ca84f00",
+      "sha256": {
+        "cosmic-box": "4547751080b744d0f9aee813ab4acce12e79252ea800c49b64878dc140eb422e",
+        "src.tgz": "50229ecad930acd0111df1dde724c64d09f5859675c639178af6741bf0b843ed"
+      }
+    },
+    "initial": {
+      "commit": "dbcec0edce2c825499a6c8397dbe6bcf822b9ddf",
+      "sha256": {
+        "cosmic-box": "9ce9b2fd03e435e897b228ca672605efe9cbe0bb6e397e15e13df1a5582bc7d3",
+        "cosmic_ids": "3640301d9ccbc50fae45d054a78e889392ca1b00f00f0a49796c40f114227083",
+        "cosmic_motion": "852a7ff4facbd7590280ee13b7e186fd40899e9aaecba2ac1cc71628f3bfe12c",
+        "src.tgz": "168c40f626a1e122b7092cd1e07f4a176e07098f147699016c3a7088fd3e0f5b"
+      }
+    },
+    "new": {
+      "commit": "72afc7e81aa2ee0d1b17943c9c9d03080bc00b1f",
+      "sha256": {
+        "cosmic-box": "53cee1c9e376b7c4360ecab1128059a47f7a253e4cd0cca41fa21919cee5517f",
+        "cosmic_ids": "306d22d3704ee560ea0d39e22de902a319d6856c0eb36dbc9ebf3fc9bddd4577",
+        "cosmic_motion": "852a7ff4facbd7590280ee13b7e186fd40899e9aaecba2ac1cc71628f3bfe12c",
+        "src.tgz": "2b7f7e696ef11f15b8430ee545a6734b0c364e7940a9eaa03832d79ecd22f241"
+      }
+    }
+  },
+  "controls": [
+    {
+      "args": [
+        "timeout",
+        "600",
+        "./solver",
+        "a_run_keeps_its_mesh_motion",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "45eaac36d39d78040dc746cf39c734df723607e5a03223e630891231be83be33",
+      "cpu": 1,
+      "downloads": {},
+      "end": "Wed Dec 30 12:22:00 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "852a7ff4facbd7590280ee13b7e186fd40899e9aaecba2ac1cc71628f3bfe12c"
+      },
+      "memory": "2Gi",
+      "name": "om26-c2b30idmotiona-a-run-keeps-its-mesh-motion.1",
+      "output_sha256": "0385dadf653ee06a66dd4b0080ab39c09b07955b63bebb935c8282a03891b2d5",
+      "progress": "\nrunning 1 test\ntest a_run_keeps_its_mesh_motion ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s\n\n",
+      "receipt_sha256": "f6b35d9637063178bf9a3b27829445b9bf62b6c7d9e51b3f6b05eb7b1bf09c29",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "start": "Wed Dec 30 12:22:00 AM UTC 2026",
+      "status": 0,
+      "threads": 1
+    },
+    {
+      "args": [
+        "timeout",
+        "600",
+        "./solver",
+        "a_run_keeps_its_mesh_motion",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "45eaac36d39d78040dc746cf39c734df723607e5a03223e630891231be83be33",
+      "cpu": 1,
+      "downloads": {},
+      "end": "Wed Dec 30 12:23:34 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "852a7ff4facbd7590280ee13b7e186fd40899e9aaecba2ac1cc71628f3bfe12c"
+      },
+      "memory": "2Gi",
+      "name": "om26-c2b30idmotionb-a-run-keeps-its-mesh-motion.1",
+      "output_sha256": "0d6376f6872d0254d034cb9d3497d68cc881d47afef903299599b17c7f1bf2d3",
+      "progress": "\nrunning 1 test\ntest a_run_keeps_its_mesh_motion ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.05s\n\n",
+      "receipt_sha256": "b002be769a7dae96017d3c6e67988d0cea9f02ff80db5f3faf28a9e73abb5a15",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "start": "Wed Dec 30 12:23:34 AM UTC 2026",
+      "status": 0,
+      "threads": 1
+    },
+    {
+      "args": [
+        "timeout",
+        "600",
+        "./solver",
+        "three_ranks_match_serial",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "901bd22b269683514dbf2d3dae12da0120e542a11bd0140483d348a4dd0c3d1d",
+      "cpu": 4,
+      "downloads": {},
+      "end": "Wed Dec 30 12:22:09 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "3640301d9ccbc50fae45d054a78e889392ca1b00f00f0a49796c40f114227083"
+      },
+      "memory": "4Gi",
+      "name": "om26-c2b30idmultia-three-ranks-match-serial.1",
+      "output_sha256": "d9049b4e39930597bee60b313779f21bcd07bc13fdce4390a280b6563193d92a",
+      "progress": "\nrunning 1 test\ntest three_ranks_match_serial ... \nthread 'three_ranks_match_serial' (19) panicked at crates/galaxy-sim/tests/cosmic_ids.rs:46:58:\ncalled `Result::unwrap()` on an `Err` value: Gravity(\"invalid Gaussian force cutoff must fit the periodic half-box\")\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\nFAILED\n\nfailures:\n\nfailures:\n    three_ranks_match_serial\n\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.01s\n\n",
+      "receipt_sha256": "61e340ed216cc31825ee394e0131d4037e5bc5f9535de2b1204b1f1db68cd24b",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ],
+      "start": "Wed Dec 30 12:22:09 AM UTC 2026",
+      "status": 101,
+      "threads": 1
+    },
+    {
+      "args": [
+        "timeout",
+        "600",
+        "./solver",
+        "three_ranks_match_serial",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "48b0670c7cc98fd28df99dd06f563997c8f7a2107ad90dcbfa530604d6f2585f",
+      "cpu": 4,
+      "downloads": {},
+      "end": "Wed Dec 30 12:23:46 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "306d22d3704ee560ea0d39e22de902a319d6856c0eb36dbc9ebf3fc9bddd4577"
+      },
+      "memory": "4Gi",
+      "name": "om26-c2b30idmultib-three-ranks-match-serial.1",
+      "output_sha256": "906870999c161e319c217c858909bfbb2d5efe1fa6f38e48247b3ce11d0a6cea",
+      "progress": "\nrunning 1 test\ntest three_ranks_match_serial ... a-0.0156.bin 775d480260b4ac18e07ec7739eb834a7e49cc332cd04d85cc7c838f88a04f15d\na-0.0156.bin.ids 7c3ee353048cc588eb6e846e6f26691a5ca0e8853eb2ad96de9ece53935f41bb\nrestart.bin ec193b3b93b55b9d4809b863a4229d8eeeec7736d0460916125476dd355e03bb\nrestart.bin.ids 0ab70d07c88607b331575c3d86ffc82b63aa48050b4875efaa2eec889beffdec\ntwice.bin 779bc9742c152705067d93c2d72a05f11a8a3248a82c6cc225ec4c67a90465b6\ntwice.bin.ids 872bff0bacf3af7d902bccb82fa65957675ea22bf38d062484bb7ffdec7b2ed1\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 5.30s\n\n",
+      "receipt_sha256": "597f9b6a8e0f2e8f310215cdd6aa37742a3e7cd1afc60b0812d40c65a36a70ed",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ],
+      "start": "Wed Dec 30 12:23:41 AM UTC 2026",
+      "status": 0,
+      "threads": 1
+    },
+    {
+      "args": [
+        "timeout",
+        "600",
+        "./solver",
+        "gas",
+        "unused",
+        "8",
+        "0.0157",
+        "0.08",
+        "."
+      ],
+      "command_sha256": "b807617cee8427bdd6aa0faa576feb9df0fd3eceaea65b766f919d2525f6d6af",
+      "companions": [],
+      "cpu": 1,
+      "downloads": {
+        "a-0.0157.bin": "f1bda5c38e30aa7ae753dbca3273a1e4e3ccae4647db51d057dca5867f89aa5a",
+        "history.tsv": "643b559d4b0bce5acb8c812d3d46e6ba2d297a39ac57cec9799d8a1dee23cee9",
+        "restart.bin": "f1bda5c38e30aa7ae753dbca3273a1e4e3ccae4647db51d057dca5867f89aa5a"
+      },
+      "end": "Wed Dec 30 12:24:45 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "a-0.0156.bin": "775d480260b4ac18e07ec7739eb834a7e49cc332cd04d85cc7c838f88a04f15d",
+        "motion.txt": "18fd2813d801c3ecc16decbec3ab96fcd2cfab060d17a4641a727ee3e982ad23",
+        "restart.bin": "7645a61a8458eb3cbfdbdaf7c51e9cd3e84ffe0652c332ac701c18032de02aea",
+        "solver": "53cee1c9e376b7c4360ecab1128059a47f7a253e4cd0cca41fa21919cee5517f"
+      },
+      "memory": "2Gi",
+      "name": "om26-c2b30idnewb-sort.1",
+      "output_sha256": "ff7a0bab684393e8adddafa7144174f3f31dcfb0597972e6421ac39d8a0fefd5",
+      "progress": "COMPLETE a = 0.0157 in 64 steps, 0.81 s for each of the last 1\n",
+      "receipt_sha256": "16f21f755a5dcc6e0d4f4a75229dba163c9581b9b7981fd80183663ee1d1f82d",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "start": "Wed Dec 30 12:24:43 AM UTC 2026",
+      "status": 0,
+      "threads": 1
+    },
+    {
+      "args": [
+        "timeout",
+        "600",
+        "./solver",
+        "gas",
+        "unused",
+        "8",
+        "0.0157",
+        "0.08",
+        "."
+      ],
+      "command_sha256": "00e20bbcba16d337c816016c53ff3da618fba71b2337685cc625e39dfad08cb2",
+      "companions": [],
+      "cpu": 1,
+      "downloads": {
+        "a-0.0157.bin": "f1bda5c38e30aa7ae753dbca3273a1e4e3ccae4647db51d057dca5867f89aa5a",
+        "history.tsv": "643b559d4b0bce5acb8c812d3d46e6ba2d297a39ac57cec9799d8a1dee23cee9",
+        "restart.bin": "f1bda5c38e30aa7ae753dbca3273a1e4e3ccae4647db51d057dca5867f89aa5a"
+      },
+      "end": "Wed Dec 30 12:24:43 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "a-0.0156.bin": "775d480260b4ac18e07ec7739eb834a7e49cc332cd04d85cc7c838f88a04f15d",
+        "motion.txt": "18fd2813d801c3ecc16decbec3ab96fcd2cfab060d17a4641a727ee3e982ad23",
+        "restart.bin": "7645a61a8458eb3cbfdbdaf7c51e9cd3e84ffe0652c332ac701c18032de02aea",
+        "solver": "4547751080b744d0f9aee813ab4acce12e79252ea800c49b64878dc140eb422e"
+      },
+      "memory": "2Gi",
+      "name": "om26-c2b30idoldb-sort.1",
+      "output_sha256": "ff7a0bab684393e8adddafa7144174f3f31dcfb0597972e6421ac39d8a0fefd5",
+      "progress": "COMPLETE a = 0.0157 in 64 steps, 0.81 s for each of the last 1\n",
+      "receipt_sha256": "eff4c64ac0a54814d4223a6ea8e6974fff960ef309011c952ec67bae8aea357a",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "start": "Wed Dec 30 12:24:41 AM UTC 2026",
+      "status": 0,
+      "threads": 1
+    },
+    {
+      "args": [
+        "timeout",
+        "600",
+        "./solver",
+        "reject_bad_mapping",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "738deb20c18dbcfe68c7953198421ab698312f226524d9883d9e1a0b33375a15",
+      "cpu": 1,
+      "downloads": {},
+      "end": "Wed Dec 30 12:22:04 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "3640301d9ccbc50fae45d054a78e889392ca1b00f00f0a49796c40f114227083"
+      },
+      "memory": "2Gi",
+      "name": "om26-c2b30idonea-reject-bad-mapping.1",
+      "output_sha256": "5bef8bcf84e3daa3b51c798ee9131567ebf61a425dffa907295b78b72bb489f9",
+      "progress": "\nrunning 1 test\ntest reject_bad_mapping ... \nthread 'reject_bad_mapping' (20) panicked at crates/galaxy-sim/tests/cosmic_ids.rs:46:58:\ncalled `Result::unwrap()` on an `Err` value: Gravity(\"invalid Gaussian force cutoff must fit the periodic half-box\")\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\nFAILED\n\nfailures:\n\nfailures:\n    reject_bad_mapping\n\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.01s\n\n",
+      "receipt_sha256": "782d5992c978adccadc3e57d0bee7a83385476578f382f22561e7b0402d5e27b",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "start": "Wed Dec 30 12:22:04 AM UTC 2026",
+      "status": 101,
+      "threads": 1
+    },
+    {
+      "args": [
+        "timeout",
+        "600",
+        "./solver",
+        "reject_incompatible_modes",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "04ebd0cb3549afc4f146b5193c5c492ce7d4c5777b3f7f84244d6c76e3cc1edf",
+      "cpu": 1,
+      "downloads": {},
+      "end": "Wed Dec 30 12:22:26 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "3640301d9ccbc50fae45d054a78e889392ca1b00f00f0a49796c40f114227083"
+      },
+      "memory": "2Gi",
+      "name": "om26-c2b30idonea-reject-incompatible-modes.1",
+      "output_sha256": "0b949fe6b0212a05e1c9eead6e7353b919831fb3076e18e091017b0900906647",
+      "progress": "\nrunning 1 test\ntest reject_incompatible_modes ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s\n\n",
+      "receipt_sha256": "3fce9e784d788a7a904f84ac12f88d5ce874c43d82ae6de333ff454d29139346",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "start": "Wed Dec 30 12:22:26 AM UTC 2026",
+      "status": 0,
+      "threads": 1
+    },
+    {
+      "args": [
+        "timeout",
+        "600",
+        "./solver",
+        "two_serial_permutations",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "ee62fdc994d4568aa9b3ab5bfdde8a5ca2ab175a70706e0d03c5d529af7bc349",
+      "cpu": 1,
+      "downloads": {},
+      "end": "Wed Dec 30 12:22:06 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "3640301d9ccbc50fae45d054a78e889392ca1b00f00f0a49796c40f114227083"
+      },
+      "memory": "2Gi",
+      "name": "om26-c2b30idonea-two-serial-permutations.1",
+      "output_sha256": "a3a45c408a64bfcb6b8ac461e80b212f54088673f1f3f4f8f8b7844516efa679",
+      "progress": "\nrunning 1 test\ntest two_serial_permutations ... \nthread 'two_serial_permutations' (20) panicked at crates/galaxy-sim/tests/cosmic_ids.rs:46:58:\ncalled `Result::unwrap()` on an `Err` value: Gravity(\"invalid Gaussian force cutoff must fit the periodic half-box\")\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\nFAILED\n\nfailures:\n\nfailures:\n    two_serial_permutations\n\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s\n\n",
+      "receipt_sha256": "435f815c9299e9193754dcad73255775675cb42799a063ef20133d1751f520c2",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "start": "Wed Dec 30 12:22:06 AM UTC 2026",
+      "status": 101,
+      "threads": 1
+    },
+    {
+      "args": [
+        "timeout",
+        "600",
+        "./solver",
+        "reject_bad_mapping",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "cac229574e826aa2c4bdbc113ac72deabbcd9306cd06a562a5f5fbd34e172c18",
+      "cpu": 1,
+      "downloads": {},
+      "end": "Wed Dec 30 12:23:44 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "306d22d3704ee560ea0d39e22de902a319d6856c0eb36dbc9ebf3fc9bddd4577"
+      },
+      "memory": "2Gi",
+      "name": "om26-c2b30idoneb-reject-bad-mapping.1",
+      "output_sha256": "915a022700f393c483e3571e9cc55d468fb9ae4eca5d84e08aa0f95af2287927",
+      "progress": "\nrunning 1 test\ntest reject_bad_mapping ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.94s\n\n",
+      "receipt_sha256": "b77a6a96c44640d2075d6c2dae9380a1ed63663d02a47bd65ca386545cfe7c80",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "start": "Wed Dec 30 12:23:43 AM UTC 2026",
+      "status": 0,
+      "threads": 1
+    },
+    {
+      "args": [
+        "timeout",
+        "600",
+        "./solver",
+        "reject_incompatible_modes",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "95a0570c6184de5f65b28b999320c33ab4cd98ba0c133073d9e5f81641b5023c",
+      "cpu": 1,
+      "downloads": {},
+      "end": "Wed Dec 30 12:23:39 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "306d22d3704ee560ea0d39e22de902a319d6856c0eb36dbc9ebf3fc9bddd4577"
+      },
+      "memory": "2Gi",
+      "name": "om26-c2b30idoneb-reject-incompatible-modes.1",
+      "output_sha256": "0b949fe6b0212a05e1c9eead6e7353b919831fb3076e18e091017b0900906647",
+      "progress": "\nrunning 1 test\ntest reject_incompatible_modes ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s\n\n",
+      "receipt_sha256": "edfcc60a48fbe85e908a9294c0e3c8ced37d583b86f26b4cb1f6c25e6b3e6a63",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "start": "Wed Dec 30 12:23:39 AM UTC 2026",
+      "status": 0,
+      "threads": 1
+    },
+    {
+      "args": [
+        "timeout",
+        "600",
+        "./solver",
+        "two_serial_permutations",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "16eb1cfe889c471cda9cb6a0ee35ed6a4a32e905c032614bab6832c33ec531fa",
+      "cpu": 1,
+      "downloads": {},
+      "end": "Wed Dec 30 12:23:48 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "306d22d3704ee560ea0d39e22de902a319d6856c0eb36dbc9ebf3fc9bddd4577"
+      },
+      "memory": "2Gi",
+      "name": "om26-c2b30idoneb-two-serial-permutations.1",
+      "output_sha256": "0c327c8da4bcb9b6524c86ff503d70c6a70b6337ca09b1b777b92c2d142f6572",
+      "progress": "\nrunning 1 test\ntest two_serial_permutations ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 2.53s\n\n",
+      "receipt_sha256": "01a13f84c0893fc6069787f90d924bb57b431f94dce34de2ccfd4ad162fb2f2c",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "start": "Wed Dec 30 12:23:45 AM UTC 2026",
+      "status": 0,
+      "threads": 1
+    },
+    {
+      "args": [
+        "timeout",
+        "600",
+        "./solver",
+        "gas",
+        "unused",
+        "8",
+        "0.0157",
+        "0.08",
+        ".",
+        "--dark-ids"
+      ],
+      "command_sha256": "5c8b2ddd7d06b3b5fa936c3233bfabf16a6474bcad66e44c688fb29ca8fb367e",
+      "companions": [
+        "a-0.0156.bin.ids",
+        "a-0.0157.bin.ids",
+        "restart.bin.ids"
+      ],
+      "cpu": 1,
+      "downloads": {
+        "a-0.0157.bin": "f1bda5c38e30aa7ae753dbca3273a1e4e3ccae4647db51d057dca5867f89aa5a",
+        "a-0.0157.bin.ids": "4a217917eae315d1fc0f9b627b0b41dfba8b6c3362685c7d4ca315c57ad6c0db",
+        "history.tsv": "643b559d4b0bce5acb8c812d3d46e6ba2d297a39ac57cec9799d8a1dee23cee9",
+        "restart.bin": "f1bda5c38e30aa7ae753dbca3273a1e4e3ccae4647db51d057dca5867f89aa5a",
+        "restart.bin.ids": "4a217917eae315d1fc0f9b627b0b41dfba8b6c3362685c7d4ca315c57ad6c0db"
+      },
+      "end": "Wed Dec 30 12:24:48 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "a-0.0156.bin": "775d480260b4ac18e07ec7739eb834a7e49cc332cd04d85cc7c838f88a04f15d",
+        "a-0.0156.bin.ids": "7c3ee353048cc588eb6e846e6f26691a5ca0e8853eb2ad96de9ece53935f41bb",
+        "motion.txt": "18fd2813d801c3ecc16decbec3ab96fcd2cfab060d17a4641a727ee3e982ad23",
+        "restart.bin": "7645a61a8458eb3cbfdbdaf7c51e9cd3e84ffe0652c332ac701c18032de02aea",
+        "restart.bin.ids": "c625185cade4998e88ba40dbb088cb710eb2173105237f1572b200c5f1285913",
+        "solver": "53cee1c9e376b7c4360ecab1128059a47f7a253e4cd0cca41fa21919cee5517f"
+      },
+      "memory": "2Gi",
+      "name": "om26-c2b30idoptb-sort.1",
+      "output_sha256": "e5836f58835012cc205fc03776487a640c4b8a8e12f1ef9f21317e8029475d65",
+      "progress": "COMPLETE a = 0.0157 in 64 steps, 0.82 s for each of the last 1\n",
+      "receipt_sha256": "c609c624297b13dee80220e01a9dd1fbea1e555698b9a1028f9a066efcb1b280",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "start": "Wed Dec 30 12:24:46 AM UTC 2026",
+      "status": 0,
+      "threads": 1
+    },
+    {
+      "args": [
+        "timeout",
+        "600",
+        "python3",
+        "-B",
+        "test_reader.py",
+        "Companion.test_pair",
+        "-v"
+      ],
+      "command_sha256": "df2eb17e46a84bb6e4a05266862bccc24414cfa8be8a84da43719c87a73b33c4",
+      "cpu": 1,
+      "downloads": {},
+      "end": "Wed Dec 30 12:22:15 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "judge.py": "2fb14ad5361614d62cab0c9370420e7666b00f9ef93d8da552456335ac867889",
+        "reader.py": "d9058d6ef24263d1091c43e2ef5e66462eddac03e993d0ec7acca2afe5491a1b",
+        "test_reader.py": "b2308b6057fcb9a0ce5eead215a760197ad5e5d1d1a48fcc8de599cbdfaa56e8",
+        "track.py": "7ecf885a2e04dfd1508a5b0bdf676fba23868eba417df7d8887a24f0ab03af9a"
+      },
+      "memory": "2Gi",
+      "name": "om26-c2b30idreada-pair.1",
+      "output_sha256": "df0c5823851577dd1c1c423c4ba69ef97c73b4c71b9cfae9216c9b2227cc5cf2",
+      "progress": "test_pair (__main__.Companion.test_pair) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK\n",
+      "receipt_sha256": "a438bc4da3a690c97ac91e3443cf2cf4309572c062120bec7b1f5a6f652be7f4",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "start": "Wed Dec 30 12:22:15 AM UTC 2026",
+      "status": 0,
+      "threads": 1
+    },
+    {
+      "args": [
+        "timeout",
+        "600",
+        "python3",
+        "-B",
+        "test_reader.py",
+        "Companion.test_reject",
+        "-v"
+      ],
+      "command_sha256": "9f2de07f530ed18b0cd9d01bae8005bfab2ab2cd864d62b4eba276e459483bae",
+      "cpu": 1,
+      "downloads": {},
+      "end": "Wed Dec 30 12:22:11 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "judge.py": "2fb14ad5361614d62cab0c9370420e7666b00f9ef93d8da552456335ac867889",
+        "reader.py": "d9058d6ef24263d1091c43e2ef5e66462eddac03e993d0ec7acca2afe5491a1b",
+        "test_reader.py": "b2308b6057fcb9a0ce5eead215a760197ad5e5d1d1a48fcc8de599cbdfaa56e8",
+        "track.py": "7ecf885a2e04dfd1508a5b0bdf676fba23868eba417df7d8887a24f0ab03af9a"
+      },
+      "memory": "2Gi",
+      "name": "om26-c2b30idreada-reject.1",
+      "output_sha256": "86f3505508bed6c8e96c525181c7acf0534769f220e9cb0a4d2504b3d2b1bc2b",
+      "progress": "test_reject (__main__.Companion.test_reject) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.027s\n\nOK\n",
+      "receipt_sha256": "e323d2106d720ac9db7a74e1246bc879aedc9bc1a9488cce9dad61088d1644ef",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "start": "Wed Dec 30 12:22:10 AM UTC 2026",
+      "status": 0,
+      "threads": 1
+    },
+    {
+      "args": [
+        "timeout",
+        "600",
+        "env",
+        "COSMIC_ID_FIXTURE=.",
+        "./solver",
+        "prepare_before_scheduled_sort",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "f84287d9d1c2f17306cdf618f84e4381e03a880a3d1ad56a74009fe3aab531de",
+      "cpu": 1,
+      "downloads": {},
+      "end": "Wed Dec 30 12:22:12 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "3640301d9ccbc50fae45d054a78e889392ca1b00f00f0a49796c40f114227083"
+      },
+      "memory": "2Gi",
+      "name": "om26-c2b30idseeda-prepare-before-scheduled-sort.1",
+      "output_sha256": "88295b8d665e162617f08f49600877ce1f8756c20a03d6e540e612783bb1f6b4",
+      "progress": "\nrunning 1 test\ntest prepare_before_scheduled_sort ... \nthread 'prepare_before_scheduled_sort' (20) panicked at crates/galaxy-sim/tests/cosmic_ids.rs:46:58:\ncalled `Result::unwrap()` on an `Err` value: Gravity(\"invalid Gaussian force cutoff must fit the periodic half-box\")\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\nFAILED\n\nfailures:\n\nfailures:\n    prepare_before_scheduled_sort\n\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s\n\n",
+      "receipt_sha256": "fd7d892bf3d5b66b053692f4a07451ee976ebd60025df715b550c15e85a3f1cf",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "start": "Wed Dec 30 12:22:12 AM UTC 2026",
+      "status": 101,
+      "threads": 1
+    },
+    {
+      "args": [
+        "timeout",
+        "600",
+        "env",
+        "COSMIC_ID_FIXTURE=.",
+        "./solver",
+        "prepare_before_scheduled_sort",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "faaa0c8934dca4346f9261fb4e49e82cfd7e237691a4cc6bad7c4fb2878d0fe1",
+      "cpu": 1,
+      "downloads": {
+        "a-0.0156.bin": "775d480260b4ac18e07ec7739eb834a7e49cc332cd04d85cc7c838f88a04f15d",
+        "a-0.0156.bin.ids": "7c3ee353048cc588eb6e846e6f26691a5ca0e8853eb2ad96de9ece53935f41bb",
+        "motion.txt": "18fd2813d801c3ecc16decbec3ab96fcd2cfab060d17a4641a727ee3e982ad23",
+        "restart.bin": "7645a61a8458eb3cbfdbdaf7c51e9cd3e84ffe0652c332ac701c18032de02aea",
+        "restart.bin.ids": "c625185cade4998e88ba40dbb088cb710eb2173105237f1572b200c5f1285913"
+      },
+      "end": "Wed Dec 30 12:23:48 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "306d22d3704ee560ea0d39e22de902a319d6856c0eb36dbc9ebf3fc9bddd4577"
+      },
+      "memory": "2Gi",
+      "name": "om26-c2b30idseedb-prepare-before-scheduled-sort.1",
+      "output_sha256": "4ddae963c62109af6bee070fa03824b65f582250c94f141f9108d0f6c28bb47a",
+      "progress": "\nrunning 1 test\ntest prepare_before_scheduled_sort ... a-0.0156.bin 775d480260b4ac18e07ec7739eb834a7e49cc332cd04d85cc7c838f88a04f15d\nrestart.bin 7645a61a8458eb3cbfdbdaf7c51e9cd3e84ffe0652c332ac701c18032de02aea\na-0.0156.bin.ids 7c3ee353048cc588eb6e846e6f26691a5ca0e8853eb2ad96de9ece53935f41bb\nrestart.bin.ids c625185cade4998e88ba40dbb088cb710eb2173105237f1572b200c5f1285913\nmotion.txt 18fd2813d801c3ecc16decbec3ab96fcd2cfab060d17a4641a727ee3e982ad23\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.94s\n\n",
+      "receipt_sha256": "eddd0fc3615f5de50f9949cee894783f19bbc7dc214b3f1f53936b5dd31b2394",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "start": "Wed Dec 30 12:23:47 AM UTC 2026",
+      "status": 0,
+      "threads": 1
+    }
+  ],
+  "fixture_check": {
+    "count": 4096,
+    "max_periodic_displacement": 0.0027582438184380574,
+    "outside_original_half_spacing": 0,
+    "rms_by_row": 24.615459378598583,
+    "rms_periodic_displacement": 0.001593341145073902
+  },
+  "reader": "2994406bf5e532e9de067fb4ea1401b1326f78d7",
+  "reader_audit": {
+    "a-0.0156.bin": {
+      "a": 0.015625,
+      "changed_rows": 0,
+      "dark_in_id_order_sha256": "38805f37944553350f2dcd816637c777c5de2cc9aba03f248041d87ea63c7acb",
+      "ids_sha256": "dd95db285f70499010d05604fbe5a7444917db61987e6e1c78bb32dd75838b7e",
+      "n": 4096,
+      "native_sha256": "775d480260b4ac18e07ec7739eb834a7e49cc332cd04d85cc7c838f88a04f15d",
+      "origin_sha256": "775d480260b4ac18e07ec7739eb834a7e49cc332cd04d85cc7c838f88a04f15d",
+      "steps": 0
+    },
+    "a-0.0157.bin": {
+      "a": 0.0157,
+      "changed_rows": 4094,
+      "dark_in_id_order_sha256": "4ca0f5d76cca4189cfcb0257a473c070759f534b6735759bfecc5b18ed75e39e",
+      "ids_sha256": "2ee36d123948d97f23ed2633353ea488cbf6cc547341d20ee25a5ce3e2812cdc",
+      "n": 4096,
+      "native_sha256": "f1bda5c38e30aa7ae753dbca3273a1e4e3ccae4647db51d057dca5867f89aa5a",
+      "origin_sha256": "775d480260b4ac18e07ec7739eb834a7e49cc332cd04d85cc7c838f88a04f15d",
+      "steps": 64
+    },
+    "restart.bin": {
+      "a": 0.015625,
+      "changed_rows": 0,
+      "dark_in_id_order_sha256": "38805f37944553350f2dcd816637c777c5de2cc9aba03f248041d87ea63c7acb",
+      "ids_sha256": "dd95db285f70499010d05604fbe5a7444917db61987e6e1c78bb32dd75838b7e",
+      "n": 4096,
+      "native_sha256": "7645a61a8458eb3cbfdbdaf7c51e9cd3e84ffe0652c332ac701c18032de02aea",
+      "origin_sha256": "775d480260b4ac18e07ec7739eb834a7e49cc332cd04d85cc7c838f88a04f15d",
+      "steps": 63
+    }
+  }
+}

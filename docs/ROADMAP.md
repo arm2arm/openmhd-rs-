@@ -4,7 +4,9 @@ Time ranges below are historical estimates. Scientific tests determine acceptanc
 See the [development status and implementation order](DEVELOPMENT_STATUS.md) and
 the [paper-to-code review](SOLVER_REVIEW.md).
 
-## Current progress, 27 December 2026
+## Current progress, 30 December 2026
+
+<a id="current-progress-27-december-2026"></a>
 
 <a id="current-progress-26-december-2026"></a>
 
@@ -15,23 +17,42 @@ memory limitation remain on record. The [scientific release](M5_RELEASE.md)
 replays offline. This checklist covers engineering decisions.
 It does not establish a general solution for magnetized galaxies or discs.
 
-**Across all milestones, 134 of 142 items are checked (94.4%).** The
+**Across all milestones, 134 of 144 items are checked (93.1%).** The
 [25 December graph](https://github.com/arm2arm/openmhd-rs-/blob/cb8a0cadc1d5cf2c44f0b51c21d5b8f0089839a4/docs/ROADMAP.md)
 recorded 101. Eight core and release decisions, seventeen disc items,
 six dark matter items and two gas items account for
-the increase. Three disc items and five cosmology items remain open.
+the increase. Adding UV reionization and cooling tables to C3 brings
+the total to 144. Three disc items and seven cosmology items remain open.
 
 | Active milestone | Checked | Open | Next comparison |
 | --- | ---: | ---: | --- |
-| M6a · magnetic sheet | 8/10 | 2 | Measure saturated stress and mean Q, then compare the magnetised run series. |
+| M6a · magnetic sheet | 8/10 | 2 | Resolve [six failed mean Q checks](../benchmarks/discs/sheet-turbulence/README.md) with longer histories and finer grids, then compare the magnetised series. |
 | M6b · stratified disc | 9/10 | 1 | Compare stratified turbulence and dust scale heights with the published results. |
 | C1 · dark matter | 10/10 | 0 | Closed by the owner on 30 December 2026 with one failed halo count on record. |
-| C2 · expanding gas and MHD | 15/18 | 3 | Resolve the shock, test comoving induction and flux freezing, then compare a matched box. |
-| C3 · galaxy formation | 0/2 | 2 | After C2, test cooling, star formation and feedback in an expanding volume. |
+| C2 · expanding gas and MHD | 15/18 | 3 | Resolve the shock, extend the [planar flux check](../benchmarks/cosmology/magnetic-expansion/growth/motion/flux/README.md) to general motion and compare a matched box. |
+| [C3 · galaxy formation](https://github.com/arm2arm/openmhd-rs-/milestone/2) | 0/4 | 4 | Validate the UV background and cooling tables, measure [MPI source scaling](galaxy/COSMIC_MPI.md) and test star formation and feedback in resolved haloes across mass resolutions. |
 
-The [27 December evidence](../benchmarks/roadmap-20261227/README.md) links the three open issues to measurements and replay commands.
+The [27 December evidence](../benchmarks/roadmap-20261227/README.md) links three issues to measurements and replay commands.
+Seven GitHub issues were open at 14:23 UTC on 30 December. The scientific work covers
+[published MHD benchmarks](https://github.com/arm2arm/openmhd-rs-/issues/9),
+[matched dark matter](https://github.com/arm2arm/openmhd-rs-/issues/66),
+[magnetic disc initial conditions](https://github.com/arm2arm/openmhd-rs-/issues/486),
+[rotating collapse](https://github.com/arm2arm/openmhd-rs-/issues/492),
+[UV reionization](https://github.com/arm2arm/openmhd-rs-/issues/546)
+and [cooling tables](https://github.com/arm2arm/openmhd-rs-/issues/547).
+[Workflow and branch maintenance](https://github.com/arm2arm/openmhd-rs-/issues/488)
+is tracked separately. An issue may span several checks.
 The [development overview](DEVELOPMENT_STATUS.md) distinguishes the moving
 magnetic solver, the separate gas applications and their remaining validation.
+The [30 December comparison](DEVELOPMENT_UPDATE_20261230.md)
+locates the divergence errors for three operators in Figure 15 and covers
+the [short live shock](../benchmarks/galaxy/stellar-winds/magnetic/shock/subcell/live/clock/timing/motion/feedback/two/README.md)
+on three gas samples. That carried-field problem still needs a resolution
+study. In a separate [perpendicular magnetic shock](../benchmarks/m2/planar-motion/perpendicular/README.md)
+the coupled moving mesh passed both refinements. The fixed mesh failed
+on the second. The [Figure 15 trajectories](../benchmarks/m2/inclined-tube/recovery/pressure-interface/README.md)
+still reverse the published ordering. The [latest report](SIMULATION_FOLLOWUP_20261230.md)
+also covers the expanding magnetic tests and the two halo continuations.
 The dated notes that follow describe earlier stages.
 
 <a id="current-progress-13-december-2026"></a>
@@ -706,7 +727,48 @@ divergences increased. The [full N = 32 crossing](../benchmarks/m2/inclined-tube
 passed 23 preliminary checks. The [fixed-grid run](../benchmarks/m2/inclined-tube/rectangular/full/FIXED.md)
 retained 99.89% of its initial magnetic energy at t = 1 against
 92.08% in the printed curve. All ten measurements fell outside
-the stroke intervals. The moving controls and paper agreement remain open.
+the stroke intervals. The [three N = 32 runs](../benchmarks/m2/inclined-tube/rectangular/full/README.md)
+passed their engineering checks. The rigid comoving grid retained
+99.99991% of its initial magnetic energy. The joint boost changed the scaled
+magnetic field by 3.19 × 10⁻¹⁴ in mean vector norm.
+The [direct transport control](../benchmarks/m2/inclined-tube/transport/README.md)
+prescribed the gas velocity and retained 81.98% at N = 32 after one
+crossing, with zero measured axial field. In the short N = 16, 32, 64
+series the mean magnetic translation error fell on both clocks, while
+its relative RMS rose and then fell. A [paired replay](../benchmarks/m2/inclined-tube/frozen/README.md)
+kept the same gas trajectory and face fluxes. At N = 16 after one
+crossing the corrected field retained 99.80% of its starting energy,
+versus 52.36% without the induction correction. Removing the correction
+moved both measures farther from the visible fixed-grid curves at the
+common short time at N = 16 and 32. The [two-pass weight sweep](../benchmarks/m2/inclined-tube/weights/README.md)
+found no weight that improved both quantities on either short grid.
+At N = 32 and t = 1/16, λ = 8 retained 98.370% inside the printed
+stroke, while its axial ratio fell 87% below the printed estimate.
+The [increment comparison](../benchmarks/m2/inclined-tube/weights/passes/README.md)
+also found a strong dependence of the second increment's effect on
+the weight. A [paired face comparison](../benchmarks/m2/inclined-tube/face-replay/README.md)
+at N = 16 retained 97.645% after one crossing when Compact sampled
+Drift's magnetic field, and 76.497% when it sampled its own curl on
+the same gas history. Evolving the gas with Compact changed that
+fraction by less than 9 × 10⁻⁸. At N = 32 and t = 1/16 Compact's
+energy entered the printed stroke while its axial ratio was 78%
+high. The [face selection test](../benchmarks/m2/inclined-tube/recovery/face-zones/README.md)
+found opposite contributions from the rim and exterior during
+projection. With Local [only on the rim](../benchmarks/m2/inclined-tube/recovery/rim-history/README.md),
+the N = 32 axial ratio stayed above the N = 16 ratio at 12/1024
+and 13/1024 of a crossing. Energy and translation errors fell
+relative to Local, but all three divergence estimates grew on
+both grids. These replays used the same Drift gas history.
+With [gas feedback](../benchmarks/m2/inclined-tube/recovery/rim-coupled/README.md)
+the final fine-minus-coarse axial difference was +23.443 millionths
+for the rim rule and −5.064 millionths for Local on every face.
+The three divergence penalties persisted. The two intervals used
+the known radius and a common initial gas history.
+The [regional measurements](../benchmarks/m2/inclined-tube/recovery/rim-divergence/README.md)
+locate 79–83% of the limited-face increase at the rim on the
+fine grid. The other two operators have smaller errors at the rim
+and larger errors elsewhere.
+Agreement with Figure 15 remains open.
 
 The [gas-driven blast](../benchmarks/m2/c03/live-blast/RESULTS.md)
 passed all six runs through t = 0.02, including boosts and exact
@@ -1157,6 +1219,10 @@ Validation outline. Its gates are frozen before runs:
   the inferred flux coefficient reversed sign in all 21 selected
   bins at both resolutions, as predicted. This short drag test
   leaves the turbulent dust comparison and paper II open.
+  The [independent width comparison](../benchmarks/discs/matched-width/README.md)
+  found that 90.99% of the excess vertical second moment came
+  from dust outside half a gas scale height. Both changes in
+  width exceeded the registered 15% limit.
   [Registered gas runs](../benchmarks/discs/layer-turbulence/PROTOCOL.md) in
   the paper's box, with its start, grids and least density, are not finished.
   The two with 64² columns keep all their limits. A [comparison of dust heights](../benchmarks/discs/layer-dust/PROTOCOL.md)
@@ -1217,16 +1283,42 @@ The existing collisionless merger starts from two assembled galaxies in isolated
   With the [physical Gaussian split held fixed](../benchmarks/cosmology/nonlinear-clock/late-force/physical/RESULTS.md),
   the origin and half-cell errors instead fell by about eightfold
   per refinement in all three sets. All 66 force comparisons passed
-  on this snapshot. The [opening-angle comparison](../benchmarks/cosmology/nonlinear-clock/opening/RESULTS.md)
+  on this snapshot. A [short PM trajectory study](../benchmarks/cosmology/nonlinear-clock/late-force/physical/trajectories/RESULTS.md)
+  held this split fixed through a = 1.00030. On both clocks the position
+  and velocity changes from 256³ to 512³ were 8.66 times smaller than
+  from 128³ to 256³. All 216 groups kept the same members. The effect of
+  the clock alone was larger than either mesh change. This comparison
+  does not resolve the full-history halo count below.
+  The [opening-angle comparison](../benchmarks/cosmology/nonlinear-clock/opening/RESULTS.md)
   found decreasing errors for both multipole orders on all three
   evolved catalogues. At z = 63 no group was accepted. The opening
-  and PM force measurements were static. A separate [trajectory
+  and original PM force measurements were static. A separate [trajectory
   comparison](../benchmarks/cosmology/nonlinear-clock/opening/trajectories/PROTOCOL.md)
   varies θ with the time intervals held fixed. [It passed](../benchmarks/cosmology/nonlinear-clock/opening/trajectories/RESULTS.md)
   over a = 1 to 1.0048. The [full histories with three softenings](../benchmarks/cosmology/nonlinear-clock/softening/histories/RESULTS.md)
   passed all 144 power comparisons between clocks and 23 of 24 halo counts.
   One count at the largest softening and coarsest clock missed its limit.
-  Doubling ε changed the power by at most 0.34%. On 30 December 2026 the
+  Doubling ε changed the power by at most 0.34%.
+  The [matched object study](../benchmarks/cosmology/nonlinear-clock/softening/histories/matched-objects/RESULTS.md)
+  found 35 groups with 256–511 particles at ε = 0.02 comoving Mpc/h
+  on the coarse clock and 42 with tighter local steps. GADGET-force
+  gave 43 at ε = 0.01. Two joins added 72 and 98 members, while
+  counts in fixed-radius spheres changed by zero and one particle.
+  All 144 external power bands passed. The change of softening makes
+  the external comparison diagnostic. The original halo failure remains.
+  The [encounter study](../benchmarks/cosmology/nonlinear-clock/softening/histories/approaches/RESULTS.md)
+  delayed a proposed timestep increase for one long-force interval
+  when a pair crossed the softening radius. Position and momentum
+  residuals against a finer clock fell for all 20 incoming and eight
+  outgoing pairs in separate controls. The largest momentum RMS
+  change over the full box was 0.447%.
+  [Holding the finer step for one interval](../benchmarks/cosmology/nonlinear-clock/softening/histories/crossing-clock/RESULTS.md)
+  reduced both residuals in all 28 pairs. Two [direct gravity
+  restarts](../benchmarks/cosmology/nonlinear-clock/softening/histories/crossing-restart/RESULTS.md)
+  reproduced six particle snapshots, six clock files and all 110
+  holds. [Repeated crossings](../benchmarks/cosmology/nonlinear-clock/softening/histories/repeated-crossings/RESULTS.md)
+  also preserved release, a second justified hold and immediate
+  refinement. On 30 December 2026 the
   owner [closed this item](../benchmarks/cosmology/nonlinear-clock/softening/histories/closure.json)
   with that failed limit on record. No limit changed.
 
@@ -1378,6 +1470,11 @@ bands. Both shared-step campaigns remain failed. The adaptive histories
   energy is open by at most 0.034%, the heat is within 0.3% of the exact one and near the plane within 1.3%.
   In the full box the energy equation closes to 0.09% of the kinetic energy. The failures above stay recorded.
 - [ ] Resolve the gas shock and quantify heating before the fold.
+  - The [affine inertia control](../benchmarks/cosmology/gas-box/shock/planes/inertia/RESULTS.md)
+    on 30 December missed the 30% front and 10% heat limits with
+    +47.54% and +11.67% at a = 1.20. The [subcell work check](../benchmarks/cosmology/gas-box/shock/planes/subcell/RESULTS.md)
+    preserved impulse balance but increased heat-profile errors at the finer
+    resolutions. Neither candidate advances to live feedback.
   The [archived profiles](../benchmarks/cosmology/coupled-box/shock-profile/README.md)
   quantify pre-fold heating. At 32³ the two fine-clock runs still
   had 11.36% and 16.10% of gas mass below the entropy bound. None
@@ -1577,16 +1674,51 @@ zero-field subset of steps 1 and 2. Register each extension before running.
   gas growth error fell from 0.391% to 0.138% on the 64-step guide
   pair. The particle error rose from 0.048% to 0.144%. All growth,
   phase, clock and work checks passed on these fixed cells.
+  The [moving-plane comparison](../benchmarks/cosmology/magnetic-expansion/growth/motion/COMPARISON.md)
+  preserves all eight linear and four compact growth failures at 8³.
+  With the five-cell product reconstruction all 20 cases and 468
+  restart comparisons passed. On moving cells the 64-step guide
+  gas error fell from 1.176% at 8³ to 0.330% at 16³. The dark
+  error rose from 0.052% to 0.144%. The [local flux error](../benchmarks/cosmology/magnetic-expansion/growth/motion/flux/README.md)
+  fell by a factor of 6.14 relative to the same guide-field scale.
+  The calculation assumes reflection symmetry, rectangular cells
+  and centroid gravity. General flux freezing remains open.
+  [Halving the softening](../benchmarks/cosmology/magnetic-expansion/growth/motion/half/RESULTS.md)
+  improved all eight dark matter results at 16³ and worsened
+  all 16 gas results, with all original physical limits still met.
+  [Integrating the force from dark particles over the gas volume](../benchmarks/cosmology/magnetic-expansion/growth/motion/half/force/README.md)
+  restored the expected sign of the initial gas response.
+  [Integrating both gas interactions during evolution](../benchmarks/cosmology/magnetic-expansion/growth/motion/volume/RESULTS.md)
+  recovered the sign for all 16 matched softening comparisons.
+  All 40 histories passed the planar limits, including 936 exact
+  restart comparisons. Against centroid gravity at the same
+  softening, absolute gas growth errors improved in 24 of 32 cases
+  and dark matter errors improved in eight. The method requires
+  transverse symmetry.
+  At equal finest drift width, [individual dark pair clocks](../benchmarks/cosmology/magnetic-expansion/growth/motion/volume/dark-steps/RESULTS.md)
+  cut scheduled half kicks by 22.95–24.93%. All 42 endpoint errors
+  against a finer reference increased. Tighter clocks reduced them.
+  All 484 checkpoint comparisons matched. Synchronized stepping
+  remains the default.
   The [synchronized moving-volume cases](../benchmarks/cosmology/volume-expansion/magnetic/RESULTS.md)
   passed all 32 intervals and four restart comparisons with 27 live
   gas cells and 27 particles. With a transverse guide field the
   expanding offset case retained a positive energy defect of
   1.304 × 10⁻¹⁰ in code units. Halving the time step changed that
-  defect by only 0.027%. General cosmological gauge cleaning and energy
-  convergence remain open. The separate gas solver without a magnetic field has run the
+  defect by only 0.027%. [Integrating the work over both cell volumes](../benchmarks/cosmology/volume-expansion/magnetic/transport/RESULTS.md)
+  reduced the four-step residual to −1.092 × 10⁻¹³. A separate
+  calculation attributes almost all the remainder to dark self-gravity
+  on the particle mesh. The update costs about twice as much and nine
+  cells in the guide case lost log entropy. General cosmological gauge
+  cleaning and energy convergence remain open. The separate gas solver without a magnetic field has run the
   [matched box against AREPO](../benchmarks/cosmology/gas-box/arepo/README.md). Two of its seven limits failed.
   With a [magnetic field](../benchmarks/cosmology/gas-box/magnetic/README.md) the 64³ box keeps its own limits, but three of
   thirteen against AREPO fail. In the thinnest gas the field is 1.6 to 1.7 times too strong.
+  The [serial dark gravity controls](../benchmarks/cosmology/gas-box/magnetic/clocks/README.md)
+  give an exact shared-step match at bin zero. In a 4³ box two dark
+  particles used eight substeps while 62 stayed on the outer clock.
+  The field still advances with the gas. Distributed magnetic evolution
+  and a magnetic box with stellar sources remain open.
 
 - [x] [Gas and dark matter in a box to today](../benchmarks/cosmology/gas-box/README.md) with the separate
   gas solver that has no magnetic field. The 32³, 64³ and 128³ boxes of 50 Mpc/h passed all five
@@ -1603,8 +1735,101 @@ zero-field subset of steps 1 and 2. Register each extension before running.
 
 ### C3 — Galaxy formation in large-scale structure
 
+The [C3 milestone](https://github.com/arm2arm/openmhd-rs-/milestone/2)
+tracks two new physical inputs requested on 30 December. Keep the
+non-radiative C2 box and the direct primordial `stars-zero-uv` model as
+separate controls. The latter already includes the evolving microwave
+background. See [the source model](galaxy/COSMIC_STARS.md#radiation-and-cooling-in-cosmological-runs).
+
+The [matched synthetic UV experiment](../benchmarks/cosmology/ultraviolet/README.md)
+now runs on both source paths. The 8-to-16 rank continuation reproduces
+the physical rows exactly. In this series, changing the UV cap from
+0.05 to 0.001 dex changes the sampled star count from one to two.
+The [one-zone histories](../benchmarks/cosmology/ultraviolet/reference/README.md)
+converge while all nine fixed-threshold pressure comparisons miss.
+The [four-axis interpolation study](../benchmarks/cosmology/cooling-tables/README.md)
+includes a bounded hot carbon control. Its [expanding comparisons](../benchmarks/cosmology/cooling-tables/coupled/README.md)
+use the same primordial composition at two gas resolutions.
+The physical FG20 run, threshold choice under UV, enriched low-temperature
+cooling and converged galaxy population remain open.
+
+- [ ] [#546](https://github.com/arm2arm/openmhd-rs-/issues/546) Couple the evolving ultraviolet background to H I, He I and He II ionization and heating. Specify the treatment before the table begins, resolve the reionization transitions in time and check the thermal history, energy budget and star formation threshold. Verify that serial, MPI and restarted runs use the same rates. Use a matched zero-UV control.
+- [ ] [#547](https://github.com/arm2arm/openmhd-rs-/issues/547) Add cooling and heating tables that depend on physical density, temperature, redshift and metallicity. Record composition, radiation, units, provenance and input hashes. Test interpolation and bounds, recover the matched primordial limit and measure enriched gas cooling times, equilibrium, energy conservation and convergence in a matched expanding volume. Count each UV and microwave term once.
+
 - [ ] Combine the validated C2 solver with the cooling, multiphase interstellar medium, star formation and feedback model after its one-zone and isolated-galaxy tests pass. [Galaxy physics stages G3 and G4](GALAXY_MERGER_PLAN.md#dependency-order-and-acceptance)
   - The one-cell part exists since 24 December: primordial cooling, the two-phase gas of Springel & Hernquist (2003), star formation, supernova heating and metals. It passes its [registered checks](../benchmarks/g3/one-zone/README.md). A separate gas solver without a magnetic field now uses it in three-dimensional galaxies with gravity and star particles. One galaxy [keeps its disk for 1 Gyr](../benchmarks/galaxy/merger-3d/README.md) at two resolutions. Two of them [merge within 2.5 Gyr](../benchmarks/galaxy/merger-3d/README.md#two-galaxies-merge) at both resolutions. The starburst peak increases from 13.8 to 16.8 solar masses per year. In isolated galaxies, black holes that grow, heat the gas and merge exist since 25 December ([plan](galaxy/BLACK_HOLES.md), [results](../benchmarks/galaxy/black-holes/README.md)). The heated bubble failed on 32³ and passed on 64³ under its registered amendment.
   - On 26 December the [expanding source experiment](galaxy/COSMIC_STARS.md) added G3 cooling, stellar gravity, restarts and optional [paired winds](galaxy/KINETIC_WINDS.md) with a single process and zero ultraviolet radiation. The [wind restart control](../benchmarks/galaxy/wind-restart/README.md) tests the isolated solver. The [rotating galaxy experiment](../benchmarks/galaxy/stellar-winds/PROTOCOL.md) measures vertical flow separately from launches. C1 and C2 validation, resolved star formation, and convergence in an expanding volume remain open.
-  - The nonmagnetic [expanding box](galaxy/COSMIC_STARS.md) has a single-process zero-UV source with optional paired stellar winds and [one central black hole](galaxy/COSMIC_BLACK_HOLE.md). The [short controls](../benchmarks/cosmology/k08/README.md) use manufactured gas and stars formed in the box. Validation in a resolved halo and multi-rank sources remain open.
+  - The nonmagnetic [expanding box](galaxy/COSMIC_STARS.md) has a single-process zero-UV source with optional paired stellar winds and [one central black hole](galaxy/COSMIC_BLACK_HOLE.md). The [short controls](../benchmarks/cosmology/k08/README.md) use manufactured gas and stars formed in the box. Validation in a resolved halo remains open.
+  - On 30 December the [distributed source controls](galaxy/COSMIC_MPI.md) combined rank-owned gas, dark matter, live stellar births, one gas-funded central sink and adaptive short-range dark gravity. In the [active test](../benchmarks/cosmology/active-k08-clocks/README.md), four MPI ranks matched the serial particle and force records through seeding and two heating steps. The two clocks chose seed sites 30.62 comoving Mpc/h apart in an almost exact tie on a repeating lattice. [Displacing one dark particle](../benchmarks/cosmology/seed-gap/asymmetric/README.md) broke the symmetry and both clocks chose the same site. These checks cover source integration only. C2, scientific C3 validation and multi-node scaling of the combined solver remain open.
+  - The [joint particle clock](../benchmarks/cosmology/particle-blocks/README.md)
+    includes short forces between dark matter, stars and one black hole.
+    An active MPI restart on three ranks after a two-rank write
+    reproduced the same physical records and clock decisions. A close
+    six-body test reduced both position and velocity errors fourfold
+    per halving over 8, 16 and 32 substeps. Only short particle pairs
+    use these clocks. Gas dynamics keep their Courant limit, and source
+    events, the long force and interactions with gas stay synchronized.
+  - [MPI profiling and threaded cooling](../benchmarks/cosmology/source-profile/README.md)
+    reproduced the 16³ physical records with one, two, three, four
+    and eight MPI ranks. At eight ranks, four had no gas cells.
+    Four hybrid layouts failed the exact source payload check under
+    time-dependent gravity balancing, including a one-thread repeat.
+    The separate counted-work profiles repeated remote and reduction
+    totals at fixed rank count. Multi-node source scaling remains open.
+  - [Distributed stellar checkpoints](../benchmarks/cosmology/source-restart/README.md)
+    resumed a live black hole on 4 → 3 → 2 ranks and thermal stars on
+    1 → 4 → 1 ranks. The [file-based MPI driver](../benchmarks/cosmology/source-driver-mpi/README.md)
+    also matched the uninterrupted gas, dark matter, 8,192 stars and
+    black-hole histories on a dense test. The [recovery checks](../benchmarks/cosmology/source-restart-guards/README.md)
+    cover corruption, inconsistent settings and failed publication.
+    In a separate [cold start](../benchmarks/cosmology/source-catalogue/README.md)
+    the one- and three-rank readers agreed before and after two steps
+    from the original 128³ catalogue grouped to 16³ gas and 16³ dark
+    elements. No stars formed by a = 0.016.
+  - [Distributed kinetic winds](../benchmarks/cosmology/wind-mpi/README.md)
+    produced 4,092 pair launches and 8,192 births with one, two and
+    four MPI ranks and across a two-to-three rank restart. The two-step
+    16³ control uses artificially high loading. Loading 2 stored the
+    energy without launching a pair. Settling available local pairs
+    reduced four-rank wind traffic by 88.8% with the same physical
+    records. The [32³ case](../benchmarks/cosmology/wind-mpi/owners/README.md)
+    used four adaptive particle bins and produced identical physical
+    records after a four-to-eight rank restart. The
+    [history preflight](../benchmarks/cosmology/resume-audit/README.md)
+    rejects mismatched histories before append. Refinement with reserves,
+    general individual clocks, physical validation and multi-node source
+    scaling remain open.
+  - The [optional single TreePM walk](../benchmarks/cosmology/wind-mpi/owners/single-pass/README.md)
+    uses the first particle partition for the force when births
+    change the catalogue. It preserved the physical records and
+    cut gravity-refresh traffic by 8.22% on four ranks and 12.51%
+    on eight in the manufactured 32³ test.
+    The [rank placement records](../benchmarks/cosmology/wind-mpi/owners/domains/README.md)
+    show one shared-memory group throughout. The driver took
+    22.25 s on four ranks and 13.40 s on eight, while checkpoint
+    time grew from 1.29 s to 2.14 s. [Batching adjacent pages](../benchmarks/cosmology/wind-mpi/owners/checkpoint/README.md)
+    preserved all four physical histories and reduced the three saves
+    to 0.266 s and 0.422 s in one repeat. Multi-node scaling is open.
 - [ ] Demonstrate galaxy formation in a periodic volume with haloes resolved well enough to host the modelled galaxies. Measure cosmic star-formation-rate density, stellar mass versus halo mass, and baryon accounting across resolution. A subsequent zoom-in should reproduce its target halo in the parent dark-matter volume and quantify contamination by coarse particles.
+  - The [rate reader](../benchmarks/cosmology/formation-history/README.md)
+    separates processed gas, return, sampled births, seed mass and
+    accretion. The [group catalogue](../benchmarks/cosmology/formation-history/groups/README.md)
+    reproduced all seven mass bins in each of two dark C1 snapshots.
+    No group in any of the six source checkpoints contained more
+    than one dark particle. The 65,536 stars in the artificial
+    case therefore supply no resolved stellar mass relation.
+    A [later transfer from two non-radiative snapshots](../benchmarks/cosmology/formation-history/host/README.md)
+    selected haloes with 1,265 and 203 dark particles. At redshift one
+    three clocks retained 98.34% of the original dark members.
+    No star formed. The MPI restart repeated all gas and particle
+    rows but failed exact identity of two cumulative energy sums.
+    A [repeat with exact per-cell sums](../benchmarks/cosmology/formation-history/host/sums/README.md)
+    reproduced all 20 physical files and the native checkpoint on
+    the 8-to-16-rank restart. Its halo had no stellar births.
+    At redshift four the original runs produced a positive expected
+    formation rate before a negative metal mass stopped the solver.
+    With conservative face retries all three clocks advanced 57.93 Myr.
+    They drew one star particle in a different halo from the inactive
+    black hole. The [full ledgers](../benchmarks/cosmology/formation-history/host/dense/evidence/results.json)
+    distinguish the expected rate from the single birth.
+    These short starts omit the earlier history of radiative sources.

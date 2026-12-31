@@ -1,0 +1,231 @@
+{
+  "cpu": 1,
+  "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+  "launcher_revision": "5247e4291138e8cd7b6bd35ddbe6be57a39cdd34",
+  "memory": "2Gi",
+  "runs": {
+    "collision-128-16": {
+      "args": [
+        "python3",
+        "-B",
+        "isolated.py",
+        "collision-128-16"
+      ],
+      "command_sha256": "db3e737c073ff313735a02c30cecd4879b4da780eee2c684caf514f950969da0",
+      "ended": "2026-12-30T16:26:43",
+      "name": "om26-pcs-5247e429-collision-128-16.1",
+      "output_sha256": "2017f6de8e42afc0888d0f2d00f6ac68c5f2158dc4bb9bc1aaa7bdf659a1c341",
+      "outputs": {
+        "collision-128-16.frames.json.gz": "f519d9e8f7c82644a1c1afb7a2a4fb537c1d6bc1b08932eb920bc6cb65b24bc4",
+        "collision-128-16.json": "6e88f4ae8853f1e897385269b035082d35fb0ab125cd98dac4f2ad83d5e0070d"
+      },
+      "progress": "collision-128-16 plus {'parent': 0.003989980089510274, 'split': 0.0039448841446514255} corrected 0 away 32 residual 4.928037687125519e-18\ncollision-128-16 minus {'parent': 0.003989980089518695, 'split': 0.0039448841446600305} corrected 0 away 32 residual 2.451948624064386e-18\n",
+      "receipt": "Wed Dec 30 04:26:35 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\nPython 3.11.6\ndb3e737c073ff313735a02c30cecd4879b4da780eee2c684caf514f950969da0  execute.sh\nWed Dec 30 04:26:36 PM UTC 2026\nstatus 0\n2017f6de8e42afc0888d0f2d00f6ac68c5f2158dc4bb9bc1aaa7bdf659a1c341  progress\n6e88f4ae8853f1e897385269b035082d35fb0ab125cd98dac4f2ad83d5e0070d  summary.json\nf519d9e8f7c82644a1c1afb7a2a4fb537c1d6bc1b08932eb920bc6cb65b24bc4  frames.json.gz\n",
+      "started": "2026-12-30T16:26:33"
+    },
+    "collision-128-32": {
+      "args": [
+        "python3",
+        "-B",
+        "isolated.py",
+        "collision-128-32"
+      ],
+      "command_sha256": "6333396970349a478657f9576316d5397cd8c7d1faa1655c4ce6837eb4504ced",
+      "ended": "2026-12-30T16:26:43",
+      "name": "om26-pcs-5247e429-collision-128-32.1",
+      "output_sha256": "3f08ef66a5f366c43d6c25ecc19f0553529f0bf26b51ac4a91d9a1a69714752e",
+      "outputs": {
+        "collision-128-32.frames.json.gz": "8b4df10c12d58b3b8c16dd4d8008426d274da477e2be20564b05fc7f380123c7",
+        "collision-128-32.json": "7b2168d4b0df29c0b188b0abd8133219f44e89712e00e584874a457e87190720"
+      },
+      "progress": "collision-128-32 plus {'parent': 0.002003527234399575, 'split': 0.001979122922096162} corrected 0 away 32 residual 5.595393770443501e-18\ncollision-128-32 minus {'parent': 0.002003527234406775, 'split': 0.001979122922103248} corrected 0 away 32 residual 2.583556368244023e-18\n",
+      "receipt": "Wed Dec 30 04:26:35 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\nPython 3.11.6\n6333396970349a478657f9576316d5397cd8c7d1faa1655c4ce6837eb4504ced  execute.sh\nWed Dec 30 04:26:36 PM UTC 2026\nstatus 0\n3f08ef66a5f366c43d6c25ecc19f0553529f0bf26b51ac4a91d9a1a69714752e  progress\n7b2168d4b0df29c0b188b0abd8133219f44e89712e00e584874a457e87190720  summary.json\n8b4df10c12d58b3b8c16dd4d8008426d274da477e2be20564b05fc7f380123c7  frames.json.gz\n",
+      "started": "2026-12-30T16:26:34"
+    },
+    "collision-256-16": {
+      "args": [
+        "python3",
+        "-B",
+        "isolated.py",
+        "collision-256-16"
+      ],
+      "command_sha256": "16053fce38eaa3d9c8d8f84215a498bc4c0ca1fe5d72678e5e7011acb0e156df",
+      "ended": "2026-12-30T16:26:45",
+      "name": "om26-pcs-5247e429-collision-256-16.1",
+      "output_sha256": "5df8ee61c9f76bfec02c90707f94c3c88e6f271988ddeed18aa8223b5cc91078",
+      "outputs": {
+        "collision-256-16.frames.json.gz": "9bf77f6903bd7c270f286f3cfd178dcd1836ed4344d77d2edcc06a949d5c2905",
+        "collision-256-16.json": "c08a1a88b7b1d36e5cd88341cf4bb6a4b07a1267a67e9f41259c5ae025e62cde"
+      },
+      "progress": "collision-256-16 plus {'parent': 0.002432119221095579, 'split': 0.002407962689028697} corrected 0 away 32 residual 4.252105395216588e-18\ncollision-256-16 minus {'parent': 0.0024321192210942136, 'split': 0.0024079626890273} corrected 0 away 32 residual 1.9816335801014356e-18\n",
+      "receipt": "Wed Dec 30 04:26:39 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\nPython 3.11.6\n16053fce38eaa3d9c8d8f84215a498bc4c0ca1fe5d72678e5e7011acb0e156df  execute.sh\nWed Dec 30 04:26:39 PM UTC 2026\nstatus 0\n5df8ee61c9f76bfec02c90707f94c3c88e6f271988ddeed18aa8223b5cc91078  progress\nc08a1a88b7b1d36e5cd88341cf4bb6a4b07a1267a67e9f41259c5ae025e62cde  summary.json\n9bf77f6903bd7c270f286f3cfd178dcd1836ed4344d77d2edcc06a949d5c2905  frames.json.gz\n",
+      "started": "2026-12-30T16:26:37"
+    },
+    "collision-256-32": {
+      "args": [
+        "python3",
+        "-B",
+        "isolated.py",
+        "collision-256-32"
+      ],
+      "command_sha256": "3c3cc3765102cad91af26a3e89eea624c636281348c61f1c6afc4f28b9ca9d6d",
+      "ended": "2026-12-30T16:26:49",
+      "name": "om26-pcs-5247e429-collision-256-32.1",
+      "output_sha256": "4d54ea613d4beb675b86fb5ec67d6c373f83f09e25881c2174a50f955f0f026a",
+      "outputs": {
+        "collision-256-32.frames.json.gz": "d047ce1dbe7dbfef5bcbb47675a57641dc7fae11eb2ee246ef716e492bd73647",
+        "collision-256-32.json": "a9ba5d2187edff6d740b71879d66b840f41f38f14afa8a99dd2764c8da64fea9"
+      },
+      "progress": "collision-256-32 plus {'parent': 0.0012206272511502939, 'split': 0.0012075903559322675} corrected 0 away 32 residual 4.1661844906294796e-18\ncollision-256-32 minus {'parent': 0.0012206272511556889, 'split': 0.001207590355937662} corrected 0 away 32 residual 2.0839128084823924e-18\n",
+      "receipt": "Wed Dec 30 04:26:41 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\nPython 3.11.6\n3c3cc3765102cad91af26a3e89eea624c636281348c61f1c6afc4f28b9ca9d6d  execute.sh\nWed Dec 30 04:26:42 PM UTC 2026\nstatus 0\n4d54ea613d4beb675b86fb5ec67d6c373f83f09e25881c2174a50f955f0f026a  progress\na9ba5d2187edff6d740b71879d66b840f41f38f14afa8a99dd2764c8da64fea9  summary.json\nd047ce1dbe7dbfef5bcbb47675a57641dc7fae11eb2ee246ef716e492bd73647  frames.json.gz\n",
+      "started": "2026-12-30T16:26:39"
+    },
+    "collision-64-16": {
+      "args": [
+        "python3",
+        "-B",
+        "isolated.py",
+        "collision-64-16"
+      ],
+      "command_sha256": "813ac3bbcdd449fa5f40621e78038dbfa3f8943b39f0492ed5db82bd2e74820f",
+      "ended": "2026-12-30T16:26:38",
+      "name": "om26-pcs-5247e429-collision-64-16.1",
+      "output_sha256": "0e8f1434957643490338958a5a98423a40abbb951a68e88e30771450a74a27ca",
+      "outputs": {
+        "collision-64-16.frames.json.gz": "7db10767b93462c5c1a8456a2aca9752849a5dedbc18c0dba5986b3a94789a5c",
+        "collision-64-16.json": "255834287fe941ce38d8faa2c7bed39740329d3b6e8d278baa3b209012b202b1"
+      },
+      "progress": "collision-64-16 plus {'parent': 0.006825773434324852, 'split': 0.00700529067491826} corrected 15 away 17 residual 1.962998855261841e-17\ncollision-64-16 minus {'parent': 0.00682577343431667, 'split': 0.007005290674910073} corrected 15 away 17 residual 6.884683795282953e-18\n",
+      "receipt": "Wed Dec 30 04:26:33 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\nPython 3.11.6\n813ac3bbcdd449fa5f40621e78038dbfa3f8943b39f0492ed5db82bd2e74820f  execute.sh\nWed Dec 30 04:26:33 PM UTC 2026\nstatus 0\n0e8f1434957643490338958a5a98423a40abbb951a68e88e30771450a74a27ca  progress\n255834287fe941ce38d8faa2c7bed39740329d3b6e8d278baa3b209012b202b1  summary.json\n7db10767b93462c5c1a8456a2aca9752849a5dedbc18c0dba5986b3a94789a5c  frames.json.gz\n",
+      "started": "2026-12-30T16:26:31"
+    },
+    "collision-64-32": {
+      "args": [
+        "python3",
+        "-B",
+        "isolated.py",
+        "collision-64-32"
+      ],
+      "command_sha256": "ffcdcc79adfb323f9e93155fe491124e21541a22f319c1d1c8226b7b6b8b0bcc",
+      "ended": "2026-12-30T16:26:49",
+      "name": "om26-pcs-5247e429-collision-64-32.1",
+      "output_sha256": "6186db92867b7d4281111f6d2de8ad71400a206059bd6f845a4d058fa917b4b7",
+      "outputs": {
+        "collision-64-32.frames.json.gz": "d8675479dfb2c5914e84bab0f83ffcc95221e35cbe1f5136f7ae1e3ddbc0edf7",
+        "collision-64-32.json": "75ceafd16c9b80ec5522aa9415e40d19967251d640bb52967746dd64728c66b5"
+      },
+      "progress": "collision-64-32 plus {'parent': 0.0034138202100091504, 'split': 0.003510068042074673} corrected 15 away 19 residual 1.395973824546131e-17\ncollision-64-32 minus {'parent': 0.003413820210010649, 'split': 0.003510068042076149} corrected 15 away 19 residual 7.04858467057666e-18\n",
+      "receipt": "Wed Dec 30 04:26:43 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\nPython 3.11.6\nffcdcc79adfb323f9e93155fe491124e21541a22f319c1d1c8226b7b6b8b0bcc  execute.sh\nWed Dec 30 04:26:43 PM UTC 2026\nstatus 0\n6186db92867b7d4281111f6d2de8ad71400a206059bd6f845a4d058fa917b4b7  progress\n75ceafd16c9b80ec5522aa9415e40d19967251d640bb52967746dd64728c66b5  summary.json\nd8675479dfb2c5914e84bab0f83ffcc95221e35cbe1f5136f7ae1e3ddbc0edf7  frames.json.gz\n",
+      "started": "2026-12-30T16:26:42"
+    },
+    "gas-2048-1.20": {
+      "args": [
+        "python3",
+        "-B",
+        "observe.py",
+        "gas-2048-1.20"
+      ],
+      "command_sha256": "2222434ee646effde2871213d7053d2fda10b0ba7262b7997c487aedff02e517",
+      "ended": "2026-12-30T16:26:30",
+      "name": "om26-pcs-5247e429-gas-2048-1p20.1",
+      "output_sha256": "8e802c18585046d5bf9e207c67cf1c6cb064e41e6a986afc17d2e820d6fe9531",
+      "outputs": {
+        "gas-2048-1.20.json": "165d6ad70cd0ef227376cdeb78ec6c82bc42580bd75ac4205c72f5bc84859766"
+      },
+      "progress": "gas-2048-1.20 plus 11 0.43373261721075096 split 0.5259303316848096 0.9732842445510019\ngas-2048-1.20 minus 11 0.4337326172102234 split 0.5259303316825271 0.9732842445499782\n",
+      "receipt": "Wed Dec 30 04:26:23 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\nPython 3.11.6\n2222434ee646effde2871213d7053d2fda10b0ba7262b7997c487aedff02e517  execute.sh\nWed Dec 30 04:26:23 PM UTC 2026\nstatus 0\n8e802c18585046d5bf9e207c67cf1c6cb064e41e6a986afc17d2e820d6fe9531  progress\n165d6ad70cd0ef227376cdeb78ec6c82bc42580bd75ac4205c72f5bc84859766  summary.json\n",
+      "started": "2026-12-30T16:26:21"
+    },
+    "gas-2048-1.35": {
+      "args": [
+        "python3",
+        "-B",
+        "observe.py",
+        "gas-2048-1.35"
+      ],
+      "command_sha256": "44bc8234099c5f9546ae777ad89a98fa5b545dbc5a4b619d8ff0a427edba7790",
+      "ended": "2026-12-30T16:26:25",
+      "name": "om26-pcs-5247e429-gas-2048-1p35.1",
+      "output_sha256": "8c14bd60c79170679ab7c765710dead342146bf91d3c82a38fc7b623b75ba460",
+      "outputs": {
+        "gas-2048-1.35.json": "cfa2324a6c59693e9995ea9df9d089fc343738a20f86ff92e7dd216e3040ae63"
+      },
+      "progress": "gas-2048-1.35 plus 14 0.43238573005662495 split 0.5089078883352909 0.972421446641479\ngas-2048-1.35 minus 14 0.43238573005574743 split 0.5089078883327354 0.9724214466390338\n",
+      "receipt": "Wed Dec 30 04:26:20 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\nPython 3.11.6\n44bc8234099c5f9546ae777ad89a98fa5b545dbc5a4b619d8ff0a427edba7790  execute.sh\nWed Dec 30 04:26:20 PM UTC 2026\nstatus 0\n8c14bd60c79170679ab7c765710dead342146bf91d3c82a38fc7b623b75ba460  progress\ncfa2324a6c59693e9995ea9df9d089fc343738a20f86ff92e7dd216e3040ae63  summary.json\n",
+      "started": "2026-12-30T16:26:19"
+    },
+    "gas-2048-1.50": {
+      "args": [
+        "python3",
+        "-B",
+        "observe.py",
+        "gas-2048-1.50"
+      ],
+      "command_sha256": "e964942edfb38a1c4f816b40c37b4d262fa9c15ea3d6783b7a4e2a4674ff4ff3",
+      "ended": "2026-12-30T16:26:34",
+      "name": "om26-pcs-5247e429-gas-2048-1p50.1",
+      "output_sha256": "b041af4ce02d066535b8ff68accfa7fb5d95583e724c8a96bd6820a1f0741cc1",
+      "outputs": {
+        "gas-2048-1.50.json": "28c40188046feebe1f37414d5e3a55a664b663d7b0cd33f549ee526d421bcd1a"
+      },
+      "progress": "gas-2048-1.50 plus 16 0.5228223377408483 split 0.5725967833802557 0.9690972580075092\ngas-2048-1.50 minus 16 0.5228223377399104 split 0.5725967833819913 0.9690972580055677\n",
+      "receipt": "Wed Dec 30 04:26:27 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\nPython 3.11.6\ne964942edfb38a1c4f816b40c37b4d262fa9c15ea3d6783b7a4e2a4674ff4ff3  execute.sh\nWed Dec 30 04:26:27 PM UTC 2026\nstatus 0\nb041af4ce02d066535b8ff68accfa7fb5d95583e724c8a96bd6820a1f0741cc1  progress\n28c40188046feebe1f37414d5e3a55a664b663d7b0cd33f549ee526d421bcd1a  summary.json\n",
+      "started": "2026-12-30T16:26:25"
+    },
+    "gas-4096-1.20": {
+      "args": [
+        "python3",
+        "-B",
+        "observe.py",
+        "gas-4096-1.20"
+      ],
+      "command_sha256": "a6237d8feeb5f35fa968b58b32708472cdb1a240cc6698b52182a1365f474e24",
+      "ended": "2026-12-30T16:26:29",
+      "name": "om26-pcs-5247e429-gas-4096-1p20.1",
+      "output_sha256": "8ab5bef18acea0e0a0a817f8fe041b1ee541fb62363c15e58a963327166c6aea",
+      "outputs": {
+        "gas-4096-1.20.json": "717c0bf4e728acfb3d1e84a097bc3bd20facd188671ee7e74bd6365b8b461ddb"
+      },
+      "progress": "gas-4096-1.20 plus 11 0.43690695840098215 split 0.5243501378496268 0.9886083764991579\ngas-4096-1.20 minus 11 0.43690695840155236 split 0.524350137852527 0.9886083765002703\n",
+      "receipt": "Wed Dec 30 04:26:24 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\nPython 3.11.6\na6237d8feeb5f35fa968b58b32708472cdb1a240cc6698b52182a1365f474e24  execute.sh\nWed Dec 30 04:26:24 PM UTC 2026\nstatus 0\n8ab5bef18acea0e0a0a817f8fe041b1ee541fb62363c15e58a963327166c6aea  progress\n717c0bf4e728acfb3d1e84a097bc3bd20facd188671ee7e74bd6365b8b461ddb  summary.json\n",
+      "started": "2026-12-30T16:26:23"
+    },
+    "gas-4096-1.35": {
+      "args": [
+        "python3",
+        "-B",
+        "observe.py",
+        "gas-4096-1.35"
+      ],
+      "command_sha256": "f13685d50c854219d4a130564926f7cb6be96e8383b56862e0f2a0eacde7a6a5",
+      "ended": "2026-12-30T16:26:51",
+      "name": "om26-pcs-5247e429-gas-4096-1p35.1",
+      "output_sha256": "c6874f8c31861cd13d8bc5baea4247280208ccfb274b9ba1a4a6796767a8572b",
+      "outputs": {
+        "gas-4096-1.35.json": "ae19f79883de8630fc175cea9465c5ba5b58c8a32114334a9e30dbf7d3123a76"
+      },
+      "progress": "gas-4096-1.35 plus 14 0.43695375130009495 split 0.5067843085139284 0.9891230708850816\ngas-4096-1.35 minus 14 0.43695375129920144 split 0.5067843085126086 0.9891230708833008\n",
+      "receipt": "Wed Dec 30 04:26:44 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\nPython 3.11.6\nf13685d50c854219d4a130564926f7cb6be96e8383b56862e0f2a0eacde7a6a5  execute.sh\nWed Dec 30 04:26:44 PM UTC 2026\nstatus 0\nc6874f8c31861cd13d8bc5baea4247280208ccfb274b9ba1a4a6796767a8572b  progress\nae19f79883de8630fc175cea9465c5ba5b58c8a32114334a9e30dbf7d3123a76  summary.json\n",
+      "started": "2026-12-30T16:26:42"
+    },
+    "gas-4096-1.50": {
+      "args": [
+        "python3",
+        "-B",
+        "observe.py",
+        "gas-4096-1.50"
+      ],
+      "command_sha256": "7daecc7c4434e297ae2f217e1f4eeaf8591ec87f2f619b7e4dd64fc83722196e",
+      "ended": "2026-12-30T16:26:37",
+      "name": "om26-pcs-5247e429-gas-4096-1p50.1",
+      "output_sha256": "8c42d57c29ea5024405c2070bb27054086c33722b80db41020047f8e2fc5f0e8",
+      "outputs": {
+        "gas-4096-1.50.json": "c838be65723a485f5cdd3762db247c29e57ab153d8d62538c7e8b5ec7724cd0b"
+      },
+      "progress": "gas-4096-1.50 plus 16 0.5277085547085925 split 0.5701753651500095 0.9851546699942432\ngas-4096-1.50 minus 16 0.5277085547091964 split 0.5701753651497936 0.9851546699952738\n",
+      "receipt": "Wed Dec 30 04:26:29 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\nPython 3.11.6\n7daecc7c4434e297ae2f217e1f4eeaf8591ec87f2f619b7e4dd64fc83722196e  execute.sh\nWed Dec 30 04:26:29 PM UTC 2026\nstatus 0\n8c42d57c29ea5024405c2070bb27054086c33722b80db41020047f8e2fc5f0e8  progress\nc838be65723a485f5cdd3762db247c29e57ab153d8d62538c7e8b5ec7724cd0b  summary.json\n",
+      "started": "2026-12-30T16:26:28"
+    }
+  },
+  "threads": 1
+}

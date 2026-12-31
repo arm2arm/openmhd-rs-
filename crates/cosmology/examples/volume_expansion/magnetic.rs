@@ -1,9 +1,13 @@
 //! Synchronized source splitting on the original volume-gravity fixture.
-//! All force calls use the accepted integrating volumes. The face potential
-//! work and the signed energy defect are observations only.
+//! All force calls use the accepted integrating volumes. The optional
+//! --volume-work source changes energy alone, using the full crossed
+//! potentials. The original signed face estimate remains diagnostic.
 use super::*;
 use measure::row;
 use mhd_vector_pot::{moving3::StageReport3, operators3::independent_divergences};
+
+#[path = "magnetic/transport.rs"]
+mod transport;
 
 #[cfg(test)]
 #[path = "magnetic/tests.rs"]
@@ -13,19 +17,32 @@ mod tests;
 pub(super) struct Case {
     setup: Setup,
     guide: bool,
+    volume_work: bool,
+    axes: bool,
 }
 
 impl Case {
     pub(super) fn parse(args: &[&str]) -> Result<Self> {
-        let [regime, seed, field @ ("zero" | "guide"), count] = args else {
-            return Err("expected magnetic static|expanding uniform|offset zero|guide 2|4".into());
+        let (values, volume_work) = match args {
+            [values @ .., "--volume-work"] => (values, true),
+            values => (values, false),
         };
-        let mut setup = Setup::parse(&[regime, seed, "30", count])?;
+        let [regime, seed, field @ ("zero" | "guide"), count] = values else {
+            return Err("expected magnetic static|expanding uniform|offset|axes zero|guide 2|4 [--volume-work]".into());
+        };
+        let axes = *seed == "axes";
+        check(
+            !axes || (*regime == "expanding" && *field == "guide"),
+            "transverse control needs expanding guide",
+        )?;
+        let mut setup = Setup::parse(&[regime, if axes { "offset" } else { seed }, "30", count])?;
         check(setup.offset || setup.steps == 2, "uniform needs two steps")?;
         setup.restart = setup.steps == 4;
         Ok(Self {
             setup,
             guide: *field == "guide",
+            axes,
+            volume_work,
         })
     }
 
@@ -34,10 +51,13 @@ impl Case {
     }
 
     fn tag(self) -> &'static str {
-        if self.guide {
-            "volume-expansion-guide-v2"
-        } else {
-            "volume-expansion-zero-v2"
+        match (self.axes, self.volume_work, self.guide) {
+            (true, true, _) => "volume-expansion-axes-work-v1",
+            (true, false, _) => "volume-expansion-axes-v1",
+            (false, true, true) => "volume-expansion-guide-work-v1",
+            (false, true, false) => "volume-expansion-zero-work-v1",
+            (false, false, true) => "volume-expansion-guide-v2",
+            (false, false, false) => "volume-expansion-zero-v2",
         }
     }
 }
@@ -96,7 +116,7 @@ struct Evolution {
 impl Evolution {
     fn initial(case: Case) -> Result<Self> {
         let field = [0., case.setup.a(0).sqrt() * case.bc(), 0.];
-        let (gas, points) = State::seed(case.setup, field)?;
+        let (gas, points) = State::seed_with_transverse_motion(case.setup, field, case.axes)?;
         Ok(Self {
             gas,
             points,
@@ -145,8 +165,37 @@ impl Evolution {
         old: &Sample,
         budget: &mut Budget,
     ) -> Result<(Sample, String)> {
+        // The extra work solve and pressure validation are late in the step.
+        // On rejection restore both species and leave the budget untouched.
+        if !self.case.volume_work {
+            return self.attempt(pm, old, budget);
+        }
+        let backup = self.save()?;
+        let mut trial = *budget;
+        match self.attempt(pm, old, &mut trial) {
+            Ok(data) => {
+                *budget = trial;
+                Ok(data)
+            }
+            Err(error) => {
+                *self = Self::restore(self.case, &backup)?;
+                Err(error)
+            }
+        }
+    }
+
+    fn attempt(
+        &mut self,
+        pm: &ParticleMesh,
+        old: &Sample,
+        budget: &mut Budget,
+    ) -> Result<(Sample, String)> {
         let setup = self.case.setup;
         let t = setup.interval(self.step)?;
+        let pre = self
+            .case
+            .volume_work
+            .then(|| transport::Opening::capture(self));
         let i = self.step + 1;
         let mid = (t.a * t.b).sqrt();
         let mut sources = String::new();
@@ -167,7 +216,12 @@ impl Evolution {
         self.points = drifted;
         let second = source(&mut self.gas, mid, t.b, i, "close", &mut sources)?;
         let close = Force::base(pm, &self.gas, &self.points)?;
-        kick.gas(&mut self.gas, &close.value.acceleration.gas, t.k1)?;
+        let paired = if let Some(pre) = pre {
+            Some(pre.close(pm, self, t, [&open, &close], &report.corrector, &mut kick)?)
+        } else {
+            kick.gas(&mut self.gas, &close.value.acceleration.gas, t.k1)?;
+            None
+        };
         let (w1, r1) = kick_points(
             &mut self.points,
             &close.value.acceleration.particles,
@@ -212,6 +266,13 @@ impl Evolution {
         let expansion = 0.5 * (t.b - t.a) * (u0 + u1);
         let (deg, dkd) = (new.eg - old.eg, new.kd - old.kd);
         let defect = deg + dkd + 0.5 * (t.a + t.b) * (u1 - u0) - magnetic;
+        if let Some(record) = paired {
+            check(
+                (defect - (dkd - record.point_work)).abs() <= 1e-11,
+                "remaining particle work",
+            )?;
+            text.push_str(&record.text);
+        }
         budget.start.get_or_insert(old.eg + old.kd + t.a * u0);
         budget.end = new.eg + new.kd + t.b * u1;
         budget.magnetic += magnetic;
@@ -256,6 +317,7 @@ impl Evolution {
 
 #[derive(Default)]
 struct Kick {
+    cell: [f64; N],
     work: f64,
     error: f64,
 }
@@ -264,9 +326,10 @@ impl Kick {
     fn gas(&mut self, gas: &mut PeriodicMhd3, field: &[Vec3], factor: f64) -> Result<()> {
         let before = gas.cells().to_vec();
         gas.kick_synchronized_mhd(field, factor)?;
-        for ((x, y), &g) in before.iter().zip(gas.cells()).zip(field) {
+        for (i, ((x, y), &g)) in before.iter().zip(gas.cells()).zip(field).enumerate() {
             let mean_momentum = from_fn(|k| 0.5 * (x.conserved[k + 1] + y.conserved[k + 1]));
             let change = y.conserved[4] - x.conserved[4];
+            self.cell[i] += change;
             self.work += change;
             self.error += (change - factor * dot(g, mean_momentum)).abs();
         }
@@ -445,7 +508,7 @@ fn faces(
     })
 }
 
-#[derive(Default)]
+#[derive(Default, Clone, Copy)]
 struct Budget {
     sums: measure::Totals,
     start: Option<f64>,
@@ -460,13 +523,20 @@ pub(super) fn run(case: Case) -> Result<()> {
     let mut run = Evolution::initial(case)?;
     let pm = ParticleMesh::gaussian_split(setup.pm, 1., SOFTENING)?;
     println!(
-        "CASE version=2 regime={} seed={} pm={} steps={} restart={} refine=0 field={} guide={:.17e}",
+        "CASE version={} regime={} seed={} pm={} steps={} restart={} refine=0 field={} guide={:.17e}",
+        if case.volume_work { 3 } else { 2 },
         if setup.expanding {
             "expanding"
         } else {
             "static"
         },
-        if setup.offset { "offset" } else { "uniform" },
+        if case.axes {
+            "axes"
+        } else if setup.offset {
+            "offset"
+        } else {
+            "uniform"
+        },
         setup.pm,
         setup.steps,
         u8::from(setup.restart),

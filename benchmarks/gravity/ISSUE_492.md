@@ -62,8 +62,24 @@ escape from the domain.
   excess kinetic work on the 16³ magnetic face-work histories.
   [Changing only the closing impulses of opposite boundary cells](blob-surface/isolated/projected/BOUNDARY.md)
   could not supply the correction on 204 of 256 archived steps.
-  The next force experiment should address the opening impulse and
-  the associated mass transport together.
+  A [30 December opening-kick experiment](blob-surface/isolated/projected/opening/RESULTS.md)
+  halved the opposing normal impulse at each seam and recomputed
+  mass transport. All 256 resulting single steps had enough closing
+  capacity. The [live 8³ pilot](blob-surface/isolated/projected/opening/live/RESULTS.md)
+  then completed all four 32-step histories. Its largest joint energy
+  error was below 9.57 × 10⁻¹⁴. The magnetic case still changed
+  23.01% of the summed gravitational impulse magnitude. The limited
+  shared-face divergence RMS rose from 0.001855 under the global
+  correction to 0.002245 in this pilot.
+* **Boundary force.** The [periodic gas stencil experiment](blob-surface/isolated/projected/stencil/RESULTS.md)
+  matched the opening boundary force to the isolated potential
+  differences and minimized the remaining change at closing.
+  All eight 8³ and 16³ runs passed the registered energy and
+  entropy checks. The 16³ guide reached 3.425 times the mean
+  density with a 9.24% impulse change. At 8³ the relative boundary
+  mismatch over both kicks grew from 0.277 to 0.351 compared with
+  the half reduction. This rule remains experimental. It has no
+  third resolution or independent reference.
 * **Remaining physics.** The [5× slab trials](../m4/magnetic-collapse/README.md)
   still fail positivity. The [published rotation rate and softening](../../docs/MHD_METHOD_COMPARISON.md#a-separate-constraint-on-gravity)
   require clarification. This independent adiabatic cloud does not use

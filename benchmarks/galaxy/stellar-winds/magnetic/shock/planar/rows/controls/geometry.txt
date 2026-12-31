@@ -1,0 +1,18 @@
+om26-msp-c92dadd88-geometry.1
+afd7c57b6560fee2dedbc6e10e0f6ebe993a7833faf5e45c8ab6a5b13bbdeee4  execute.sh
+
+running 1 test
+test voronoi::planar::polygon_and_moving_slab ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 111 filtered out; finished in 0.00s
+
+--- REANA receipt ---
+Wed Dec 30 10:54:36 AM UTC 2026
+x86_64
+1
+max 100000
+4294967296
+42c86cc331d97127224bcbaf3e52f1435dac84fa3a5f1a4df1cf18d0bee6735b  solver
+Wed Dec 30 10:54:36 AM UTC 2026
+status 0
+f1bb178d45cccf434b765ece7943a9478db6653b858b33ea8f8ca780aa61345b  progress

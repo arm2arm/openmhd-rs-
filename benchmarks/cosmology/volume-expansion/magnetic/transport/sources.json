@@ -1,0 +1,162 @@
+{
+  "expanding-axes-guide-2-kick": {
+    "dm_binding": 4.027319727185197e-13,
+    "dm_kick": 2.932872228263565e-13,
+    "dm_residual": -1.0944474989216317e-13,
+    "gas_binding": 3.409327270269456e-14,
+    "gas_kick": 3.4349745635988657e-14,
+    "gas_residual": 2.56472933294098e-16
+  },
+  "expanding-axes-guide-2-work": {
+    "dm_binding": 4.027319727185197e-13,
+    "dm_kick": 2.9328722283810427e-13,
+    "dm_residual": -1.0944474988041543e-13,
+    "gas_binding": 3.4093272782997934e-14,
+    "gas_kick": 3.434974573474939e-14,
+    "gas_residual": 2.564729517514616e-16
+  },
+  "expanding-axes-guide-4-kick": {
+    "dm_binding": 4.027501797781043e-13,
+    "dm_kick": 2.9328822053695755e-13,
+    "dm_residual": -1.0946195924114675e-13,
+    "gas_binding": 3.4097118167538906e-14,
+    "gas_kick": 3.4349012233086973e-14,
+    "gas_residual": 2.518940655480681e-16
+  },
+  "expanding-axes-guide-4-work": {
+    "dm_binding": 4.0275017976188403e-13,
+    "dm_kick": 2.9328822057073927e-13,
+    "dm_residual": -1.0946195919114474e-13,
+    "gas_binding": 3.409711831125537e-14,
+    "gas_kick": 3.434901239573959e-14,
+    "gas_residual": 2.5189408448421976e-16
+  },
+  "expanding-offset-guide-2-work": {
+    "dm_binding": 4.0270317386382725e-13,
+    "dm_kick": 2.9328505478470254e-13,
+    "dm_residual": -1.0941811907912469e-13,
+    "gas_binding": 3.408792340213918e-14,
+    "gas_kick": 3.4343744625999685e-14,
+    "gas_residual": 2.558212238605039e-16
+  },
+  "expanding-offset-guide-4-kick": {
+    "dm_binding": 4.027142154275501e-13,
+    "dm_kick": 2.9328594444611756e-13,
+    "dm_residual": -1.0942827098143253e-13,
+    "gas_binding": 3.409137999031811e-14,
+    "gas_kick": 3.4343095360892454e-14,
+    "gas_residual": 2.517153705743445e-16
+  },
+  "expanding-offset-guide-4-work": {
+    "dm_binding": 4.027142154275501e-13,
+    "dm_kick": 2.9328594449616673e-13,
+    "dm_residual": -1.0942827093138333e-13,
+    "gas_binding": 3.40913802006889e-14,
+    "gas_kick": 3.434309559820843e-14,
+    "gas_residual": 2.5171539751952955e-16
+  },
+  "expanding-offset-zero-2-work": {
+    "dm_binding": 4.027029258180126e-13,
+    "dm_kick": 2.932849109894266e-13,
+    "dm_residual": -1.0941801482858602e-13,
+    "gas_binding": 3.408756963914017e-14,
+    "gas_kick": 3.4343349284066785e-14,
+    "gas_residual": 2.5577964492661745e-16
+  },
+  "expanding-offset-zero-4-kick": {
+    "dm_binding": 4.0271394899695734e-13,
+    "dm_kick": 2.9328579323905037e-13,
+    "dm_residual": -1.0942815575790697e-13,
+    "gas_binding": 3.40910020773976e-14,
+    "gas_kick": 3.4342705128262126e-14,
+    "gas_residual": 2.517030508645288e-16
+  },
+  "expanding-offset-zero-4-work": {
+    "dm_binding": 4.0271394899695734e-13,
+    "dm_kick": 2.932857932888286e-13,
+    "dm_residual": -1.0942815570812873e-13,
+    "gas_binding": 3.409100228722619e-14,
+    "gas_kick": 3.4342705365062165e-14,
+    "gas_residual": 2.517030778359711e-16
+  },
+  "expanding-uniform-guide-2-work": {
+    "dm_binding": 0.0,
+    "dm_kick": 1.6193197622169853e-41,
+    "dm_residual": 1.6193197622169853e-41,
+    "gas_binding": 0.0,
+    "gas_kick": 5.988523417344477e-43,
+    "gas_residual": 5.988523417344477e-43
+  },
+  "expanding-uniform-zero-2-work": {
+    "dm_binding": 0.0,
+    "dm_kick": 1.6193197622169853e-41,
+    "dm_residual": 1.6193197622169853e-41,
+    "gas_binding": 0.0,
+    "gas_kick": 5.988523417344477e-43,
+    "gas_residual": 5.988523417344477e-43
+  },
+  "static-offset-guide-2-work": {
+    "dm_binding": 6.440201583965661e-12,
+    "dm_kick": 4.6902698417708965e-12,
+    "dm_residual": -1.7499317421947651e-12,
+    "gas_binding": 5.451439880385386e-13,
+    "gas_kick": 5.492262117544592e-13,
+    "gas_residual": 4.082223715920482e-15
+  },
+  "static-offset-guide-4-kick": {
+    "dm_binding": 6.440303564595133e-12,
+    "dm_kick": 4.69028381646069e-12,
+    "dm_residual": -1.7500197481344429e-12,
+    "gas_binding": 5.451926930779833e-13,
+    "gas_kick": 5.492159085290051e-13,
+    "gas_residual": 4.023215451021832e-15
+  },
+  "static-offset-guide-4-work": {
+    "dm_binding": 6.440303564595133e-12,
+    "dm_kick": 4.690283819828648e-12,
+    "dm_residual": -1.7500197447664853e-12,
+    "gas_binding": 5.451927071430607e-13,
+    "gas_kick": 5.492159243804799e-13,
+    "gas_residual": 4.02321723741915e-15
+  },
+  "static-offset-zero-2-work": {
+    "dm_binding": 6.440201038794898e-12,
+    "dm_kick": 4.6902694915901235e-12,
+    "dm_residual": -1.7499315472047748e-12,
+    "gas_binding": 5.451431958951783e-13,
+    "gas_kick": 5.492253456331546e-13,
+    "gas_residual": 4.082149737976352e-15
+  },
+  "static-offset-zero-4-kick": {
+    "dm_binding": 6.440302749722223e-12,
+    "dm_kick": 4.690283434991534e-12,
+    "dm_residual": -1.7500193147306885e-12,
+    "gas_binding": 5.451918317636947e-13,
+    "gas_kick": 5.492150288356247e-13,
+    "gas_residual": 4.023197071929969e-15
+  },
+  "static-offset-zero-4-work": {
+    "dm_binding": 6.440302778433639e-12,
+    "dm_kick": 4.690283438175016e-12,
+    "dm_residual": -1.7500193402586228e-12,
+    "gas_binding": 5.451918457032469e-13,
+    "gas_kick": 5.492150439809395e-13,
+    "gas_residual": 4.023198277692553e-15
+  },
+  "static-uniform-guide-2-work": {
+    "dm_binding": 0.0,
+    "dm_kick": 2.5896466804132265e-40,
+    "dm_residual": 2.5896466804132265e-40,
+    "gas_binding": 0.0,
+    "gas_kick": 9.576959504941144e-42,
+    "gas_residual": 9.576959504941144e-42
+  },
+  "static-uniform-zero-2-work": {
+    "dm_binding": 0.0,
+    "dm_kick": 2.5896466804132265e-40,
+    "dm_residual": 2.5896466804132265e-40,
+    "gas_binding": 0.0,
+    "gas_kick": 9.576959504941144e-42,
+    "gas_residual": 9.576959504941144e-42
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "codegen_units": 16,
+  "lto": "off",
+  "platform": "x86_64-unknown-linux-gnu",
+  "profile": "release",
+  "revision": "08694542907982945f648342c4c32a17ea62b0b3",
+  "runs": {
+    "clocks": {
+      "args": [
+        "./solver",
+        "--exact",
+        "single_pass::new_and_empty_owners_keep_trajectories_and_bins",
+        "--nocapture"
+      ],
+      "command_sha256": "f19a1f72758739bade1aababacb747284001383cf254c040ee9534842fe4ef62",
+      "cpu": 5,
+      "end": "Wed Dec 30 12:07:36 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "d7e0f97c64662667a73d82ec25dfce474d69db3c283df2176265ab2796bec85a"
+      },
+      "memory": "4Gi",
+      "name": "om26-cgsp3008694542clocks-test.1",
+      "output_sha256": "caf0ad157a159b8fd5d5adb39589472a5bf0d9d39c88398f7caec15d20c8c23d",
+      "progress": "\nrunning 1 test\ntest single_pass::new_and_empty_owners_keep_trajectories_and_bins ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 13 filtered out; finished in 1.32s\n\n",
+      "receipt": "Wed Dec 30 12:07:35 PM UTC 2026\nx86_64\n1\nmax 100000\n4294967296\nd7e0f97c64662667a73d82ec25dfce474d69db3c283df2176265ab2796bec85a  solver\nWed Dec 30 12:07:36 PM UTC 2026\nstatus 0\ncaf0ad157a159b8fd5d5adb39589472a5bf0d9d39c88398f7caec15d20c8c23d  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ],
+      "resumed": false,
+      "start": "Wed Dec 30 12:07:35 PM UTC 2026",
+      "threads": 1
+    },
+    "force": {
+      "args": [
+        "./solver",
+        "--exact",
+        "single_pass::potential_and_force_follow_ids_on_the_first_partition",
+        "--nocapture"
+      ],
+      "command_sha256": "4b10dab628a63245ca17e283ae002de070cc405a63b274ae29764d953b9798dd",
+      "cpu": 4,
+      "end": "Wed Dec 30 12:07:26 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "d7e0f97c64662667a73d82ec25dfce474d69db3c283df2176265ab2796bec85a"
+      },
+      "memory": "4Gi",
+      "name": "om26-cgsp3008694542force-test.1",
+      "output_sha256": "19076e508854a8565a1ab31f0f5ae66bfccff30283a4807539dd415588cfc22e",
+      "progress": "\nrunning 1 test\ntest single_pass::potential_and_force_follow_ids_on_the_first_partition ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 13 filtered out; finished in 0.15s\n\n",
+      "receipt": "Wed Dec 30 12:07:26 PM UTC 2026\nx86_64\n1\nmax 100000\n4294967296\nd7e0f97c64662667a73d82ec25dfce474d69db3c283df2176265ab2796bec85a  solver\nWed Dec 30 12:07:26 PM UTC 2026\nstatus 0\n19076e508854a8565a1ab31f0f5ae66bfccff30283a4807539dd415588cfc22e  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ],
+      "resumed": false,
+      "start": "Wed Dec 30 12:07:26 PM UTC 2026",
+      "threads": 1
+    },
+    "mixed": {
+      "args": [
+        "./solver",
+        "--exact",
+        "single_pass::mixed_policies_are_rejected_collectively",
+        "--nocapture"
+      ],
+      "command_sha256": "97decf2a3c91cd9b4840585f1aae6ac4aaa432f93171d2529679afce6e6bbe37",
+      "cpu": 3,
+      "end": "Wed Dec 30 12:07:32 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "d7e0f97c64662667a73d82ec25dfce474d69db3c283df2176265ab2796bec85a"
+      },
+      "memory": "4Gi",
+      "name": "om26-cgsp3008694542mixed-test.1",
+      "output_sha256": "377625e2d046f6972c4993279b6dee6ec264905359b5c79661855ca55477a1c6",
+      "progress": "\nrunning 1 test\ntest single_pass::mixed_policies_are_rejected_collectively ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 13 filtered out; finished in 0.00s\n\n",
+      "receipt": "Wed Dec 30 12:07:32 PM UTC 2026\nx86_64\n1\nmax 100000\n4294967296\nd7e0f97c64662667a73d82ec25dfce474d69db3c283df2176265ab2796bec85a  solver\nWed Dec 30 12:07:32 PM UTC 2026\nstatus 0\n377625e2d046f6972c4993279b6dee6ec264905359b5c79661855ca55477a1c6  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ],
+      "resumed": false,
+      "start": "Wed Dec 30 12:07:32 PM UTC 2026",
+      "threads": 1
+    },
+    "policies": {
+      "args": [
+        "./solver",
+        "--exact",
+        "measured_and_counted_boundaries_give_the_same_forces",
+        "--nocapture"
+      ],
+      "command_sha256": "080d26d18943614d65bb69a0383902c04c95cd8aefc6502d9fc7b538f8483597",
+      "cpu": 4,
+      "end": "Wed Dec 30 12:07:29 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "d7e0f97c64662667a73d82ec25dfce474d69db3c283df2176265ab2796bec85a"
+      },
+      "memory": "4Gi",
+      "name": "om26-cgsp3008694542policies-test.1",
+      "output_sha256": "3b4c0205d8d05faacfa41cb2ac75bdeb906a7d6aa60c1db9c404e67579e12bde",
+      "progress": "\nrunning 1 test\ntest measured_and_counted_boundaries_give_the_same_forces ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 13 filtered out; finished in 0.49s\n\n",
+      "receipt": "Wed Dec 30 12:07:28 PM UTC 2026\nx86_64\n1\nmax 100000\n4294967296\nd7e0f97c64662667a73d82ec25dfce474d69db3c283df2176265ab2796bec85a  solver\nWed Dec 30 12:07:29 PM UTC 2026\nstatus 0\n3b4c0205d8d05faacfa41cb2ac75bdeb906a7d6aa60c1db9c404e67579e12bde  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ],
+      "resumed": false,
+      "start": "Wed Dec 30 12:07:28 PM UTC 2026",
+      "threads": 1
+    },
+    "trajectory": {
+      "args": [
+        "./solver",
+        "--exact",
+        "trajectories_keep_every_bit_for_any_rank_and_worker_count",
+        "--nocapture"
+      ],
+      "command_sha256": "39d058dc0403149378b7a71510f0df8c3b008b753f1538c81d2ae3239e5bcd92",
+      "cpu": 8,
+      "end": "Wed Dec 30 12:07:39 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "d7e0f97c64662667a73d82ec25dfce474d69db3c283df2176265ab2796bec85a"
+      },
+      "memory": "4Gi",
+      "name": "om26-cgsp3008694542trajectory-test.1",
+      "output_sha256": "4a8dd632a9cddfd6c87b8b3891a56dc59325b3f1d48a509373d67ea1ba858303",
+      "progress": "\nrunning 1 test\ntest trajectories_keep_every_bit_for_any_rank_and_worker_count ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 13 filtered out; finished in 8.81s\n\n",
+      "receipt": "Wed Dec 30 12:07:30 PM UTC 2026\nx86_64\n1\nmax 100000\n4294967296\nd7e0f97c64662667a73d82ec25dfce474d69db3c283df2176265ab2796bec85a  solver\nWed Dec 30 12:07:39 PM UTC 2026\nstatus 0\n4a8dd632a9cddfd6c87b8b3891a56dc59325b3f1d48a509373d67ea1ba858303  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ],
+      "resumed": false,
+      "start": "Wed Dec 30 12:07:30 PM UTC 2026",
+      "threads": 1
+    },
+    "work": {
+      "args": [
+        "./solver",
+        "--exact",
+        "single_pass::supplied_work_is_kept_on_each_rank",
+        "--nocapture"
+      ],
+      "command_sha256": "4a1a661196d08ebc7ceb61dab76bf9b68053785dc34a8bb378479cbbfb0433d9",
+      "cpu": 4,
+      "end": "Wed Dec 30 12:07:24 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "d7e0f97c64662667a73d82ec25dfce474d69db3c283df2176265ab2796bec85a"
+      },
+      "memory": "4Gi",
+      "name": "om26-cgsp3008694542work-test.1",
+      "output_sha256": "7a136c9e6a65f033b486521f67ea27f12e5fc70f7d5eee2850c72d12b49a2f7c",
+      "progress": "\nrunning 1 test\ntest single_pass::supplied_work_is_kept_on_each_rank ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 13 filtered out; finished in 0.26s\n\n",
+      "receipt": "Wed Dec 30 12:07:24 PM UTC 2026\nx86_64\n1\nmax 100000\n4294967296\nd7e0f97c64662667a73d82ec25dfce474d69db3c283df2176265ab2796bec85a  solver\nWed Dec 30 12:07:24 PM UTC 2026\nstatus 0\n7a136c9e6a65f033b486521f67ea27f12e5fc70f7d5eee2850c72d12b49a2f7c  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ],
+      "resumed": false,
+      "start": "Wed Dec 30 12:07:24 PM UTC 2026",
+      "threads": 1
+    }
+  },
+  "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)\nbinary: rustc\ncommit-hash: 4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25\ncommit-date: 2026-12-22\nhost: aarch64-apple-darwin\nrelease: 1.101.0\nLLVM version: 23.1.8",
+  "unit_solver": "d7e0f97c64662667a73d82ec25dfce474d69db3c283df2176265ab2796bec85a"
+}

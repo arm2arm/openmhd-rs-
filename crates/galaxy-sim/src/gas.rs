@@ -15,6 +15,11 @@ use std::{num::NonZeroUsize, ops::Range, sync::Arc};
 
 mod adapt;
 mod divided;
+#[cfg(test)]
+pub(crate) mod planar;
+mod reservoirs;
+#[cfg(test)]
+pub(crate) mod shock_entropy;
 pub use divided::bounds;
 use divided::{Course, flat, folded};
 
@@ -127,6 +132,8 @@ pub enum GasError {
     Mesh(MeshError),
     /// The step would leave a cell without mass or thermal energy.
     Empty(usize),
+    /// Conservative donor transport could not keep a passive mass nonnegative.
+    Reservoir(usize),
 }
 
 impl std::fmt::Display for GasError {
@@ -134,6 +141,7 @@ impl std::fmt::Display for GasError {
         match self {
             Self::Mesh(error) => error.fmt(formatter),
             Self::Empty(cell) => write!(formatter, "cell {cell} would lose all mass or energy"),
+            Self::Reservoir(cell) => write!(formatter, "invalid passive mass in cell {cell}"),
         }
     }
 }
@@ -205,6 +213,7 @@ impl Columns {
 }
 
 /// The gas and its mesh.
+#[cfg_attr(test, derive(Clone))]
 pub struct Gas {
     pub domain: Domain,
     pub gamma: f64,
@@ -847,6 +856,16 @@ impl Gas {
 
     /// Advances the gas by one step. Nothing changes if this returns an error.
     pub fn step(&mut self, prepared: &Prepared, dt: f64) -> Result<Moved, GasError> {
+        self.transport(prepared, dt, false)
+    }
+
+    /// The G3 source requires nonnegative metal and cold cloud masses.
+    pub(crate) fn transport(
+        &mut self,
+        prepared: &Prepared,
+        dt: f64,
+        check_reservoirs: bool,
+    ) -> Result<Moved, GasError> {
         let domain = self.domain.later(dt);
         let mut course = self.course(prepared, domain, dt);
         // With a divided mesh, the new neighbours need the state too.
@@ -876,6 +895,7 @@ impl Gas {
         let new_mesh = mesh.as_ref().unwrap_or(&self.mesh);
         let mut slopes = std::borrow::Cow::Borrowed(slopes);
         let mut trial = 0;
+        let mut retries = 0;
         // They follow from the motion of the sites alone and serve all trials.
         let mut slips = None;
         let (mut cells, [first, second], slips) = loop {
@@ -893,7 +913,23 @@ impl Gas {
                 })
                 .collect();
             let first = self.fluxes(&self.mesh, states, slopes_now, &prepared.velocities);
+            #[cfg(test)]
+            let first = planar::first(self, first);
             let second = self.fluxes(new_mesh, &predicted, slopes_now, &velocities_after);
+            #[cfg(test)]
+            let [first, second] = planar::tracked(
+                self,
+                planar::Endpoints {
+                    mesh: new_mesh,
+                    sites: &sites,
+                    states: [states, &predicted],
+                    slopes: slopes_now,
+                    speeds: [&prepared.velocities, &velocities_after],
+                    dt,
+                    trial,
+                },
+                [first, second],
+            );
             let slips: &mut Vec<f64> = slips.get_or_insert_with(|| {
                 if mesh.is_some() {
                     noted("gas slips", || self.slips(new_mesh, [&first, &second], dt))
@@ -965,6 +1001,36 @@ impl Gas {
                 })
                 .collect();
             if trial == 3 || self.most(bad.len() as f64) <= 0.0 {
+                if check_reservoirs
+                    && let Some(flags) = self.reservoir_retry(new_mesh, &cells, retries)?
+                {
+                    for (gradient, flags) in slopes.to_mut().iter_mut().zip(flags) {
+                        for k in 0..2 {
+                            if flags[k] != 0.0 {
+                                gradient[5 + k] = [0.0; 3];
+                            }
+                        }
+                    }
+                    retries += 1;
+                    continue;
+                }
+                #[cfg(test)]
+                planar::record(
+                    self,
+                    planar::Stage {
+                        states,
+                        slopes: slopes_now,
+                        sites: &sites,
+                        mesh: new_mesh,
+                        predicted: &predicted,
+                        cells: &cells,
+                        speeds: [&prepared.velocities, &velocities_after],
+                        fluxes: [&first, &second],
+                        slips,
+                        dt,
+                        trial,
+                    },
+                );
                 break (cells, [first, second], std::mem::take(slips));
             }
             // Cells without thermal energy, and their neighbours, repeat the

@@ -1,0 +1,6 @@
+test_neighbours (__main__.Cohort.test_neighbours) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

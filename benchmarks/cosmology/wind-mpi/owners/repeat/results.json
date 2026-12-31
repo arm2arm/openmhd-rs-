@@ -1,0 +1,174 @@
+{
+  "resumed": {
+    "affinity_cpus": 16,
+    "baryon_error": 5.170416411308158e-13,
+    "bins": [
+      {
+        "dark": [
+          32768
+        ],
+        "drifts": 1,
+        "kicks": [
+          0
+        ],
+        "sink": null,
+        "stars": [
+          0
+        ],
+        "step": 1
+      },
+      {
+        "dark": [
+          32488,
+          248,
+          24,
+          8
+        ],
+        "drifts": 8,
+        "kicks": [
+          0,
+          1094476,
+          286600,
+          95424
+        ],
+        "sink": 0,
+        "stars": [
+          32518,
+          224,
+          26,
+          0
+        ],
+        "step": 2
+      }
+    ],
+    "costs": {
+      "rounds": 67,
+      "sent_bytes": 18874368,
+      "source step": {
+        "max_ns": 3151978976,
+        "sent_bytes": 169473296
+      },
+      "wind pairs": {
+        "max_ns": 14960800,
+        "sent_bytes": 18874368
+      }
+    },
+    "cpu_max": "max 100000",
+    "dark": 901100.4118274408,
+    "epoch": 0.010101,
+    "gas": 167156.98260761512,
+    "gas_cells": 32768,
+    "hashes": {
+      "credits": "b02596a2185035f3bb8c4587a2d4cdc488453eec318983846eb70b21e369db4a",
+      "dark": "303da2913d5403c04b7fa26b63432f72e410b0013de2d4414c98596560eed359",
+      "gas": "f2c35c29e15d2ea4179442fc4df838868beec4cbd28a1f9499e121f80af077d7",
+      "stars": "e3daeaecd2788c7ded9170c59652d929d1833c191bc0ef66fa79402d979433d9"
+    },
+    "max_relative_momentum_error": 1.945975455116893e-16,
+    "max_relative_source_difference": 2.1310505208710485e-13,
+    "max_relative_wind_error": 1.5576039421054122e-13,
+    "memory_max": "12884901888",
+    "metal_error": 2.8978886368234565e-13,
+    "momentum": [
+      74779.54148960595,
+      -32048.374924116833,
+      21365.583282744556
+    ],
+    "pages": 512,
+    "positive_credits": 32768,
+    "ranks": 8,
+    "repeated": 0,
+    "sfr_msun_yr": 1215315.4709718851,
+    "stars": 65536,
+    "steps": 2,
+    "wind": {
+      "credited_j": 3.7326045208584113e+52,
+      "events": 32766,
+      "last_work": 0.009970648917232585,
+      "launched_kg": 9.804027240459103e+45,
+      "pending_j": 3.732031292475367e+52,
+      "spent_j": 5.732283830445288e+48,
+      "total_work": 0.019940553723880594
+    }
+  },
+  "seed": {
+    "baryon_error": 5.170416411308158e-13,
+    "dark": 901100.4118274408,
+    "epoch": 0.0101,
+    "gas": 167157.1978022374,
+    "hashes": {
+      "credits": "5a984739108b05b0fbfdb51fa7c625a15bdb8902bc83954c5b24e955862dc70b",
+      "dark": "ff45a1b12f859f3374d0be1e48b836b1019e1ac63e6c56d8daf4f0e6bab39180",
+      "gas": "b0f4eebd08d3c9f101c7c83603c8f0c122a870de766e0cf6c76e4ee75c2b9324",
+      "stars": "d8868a755da5ead4671a0ee1bdfc4d8803a82f5f23031aae7ff7b76e49050011"
+    },
+    "max_relative_momentum_error": 1.945975455116893e-16,
+    "max_relative_wind_error": 1.5576039421054122e-13,
+    "metal_error": 2.0823280421623002e-13,
+    "momentum": [
+      74779.54148960595,
+      -32048.374924116833,
+      21365.583282744556
+    ],
+    "pages": 384,
+    "positive_credits": 32768,
+    "repeated": 0,
+    "sfr_msun_yr": 1220237.8675079397,
+    "stars": 32768,
+    "steps": 1,
+    "wind": {
+      "credited_j": 3.695704163385932e+52,
+      "events": 16384,
+      "last_work": 0.009969904806648009,
+      "launched_kg": 4.902316018363056e+45,
+      "pending_j": 3.6954175315135946e+52,
+      "spent_j": 2.866318723373879e+48,
+      "total_work": 0.009969904806648009
+    }
+  },
+  "source_ratio": 1.877077621212677,
+  "timing": {
+    "large4": {
+      "median_source_ns": 18168023025,
+      "median_wind_ns": 19584923,
+      "trials": [
+        {
+          "affinity_cpus": 16,
+          "max_source_ns": 18168023025,
+          "max_wind_ns": 19506404
+        },
+        {
+          "affinity_cpus": 16,
+          "max_source_ns": 18042376851,
+          "max_wind_ns": 19584923
+        },
+        {
+          "affinity_cpus": 16,
+          "max_source_ns": 21800845696,
+          "max_wind_ns": 25585587
+        }
+      ]
+    },
+    "large8": {
+      "median_source_ns": 9678887447,
+      "median_wind_ns": 23052131,
+      "trials": [
+        {
+          "affinity_cpus": 16,
+          "max_source_ns": 9575664448,
+          "max_wind_ns": 21634319
+        },
+        {
+          "affinity_cpus": 16,
+          "max_source_ns": 9678887447,
+          "max_wind_ns": 23052131
+        },
+        {
+          "affinity_cpus": 16,
+          "max_source_ns": 16699579657,
+          "max_wind_ns": 42861845
+        }
+      ]
+    }
+  }
+}

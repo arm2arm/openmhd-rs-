@@ -4,12 +4,13 @@ OpenMHD-RS can run a simulation on MPI ranks, with one Rayon thread pool per ran
 
 ## Which layout for which program
 
-The programs divide their work among ranks and threads as measured in the benchmarks.
-Their results do not depend on the layout, bit for bit.
+These layouts refer to the specific benchmarks linked below. File layouts
+and the final bits of some global sums can depend on the rank count.
 
 | program | what a rank owns | good layout | measured |
 | --- | --- | --- | --- |
-| `cosmic-box-mpi` | its gas cells and particles, and copies of the neighbours | one rank for each core, up to one for each plane of the Fourier mesh | [1 to 1,024 ranks](../benchmarks/cosmology/gas-box-ranks/README.md) |
+| `cosmic-box-mpi` without sources | its gas cells and particles, and copies of the neighbours | one rank for each core, up to one for each plane of the Fourier mesh | [1 to 1,024 ranks](../benchmarks/cosmology/gas-box-ranks/README.md) |
+| `cosmic-box-mpi stars-zero-uv` | gas owners, dark slices, cyclic stellar records and one shared sink orbit | one thread per rank in the short controls, multi-node scaling open | [1 to 4 ranks with restarts](../benchmarks/cosmology/source-restart/README.md) and [driver instructions](galaxy/COSMIC_MPI.md) |
 | `galaxy-mpi` | its stars and dark matter with their part of the tree, and the gas during its steps. All ranks know all bodies | 8 threads for each rank | [1 to 256 ranks](../benchmarks/galaxy/node-scaling/README.md) |
 | `disc-mpi` | its gas and dust, and planes of the Fourier grid. All ranks know all accelerations | 8 threads for each rank | [1 to 256 ranks](../benchmarks/discs/node-scaling/README.md) |
 | `moving-wave-mpi` | planes of the magnetic solve and the clipping and fits of its cells. **Every rank stores the whole mesh** | 4 ranks for each node of 48 cores, 11 threads each and a core for messages, with the profile `reuse` | [1 to 8 nodes](../benchmarks/m2/shared-solve/README.md#fewer-processes-with-more-threads), 3.6 times faster on 8 nodes than on 1 |

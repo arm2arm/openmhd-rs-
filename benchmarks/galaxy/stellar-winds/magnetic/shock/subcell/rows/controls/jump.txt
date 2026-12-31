@@ -1,0 +1,19 @@
+om26-msj-c06a56995-jump.1
+cf5b12c488841a4bd47669240cc5184088dc904a1d6338995fcae57c3e5924f4  execute.sh
+
+running 1 test
+test magnetic::carried::heat::tests::entropy::hydro_shock_jump ... JUMP 2.1513878188659969e0 2.4685170918213299e0 8.6851709182133008e-1
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 126 filtered out; finished in 0.00s
+
+--- REANA receipt ---
+Wed Dec 30 11:54:58 AM UTC 2026
+x86_64
+1
+max 100000
+4294967296
+0efbfe77a8bf234bd52d00721f2cb6bb2095a13837c8fe372fc6de145a377f9c  solver
+Wed Dec 30 11:54:58 AM UTC 2026
+status 0
+e57752a6f7c7179eb127a7e0f4a66351932ea8cee1d6fe805fe2548ac9c6210b  progress

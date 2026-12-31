@@ -1,0 +1,233 @@
+[
+  {
+    "args": [
+      "timeout",
+      "900",
+      "python3",
+      "-B",
+      "case.py",
+      "1",
+      "divided"
+    ],
+    "case": "divided1",
+    "command_sha256": "b2b6b2587085891076be30ce34f1e38a80d94e6b1d59f42f6ae6111ccf3e4e23",
+    "cpu": 1,
+    "end": "Wed Dec 30 09:02:18 AM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "case.py": "90b85c27dd40145a485ce3f9474782efb876d09f535835fb19aa5405729f8dba",
+      "mpi.tar": "8a311d773305e02e310380531e8c11b4a420df5952b31dca7cfad22ee4933095",
+      "solver": "074438479ddd0537ccafce8764f5229bfddc377f3b68405d40fae1a3fc32a879"
+    },
+    "memory": "4Gi",
+    "name": "om26-g3livedfffcea2divided1-box.1",
+    "output_sha256": "e94f8d5c9f5d84c10ce3c90366a0d61009d699d2b4091167e4b2796650d80cea",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "4294967296"
+    ],
+    "source": "dfffcea204bcc4e6e56993003d728dba34165d2d",
+    "start": "Wed Dec 30 09:02:11 AM UTC 2026",
+    "threads": 1
+  },
+  {
+    "args": [
+      "timeout",
+      "900",
+      "python3",
+      "-B",
+      "case.py",
+      "2",
+      "divided"
+    ],
+    "case": "divided2",
+    "command_sha256": "a77c0a07358e7463c68c3fbcb91a8dd9923f819d5880ff69ce94131719ea15e4",
+    "cpu": 2,
+    "end": "Wed Dec 30 09:02:18 AM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "case.py": "90b85c27dd40145a485ce3f9474782efb876d09f535835fb19aa5405729f8dba",
+      "mpi.tar": "8a311d773305e02e310380531e8c11b4a420df5952b31dca7cfad22ee4933095",
+      "solver": "074438479ddd0537ccafce8764f5229bfddc377f3b68405d40fae1a3fc32a879"
+    },
+    "memory": "4Gi",
+    "name": "om26-g3livedfffcea2divided2-box.1",
+    "output_sha256": "5380369d595e052f25d65ed0a815b06ea47c700e15d073ab647da404fc66ae9a",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "4294967296"
+    ],
+    "source": "dfffcea204bcc4e6e56993003d728dba34165d2d",
+    "start": "Wed Dec 30 09:02:14 AM UTC 2026",
+    "threads": 1
+  },
+  {
+    "args": [
+      "timeout",
+      "900",
+      "python3",
+      "-B",
+      "case.py",
+      "4",
+      "divided"
+    ],
+    "case": "divided4",
+    "command_sha256": "5d6b394a55c43eb17bbdb68c897ee9ccae814420b03cc0db44ee41262d007482",
+    "cpu": 4,
+    "end": "Wed Dec 30 09:02:13 AM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "case.py": "90b85c27dd40145a485ce3f9474782efb876d09f535835fb19aa5405729f8dba",
+      "mpi.tar": "8a311d773305e02e310380531e8c11b4a420df5952b31dca7cfad22ee4933095",
+      "solver": "074438479ddd0537ccafce8764f5229bfddc377f3b68405d40fae1a3fc32a879"
+    },
+    "memory": "4Gi",
+    "name": "om26-g3livedfffcea2divided4-box.1",
+    "output_sha256": "ea726e46370b28f92d1941b707f03a27f3909d395880b7e61e13dcecc018a655",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "4294967296"
+    ],
+    "source": "dfffcea204bcc4e6e56993003d728dba34165d2d",
+    "start": "Wed Dec 30 09:02:10 AM UTC 2026",
+    "threads": 1
+  },
+  {
+    "args": [
+      "timeout",
+      "900",
+      "python3",
+      "-B",
+      "case.py",
+      "4",
+      "guard"
+    ],
+    "case": "guard4",
+    "command_sha256": "7ba86b86fd9b48495360c1b763211976e2494eded6d9090d413bde1cca7879ff",
+    "cpu": 4,
+    "end": "Wed Dec 30 09:02:09 AM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "case.py": "90b85c27dd40145a485ce3f9474782efb876d09f535835fb19aa5405729f8dba",
+      "mpi.tar": "8a311d773305e02e310380531e8c11b4a420df5952b31dca7cfad22ee4933095",
+      "solver": "074438479ddd0537ccafce8764f5229bfddc377f3b68405d40fae1a3fc32a879"
+    },
+    "memory": "4Gi",
+    "name": "om26-g3livedfffcea2guard4-box.1",
+    "output_sha256": "8ea25804bfefa9370b619a97e6489d5c07e2457406cafafbdecf5f0362aea0d0",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "4294967296"
+    ],
+    "source": "dfffcea204bcc4e6e56993003d728dba34165d2d",
+    "start": "Wed Dec 30 09:02:05 AM UTC 2026",
+    "threads": 1
+  },
+  {
+    "args": [
+      "timeout",
+      "900",
+      "python3",
+      "-B",
+      "case.py",
+      "1",
+      "plain"
+    ],
+    "case": "plain",
+    "command_sha256": "30ab7e6a3ef9a846c900af44dd6f8d56a9386c2e0b1db7b06ad41d97375b5eb6",
+    "cpu": 1,
+    "end": "Wed Dec 30 09:02:06 AM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "case.py": "90b85c27dd40145a485ce3f9474782efb876d09f535835fb19aa5405729f8dba",
+      "mpi.tar": "8a311d773305e02e310380531e8c11b4a420df5952b31dca7cfad22ee4933095",
+      "solver": "074438479ddd0537ccafce8764f5229bfddc377f3b68405d40fae1a3fc32a879"
+    },
+    "memory": "4Gi",
+    "name": "om26-g3livedfffcea2plain-box.1",
+    "output_sha256": "2ee51424790d6bfcd7aef5306586fdac424715419528c54519b04ac48d0d8b8f",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "4294967296"
+    ],
+    "source": "dfffcea204bcc4e6e56993003d728dba34165d2d",
+    "start": "Wed Dec 30 09:02:04 AM UTC 2026",
+    "threads": 1
+  },
+  {
+    "args": [
+      "timeout",
+      "900",
+      "python3",
+      "-B",
+      "case.py",
+      "1",
+      "serial"
+    ],
+    "case": "serial",
+    "command_sha256": "10c3c521b30497fd6c32d0126e203a422b7da56f051a68b64e8e4002e8354e48",
+    "cpu": 1,
+    "end": "Wed Dec 30 09:02:17 AM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "case.py": "90b85c27dd40145a485ce3f9474782efb876d09f535835fb19aa5405729f8dba",
+      "mpi.tar": "8a311d773305e02e310380531e8c11b4a420df5952b31dca7cfad22ee4933095",
+      "solver": "074438479ddd0537ccafce8764f5229bfddc377f3b68405d40fae1a3fc32a879"
+    },
+    "memory": "4Gi",
+    "name": "om26-g3livedfffcea2serial-box.1",
+    "output_sha256": "b0c50ed56bb90fdd16f19b854d7111f837d7fe4a75b9bba7fa52065997335216",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "4294967296"
+    ],
+    "source": "dfffcea204bcc4e6e56993003d728dba34165d2d",
+    "start": "Wed Dec 30 09:02:07 AM UTC 2026",
+    "threads": 1
+  },
+  {
+    "args": [
+      "timeout",
+      "900",
+      "python3",
+      "-B",
+      "case.py",
+      "1",
+      "stars"
+    ],
+    "case": "stars",
+    "command_sha256": "cb85acbeaa161fc40ee9b0f35c4c7be8f5feee2df6bed5cb0d7ef8826cf4c767",
+    "cpu": 1,
+    "end": "Wed Dec 30 09:02:11 AM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "case.py": "90b85c27dd40145a485ce3f9474782efb876d09f535835fb19aa5405729f8dba",
+      "mpi.tar": "8a311d773305e02e310380531e8c11b4a420df5952b31dca7cfad22ee4933095",
+      "solver": "074438479ddd0537ccafce8764f5229bfddc377f3b68405d40fae1a3fc32a879"
+    },
+    "memory": "4Gi",
+    "name": "om26-g3livedfffcea2stars-box.1",
+    "output_sha256": "75c92c3c67ad8e711a61b675887c9e09bb35c91ed09a39b79b3799632883416b",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "4294967296"
+    ],
+    "source": "dfffcea204bcc4e6e56993003d728dba34165d2d",
+    "start": "Wed Dec 30 09:02:01 AM UTC 2026",
+    "threads": 1
+  }
+]

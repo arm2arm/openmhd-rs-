@@ -1,0 +1,1 @@
+{"affinity": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], "cpuset": "0-15", "nproc": 1, "output": "88b3f8490b509f7e4fff8fdb5393addc5c93c85c9174e97ba0583d8593795cb8", "unrestricted": 16}

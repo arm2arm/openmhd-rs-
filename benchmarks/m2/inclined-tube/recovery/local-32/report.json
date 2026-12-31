@@ -1,0 +1,348 @@
+{
+  "case": "short-32",
+  "comparison": {
+    "16": {
+      "axial": {
+        "absolute_gap": {
+          "drift": 0.00044133770374724297,
+          "jump": 0.002000602255495355,
+          "local": 3.0572482227651993e-05
+        },
+        "by_gap": [
+          "local",
+          "drift",
+          "jump"
+        ],
+        "estimate": 0.0009517231561824148,
+        "inside": [
+          "local"
+        ],
+        "printed_interval": [
+          0.0008714910636768174,
+          0.0010131449490550593
+        ]
+      },
+      "by_translation": [
+        "drift",
+        "local",
+        "jump"
+      ],
+      "energy": {
+        "absolute_gap": {
+          "drift": 0.03232996146273437,
+          "jump": 0.006117190670482553,
+          "local": 0.006770463033437202
+        },
+        "by_gap": [
+          "jump",
+          "local",
+          "drift"
+        ],
+        "estimate": 0.9674529893547354,
+        "inside": [],
+        "printed_interval": [
+          0.9661076462305171,
+          0.9688328390552138
+        ]
+      },
+      "versus_drift": {
+        "both": true,
+        "gap_change": {
+          "axial": -0.000410765221519591,
+          "energy": -0.025559498429297167
+        },
+        "translation_change": 0.011459896890689495,
+        "translation_ratio": 3.2163320646294444
+      },
+      "versus_jump": {
+        "both": false,
+        "gap_change": {
+          "axial": -0.0019700297732677032,
+          "energy": 0.0006532723629546489
+        },
+        "translation_change": -0.00055106192958412,
+        "translation_ratio": 0.9679272381793999
+      }
+    },
+    "32": {
+      "axial": {
+        "absolute_gap": {
+          "drift": 0.0005993345364516975,
+          "jump": 0.0008095408095824799,
+          "local": 0.0004217161200441397
+        },
+        "by_gap": [
+          "local",
+          "drift",
+          "jump"
+        ],
+        "estimate": 0.0011169677353767503,
+        "inside": [],
+        "printed_interval": [
+          0.0010736588083309648,
+          0.0011480168104968397
+        ]
+      },
+      "by_translation": [
+        "drift",
+        "local",
+        "jump"
+      ],
+      "energy": {
+        "absolute_gap": {
+          "drift": 0.01594377793817281,
+          "jump": 0.00029350226851698746,
+          "local": 7.175580440266227e-05
+        },
+        "by_gap": [
+          "local",
+          "jump",
+          "drift"
+        ],
+        "estimate": 0.983915970197617,
+        "inside": [
+          "jump",
+          "local"
+        ],
+        "printed_interval": [
+          0.9832305790548809,
+          0.9846221902118792
+        ]
+      },
+      "versus_drift": {
+        "both": true,
+        "gap_change": {
+          "axial": -0.0001776184164075578,
+          "energy": -0.015872022133770147
+        },
+        "translation_change": 0.011371885030803709,
+        "translation_ratio": 3.7756198224644795
+      },
+      "versus_jump": {
+        "both": true,
+        "gap_change": {
+          "axial": -0.0003878246895383402,
+          "energy": -0.0002217464641143252
+        },
+        "translation_change": -0.00034549167990036503,
+        "translation_ratio": 0.9781534015975673
+      }
+    }
+  },
+  "frames": {
+    "drift": [
+      {
+        "axial": 0.0,
+        "divergence_rms": [
+          0.00013846664684457458,
+          0.00013846664684457477,
+          0.0002774536964990689
+        ],
+        "energy": 1.0,
+        "mean_over_scale": 6.034044934746238e-20,
+        "t": 0.0,
+        "translation": 0.0
+      },
+      {
+        "axial": 0.0005176331989250528,
+        "axial_changes": {
+          "correction": 0.003478031758327212,
+          "face": 0.00045449233223684185,
+          "raw": -0.0029603985594021595,
+          "recovery": 6.314086668821078e-05
+        },
+        "divergence_rms": [
+          0.00013605814339961856,
+          0.00013605814339961872,
+          0.00022761924127827883
+        ],
+        "energy": 0.9998597481357898,
+        "energy_changes": {
+          "correction": 0.06450534851387235,
+          "face": -0.00014019166500722768,
+          "raw": -0.0646456003780641,
+          "recovery": -6.019918452615514e-08
+        },
+        "mean_over_scale": 2.057269562944615e-19,
+        "t": 0.0625,
+        "translation": 0.004097061470294078
+      }
+    ],
+    "jump": [
+      {
+        "axial": 0.0,
+        "divergence_rms": [
+          0.00013846664684457458,
+          0.00013846664684457477,
+          0.0002774536964990689
+        ],
+        "energy": 1.0,
+        "mean_over_scale": 6.034044934746238e-20,
+        "t": 0.0,
+        "translation": 0.0
+      },
+      {
+        "axial": 0.0019265085449592303,
+        "axial_changes": {
+          "correction": 0.0050758233819033025,
+          "face": 0.001659732499765849,
+          "raw": -0.0031493148369440495,
+          "recovery": 0.0002667760451934038
+        },
+        "divergence_rms": [
+          9.582098952563789e-05,
+          9.582098952563804e-05,
+          0.00015992833334818355
+        ],
+        "energy": 0.9836224679291,
+        "energy_changes": {
+          "correction": 0.03387424513701576,
+          "face": -0.016375759050001992,
+          "raw": -0.05025177720790053,
+          "recovery": -1.773020882778198e-06
+        },
+        "mean_over_scale": 4.4758606420020835e-19,
+        "t": 0.0625,
+        "translation": 0.01581443818099815
+      }
+    ],
+    "local": [
+      {
+        "axial": 0.0,
+        "divergence_rms": [
+          0.00013846664684457458,
+          0.00013846664684457477,
+          0.0002774536964990689
+        ],
+        "energy": 1.0,
+        "mean_over_scale": 6.034044934746238e-20,
+        "t": 0.0,
+        "translation": 0.0
+      },
+      {
+        "axial": 0.0006952516153326106,
+        "axial_changes": {
+          "correction": 0.0035896584409827927,
+          "face": 0.00013263886903506396,
+          "raw": -0.0028944068256501736,
+          "recovery": 0.000562612746297555
+        },
+        "divergence_rms": [
+          9.570206419447634e-05,
+          9.570206419447649e-05,
+          0.0001607946523894731
+        ],
+        "energy": 0.9839877260020197,
+        "energy_changes": {
+          "correction": 0.03463516470907524,
+          "face": -0.01601009671957998,
+          "raw": -0.050647438707041914,
+          "recovery": -2.177278386694681e-06
+        },
+        "mean_over_scale": 2.629618753159352e-19,
+        "t": 0.0625,
+        "translation": 0.015468946501097786
+      }
+    ]
+  },
+  "recovery": {
+    "changes": {
+      "axial": {
+        "closure": 8.348356728138384e-18,
+        "face": 0.00013263886903506396,
+        "longitudinal": 0.0005627661717338406,
+        "null": 1.538774952685388e-08,
+        "recovery": 0.000562612746297555,
+        "screen_first": -7.492759503797848e-06,
+        "screen_net": -1.688131858124586e-07,
+        "second": 7.3239463179853895e-06
+      },
+      "energy": {
+        "closure": 1.3655743202889425e-14,
+        "face": -0.01601009671957998,
+        "longitudinal": -2.148749798536187e-06,
+        "null": -1.7170709298852671e-12,
+        "recovery": -2.177278386694681e-06,
+        "screen_first": -1.3230649912210346e-05,
+        "screen_net": -2.8526871087564132e-08,
+        "second": 1.3202123041122782e-05
+      }
+    },
+    "cutoff": 1.7723656343423286e-21,
+    "digest_sequence": {
+      "accepted": "343ca23a2541314e6af77e2491d00057e5398c4677796350acdf9ce54b83a85c",
+      "raw": "376d6f1870d2ca564c3837de188be16b7ee5f7f98fa31b06e7e196e9b1bef9fc",
+      "target": "5b4965aaca91aee8bf72a2fc286bb0562d5b91b1071541d09139727403b60341"
+    },
+    "last": [
+      "bc6d01c0b3952c0865407d04c3c03caeeac268fb90d4a76d40f9705caae67315",
+      "11f33e72fa81e41f64a1a74d245cbcdbdfb32a0c7958bbb40ea49ac5c750ff01",
+      "9b24dcf8f52549c8c39f6ebb8ad7461344ddc929c54bfe5ebdf14865da9bc6ef"
+    ],
+    "max_error": {
+      "fft_actual": 7.439103014194508e-15,
+      "first_fft": 2.3374868297844684e-15,
+      "raw_range": 2.384782716742152e-15,
+      "residual": 2.56519850803473e-14,
+      "second_actual": 8.015033766144595e-15,
+      "second_fft": 2.396307556171969e-15
+    },
+    "null_modes": 8,
+    "screen_over_volume": 0.15241782666667225
+  },
+  "run": {
+    "checks": {
+      "budget": 0.0,
+      "count": 256,
+      "frame_hashes": [
+        "a214fa6aaa4714e68c169c0c25f76949830c14dcd113fb2a5c3cdaf961a2540d",
+        "01197c0021d71f6ed003b3e8959e04d39723ca4e85b755b4b032cbba8fb2578b"
+      ],
+      "max_face_dt_fraction": 0.8201026430384599,
+      "max_face_pressure_error": 4.440892098500626e-16,
+      "max_face_reference_gap": 5.211554485622879e-06,
+      "max_face_residual": 2.6257247565276448e-14,
+      "max_face_target_change": 0.002731159521812318,
+      "max_face_target_error": 2.2351400383409363e-16,
+      "max_face_target_gap": 6.352633725015037e-05,
+      "max_mean_over_scale": 1.963896960056183e-16,
+      "max_residual": 2.4331815998429558e-14,
+      "max_transfer": 9.009188673820247e-14,
+      "min_density": 0.9999997420995239,
+      "min_pressure": 0.9999995679974629,
+      "reference_sha256": "5d8bad87a7cc61de8779ea6c2ed3f23e9af5743f80c3759fa934628e7ea3f7e2"
+    },
+    "files": {
+      "flux.txt.xz": "5920113d74eb41a6db962225153bda24d5d567b07fe49212580f77b943605713",
+      "pairs.bin.xz": "5b474742c244fd3f623975f2f3e237c20cced07e6444ae690d7f3ae03effbb15",
+      "recovery.txt.xz": "f85f1a3b1692c3cbae6105119a215663308ef69689781b37af5f5c042bd572e2",
+      "stages.txt.xz": "cad8a989a4c98a341221a23c4b59d13f2a647de29226d4f0819000ac93ae2bdf"
+    },
+    "first": {
+      "faces": "e9f08881a62ab683d88491d198af96889e9df47f289f61b23c968ca4869cc57f",
+      "predictor": [
+        2.9581631064394274e-07,
+        1.0106189714807993e-08,
+        8.735271664210718e-20
+      ],
+      "raw": [
+        2.957252796564477e-07,
+        7.873511283476594e-10,
+        3.96671576619816e-20
+      ],
+      "target": [
+        2.95816320566575e-07,
+        3.901052387570126e-09,
+        3.0184696321645595e-20
+      ]
+    },
+    "prefix": {
+      "flux": "9a4caec3e2f91d4f77eb9ed92866e20ca3144a648039c9d8a255b6daa2cba759",
+      "frames": [
+        "4cd13745eedfaf4943449cacd185fe4501bbae1517ce983fa4fbe858f1c0a02b",
+        "9cf35e6fb152f368d69817c697b3ef5522e6e37d33be04208bb168a0e1e9cb25"
+      ],
+      "stage": "120632f6582852c32aa644ccaec9b11c02d8c70458d9bf025291a4cd81caf6f7"
+    }
+  }
+}

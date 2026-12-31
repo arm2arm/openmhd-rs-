@@ -2,9 +2,11 @@
 
 The [expanding-box implementation](COSMIC_BLACK_HOLE.md) adds one central
 hole to the zero-UV stellar source, with gas-funded assembly and a host
-stellar-mass trigger. It covers part of BH6. Automatic halo seeding and
-distributed stellar and BH sources remain open. The plan and isolated
-galaxy model below retain their own conventions.
+stellar-mass trigger. It covers part of BH6. The [distributed source
+experiment](COSMIC_MPI.md) follows one orbit across changes in rank
+count. Automatic halo seeding, multiple cosmological sinks and their
+mergers remain open. The plan and isolated galaxy model below retain
+their own conventions.
 
 Plan of 25 December 2026. The owner asked for black holes with feedback and Bondi–Hoyle accretion after two papers:
 

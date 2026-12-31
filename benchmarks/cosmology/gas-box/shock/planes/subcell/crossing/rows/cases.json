@@ -1,0 +1,117 @@
+{
+  "cpu": 1,
+  "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+  "launcher_revision": "9a0443a2cfa7ea4a508335759da53183bf62b33a",
+  "memory": "2Gi",
+  "runs": {
+    "collision-128-16": {
+      "args": [
+        "python3",
+        "-B",
+        "window.py",
+        "collision-128-16"
+      ],
+      "command_sha256": "2b114a0d3a67fb6e3270b3e0e24fea2f8b50e69a48032d70464613da306f977a",
+      "ended": "2026-12-30T19:29:02",
+      "name": "om26-win-9a0443a2-collision-128-16.1",
+      "output_sha256": "42e0da2b4964639b87438f1af8f12cd7b64dca64d3b813dc511cc3ba4e5d78fe",
+      "outputs": {
+        "collision-128-16.json": "06904fd4b4b3264771b601b509034500bf98c90fe7ad723a7fd11d4a8dfabc27"
+      },
+      "progress": "\nrunning 1 test\ntest material::collision::crossing::record_two_crossings ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 78 filtered out; finished in 0.11s\n\n \nMATCH collision-128-16 128 5\nplus 16 {'native': 0.008082444209460707, 'midpoint': 0.0086053054915605, 'material': 0.008465634000006009} {'midpoint': 49, 'material': 44} Counter({'corrected': 44, 'reversible': 20})\nplus 17 {'native': 0.008544350217836005, 'midpoint': 0.009085554130704467, 'material': 0.0089313655047058} {'midpoint': 50, 'material': 44} Counter({'corrected': 44, 'reversible': 20})\nminus 16 {'native': 0.008082444209471129, 'midpoint': 0.008605305491570066, 'material': 0.00846563400001517} {'midpoint': 49, 'material': 44} Counter({'corrected': 44, 'reversible': 20})\nminus 17 {'native': 0.008544350217851961, 'midpoint': 0.009085554130719755, 'material': 0.008931365504721197} {'midpoint': 50, 'material': 44} Counter({'corrected': 44, 'reversible': 20})\n",
+      "receipt": "Wed Dec 30 07:28:54 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\nPython 3.11.6\n2b114a0d3a67fb6e3270b3e0e24fea2f8b50e69a48032d70464613da306f977a  execute.sh\nWed Dec 30 07:28:55 PM UTC 2026\nstatus 0\n42e0da2b4964639b87438f1af8f12cd7b64dca64d3b813dc511cc3ba4e5d78fe  progress\n06904fd4b4b3264771b601b509034500bf98c90fe7ad723a7fd11d4a8dfabc27  summary.json\nc62eedfdf4021a63dd32c013577f4827fc0a2a579cfd216f835f693bed948beb  trace.json.gz\n507e25976df959971107a9215b54ddabbaeed100d5095a52549b94bd11e53e52  observed.txt.gz\n",
+      "started": "2026-12-30T19:28:52"
+    },
+    "collision-128-32": {
+      "args": [
+        "python3",
+        "-B",
+        "window.py",
+        "collision-128-32"
+      ],
+      "command_sha256": "a063eb4459a6019ff5ddc68511b574265ed673191509ea2aa7606250c9ad26cc",
+      "ended": "2026-12-30T19:26:28",
+      "name": "om26-win-9a0443a2-collision-128-32.1",
+      "output_sha256": "a6a04e2641e1f53e73013f890ae7fceb337fcb84dbcc23d4b35ac25cbe059e4a",
+      "outputs": {
+        "collision-128-32.json": "e76ac61dc3d401186a80ae11a57c17a39c5e345f927c688710cbf45a550fbd31"
+      },
+      "progress": "\nrunning 1 test\ntest material::collision::crossing::record_two_crossings ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 78 filtered out; finished in 0.11s\n\n \nMATCH collision-128-32 256 5\nplus 16 {'native': 0.008086303594679156, 'midpoint': 0.008621751486880278, 'material': 0.0084688168479288} {'midpoint': 99, 'material': 88} Counter({'corrected': 88, 'reversible': 40})\nplus 17 {'native': 0.008546238897635373, 'midpoint': 0.009078072741317535, 'material': 0.008932865378413712} {'midpoint': 99, 'material': 88} Counter({'corrected': 88, 'reversible': 40})\nminus 16 {'native': 0.008086303594662933, 'midpoint': 0.008621751486865519, 'material': 0.008468816847914293} {'midpoint': 99, 'material': 88} Counter({'corrected': 88, 'reversible': 40})\nminus 17 {'native': 0.008546238897612538, 'midpoint': 0.009078072741296442, 'material': 0.008932865378392446} {'midpoint': 99, 'material': 88} Counter({'corrected': 88, 'reversible': 40})\n",
+      "receipt": "Wed Dec 30 07:26:20 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\nPython 3.11.6\na063eb4459a6019ff5ddc68511b574265ed673191509ea2aa7606250c9ad26cc  execute.sh\nWed Dec 30 07:26:21 PM UTC 2026\nstatus 0\na6a04e2641e1f53e73013f890ae7fceb337fcb84dbcc23d4b35ac25cbe059e4a  progress\ne76ac61dc3d401186a80ae11a57c17a39c5e345f927c688710cbf45a550fbd31  summary.json\n69a1267c72336f2d8387e3f4559ddd50476b91ab1e9428ac2f35dd258e300dc9  trace.json.gz\nb162ecac6dd13313106374412388031f8a57bccf23bfc735abbd12e0c68b7b8d  observed.txt.gz\n",
+      "started": "2026-12-30T19:26:19"
+    },
+    "collision-256-16": {
+      "args": [
+        "python3",
+        "-B",
+        "window.py",
+        "collision-256-16"
+      ],
+      "command_sha256": "762409910d5412ae872341cde8e8051fd014aae693ce7d439519ac66bb5fb1ab",
+      "ended": "2026-12-30T19:27:22",
+      "name": "om26-win-9a0443a2-collision-256-16.1",
+      "output_sha256": "7a0121b1c95fd869e3aba7245ec8d1162f39eb67e7c047c073a673a94d438bbf",
+      "outputs": {
+        "collision-256-16.json": "6ac726cdf4e25e290ae83ec66dfa534d73901f4b826c2fbf3283d03b04350f7f"
+      },
+      "progress": "\nrunning 1 test\ntest material::collision::crossing::record_two_crossings ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 78 filtered out; finished in 0.09s\n\n \nMATCH collision-256-16 128 3\nplus 32 {'native': 0.004925617065145712, 'midpoint': 0.005194881838505297, 'material': 0.005114256331951239} {'midpoint': 50, 'material': 44} Counter({'corrected': 44, 'reversible': 20})\nplus 33 {'native': 0.005218407385529304, 'midpoint': 0.005491581104119118, 'material': 0.005413772402470817} {'midpoint': 50, 'material': 44} Counter({'corrected': 44, 'reversible': 20})\nminus 32 {'native': 0.004925617065105619, 'midpoint': 0.005194881838465917, 'material': 0.005114256331909811} {'midpoint': 50, 'material': 44} Counter({'corrected': 44, 'reversible': 20})\nminus 33 {'native': 0.005218407385466705, 'midpoint': 0.0054915811040556015, 'material': 0.005413772402406877} {'midpoint': 50, 'material': 44} Counter({'corrected': 44, 'reversible': 20})\n",
+      "receipt": "Wed Dec 30 07:27:14 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\nPython 3.11.6\n762409910d5412ae872341cde8e8051fd014aae693ce7d439519ac66bb5fb1ab  execute.sh\nWed Dec 30 07:27:15 PM UTC 2026\nstatus 0\n7a0121b1c95fd869e3aba7245ec8d1162f39eb67e7c047c073a673a94d438bbf  progress\n6ac726cdf4e25e290ae83ec66dfa534d73901f4b826c2fbf3283d03b04350f7f  summary.json\n2748c3a192840ac77154ea4f7e84ad6d46fb2e8e41bcaaa860528e33185734a9  trace.json.gz\nf1f39efe12c4084db8d81536b8f8fea1d0a5ebfb70661c70cc38d2326e82a722  observed.txt.gz\n",
+      "started": "2026-12-30T19:27:12"
+    },
+    "collision-256-32": {
+      "args": [
+        "python3",
+        "-B",
+        "window.py",
+        "collision-256-32"
+      ],
+      "command_sha256": "33bdff4649a13b17b44d5d467b2095a37ffc95eb9a15796a6cdd3d3c496dbc98",
+      "ended": "2026-12-30T19:24:27",
+      "name": "om26-win-9a0443a2-collision-256-32.1",
+      "output_sha256": "4f25fa7db91b91c9c164fc937d52587a93eaec712b6b600052d3b2602e373fc0",
+      "outputs": {
+        "collision-256-32.json": "b098d0e6cd3c40666ecf4baaeb961a6b3c6816eb95207517421e94c4b546c08f"
+      },
+      "progress": "\nrunning 1 test\ntest material::collision::crossing::record_two_crossings ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 78 filtered out; finished in 0.17s\n\n \nMATCH collision-256-32 256 3\nplus 32 {'native': 0.004931748186091817, 'midpoint': 0.005196365002667965, 'material': 0.005120114511218876} {'midpoint': 99, 'material': 88} Counter({'corrected': 88, 'reversible': 40})\nplus 33 {'native': 0.005218474410709697, 'midpoint': 0.0054861361955640614, 'material': 0.005413667961305094} {'midpoint': 99, 'material': 88} Counter({'corrected': 88, 'reversible': 40})\nminus 32 {'native': 0.004931748186007872, 'midpoint': 0.005196365002585497, 'material': 0.005120114511135993} {'midpoint': 99, 'material': 88} Counter({'corrected': 88, 'reversible': 40})\nminus 33 {'native': 0.005218474410687965, 'midpoint': 0.005486136195541267, 'material': 0.005413667961283912} {'midpoint': 99, 'material': 88} Counter({'corrected': 88, 'reversible': 40})\n",
+      "receipt": "Wed Dec 30 07:24:19 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\nPython 3.11.6\n33bdff4649a13b17b44d5d467b2095a37ffc95eb9a15796a6cdd3d3c496dbc98  execute.sh\nWed Dec 30 07:24:21 PM UTC 2026\nstatus 0\n4f25fa7db91b91c9c164fc937d52587a93eaec712b6b600052d3b2602e373fc0  progress\nb098d0e6cd3c40666ecf4baaeb961a6b3c6816eb95207517421e94c4b546c08f  summary.json\n0fe887b37e2010e05e4098f90bcbdf16272e80243bf02d7e232374d361a72dd9  trace.json.gz\n255e718c04c5e3b14682f5cef9262e7b3ffedfedb90e524a17f2da7d36c3aee4  observed.txt.gz\n",
+      "started": "2026-12-30T19:24:17"
+    },
+    "collision-64-16": {
+      "args": [
+        "python3",
+        "-B",
+        "window.py",
+        "collision-64-16"
+      ],
+      "command_sha256": "21e689b35fbd6960553a4fd3ec1067a0bff87e1e7498682d4184b56c47c86404",
+      "ended": "2026-12-30T19:25:30",
+      "name": "om26-win-9a0443a2-collision-64-16.1",
+      "output_sha256": "975b3e2d52c6326c4754f915d34a352949d3c29d157ca6b47d5b092186c3e0f0",
+      "outputs": {
+        "collision-64-16.json": "02cfff5370cdc93f327befe68f3a94725596064ef1cf2f772d6a13c2db54f07a"
+      },
+      "progress": "\nrunning 1 test\ntest material::collision::crossing::record_two_crossings ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 78 filtered out; finished in 0.04s\n\n \nMATCH collision-64-16 128 9\nplus 8 {'native': 0.014654604560424797, 'midpoint': 0.01579603654663139, 'material': 0.015414042905612834} {'midpoint': 51, 'material': 45} Counter({'corrected': 45, 'reversible': 19})\nplus 9 {'native': 0.014512440820407445, 'midpoint': 0.015646467840718558, 'material': 0.015254548084091336} {'midpoint': 50, 'material': 44} Counter({'corrected': 44, 'reversible': 20})\nminus 8 {'native': 0.014654604560428067, 'midpoint': 0.015796036546634883, 'material': 0.015414042905616624} {'midpoint': 51, 'material': 45} Counter({'corrected': 45, 'reversible': 19})\nminus 9 {'native': 0.01451244082040716, 'midpoint': 0.01564646784071869, 'material': 0.015254548084090346} {'midpoint': 50, 'material': 44} Counter({'corrected': 44, 'reversible': 20})\n",
+      "receipt": "Wed Dec 30 07:25:22 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\nPython 3.11.6\n21e689b35fbd6960553a4fd3ec1067a0bff87e1e7498682d4184b56c47c86404  execute.sh\nWed Dec 30 07:25:23 PM UTC 2026\nstatus 0\n975b3e2d52c6326c4754f915d34a352949d3c29d157ca6b47d5b092186c3e0f0  progress\n02cfff5370cdc93f327befe68f3a94725596064ef1cf2f772d6a13c2db54f07a  summary.json\n49481ae63cbb0aa3115a4d49204e96dc33da4580e5d2bf3c9997fd0d2bf17f2f  trace.json.gz\n149f2533d349a3c0d54a1ffabbb93e0ec303c07a23619a88bba9e27a63e3e077  observed.txt.gz\n",
+      "started": "2026-12-30T19:25:21"
+    },
+    "collision-64-32": {
+      "args": [
+        "python3",
+        "-B",
+        "window.py",
+        "collision-64-32"
+      ],
+      "command_sha256": "c7ce176d8dc09735a520d987660d964c7cb0dcb820d2d944e854aee1ad2d0733",
+      "ended": "2026-12-30T19:27:14",
+      "name": "om26-win-9a0443a2-collision-64-32.1",
+      "output_sha256": "1bba76f7861dcff334d85d07012a58d1d65f02a1ddebb4209b7b3790bb0cb3dd",
+      "outputs": {
+        "collision-64-32.json": "e23565ff5fc21564303139f03eab88d62c19581a0415e02800c25640bb6f1e00"
+      },
+      "progress": "\nrunning 1 test\ntest material::collision::crossing::record_two_crossings ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 78 filtered out; finished in 0.04s\n\n \nMATCH collision-64-32 256 9\nplus 8 {'native': 0.014653786033114973, 'midpoint': 0.01577560289350153, 'material': 0.015395055736571631} {'midpoint': 101, 'material': 90} Counter({'corrected': 90, 'reversible': 38})\nplus 9 {'native': 0.014513598587107665, 'midpoint': 0.015625279446066433, 'material': 0.015278890179331346} {'midpoint': 99, 'material': 89} Counter({'corrected': 89, 'reversible': 39})\nminus 8 {'native': 0.014653786033115637, 'midpoint': 0.015775602893502983, 'material': 0.015395055736573056} {'midpoint': 101, 'material': 90} Counter({'corrected': 90, 'reversible': 38})\nminus 9 {'native': 0.014513598587097366, 'midpoint': 0.015625279446056305, 'material': 0.015278890179320088} {'midpoint': 99, 'material': 89} Counter({'corrected': 89, 'reversible': 39})\n",
+      "receipt": "Wed Dec 30 07:27:07 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\nPython 3.11.6\nc7ce176d8dc09735a520d987660d964c7cb0dcb820d2d944e854aee1ad2d0733  execute.sh\nWed Dec 30 07:27:07 PM UTC 2026\nstatus 0\n1bba76f7861dcff334d85d07012a58d1d65f02a1ddebb4209b7b3790bb0cb3dd  progress\ne23565ff5fc21564303139f03eab88d62c19581a0415e02800c25640bb6f1e00  summary.json\ne17d94b7643933efa94b389f1acff3764a3dbe4c6bc3182908fc2a0839da76c2  trace.json.gz\n8539726dd5be4f3347ee2d141f48fcfc9a26d53b1ad1e7069fde5a6e110025db  observed.txt.gz\n",
+      "started": "2026-12-30T19:27:05"
+    }
+  },
+  "threads": 1
+}

@@ -1,4 +1,4 @@
-//! Homogeneous C2 null and warm longitudinal mode on fixed comoving cells
+//! Homogeneous C2 null and warm longitudinal mode on fixed or moving comoving cells
 //! with live dark matter and an optional transverse comoving guide.
 //! The kinetic gravity impulse and magnetic expansion have separate work
 //! ledgers. Neither the measured face work nor the potential defect is applied.
@@ -16,13 +16,20 @@ use std::array::from_fn;
 use std::f64::consts::{PI, TAU};
 use std::io::{BufWriter, Write, stdout};
 
+#[path = "expanding_guide/clock.rs"]
+mod clock;
+#[path = "expanding_guide/grid.rs"]
+mod grid;
 #[path = "expanding_guide/observe.rs"]
 mod observe;
+use grid::Grid;
 #[path = "expanding_guide/restart.rs"]
 mod restart;
 #[cfg(test)]
 #[path = "expanding_guide/tests.rs"]
 mod tests;
+#[path = "expanding_guide/volume.rs"]
+mod volume;
 
 const AMPLITUDE: f64 = 1e-3;
 const EPS: f64 = 1. / 16.;
@@ -160,6 +167,8 @@ fn wrap(x: f64) -> f64 {
 
 struct State {
     case: Case,
+    grid: Grid,
+    clock: Option<cosmology::ShortClock>,
     gas: PeriodicMhd3,
     dm: Vec<Point>,
     j: usize,
@@ -168,11 +177,14 @@ struct State {
 }
 
 struct Field {
+    // The parent carries the full gas force and only the dark PM and gas force.
+    slow: Option<Vec<Vec3>>,
     acceleration: Vec<Vec3>,
     potential: Vec<f64>,
     mesh_pair: f64,
     mesh_self: f64,
     tree: f64,
+    volume: Option<volume::Diagnostics>,
 }
 
 #[derive(Default)]
@@ -190,7 +202,7 @@ struct Source {
 }
 
 impl State {
-    fn initial(case: Case) -> Result<Self> {
+    fn initial(case: Case, grid: Grid) -> Result<Self> {
         let n = case.side();
         let mut sites = Vec::with_capacity(case.cells());
         let mut dm = Vec::with_capacity(case.cells());
@@ -232,7 +244,7 @@ impl State {
                 field_scale: Case::Guide.guide(),
             },
             CoupledMethods3 {
-                face: FaceReconstruction3::CartesianDriftHlld,
+                face: grid.face(),
                 correction: InductionCorrection3::MeshScaledResidual,
                 ..CoupledMethods3::default()
             },
@@ -248,6 +260,8 @@ impl State {
         )?;
         Ok(Self {
             case,
+            grid,
+            clock: None,
             gas,
             dm,
             j: 0,
@@ -285,10 +299,22 @@ impl State {
     }
 
     fn field(&self, mesh: &ParticleMesh) -> Result<Field> {
+        if self.grid.volume() {
+            return volume::field(self, mesh);
+        }
         let points = self.catalogue()?;
-        let mut acceleration = mesh.tree_long(&points, 1.)?;
-        let short = mesh.tree_short(&points, 1.)?;
-        let energy = mesh.mesh_energy(&points, 1.)?;
+        Self::point_field(&points, mesh)
+    }
+
+    fn point_field(points: &[Point], mesh: &ParticleMesh) -> Result<Field> {
+        Self::point_field_split(points, mesh, false)
+    }
+
+    fn point_field_split(points: &[Point], mesh: &ParticleMesh, retain: bool) -> Result<Field> {
+        let mut acceleration = mesh.tree_long(points, 1.)?;
+        let slow = retain.then(|| acceleration.clone());
+        let short = mesh.tree_short(points, 1.)?;
+        let energy = mesh.mesh_energy(points, 1.)?;
         if short.accepted_groups != 0
             || [
                 acceleration.len(),
@@ -309,11 +335,13 @@ impl State {
             .map(|(x, y)| x + y)
             .collect();
         Ok(Field {
+            slow,
             acceleration,
             potential,
             mesh_pair: energy.pairs(),
             mesh_self: energy.diagonal,
             tree: short.energy,
+            volume: None,
         })
     }
 
@@ -324,7 +352,11 @@ impl State {
         }
         let mut work = Kick::default();
         let old = self.gas.cells().to_vec();
-        self.gas.kick_fixed_mhd(&acceleration[..cells], dt)?;
+        if self.grid.moving() {
+            self.gas.kick_synchronized_mhd(&acceleration[..cells], dt)?;
+        } else {
+            self.gas.kick_fixed_mhd(&acceleration[..cells], dt)?;
+        }
         // Compare measured total energy increments to force times midpoint velocity.
         for ((u, v), &g) in old.iter().zip(self.gas.cells()).zip(acceleration) {
             if u.conserved[0] != v.conserved[0] || u.potential != v.potential || u.phi != v.phi {
@@ -358,7 +390,11 @@ impl State {
             .zip(&old)
             .map(|(c, u)| 0.5 * c.volume * dot(u.magnetic, u.magnetic) / a)
             .sum();
-        let work = self.gas.expand_fixed_mhd(a, b)?;
+        let work = if self.grid.moving() {
+            self.gas.expand_synchronized_mhd(a, b)?
+        } else {
+            self.gas.expand_fixed_mhd(a, b)?
+        };
         if time != self.gas.time() {
             return Err("source advanced drift time".into());
         }
@@ -379,7 +415,15 @@ impl State {
         })
     }
 
-    fn advance(&mut self, mesh: &ParticleMesh, old: &Field) -> Result<(Field, [f64; 17])> {
+    fn advance(&mut self, mesh: &ParticleMesh, old: &Field) -> Result<(Field, [f64; 21])> {
+        if self.clock.is_some() {
+            return Err("use the split dark interval".into());
+        }
+        let (f, report, _) = self.advance_inner(mesh, old)?;
+        Ok((f, report))
+    }
+
+    fn advance_inner(&mut self, mesh: &ParticleMesh, old: &Field) -> Result<clock::Advance> {
         if self.j >= self.case.steps() {
             return Err("end of expanding guide interval".into());
         }
@@ -387,24 +431,24 @@ impl State {
         let b = self.case.epoch(self.j + 1);
         let mid = (2. / (a.sqrt().recip() + b.sqrt().recip())).powi(2);
         let (before, dt, after) = self.case.clock(self.j)?;
-        let start = self.kick(&old.acceleration, before)?;
+        let start = self.kick(old.parent(self.clock)?, before)?;
         let first = self.expand(a, mid)?;
-        let cfl = dt / self.gas.timestep_limit();
-        if !(cfl > 0. && cfl <= 1.) {
-            return Err("guide CFL".into());
-        }
         let mass: Vec<_> = self.gas.cells().iter().map(|c| c.conserved[0]).collect();
-        let report = self.gas.step(dt)?;
-        for p in &mut self.dm {
-            let q = p.canonical_momentum();
-            let x = plus(p.position(), q.map(|v| dt * v)).map(wrap);
-            *p = Point::from_canonical_momentum(p.id(), p.mass(), x, q)?;
-        }
+        let (report, cfl) = self.grid.drift(&mut self.gas, dt)?;
+        let mut split = self.drift_dark(mesh, old, dt)?;
         let second = self.expand(mid, b)?;
         let new = self.field(mesh)?;
-        let end = self.kick(&new.acceleration, after)?;
+        let end = self.kick(new.parent(self.clock)?, after)?;
+        let mut dm_work = start.dm + end.dm;
+        let mut error = start.error + end.error;
+        if let Some(record) = &mut split {
+            record.outer = dm_work;
+            dm_work += record.kinetic;
+            error += record.error;
+        }
         let [transported, face_error, faces] =
             observe::transport(&self.gas, &mass, &report, old, &new, a, b)?;
+        let [gcl, residual, volume, speed] = grid::motion(&self.gas, &report)?;
         self.j += 1;
         Ok((
             new,
@@ -419,28 +463,30 @@ impl State {
                 first.work,
                 second.work,
                 start.gas + end.gas,
-                start.dm + end.dm,
-                start.error + end.error,
+                dm_work,
+                error,
                 transported,
                 face_error,
                 faces,
                 first.pressure_error.max(second.pressure_error),
                 first.flux_error.max(second.flux_error),
+                gcl,
+                residual,
+                volume,
+                speed,
             ],
+            split,
         ))
     }
 }
 
-fn run(case: Case) -> Result<()> {
+fn run(clock: Option<cosmology::ShortClock>, grid: Grid, case: Case) -> Result<()> {
     let (n, pm, steps) = (case.side(), case.pm(), case.steps());
-    let tag = if case.warm() {
-        "EXPANDING_WARM_V1"
-    } else {
-        "EXPANDING_GUIDE_V1"
-    };
-    let mesh =
-        ParticleMesh::gaussian_split_tsc(pm, 1., EPS)?.with_octree(0., Multipole::Quadrupole)?;
-    let mut state = State::initial(case)?;
+    let tag = grid.header(case);
+    let mesh = ParticleMesh::gaussian_split_tsc(pm, 1., grid.softening())?
+        .with_octree(0., Multipole::Quadrupole)?;
+    let mut state = State::initial(case, grid)?;
+    state.clock = clock;
     let mut field = state.field(&mesh)?;
     let mut out = BufWriter::new(stdout().lock());
     writeln!(
@@ -449,15 +495,26 @@ fn run(case: Case) -> Result<()> {
         case.name(),
         case.guide()
     )?;
+    if let Some(policy) = clock {
+        writeln!(out, "SHORT_CLOCK {}", clock::header(policy))?;
+    }
     observe::boundary(&mut out, &state, &field)?;
     let mut restored: Option<(State, Field)> = None;
     for j in 1..=steps {
-        let (next, data) = state.advance(&mesh, &field)?;
+        let (next, data, split) = state.interval(&mesh, &field)?;
+        let short = split.map(|s| s.record(j)).transpose()?.unwrap_or_default();
+        out.write_all(&short)?;
         field = next;
-        observe::line(&mut out, "STEP", j, &data)?;
+        observe::line(&mut out, "STEP", j, &data[..17])?;
+        if grid != Grid::Original {
+            observe::line(&mut out, "MOTION", j, &data[17..])?;
+        }
         observe::boundary(&mut out, &state, &field)?;
         if let Some((copy, prior)) = &mut restored {
-            let (new, repeat) = copy.advance(&mesh, prior)?;
+            let (new, repeat, other) = copy.interval(&mesh, prior)?;
+            if short != other.map(|s| s.record(j)).transpose()?.unwrap_or_default() {
+                return Err("restart dark clock changed".into());
+            }
             if data.map(f64::to_bits) != repeat.map(f64::to_bits) {
                 return Err("restart step diagnostics changed".into());
             }
@@ -466,7 +523,11 @@ fn run(case: Case) -> Result<()> {
         if j >= steps / 2 {
             let bytes = state.checkpoint()?;
             if j == steps / 2 {
-                let copy = State::restore(case, &bytes)?;
+                let copy = if clock.is_some() {
+                    State::restore_clock(case, grid, clock, &bytes)?
+                } else {
+                    State::restore(case, grid, &bytes)?
+                };
                 let recomputed = copy.field(&mesh)?;
                 restored = Some((copy, recomputed));
             }
@@ -492,9 +553,9 @@ fn run(case: Case) -> Result<()> {
 }
 
 fn main() -> Result<()> {
-    let case = Case::parse(&std::env::args().skip(1).collect::<Vec<_>>())?;
+    let (clock, grid, case) = clock::parse(&std::env::args().skip(1).collect::<Vec<_>>())?;
     rayon::ThreadPoolBuilder::new()
         .num_threads(1)
         .build()?
-        .install(|| run(case))
+        .install(|| run(clock, grid, case))
 }

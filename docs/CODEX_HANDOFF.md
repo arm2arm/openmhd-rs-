@@ -2,6 +2,30 @@
 
 *Prepared November 3, 2026. This is a curated, faithful project-context summary of the ChatGPT discussion, **not** a verbatim export of the ChatGPT conversation or a transferable Codex chat session.*
 
+## Magnetic box and dark gravity clocks, 30 December 2026 UTC
+
+The [serial driver checks](../benchmarks/cosmology/gas-box/magnetic/clocks/README.md)
+cover a shared step, a short multirate dark pair and a uniform-field
+restart. Preserve each magnetic gas file with its `.field` companion.
+The [29 controls](../benchmarks/cosmology/gas-box/magnetic/clocks/evidence/receipts.json)
+include regression tests for the separate serial and MPI source drivers.
+The MPI and stellar paths cannot yet carry this field. The three
+[matched-box failures](../benchmarks/cosmology/gas-box/magnetic/README.md)
+remain open.
+
+## Thermal histories and the expanding shock, 30 December 2026 UTC
+
+The [serial and MPI source](galaxy/COSMIC_STARS.md) has explicit
+radiation histories and table-bound restarts. Begin with the
+[public UV matrix](../benchmarks/cosmology/ultraviolet/README.md) and
+[table controls](../benchmarks/cosmology/cooling-tables/coupled/README.md).
+Keep the synthetic controls separate from the private FG20 model. Recheck
+the stellar draw schedule against common physical times before interpreting
+a change in SFR. Preserve the nine pressure misses. The expanding
+[gas shock](../benchmarks/cosmology/gas-box/shock/planes/subcell/RESULTS.md)
+still requires isolated tests that sample the entire layer crossing.
+Run builds, tests, evolutions, plots and reductions on REANA.
+
 ## Distributed trajectory index, 17 December 2026 UTC
 
 The [trajectory halo](../benchmarks/m3/trajectory-halo/README.md) at

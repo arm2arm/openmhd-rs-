@@ -1,0 +1,1068 @@
+{
+  "cases": {
+    "ct1profile2": {
+      "balance": "Counted",
+      "other_source_bytes": 1443616,
+      "phases": {
+        "all": {
+          "reduction_input_bytes": 2442800,
+          "sent_bytes": 42554928
+        },
+        "copies": {
+          "reduction_input_bytes": 0,
+          "sent_bytes": 4333568
+        },
+        "gas": {
+          "reduction_input_bytes": 256,
+          "sent_bytes": 2614920
+        },
+        "gas mesh": {
+          "reduction_input_bytes": 160,
+          "sent_bytes": 304488
+        },
+        "gas slips": {
+          "reduction_input_bytes": 0,
+          "sent_bytes": 16640
+        },
+        "gravity": {
+          "reduction_input_bytes": 1209872,
+          "sent_bytes": 13826272
+        },
+        "gravity energy": {
+          "reduction_input_bytes": 23680,
+          "sent_bytes": 16682712
+        },
+        "gravity messages": {
+          "reduction_input_bytes": 0,
+          "sent_bytes": 1145800
+        },
+        "mass refresh": {
+          "reduction_input_bytes": 615776,
+          "sent_bytes": 14679008
+        },
+        "mesh cells": {
+          "reduction_input_bytes": 0,
+          "sent_bytes": 0
+        },
+        "mesh copies": {
+          "reduction_input_bytes": 0,
+          "sent_bytes": 1015840
+        },
+        "mesh deposit": {
+          "reduction_input_bytes": 448,
+          "sent_bytes": 2738200
+        },
+        "mesh faces": {
+          "reduction_input_bytes": 0,
+          "sent_bytes": 486488
+        },
+        "mesh fields": {
+          "reduction_input_bytes": 2240,
+          "sent_bytes": 3902080
+        },
+        "mesh gather": {
+          "reduction_input_bytes": 896,
+          "sent_bytes": 3128872
+        },
+        "mesh import": {
+          "reduction_input_bytes": 160,
+          "sent_bytes": 202400
+        },
+        "mesh messages": {
+          "reduction_input_bytes": 0,
+          "sent_bytes": 25402992
+        },
+        "mesh search": {
+          "reduction_input_bytes": 0,
+          "sent_bytes": 0
+        },
+        "mesh wait": {
+          "reduction_input_bytes": 80,
+          "sent_bytes": 0
+        },
+        "orbit and gas": {
+          "reduction_input_bytes": 1500256,
+          "sent_bytes": 19831504
+        },
+        "particle blocks": {
+          "reduction_input_bytes": 1187680,
+          "sent_bytes": 5473640
+        },
+        "route births": {
+          "reduction_input_bytes": 64,
+          "sent_bytes": 508416
+        },
+        "save checkpoint": {
+          "reduction_input_bytes": 576,
+          "sent_bytes": 0
+        },
+        "sink transfer": {
+          "reduction_input_bytes": 19104,
+          "sent_bytes": 1312
+        },
+        "source cells": {
+          "reduction_input_bytes": 0,
+          "sent_bytes": 0
+        },
+        "source step": {
+          "reduction_input_bytes": 634976,
+          "sent_bytes": 16122624
+        },
+        "tree import": {
+          "reduction_input_bytes": 256,
+          "sent_bytes": 4825408
+        },
+        "tree moments": {
+          "reduction_input_bytes": 2119456,
+          "sent_bytes": 0
+        },
+        "trial mesh": {
+          "reduction_input_bytes": 160,
+          "sent_bytes": 585600
+        },
+        "volume sums": {
+          "reduction_input_bytes": 0,
+          "sent_bytes": 256
+        }
+      },
+      "physical_files_identical": true,
+      "ranks": 2,
+      "refresh_bytes": 14679008,
+      "source_bytes": 16122624,
+      "threads": 1
+    },
+    "ct1profile4": {
+      "balance": "Counted",
+      "other_source_bytes": 2710368,
+      "phases": {
+        "all": {
+          "reduction_input_bytes": 4886560,
+          "sent_bytes": 75662856
+        },
+        "copies": {
+          "reduction_input_bytes": 0,
+          "sent_bytes": 8667136
+        },
+        "gas": {
+          "reduction_input_bytes": 640,
+          "sent_bytes": 5206024
+        },
+        "gas mesh": {
+          "reduction_input_bytes": 448,
+          "sent_bytes": 584776
+        },
+        "gas slips": {
+          "reduction_input_bytes": 0,
+          "sent_bytes": 33536
+        },
+        "gravity": {
+          "reduction_input_bytes": 2419744,
+          "sent_bytes": 25890144
+        },
+        "gravity energy": {
+          "reduction_input_bytes": 48000,
+          "sent_bytes": 26721416
+        },
+        "gravity messages": {
+          "reduction_input_bytes": 0,
+          "sent_bytes": 1720920
+        },
+        "mass refresh": {
+          "reduction_input_bytes": 1231808,
+          "sent_bytes": 25908144
+        },
+        "mesh cells": {
+          "reduction_input_bytes": 0,
+          "sent_bytes": 0
+        },
+        "mesh copies": {
+          "reduction_input_bytes": 0,
+          "sent_bytes": 2031808
+        },
+        "mesh deposit": {
+          "reduction_input_bytes": 896,
+          "sent_bytes": 4116056
+        },
+        "mesh faces": {
+          "reduction_input_bytes": 0,
+          "sent_bytes": 823016
+        },
+        "mesh fields": {
+          "reduction_input_bytes": 4480,
+          "sent_bytes": 5865216
+        },
+        "mesh gather": {
+          "reduction_input_bytes": 1792,
+          "sent_bytes": 5240000
+        },
+        "mesh import": {
+          "reduction_input_bytes": 640,
+          "sent_bytes": 528320
+        },
+        "mesh messages": {
+          "reduction_input_bytes": 0,
+          "sent_bytes": 40204792
+        },
+        "mesh search": {
+          "reduction_input_bytes": 0,
+          "sent_bytes": 0
+        },
+        "mesh wait": {
+          "reduction_input_bytes": 160,
+          "sent_bytes": 0
+        },
+        "orbit and gas": {
+          "reduction_input_bytes": 3000896,
+          "sent_bytes": 35578688
+        },
+        "particle blocks": {
+          "reduction_input_bytes": 2375360,
+          "sent_bytes": 10679616
+        },
+        "route births": {
+          "reduction_input_bytes": 128,
+          "sent_bytes": 838656
+        },
+        "save checkpoint": {
+          "reduction_input_bytes": 1152,
+          "sent_bytes": 0
+        },
+        "sink transfer": {
+          "reduction_input_bytes": 38208,
+          "sent_bytes": 3936
+        },
+        "source cells": {
+          "reduction_input_bytes": 0,
+          "sent_bytes": 0
+        },
+        "source step": {
+          "reduction_input_bytes": 1270208,
+          "sent_bytes": 28618512
+        },
+        "tree import": {
+          "reduction_input_bytes": 512,
+          "sent_bytes": 14226360
+        },
+        "tree moments": {
+          "reduction_input_bytes": 4238912,
+          "sent_bytes": 0
+        },
+        "trial mesh": {
+          "reduction_input_bytes": 448,
+          "sent_bytes": 1144320
+        },
+        "volume sums": {
+          "reduction_input_bytes": 0,
+          "sent_bytes": 768
+        }
+      },
+      "physical_files_identical": true,
+      "ranks": 4,
+      "refresh_bytes": 25908144,
+      "source_bytes": 28618512,
+      "threads": 1
+    },
+    "ct1resume3": {
+      "balance": "Counted",
+      "other_source_bytes": 1053504,
+      "phases": {
+        "all": {
+          "reduction_input_bytes": 2276784,
+          "sent_bytes": 40731224
+        },
+        "copies": {
+          "reduction_input_bytes": 0,
+          "sent_bytes": 3649536
+        },
+        "gas": {
+          "reduction_input_bytes": 216,
+          "sent_bytes": 1904968
+        },
+        "gas mesh": {
+          "reduction_input_bytes": 144,
+          "sent_bytes": 172056
+        },
+        "gas slips": {
+          "reduction_input_bytes": 0,
+          "sent_bytes": 12544
+        },
+        "gravity": {
+          "reduction_input_bytes": 1136304,
+          "sent_bytes": 14208232
+        },
+        "gravity energy": {
+          "reduction_input_bytes": 21096,
+          "sent_bytes": 14966008
+        },
+        "gravity messages": {
+          "reduction_input_bytes": 0,
+          "sent_bytes": 1057944
+        },
+        "load checkpoint": {
+          "reduction_input_bytes": 459240,
+          "sent_bytes": 11407352
+        },
+        "mass refresh": {
+          "reduction_input_bytes": 464952,
+          "sent_bytes": 11224808
+        },
+        "mesh cells": {
+          "reduction_input_bytes": 0,
+          "sent_bytes": 0
+        },
+        "mesh copies": {
+          "reduction_input_bytes": 0,
+          "sent_bytes": 761904
+        },
+        "mesh deposit": {
+          "reduction_input_bytes": 384,
+          "sent_bytes": 2464336
+        },
+        "mesh faces": {
+          "reduction_input_bytes": 0,
+          "sent_bytes": 494872
+        },
+        "mesh fields": {
+          "reduction_input_bytes": 1920,
+          "sent_bytes": 2972672
+        },
+        "mesh gather": {
+          "reduction_input_bytes": 768,
+          "sent_bytes": 2675968
+        },
+        "mesh import": {
+          "reduction_input_bytes": 216,
+          "sent_bytes": 209952
+        },
+        "mesh messages": {
+          "reduction_input_bytes": 0,
+          "sent_bytes": 21999904
+        },
+        "mesh search": {
+          "reduction_input_bytes": 0,
+          "sent_bytes": 0
+        },
+        "mesh wait": {
+          "reduction_input_bytes": 72,
+          "sent_bytes": 0
+        },
+        "orbit and gas": {
+          "reduction_input_bytes": 1336800,
+          "sent_bytes": 16557464
+        },
+        "particle blocks": {
+          "reduction_input_bytes": 1102560,
+          "sent_bytes": 5558520
+        },
+        "route births": {
+          "reduction_input_bytes": 48,
+          "sent_bytes": 351776
+        },
+        "save checkpoint": {
+          "reduction_input_bytes": 576,
+          "sent_bytes": 0
+        },
+        "sink transfer": {
+          "reduction_input_bytes": 14328,
+          "sent_bytes": 1312
+        },
+        "source cells": {
+          "reduction_input_bytes": 0,
+          "sent_bytes": 0
+        },
+        "source step": {
+          "reduction_input_bytes": 479352,
+          "sent_bytes": 12278312
+        },
+        "tree import": {
+          "reduction_input_bytes": 240,
+          "sent_bytes": 7045832
+        },
+        "tree moments": {
+          "reduction_input_bytes": 1989024,
+          "sent_bytes": 0
+        },
+        "trial mesh": {
+          "reduction_input_bytes": 144,
+          "sent_bytes": 487616
+        },
+        "volume sums": {
+          "reduction_input_bytes": 0,
+          "sent_bytes": 256
+        }
+      },
+      "physical_files_identical": true,
+      "ranks": 3,
+      "refresh_bytes": 11224808,
+      "source_bytes": 12278312,
+      "threads": 1
+    },
+    "ct2profile2": {
+      "balance": "Counted",
+      "other_source_bytes": 1443616,
+      "phases": {
+        "all": {
+          "reduction_input_bytes": 2442800,
+          "sent_bytes": 42554928
+        },
+        "copies": {
+          "reduction_input_bytes": 0,
+          "sent_bytes": 4333568
+        },
+        "gas": {
+          "reduction_input_bytes": 256,
+          "sent_bytes": 2614920
+        },
+        "gas mesh": {
+          "reduction_input_bytes": 160,
+          "sent_bytes": 304488
+        },
+        "gas slips": {
+          "reduction_input_bytes": 0,
+          "sent_bytes": 16640
+        },
+        "gravity": {
+          "reduction_input_bytes": 1209872,
+          "sent_bytes": 13826272
+        },
+        "gravity energy": {
+          "reduction_input_bytes": 23680,
+          "sent_bytes": 16682712
+        },
+        "gravity messages": {
+          "reduction_input_bytes": 0,
+          "sent_bytes": 1145800
+        },
+        "mass refresh": {
+          "reduction_input_bytes": 615776,
+          "sent_bytes": 14679008
+        },
+        "mesh cells": {
+          "reduction_input_bytes": 0,
+          "sent_bytes": 0
+        },
+        "mesh copies": {
+          "reduction_input_bytes": 0,
+          "sent_bytes": 1015840
+        },
+        "mesh deposit": {
+          "reduction_input_bytes": 448,
+          "sent_bytes": 2738200
+        },
+        "mesh faces": {
+          "reduction_input_bytes": 0,
+          "sent_bytes": 486488
+        },
+        "mesh fields": {
+          "reduction_input_bytes": 2240,
+          "sent_bytes": 3902080
+        },
+        "mesh gather": {
+          "reduction_input_bytes": 896,
+          "sent_bytes": 3128872
+        },
+        "mesh import": {
+          "reduction_input_bytes": 160,
+          "sent_bytes": 202400
+        },
+        "mesh messages": {
+          "reduction_input_bytes": 0,
+          "sent_bytes": 25402992
+        },
+        "mesh search": {
+          "reduction_input_bytes": 0,
+          "sent_bytes": 0
+        },
+        "mesh wait": {
+          "reduction_input_bytes": 80,
+          "sent_bytes": 0
+        },
+        "orbit and gas": {
+          "reduction_input_bytes": 1500256,
+          "sent_bytes": 19831504
+        },
+        "particle blocks": {
+          "reduction_input_bytes": 1187680,
+          "sent_bytes": 5473640
+        },
+        "route births": {
+          "reduction_input_bytes": 64,
+          "sent_bytes": 508416
+        },
+        "save checkpoint": {
+          "reduction_input_bytes": 576,
+          "sent_bytes": 0
+        },
+        "sink transfer": {
+          "reduction_input_bytes": 19104,
+          "sent_bytes": 1312
+        },
+        "source cells": {
+          "reduction_input_bytes": 0,
+          "sent_bytes": 0
+        },
+        "source step": {
+          "reduction_input_bytes": 634976,
+          "sent_bytes": 16122624
+        },
+        "tree import": {
+          "reduction_input_bytes": 256,
+          "sent_bytes": 4825408
+        },
+        "tree moments": {
+          "reduction_input_bytes": 2119456,
+          "sent_bytes": 0
+        },
+        "trial mesh": {
+          "reduction_input_bytes": 160,
+          "sent_bytes": 585600
+        },
+        "volume sums": {
+          "reduction_input_bytes": 0,
+          "sent_bytes": 256
+        }
+      },
+      "physical_files_identical": true,
+      "ranks": 2,
+      "refresh_bytes": 14679008,
+      "source_bytes": 16122624,
+      "threads": 2
+    },
+    "ct2profile4": {
+      "balance": "Counted",
+      "other_source_bytes": 2710368,
+      "phases": {
+        "all": {
+          "reduction_input_bytes": 4886560,
+          "sent_bytes": 75662856
+        },
+        "copies": {
+          "reduction_input_bytes": 0,
+          "sent_bytes": 8667136
+        },
+        "gas": {
+          "reduction_input_bytes": 640,
+          "sent_bytes": 5206024
+        },
+        "gas mesh": {
+          "reduction_input_bytes": 448,
+          "sent_bytes": 584776
+        },
+        "gas slips": {
+          "reduction_input_bytes": 0,
+          "sent_bytes": 33536
+        },
+        "gravity": {
+          "reduction_input_bytes": 2419744,
+          "sent_bytes": 25890144
+        },
+        "gravity energy": {
+          "reduction_input_bytes": 48000,
+          "sent_bytes": 26721416
+        },
+        "gravity messages": {
+          "reduction_input_bytes": 0,
+          "sent_bytes": 1720920
+        },
+        "mass refresh": {
+          "reduction_input_bytes": 1231808,
+          "sent_bytes": 25908144
+        },
+        "mesh cells": {
+          "reduction_input_bytes": 0,
+          "sent_bytes": 0
+        },
+        "mesh copies": {
+          "reduction_input_bytes": 0,
+          "sent_bytes": 2031808
+        },
+        "mesh deposit": {
+          "reduction_input_bytes": 896,
+          "sent_bytes": 4116056
+        },
+        "mesh faces": {
+          "reduction_input_bytes": 0,
+          "sent_bytes": 823016
+        },
+        "mesh fields": {
+          "reduction_input_bytes": 4480,
+          "sent_bytes": 5865216
+        },
+        "mesh gather": {
+          "reduction_input_bytes": 1792,
+          "sent_bytes": 5240000
+        },
+        "mesh import": {
+          "reduction_input_bytes": 640,
+          "sent_bytes": 528320
+        },
+        "mesh messages": {
+          "reduction_input_bytes": 0,
+          "sent_bytes": 40204792
+        },
+        "mesh search": {
+          "reduction_input_bytes": 0,
+          "sent_bytes": 0
+        },
+        "mesh wait": {
+          "reduction_input_bytes": 160,
+          "sent_bytes": 0
+        },
+        "orbit and gas": {
+          "reduction_input_bytes": 3000896,
+          "sent_bytes": 35578688
+        },
+        "particle blocks": {
+          "reduction_input_bytes": 2375360,
+          "sent_bytes": 10679616
+        },
+        "route births": {
+          "reduction_input_bytes": 128,
+          "sent_bytes": 838656
+        },
+        "save checkpoint": {
+          "reduction_input_bytes": 1152,
+          "sent_bytes": 0
+        },
+        "sink transfer": {
+          "reduction_input_bytes": 38208,
+          "sent_bytes": 3936
+        },
+        "source cells": {
+          "reduction_input_bytes": 0,
+          "sent_bytes": 0
+        },
+        "source step": {
+          "reduction_input_bytes": 1270208,
+          "sent_bytes": 28618512
+        },
+        "tree import": {
+          "reduction_input_bytes": 512,
+          "sent_bytes": 14226360
+        },
+        "tree moments": {
+          "reduction_input_bytes": 4238912,
+          "sent_bytes": 0
+        },
+        "trial mesh": {
+          "reduction_input_bytes": 448,
+          "sent_bytes": 1144320
+        },
+        "volume sums": {
+          "reduction_input_bytes": 0,
+          "sent_bytes": 768
+        }
+      },
+      "physical_files_identical": true,
+      "ranks": 4,
+      "refresh_bytes": 25908144,
+      "source_bytes": 28618512,
+      "threads": 2
+    },
+    "ct2resume3": {
+      "balance": "Counted",
+      "other_source_bytes": 1053504,
+      "phases": {
+        "all": {
+          "reduction_input_bytes": 2276784,
+          "sent_bytes": 40731224
+        },
+        "copies": {
+          "reduction_input_bytes": 0,
+          "sent_bytes": 3649536
+        },
+        "gas": {
+          "reduction_input_bytes": 216,
+          "sent_bytes": 1904968
+        },
+        "gas mesh": {
+          "reduction_input_bytes": 144,
+          "sent_bytes": 172056
+        },
+        "gas slips": {
+          "reduction_input_bytes": 0,
+          "sent_bytes": 12544
+        },
+        "gravity": {
+          "reduction_input_bytes": 1136304,
+          "sent_bytes": 14208232
+        },
+        "gravity energy": {
+          "reduction_input_bytes": 21096,
+          "sent_bytes": 14966008
+        },
+        "gravity messages": {
+          "reduction_input_bytes": 0,
+          "sent_bytes": 1057944
+        },
+        "load checkpoint": {
+          "reduction_input_bytes": 459240,
+          "sent_bytes": 11407352
+        },
+        "mass refresh": {
+          "reduction_input_bytes": 464952,
+          "sent_bytes": 11224808
+        },
+        "mesh cells": {
+          "reduction_input_bytes": 0,
+          "sent_bytes": 0
+        },
+        "mesh copies": {
+          "reduction_input_bytes": 0,
+          "sent_bytes": 761904
+        },
+        "mesh deposit": {
+          "reduction_input_bytes": 384,
+          "sent_bytes": 2464336
+        },
+        "mesh faces": {
+          "reduction_input_bytes": 0,
+          "sent_bytes": 494872
+        },
+        "mesh fields": {
+          "reduction_input_bytes": 1920,
+          "sent_bytes": 2972672
+        },
+        "mesh gather": {
+          "reduction_input_bytes": 768,
+          "sent_bytes": 2675968
+        },
+        "mesh import": {
+          "reduction_input_bytes": 216,
+          "sent_bytes": 209952
+        },
+        "mesh messages": {
+          "reduction_input_bytes": 0,
+          "sent_bytes": 21999904
+        },
+        "mesh search": {
+          "reduction_input_bytes": 0,
+          "sent_bytes": 0
+        },
+        "mesh wait": {
+          "reduction_input_bytes": 72,
+          "sent_bytes": 0
+        },
+        "orbit and gas": {
+          "reduction_input_bytes": 1336800,
+          "sent_bytes": 16557464
+        },
+        "particle blocks": {
+          "reduction_input_bytes": 1102560,
+          "sent_bytes": 5558520
+        },
+        "route births": {
+          "reduction_input_bytes": 48,
+          "sent_bytes": 351776
+        },
+        "save checkpoint": {
+          "reduction_input_bytes": 576,
+          "sent_bytes": 0
+        },
+        "sink transfer": {
+          "reduction_input_bytes": 14328,
+          "sent_bytes": 1312
+        },
+        "source cells": {
+          "reduction_input_bytes": 0,
+          "sent_bytes": 0
+        },
+        "source step": {
+          "reduction_input_bytes": 479352,
+          "sent_bytes": 12278312
+        },
+        "tree import": {
+          "reduction_input_bytes": 240,
+          "sent_bytes": 7045832
+        },
+        "tree moments": {
+          "reduction_input_bytes": 1989024,
+          "sent_bytes": 0
+        },
+        "trial mesh": {
+          "reduction_input_bytes": 144,
+          "sent_bytes": 487616
+        },
+        "volume sums": {
+          "reduction_input_bytes": 0,
+          "sent_bytes": 256
+        }
+      },
+      "physical_files_identical": true,
+      "ranks": 3,
+      "refresh_bytes": 11224808,
+      "source_bytes": 12278312,
+      "threads": 2
+    },
+    "mt1profile4": {
+      "balance": "Measured",
+      "other_source_bytes": 2710368,
+      "phases": {
+        "all": {
+          "reduction_input_bytes": 4886560,
+          "sent_bytes": 75878256
+        },
+        "copies": {
+          "reduction_input_bytes": 0,
+          "sent_bytes": 8667136
+        },
+        "gas": {
+          "reduction_input_bytes": 640,
+          "sent_bytes": 5206024
+        },
+        "gas mesh": {
+          "reduction_input_bytes": 448,
+          "sent_bytes": 584776
+        },
+        "gas slips": {
+          "reduction_input_bytes": 0,
+          "sent_bytes": 33536
+        },
+        "gravity": {
+          "reduction_input_bytes": 2419744,
+          "sent_bytes": 26025632
+        },
+        "gravity energy": {
+          "reduction_input_bytes": 48000,
+          "sent_bytes": 26721032
+        },
+        "gravity messages": {
+          "reduction_input_bytes": 0,
+          "sent_bytes": 1718040
+        },
+        "mass refresh": {
+          "reduction_input_bytes": 1231808,
+          "sent_bytes": 25993448
+        },
+        "mesh cells": {
+          "reduction_input_bytes": 0,
+          "sent_bytes": 0
+        },
+        "mesh copies": {
+          "reduction_input_bytes": 0,
+          "sent_bytes": 2031808
+        },
+        "mesh deposit": {
+          "reduction_input_bytes": 896,
+          "sent_bytes": 4119400
+        },
+        "mesh faces": {
+          "reduction_input_bytes": 0,
+          "sent_bytes": 823016
+        },
+        "mesh fields": {
+          "reduction_input_bytes": 4480,
+          "sent_bytes": 5865216
+        },
+        "mesh gather": {
+          "reduction_input_bytes": 1792,
+          "sent_bytes": 5309648
+        },
+        "mesh import": {
+          "reduction_input_bytes": 640,
+          "sent_bytes": 528320
+        },
+        "mesh messages": {
+          "reduction_input_bytes": 0,
+          "sent_bytes": 40277784
+        },
+        "mesh search": {
+          "reduction_input_bytes": 0,
+          "sent_bytes": 0
+        },
+        "mesh wait": {
+          "reduction_input_bytes": 160,
+          "sent_bytes": 0
+        },
+        "orbit and gas": {
+          "reduction_input_bytes": 3000896,
+          "sent_bytes": 35677920
+        },
+        "particle blocks": {
+          "reduction_input_bytes": 2375360,
+          "sent_bytes": 10762792
+        },
+        "route births": {
+          "reduction_input_bytes": 128,
+          "sent_bytes": 838656
+        },
+        "save checkpoint": {
+          "reduction_input_bytes": 1152,
+          "sent_bytes": 0
+        },
+        "sink transfer": {
+          "reduction_input_bytes": 38208,
+          "sent_bytes": 3936
+        },
+        "source cells": {
+          "reduction_input_bytes": 0,
+          "sent_bytes": 0
+        },
+        "source step": {
+          "reduction_input_bytes": 1270208,
+          "sent_bytes": 28703816
+        },
+        "tree import": {
+          "reduction_input_bytes": 512,
+          "sent_bytes": 14226360
+        },
+        "tree moments": {
+          "reduction_input_bytes": 4238912,
+          "sent_bytes": 0
+        },
+        "trial mesh": {
+          "reduction_input_bytes": 448,
+          "sent_bytes": 1144320
+        },
+        "volume sums": {
+          "reduction_input_bytes": 0,
+          "sent_bytes": 768
+        }
+      },
+      "physical_files_identical": true,
+      "ranks": 4,
+      "refresh_bytes": 25993448,
+      "source_bytes": 28703816,
+      "threads": 1
+    },
+    "rt1profile4": {
+      "balance": "Counted",
+      "other_source_bytes": 2710368,
+      "phases": {
+        "all": {
+          "reduction_input_bytes": 4886560,
+          "sent_bytes": 75662856
+        },
+        "copies": {
+          "reduction_input_bytes": 0,
+          "sent_bytes": 8667136
+        },
+        "gas": {
+          "reduction_input_bytes": 640,
+          "sent_bytes": 5206024
+        },
+        "gas mesh": {
+          "reduction_input_bytes": 448,
+          "sent_bytes": 584776
+        },
+        "gas slips": {
+          "reduction_input_bytes": 0,
+          "sent_bytes": 33536
+        },
+        "gravity": {
+          "reduction_input_bytes": 2419744,
+          "sent_bytes": 25890144
+        },
+        "gravity energy": {
+          "reduction_input_bytes": 48000,
+          "sent_bytes": 26721416
+        },
+        "gravity messages": {
+          "reduction_input_bytes": 0,
+          "sent_bytes": 1720920
+        },
+        "mass refresh": {
+          "reduction_input_bytes": 1231808,
+          "sent_bytes": 25908144
+        },
+        "mesh cells": {
+          "reduction_input_bytes": 0,
+          "sent_bytes": 0
+        },
+        "mesh copies": {
+          "reduction_input_bytes": 0,
+          "sent_bytes": 2031808
+        },
+        "mesh deposit": {
+          "reduction_input_bytes": 896,
+          "sent_bytes": 4116056
+        },
+        "mesh faces": {
+          "reduction_input_bytes": 0,
+          "sent_bytes": 823016
+        },
+        "mesh fields": {
+          "reduction_input_bytes": 4480,
+          "sent_bytes": 5865216
+        },
+        "mesh gather": {
+          "reduction_input_bytes": 1792,
+          "sent_bytes": 5240000
+        },
+        "mesh import": {
+          "reduction_input_bytes": 640,
+          "sent_bytes": 528320
+        },
+        "mesh messages": {
+          "reduction_input_bytes": 0,
+          "sent_bytes": 40204792
+        },
+        "mesh search": {
+          "reduction_input_bytes": 0,
+          "sent_bytes": 0
+        },
+        "mesh wait": {
+          "reduction_input_bytes": 160,
+          "sent_bytes": 0
+        },
+        "orbit and gas": {
+          "reduction_input_bytes": 3000896,
+          "sent_bytes": 35578688
+        },
+        "particle blocks": {
+          "reduction_input_bytes": 2375360,
+          "sent_bytes": 10679616
+        },
+        "route births": {
+          "reduction_input_bytes": 128,
+          "sent_bytes": 838656
+        },
+        "save checkpoint": {
+          "reduction_input_bytes": 1152,
+          "sent_bytes": 0
+        },
+        "sink transfer": {
+          "reduction_input_bytes": 38208,
+          "sent_bytes": 3936
+        },
+        "source cells": {
+          "reduction_input_bytes": 0,
+          "sent_bytes": 0
+        },
+        "source step": {
+          "reduction_input_bytes": 1270208,
+          "sent_bytes": 28618512
+        },
+        "tree import": {
+          "reduction_input_bytes": 512,
+          "sent_bytes": 14226360
+        },
+        "tree moments": {
+          "reduction_input_bytes": 4238912,
+          "sent_bytes": 0
+        },
+        "trial mesh": {
+          "reduction_input_bytes": 448,
+          "sent_bytes": 1144320
+        },
+        "volume sums": {
+          "reduction_input_bytes": 0,
+          "sent_bytes": 768
+        }
+      },
+      "physical_files_identical": true,
+      "ranks": 4,
+      "refresh_bytes": 25908144,
+      "source_bytes": 28618512,
+      "threads": 1
+    }
+  },
+  "failed_limits": [],
+  "material_sha256": {
+    "dark": "00fc3ce965a9153d187a7d56949ae728997b73c8b4c95ecd29fa2597da2fc5dc",
+    "gas": "72b6d465a951afc62e35d6bdc8ee9abc25620ad76587b6b7e3b7654bb9ea144c",
+    "stars": "8b88d1da286f62f3cce4e68b683ad8e5985746e35dee7be0abd0fc0c7cc9a01a"
+  },
+  "passed": true,
+  "tests": 5
+}

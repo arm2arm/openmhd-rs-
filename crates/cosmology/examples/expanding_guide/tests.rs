@@ -29,7 +29,7 @@ fn registered_cases() {
 #[test]
 fn source_preserves_uniform_material() -> Result<()> {
     for case in [Case::Zero, Case::Guide] {
-        let mut state = State::initial(case)?;
+        let mut state = State::initial(case, Grid::Original)?;
         let dm = state.dm.clone();
         let initial: Vec<_> = state.gas.cells().iter().map(|u| u.conserved).collect();
         let change = state.expand(START, END)?;
@@ -50,27 +50,27 @@ fn source_preserves_uniform_material() -> Result<()> {
 
 #[test]
 fn restart_seals_clock_and_species() -> Result<()> {
-    let mut state = State::initial(Case::Guide)?;
+    let mut state = State::initial(Case::Guide, Grid::Original)?;
     let mut bytes = state.checkpoint()?;
-    let restored = State::restore(Case::Guide, &bytes)?;
+    let restored = State::restore(Case::Guide, Grid::Original, &bytes)?;
     assert_eq!(restored.dm, state.dm);
     assert!(restored.checkpoint()? == bytes);
-    assert!(State::restore(Case::Zero, &bytes).is_err());
+    assert!(State::restore(Case::Zero, Grid::Original, &bytes).is_err());
     let index = bytes.len() / 2;
     bytes[index] ^= 1;
-    assert!(State::restore(Case::Guide, &bytes).is_err());
+    assert!(State::restore(Case::Guide, Grid::Original, &bytes).is_err());
     // Valid digests must not hide a mismatched physical clock or reordered particles.
     state.j = 1;
-    assert!(State::restore(Case::Guide, &state.checkpoint()?).is_err());
+    assert!(State::restore(Case::Guide, Grid::Original, &state.checkpoint()?).is_err());
     state.j = 0;
     state.dm.swap(0, 1);
-    assert!(State::restore(Case::Guide, &state.checkpoint()?).is_err());
+    assert!(State::restore(Case::Guide, Grid::Original, &state.checkpoint()?).is_err());
     Ok(())
 }
 
 #[test]
 fn kick_matches_mean_velocity() -> Result<()> {
-    let mut state = State::initial(Case::Guide)?;
+    let mut state = State::initial(Case::Guide, Grid::Original)?;
     let before = state.gas.field().to_vec();
     let g = [0.125, -0.25, 0.0625];
     let dt = 1. / 64.;
@@ -135,7 +135,7 @@ fn warm_signed_modes_and_material() -> Result<()> {
     let amplitude = 1e-3 * (PI / 8.).sin() / (PI / 8.);
     for name in ["warm-zero", "warm-guide"] {
         let case = parse(&format!("{name} 8 32"))?;
-        let state = State::initial(case)?;
+        let state = State::initial(case, Grid::Original)?;
         let points = state.catalogue()?;
         for (i, u) in state.gas.primitives().iter().enumerate() {
             let phase = TAU * ((i % 8) as f64 + 0.5) / 8.;
@@ -174,9 +174,9 @@ fn warm_signed_modes_and_material() -> Result<()> {
 #[test]
 fn warm_restart_identity() -> Result<()> {
     let case = parse("warm-guide 8 32")?;
-    let state = State::initial(case)?;
+    let state = State::initial(case, Grid::Original)?;
     let bytes = state.checkpoint()?;
-    let copy = State::restore(case, &bytes)?;
+    let copy = State::restore(case, Grid::Original, &bytes)?;
     assert!(copy.checkpoint()? == bytes);
     assert_eq!(copy.dm, state.dm);
     for other in [
@@ -185,7 +185,214 @@ fn warm_restart_identity() -> Result<()> {
         "warm-guide 16 32",
         "warm-guide 8 64",
     ] {
-        assert!(State::restore(parse(other)?, &bytes).is_err());
+        assert!(State::restore(parse(other)?, Grid::Original, &bytes).is_err());
+    }
+    Ok(())
+}
+
+#[test]
+fn matched_grid_selection() -> Result<()> {
+    for (flag, expected) in [
+        ("--fixed-linear", Grid::FixedLinear),
+        ("--planes", Grid::Planes),
+    ] {
+        let args = [flag, "warm-guide", "8", "32"].map(str::to_string);
+        let (grid, case) = Grid::parse(&args)?;
+        assert_eq!(grid, expected);
+        assert_eq!(case, parse("warm-guide 8 32")?);
+        assert_eq!(grid.face(), FaceReconstruction3::LimitedLinear);
+        assert!(Grid::parse(&args[..3]).is_err());
+        let mut duplicate = vec![flag.to_string()];
+        duplicate.extend(args);
+        assert!(Grid::parse(&duplicate).is_err());
+    }
+    let (base, case) = Grid::parse(&["guide", "32"].map(str::to_string))?;
+    assert_eq!(base, Grid::Original);
+    assert_eq!(base.header(case), "EXPANDING_GUIDE_V1");
+    assert_eq!(base.face(), FaceReconstruction3::CartesianDriftHlld);
+    assert!(Grid::parse(&["--other", "guide", "32"].map(str::to_string)).is_err());
+    Ok(())
+}
+
+#[test]
+fn matched_initial_catalogue_and_policy() -> Result<()> {
+    let case = parse("warm-guide 8 32")?;
+    let fixed = State::initial(case, Grid::FixedLinear)?;
+    let planes = State::initial(case, Grid::Planes)?;
+    assert_eq!(fixed.catalogue()?, planes.catalogue()?);
+    assert_eq!(fixed.gas.field(), planes.gas.field());
+    for (a, b) in fixed.gas.cells().iter().zip(planes.gas.cells()) {
+        assert_eq!(a.conserved, b.conserved);
+        assert_eq!(a.potential, b.potential);
+        assert_eq!(a.phi, b.phi);
+    }
+    for state in [fixed, planes] {
+        let bytes = state.checkpoint()?;
+        for grid in [Grid::Original, Grid::FixedLinear, Grid::Planes] {
+            assert_eq!(
+                State::restore(case, grid, &bytes).is_ok(),
+                state.grid == grid
+            );
+        }
+    }
+    Ok(())
+}
+
+#[test]
+fn moving_gas_kicks_and_restart() -> Result<()> {
+    moving_restart(Grid::Planes)
+}
+
+#[test]
+fn compact_motion_and_restart() -> Result<()> {
+    moving_restart(Grid::PlanesCompact)
+}
+
+#[test]
+fn product_motion_and_restart() -> Result<()> {
+    moving_restart(Grid::PlanesProduct)
+}
+
+#[test]
+fn half_softening_motion_and_restart() -> Result<()> {
+    moving_restart(Grid::PlanesProductE32)
+}
+
+#[test]
+fn half_softening_catalogue_and_geometry() -> Result<()> {
+    compare_geometry(
+        ["--fixed-product-e32", "--planes-product-e32"],
+        FaceReconstruction3::ProductHlld,
+    )
+}
+
+#[test]
+fn softening_changes_gravity_and_binds_the_checkpoint() -> Result<()> {
+    let case = parse("warm-guide 8 32")?;
+    for (old, half) in [
+        (Grid::FixedProduct, Grid::FixedProductE32),
+        (Grid::PlanesProduct, Grid::PlanesProductE32),
+    ] {
+        assert_eq!((old.softening(), half.softening()), (1. / 16., 1. / 32.));
+        let a = State::initial(case, old)?;
+        let b = State::initial(case, half)?;
+        assert_eq!(a.catalogue()?, b.catalogue()?);
+        assert_eq!(a.gas.field(), b.gas.field());
+        assert!(State::restore(case, old, &b.checkpoint()?).is_err());
+        assert!(State::restore(case, half, &a.checkpoint()?).is_err());
+        let force = |state: &State| -> Result<_> {
+            let mesh = ParticleMesh::gaussian_split_tsc(case.pm(), 1., state.grid.softening())?
+                .with_octree(0., Multipole::Quadrupole)?;
+            Ok(state.field(&mesh)?.acceleration)
+        };
+        assert!(
+            force(&a)?
+                .iter()
+                .zip(force(&b)?)
+                .any(|(x, y)| (x[0] - y[0]).abs() > 1e-12)
+        );
+    }
+    Ok(())
+}
+
+fn moving_restart(grid: Grid) -> Result<()> {
+    let case = parse("warm-guide 8 32")?;
+    let mesh = ParticleMesh::gaussian_split_tsc(case.pm(), 1., grid.softening())?
+        .with_octree(0., Multipole::Quadrupole)?;
+    let mut state = State::initial(case, grid)?;
+    let initial = state.field(&mesh)?;
+    let (new, data) = state.advance(&mesh, &initial)?;
+    assert!(data[4] > 0. && data[4] <= 1.);
+    assert!(data[17] < 1e-12 && data[18] < 1e-9);
+    assert!(data[19] > 1e-10 && data[20] > 1e-10);
+    let bytes = state.checkpoint()?;
+    let mut restored = State::restore(case, grid, &bytes)?;
+    assert_eq!(
+        restored.gas.generator_velocities(),
+        state.gas.generator_velocities()
+    );
+    for other in [
+        Grid::FixedLinear,
+        Grid::FixedCompact,
+        Grid::Planes,
+        Grid::PlanesCompact,
+        Grid::FixedProduct,
+        Grid::PlanesProduct,
+        Grid::FixedProductE32,
+        Grid::PlanesProductE32,
+    ] {
+        if grid != other {
+            assert!(State::restore(case, other, &bytes).is_err());
+        }
+    }
+    let rebuilt = restored.field(&mesh)?;
+    let (_, a) = state.advance(&mesh, &new)?;
+    let (_, b) = restored.advance(&mesh, &rebuilt)?;
+    assert_eq!(a.map(f64::to_bits), b.map(f64::to_bits));
+    assert!(state.checkpoint()? == restored.checkpoint()?);
+    Ok(())
+}
+
+#[test]
+fn compact_catalogue_and_geometry() -> Result<()> {
+    compare_geometry(
+        ["--fixed-compact", "--planes-compact"],
+        FaceReconstruction3::CompactCellAveragesHlld,
+    )
+}
+
+#[test]
+fn product_catalogue_and_geometry() -> Result<()> {
+    compare_geometry(
+        ["--fixed-product", "--planes-product"],
+        FaceReconstruction3::ProductHlld,
+    )
+}
+
+fn compare_geometry(flags: [&str; 2], face: FaceReconstruction3) -> Result<()> {
+    let case = parse("warm-zero 8 32")?;
+    let linear = State::initial(case, Grid::FixedLinear)?;
+    for (flag, moving) in flags.into_iter().zip([false, true]) {
+        let args = [flag, "warm-zero", "8", "32"].map(str::to_string);
+        let (grid, parsed) = Grid::parse(&args)?;
+        assert_eq!(parsed, case);
+        assert_eq!(grid.moving(), moving);
+        assert_eq!(grid.face(), face);
+        let mut state = State::initial(case, grid)?;
+        assert_eq!(linear.catalogue()?, state.catalogue()?);
+        assert_eq!(linear.gas.field(), state.gas.field());
+        let bytes = state.checkpoint()?;
+        assert!(State::restore(case, Grid::FixedLinear, &bytes).is_err());
+        assert!(State::restore(case, grid, &bytes)?.checkpoint()? == bytes);
+        let (_, dt, _) = case.clock(0)?;
+        let (report, _) = grid.drift(&mut state.gas, dt)?;
+        let [gcl, _, volume, speed] = grid::motion(&state.gas, &report)?;
+        assert!(gcl < 1e-12);
+        assert_eq!(volume > 1e-10, moving);
+        assert_eq!(speed > 1e-10, moving);
+        assert!(state.gas.field().iter().all(|b| *b == [0.; 3]));
+    }
+    Ok(())
+}
+
+#[test]
+fn fixed_and_moving_flux_limits() -> Result<()> {
+    let case = parse("warm-zero 8 32")?;
+    for grid in [Grid::FixedLinear, Grid::Planes] {
+        let mut state = State::initial(case, grid)?;
+        let bytes = state.checkpoint()?;
+        assert!(grid.drift(&mut state.gas, 100.).is_err());
+        assert!(state.checkpoint()? == bytes);
+        let (_, dt, _) = case.clock(0)?;
+        let (report, _) = grid.drift(&mut state.gas, dt)?;
+        let [gcl, _, volume, speed] = grid::motion(&state.gas, &report)?;
+        assert!(gcl < 1e-12);
+        assert_eq!(volume > 1e-10, grid == Grid::Planes);
+        assert_eq!(speed > 1e-10, grid == Grid::Planes);
+        let work = state.expand(START, case.epoch(1))?;
+        assert_eq!(work.integral, 0.);
+        assert_eq!(work.work, 0.);
+        assert!(state.gas.field().iter().all(|b| *b == [0.; 3]));
     }
     Ok(())
 }

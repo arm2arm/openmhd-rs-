@@ -1,0 +1,6 @@
+test_cadence (__main__.Exterior.test_cadence) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

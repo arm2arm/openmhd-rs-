@@ -1,0 +1,96 @@
+{
+  "comparisons": {
+    "mpi": {
+      "raw_bytes": {
+        "births-rank-000000.tsv": true,
+        "births-rank-000001.tsv": true,
+        "history.tsv": false,
+        "radiation.txt": true,
+        "restart.bin": true,
+        "sources.tsv": true,
+        "winds.tsv": true
+      },
+      "strict_pass": false,
+      "without_elapsed_seconds": true
+    },
+    "serial": {
+      "raw_bytes": {
+        "births.tsv": true,
+        "history.tsv": false,
+        "radiation.txt": true,
+        "restart.bin": true,
+        "sources.tsv": true
+      },
+      "strict_pass": false,
+      "without_elapsed_seconds": true
+    }
+  },
+  "controls": "8367b50d7896f8a359dc163036ccada11323c2d3109f14da54b07679f041e677",
+  "source": "b5ff0ff647723f8a6b57e19edc7a737fda937561d5ebe9cffa3d8b4a9546e0ff",
+  "strict_pass": false,
+  "tables": {
+    "dark": {
+      "non_timing_sha256": "0fcbc2870b130565f77141f308c48657cd91afe63334c6ac2bda630917696633",
+      "seconds": [
+        "3.1",
+        "4.6",
+        "4.6",
+        "4.7"
+      ]
+    },
+    "mpi-full": {
+      "non_timing_sha256": "f31fc9ac99b656465a9ec0107422a8a8bb7ebc0d7f031ccd38f0ddbb296ab81f",
+      "seconds": [
+        "0.1",
+        "0.1",
+        "0.2",
+        "0.2"
+      ]
+    },
+    "mpi-legacy": {
+      "non_timing_sha256": "f31fc9ac99b656465a9ec0107422a8a8bb7ebc0d7f031ccd38f0ddbb296ab81f",
+      "seconds": [
+        "0.2",
+        "0.3",
+        "0.0",
+        "0.0"
+      ]
+    },
+    "mpi-resume": {
+      "non_timing_sha256": "f31fc9ac99b656465a9ec0107422a8a8bb7ebc0d7f031ccd38f0ddbb296ab81f",
+      "seconds": [
+        "0.6",
+        "1.0",
+        "3.1",
+        "3.4"
+      ]
+    },
+    "serial-full": {
+      "non_timing_sha256": "0fcbc2870b130565f77141f308c48657cd91afe63334c6ac2bda630917696633",
+      "seconds": [
+        "0.1",
+        "0.1",
+        "0.1",
+        "0.1"
+      ]
+    },
+    "serial-legacy": {
+      "non_timing_sha256": "0fcbc2870b130565f77141f308c48657cd91afe63334c6ac2bda630917696633",
+      "seconds": [
+        "0.1",
+        "0.1",
+        "0.0",
+        "0.0"
+      ]
+    },
+    "serial-resume": {
+      "non_timing_sha256": "0fcbc2870b130565f77141f308c48657cd91afe63334c6ac2bda630917696633",
+      "seconds": [
+        "0.1",
+        "0.1",
+        "0.0",
+        "0.0"
+      ]
+    }
+  }
+}

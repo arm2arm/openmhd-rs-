@@ -1,0 +1,20 @@
+om26-msi-a41e5d6f-restart.1
+8358aa3d8d47ade7b53199731cab17fcfd8b936b3ce43eb4f7c5f2c85fb65049  execute.sh
+
+running 1 test
+test magnetic::carried::damp::tests::damping_keeps_the_energy_and_a_restart ... split 189 change 1.687538997430238e-14 heat 8.565074233224356e-4
+merged 566 change 3.9968028886505635e-15
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 93 filtered out; finished in 23.77s
+
+--- REANA receipt ---
+Wed Dec 30 09:05:51 AM UTC 2026
+x86_64
+1
+max 100000
+4294967296
+54cebe953f3b9ebc2ab0924af2a97ef3411ee1e4bcba2e0df30b4eb64233a9be  solver
+Wed Dec 30 09:06:15 AM UTC 2026
+status 0
+a4f46490cd1f134e7a45f239e7eefa2218dd71469766867ca60b3b841c9a27f1  progress

@@ -1,0 +1,37 @@
+{
+  "analysis": "nearest.py",
+  "args": [
+    "timeout",
+    "600",
+    "python3",
+    "-B",
+    "nearest.py"
+  ],
+  "command_sha256": "79c5d846fd2eeb266e0aa5e40e0200a226a8748e7cf1b5177b3bf825e572ec30",
+  "cpu": 1,
+  "end": "Wed Dec 30 04:33:07 PM UTC 2026",
+  "history_source": "0cf6c02208f97acc5447153d4789e7dcef1e9e35",
+  "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+  "inputs": {
+    "nearest.py": "37ca3ebb4c8c346f9095d073bc0e30ce97bf9621e29b1dcfb20866e339a0fa4e",
+    "parent32.bin": "af8461883330280c0d6a83cacc11d2906c5fdd6d6c19edf2608dab7f59af98bf",
+    "parent64.bin": "ad00da80139ff88a8ec16dd4b2630e0c45b5b96e21e17953e176166f99f173f8",
+    "z4-receipt.json": "521854d655778eeb4ea7426b4ddbf7458665e842dd7b784e869531f8c9eb904a",
+    "z4.json": "362e9b7434527e32c46a4df6504f898b6fb8b59733e7a4e7b9177ec988ba909b"
+  },
+  "memory": "2Gi",
+  "name": "om26-c2x24caf2695n54737ca3e-nearest.1",
+  "origin": "Retained C2 snapshot archive opus-box-24caf2695. Original execution ID unavailable.",
+  "output_sha256": "3fd228ac9eb385c2fd82d7bebb4c1012c214dd59c6a8cd15cf15920244c16b49",
+  "receipt": "Wed Dec 30 04:33:06 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\naf8461883330280c0d6a83cacc11d2906c5fdd6d6c19edf2608dab7f59af98bf  parent32.bin\nad00da80139ff88a8ec16dd4b2630e0c45b5b96e21e17953e176166f99f173f8  parent64.bin\n37ca3ebb4c8c346f9095d073bc0e30ce97bf9621e29b1dcfb20866e339a0fa4e  nearest.py\n362e9b7434527e32c46a4df6504f898b6fb8b59733e7a4e7b9177ec988ba909b  z4.json\n521854d655778eeb4ea7426b4ddbf7458665e842dd7b784e869531f8c9eb904a  z4-receipt.json\nWed Dec 30 04:33:07 PM UTC 2026\nstatus 0\n3fd228ac9eb385c2fd82d7bebb4c1012c214dd59c6a8cd15cf15920244c16b49  progress\n",
+  "resources": [
+    "x86_64",
+    "1",
+    "max 100000",
+    "2147483648"
+  ],
+  "solver_source": "24caf269595b6f3179abb62ca6d797c65812ba8a",
+  "start": "Wed Dec 30 04:33:06 PM UTC 2026",
+  "threads": 1,
+  "z4_report_source": "247c803860bd9340bfaabba786d48bf2dc498e92"
+}

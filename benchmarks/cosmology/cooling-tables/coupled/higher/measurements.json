@@ -1,0 +1,141 @@
+{
+  "reduction": {
+    "ended": "2026-12-30T16:42:33",
+    "name": "om26-uv-80126c260f-compare",
+    "run_number": "1",
+    "started": "2026-12-30T16:42:27",
+    "status": "finished"
+  },
+  "summary": "988776c2f30da50822bc83fcfc93bd89a15df822d1c5e255fb8e1bafdcc93511",
+  "temperatures": {
+    "direct": {
+      "data": {
+        "case": "direct",
+        "cells": 262144,
+        "checkpoint": "bae35777c866364e99825961b7b53c5b59d3bcbf20915ef3536cdc61db9103d1",
+        "cloud_cells": 2,
+        "cloud_mass_fraction": 4.631405513894124e-05,
+        "density_kg_m3": [
+          7.124182193449807e-27,
+          2.2487432381854381e-26,
+          5.0985651612133296e-26,
+          2.2657470766481667e-25,
+          1.9666976472533207e-22
+        ],
+        "hot_mass_fractions": {
+          "10000.0": 0.38349866614281675,
+          "100000.0": 0.09376364874000195,
+          "1000000.0": 0.01198410975027698
+        },
+        "mass_mean_K": 71102.6324297586,
+        "mode": "synthetic",
+        "program": "78c4aeaa7b97f4cd40e3ac6683ac9e3ff26dd30d34261c4cbe78f8e5347b0efe",
+        "receipt": "32dc7d97e97069cfd00fbba03f9229a5bd0726bfb52f4b996e159bcf88871901",
+        "source": "5deb4a65c82b4fa40687af7e4a8681060f731187645858afaf1b557b1f9988d4",
+        "state": "22583fb56c75746ef8c3df604d9be9dec6d3b86ec8efe709d7bd06f28d6fa46d",
+        "temperature_digest": "ca3fee9cbf0506eb993377e521ca8fa0dfad03f267482b5fef4dde3a38abc4cb",
+        "temperatures_K": [
+          831.146370699689,
+          1654.9161562233312,
+          4987.311765762603,
+          83648.3308521485,
+          14750163.412622888
+        ]
+      },
+      "run": {
+        "ended": "2026-12-30T16:42:34",
+        "name": "om26-uv-e5f899e9ad-direct",
+        "run_number": "1.1",
+        "started": "2026-12-30T16:42:24",
+        "status": "finished"
+      },
+      "sha256": "5243c12dc40cc701ec5d2a6a62955a60342c5e4f12f3c6ee8fa7e94e949b2413"
+    },
+    "grid": {
+      "data": {
+        "case": "grid",
+        "cells": 262144,
+        "checkpoint": "49dc714867db1e4e72c469c1121b2817b40e48805f77c418cf6c8b12edbff230",
+        "cloud_cells": 2,
+        "cloud_mass_fraction": 4.6455531134356685e-05,
+        "density_kg_m3": [
+          7.124189185879151e-27,
+          2.2487507238066918e-26,
+          5.0985539208748455e-26,
+          2.2657577497186e-25,
+          1.9669025758702715e-22
+        ],
+        "hot_mass_fractions": {
+          "10000.0": 0.38371040854428007,
+          "100000.0": 0.09358666631693764,
+          "1000000.0": 0.011956149593478382
+        },
+        "mass_mean_K": 71022.5692194851,
+        "mode": "synthetic",
+        "program": "78c4aeaa7b97f4cd40e3ac6683ac9e3ff26dd30d34261c4cbe78f8e5347b0efe",
+        "receipt": "0b1436e006bc7b936f70bf4dc641961a22ba6138cb5fc541412582ca95e86875",
+        "source": "5deb4a65c82b4fa40687af7e4a8681060f731187645858afaf1b557b1f9988d4",
+        "state": "a65e1f6224c008e113e45286151ae01a556b35cc4a818089c7b42c244d2c50ad",
+        "temperature_digest": "09fc4b278a8c648019084a4e165c95a6a7cd4e3195d78592f55737a80c5f352a",
+        "temperatures_K": [
+          840.3905022437922,
+          1672.8913455518261,
+          5003.227813260849,
+          83520.30356284125,
+          14748834.725492893
+        ]
+      },
+      "run": {
+        "ended": "2026-12-30T16:42:10",
+        "name": "om26-uv-b1546192e3-grid",
+        "run_number": "1.1",
+        "started": "2026-12-30T16:42:01",
+        "status": "finished"
+      },
+      "sha256": "463d02e704c8c77e3c863620b9550e91f0e97cb5e3a7801e0e354f3b55371b9d"
+    },
+    "gridfine": {
+      "data": {
+        "case": "gridfine",
+        "cells": 262144,
+        "checkpoint": "086328838df265a545460756cd66c72f251b4033c66ed6190a398c5ebfbacb17",
+        "cloud_cells": 2,
+        "cloud_mass_fraction": 4.6349788609300135e-05,
+        "density_kg_m3": [
+          7.124184140160357e-27,
+          2.2487426631002514e-26,
+          5.0985582686310294e-26,
+          2.2657500649777064e-25,
+          1.9667235979886096e-22
+        ],
+        "hot_mass_fractions": {
+          "10000.0": 0.3835701692602859,
+          "100000.0": 0.09369993102495962,
+          "1000000.0": 0.011957277709685386
+        },
+        "mass_mean_K": 71090.19834193026,
+        "mode": "synthetic",
+        "program": "78c4aeaa7b97f4cd40e3ac6683ac9e3ff26dd30d34261c4cbe78f8e5347b0efe",
+        "receipt": "a2e5c9522c7f125a2241c0d1699d36fa12f76cd6d00db86f5d02e6e7a92413ce",
+        "source": "5deb4a65c82b4fa40687af7e4a8681060f731187645858afaf1b557b1f9988d4",
+        "state": "81968f56e3c5d2fd8f195e3a3a5b16e927c7e0c266bae5801a1b6aa3f38eebb4",
+        "temperature_digest": "e00a48b226d3655f62be0ae2ca63dd603c7f10ced7ebc3a1ea0ec94565dc23eb",
+        "temperatures_K": [
+          832.7779649847168,
+          1657.9251721283733,
+          4991.687918095993,
+          83619.31695962782,
+          14749735.918216852
+        ]
+      },
+      "run": {
+        "ended": "2026-12-30T16:41:06",
+        "name": "om26-uv-3c4a773ecc-gridfine",
+        "run_number": "1.1",
+        "started": "2026-12-30T16:40:56",
+        "status": "finished"
+      },
+      "sha256": "1ca3737a55f3d9d0090b71bd972de2a35e4b643ddf429add78df279d6b25df0f"
+    }
+  }
+}

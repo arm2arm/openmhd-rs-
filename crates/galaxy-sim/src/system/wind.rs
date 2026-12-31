@@ -190,41 +190,17 @@ pub fn launch(
         let Some((_, j, masses, cost, apart)) = best else {
             continue;
         };
-        let available = credits_j[i] + credits_j[j];
-        let left = available - cost;
-        if !available.is_finite() || left >= available {
-            return Err(IsmError::InvalidInput("unresolvable wind debit"));
-        }
-        // Compute the smaller balance directly. Subtracting the larger one
-        // from the total can erase an otherwise representable small credit.
-        let (first, second) = if credits_j[i] < credits_j[j] {
-            let first = credits_j[i] * (left / available);
-            (first, left - first)
-        } else {
-            let second = credits_j[j] * (left / available);
-            (left - second, second)
-        };
-        let velocities = [i, j].map(|k| scale(units.velocity_m_s, gas.cells[k].velocity()));
-        let p = impulse(masses, velocities, scale(units.length_m, apart), cost)?;
-        let change = scale(1.0 / (units.mass_kg * units.velocity_m_s), p);
-        let mut work = 0.0;
-        let mut energy_scale = 0.0;
-        for (k, sign, balance) in [(i, -1.0, first), (j, 1.0, second)] {
-            let before = gas.cells[k];
-            let after = kicked(before, sign, change)?;
-            work += after.energy - before.energy;
-            energy_scale += before.energy + after.energy;
-            updates.push((k, after, balance));
+        let (after, left) = pair(
+            [gas.cells[i], gas.cells[j]],
+            [credits_j[i], credits_j[j]],
+            masses,
+            cost,
+            apart,
+            units,
+        )?;
+        for (k, (cell, balance)) in [i, j].into_iter().zip(after.into_iter().zip(left)) {
+            updates.push((k, cell, balance));
             busy[k] = true;
-        }
-        // Even a valid SI impulse can disappear in a very large bulk
-        // velocity, or when converting back to the stored total energies.
-        let wanted = cost / units.mass_kg / units.velocity_m_s.powi(2);
-        if !(work > 0.0
-            && energy_scale.is_finite()
-            && (work - wanted).abs() <= 64.0 * f64::EPSILON * energy_scale)
-        {
-            return Err(IsmError::InvalidInput("unresolved wind work"));
         }
         total.events += 1;
         total.launched_kg += masses[0] + masses[1];
@@ -238,6 +214,55 @@ pub fn launch(
         credits_j[i] = balance;
     }
     Ok(total)
+}
+
+/// The same checked two-cell update for an undivided mesh and both owners
+/// of a shared pair. The initiating cell comes first in every calculation.
+pub(crate) fn pair(
+    cells: [Conserved; 2],
+    credits: [f64; 2],
+    masses: [f64; 2],
+    cost: f64,
+    apart: Vec3,
+    units: Units,
+) -> Result<([Conserved; 2], [f64; 2]), IsmError> {
+    let available = credits[0] + credits[1];
+    let left = available - cost;
+    if !available.is_finite() || left >= available {
+        return Err(IsmError::InvalidInput("unresolvable wind debit"));
+    }
+    // Compute the smaller balance directly. Subtracting the larger one
+    // from the total can erase an otherwise representable small credit.
+    let (first, second) = if credits[0] < credits[1] {
+        let first = credits[0] * (left / available);
+        (first, left - first)
+    } else {
+        let second = credits[1] * (left / available);
+        (left - second, second)
+    };
+    let velocities = cells.map(|q| scale(units.velocity_m_s, q.velocity()));
+    let p = impulse(masses, velocities, scale(units.length_m, apart), cost)?;
+    let change = scale(1.0 / (units.mass_kg * units.velocity_m_s), p);
+    let mut work = 0.0;
+    let mut energy_scale = 0.0;
+    let mut result = cells;
+    for (k, sign) in [(0, -1.0), (1, 1.0)] {
+        let before = cells[k];
+        let after = kicked(before, sign, change)?;
+        work += after.energy - before.energy;
+        energy_scale += before.energy + after.energy;
+        result[k] = after;
+    }
+    // Even a valid SI impulse can disappear in a very large bulk
+    // velocity, or when converting back to the stored total energies.
+    let wanted = cost / units.mass_kg / units.velocity_m_s.powi(2);
+    if !(work > 0.0
+        && energy_scale.is_finite()
+        && (work - wanted).abs() <= 64.0 * f64::EPSILON * energy_scale)
+    {
+        return Err(IsmError::InvalidInput("unresolved wind work"));
+    }
+    Ok((result, [first, second]))
 }
 
 fn kicked(mut q: Conserved, sign: f64, change: Vec3) -> Result<Conserved, IsmError> {

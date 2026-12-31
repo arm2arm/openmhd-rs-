@@ -1,0 +1,132 @@
+{
+  "om26-linuxunit-c7aa40acb-0.1": {
+    "ok": true,
+    "progress": "test_build_uses_only_selected_inputs (test_linux_build.LinuxBuildTests.test_build_uses_only_selected_inputs) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.028s\n\nOK\nStaged 4ca6a45f04f949bc6bbde0e1afa365c43e4d21a0 in /tmp/tmpd1ood09z/upload. Input SHA-256 eb980261927f094f62298ec6540de8c541d2aa5c4a2665c910d6365199fe20ba\n",
+    "receipt": "b969d4148d18a085767ab78063d63feca3ec0ebcf300fdacc49e07a5473c2e06  scripts/prepare_linux_build.py\ndffe63a19d80f1a0808c0f06dceb2300a30b396d18d60abd9927447a9e8f2826  scripts/test_linux_build.py\nb006b5899fdc22624796442d37006a41f21c0c5bc4dea0238a854a876a6e3456  reana/remote.py\nb723f625287c7e793d1881d83017ccffa5f332b75c6968730aa00843c9be36b0  scripts/prepare_reana.py\neeee59e1be900a73c912f8d6f4fdc458471fbce2826a0d5a63afc358cd95a043  scripts/test_reana.py\n1\nmax 100000\n1073741824\nstatus 0\ndfd10e22f87bc9bdcfb4c078c44da448506c6536f4c82bdae457c99d4ef7ea27  progress\n",
+    "script": "1cf91ba89433f85348399ad4b2b84d33e0fa9b5a2f8a0e46847e9b4c8dca6c6d",
+    "source": "c7aa40acb1481c4a1f387188d60bf4ac474a904c",
+    "status": "finished",
+    "test": "test_linux_build.LinuxBuildTests.test_build_uses_only_selected_inputs",
+    "workflow": "a916d9d115a7b40202a17c7743d9203766524d8f0626ec8afcb5597cf84ef12a"
+  },
+  "om26-linuxunit-c7aa40acb-1.1": {
+    "ok": true,
+    "progress": "test_mpi_selects_its_lock_and_exports_solver (test_linux_build.LinuxBuildTests.test_mpi_selects_its_lock_and_exports_solver) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.054s\n\nOK\nStaged 0395e83e3d4e94c618f36e76f9e33785f20cf4e6 in /tmp/tmpw72v__de/upload. Input SHA-256 160e547d1af9eb5803af268689e6032b0600c1918fa591ae6f60240d644c871a\n",
+    "receipt": "b969d4148d18a085767ab78063d63feca3ec0ebcf300fdacc49e07a5473c2e06  scripts/prepare_linux_build.py\ndffe63a19d80f1a0808c0f06dceb2300a30b396d18d60abd9927447a9e8f2826  scripts/test_linux_build.py\nb006b5899fdc22624796442d37006a41f21c0c5bc4dea0238a854a876a6e3456  reana/remote.py\nb723f625287c7e793d1881d83017ccffa5f332b75c6968730aa00843c9be36b0  scripts/prepare_reana.py\neeee59e1be900a73c912f8d6f4fdc458471fbce2826a0d5a63afc358cd95a043  scripts/test_reana.py\n1\nmax 100000\n1073741824\nstatus 0\n40a651bbf6383546a6f189e0acf66662a145650d78270014772612f404e08887  progress\n",
+    "script": "fe1a10e691f5fb7d4c19a7012ccff1881f8a00edfeb303489a6cf40142ab167f",
+    "source": "c7aa40acb1481c4a1f387188d60bf4ac474a904c",
+    "status": "finished",
+    "test": "test_linux_build.LinuxBuildTests.test_mpi_selects_its_lock_and_exports_solver",
+    "workflow": "a916d9d115a7b40202a17c7743d9203766524d8f0626ec8afcb5597cf84ef12a"
+  },
+  "om26-linuxunit-c7aa40acb-10.1": {
+    "ok": true,
+    "progress": "test_preparation_never_overwrites_an_execution (test_reana.DownloadTests.test_preparation_never_overwrites_an_execution) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK\n",
+    "receipt": "b969d4148d18a085767ab78063d63feca3ec0ebcf300fdacc49e07a5473c2e06  scripts/prepare_linux_build.py\ndffe63a19d80f1a0808c0f06dceb2300a30b396d18d60abd9927447a9e8f2826  scripts/test_linux_build.py\nb006b5899fdc22624796442d37006a41f21c0c5bc4dea0238a854a876a6e3456  reana/remote.py\nb723f625287c7e793d1881d83017ccffa5f332b75c6968730aa00843c9be36b0  scripts/prepare_reana.py\neeee59e1be900a73c912f8d6f4fdc458471fbce2826a0d5a63afc358cd95a043  scripts/test_reana.py\n1\nmax 100000\n1073741824\nstatus 0\ncfcb1dbc5d6a6b79e9f0e1623ce6e9ce331446e67e8bf410a5da51264c751b01  progress\n",
+    "script": "70f91ac732d8e10126bcc0290beea0016d105d57bbcdd2f0ed5e681bf690b988",
+    "source": "c7aa40acb1481c4a1f387188d60bf4ac474a904c",
+    "status": "finished",
+    "test": "test_reana.DownloadTests.test_preparation_never_overwrites_an_execution",
+    "workflow": "a916d9d115a7b40202a17c7743d9203766524d8f0626ec8afcb5597cf84ef12a"
+  },
+  "om26-linuxunit-c7aa40acb-11.1": {
+    "ok": true,
+    "progress": "test_transient_failure_and_invalid_cache_are_retried (test_reana.DownloadTests.test_transient_failure_and_invalid_cache_are_retried) ... Retrying verified download: component.tar.xz\nok\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK\n",
+    "receipt": "b969d4148d18a085767ab78063d63feca3ec0ebcf300fdacc49e07a5473c2e06  scripts/prepare_linux_build.py\ndffe63a19d80f1a0808c0f06dceb2300a30b396d18d60abd9927447a9e8f2826  scripts/test_linux_build.py\nb006b5899fdc22624796442d37006a41f21c0c5bc4dea0238a854a876a6e3456  reana/remote.py\nb723f625287c7e793d1881d83017ccffa5f332b75c6968730aa00843c9be36b0  scripts/prepare_reana.py\neeee59e1be900a73c912f8d6f4fdc458471fbce2826a0d5a63afc358cd95a043  scripts/test_reana.py\n1\nmax 100000\n1073741824\nstatus 0\n89d7830ba2c25739ee64a2a542b362729135b2e5bd232967ac52012e96f56aa5  progress\n",
+    "script": "d72d9f53d33ddd65bae62455faf341d995dc760b2a1dda9cf940c642eb5632c1",
+    "source": "c7aa40acb1481c4a1f387188d60bf4ac474a904c",
+    "status": "finished",
+    "test": "test_reana.DownloadTests.test_transient_failure_and_invalid_cache_are_retried",
+    "workflow": "a916d9d115a7b40202a17c7743d9203766524d8f0626ec8afcb5597cf84ef12a"
+  },
+  "om26-linuxunit-c7aa40acb-12.1": {
+    "ok": true,
+    "progress": "test_bad_checksum_never_becomes_a_completed_download (test_reana.DownloadTests.test_bad_checksum_never_becomes_a_completed_download) ... Retrying verified download: component.tar.xz\nRetrying verified download: component.tar.xz\nok\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK\n",
+    "receipt": "b969d4148d18a085767ab78063d63feca3ec0ebcf300fdacc49e07a5473c2e06  scripts/prepare_linux_build.py\ndffe63a19d80f1a0808c0f06dceb2300a30b396d18d60abd9927447a9e8f2826  scripts/test_linux_build.py\nb006b5899fdc22624796442d37006a41f21c0c5bc4dea0238a854a876a6e3456  reana/remote.py\nb723f625287c7e793d1881d83017ccffa5f332b75c6968730aa00843c9be36b0  scripts/prepare_reana.py\neeee59e1be900a73c912f8d6f4fdc458471fbce2826a0d5a63afc358cd95a043  scripts/test_reana.py\n1\nmax 100000\n1073741824\nstatus 0\n725495e89c340daf652927f4e7fa5a7be2dd93ee23d282f331f8cbf34fe93953  progress\n",
+    "script": "e685a3438ba7fb36b2c6477cc70165ec9de3d57a7076fec235221f94d0d42002",
+    "source": "c7aa40acb1481c4a1f387188d60bf4ac474a904c",
+    "status": "finished",
+    "test": "test_reana.DownloadTests.test_bad_checksum_never_becomes_a_completed_download",
+    "workflow": "a916d9d115a7b40202a17c7743d9203766524d8f0626ec8afcb5597cf84ef12a"
+  },
+  "om26-linuxunit-c7aa40acb-2.1": {
+    "ok": true,
+    "progress": "test_changed_sources_are_rejected (test_linux_build.LinuxBuildTests.test_changed_sources_are_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.016s\n\nOK\n",
+    "receipt": "b969d4148d18a085767ab78063d63feca3ec0ebcf300fdacc49e07a5473c2e06  scripts/prepare_linux_build.py\ndffe63a19d80f1a0808c0f06dceb2300a30b396d18d60abd9927447a9e8f2826  scripts/test_linux_build.py\nb006b5899fdc22624796442d37006a41f21c0c5bc4dea0238a854a876a6e3456  reana/remote.py\nb723f625287c7e793d1881d83017ccffa5f332b75c6968730aa00843c9be36b0  scripts/prepare_reana.py\neeee59e1be900a73c912f8d6f4fdc458471fbce2826a0d5a63afc358cd95a043  scripts/test_reana.py\n1\nmax 100000\n1073741824\nstatus 0\n447778abeb8203bc65a39703f52176ab72df47205b509f53ca3d93a6dc067ced  progress\n",
+    "script": "893b0b7ae2bb7ff010390468ac71b6385df15844a2666d57ea44628876b7da7c",
+    "source": "c7aa40acb1481c4a1f387188d60bf4ac474a904c",
+    "status": "finished",
+    "test": "test_linux_build.LinuxBuildTests.test_changed_sources_are_rejected",
+    "workflow": "a916d9d115a7b40202a17c7743d9203766524d8f0626ec8afcb5597cf84ef12a"
+  },
+  "om26-linuxunit-c7aa40acb-3.1": {
+    "ok": true,
+    "progress": "test_changed_registry_archive_is_rejected (test_linux_build.LinuxBuildTests.test_changed_registry_archive_is_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.360s\n\nOK\n",
+    "receipt": "b969d4148d18a085767ab78063d63feca3ec0ebcf300fdacc49e07a5473c2e06  scripts/prepare_linux_build.py\ndffe63a19d80f1a0808c0f06dceb2300a30b396d18d60abd9927447a9e8f2826  scripts/test_linux_build.py\nb006b5899fdc22624796442d37006a41f21c0c5bc4dea0238a854a876a6e3456  reana/remote.py\nb723f625287c7e793d1881d83017ccffa5f332b75c6968730aa00843c9be36b0  scripts/prepare_reana.py\neeee59e1be900a73c912f8d6f4fdc458471fbce2826a0d5a63afc358cd95a043  scripts/test_reana.py\n1\nmax 100000\n1073741824\nstatus 0\n417d663e2cbd4f2d77207cfe8974facb6212cd893ca1adec01fc9461934d2150  progress\n",
+    "script": "c59687bf1c9181bb5533e540ff8885986c5caec231661c59f2eaac8acfc43dd1",
+    "source": "c7aa40acb1481c4a1f387188d60bf4ac474a904c",
+    "status": "finished",
+    "test": "test_linux_build.LinuxBuildTests.test_changed_registry_archive_is_rejected",
+    "workflow": "a916d9d115a7b40202a17c7743d9203766524d8f0626ec8afcb5597cf84ef12a"
+  },
+  "om26-linuxunit-c7aa40acb-4.1": {
+    "ok": true,
+    "progress": "test_invalid_cargo_targets_are_rejected (test_linux_build.LinuxBuildTests.test_invalid_cargo_targets_are_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.017s\n\nOK\n",
+    "receipt": "b969d4148d18a085767ab78063d63feca3ec0ebcf300fdacc49e07a5473c2e06  scripts/prepare_linux_build.py\ndffe63a19d80f1a0808c0f06dceb2300a30b396d18d60abd9927447a9e8f2826  scripts/test_linux_build.py\nb006b5899fdc22624796442d37006a41f21c0c5bc4dea0238a854a876a6e3456  reana/remote.py\nb723f625287c7e793d1881d83017ccffa5f332b75c6968730aa00843c9be36b0  scripts/prepare_reana.py\neeee59e1be900a73c912f8d6f4fdc458471fbce2826a0d5a63afc358cd95a043  scripts/test_reana.py\n1\nmax 100000\n1073741824\nstatus 0\nf28c442dd3ddb89a08911553c1359b2aab26b828cb3c022727751f11476f7ab5  progress\n",
+    "script": "e6e344055c55f82656b9e6b74f22c90c4ca64119ae70e420a06a61c78491989a",
+    "source": "c7aa40acb1481c4a1f387188d60bf4ac474a904c",
+    "status": "finished",
+    "test": "test_linux_build.LinuxBuildTests.test_invalid_cargo_targets_are_rejected",
+    "workflow": "a916d9d115a7b40202a17c7743d9203766524d8f0626ec8afcb5597cf84ef12a"
+  },
+  "om26-linuxunit-c7aa40acb-5.1": {
+    "ok": true,
+    "progress": "test_bounded_study_checks_source_and_uses_one_worker_pool (test_reana.SourceSnapshotTests.test_bounded_study_checks_source_and_uses_one_worker_pool) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+    "receipt": "b969d4148d18a085767ab78063d63feca3ec0ebcf300fdacc49e07a5473c2e06  scripts/prepare_linux_build.py\ndffe63a19d80f1a0808c0f06dceb2300a30b396d18d60abd9927447a9e8f2826  scripts/test_linux_build.py\nb006b5899fdc22624796442d37006a41f21c0c5bc4dea0238a854a876a6e3456  reana/remote.py\nb723f625287c7e793d1881d83017ccffa5f332b75c6968730aa00843c9be36b0  scripts/prepare_reana.py\neeee59e1be900a73c912f8d6f4fdc458471fbce2826a0d5a63afc358cd95a043  scripts/test_reana.py\n1\nmax 100000\n1073741824\nstatus 0\nee212534f09e7634de1607a4791138f01a9a4a75c66ed9770ca6a9a63e6d6239  progress\n",
+    "script": "36a11bf179012258d5038b16b3f650cc66d20f44428c5bc28010c7da0ca5b928",
+    "source": "c7aa40acb1481c4a1f387188d60bf4ac474a904c",
+    "status": "finished",
+    "test": "test_reana.SourceSnapshotTests.test_bounded_study_checks_source_and_uses_one_worker_pool",
+    "workflow": "a916d9d115a7b40202a17c7743d9203766524d8f0626ec8afcb5597cf84ef12a"
+  },
+  "om26-linuxunit-c7aa40acb-6.1": {
+    "ok": true,
+    "progress": "test_upload_boundaries (test_reana.SourceSnapshotTests.test_upload_boundaries) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+    "receipt": "b969d4148d18a085767ab78063d63feca3ec0ebcf300fdacc49e07a5473c2e06  scripts/prepare_linux_build.py\ndffe63a19d80f1a0808c0f06dceb2300a30b396d18d60abd9927447a9e8f2826  scripts/test_linux_build.py\nb006b5899fdc22624796442d37006a41f21c0c5bc4dea0238a854a876a6e3456  reana/remote.py\nb723f625287c7e793d1881d83017ccffa5f332b75c6968730aa00843c9be36b0  scripts/prepare_reana.py\neeee59e1be900a73c912f8d6f4fdc458471fbce2826a0d5a63afc358cd95a043  scripts/test_reana.py\n1\nmax 100000\n1073741824\nstatus 0\n9c7de464a289784b1959de27e73baf04ef49f59d17797063b906d872323d0e9e  progress\n",
+    "script": "712c5d054396195e575cf8da9613089b4368b640e3bddf9e678385b7e48d65b7",
+    "source": "c7aa40acb1481c4a1f387188d60bf4ac474a904c",
+    "status": "finished",
+    "test": "test_reana.SourceSnapshotTests.test_upload_boundaries",
+    "workflow": "a916d9d115a7b40202a17c7743d9203766524d8f0626ec8afcb5597cf84ef12a"
+  },
+  "om26-linuxunit-c7aa40acb-7.1": {
+    "ok": true,
+    "progress": "test_dirty_snapshot_and_bundle_restore (test_reana.SourceSnapshotTests.test_dirty_snapshot_and_bundle_restore) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.028s\n\nOK\nPrepared 4 source files at /tmp/tmpds9cafp8/submission\n",
+    "receipt": "b969d4148d18a085767ab78063d63feca3ec0ebcf300fdacc49e07a5473c2e06  scripts/prepare_linux_build.py\ndffe63a19d80f1a0808c0f06dceb2300a30b396d18d60abd9927447a9e8f2826  scripts/test_linux_build.py\nb006b5899fdc22624796442d37006a41f21c0c5bc4dea0238a854a876a6e3456  reana/remote.py\nb723f625287c7e793d1881d83017ccffa5f332b75c6968730aa00843c9be36b0  scripts/prepare_reana.py\neeee59e1be900a73c912f8d6f4fdc458471fbce2826a0d5a63afc358cd95a043  scripts/test_reana.py\n1\nmax 100000\n1073741824\nstatus 0\n0381c816c33a774a8ee1f95df6027c5ea938fb4a34439a1de3e5a6c6c73fe7a9  progress\n",
+    "script": "e02e5610a72b31932e173d27d5d29092727e104d2dbd210d6c99ca739aea5acf",
+    "source": "c7aa40acb1481c4a1f387188d60bf4ac474a904c",
+    "status": "finished",
+    "test": "test_reana.SourceSnapshotTests.test_dirty_snapshot_and_bundle_restore",
+    "workflow": "a916d9d115a7b40202a17c7743d9203766524d8f0626ec8afcb5597cf84ef12a"
+  },
+  "om26-linuxunit-c7aa40acb-8.1": {
+    "ok": true,
+    "progress": "test_symlink_cannot_upload_external_file (test_reana.SourceSnapshotTests.test_symlink_cannot_upload_external_file) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.292s\n\nOK\n",
+    "receipt": "b969d4148d18a085767ab78063d63feca3ec0ebcf300fdacc49e07a5473c2e06  scripts/prepare_linux_build.py\ndffe63a19d80f1a0808c0f06dceb2300a30b396d18d60abd9927447a9e8f2826  scripts/test_linux_build.py\nb006b5899fdc22624796442d37006a41f21c0c5bc4dea0238a854a876a6e3456  reana/remote.py\nb723f625287c7e793d1881d83017ccffa5f332b75c6968730aa00843c9be36b0  scripts/prepare_reana.py\neeee59e1be900a73c912f8d6f4fdc458471fbce2826a0d5a63afc358cd95a043  scripts/test_reana.py\n1\nmax 100000\n1073741824\nstatus 0\n2e41ade566e3d3d71a23c49d40fb49167b3f0aa69b84d86922bf2b943baa398e  progress\n",
+    "script": "be16c00d4cb8a13247a0d6aca7518b4f86ccdd0fce5db8c7302d02ee26e20bf3",
+    "source": "c7aa40acb1481c4a1f387188d60bf4ac474a904c",
+    "status": "finished",
+    "test": "test_reana.SourceSnapshotTests.test_symlink_cannot_upload_external_file",
+    "workflow": "a916d9d115a7b40202a17c7743d9203766524d8f0626ec8afcb5597cf84ef12a"
+  },
+  "om26-linuxunit-c7aa40acb-9.1": {
+    "ok": true,
+    "progress": "test_compact_bundle_restores_exact_dirty_source_without_original_history (test_reana.SourceSnapshotTests.test_compact_bundle_restores_exact_dirty_source_without_original_history) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.035s\n\nOK\nPrepared 3 source files at /tmp/tmp1x10qloe/snapshot\n",
+    "receipt": "b969d4148d18a085767ab78063d63feca3ec0ebcf300fdacc49e07a5473c2e06  scripts/prepare_linux_build.py\ndffe63a19d80f1a0808c0f06dceb2300a30b396d18d60abd9927447a9e8f2826  scripts/test_linux_build.py\nb006b5899fdc22624796442d37006a41f21c0c5bc4dea0238a854a876a6e3456  reana/remote.py\nb723f625287c7e793d1881d83017ccffa5f332b75c6968730aa00843c9be36b0  scripts/prepare_reana.py\neeee59e1be900a73c912f8d6f4fdc458471fbce2826a0d5a63afc358cd95a043  scripts/test_reana.py\n1\nmax 100000\n1073741824\nstatus 0\na917414a9c5e0e7b423fe5ee1d3f072cbd7211d4eaaf9d15b5020db634a5f00f  progress\n",
+    "script": "6fb0743959d7547891b28951342b3617adf4b7a7b0a20dfac3e726f8f96ea8d2",
+    "source": "c7aa40acb1481c4a1f387188d60bf4ac474a904c",
+    "status": "finished",
+    "test": "test_reana.SourceSnapshotTests.test_compact_bundle_restores_exact_dirty_source_without_original_history",
+    "workflow": "a916d9d115a7b40202a17c7743d9203766524d8f0626ec8afcb5597cf84ef12a"
+  }
+}

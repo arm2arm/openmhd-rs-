@@ -1,0 +1,350 @@
+[
+  {
+    "args": [
+      "python3",
+      "-B",
+      "test_observers.py",
+      "Observers.test_births",
+      "-v"
+    ],
+    "command_sha256": "029c604d97a8890da7a891900cf185b73f15f0f26686fb60f4646d4ca53f2227",
+    "cpu": 1,
+    "end": "Tue Dec 29 11:58:25 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "observers.py": "12876c68fb5b6554b7633aaef6ded12dad241cefbc6287fd545b4d68357baaf6",
+      "parent_halo.py": "31518a14084135acd2ab3d2a727ac58232d20dd4869ebd017d6fe151c6e5544d",
+      "test_observers.py": "104b0c28e5878b96545d6a4e1f91c2e99dc7a1f6b244f587ff1c7cf390fe5658"
+    },
+    "memory": "1Gi",
+    "name": "c1a30-obstests01-births.1",
+    "output_sha256": "5ffb68064d4544f118d550247627af0f54167f4fe480a9a0972a260d0a9fa93e",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "1073741824"
+    ],
+    "start": "Tue Dec 29 11:58:25 PM UTC 2026",
+    "threads": 1
+  },
+  {
+    "args": [
+      "python3",
+      "-B",
+      "test_observers.py",
+      "Observers.test_budget",
+      "-v"
+    ],
+    "command_sha256": "7cb2fda2d78ddf65fdb147028797f4669518ba8f465108267010a8066122e0fa",
+    "cpu": 1,
+    "end": "Tue Dec 29 11:58:29 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "observers.py": "12876c68fb5b6554b7633aaef6ded12dad241cefbc6287fd545b4d68357baaf6",
+      "parent_halo.py": "31518a14084135acd2ab3d2a727ac58232d20dd4869ebd017d6fe151c6e5544d",
+      "test_observers.py": "104b0c28e5878b96545d6a4e1f91c2e99dc7a1f6b244f587ff1c7cf390fe5658"
+    },
+    "memory": "1Gi",
+    "name": "c1a30-obstests01-budget.1",
+    "output_sha256": "5a5ec3b2c08ad258df75a487b830212f1fdab530f7694276ca5d79389187fbe8",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "1073741824"
+    ],
+    "start": "Tue Dec 29 11:58:29 PM UTC 2026",
+    "threads": 1
+  },
+  {
+    "args": [
+      "python3",
+      "-B",
+      "test_observers.py",
+      "Observers.test_catalogue",
+      "-v"
+    ],
+    "command_sha256": "ef563a77c041266d9b22944cf7a8f6b854ae73302900dd482f064b1c51e10f12",
+    "cpu": 1,
+    "end": "Tue Dec 29 11:58:20 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "observers.py": "12876c68fb5b6554b7633aaef6ded12dad241cefbc6287fd545b4d68357baaf6",
+      "parent_halo.py": "31518a14084135acd2ab3d2a727ac58232d20dd4869ebd017d6fe151c6e5544d",
+      "test_observers.py": "104b0c28e5878b96545d6a4e1f91c2e99dc7a1f6b244f587ff1c7cf390fe5658"
+    },
+    "memory": "1Gi",
+    "name": "c1a30-obstests01-catalogue.1",
+    "output_sha256": "dc1c83072dd45ed15ddbaf694a57e60d9cf0af668b3f562e47674cbc264d5773",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "1073741824"
+    ],
+    "start": "Tue Dec 29 11:58:20 PM UTC 2026",
+    "threads": 1
+  },
+  {
+    "args": [
+      "python3",
+      "-B",
+      "test_observers.py",
+      "Observers.test_coeval",
+      "-v"
+    ],
+    "command_sha256": "88473cdbe13936c33605f829e15e00aad50f251578ed5d739468cb4923da9203",
+    "cpu": 1,
+    "end": "Tue Dec 29 11:58:38 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "observers.py": "12876c68fb5b6554b7633aaef6ded12dad241cefbc6287fd545b4d68357baaf6",
+      "parent_halo.py": "31518a14084135acd2ab3d2a727ac58232d20dd4869ebd017d6fe151c6e5544d",
+      "test_observers.py": "104b0c28e5878b96545d6a4e1f91c2e99dc7a1f6b244f587ff1c7cf390fe5658"
+    },
+    "memory": "1Gi",
+    "name": "c1a30-obstests01-coeval.1",
+    "output_sha256": "4c903c9d82a9b7d4c4af5f4bbc7a86195122038bfbc600489427c8af26fc4ca3",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "1073741824"
+    ],
+    "start": "Tue Dec 29 11:58:38 PM UTC 2026",
+    "threads": 1
+  },
+  {
+    "args": [
+      "python3",
+      "-B",
+      "test_observers.py",
+      "Observers.test_overlap",
+      "-v"
+    ],
+    "command_sha256": "ff4165dd6d39ac5e1b751976a4f12a4e24fa10a62f2a164aeb6cb1c984e73158",
+    "cpu": 1,
+    "end": "Tue Dec 29 11:58:18 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "observers.py": "12876c68fb5b6554b7633aaef6ded12dad241cefbc6287fd545b4d68357baaf6",
+      "parent_halo.py": "31518a14084135acd2ab3d2a727ac58232d20dd4869ebd017d6fe151c6e5544d",
+      "test_observers.py": "104b0c28e5878b96545d6a4e1f91c2e99dc7a1f6b244f587ff1c7cf390fe5658"
+    },
+    "memory": "1Gi",
+    "name": "c1a30-obstests01-overlap.1",
+    "output_sha256": "59a3ebcf44bc565194fefd4b2ced6f895550034bd5990769419c3830c019bdb2",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "1073741824"
+    ],
+    "start": "Tue Dec 29 11:58:18 PM UTC 2026",
+    "threads": 1
+  },
+  {
+    "args": [
+      "python3",
+      "-B",
+      "test_observers.py",
+      "Observers.test_periodic",
+      "-v"
+    ],
+    "command_sha256": "bfec936b40fdb3b4af8b65b4a0d0a7d609dc2fb1b1c300b0e567c9829e4f14ce",
+    "cpu": 1,
+    "end": "Tue Dec 29 11:58:36 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "observers.py": "12876c68fb5b6554b7633aaef6ded12dad241cefbc6287fd545b4d68357baaf6",
+      "parent_halo.py": "31518a14084135acd2ab3d2a727ac58232d20dd4869ebd017d6fe151c6e5544d",
+      "test_observers.py": "104b0c28e5878b96545d6a4e1f91c2e99dc7a1f6b244f587ff1c7cf390fe5658"
+    },
+    "memory": "1Gi",
+    "name": "c1a30-obstests01-periodic.1",
+    "output_sha256": "3983d46539980af5bcfae2d357679ac92800556f3829620aad401372e8a6a359",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "1073741824"
+    ],
+    "start": "Tue Dec 29 11:58:36 PM UTC 2026",
+    "threads": 1
+  },
+  {
+    "args": [
+      "python3",
+      "-B",
+      "test_observers.py",
+      "Observers.test_rates",
+      "-v"
+    ],
+    "command_sha256": "813dfc8d39e58ac09c767c5162ce4f8f01297368e84ee88ecbc947a794542409",
+    "cpu": 1,
+    "end": "Tue Dec 29 11:58:32 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "observers.py": "12876c68fb5b6554b7633aaef6ded12dad241cefbc6287fd545b4d68357baaf6",
+      "parent_halo.py": "31518a14084135acd2ab3d2a727ac58232d20dd4869ebd017d6fe151c6e5544d",
+      "test_observers.py": "104b0c28e5878b96545d6a4e1f91c2e99dc7a1f6b244f587ff1c7cf390fe5658"
+    },
+    "memory": "1Gi",
+    "name": "c1a30-obstests01-rates.1",
+    "output_sha256": "dd6882ceb09544a5b790b19f5e4cb46b7045f429113d29e8f2befdf21a3b2a29",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "1073741824"
+    ],
+    "start": "Tue Dec 29 11:58:31 PM UTC 2026",
+    "threads": 1
+  },
+  {
+    "args": [
+      "python3",
+      "-B",
+      "test_observers.py",
+      "Observers.test_resolution",
+      "-v"
+    ],
+    "command_sha256": "6051505ef2c54e9d2cd74aa9a7894121d8e2ff27d6935004d9142273398add40",
+    "cpu": 1,
+    "end": "Tue Dec 29 11:58:16 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "observers.py": "12876c68fb5b6554b7633aaef6ded12dad241cefbc6287fd545b4d68357baaf6",
+      "parent_halo.py": "31518a14084135acd2ab3d2a727ac58232d20dd4869ebd017d6fe151c6e5544d",
+      "test_observers.py": "104b0c28e5878b96545d6a4e1f91c2e99dc7a1f6b244f587ff1c7cf390fe5658"
+    },
+    "memory": "1Gi",
+    "name": "c1a30-obstests01-resolution.1",
+    "output_sha256": "8bdec87f18ef01d4f8a0eeef86c76e6bdba4108bb7fd72e61ade6d115ae903bc",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "1073741824"
+    ],
+    "start": "Tue Dec 29 11:58:16 PM UTC 2026",
+    "threads": 1
+  },
+  {
+    "args": [
+      "python3",
+      "-B",
+      "test_observers.py",
+      "Observers.test_restart",
+      "-v"
+    ],
+    "command_sha256": "9f91def4772ed32b23440f05f073483698a7abd27858caa26de7436f6df85bd6",
+    "cpu": 1,
+    "end": "Tue Dec 29 11:58:27 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "observers.py": "12876c68fb5b6554b7633aaef6ded12dad241cefbc6287fd545b4d68357baaf6",
+      "parent_halo.py": "31518a14084135acd2ab3d2a727ac58232d20dd4869ebd017d6fe151c6e5544d",
+      "test_observers.py": "104b0c28e5878b96545d6a4e1f91c2e99dc7a1f6b244f587ff1c7cf390fe5658"
+    },
+    "memory": "1Gi",
+    "name": "c1a30-obstests01-restart.1",
+    "output_sha256": "170d2c4fda1af6b836f6a78372f767bc2ccdde9bd34f5db15c24baa372820c1c",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "1073741824"
+    ],
+    "start": "Tue Dec 29 11:58:27 PM UTC 2026",
+    "threads": 1
+  },
+  {
+    "args": [
+      "python3",
+      "-B",
+      "test_observers.py",
+      "Observers.test_steps",
+      "-v"
+    ],
+    "command_sha256": "6d971c45053fee46019ea72c0aae2ff2bb4757aa0b813e802bbf9d17d80a24fa",
+    "cpu": 1,
+    "end": "Tue Dec 29 11:58:23 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "observers.py": "12876c68fb5b6554b7633aaef6ded12dad241cefbc6287fd545b4d68357baaf6",
+      "parent_halo.py": "31518a14084135acd2ab3d2a727ac58232d20dd4869ebd017d6fe151c6e5544d",
+      "test_observers.py": "104b0c28e5878b96545d6a4e1f91c2e99dc7a1f6b244f587ff1c7cf390fe5658"
+    },
+    "memory": "1Gi",
+    "name": "c1a30-obstests01-steps.1",
+    "output_sha256": "8b91f0190be4df9dc2fb2567d56c3b06f395c4429a55e1b54b6961376a356f2d",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "1073741824"
+    ],
+    "start": "Tue Dec 29 11:58:23 PM UTC 2026",
+    "threads": 1
+  },
+  {
+    "args": [
+      "python3",
+      "-B",
+      "test_observers.py",
+      "Observers.test_transfers",
+      "-v"
+    ],
+    "command_sha256": "1a51f8e4541974cdaaace56556ba4184f9bacaffb7ef0986501e15bb3636443d",
+    "cpu": 1,
+    "end": "Tue Dec 29 11:58:41 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "observers.py": "12876c68fb5b6554b7633aaef6ded12dad241cefbc6287fd545b4d68357baaf6",
+      "parent_halo.py": "31518a14084135acd2ab3d2a727ac58232d20dd4869ebd017d6fe151c6e5544d",
+      "test_observers.py": "104b0c28e5878b96545d6a4e1f91c2e99dc7a1f6b244f587ff1c7cf390fe5658"
+    },
+    "memory": "1Gi",
+    "name": "c1a30-obstests01-transfers.1",
+    "output_sha256": "761223d2ca1a1c301d59584d1f6fa5e4609bea0133aeb0d8768056d098bae82a",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "1073741824"
+    ],
+    "start": "Tue Dec 29 11:58:40 PM UTC 2026",
+    "threads": 1
+  },
+  {
+    "args": [
+      "python3",
+      "-B",
+      "test_observers.py",
+      "Observers.test_unavailable",
+      "-v"
+    ],
+    "command_sha256": "4f1a74dca12fb0a6a258830a71168d8fd2b72c98c39390624bb073034b102cd9",
+    "cpu": 1,
+    "end": "Tue Dec 29 11:58:34 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "observers.py": "12876c68fb5b6554b7633aaef6ded12dad241cefbc6287fd545b4d68357baaf6",
+      "parent_halo.py": "31518a14084135acd2ab3d2a727ac58232d20dd4869ebd017d6fe151c6e5544d",
+      "test_observers.py": "104b0c28e5878b96545d6a4e1f91c2e99dc7a1f6b244f587ff1c7cf390fe5658"
+    },
+    "memory": "1Gi",
+    "name": "c1a30-obstests01-unavailable.1",
+    "output_sha256": "8c4a3f0338fdf9949618786618634efdbe94664b01ea7c2d29b0494d817ee127",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "1073741824"
+    ],
+    "start": "Tue Dec 29 11:58:34 PM UTC 2026",
+    "threads": 1
+  }
+]

@@ -1,0 +1,6 @@
+test_exact_half (__main__.Ledger.test_exact_half) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK

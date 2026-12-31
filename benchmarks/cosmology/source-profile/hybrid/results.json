@@ -1,0 +1,225 @@
+{
+  "cases": {
+    "t1profile1": {
+      "elapsed_ns": 10061453491,
+      "observed": {
+        "other_source_bytes": 0,
+        "refresh_bytes": 0,
+        "source_bytes": 0
+      },
+      "parent": {
+        "other_source_bytes": 0,
+        "refresh_bytes": 0,
+        "source_bytes": 0
+      },
+      "peak_bytes": 57126912,
+      "physical_files_identical": true,
+      "ranks": 1,
+      "source_cells_ns": 4213112911,
+      "source_step_ns": 6785070779,
+      "threads": 1,
+      "unavailable": 0
+    },
+    "t1profile4": {
+      "elapsed_ns": 4202816482,
+      "observed": {
+        "other_source_bytes": 2710368,
+        "refresh_bytes": 26000216,
+        "source_bytes": 28710584
+      },
+      "parent": {
+        "other_source_bytes": 2710368,
+        "refresh_bytes": 25911560,
+        "source_bytes": 28621928
+      },
+      "peak_bytes": 36130816,
+      "physical_files_identical": true,
+      "ranks": 4,
+      "source_cells_ns": 1056666952,
+      "source_step_ns": 2217932955,
+      "threads": 1,
+      "unavailable": 0
+    },
+    "t2profile1": {
+      "elapsed_ns": 5883983384,
+      "observed": {
+        "other_source_bytes": 0,
+        "refresh_bytes": 0,
+        "source_bytes": 0
+      },
+      "parent": {
+        "other_source_bytes": 0,
+        "refresh_bytes": 0,
+        "source_bytes": 0
+      },
+      "peak_bytes": 62070784,
+      "physical_files_identical": true,
+      "ranks": 1,
+      "source_cells_ns": 2168145016,
+      "source_step_ns": 3661236194,
+      "threads": 2,
+      "unavailable": 0
+    },
+    "t2profile2": {
+      "elapsed_ns": 4244386998,
+      "observed": {
+        "other_source_bytes": 1443616,
+        "refresh_bytes": 14679808,
+        "source_bytes": 16123424
+      },
+      "parent": {
+        "other_source_bytes": 1443616,
+        "refresh_bytes": 14674072,
+        "source_bytes": 16117688
+      },
+      "peak_bytes": 45907968,
+      "physical_files_identical": true,
+      "ranks": 2,
+      "source_cells_ns": 1067845153,
+      "source_step_ns": 2311287092,
+      "threads": 2,
+      "unavailable": 0
+    },
+    "t2profile4": {
+      "elapsed_ns": 4165058559,
+      "observed": {
+        "other_source_bytes": 2710368,
+        "refresh_bytes": 26354016,
+        "source_bytes": 29064384
+      },
+      "parent": {
+        "other_source_bytes": 2710368,
+        "refresh_bytes": 25911560,
+        "source_bytes": 28621928
+      },
+      "peak_bytes": 37830656,
+      "physical_files_identical": true,
+      "ranks": 4,
+      "source_cells_ns": 763603300,
+      "source_step_ns": 1883122496,
+      "threads": 2,
+      "unavailable": 0
+    },
+    "t2resume3": {
+      "elapsed_ns": 2743958198,
+      "observed": {
+        "other_source_bytes": 1053504,
+        "refresh_bytes": 11418872,
+        "source_bytes": 12472376
+      },
+      "parent": {
+        "other_source_bytes": 1053504,
+        "refresh_bytes": 11251848,
+        "source_bytes": 12305352
+      },
+      "peak_bytes": 39006208,
+      "physical_files_identical": true,
+      "ranks": 3,
+      "source_cells_ns": 55127098,
+      "source_step_ns": 757803416,
+      "threads": 2,
+      "unavailable": 0
+    },
+    "t4profile1": {
+      "elapsed_ns": 3838272692,
+      "observed": {
+        "other_source_bytes": 0,
+        "refresh_bytes": 0,
+        "source_bytes": 0
+      },
+      "parent": {
+        "other_source_bytes": 0,
+        "refresh_bytes": 0,
+        "source_bytes": 0
+      },
+      "peak_bytes": 57659392,
+      "physical_files_identical": true,
+      "ranks": 1,
+      "source_cells_ns": 1126548646,
+      "source_step_ns": 2050078246,
+      "threads": 4,
+      "unavailable": 0
+    }
+  },
+  "failed_limits": [
+    {
+      "case": "t2profile2",
+      "expected": 16117688,
+      "field": "sent_bytes",
+      "observed": 16123424,
+      "phase": "source step"
+    },
+    {
+      "case": "t1profile4",
+      "expected": 28621928,
+      "field": "sent_bytes",
+      "observed": 28710584,
+      "phase": "source step"
+    },
+    {
+      "case": "t2profile4",
+      "expected": 28621928,
+      "field": "sent_bytes",
+      "observed": 29064384,
+      "phase": "source step"
+    },
+    {
+      "case": "t2resume3",
+      "expected": 12305352,
+      "field": "sent_bytes",
+      "observed": 12472376,
+      "phase": "source step"
+    }
+  ],
+  "material_sha256": {
+    "dark": "00fc3ce965a9153d187a7d56949ae728997b73c8b4c95ecd29fa2597da2fc5dc",
+    "gas": "72b6d465a951afc62e35d6bdc8ee9abc25620ad76587b6b7e3b7654bb9ea144c",
+    "stars": "8b88d1da286f62f3cce4e68b683ad8e5985746e35dee7be0abd0fc0c7cc9a01a"
+  },
+  "passed": false,
+  "repeated_four_rank_runs": {
+    "2e17f6fb4": {
+      "outside_refresh_fixed": true,
+      "repeatable": false,
+      "trials": [
+        {
+          "other_source_bytes": 2710368,
+          "refresh_bytes": 25911560,
+          "source_bytes": 28621928
+        },
+        {
+          "other_source_bytes": 2710368,
+          "refresh_bytes": 25947744,
+          "source_bytes": 28658112
+        },
+        {
+          "other_source_bytes": 2710368,
+          "refresh_bytes": 25942256,
+          "source_bytes": 28652624
+        }
+      ]
+    },
+    "a83602cff": {
+      "outside_refresh_fixed": true,
+      "repeatable": false,
+      "trials": [
+        {
+          "other_source_bytes": 2710368,
+          "refresh_bytes": 26000216,
+          "source_bytes": 28710584
+        },
+        {
+          "other_source_bytes": 2710368,
+          "refresh_bytes": 25929336,
+          "source_bytes": 28639704
+        },
+        {
+          "other_source_bytes": 2710368,
+          "refresh_bytes": 26014440,
+          "source_bytes": 28724808
+        }
+      ]
+    }
+  },
+  "tests": 30
+}

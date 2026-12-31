@@ -1,0 +1,1541 @@
+{
+  "cargo": "1.101.0 (6b5fa4792 2026-12-16)",
+  "cases": {
+    "boost-16": {
+      "args": [
+        "timeout",
+        "3600",
+        "python3",
+        "-B",
+        "measure.py",
+        "short",
+        "16",
+        "boost",
+        "1"
+      ],
+      "command_sha256": "b01848b9e16a6e9031d7ec2c3007cf11d5bb1339664c8e02776b45908a7a6c01",
+      "cpu": 4,
+      "end": "Tue Dec 29 11:32:34 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "measure.py": "455da1429350df56fd75c472bde987636021e7576f1bee8fade6c823a32d61ec",
+        "solver": "d882f1a47b9c2d5d8cd7a9061ca48c5ae2f5f455d82d705224f70608f7cbd035",
+        "through-32.json": "2933819153e696b05a8dee94000af39a1e9723f600232290689d20d2936eaba5"
+      },
+      "memory": "3Gi",
+      "name": "om26-it30t16dc3f6508-boost.1",
+      "output_sha256": "55ed5e3852ba25437456a0fe663f8220c9bc433c9c9896e724e1438aa015f570",
+      "progress": {
+        "archive_sha256": "e525de5b849a4182d1c58d77c287795e5380771200f73ae852bb626e07fe7bc2",
+        "factor": 1,
+        "history": [
+          {
+            "divergence_rms": [
+              0.0001004924361029528,
+              0.00010049243610295292,
+              0.00019551482398310905
+            ],
+            "energy_over_initial": 1.0,
+            "frame_sha256": "5dc6934acda53ce3eec2c55acaee33629daf2ba15e054bf4a5aada7b7e021662",
+            "mean_abs_axial_over_initial_rms": 0.0,
+            "mean_over_scale": 3.473443587923713e-18,
+            "relative_rms_a": 0.0,
+            "relative_rms_b": 0.0,
+            "step": 0,
+            "time": 0.0,
+            "translated_initial_vector_l1_over_scale": 0.0
+          },
+          {
+            "divergence_rms": [
+              6.861529222031676e-05,
+              6.86152922203169e-05,
+              0.00013160692272708868
+            ],
+            "energy_over_initial": 0.9287915837531378,
+            "frame_sha256": "ac75efd1dd39e94c1a3a369185814dddb95dc108c894c86e459ee7a31db333d5",
+            "mean_abs_axial_over_initial_rms": 0.0,
+            "mean_over_scale": 1.7937995071024048e-19,
+            "relative_rms_a": 0.05607891698850175,
+            "relative_rms_b": 0.09041789537760342,
+            "step": 64,
+            "time": 0.0625,
+            "translated_initial_vector_l1_over_scale": 0.034643330775713105
+          }
+        ],
+        "initial_energy_over_continuum": 0.8495221343752625,
+        "max_seed_a_over_scale": 5.682069747727828e-17,
+        "motion": "boost",
+        "n": 16,
+        "solver_peak_kib_linux": 114992,
+        "stop": "short"
+      },
+      "receipt_sha256": "c7a169def5724a61c0e78085582b88a37679171305a85f6462d47840cf530853",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "3221225472"
+      ],
+      "start": "Tue Dec 29 11:32:25 PM UTC 2026",
+      "threads": 4
+    },
+    "boost-32": {
+      "args": [
+        "timeout",
+        "3600",
+        "python3",
+        "-B",
+        "measure.py",
+        "short",
+        "32",
+        "boost",
+        "1"
+      ],
+      "command_sha256": "b6cbbde68062b6f1d77b314d9affdd9f489ef38170bbf565d0180a132b384df8",
+      "cpu": 4,
+      "end": "Tue Dec 29 11:34:15 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "measure.py": "455da1429350df56fd75c472bde987636021e7576f1bee8fade6c823a32d61ec",
+        "solver": "d882f1a47b9c2d5d8cd7a9061ca48c5ae2f5f455d82d705224f70608f7cbd035",
+        "through-32.json": "2933819153e696b05a8dee94000af39a1e9723f600232290689d20d2936eaba5"
+      },
+      "memory": "8Gi",
+      "name": "om26-it30t32dc3f6508-boost.1",
+      "output_sha256": "2d0e6cb3a53467c9e7fe555e00160c1ddf837bdd0b38e3cb39d2c92ffb1f23e3",
+      "progress": {
+        "archive_sha256": "9d9e57b600c43b4fb0d196068fde9d370f34279e02cf2259118d97ac03ebaec5",
+        "factor": 1,
+        "history": [
+          {
+            "divergence_rms": [
+              0.00013846664684457458,
+              0.00013846664684457477,
+              0.0002774536964990689
+            ],
+            "energy_over_initial": 1.0,
+            "frame_sha256": "62c72447c35f8644bf62e126fd7b5f5690902503fd8d640bfe4c30ceb188e89b",
+            "mean_abs_axial_over_initial_rms": 0.0,
+            "mean_over_scale": 6.034044934746238e-20,
+            "relative_rms_a": 0.0,
+            "relative_rms_b": 0.0,
+            "step": 0,
+            "time": 0.0,
+            "translated_initial_vector_l1_over_scale": 0.0
+          },
+          {
+            "divergence_rms": [
+              6.739525296373237e-05,
+              6.739525296373248e-05,
+              0.00010229268634513951
+            ],
+            "energy_over_initial": 0.9624506398236692,
+            "frame_sha256": "a9b1422c78d27115039b1230e52765f06834922c2842ea10bd13e8ccf6d9cab7",
+            "mean_abs_axial_over_initial_rms": 0.0,
+            "mean_over_scale": 2.1610607464978382e-19,
+            "relative_rms_a": 0.026513783068415373,
+            "relative_rms_b": 0.09435484557269067,
+            "step": 128,
+            "time": 0.0625,
+            "translated_initial_vector_l1_over_scale": 0.030625128849246546
+          }
+        ],
+        "initial_energy_over_continuum": 0.9358573609387253,
+        "max_seed_a_over_scale": 5.682069747727828e-17,
+        "motion": "boost",
+        "n": 32,
+        "solver_peak_kib_linux": 911844,
+        "stop": "short"
+      },
+      "receipt_sha256": "bcc6badf7b223c6024fd9d01a85c9f816e569c4d87535e419b9d9ab3dc75e66d",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "8589934592"
+      ],
+      "start": "Tue Dec 29 11:32:44 PM UTC 2026",
+      "threads": 4
+    },
+    "boost-64": {
+      "args": [
+        "timeout",
+        "3600",
+        "python3",
+        "-B",
+        "measure.py",
+        "short",
+        "64",
+        "boost",
+        "1"
+      ],
+      "command_sha256": "6fbcfc578513f5af815cd8823b0e7c7ee4fc00e1993af6a00dd7df724f4c7f45",
+      "cpu": 4,
+      "end": "Wed Dec 30 12:03:05 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "measure.py": "455da1429350df56fd75c472bde987636021e7576f1bee8fade6c823a32d61ec",
+        "solver": "d882f1a47b9c2d5d8cd7a9061ca48c5ae2f5f455d82d705224f70608f7cbd035",
+        "through-32.json": "2933819153e696b05a8dee94000af39a1e9723f600232290689d20d2936eaba5"
+      },
+      "memory": "32Gi",
+      "name": "om26-it30t64dc3f6508-boost.1",
+      "output_sha256": "be7647dae43084a7fb27ef8ef66d42137a8dafe76fd2ea4265bd93c8f7849119",
+      "progress": {
+        "archive_sha256": "ad3da9bd0336611be2f774d9ca1a97a7262cf7a3fc92008a003342e2e84d9044",
+        "factor": 1,
+        "history": [
+          {
+            "divergence_rms": [
+              0.00018243591971221058,
+              0.0001824359197122108,
+              0.0004003709534220914
+            ],
+            "energy_over_initial": 1.0,
+            "frame_sha256": "270770947a4c55b931abf7ed1787706be8e6860485415d5ae4e73dea85698ecc",
+            "mean_abs_axial_over_initial_rms": 0.0,
+            "mean_over_scale": 2.4380751963352362e-18,
+            "relative_rms_a": 0.0,
+            "relative_rms_b": 0.0,
+            "step": 0,
+            "time": 0.0,
+            "translated_initial_vector_l1_over_scale": 0.0
+          },
+          {
+            "divergence_rms": [
+              6.296271991300079e-05,
+              6.296271991300101e-05,
+              7.955971173368348e-05
+            ],
+            "energy_over_initial": 0.9769181524622907,
+            "frame_sha256": "57a00b85741be2fdb863a073ae93d9af851a11cccc7df1e54e2c25ee5561011a",
+            "mean_abs_axial_over_initial_rms": 0.0,
+            "mean_over_scale": 6.911565818738199e-19,
+            "relative_rms_a": 0.01198036582136441,
+            "relative_rms_b": 0.08698117827824163,
+            "step": 256,
+            "time": 0.0625,
+            "translated_initial_vector_l1_over_scale": 0.021496559716681993
+          }
+        ],
+        "initial_energy_over_continuum": 0.9700317037470413,
+        "max_seed_a_over_scale": 6.818483697273393e-17,
+        "motion": "boost",
+        "n": 64,
+        "solver_peak_kib_linux": 7287080,
+        "stop": "short"
+      },
+      "receipt_sha256": "4484ea91f6f2cefe02c20ab33f08a27a49a959fe2b98a25bcd1e58261ca68572",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "34359738368"
+      ],
+      "start": "Tue Dec 29 11:40:57 PM UTC 2026",
+      "threads": 4
+    },
+    "comoving-16": {
+      "args": [
+        "timeout",
+        "3600",
+        "python3",
+        "-B",
+        "measure.py",
+        "short",
+        "16",
+        "comoving",
+        "1"
+      ],
+      "command_sha256": "a2884307b19d98da417cfcf41d39530af20889c96aa7b7029d15935d1b189ffc",
+      "cpu": 4,
+      "end": "Tue Dec 29 11:32:30 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "measure.py": "455da1429350df56fd75c472bde987636021e7576f1bee8fade6c823a32d61ec",
+        "solver": "d882f1a47b9c2d5d8cd7a9061ca48c5ae2f5f455d82d705224f70608f7cbd035",
+        "through-32.json": "2933819153e696b05a8dee94000af39a1e9723f600232290689d20d2936eaba5"
+      },
+      "memory": "3Gi",
+      "name": "om26-it30t16dc3f6508-comoving.1",
+      "output_sha256": "78c9d8d3ca17413722c6a94395d4cf3d1649d8eda311425552f605efd9af1a07",
+      "progress": {
+        "archive_sha256": "d56d2e611b18498239ce9de3db52d0bb054fcb7a15e0ac62766989245b355804",
+        "factor": 1,
+        "history": [
+          {
+            "divergence_rms": [
+              0.0001004924361029528,
+              0.00010049243610295292,
+              0.00019551482398310905
+            ],
+            "energy_over_initial": 1.0,
+            "frame_sha256": "5dc6934acda53ce3eec2c55acaee33629daf2ba15e054bf4a5aada7b7e021662",
+            "mean_abs_axial_over_initial_rms": 0.0,
+            "mean_over_scale": 3.473443587923713e-18,
+            "relative_rms_a": 0.0,
+            "relative_rms_b": 0.0,
+            "step": 0,
+            "time": 0.0,
+            "translated_initial_vector_l1_over_scale": 0.0
+          },
+          {
+            "divergence_rms": [
+              0.0001004924361029528,
+              0.00010049243610295292,
+              0.00019551482398310905
+            ],
+            "energy_over_initial": 1.0,
+            "frame_sha256": "6074cf376f4cda6bad971f3f4827b15ce53b597344dabd4a13a0d07621e70091",
+            "mean_abs_axial_over_initial_rms": 0.0,
+            "mean_over_scale": 3.473443587923713e-18,
+            "relative_rms_a": 0.0,
+            "relative_rms_b": 0.0,
+            "step": 64,
+            "time": 0.0625,
+            "translated_initial_vector_l1_over_scale": 0.0
+          }
+        ],
+        "initial_energy_over_continuum": 0.8495221343752625,
+        "max_seed_a_over_scale": 5.682069747727828e-17,
+        "motion": "comoving",
+        "n": 16,
+        "solver_peak_kib_linux": 115184,
+        "stop": "short"
+      },
+      "receipt_sha256": "64fc94096f4199dfd320dd8e75c885d0bf63ae3e7f5568108879075ef8293cb1",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "3221225472"
+      ],
+      "start": "Tue Dec 29 11:32:29 PM UTC 2026",
+      "threads": 4
+    },
+    "comoving-32": {
+      "args": [
+        "timeout",
+        "3600",
+        "python3",
+        "-B",
+        "measure.py",
+        "short",
+        "32",
+        "comoving",
+        "1"
+      ],
+      "command_sha256": "5eea8c048da127c0f6abed7af4442d4f8090952e402cfa2da3cded5dc723f29c",
+      "cpu": 4,
+      "end": "Tue Dec 29 11:32:39 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "measure.py": "455da1429350df56fd75c472bde987636021e7576f1bee8fade6c823a32d61ec",
+        "solver": "d882f1a47b9c2d5d8cd7a9061ca48c5ae2f5f455d82d705224f70608f7cbd035",
+        "through-32.json": "2933819153e696b05a8dee94000af39a1e9723f600232290689d20d2936eaba5"
+      },
+      "memory": "8Gi",
+      "name": "om26-it30t32dc3f6508-comoving.1",
+      "output_sha256": "834ad27ae00399f8419310b26e12fc28cbf204d96a108e620a27da6938c4528e",
+      "progress": {
+        "archive_sha256": "b342afc92529a61cace2825e6b3aedcc67ee2346ff5b23de1b0242400dbd5db9",
+        "factor": 1,
+        "history": [
+          {
+            "divergence_rms": [
+              0.00013846664684457458,
+              0.00013846664684457477,
+              0.0002774536964990689
+            ],
+            "energy_over_initial": 1.0,
+            "frame_sha256": "62c72447c35f8644bf62e126fd7b5f5690902503fd8d640bfe4c30ceb188e89b",
+            "mean_abs_axial_over_initial_rms": 0.0,
+            "mean_over_scale": 6.034044934746238e-20,
+            "relative_rms_a": 0.0,
+            "relative_rms_b": 0.0,
+            "step": 0,
+            "time": 0.0,
+            "translated_initial_vector_l1_over_scale": 0.0
+          },
+          {
+            "divergence_rms": [
+              0.00013846664684457458,
+              0.00013846664684457477,
+              0.0002774536964990689
+            ],
+            "energy_over_initial": 1.0,
+            "frame_sha256": "ee509f82df14455335a1b441e41f4f8b2092ea0da2b9eb5c6608c82d2cd63958",
+            "mean_abs_axial_over_initial_rms": 0.0,
+            "mean_over_scale": 6.034044934746238e-20,
+            "relative_rms_a": 0.0,
+            "relative_rms_b": 0.0,
+            "step": 128,
+            "time": 0.0625,
+            "translated_initial_vector_l1_over_scale": 0.0
+          }
+        ],
+        "initial_energy_over_continuum": 0.9358573609387253,
+        "max_seed_a_over_scale": 5.682069747727828e-17,
+        "motion": "comoving",
+        "n": 32,
+        "solver_peak_kib_linux": 913936,
+        "stop": "short"
+      },
+      "receipt_sha256": "88721be3651eb008433f28ecb88015dd325e5fe10a752c48cdf7d8fddc529b01",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "8589934592"
+      ],
+      "start": "Tue Dec 29 11:32:27 PM UTC 2026",
+      "threads": 4
+    },
+    "comoving-64": {
+      "args": [
+        "timeout",
+        "3600",
+        "python3",
+        "-B",
+        "measure.py",
+        "short",
+        "64",
+        "comoving",
+        "1"
+      ],
+      "command_sha256": "7a26ccabf44d25f181afb3695dd1bc0321ba99945b923bb78e369fc3eef1aab5",
+      "cpu": 4,
+      "end": "Tue Dec 29 11:40:53 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "measure.py": "455da1429350df56fd75c472bde987636021e7576f1bee8fade6c823a32d61ec",
+        "solver": "d882f1a47b9c2d5d8cd7a9061ca48c5ae2f5f455d82d705224f70608f7cbd035",
+        "through-32.json": "2933819153e696b05a8dee94000af39a1e9723f600232290689d20d2936eaba5"
+      },
+      "memory": "32Gi",
+      "name": "om26-it30t64dc3f6508-comoving.1",
+      "output_sha256": "6f36817fd37f02affd4b7834724f04db27582127c7c6a63df2feddcf8904cb6f",
+      "progress": {
+        "archive_sha256": "1d2c1f9547164530ab812a342314c32acd0970018a7807b3eb28b4cdeab1b606",
+        "factor": 1,
+        "history": [
+          {
+            "divergence_rms": [
+              0.00018243591971221058,
+              0.0001824359197122108,
+              0.0004003709534220914
+            ],
+            "energy_over_initial": 1.0,
+            "frame_sha256": "270770947a4c55b931abf7ed1787706be8e6860485415d5ae4e73dea85698ecc",
+            "mean_abs_axial_over_initial_rms": 0.0,
+            "mean_over_scale": 2.4380751963352362e-18,
+            "relative_rms_a": 0.0,
+            "relative_rms_b": 0.0,
+            "step": 0,
+            "time": 0.0,
+            "translated_initial_vector_l1_over_scale": 0.0
+          },
+          {
+            "divergence_rms": [
+              0.00018243591971221058,
+              0.0001824359197122108,
+              0.0004003709534220914
+            ],
+            "energy_over_initial": 1.0,
+            "frame_sha256": "d9d9e6c9e5f7ec67dd91438a7704e6ee7129073a142b52f61a32124f34a50d19",
+            "mean_abs_axial_over_initial_rms": 0.0,
+            "mean_over_scale": 2.4380751963352362e-18,
+            "relative_rms_a": 0.0,
+            "relative_rms_b": 0.0,
+            "step": 256,
+            "time": 0.0625,
+            "translated_initial_vector_l1_over_scale": 0.0
+          }
+        ],
+        "initial_energy_over_continuum": 0.9700317037470413,
+        "max_seed_a_over_scale": 6.818483697273393e-17,
+        "motion": "comoving",
+        "n": 64,
+        "solver_peak_kib_linux": 7287484,
+        "stop": "short"
+      },
+      "receipt_sha256": "f249a90de101180582d31c9da8af6262ff104c867206e86153d7e9a677dbf9a5",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "34359738368"
+      ],
+      "start": "Tue Dec 29 11:39:35 PM UTC 2026",
+      "threads": 4
+    },
+    "fixed-16": {
+      "args": [
+        "timeout",
+        "3600",
+        "python3",
+        "-B",
+        "measure.py",
+        "short",
+        "16",
+        "fixed",
+        "1"
+      ],
+      "command_sha256": "c7ca97934d9069bab2c6461e3109628d66cddafed928b481de0adad997999588",
+      "cpu": 4,
+      "end": "Tue Dec 29 11:32:53 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "measure.py": "455da1429350df56fd75c472bde987636021e7576f1bee8fade6c823a32d61ec",
+        "solver": "d882f1a47b9c2d5d8cd7a9061ca48c5ae2f5f455d82d705224f70608f7cbd035",
+        "through-32.json": "2933819153e696b05a8dee94000af39a1e9723f600232290689d20d2936eaba5"
+      },
+      "memory": "3Gi",
+      "name": "om26-it30t16dc3f6508-fixed.1",
+      "output_sha256": "5d7c3971b68c8676d5f71373b9138d7c214ea4419b7389ecb6e7e4a994af01da",
+      "progress": {
+        "archive_sha256": "514e69c973be424d26bb2c62bce2847be690012c7854bb0ddb633e98839803a7",
+        "factor": 1,
+        "history": [
+          {
+            "divergence_rms": [
+              0.0001004924361029528,
+              0.00010049243610295292,
+              0.00019551482398310905
+            ],
+            "energy_over_initial": 1.0,
+            "frame_sha256": "5dc6934acda53ce3eec2c55acaee33629daf2ba15e054bf4a5aada7b7e021662",
+            "mean_abs_axial_over_initial_rms": 0.0,
+            "mean_over_scale": 3.473443587923713e-18,
+            "relative_rms_a": 0.0,
+            "relative_rms_b": 0.0,
+            "step": 0,
+            "time": 0.0,
+            "translated_initial_vector_l1_over_scale": 0.0
+          },
+          {
+            "divergence_rms": [
+              6.861529222031676e-05,
+              6.86152922203169e-05,
+              0.00013160692272708868
+            ],
+            "energy_over_initial": 0.9287915837531378,
+            "frame_sha256": "ac75efd1dd39e94c1a3a369185814dddb95dc108c894c86e459ee7a31db333d5",
+            "mean_abs_axial_over_initial_rms": 0.0,
+            "mean_over_scale": 1.7937995071024048e-19,
+            "relative_rms_a": 0.05607891698850175,
+            "relative_rms_b": 0.09041789537760342,
+            "step": 64,
+            "time": 0.0625,
+            "translated_initial_vector_l1_over_scale": 0.034643330775713105
+          }
+        ],
+        "initial_energy_over_continuum": 0.8495221343752625,
+        "max_seed_a_over_scale": 5.682069747727828e-17,
+        "motion": "fixed",
+        "n": 16,
+        "solver_peak_kib_linux": 115212,
+        "stop": "short"
+      },
+      "receipt_sha256": "ec6511b5d9a624e8e77aba187f58b6c1c8a6e4491ceb88d94e43b37a3fd1a96d",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "3221225472"
+      ],
+      "start": "Tue Dec 29 11:32:46 PM UTC 2026",
+      "threads": 4
+    },
+    "fixed-32": {
+      "args": [
+        "timeout",
+        "3600",
+        "python3",
+        "-B",
+        "measure.py",
+        "short",
+        "32",
+        "fixed",
+        "1"
+      ],
+      "command_sha256": "2ee1db6dcc9cf054cdabb59b60480a9382b7a071bbd6a6f1111f5367eee2f5a0",
+      "cpu": 4,
+      "end": "Tue Dec 29 11:34:29 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "measure.py": "455da1429350df56fd75c472bde987636021e7576f1bee8fade6c823a32d61ec",
+        "solver": "d882f1a47b9c2d5d8cd7a9061ca48c5ae2f5f455d82d705224f70608f7cbd035",
+        "through-32.json": "2933819153e696b05a8dee94000af39a1e9723f600232290689d20d2936eaba5"
+      },
+      "memory": "8Gi",
+      "name": "om26-it30t32dc3f6508-fixed.1",
+      "output_sha256": "ec11537bdaa223630141ce56ec7eab6d81c116257bf7b3bb84dc504fd01f7869",
+      "progress": {
+        "archive_sha256": "5d6c89768b365519532dc465a1957cf04dff789baed8ff7b951cede8b49b5e0b",
+        "factor": 1,
+        "history": [
+          {
+            "divergence_rms": [
+              0.00013846664684457458,
+              0.00013846664684457477,
+              0.0002774536964990689
+            ],
+            "energy_over_initial": 1.0,
+            "frame_sha256": "62c72447c35f8644bf62e126fd7b5f5690902503fd8d640bfe4c30ceb188e89b",
+            "mean_abs_axial_over_initial_rms": 0.0,
+            "mean_over_scale": 6.034044934746238e-20,
+            "relative_rms_a": 0.0,
+            "relative_rms_b": 0.0,
+            "step": 0,
+            "time": 0.0,
+            "translated_initial_vector_l1_over_scale": 0.0
+          },
+          {
+            "divergence_rms": [
+              6.739525296373237e-05,
+              6.739525296373248e-05,
+              0.00010229268634513951
+            ],
+            "energy_over_initial": 0.9624506398236692,
+            "frame_sha256": "a9b1422c78d27115039b1230e52765f06834922c2842ea10bd13e8ccf6d9cab7",
+            "mean_abs_axial_over_initial_rms": 0.0,
+            "mean_over_scale": 2.1610607464978382e-19,
+            "relative_rms_a": 0.026513783068415373,
+            "relative_rms_b": 0.09435484557269067,
+            "step": 128,
+            "time": 0.0625,
+            "translated_initial_vector_l1_over_scale": 0.030625128849246546
+          }
+        ],
+        "initial_energy_over_continuum": 0.9358573609387253,
+        "max_seed_a_over_scale": 5.682069747727828e-17,
+        "motion": "fixed",
+        "n": 32,
+        "solver_peak_kib_linux": 912480,
+        "stop": "short"
+      },
+      "receipt_sha256": "33f3a299062023eb4c21a8eac223c33ad85b1bca7b2666ca591bdaac0fe63471",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "8589934592"
+      ],
+      "start": "Tue Dec 29 11:32:48 PM UTC 2026",
+      "threads": 4
+    },
+    "fixed-64": {
+      "args": [
+        "timeout",
+        "3600",
+        "python3",
+        "-B",
+        "measure.py",
+        "short",
+        "64",
+        "fixed",
+        "1"
+      ],
+      "command_sha256": "17f5508c42b7ce94a1febccee3691fb06517079787bb01d708a01040e25f3bb6",
+      "cpu": 4,
+      "end": "Wed Dec 30 12:03:37 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "measure.py": "455da1429350df56fd75c472bde987636021e7576f1bee8fade6c823a32d61ec",
+        "solver": "d882f1a47b9c2d5d8cd7a9061ca48c5ae2f5f455d82d705224f70608f7cbd035",
+        "through-32.json": "2933819153e696b05a8dee94000af39a1e9723f600232290689d20d2936eaba5"
+      },
+      "memory": "32Gi",
+      "name": "om26-it30t64dc3f6508-fixed.1",
+      "output_sha256": "2ffe39d755381fb53b8bfb2345214e7661ff6016edfd699adcee132e23e39c3d",
+      "progress": {
+        "archive_sha256": "f6ee86f268ade86968868b2f5ecc41e9d24489805f9ac21b51b379a45894890a",
+        "factor": 1,
+        "history": [
+          {
+            "divergence_rms": [
+              0.00018243591971221058,
+              0.0001824359197122108,
+              0.0004003709534220914
+            ],
+            "energy_over_initial": 1.0,
+            "frame_sha256": "270770947a4c55b931abf7ed1787706be8e6860485415d5ae4e73dea85698ecc",
+            "mean_abs_axial_over_initial_rms": 0.0,
+            "mean_over_scale": 2.4380751963352362e-18,
+            "relative_rms_a": 0.0,
+            "relative_rms_b": 0.0,
+            "step": 0,
+            "time": 0.0,
+            "translated_initial_vector_l1_over_scale": 0.0
+          },
+          {
+            "divergence_rms": [
+              6.296271991300079e-05,
+              6.296271991300101e-05,
+              7.955971173368348e-05
+            ],
+            "energy_over_initial": 0.9769181524622907,
+            "frame_sha256": "57a00b85741be2fdb863a073ae93d9af851a11cccc7df1e54e2c25ee5561011a",
+            "mean_abs_axial_over_initial_rms": 0.0,
+            "mean_over_scale": 6.911565818738199e-19,
+            "relative_rms_a": 0.01198036582136441,
+            "relative_rms_b": 0.08698117827824163,
+            "step": 256,
+            "time": 0.0625,
+            "translated_initial_vector_l1_over_scale": 0.021496559716681993
+          }
+        ],
+        "initial_energy_over_continuum": 0.9700317037470413,
+        "max_seed_a_over_scale": 6.818483697273393e-17,
+        "motion": "fixed",
+        "n": 64,
+        "solver_peak_kib_linux": 7287848,
+        "stop": "short"
+      },
+      "receipt_sha256": "1cc17cfe8d35ab5d3e85ac6ca095a2413c775a240c8c325da95a5d5beb77b7c2",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "34359738368"
+      ],
+      "start": "Tue Dec 29 11:38:23 PM UTC 2026",
+      "threads": 4
+    },
+    "full-16": {
+      "args": [
+        "timeout",
+        "3600",
+        "python3",
+        "-B",
+        "measure.py",
+        "full",
+        "16",
+        "fixed",
+        "1"
+      ],
+      "command_sha256": "58160cc72beb649accb9365d0d75f6ac59e60e5005b9cd3f75bfed9b80bb4392",
+      "cpu": 4,
+      "end": "Tue Dec 29 11:39:10 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "measure.py": "455da1429350df56fd75c472bde987636021e7576f1bee8fade6c823a32d61ec",
+        "solver": "d882f1a47b9c2d5d8cd7a9061ca48c5ae2f5f455d82d705224f70608f7cbd035",
+        "through-32.json": "2933819153e696b05a8dee94000af39a1e9723f600232290689d20d2936eaba5"
+      },
+      "memory": "3Gi",
+      "name": "om26-it30f16dc3f6508-fixed.1",
+      "output_sha256": "f09e883c47e947eaa42afdcc4880cc5d7274acf4d14a56611b9368edf6df405b",
+      "progress": {
+        "archive_sha256": "5e4b655393ae0d240e44366cf874333f96787621182127e31e0ac8ed7f2bbcbd",
+        "factor": 1,
+        "history": [
+          {
+            "divergence_rms": [
+              0.0001004924361029528,
+              0.00010049243610295292,
+              0.00019551482398310905
+            ],
+            "energy_over_initial": 1.0,
+            "frame_sha256": "5dc6934acda53ce3eec2c55acaee33629daf2ba15e054bf4a5aada7b7e021662",
+            "mean_abs_axial_over_initial_rms": 0.0,
+            "mean_over_scale": 3.473443587923713e-18,
+            "relative_rms_a": 0.0,
+            "relative_rms_b": 0.0,
+            "step": 0,
+            "time": 0.0,
+            "translated_initial_vector_l1_over_scale": 0.0
+          },
+          {
+            "divergence_rms": [
+              6.861529222031676e-05,
+              6.86152922203169e-05,
+              0.00013160692272708868
+            ],
+            "energy_over_initial": 0.9287915837531378,
+            "frame_sha256": "ac75efd1dd39e94c1a3a369185814dddb95dc108c894c86e459ee7a31db333d5",
+            "mean_abs_axial_over_initial_rms": 0.0,
+            "mean_over_scale": 1.7937995071024048e-19,
+            "relative_rms_a": 0.05607891698850175,
+            "relative_rms_b": 0.09041789537760342,
+            "step": 64,
+            "time": 0.0625,
+            "translated_initial_vector_l1_over_scale": 0.034643330775713105
+          },
+          {
+            "divergence_rms": [
+              1.629622977276154e-05,
+              1.6296229772761657e-05,
+              5.801514932936753e-05
+            ],
+            "energy_over_initial": 0.5236774915720861,
+            "frame_sha256": "490e4fbb2d7bc9b56f7c470f4220aea8fa3343087378268d6969d2dc451137e1",
+            "mean_abs_axial_over_initial_rms": 0.0,
+            "mean_over_scale": 2.514291971758324e-19,
+            "relative_rms_a": 0.27747359416070533,
+            "relative_rms_b": 0.4498536287649396,
+            "step": 1024,
+            "time": 1.0,
+            "translated_initial_vector_l1_over_scale": 0.18687628986619573
+          }
+        ],
+        "initial_energy_over_continuum": 0.8495221343752625,
+        "max_seed_a_over_scale": 5.682069747727828e-17,
+        "motion": "fixed",
+        "n": 16,
+        "solver_peak_kib_linux": 114784,
+        "stop": "full"
+      },
+      "receipt_sha256": "7084006d3199efbf0314c2c6e10cdd979c8c038d294d1ccf3895953e743f6e44",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "3221225472"
+      ],
+      "start": "Tue Dec 29 11:37:26 PM UTC 2026",
+      "threads": 4
+    },
+    "full-32": {
+      "args": [
+        "timeout",
+        "3600",
+        "python3",
+        "-B",
+        "measure.py",
+        "full",
+        "32",
+        "fixed",
+        "1"
+      ],
+      "command_sha256": "0103e6517c2a4c97a856ee671a99d6a90c19c41a6ce278a8198e1158c844fa20",
+      "cpu": 4,
+      "end": "Wed Dec 30 12:01:14 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "measure.py": "455da1429350df56fd75c472bde987636021e7576f1bee8fade6c823a32d61ec",
+        "solver": "d882f1a47b9c2d5d8cd7a9061ca48c5ae2f5f455d82d705224f70608f7cbd035",
+        "through-32.json": "2933819153e696b05a8dee94000af39a1e9723f600232290689d20d2936eaba5"
+      },
+      "memory": "8Gi",
+      "name": "om26-it30f32dc3f6508-fixed.1",
+      "output_sha256": "261ffc9898600a4deb9ff5a734a07c205e60a1bf71162b7ca7adf42cedd6fc3e",
+      "progress": {
+        "archive_sha256": "a889cae011a6c8bba41885cc084cd434a474c280f78f738a27d34a3652c852a5",
+        "factor": 1,
+        "history": [
+          {
+            "divergence_rms": [
+              0.00013846664684457458,
+              0.00013846664684457477,
+              0.0002774536964990689
+            ],
+            "energy_over_initial": 1.0,
+            "frame_sha256": "62c72447c35f8644bf62e126fd7b5f5690902503fd8d640bfe4c30ceb188e89b",
+            "mean_abs_axial_over_initial_rms": 0.0,
+            "mean_over_scale": 6.034044934746238e-20,
+            "relative_rms_a": 0.0,
+            "relative_rms_b": 0.0,
+            "step": 0,
+            "time": 0.0,
+            "translated_initial_vector_l1_over_scale": 0.0
+          },
+          {
+            "divergence_rms": [
+              6.739525296373237e-05,
+              6.739525296373248e-05,
+              0.00010229268634513951
+            ],
+            "energy_over_initial": 0.9624506398236692,
+            "frame_sha256": "a9b1422c78d27115039b1230e52765f06834922c2842ea10bd13e8ccf6d9cab7",
+            "mean_abs_axial_over_initial_rms": 0.0,
+            "mean_over_scale": 2.1610607464978382e-19,
+            "relative_rms_a": 0.026513783068415373,
+            "relative_rms_b": 0.09435484557269067,
+            "step": 128,
+            "time": 0.0625,
+            "translated_initial_vector_l1_over_scale": 0.030625128849246546
+          },
+          {
+            "divergence_rms": [
+              1.819067465040887e-05,
+              1.8190674650409042e-05,
+              2.9562944757237753e-05
+            ],
+            "energy_over_initial": 0.8197620458757106,
+            "frame_sha256": "95807f92b4c3cb0a3b1fec590003875fd72ab416b6ab76c3768cc5710693d636",
+            "mean_abs_axial_over_initial_rms": 0.0,
+            "mean_over_scale": 1.5721130052416363e-18,
+            "relative_rms_a": 0.09724401394961496,
+            "relative_rms_b": 0.26497507299949447,
+            "step": 2048,
+            "time": 1.0,
+            "translated_initial_vector_l1_over_scale": 0.09823293624184383
+          }
+        ],
+        "initial_energy_over_continuum": 0.9358573609387253,
+        "max_seed_a_over_scale": 5.682069747727828e-17,
+        "motion": "fixed",
+        "n": 32,
+        "solver_peak_kib_linux": 912772,
+        "stop": "full"
+      },
+      "receipt_sha256": "405089213dc63f173a66779dc1249d3dbb8424eb0a23279a0b56409efe31a143",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "8589934592"
+      ],
+      "start": "Tue Dec 29 11:39:37 PM UTC 2026",
+      "threads": 4
+    },
+    "half-16": {
+      "args": [
+        "timeout",
+        "3600",
+        "python3",
+        "-B",
+        "measure.py",
+        "short",
+        "16",
+        "fixed",
+        "2"
+      ],
+      "command_sha256": "1da9a2310f2f6aa950904a4cf7c98be8a92e6fdad8f8585e027305a9db4c4868",
+      "cpu": 4,
+      "end": "Tue Dec 29 11:32:49 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "measure.py": "455da1429350df56fd75c472bde987636021e7576f1bee8fade6c823a32d61ec",
+        "solver": "d882f1a47b9c2d5d8cd7a9061ca48c5ae2f5f455d82d705224f70608f7cbd035",
+        "through-32.json": "2933819153e696b05a8dee94000af39a1e9723f600232290689d20d2936eaba5"
+      },
+      "memory": "3Gi",
+      "name": "om26-it30t16dc3f6508-half.1",
+      "output_sha256": "e3648b75f76ae4817a498513596a27f2080e723e4eea960c39b76c2f0f9bc9cf",
+      "progress": {
+        "archive_sha256": "39833d24557b9185b774f7fdc2c9f68593cf080d6fa9adac2281f8f1f03ca189",
+        "factor": 2,
+        "history": [
+          {
+            "divergence_rms": [
+              0.0001004924361029528,
+              0.00010049243610295292,
+              0.00019551482398310905
+            ],
+            "energy_over_initial": 1.0,
+            "frame_sha256": "5dc6934acda53ce3eec2c55acaee33629daf2ba15e054bf4a5aada7b7e021662",
+            "mean_abs_axial_over_initial_rms": 0.0,
+            "mean_over_scale": 3.473443587923713e-18,
+            "relative_rms_a": 0.0,
+            "relative_rms_b": 0.0,
+            "step": 0,
+            "time": 0.0,
+            "translated_initial_vector_l1_over_scale": 0.0
+          },
+          {
+            "divergence_rms": [
+              6.861957707277653e-05,
+              6.861957707277666e-05,
+              0.00013160645981188484
+            ],
+            "energy_over_initial": 0.9288007778385399,
+            "frame_sha256": "121cc02bcc3d49c46dd50a890815d5c6aeace50195ccfdc97ae3048d7281e793",
+            "mean_abs_axial_over_initial_rms": 0.0,
+            "mean_over_scale": 2.3930192852619424e-18,
+            "relative_rms_a": 0.056069159611679825,
+            "relative_rms_b": 0.09039583198779151,
+            "step": 128,
+            "time": 0.0625,
+            "translated_initial_vector_l1_over_scale": 0.03463500245883051
+          }
+        ],
+        "initial_energy_over_continuum": 0.8495221343752625,
+        "max_seed_a_over_scale": 5.682069747727828e-17,
+        "motion": "fixed",
+        "n": 16,
+        "solver_peak_kib_linux": 114912,
+        "stop": "short"
+      },
+      "receipt_sha256": "d4250cc87079dc174f0646aa4df3a1a1db60a3e2e67bb39099b52ae73858d599",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "3221225472"
+      ],
+      "start": "Tue Dec 29 11:32:34 PM UTC 2026",
+      "threads": 4
+    },
+    "half-32": {
+      "args": [
+        "timeout",
+        "3600",
+        "python3",
+        "-B",
+        "measure.py",
+        "short",
+        "32",
+        "fixed",
+        "2"
+      ],
+      "command_sha256": "67090926f31b758925029d5004e7b78010c44113817b85b52af820803fd6dc70",
+      "cpu": 4,
+      "end": "Tue Dec 29 11:36:23 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "measure.py": "455da1429350df56fd75c472bde987636021e7576f1bee8fade6c823a32d61ec",
+        "solver": "d882f1a47b9c2d5d8cd7a9061ca48c5ae2f5f455d82d705224f70608f7cbd035",
+        "through-32.json": "2933819153e696b05a8dee94000af39a1e9723f600232290689d20d2936eaba5"
+      },
+      "memory": "8Gi",
+      "name": "om26-it30t32dc3f6508-half.1",
+      "output_sha256": "ba3c27fb8f552c0744d26128e609cde7274cf951307462fa504755f75b2f1637",
+      "progress": {
+        "archive_sha256": "0fff707a27773a5d2a2a8760df89210fe55d2097ce2afb8c8b661fa9ace52de1",
+        "factor": 2,
+        "history": [
+          {
+            "divergence_rms": [
+              0.00013846664684457458,
+              0.00013846664684457477,
+              0.0002774536964990689
+            ],
+            "energy_over_initial": 1.0,
+            "frame_sha256": "62c72447c35f8644bf62e126fd7b5f5690902503fd8d640bfe4c30ceb188e89b",
+            "mean_abs_axial_over_initial_rms": 0.0,
+            "mean_over_scale": 6.034044934746238e-20,
+            "relative_rms_a": 0.0,
+            "relative_rms_b": 0.0,
+            "step": 0,
+            "time": 0.0,
+            "translated_initial_vector_l1_over_scale": 0.0
+          },
+          {
+            "divergence_rms": [
+              6.740194621413718e-05,
+              6.740194621413729e-05,
+              0.00010231144061145728
+            ],
+            "energy_over_initial": 0.9624548377519542,
+            "frame_sha256": "dcd8fa42cc2d4850a3115545b71091d206fa4e988356fce8c3d80f90041851ce",
+            "mean_abs_axial_over_initial_rms": 0.0,
+            "mean_over_scale": 3.3784468209538653e-19,
+            "relative_rms_a": 0.026509859859636165,
+            "relative_rms_b": 0.09433964764710125,
+            "step": 256,
+            "time": 0.0625,
+            "translated_initial_vector_l1_over_scale": 0.030619716480829656
+          }
+        ],
+        "initial_energy_over_continuum": 0.9358573609387253,
+        "max_seed_a_over_scale": 5.682069747727828e-17,
+        "motion": "fixed",
+        "n": 32,
+        "solver_peak_kib_linux": 912488,
+        "stop": "short"
+      },
+      "receipt_sha256": "c12c44a08ac796a6221272eef8c22f0c529fab05c178befd353d91827b9a782b",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "8589934592"
+      ],
+      "start": "Tue Dec 29 11:32:35 PM UTC 2026",
+      "threads": 4
+    },
+    "half-64": {
+      "args": [
+        "timeout",
+        "3600",
+        "python3",
+        "-B",
+        "measure.py",
+        "short",
+        "64",
+        "fixed",
+        "2"
+      ],
+      "command_sha256": "fa8a76404dda1a6ea9b168627a9b2a38a520f3f9e1160e0ea7fc08b91503d9d1",
+      "cpu": 4,
+      "end": "Wed Dec 30 12:32:37 AM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "measure.py": "455da1429350df56fd75c472bde987636021e7576f1bee8fade6c823a32d61ec",
+        "solver": "d882f1a47b9c2d5d8cd7a9061ca48c5ae2f5f455d82d705224f70608f7cbd035",
+        "through-32.json": "2933819153e696b05a8dee94000af39a1e9723f600232290689d20d2936eaba5"
+      },
+      "memory": "32Gi",
+      "name": "om26-it30t64dc3f6508-half.1",
+      "output_sha256": "2da209b407f7233be9785b1d29a92f9c35bb42bb8d7e0b3b87bf9b015e1e7e88",
+      "progress": {
+        "archive_sha256": "9a295a72c1e271c48d2835e5c356e002800d45de8df94355863a8f5518c61abe",
+        "factor": 2,
+        "history": [
+          {
+            "divergence_rms": [
+              0.00018243591971221058,
+              0.0001824359197122108,
+              0.0004003709534220914
+            ],
+            "energy_over_initial": 1.0,
+            "frame_sha256": "270770947a4c55b931abf7ed1787706be8e6860485415d5ae4e73dea85698ecc",
+            "mean_abs_axial_over_initial_rms": 0.0,
+            "mean_over_scale": 2.4380751963352362e-18,
+            "relative_rms_a": 0.0,
+            "relative_rms_b": 0.0,
+            "step": 0,
+            "time": 0.0,
+            "translated_initial_vector_l1_over_scale": 0.0
+          },
+          {
+            "divergence_rms": [
+              6.29685413721219e-05,
+              6.296854137212211e-05,
+              7.956332679466714e-05
+            ],
+            "energy_over_initial": 0.9769195625441176,
+            "frame_sha256": "7c2fcd197d08ec6bf80d3144f15650f1a57a05fe7552a8edb151b897b1723274",
+            "mean_abs_axial_over_initial_rms": 0.0,
+            "mean_over_scale": 1.0775700298403583e-18,
+            "relative_rms_a": 0.011978355576594895,
+            "relative_rms_b": 0.08696968260452156,
+            "step": 512,
+            "time": 0.0625,
+            "translated_initial_vector_l1_over_scale": 0.021493601408107833
+          }
+        ],
+        "initial_energy_over_continuum": 0.9700317037470413,
+        "max_seed_a_over_scale": 6.818483697273393e-17,
+        "motion": "fixed",
+        "n": 64,
+        "solver_peak_kib_linux": 7287504,
+        "stop": "short"
+      },
+      "receipt_sha256": "df51dd657231b3d77816601ad37d840ea9a8882df1b7d55ab5ea43e86f749b79",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "34359738368"
+      ],
+      "start": "Tue Dec 29 11:38:15 PM UTC 2026",
+      "threads": 4
+    },
+    "seed-16": {
+      "args": [
+        "timeout",
+        "3600",
+        "python3",
+        "-B",
+        "measure.py",
+        "seed",
+        "16",
+        "fixed",
+        "1"
+      ],
+      "command_sha256": "808b5330e2ae6626d7c4b13e323e214097b24f09d060bb09b8429d23f7c112e9",
+      "cpu": 4,
+      "end": "Tue Dec 29 11:31:37 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "measure.py": "455da1429350df56fd75c472bde987636021e7576f1bee8fade6c823a32d61ec",
+        "solver": "d882f1a47b9c2d5d8cd7a9061ca48c5ae2f5f455d82d705224f70608f7cbd035",
+        "through-32.json": "2933819153e696b05a8dee94000af39a1e9723f600232290689d20d2936eaba5"
+      },
+      "memory": "3Gi",
+      "name": "om26-it30s16dc3f6508-fixed.1",
+      "output_sha256": "cf4c199d08368a75f42eab309ad68d318c049d5eee8d912ed8327dcc517ba5c0",
+      "progress": {
+        "archive_sha256": "838072d3b0c966ea5a923cd7cb22c8b6490722634fd5a1ae22db4ffb9f3cb1f6",
+        "factor": 1,
+        "history": [
+          {
+            "divergence_rms": [
+              0.0001004924361029528,
+              0.00010049243610295292,
+              0.00019551482398310905
+            ],
+            "energy_over_initial": 1.0,
+            "frame_sha256": "5dc6934acda53ce3eec2c55acaee33629daf2ba15e054bf4a5aada7b7e021662",
+            "mean_abs_axial_over_initial_rms": 0.0,
+            "mean_over_scale": 3.473443587923713e-18,
+            "relative_rms_a": 0.0,
+            "relative_rms_b": 0.0,
+            "step": 0,
+            "time": 0.0,
+            "translated_initial_vector_l1_over_scale": 0.0
+          }
+        ],
+        "initial_energy_over_continuum": 0.8495221343752625,
+        "max_seed_a_over_scale": 5.682069747727828e-17,
+        "motion": "fixed",
+        "n": 16,
+        "solver_peak_kib_linux": 114928,
+        "stop": "seed"
+      },
+      "receipt_sha256": "0092c17a56abe8fa2dd9985a941bdb0102b790d071c83ce25bfa6e28631352ae",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "3221225472"
+      ],
+      "start": "Tue Dec 29 11:31:36 PM UTC 2026",
+      "threads": 4
+    },
+    "seed-32": {
+      "args": [
+        "timeout",
+        "3600",
+        "python3",
+        "-B",
+        "measure.py",
+        "seed",
+        "32",
+        "fixed",
+        "1"
+      ],
+      "command_sha256": "8510a1e5ea0836d917a69627b6e5569126a05b2b1c0bea4fd9e10bdaf8847667",
+      "cpu": 4,
+      "end": "Tue Dec 29 11:31:49 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "measure.py": "455da1429350df56fd75c472bde987636021e7576f1bee8fade6c823a32d61ec",
+        "solver": "d882f1a47b9c2d5d8cd7a9061ca48c5ae2f5f455d82d705224f70608f7cbd035",
+        "through-32.json": "2933819153e696b05a8dee94000af39a1e9723f600232290689d20d2936eaba5"
+      },
+      "memory": "8Gi",
+      "name": "om26-it30s32dc3f6508-fixed.1",
+      "output_sha256": "478f5341a2620ab56f4bb2c2f3e9693a7aa0a95fd9380d38f28f5787ac2da8b1",
+      "progress": {
+        "archive_sha256": "7ad091a3ad0bbe2d8141dee23265f6e528abf6a432d9b83dbb2c29dc61ae298b",
+        "factor": 1,
+        "history": [
+          {
+            "divergence_rms": [
+              0.00013846664684457458,
+              0.00013846664684457477,
+              0.0002774536964990689
+            ],
+            "energy_over_initial": 1.0,
+            "frame_sha256": "62c72447c35f8644bf62e126fd7b5f5690902503fd8d640bfe4c30ceb188e89b",
+            "mean_abs_axial_over_initial_rms": 0.0,
+            "mean_over_scale": 6.034044934746238e-20,
+            "relative_rms_a": 0.0,
+            "relative_rms_b": 0.0,
+            "step": 0,
+            "time": 0.0,
+            "translated_initial_vector_l1_over_scale": 0.0
+          }
+        ],
+        "initial_energy_over_continuum": 0.9358573609387253,
+        "max_seed_a_over_scale": 5.682069747727828e-17,
+        "motion": "fixed",
+        "n": 32,
+        "solver_peak_kib_linux": 911592,
+        "stop": "seed"
+      },
+      "receipt_sha256": "fe7088e39c708e3293c753cb2fdf1fd1eadd69cde6b3097b5c3619849232fd92",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "8589934592"
+      ],
+      "start": "Tue Dec 29 11:31:34 PM UTC 2026",
+      "threads": 4
+    },
+    "seed-64": {
+      "args": [
+        "timeout",
+        "3600",
+        "python3",
+        "-B",
+        "measure.py",
+        "seed",
+        "64",
+        "fixed",
+        "1"
+      ],
+      "command_sha256": "2ca333b3071a65691bbc473d126af7727868e767e39b68901692b73c75f4b38d",
+      "cpu": 4,
+      "end": "Tue Dec 29 11:34:13 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "measure.py": "455da1429350df56fd75c472bde987636021e7576f1bee8fade6c823a32d61ec",
+        "solver": "d882f1a47b9c2d5d8cd7a9061ca48c5ae2f5f455d82d705224f70608f7cbd035",
+        "through-32.json": "2933819153e696b05a8dee94000af39a1e9723f600232290689d20d2936eaba5"
+      },
+      "memory": "32Gi",
+      "name": "om26-it30s64dc3f6508-fixed.1",
+      "output_sha256": "7c0acc5080bfe2d10d8a42f8720be83d7c5589e4b4a47c533e100921a069ee4a",
+      "progress": {
+        "archive_sha256": "b66d98c227294edd8e2d78560ec976ba1df4f111e016ed71b78dfe69fdfecc81",
+        "factor": 1,
+        "history": [
+          {
+            "divergence_rms": [
+              0.00018243591971221058,
+              0.0001824359197122108,
+              0.0004003709534220914
+            ],
+            "energy_over_initial": 1.0,
+            "frame_sha256": "270770947a4c55b931abf7ed1787706be8e6860485415d5ae4e73dea85698ecc",
+            "mean_abs_axial_over_initial_rms": 0.0,
+            "mean_over_scale": 2.4380751963352362e-18,
+            "relative_rms_a": 0.0,
+            "relative_rms_b": 0.0,
+            "step": 0,
+            "time": 0.0,
+            "translated_initial_vector_l1_over_scale": 0.0
+          }
+        ],
+        "initial_energy_over_continuum": 0.9700317037470413,
+        "max_seed_a_over_scale": 6.818483697273393e-17,
+        "motion": "fixed",
+        "n": 64,
+        "solver_peak_kib_linux": 7274048,
+        "stop": "seed"
+      },
+      "receipt_sha256": "d849556f1348a3d9f9550391edeb619b3488ab953f328870d6264d402c4c83b5",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "34359738368"
+      ],
+      "start": "Tue Dec 29 11:32:31 PM UTC 2026",
+      "threads": 4
+    }
+  },
+  "controls": {
+    "boost": {
+      "args": [
+        "timeout",
+        "3600",
+        "./solver",
+        "tests::boost",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "9c9457ed8c0c5a2bb194979db2ab0f8076715c94d8bb097410e95f050c6058e5",
+      "cpu": 1,
+      "end": "Tue Dec 29 11:30:07 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "d359d236587f78a356ed7dc24b9368bf9dd1044719c9f01fc44ba5ac1e10d4d4"
+      },
+      "memory": "2Gi",
+      "name": "om26-it30r70042e2a-boost.1",
+      "output_sha256": "275043072576e90b3d76ff012d163d0b2f025f178797f5899ff819cc0a1828d4",
+      "progress": "\nrunning 1 test\ntest tests::boost ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.22s\n\n",
+      "receipt_sha256": "360ac75007d6e4e8ce37ca5ee1a990c6ef5ec6279f4638272e9d00136b054cbe",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "start": "Tue Dec 29 11:30:07 PM UTC 2026",
+      "threads": 1
+    },
+    "clock": {
+      "args": [
+        "timeout",
+        "3600",
+        "./solver",
+        "tests::clock",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "c2253e5411611154d327105b75ca9e584cd023219e9910ca2ca842e4019b77f6",
+      "cpu": 1,
+      "end": "Tue Dec 29 11:30:20 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "d359d236587f78a356ed7dc24b9368bf9dd1044719c9f01fc44ba5ac1e10d4d4"
+      },
+      "memory": "2Gi",
+      "name": "om26-it30r70042e2a-clock.1",
+      "output_sha256": "0e164939af77f0b6ea502b3cf58dbbafca417eeaeb36344f0edda86650dddff9",
+      "progress": "\nrunning 1 test\ntest tests::clock ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.10s\n\n",
+      "receipt_sha256": "3b343fea25dff45d287cc8d00332a7e526a1ed916f0b2ca6780274354e25a86b",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "start": "Tue Dec 29 11:30:20 PM UTC 2026",
+      "threads": 1
+    },
+    "comoving": {
+      "args": [
+        "timeout",
+        "3600",
+        "./solver",
+        "tests::comoving",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "a695a4f1261950b5c39f9c47688308c9f4c23b675f99aa64eec11d0b6db6ac54",
+      "cpu": 1,
+      "end": "Tue Dec 29 11:30:17 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "d359d236587f78a356ed7dc24b9368bf9dd1044719c9f01fc44ba5ac1e10d4d4"
+      },
+      "memory": "2Gi",
+      "name": "om26-it30r70042e2a-comoving.1",
+      "output_sha256": "19a97092570ae21f50b9e6c1ce43dde1da124f4b1f171c24d9fecd065b3d8059",
+      "progress": "\nrunning 1 test\ntest tests::comoving ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.10s\n\n",
+      "receipt_sha256": "66ff5a4784a2d0bc83bf5dcfc115b44c2c513201ec291f55ddd02a551d5e57fd",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "start": "Tue Dec 29 11:30:17 PM UTC 2026",
+      "threads": 1
+    },
+    "damage": {
+      "args": [
+        "timeout",
+        "3600",
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_measure.Reader.test_damage"
+      ],
+      "command_sha256": "04e85a9eee862891c205977028239df3199c777734ee440e6db460ba8e62cf87",
+      "cpu": 1,
+      "end": "Tue Dec 29 11:30:46 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "measure.py": "455da1429350df56fd75c472bde987636021e7576f1bee8fade6c823a32d61ec",
+        "test_measure.py": "e59f1f48930d507a57853e65ca424eda99e37f296a49746ebbdd06b3a7192452"
+      },
+      "memory": "2Gi",
+      "name": "om26-it30p7310d68a-damage.1",
+      "output_sha256": "5b65f5ea46eaf1ce2c74358afb33bd7fe5d66f387352e789852f6d8580bf5f5c",
+      "progress": "test_damage (test_measure.Reader.test_damage) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+      "receipt_sha256": "f51eef52a7725da7d95b7eb0f8aef27869dc6cd57e61209ba5d48278077af6a3",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "start": "Tue Dec 29 11:30:46 PM UTC 2026",
+      "threads": 1
+    },
+    "periods": {
+      "args": [
+        "timeout",
+        "3600",
+        "./solver",
+        "tests::periods",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "0d0a599a38c7cdfe018d10d0b5b28db46486ed83ebc34dc2702aac58472685d1",
+      "cpu": 1,
+      "end": "Tue Dec 29 11:30:15 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "d359d236587f78a356ed7dc24b9368bf9dd1044719c9f01fc44ba5ac1e10d4d4"
+      },
+      "memory": "2Gi",
+      "name": "om26-it30r70042e2a-periods.1",
+      "output_sha256": "019ae1782bed57653000bcbf4bb737154e58abb1a7b7a6fa98f46d4748181de5",
+      "progress": "\nrunning 1 test\ntest tests::periods ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s\n\n",
+      "receipt_sha256": "172984d7daf477fd280ac4de90536b8401ba014a369107ed139d9d52b7a688e3",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "start": "Tue Dec 29 11:30:15 PM UTC 2026",
+      "threads": 1
+    },
+    "schedule": {
+      "args": [
+        "timeout",
+        "3600",
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_measure.Reader.test_schedule"
+      ],
+      "command_sha256": "168d3538771924577c87c1f91bda2ed5717bac50bea612e2f47f3a8680860516",
+      "cpu": 1,
+      "end": "Tue Dec 29 11:30:48 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "measure.py": "455da1429350df56fd75c472bde987636021e7576f1bee8fade6c823a32d61ec",
+        "test_measure.py": "e59f1f48930d507a57853e65ca424eda99e37f296a49746ebbdd06b3a7192452"
+      },
+      "memory": "2Gi",
+      "name": "om26-it30p7310d68a-schedule.1",
+      "output_sha256": "cfee0fc73bb38a7824f4c7f23bef1d17a13ded6fbea655c206560fac31b5da8c",
+      "progress": "test_schedule (test_measure.Reader.test_schedule) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+      "receipt_sha256": "53ba240302f6670c28104cf916868620d77ef2e29c24050f6d83f40bfbed433c",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "start": "Tue Dec 29 11:30:48 PM UTC 2026",
+      "threads": 1
+    },
+    "translation": {
+      "args": [
+        "timeout",
+        "3600",
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_measure.Reader.test_translation"
+      ],
+      "command_sha256": "fe7a1fbd5a5d752e35b6f21a05732d64b13f7c96cdf0265a80b9777fbf60dc62",
+      "cpu": 1,
+      "end": "Tue Dec 29 11:30:44 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "measure.py": "455da1429350df56fd75c472bde987636021e7576f1bee8fade6c823a32d61ec",
+        "test_measure.py": "e59f1f48930d507a57853e65ca424eda99e37f296a49746ebbdd06b3a7192452"
+      },
+      "memory": "2Gi",
+      "name": "om26-it30p7310d68a-translation.1",
+      "output_sha256": "ecde109fa357028a41304fd2b5de310c6f50ffe2f98a02c5c7910fb44dbe27ad",
+      "progress": "test_translation (test_measure.Reader.test_translation) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.014s\n\nOK\n",
+      "receipt_sha256": "5425ff707f804133b21ce25606b6c67d491326778e1a920cab363edf105dba03",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "start": "Tue Dec 29 11:30:44 PM UTC 2026",
+      "threads": 1
+    }
+  },
+  "driver_sha256": "505bf5d558df913f6596351a7857ee6ae549afcb408a7f95f4af7dfa3fddf49f",
+  "python_controls": "7310d68a595c8beb09445939b01eef2178df9662",
+  "rust_controls": "70042e2a4b41af20abc898a2ffa9393b5df7b4b6",
+  "rustc": "1.101.0 (4fe83d837 2026-12-22)",
+  "source": "dc3f650802889f3f17d0da5a038d46ffbf6d8e44"
+}

@@ -1,0 +1,29 @@
+{
+  "name": "om26-crs3624d315v83d0-paired.1",
+  "args": [
+    "timeout",
+    "120",
+    "bash",
+    "-ec",
+    "tar xf evidence.tar && python3 -B benchmarks/gravity/blob-surface/isolated/projected/stencil/cross/compare_cross.py"
+  ],
+  "threads": 1,
+  "cpu": 1,
+  "memory": "1Gi",
+  "inputs": {
+    "evidence.tar": "bc12af853b239f0619e237bb23aa7dd0206342b834a4e5d5076461ef1b9cb037"
+  },
+  "command_sha256": "0579860d850e68d59cb8a2110cbdc41645dbb44f466ad7ec923ce64cb0378d9b",
+  "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+  "output_sha256": "94fe21bc8f01133636e9a0742eaeebbe9d824b48a0d2837f2eb90389f815766c",
+  "start": "Wed Dec 30 11:11:54 AM UTC 2026",
+  "end": "Wed Dec 30 11:12:12 AM UTC 2026",
+  "resources": [
+    "x86_64",
+    "1",
+    "max 100000",
+    "1073741824"
+  ],
+  "source": "83d029e1ab258fca545d6547eab4c0195ced94c5",
+  "receipt": "Wed Dec 30 11:11:54 AM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\nbc12af853b239f0619e237bb23aa7dd0206342b834a4e5d5076461ef1b9cb037  evidence.tar\nWed Dec 30 11:12:12 AM UTC 2026\nstatus 0\n94fe21bc8f01133636e9a0742eaeebbe9d824b48a0d2837f2eb90389f815766c  progress\n"
+}

@@ -1,6 +1,8 @@
 //! Two-phase closure of Springel & Hernquist (2003): parameters, equilibrium
 //! and star formation threshold. Equation numbers refer to that paper.
 
+pub mod onset;
+
 use crate::{
     IsmError,
     constants::{BOLTZMANN, GAMMA, GIGAYEAR, HELIUM, HYDROGEN, PROTON, density_from_hydrogen},

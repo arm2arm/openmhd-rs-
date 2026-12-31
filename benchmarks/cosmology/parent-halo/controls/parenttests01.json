@@ -1,0 +1,282 @@
+[
+  {
+    "args": [
+      "python3",
+      "-B",
+      "test_parent_halo.py",
+      "Parent.test_aggregate_trace",
+      "-v"
+    ],
+    "command_sha256": "31fc2095c1461cca5910bb0cc2dfc860eda78d467ed75112786548a4a895603a",
+    "cpu": 1,
+    "end": "Tue Dec 29 11:48:23 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "parent_halo.py": "31518a14084135acd2ab3d2a727ac58232d20dd4869ebd017d6fe151c6e5544d",
+      "test_parent_halo.py": "d298dc5e562a6166b6a1fe2417f9e3f5185c16ec482316e9d37d85c77ba7ff40"
+    },
+    "memory": "1Gi",
+    "name": "c1a30-parenttests01-aggregate-trace.1",
+    "output_sha256": "968636aa0d4e3ee9b32c4c4feb7e86d80174ba29f09c4d26f4b335b4ee6c91fa",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "1073741824"
+    ],
+    "start": "Tue Dec 29 11:48:23 PM UTC 2026",
+    "threads": 1
+  },
+  {
+    "args": [
+      "python3",
+      "-B",
+      "test_parent_halo.py",
+      "Parent.test_cli",
+      "-v"
+    ],
+    "command_sha256": "a383f5ee4e1fb587b918d81a20ac92adb63bd788406c5307a55b0e80d17fed4a",
+    "cpu": 1,
+    "end": "Tue Dec 29 11:48:13 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "parent_halo.py": "31518a14084135acd2ab3d2a727ac58232d20dd4869ebd017d6fe151c6e5544d",
+      "test_parent_halo.py": "d298dc5e562a6166b6a1fe2417f9e3f5185c16ec482316e9d37d85c77ba7ff40"
+    },
+    "memory": "1Gi",
+    "name": "c1a30-parenttests01-cli.1",
+    "output_sha256": "47fd9b39a9d1dd4d4aab17247cef245cdd40d2359b7388c096de3b0ca1338819",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "1073741824"
+    ],
+    "start": "Tue Dec 29 11:48:13 PM UTC 2026",
+    "threads": 1
+  },
+  {
+    "args": [
+      "python3",
+      "-B",
+      "test_parent_halo.py",
+      "Parent.test_contamination",
+      "-v"
+    ],
+    "command_sha256": "5f12b2dd269fa64c7afb7a862e205038f867c8a97690ead9766a44dc5311ebac",
+    "cpu": 1,
+    "end": "Tue Dec 29 11:48:21 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "parent_halo.py": "31518a14084135acd2ab3d2a727ac58232d20dd4869ebd017d6fe151c6e5544d",
+      "test_parent_halo.py": "d298dc5e562a6166b6a1fe2417f9e3f5185c16ec482316e9d37d85c77ba7ff40"
+    },
+    "memory": "1Gi",
+    "name": "c1a30-parenttests01-contamination.1",
+    "output_sha256": "7986339cd7ed94cdca068f6c4c5e6ae40d7fa296fc17479eb6f019d84c6d24ab",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "1073741824"
+    ],
+    "start": "Tue Dec 29 11:48:21 PM UTC 2026",
+    "threads": 1
+  },
+  {
+    "args": [
+      "python3",
+      "-B",
+      "test_parent_halo.py",
+      "Parent.test_incomplete_mapping",
+      "-v"
+    ],
+    "command_sha256": "2f00b35c1155f3d6c4d5971c8dd94eb27ac89165bd2d4a4269afa87e33d38b19",
+    "cpu": 1,
+    "end": "Tue Dec 29 11:48:19 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "parent_halo.py": "31518a14084135acd2ab3d2a727ac58232d20dd4869ebd017d6fe151c6e5544d",
+      "test_parent_halo.py": "d298dc5e562a6166b6a1fe2417f9e3f5185c16ec482316e9d37d85c77ba7ff40"
+    },
+    "memory": "1Gi",
+    "name": "c1a30-parenttests01-incomplete-mapping.1",
+    "output_sha256": "afce30b05ce232d47b6f0826800f101714f5b4f2cc1d6f651b9f7710b3236d46",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "1073741824"
+    ],
+    "start": "Tue Dec 29 11:48:19 PM UTC 2026",
+    "threads": 1
+  },
+  {
+    "args": [
+      "python3",
+      "-B",
+      "test_parent_halo.py",
+      "Parent.test_initial_inventory",
+      "-v"
+    ],
+    "command_sha256": "56a1a60a4108278af81bf0e410bc836c86e8dcf7b9aca95ead9709e178ce7df6",
+    "cpu": 1,
+    "end": "Tue Dec 29 11:48:11 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "parent_halo.py": "31518a14084135acd2ab3d2a727ac58232d20dd4869ebd017d6fe151c6e5544d",
+      "test_parent_halo.py": "d298dc5e562a6166b6a1fe2417f9e3f5185c16ec482316e9d37d85c77ba7ff40"
+    },
+    "memory": "1Gi",
+    "name": "c1a30-parenttests01-initial-inventory.1",
+    "output_sha256": "53b5eb3e1d606b7d1353b9baa09154b2a391cdc8ab13929ccd5e686be6b16b5b",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "1073741824"
+    ],
+    "start": "Tue Dec 29 11:48:10 PM UTC 2026",
+    "threads": 1
+  },
+  {
+    "args": [
+      "python3",
+      "-B",
+      "test_parent_halo.py",
+      "Parent.test_invalid_catalogue",
+      "-v"
+    ],
+    "command_sha256": "8750f93b281b4d8235d02db9425f615fdb54d47a0b12b9f5050633a187703cf5",
+    "cpu": 1,
+    "end": "Tue Dec 29 11:48:09 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "parent_halo.py": "31518a14084135acd2ab3d2a727ac58232d20dd4869ebd017d6fe151c6e5544d",
+      "test_parent_halo.py": "d298dc5e562a6166b6a1fe2417f9e3f5185c16ec482316e9d37d85c77ba7ff40"
+    },
+    "memory": "1Gi",
+    "name": "c1a30-parenttests01-invalid-catalogue.1",
+    "output_sha256": "48fbddc3f41bd7364455ec81ae92fa6e40a83952ff65a62ed2d6b3bed7791822",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "1073741824"
+    ],
+    "start": "Tue Dec 29 11:48:09 PM UTC 2026",
+    "threads": 1
+  },
+  {
+    "args": [
+      "python3",
+      "-B",
+      "test_parent_halo.py",
+      "Parent.test_split_ids",
+      "-v"
+    ],
+    "command_sha256": "42458a4e9cdaaa6bbaae3d37e0d6db5295e2fd59ec8b2e9d63b894a7bb14e5e0",
+    "cpu": 1,
+    "end": "Tue Dec 29 11:48:15 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "parent_halo.py": "31518a14084135acd2ab3d2a727ac58232d20dd4869ebd017d6fe151c6e5544d",
+      "test_parent_halo.py": "d298dc5e562a6166b6a1fe2417f9e3f5185c16ec482316e9d37d85c77ba7ff40"
+    },
+    "memory": "1Gi",
+    "name": "c1a30-parenttests01-split-ids.1",
+    "output_sha256": "98b456095ffc3fd332673eea287eb1cda3dcec9605b056d230b315052f971103",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "1073741824"
+    ],
+    "start": "Tue Dec 29 11:48:15 PM UTC 2026",
+    "threads": 1
+  },
+  {
+    "args": [
+      "python3",
+      "-B",
+      "test_parent_halo.py",
+      "Parent.test_ties",
+      "-v"
+    ],
+    "command_sha256": "9746594d733d0bc255fcf955b89fda7d1e96989e4013f0c03974459cdffcc72b",
+    "cpu": 1,
+    "end": "Tue Dec 29 11:48:17 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "parent_halo.py": "31518a14084135acd2ab3d2a727ac58232d20dd4869ebd017d6fe151c6e5544d",
+      "test_parent_halo.py": "d298dc5e562a6166b6a1fe2417f9e3f5185c16ec482316e9d37d85c77ba7ff40"
+    },
+    "memory": "1Gi",
+    "name": "c1a30-parenttests01-ties.1",
+    "output_sha256": "d6260a6b765cf783457a5d2f914ca33b5b432d36fabe3a89810153b49c9596ca",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "1073741824"
+    ],
+    "start": "Tue Dec 29 11:48:17 PM UTC 2026",
+    "threads": 1
+  },
+  {
+    "args": [
+      "python3",
+      "-B",
+      "test_parent_halo.py",
+      "Parent.test_underflow",
+      "-v"
+    ],
+    "command_sha256": "a5d270a38c720d08d64d78dc99b506e0858bd5339c2132e90ad0ceb5f5a58b26",
+    "cpu": 1,
+    "end": "Tue Dec 29 11:48:06 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "parent_halo.py": "31518a14084135acd2ab3d2a727ac58232d20dd4869ebd017d6fe151c6e5544d",
+      "test_parent_halo.py": "d298dc5e562a6166b6a1fe2417f9e3f5185c16ec482316e9d37d85c77ba7ff40"
+    },
+    "memory": "1Gi",
+    "name": "c1a30-parenttests01-underflow.1",
+    "output_sha256": "4192f63cc52109c9c6e1023598568d42ce2711cfaeb37de8489fa752c5bcdabd",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "1073741824"
+    ],
+    "start": "Tue Dec 29 11:48:06 PM UTC 2026",
+    "threads": 1
+  },
+  {
+    "args": [
+      "python3",
+      "-B",
+      "test_parent_halo.py",
+      "Parent.test_weighted_radius",
+      "-v"
+    ],
+    "command_sha256": "0b9063cb211e3089c812cf6f338aa247b9b0c881265e21e07453006ee810b6aa",
+    "cpu": 1,
+    "end": "Tue Dec 29 11:48:04 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "parent_halo.py": "31518a14084135acd2ab3d2a727ac58232d20dd4869ebd017d6fe151c6e5544d",
+      "test_parent_halo.py": "d298dc5e562a6166b6a1fe2417f9e3f5185c16ec482316e9d37d85c77ba7ff40"
+    },
+    "memory": "1Gi",
+    "name": "c1a30-parenttests01-weighted-radius.1",
+    "output_sha256": "a1827e72bbd74e8a164c01407d6d9af0144d8b622262d1b4c5fe3ce91e4efcf7",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "1073741824"
+    ],
+    "start": "Tue Dec 29 11:48:04 PM UTC 2026",
+    "threads": 1
+  }
+]

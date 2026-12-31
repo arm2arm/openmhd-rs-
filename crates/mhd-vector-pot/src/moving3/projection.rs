@@ -162,6 +162,27 @@ impl ScreenedCurl {
         Self::assemble(op, method, None)
     }
 
+    // Test-only uniform cubic tube. Keep the sparse product, preconditioner
+    // and Fourier candidate on precisely the same diagonal.
+    #[cfg(test)]
+    pub(super) fn tube_screen(op: &SharedFaceCurl3, weight: f64) -> Result<(Self, Vec3)> {
+        if !weight.is_finite() || weight <= 0. {
+            return Err("invalid tube screen weight".into());
+        }
+        let mut screen = Self::new(op, InductionCorrection3::RectangularResidual)?;
+        let scales = screen.screen_scales.as_mut().ok_or("missing tube scales")?;
+        if scales.iter().any(|&s| s != scales[0]) {
+            return Err("nonuniform tube grid".into());
+        }
+        scales.fill(weight);
+        let diagonal = screen.diagonal[0].map(|d| d * weight);
+        screen.periodic = Some(
+            PeriodicScreen::build(op.mesh(), &screen.rows[0], &screen.volumes, diagonal, true)
+                .ok_or("expected rectangular Fourier candidate")?,
+        );
+        Ok((screen, diagonal))
+    }
+
     pub(super) fn assemble(
         op: &SharedFaceCurl3,
         method: InductionCorrection3,

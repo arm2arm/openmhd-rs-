@@ -1,0 +1,893 @@
+{
+  "cases": {
+    "bigbase4": {
+      "profile": {
+        "all": {
+          "max_ns": 27974111235,
+          "peer_calls": 6284,
+          "sent_bytes": 527487888
+        },
+        "mass refresh": {
+          "max_ns": 9376125849,
+          "peer_calls": 1176,
+          "sent_bytes": 189896152
+        },
+        "peak_bytes": 131932160,
+        "source cells": {
+          "max_ns": 8650291948,
+          "peer_calls": 0,
+          "sent_bytes": 0
+        },
+        "source step": {
+          "max_ns": 18090005330,
+          "peer_calls": 2016,
+          "sent_bytes": 207466808
+        },
+        "wind pairs": {
+          "max_ns": 19181833,
+          "peer_calls": 696,
+          "sent_bytes": 4587520
+        }
+      },
+      "state": {
+        "affinity_cpus": 16,
+        "baryon_error": 5.170416411308158e-13,
+        "bins": [
+          {
+            "dark": [
+              32768
+            ],
+            "drifts": 1,
+            "kicks": [
+              0
+            ],
+            "sink": null,
+            "stars": [
+              0
+            ],
+            "step": 1
+          },
+          {
+            "dark": [
+              32488,
+              248,
+              24,
+              8
+            ],
+            "drifts": 8,
+            "kicks": [
+              0,
+              1094476,
+              286600,
+              95424
+            ],
+            "sink": 0,
+            "stars": [
+              32518,
+              224,
+              26,
+              0
+            ],
+            "step": 2
+          }
+        ],
+        "costs": {
+          "rounds": 25,
+          "sent_bytes": 4587520,
+          "source step": {
+            "max_ns": 18090005330,
+            "sent_bytes": 207466808
+          },
+          "wind pairs": {
+            "max_ns": 19181833,
+            "sent_bytes": 4587520
+          }
+        },
+        "cpu_max": "max 100000",
+        "dark": 901100.4118274408,
+        "epoch": 0.010101,
+        "gas": 167156.98260761512,
+        "gas_cells": 32768,
+        "hashes": {
+          "credits": "b02596a2185035f3bb8c4587a2d4cdc488453eec318983846eb70b21e369db4a",
+          "dark": "303da2913d5403c04b7fa26b63432f72e410b0013de2d4414c98596560eed359",
+          "gas": "f2c35c29e15d2ea4179442fc4df838868beec4cbd28a1f9499e121f80af077d7",
+          "stars": "e3daeaecd2788c7ded9170c59652d929d1833c191bc0ef66fa79402d979433d9"
+        },
+        "max_relative_momentum_error": 1.945975455116893e-16,
+        "max_relative_source_difference": 0.0,
+        "max_relative_wind_error": 1.5576039421054122e-13,
+        "memory_max": "12884901888",
+        "metal_error": 2.8978886368234565e-13,
+        "momentum": [
+          74779.54148960595,
+          -32048.374924116833,
+          21365.583282744556
+        ],
+        "pages": 512,
+        "positive_credits": 32768,
+        "ranks": 4,
+        "repeated": 0,
+        "sfr_msun_yr": 1215315.4709718984,
+        "stars": 65536,
+        "steps": 2,
+        "wind": {
+          "credited_j": 3.7326045208584113e+52,
+          "events": 32766,
+          "last_work": 0.009970648917232585,
+          "launched_kg": 9.804027240459103e+45,
+          "pending_j": 3.732031292475367e+52,
+          "spent_j": 5.732283830445288e+48,
+          "total_work": 0.019940553723880594
+        }
+      }
+    },
+    "bigbase8": {
+      "profile": {
+        "all": {
+          "max_ns": 30819233388,
+          "peer_calls": 15704,
+          "sent_bytes": 738730104
+        },
+        "mass refresh": {
+          "max_ns": 8750259859,
+          "peer_calls": 2480,
+          "sent_bytes": 250840128
+        },
+        "peak_bytes": 89722880,
+        "source cells": {
+          "max_ns": 4828767147,
+          "peer_calls": 0,
+          "sent_bytes": 0
+        },
+        "source step": {
+          "max_ns": 13957159552,
+          "peer_calls": 6528,
+          "sent_bytes": 295231520
+        },
+        "wind pairs": {
+          "max_ns": 113157215,
+          "peer_calls": 3744,
+          "sent_bytes": 22020096
+        }
+      },
+      "state": {
+        "affinity_cpus": 16,
+        "baryon_error": 5.170416411308158e-13,
+        "bins": [
+          {
+            "dark": [
+              32768
+            ],
+            "drifts": 1,
+            "kicks": [
+              0
+            ],
+            "sink": null,
+            "stars": [
+              0
+            ],
+            "step": 1
+          },
+          {
+            "dark": [
+              32488,
+              248,
+              24,
+              8
+            ],
+            "drifts": 8,
+            "kicks": [
+              0,
+              1094476,
+              286600,
+              95424
+            ],
+            "sink": 0,
+            "stars": [
+              32518,
+              224,
+              26,
+              0
+            ],
+            "step": 2
+          }
+        ],
+        "costs": {
+          "rounds": 74,
+          "sent_bytes": 22020096,
+          "source step": {
+            "max_ns": 13957159552,
+            "sent_bytes": 295231520
+          },
+          "wind pairs": {
+            "max_ns": 113157215,
+            "sent_bytes": 22020096
+          }
+        },
+        "cpu_max": "max 100000",
+        "dark": 901100.4118274408,
+        "epoch": 0.010101,
+        "gas": 167156.98260761512,
+        "gas_cells": 32768,
+        "hashes": {
+          "credits": "b02596a2185035f3bb8c4587a2d4cdc488453eec318983846eb70b21e369db4a",
+          "dark": "303da2913d5403c04b7fa26b63432f72e410b0013de2d4414c98596560eed359",
+          "gas": "f2c35c29e15d2ea4179442fc4df838868beec4cbd28a1f9499e121f80af077d7",
+          "stars": "e3daeaecd2788c7ded9170c59652d929d1833c191bc0ef66fa79402d979433d9"
+        },
+        "max_relative_momentum_error": 1.945975455116893e-16,
+        "max_relative_source_difference": 0.0,
+        "max_relative_wind_error": 5.22238513840197e-14,
+        "memory_max": "12884901888",
+        "metal_error": 2.8978886368234565e-13,
+        "momentum": [
+          74779.54148960595,
+          -32048.374924116833,
+          21365.583282744556
+        ],
+        "pages": 512,
+        "positive_credits": 32768,
+        "ranks": 8,
+        "repeated": 0,
+        "sfr_msun_yr": 1215315.4709718851,
+        "stars": 65536,
+        "steps": 2,
+        "wind": {
+          "credited_j": 3.7326045208584113e+52,
+          "events": 32766,
+          "last_work": 0.009970648917232585,
+          "launched_kg": 9.804027240459103e+45,
+          "pending_j": 3.732031292475367e+52,
+          "spent_j": 5.732283830445288e+48,
+          "total_work": 0.019940553723880594
+        }
+      }
+    },
+    "bigonce4": {
+      "profile": {
+        "all": {
+          "max_ns": 27600545488,
+          "peer_calls": 5876,
+          "sent_bytes": 500502064
+        },
+        "mass refresh": {
+          "max_ns": 7158975280,
+          "peer_calls": 1008,
+          "sent_bytes": 174293960
+        },
+        "peak_bytes": 128856064,
+        "source cells": {
+          "max_ns": 8703271596,
+          "peer_calls": 0,
+          "sent_bytes": 0
+        },
+        "source step": {
+          "max_ns": 15929078036,
+          "peer_calls": 1848,
+          "sent_bytes": 191864616
+        },
+        "wind pairs": {
+          "max_ns": 19862559,
+          "peer_calls": 696,
+          "sent_bytes": 4587520
+        }
+      },
+      "state": {
+        "affinity_cpus": 16,
+        "baryon_error": 5.170416411308158e-13,
+        "bins": [
+          {
+            "dark": [
+              32768
+            ],
+            "drifts": 1,
+            "kicks": [
+              0
+            ],
+            "sink": null,
+            "stars": [
+              0
+            ],
+            "step": 1
+          },
+          {
+            "dark": [
+              32488,
+              248,
+              24,
+              8
+            ],
+            "drifts": 8,
+            "kicks": [
+              0,
+              1094476,
+              286600,
+              95424
+            ],
+            "sink": 0,
+            "stars": [
+              32518,
+              224,
+              26,
+              0
+            ],
+            "step": 2
+          }
+        ],
+        "costs": {
+          "rounds": 25,
+          "sent_bytes": 4587520,
+          "source step": {
+            "max_ns": 15929078036,
+            "sent_bytes": 191864616
+          },
+          "wind pairs": {
+            "max_ns": 19862559,
+            "sent_bytes": 4587520
+          }
+        },
+        "cpu_max": "max 100000",
+        "dark": 901100.4118274408,
+        "epoch": 0.010101,
+        "gas": 167156.98260761512,
+        "gas_cells": 32768,
+        "hashes": {
+          "credits": "b02596a2185035f3bb8c4587a2d4cdc488453eec318983846eb70b21e369db4a",
+          "dark": "303da2913d5403c04b7fa26b63432f72e410b0013de2d4414c98596560eed359",
+          "gas": "f2c35c29e15d2ea4179442fc4df838868beec4cbd28a1f9499e121f80af077d7",
+          "stars": "e3daeaecd2788c7ded9170c59652d929d1833c191bc0ef66fa79402d979433d9"
+        },
+        "max_relative_momentum_error": 1.945975455116893e-16,
+        "max_relative_source_difference": 0.0,
+        "max_relative_wind_error": 1.5576039421054122e-13,
+        "memory_max": "12884901888",
+        "metal_error": 2.8978886368234565e-13,
+        "momentum": [
+          74779.54148960595,
+          -32048.374924116833,
+          21365.583282744556
+        ],
+        "pages": 512,
+        "positive_credits": 32768,
+        "ranks": 4,
+        "repeated": 0,
+        "sfr_msun_yr": 1215315.4709718984,
+        "stars": 65536,
+        "steps": 2,
+        "wind": {
+          "credited_j": 3.7326045208584113e+52,
+          "events": 32766,
+          "last_work": 0.009970648917232585,
+          "launched_kg": 9.804027240459103e+45,
+          "pending_j": 3.732031292475367e+52,
+          "spent_j": 5.732283830445288e+48,
+          "total_work": 0.019940553723880594
+        }
+      }
+    },
+    "bigonce8": {
+      "profile": {
+        "all": {
+          "max_ns": 14077076551,
+          "peer_calls": 14888,
+          "sent_bytes": 684950056
+        },
+        "mass refresh": {
+          "max_ns": 3196167438,
+          "peer_calls": 2144,
+          "sent_bytes": 219471416
+        },
+        "peak_bytes": 89755648,
+        "source cells": {
+          "max_ns": 4554847121,
+          "peer_calls": 0,
+          "sent_bytes": 0
+        },
+        "source step": {
+          "max_ns": 7792805184,
+          "peer_calls": 6192,
+          "sent_bytes": 263862808
+        },
+        "wind pairs": {
+          "max_ns": 19962662,
+          "peer_calls": 3744,
+          "sent_bytes": 22020096
+        }
+      },
+      "state": {
+        "affinity_cpus": 16,
+        "baryon_error": 5.170416411308158e-13,
+        "bins": [
+          {
+            "dark": [
+              32768
+            ],
+            "drifts": 1,
+            "kicks": [
+              0
+            ],
+            "sink": null,
+            "stars": [
+              0
+            ],
+            "step": 1
+          },
+          {
+            "dark": [
+              32488,
+              248,
+              24,
+              8
+            ],
+            "drifts": 8,
+            "kicks": [
+              0,
+              1094476,
+              286600,
+              95424
+            ],
+            "sink": 0,
+            "stars": [
+              32518,
+              224,
+              26,
+              0
+            ],
+            "step": 2
+          }
+        ],
+        "costs": {
+          "rounds": 74,
+          "sent_bytes": 22020096,
+          "source step": {
+            "max_ns": 7792805184,
+            "sent_bytes": 263862808
+          },
+          "wind pairs": {
+            "max_ns": 19962662,
+            "sent_bytes": 22020096
+          }
+        },
+        "cpu_max": "max 100000",
+        "dark": 901100.4118274408,
+        "epoch": 0.010101,
+        "gas": 167156.98260761512,
+        "gas_cells": 32768,
+        "hashes": {
+          "credits": "b02596a2185035f3bb8c4587a2d4cdc488453eec318983846eb70b21e369db4a",
+          "dark": "303da2913d5403c04b7fa26b63432f72e410b0013de2d4414c98596560eed359",
+          "gas": "f2c35c29e15d2ea4179442fc4df838868beec4cbd28a1f9499e121f80af077d7",
+          "stars": "e3daeaecd2788c7ded9170c59652d929d1833c191bc0ef66fa79402d979433d9"
+        },
+        "max_relative_momentum_error": 1.945975455116893e-16,
+        "max_relative_source_difference": 0.0,
+        "max_relative_wind_error": 5.22238513840197e-14,
+        "memory_max": "12884901888",
+        "metal_error": 2.8978886368234565e-13,
+        "momentum": [
+          74779.54148960595,
+          -32048.374924116833,
+          21365.583282744556
+        ],
+        "pages": 512,
+        "positive_credits": 32768,
+        "ranks": 8,
+        "repeated": 0,
+        "sfr_msun_yr": 1215315.4709718851,
+        "stars": 65536,
+        "steps": 2,
+        "wind": {
+          "credited_j": 3.7326045208584113e+52,
+          "events": 32766,
+          "last_work": 0.009970648917232585,
+          "launched_kg": 9.804027240459103e+45,
+          "pending_j": 3.732031292475367e+52,
+          "spent_j": 5.732283830445288e+48,
+          "total_work": 0.019940553723880594
+        }
+      }
+    },
+    "resume8": {
+      "profile": {
+        "all": {
+          "max_ns": 20572098155,
+          "peer_calls": 10616,
+          "sent_bytes": 456181000
+        },
+        "mass refresh": {
+          "max_ns": 3039689971,
+          "peer_calls": 1080,
+          "sent_bytes": 121599104
+        },
+        "peak_bytes": 89833472,
+        "source cells": {
+          "max_ns": 113393966,
+          "peer_calls": 0,
+          "sent_bytes": 0
+        },
+        "source step": {
+          "max_ns": 3190560148,
+          "peer_calls": 4544,
+          "sent_bytes": 151659120
+        },
+        "wind pairs": {
+          "max_ns": 16872845,
+          "peer_calls": 3312,
+          "sent_bytes": 18874368
+        }
+      },
+      "state": {
+        "affinity_cpus": 16,
+        "baryon_error": 5.170416411308158e-13,
+        "bins": [
+          {
+            "dark": [
+              32768
+            ],
+            "drifts": 1,
+            "kicks": [
+              0
+            ],
+            "sink": null,
+            "stars": [
+              0
+            ],
+            "step": 1
+          },
+          {
+            "dark": [
+              32488,
+              248,
+              24,
+              8
+            ],
+            "drifts": 8,
+            "kicks": [
+              0,
+              1094476,
+              286600,
+              95424
+            ],
+            "sink": 0,
+            "stars": [
+              32518,
+              224,
+              26,
+              0
+            ],
+            "step": 2
+          }
+        ],
+        "costs": {
+          "rounds": 67,
+          "sent_bytes": 18874368,
+          "source step": {
+            "max_ns": 3190560148,
+            "sent_bytes": 151659120
+          },
+          "wind pairs": {
+            "max_ns": 16872845,
+            "sent_bytes": 18874368
+          }
+        },
+        "cpu_max": "max 100000",
+        "dark": 901100.4118274408,
+        "epoch": 0.010101,
+        "gas": 167156.98260761512,
+        "gas_cells": 32768,
+        "hashes": {
+          "credits": "b02596a2185035f3bb8c4587a2d4cdc488453eec318983846eb70b21e369db4a",
+          "dark": "303da2913d5403c04b7fa26b63432f72e410b0013de2d4414c98596560eed359",
+          "gas": "f2c35c29e15d2ea4179442fc4df838868beec4cbd28a1f9499e121f80af077d7",
+          "stars": "e3daeaecd2788c7ded9170c59652d929d1833c191bc0ef66fa79402d979433d9"
+        },
+        "max_relative_momentum_error": 1.945975455116893e-16,
+        "max_relative_source_difference": 2.1310505208710485e-13,
+        "max_relative_wind_error": 1.5576039421054122e-13,
+        "memory_max": "12884901888",
+        "metal_error": 2.8978886368234565e-13,
+        "momentum": [
+          74779.54148960595,
+          -32048.374924116833,
+          21365.583282744556
+        ],
+        "pages": 512,
+        "positive_credits": 32768,
+        "ranks": 8,
+        "repeated": 0,
+        "sfr_msun_yr": 1215315.4709718851,
+        "stars": 65536,
+        "steps": 2,
+        "wind": {
+          "credited_j": 3.7326045208584113e+52,
+          "events": 32766,
+          "last_work": 0.009970648917232585,
+          "launched_kg": 9.804027240459103e+45,
+          "pending_j": 3.732031292475367e+52,
+          "spent_j": 5.732283830445288e+48,
+          "total_work": 0.019940553723880594
+        }
+      }
+    },
+    "smallbase8": {
+      "profile": {
+        "all": {
+          "max_ns": 3863327202,
+          "peer_calls": 15272,
+          "sent_bytes": 108817912
+        },
+        "mass refresh": {
+          "max_ns": 606056126,
+          "peer_calls": 2416,
+          "sent_bytes": 37493960
+        },
+        "peak_bytes": 35291136,
+        "source cells": {
+          "max_ns": 1080481819,
+          "peer_calls": 0,
+          "sent_bytes": 0
+        },
+        "source step": {
+          "max_ns": 1696782603,
+          "peer_calls": 7424,
+          "sent_bytes": 43718824
+        },
+        "wind pairs": {
+          "max_ns": 6036885,
+          "peer_calls": 4704,
+          "sent_bytes": 3407872
+        }
+      },
+      "state": {
+        "affinity_cpus": 16,
+        "baryon_error": 2.4546421346626578e-14,
+        "bins": [
+          {
+            "dark": [
+              4096
+            ],
+            "drifts": 1,
+            "kicks": [
+              0
+            ],
+            "sink": null,
+            "stars": [
+              0
+            ],
+            "step": 1
+          },
+          {
+            "dark": [
+              4088,
+              8
+            ],
+            "drifts": 2,
+            "kicks": [
+              0,
+              41580
+            ],
+            "sink": 0,
+            "stars": [
+              4090,
+              6
+            ],
+            "step": 2
+          }
+        ],
+        "costs": {
+          "rounds": 94,
+          "sent_bytes": 3407872,
+          "source step": {
+            "max_ns": 1696782603,
+            "sent_bytes": 43718824
+          },
+          "wind pairs": {
+            "max_ns": 6036885,
+            "sent_bytes": 3407872
+          }
+        },
+        "cpu_max": "max 100000",
+        "dark": 901100.4118274408,
+        "epoch": 0.010101,
+        "gas": 167156.98260761512,
+        "gas_cells": 4096,
+        "hashes": {
+          "credits": "9840d0ed953d7ab3a77fff70fe9b95f62465ece09b9d6082226b3e2873efb2ce",
+          "dark": "ba0ba061702538360b003932bca44a829295488ed3e55f03c538ddfcffc51eff",
+          "gas": "62a1ae44c92230f59f093c3f81cb4de0cae7efee5bed2aa013db6f6257fbad96",
+          "stars": "a7a91a70a55e95a15316070dfa4b94d1d2f89dc651d139ca70d128d56eadb778"
+        },
+        "max_relative_momentum_error": 1.945975455116893e-16,
+        "max_relative_source_difference": 0.0,
+        "max_relative_wind_error": 1.1965387816682241e-14,
+        "memory_max": "12884901888",
+        "metal_error": 9.241602467250397e-14,
+        "momentum": [
+          74779.54148960595,
+          -32048.374924116837,
+          21365.583282744552
+        ],
+        "pages": 64,
+        "positive_credits": 4096,
+        "ranks": 8,
+        "repeated": 0,
+        "sfr_msun_yr": 1215315.4709716493,
+        "stars": 8192,
+        "steps": 2,
+        "wind": {
+          "credited_j": 3.7326045208584055e+52,
+          "events": 4092,
+          "last_work": 0.009952389887377143,
+          "launched_kg": 9.795050844610653e+45,
+          "pending_j": 3.732031817313242e+52,
+          "spent_j": 5.727035451639749e+48,
+          "total_work": 0.01992229469402515
+        }
+      }
+    },
+    "smallonce8": {
+      "profile": {
+        "all": {
+          "max_ns": 3793904625,
+          "peer_calls": 14536,
+          "sent_bytes": 97313048
+        },
+        "mass refresh": {
+          "max_ns": 350062085,
+          "peer_calls": 2112,
+          "sent_bytes": 30809888
+        },
+        "peak_bytes": 36691968,
+        "source cells": {
+          "max_ns": 1081609541,
+          "peer_calls": 0,
+          "sent_bytes": 0
+        },
+        "source step": {
+          "max_ns": 1443406505,
+          "peer_calls": 7120,
+          "sent_bytes": 37034752
+        },
+        "wind pairs": {
+          "max_ns": 6295640,
+          "peer_calls": 4704,
+          "sent_bytes": 3407872
+        }
+      },
+      "state": {
+        "affinity_cpus": 16,
+        "baryon_error": 2.4546421346626578e-14,
+        "bins": [
+          {
+            "dark": [
+              4096
+            ],
+            "drifts": 1,
+            "kicks": [
+              0
+            ],
+            "sink": null,
+            "stars": [
+              0
+            ],
+            "step": 1
+          },
+          {
+            "dark": [
+              4088,
+              8
+            ],
+            "drifts": 2,
+            "kicks": [
+              0,
+              41580
+            ],
+            "sink": 0,
+            "stars": [
+              4090,
+              6
+            ],
+            "step": 2
+          }
+        ],
+        "costs": {
+          "rounds": 94,
+          "sent_bytes": 3407872,
+          "source step": {
+            "max_ns": 1443406505,
+            "sent_bytes": 37034752
+          },
+          "wind pairs": {
+            "max_ns": 6295640,
+            "sent_bytes": 3407872
+          }
+        },
+        "cpu_max": "max 100000",
+        "dark": 901100.4118274408,
+        "epoch": 0.010101,
+        "gas": 167156.98260761512,
+        "gas_cells": 4096,
+        "hashes": {
+          "credits": "9840d0ed953d7ab3a77fff70fe9b95f62465ece09b9d6082226b3e2873efb2ce",
+          "dark": "ba0ba061702538360b003932bca44a829295488ed3e55f03c538ddfcffc51eff",
+          "gas": "62a1ae44c92230f59f093c3f81cb4de0cae7efee5bed2aa013db6f6257fbad96",
+          "stars": "a7a91a70a55e95a15316070dfa4b94d1d2f89dc651d139ca70d128d56eadb778"
+        },
+        "max_relative_momentum_error": 1.945975455116893e-16,
+        "max_relative_source_difference": 0.0,
+        "max_relative_wind_error": 1.1965387816682241e-14,
+        "memory_max": "12884901888",
+        "metal_error": 9.241602467250397e-14,
+        "momentum": [
+          74779.54148960595,
+          -32048.374924116837,
+          21365.583282744552
+        ],
+        "pages": 64,
+        "positive_credits": 4096,
+        "ranks": 8,
+        "repeated": 0,
+        "sfr_msun_yr": 1215315.4709716493,
+        "stars": 8192,
+        "steps": 2,
+        "wind": {
+          "credited_j": 3.7326045208584055e+52,
+          "events": 4092,
+          "last_work": 0.009952389887377143,
+          "launched_kg": 9.795050844610653e+45,
+          "pending_j": 3.732031817313242e+52,
+          "spent_j": 5.727035451639749e+48,
+          "total_work": 0.01992229469402515
+        }
+      }
+    }
+  },
+  "lower_refresh_traffic": true,
+  "pairs": {
+    "big4": {
+      "all": {
+        "sent_reduction": 0.051159134861500366,
+        "time_ratio": 1.0135347233322767
+      },
+      "mass refresh": {
+        "sent_reduction": 0.0821617069944629,
+        "time_ratio": 1.309702224450201
+      },
+      "source step": {
+        "sent_reduction": 0.07520331637820354,
+        "time_ratio": 1.1356592822959537
+      }
+    },
+    "big8": {
+      "all": {
+        "sent_reduction": 0.0728006720029376,
+        "time_ratio": 2.189320579194455
+      },
+      "mass refresh": {
+        "sent_reduction": 0.12505460051431638,
+        "time_ratio": 2.7377351245638963
+      },
+      "source step": {
+        "sent_reduction": 0.10625122954351218,
+        "time_ratio": 1.7910314992419551
+      }
+    },
+    "small8": {
+      "all": {
+        "sent_reduction": 0.10572582940205655,
+        "time_ratio": 1.0182984507682504
+      },
+      "mass refresh": {
+        "sent_reduction": 0.17827063345669547,
+        "time_ratio": 1.731281826765101
+      },
+      "source step": {
+        "sent_reduction": 0.1528877354981003,
+        "time_ratio": 1.1755403603366745
+      }
+    }
+  },
+  "passed": true,
+  "tests": 6
+}

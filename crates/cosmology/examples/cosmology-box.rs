@@ -1,3 +1,5 @@
+mod block_checkpoint;
+mod block_trace;
 mod box_io;
 use box_io::{SNAPSHOT_COLUMNS, read_epochs};
 use cosmology::{ComovingParticle, ComovingSystem, FlatLambdaCdm, Multipole, ParticleMesh};
@@ -148,6 +150,24 @@ fn run(args: &[String]) -> Result<()> {
         ),
         _ => (Timestep::Logarithmic, args),
     };
+    let (delay, args) = match args {
+        [flag, rest @ ..] if flag == "--delay-crossings" => {
+            if !matches!(timestep, Timestep::Block { .. })
+                || !matches!(
+                    profile,
+                    ForceProfile::GaussianCic(_)
+                        | ForceProfile::GaussianTsc(_)
+                        | ForceProfile::TreeTsc(..)
+                )
+            {
+                return Err("crossing delay requires Gaussian-split block steps".into());
+            }
+            (true, rest)
+        }
+        _ => (false, args),
+    };
+    let (checkpoint, args) = block_checkpoint::options(delay, args)?;
+    let (trace_ids, args) = block_trace::options(matches!(timestep, Timestep::Block { .. }), args)?;
     if let Timestep::Acceleration(eta) | Timestep::Block { eta, .. } = timestep {
         if !(eta.is_finite() && eta > 0.0) {
             return Err("timestep accuracy must be positive and finite".into());
@@ -171,7 +191,7 @@ fn run(args: &[String]) -> Result<()> {
     else {
         return Err(concat!(
             "usage: cosmology-box [--threads N] [--planar-pm | --gaussian-split SOFTENING | --gaussian-split-tsc SOFTENING | --treepm-quadrupole SOFTENING THETA [--tree-lanes N]] ",
-            "[--acceleration-step ETA | --block-step ETA MAXIMUM_BIN] ",
+            "[--acceleration-step ETA | --block-step ETA MAXIMUM_BIN [--delay-crossings [--save-clock] [--resume-clock FILE]] [--trace-ids ID,ID,...]] ",
             "INPUT BOX_LENGTH MESH_SIDE OMEGA_M H0 G ",
             "INITIAL_A MAX_LOG_STEP OUTPUT_EPOCHS OUTPUT_DIRECTORY"
         )
@@ -193,6 +213,12 @@ fn run(args: &[String]) -> Result<()> {
         a,
         read_particles(input, a)?,
     )?;
+    if let Some(path) = checkpoint.resume {
+        let Timestep::Block { eta, maximum_bin } = timestep else {
+            return Err("clock restart requires block steps".into());
+        };
+        system.restore_crossing_clock(&fs::read(path)?, eta, maximum_bin, max_step)?;
+    }
     let dir = Path::new(output);
     fs::create_dir(dir)?;
     let mut header = fs::File::create_new(dir.join("configuration.txt"))?;
@@ -256,6 +282,29 @@ fn run(args: &[String]) -> Result<()> {
             Some(log)
         }
     };
+    let mut crossings = if delay {
+        let rule = if matches!(profile, ForceProfile::TreeTsc(..)) {
+            "tree-bidirectional-v1"
+        } else {
+            "direct-bidirectional-v1"
+        };
+        writeln!(header, "crossing_delay={rule}")?;
+        let mut file = BufWriter::new(fs::File::create_new(dir.join("crossings.csv"))?);
+        writeln!(file, "step,compared,inward,outward,preparation_ns,retained")?;
+        Some(file)
+    } else {
+        None
+    };
+    let mut tree_work = if delay && matches!(profile, ForceProfile::TreeTsc(..)) {
+        let mut file = BufWriter::new(fs::File::create_new(dir.join("tree_kicks.csv"))?);
+        writeln!(file, "step,exact_pair_kicks,accepted_group_kicks")?;
+        Some(file)
+    } else {
+        None
+    };
+    let mut trace = (!trace_ids.is_empty())
+        .then(|| block_trace::Files::create(dir))
+        .transpose()?;
     let mut index = BufWriter::new(fs::File::create_new(dir.join("snapshots.csv"))?);
     writeln!(index, "snapshot,scale_factor,redshift,step")?;
     write_snapshot(dir, 0, &system)?;
@@ -278,7 +327,38 @@ fn run(args: &[String]) -> Result<()> {
                     )?;
                 }
                 Timestep::Block { eta, maximum_bin } => {
-                    let report = system.block_step_to(ceiling, eta, maximum_bin)?;
+                    let (report, samples) = if let Some(log) = &mut crossings {
+                        let (work, rows, info) =
+                            system.block_step_to_crossing(ceiling, eta, maximum_bin, &trace_ids)?;
+                        if let Some(out) = &mut tree_work {
+                            writeln!(
+                                out,
+                                "{steps},{},{}",
+                                info.tree_exact_kicks, info.tree_group_kicks
+                            )?;
+                        }
+                        write!(
+                            log,
+                            "{steps},{},{},{},{},",
+                            info.compared,
+                            info.inward,
+                            info.outward,
+                            info.preparation.as_nanos()
+                        )?;
+                        for (i, (id, new, held)) in info.retained.into_iter().enumerate() {
+                            if i > 0 {
+                                write!(log, "|")?;
+                            }
+                            write!(log, "{}:{new}:{held}", id.entity().counter())?;
+                        }
+                        writeln!(log)?;
+                        (work, rows)
+                    } else {
+                        system.block_step_to_traced(ceiling, eta, maximum_bin, &trace_ids)?
+                    };
+                    if let Some(files) = &mut trace {
+                        files.record(steps, start, ceiling, &samples)?;
+                    }
                     let log = timestep_log.as_mut().unwrap();
                     for (bin, (particles, pairs)) in report
                         .particles_per_bin
@@ -296,6 +376,10 @@ fn run(args: &[String]) -> Result<()> {
             }
         }
         write_snapshot(dir, i + 1, &system)?;
+        if checkpoint.save {
+            let path = dir.join(format!("clock-{:04}.bin", i + 1));
+            mhd_io::write_atomic(&path, &system.crossing_clock_checkpoint(max_step)?)?;
+        }
         writeln!(
             index,
             "{},{end:.17e},{:.17e},{steps}",
@@ -304,6 +388,15 @@ fn run(args: &[String]) -> Result<()> {
         )?;
     }
     index.flush()?;
+    if let Some(mut log) = tree_work {
+        log.flush()?;
+    }
+    if let Some(mut log) = crossings {
+        log.flush()?;
+    }
+    if let Some(files) = trace {
+        files.finish()?;
+    }
     if let Some(mut log) = timestep_log {
         log.flush()?;
     }

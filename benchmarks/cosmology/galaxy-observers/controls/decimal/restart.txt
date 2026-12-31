@@ -1,0 +1,6 @@
+test_restart (__main__.Observers.test_restart) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.128s
+
+OK

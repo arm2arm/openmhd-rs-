@@ -1,0 +1,370 @@
+{
+  "case": "short-16",
+  "comparison": {
+    "axial": {
+      "absolute_gap": {
+        "both": 0.0020007057483737867,
+        "drift": 0.00044133770374724297,
+        "jump": 0.002000602255495355,
+        "mean": 0.0004345573359887964
+      },
+      "both_minus_field": 8.61990283838876e-11,
+      "estimate": 0.0009517231561824148,
+      "improved": [
+        "mean"
+      ],
+      "inside": [],
+      "interaction": -6.676874880014953e-06,
+      "jump_only": 0.0024419399592425983,
+      "mean_only": 6.780367758446593e-06,
+      "printed_interval": [
+        0.0008714910636768174,
+        0.0010131449490550593
+      ]
+    },
+    "energy": {
+      "absolute_gap": {
+        "both": 0.006117646914753916,
+        "drift": 0.03232996146273437,
+        "jump": 0.006117190670482553,
+        "mean": 0.032329681201053506
+      },
+      "both_minus_field": -3.395527303773349e-09,
+      "estimate": 0.9674529893547354,
+      "improved": [
+        "mean",
+        "jump",
+        "both"
+      ],
+      "inside": [],
+      "interaction": 7.365059522257411e-07,
+      "jump_only": -0.026212770792251816,
+      "mean_only": -2.8026168086281444e-07,
+      "printed_interval": [
+        0.9661076462305171,
+        0.9688328390552138
+      ]
+    },
+    "improved_both": [
+      "mean"
+    ]
+  },
+  "frames": {
+    "both": [
+      {
+        "axial": 0.0,
+        "divergence_rms": [
+          0.0001004924361029528,
+          0.00010049243610295292,
+          0.00019551482398310905
+        ],
+        "energy": 1.0,
+        "mean_over_scale": 3.473443587923713e-18,
+        "t": 0.0,
+        "translation": 0.0
+      },
+      {
+        "axial": 0.0029524289045562016,
+        "axial_changes": {
+          "correction": 0.005478807281090418,
+          "face": 0.0026355960278209014,
+          "raw": -0.002526378376534218,
+          "recovery": 0.0003168328767352986
+        },
+        "divergence_rms": [
+          8.19376486987852e-05,
+          8.193764869878533e-05,
+          0.00014949501449083844
+        ],
+        "energy": 0.9735706362694894,
+        "energy_changes": {
+          "correction": 0.05774852547940068,
+          "face": -0.02642640868596824,
+          "raw": -0.08417788920990943,
+          "recovery": -2.9550445405090997e-06
+        },
+        "mean_over_scale": 1.1144433304552582e-18,
+        "t": 0.0625,
+        "translation": 0.019588407282167035
+      }
+    ],
+    "drift": [
+      {
+        "axial": 0.0,
+        "divergence_rms": [
+          0.0001004924361029528,
+          0.00010049243610295292,
+          0.00019551482398310905
+        ],
+        "energy": 1.0,
+        "mean_over_scale": 3.473443587923713e-18,
+        "t": 0.0,
+        "translation": 0.0
+      },
+      {
+        "axial": 0.0005103854524351718,
+        "axial_changes": {
+          "correction": 0.0016989419334357814,
+          "face": 0.00048345207105780416,
+          "raw": -0.0011885564810006073,
+          "recovery": 2.693338137736992e-05
+        },
+        "divergence_rms": [
+          9.94450727399163e-05,
+          9.944507273991642e-05,
+          0.00017576101362169988
+        ],
+        "energy": 0.9997829508174698,
+        "energy_changes": {
+          "correction": 0.09257457880996822,
+          "face": -0.00021658232851917703,
+          "raw": -0.09279162799250318,
+          "recovery": -4.668540157792833e-07
+        },
+        "mean_over_scale": 1.1392011981628895e-18,
+        "t": 0.0625,
+        "translation": 0.0051706587986423925
+      }
+    ],
+    "jump": [
+      {
+        "axial": 0.0,
+        "divergence_rms": [
+          0.0001004924361029528,
+          0.00010049243610295292,
+          0.00019551482398310905
+        ],
+        "energy": 1.0,
+        "mean_over_scale": 3.473443587923713e-18,
+        "t": 0.0,
+        "translation": 0.0
+      },
+      {
+        "axial": 0.00295232541167777,
+        "axial_changes": {
+          "correction": 0.005527891183261572,
+          "face": 0.002630573962074775,
+          "raw": -0.0025755657715838156,
+          "recovery": 0.00032175144960298115
+        },
+        "divergence_rms": [
+          8.19361662811697e-05,
+          8.193616628116983e-05,
+          0.00015910185785170821
+        ],
+        "energy": 0.973570180025218,
+        "energy_changes": {
+          "correction": 0.05721292340077844,
+          "face": -0.02642686777167158,
+          "raw": -0.08364274337556421,
+          "recovery": -2.952203114192642e-06
+        },
+        "mean_over_scale": 1.4719615379219512e-18,
+        "t": 0.0625,
+        "translation": 0.01718161761891601
+      }
+    ],
+    "mean": [
+      {
+        "axial": 0.0,
+        "divergence_rms": [
+          0.0001004924361029528,
+          0.00010049243610295292,
+          0.00019551482398310905
+        ],
+        "energy": 1.0,
+        "mean_over_scale": 3.473443587923713e-18,
+        "t": 0.0,
+        "translation": 0.0
+      },
+      {
+        "axial": 0.0005171658201936184,
+        "axial_changes": {
+          "correction": 0.0016921373378272386,
+          "face": 0.0004965833387410586,
+          "raw": -0.0011749715176336195,
+          "recovery": 2.0582481452560606e-05
+        },
+        "divergence_rms": [
+          9.94442605420574e-05,
+          9.944426054205755e-05,
+          0.00017445310841666153
+        ],
+        "energy": 0.999782670555789,
+        "energy_changes": {
+          "correction": 0.09317232166882983,
+          "face": -0.00021685715264596617,
+          "raw": -0.09338965111303776,
+          "recovery": -4.722915619703727e-07
+        },
+        "mean_over_scale": 8.631274131794018e-19,
+        "t": 0.0625,
+        "translation": 0.013805824239684931
+      }
+    ]
+  },
+  "runs": {
+    "both": {
+      "checks": {
+        "budget": 0.0,
+        "count": 128,
+        "frame_hashes": [
+          "228bfd6d4d18a4955f9e02dff85508a7ec1802fc32fa94ac2ae482f764de8a0d",
+          "159a1d8c363d160bd8d4b9062a461ac81ffaaf5667d34ecc8156b175953c3334"
+        ],
+        "max_face_dt_fraction": 0.8201026111159038,
+        "max_face_pressure_error": 4.440892098500626e-16,
+        "max_face_reference_gap": 9.1374352007716e-06,
+        "max_face_residual": 1.8453188922652018e-14,
+        "max_face_target_change": 0.005105100529108027,
+        "max_face_target_error": 2.2351400383409363e-16,
+        "max_face_target_gap": 0.00010952759828876851,
+        "max_mean_over_scale": 6.058733539974522e-17,
+        "max_residual": 1.7125377347716373e-14,
+        "max_transfer": 1.563218385638892e-14,
+        "min_density": 0.9999997841856682,
+        "min_pressure": 0.9999996448459938,
+        "reference_sha256": "502d1b4b22f14f0a56ed1b2c74a2be253e7d463698cd6829d09ff182af91d79f"
+      },
+      "files": {
+        "flux.txt.xz": "008cfcca915457814edc5aa3ee6aacd4151eeff771c25aaad236396260aee685",
+        "pairs.bin.xz": "344b0d673308cbddd882e8928053b0c2795d9d2d9c2b9e8da77cfee02fa13a73",
+        "stages.txt.xz": "32cbe8c14a84bc1caab9a2c2e563931d04a34fe4dda4f9cfd10735d3f693f6db"
+      },
+      "first": {
+        "faces": "f666cfe028c2c2eca7b905560643563a2f668c19d5303283b6ed3f48007f5ca7",
+        "predictor": [
+          2.6848052144337285e-07,
+          3.9077583432484154e-08,
+          5.517496836534026e-20
+        ],
+        "raw": [
+          2.682151230593241e-07,
+          5.4626391078271855e-16,
+          4.5142007607117135e-20
+        ],
+        "target": [
+          2.6848054061546847e-07,
+          3.7123397632169956e-08,
+          6.358497715123355e-21
+        ]
+      },
+      "prefix": {
+        "flux": "e72d47bd72e5a1c27b2372a8919ceac554f4971b61279c2f2c2c2c57b045e06a",
+        "frames": [
+          "631a21e41ab1c4333ee721a18f27bd906a96f55cf0405940d352b3394986b966",
+          "e6db42b8f687cb384f75070b7c07445184f4b1e373a2f4444e0ba363cf736d17"
+        ],
+        "stage": "50d6af48cf3b77ee795b589d7f77ef3eb5510323cee824ff2cfcc213d0cee699"
+      }
+    },
+    "jump": {
+      "checks": {
+        "budget": 0.0,
+        "count": 128,
+        "frame_hashes": [
+          "228bfd6d4d18a4955f9e02dff85508a7ec1802fc32fa94ac2ae482f764de8a0d",
+          "159a1d8c363d160bd8d4b9062a461ac81ffaaf5667d34ecc8156b175953c3334"
+        ],
+        "max_face_dt_fraction": 0.8201026083110277,
+        "max_face_pressure_error": 4.440892098500626e-16,
+        "max_face_reference_gap": 9.1374352007716e-06,
+        "max_face_residual": 1.814595748101889e-14,
+        "max_face_target_change": 0.005136339508649981,
+        "max_face_target_error": 2.1852793414608445e-16,
+        "max_face_target_gap": 0.00010952684589955253,
+        "max_mean_over_scale": 6.058733539974522e-17,
+        "max_residual": 1.7125377347716373e-14,
+        "max_transfer": 1.563218385638892e-14,
+        "min_density": 0.9999997841856682,
+        "min_pressure": 0.9999996448459938,
+        "reference_sha256": "502d1b4b22f14f0a56ed1b2c74a2be253e7d463698cd6829d09ff182af91d79f"
+      },
+      "files": {
+        "flux.txt.xz": "ca07469c6c43658f8b05990da434409a31ae36f6288e51f09cbcf38a65515347",
+        "pairs.bin.xz": "6b30bd1d0fe2a8ea16c830b5eeae595b20a3305336e33e3106dcaf8c48d68b79",
+        "stages.txt.xz": "be06a8d12716186ef684750dc752b7547816b8cdde26f06d05f0ff3ff69afeb7"
+      },
+      "first": {
+        "faces": "0f881c64c78d258334c723557f7d5b75ffa6d487401e3f11e6cac47c642e4614",
+        "predictor": [
+          2.6848173127918853e-07,
+          3.90775834339897e-08,
+          2.153474374810926e-20
+        ],
+        "raw": [
+          2.6821512305924217e-07,
+          5.420503518099616e-16,
+          1.8111211674532716e-20
+        ],
+        "target": [
+          2.6848175047245944e-07,
+          3.712339764184769e-08,
+          9.269979452086249e-20
+        ]
+      },
+      "prefix": {
+        "flux": "6dbdbde0aabb3a01d627957793fb9b0cda27444c20443e24b2825af26fd9d3ab",
+        "frames": [
+          "631a21e41ab1c4333ee721a18f27bd906a96f55cf0405940d352b3394986b966",
+          "6f3adbd081a1482245d3f684753f1ce2bdcb1df0b3630bac9e99372764028af8"
+        ],
+        "stage": "edb162ccd98e6ad7be92c92a0e43d53f49a997e99edae3bcb98c7c032bfd0fa2"
+      }
+    },
+    "mean": {
+      "checks": {
+        "budget": 0.0,
+        "count": 128,
+        "frame_hashes": [
+          "228bfd6d4d18a4955f9e02dff85508a7ec1802fc32fa94ac2ae482f764de8a0d",
+          "159a1d8c363d160bd8d4b9062a461ac81ffaaf5667d34ecc8156b175953c3334"
+        ],
+        "max_face_dt_fraction": 0.8201026151850943,
+        "max_face_pressure_error": 4.440892098500626e-16,
+        "max_face_reference_gap": 9.1374352007716e-06,
+        "max_face_residual": 1.735395231088714e-14,
+        "max_face_target_change": 0.005165776843713548,
+        "max_face_target_error": 2.2351400383409363e-16,
+        "max_face_target_gap": 9.143116965234892e-06,
+        "max_mean_over_scale": 6.058733539974522e-17,
+        "max_residual": 1.7125377347716373e-14,
+        "max_transfer": 1.563218385638892e-14,
+        "min_density": 0.9999997841856682,
+        "min_pressure": 0.9999996448459938,
+        "reference_sha256": "502d1b4b22f14f0a56ed1b2c74a2be253e7d463698cd6829d09ff182af91d79f"
+      },
+      "files": {
+        "flux.txt.xz": "7fff102fcf249bd41be26e65da31f1f0a5b6f074f91e2029dc2438f3c9075cbf",
+        "pairs.bin.xz": "72953a4921dec3fded660a0d5d3a042ab035f91889d09660d3dc0170e06fc691",
+        "stages.txt.xz": "86e517b080081cdfa22415d78b6bdeef752af912f0332936f442a560b6686a27"
+      },
+      "first": {
+        "faces": "82ed272ee5ac9efcc0947c7825bef9e0155fb3eb0a33242058fe00364c417fd9",
+        "predictor": [
+          2.686091707472446e-07,
+          5.5764807531214215e-09,
+          2.653737177152005e-20
+        ],
+        "raw": [
+          2.6822295625765983e-07,
+          2.2971484883819143e-17,
+          2.799001783415408e-20
+        ],
+        "target": [
+          2.686091733427817e-07,
+          6.534243558886192e-09,
+          4.2955240306322015e-20
+        ]
+      },
+      "prefix": {
+        "flux": "797d6c942e78caec42dccfa8fd785050d42ab6034f38a7063163181aa08a9c86",
+        "frames": [
+          "631a21e41ab1c4333ee721a18f27bd906a96f55cf0405940d352b3394986b966",
+          "ee4175b939ca88c954ba6051deff52a3f24831ae5ec105dd93962abeaabd8f10"
+        ],
+        "stage": "4c195621ef23467ca91b9704fb7230f48f6c97fc9dc05ddaeb22336998669751"
+      }
+    }
+  }
+}

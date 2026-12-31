@@ -1,14 +1,45 @@
 # A central black hole in the expanding gas box
 
-The single-process [G3 box](COSMIC_STARS.md) can evolve one gas-funded
-central black hole with thermal feedback. It is off by default. This is a
-small-box implementation of the accretion model in [Khalatyan et al. 2008,
+The [G3 box](COSMIC_STARS.md) can evolve one gas-funded black hole
+with thermal feedback in a serial or distributed run. It is off by default.
+The small box uses the accretion model in [Khalatyan et al. 2008,
 §2.3, pp. 6–9](https://arxiv.org/pdf/0712.3289#page=6) (K08). For isolated
 galaxies see [the separate model](BLACK_HOLES.md).
 
+## Distributed control
+
+An initial [rank-owned G3 box](COSMIC_STARS.md#rank-owned-thermal-source)
+can call `Universe::enable_divided_k08(config)` collectively before its first
+step. The original `enable_k08` remains single-process. The [site query](../../benchmarks/cosmology/seed-mpi/README.md)
+uses distributed mesh and tree potentials. The [gas source](../../benchmarks/cosmology/k08/mpi/README.md)
+selects the nearest 40 cells with the 41st distance defining the kernel
+radius. Rank zero contributes the sink once to gravity and the global
+sums. All ranks hold the same orbit and closing acceleration.
+With the [joint particle clock](../../benchmarks/cosmology/particle-blocks/README.md)
+the one sink can take substeps with dark matter and existing stars.
+Pair scheduling starts on the interval after seeding. The rate limit,
+gas transfer and thermal energy deposition stay at outer boundaries.
+With [distributed stellar winds](COSMIC_MPI.md#paired-stellar-winds),
+the gas supplied to the sink already includes the accepted paired
+impulses. The sink's thermal feedback is accounted for separately.
+
+[The small seed control](../../benchmarks/cosmology/live-k08-mpi/README.md)
+exercises assembly and drift. [A larger aperture](../../benchmarks/cosmology/active-k08-clocks/README.md)
+also exercises accretion and heat with dark substeps. Both use a
+manufactured lattice. The [4 → 3 → 2 rank experiment](../../benchmarks/cosmology/source-restart/README.md)
+restored the orbit and feedback budgets through two MPI restarts. These
+controls address one designated aperture. A population of holes and
+mergers in an expanding box remains open.
+
+The current opt-in K08 source sums nonnegative stellar masses in exact
+binary limbs and rounds once on both layouts. The earlier serial left
+fold could round below the activation boundary for the same stars.
+[Boundary and failed-transfer checks](../../benchmarks/cosmology/active-k08-clocks/SOURCE_CHECKS.md)
+document this numerical change. Older runs remain tied to their sources.
+
 ## Run a short control
 
-These are example arguments for separate REANA cases. Use a fresh output
+These single-process examples use separate REANA workflows. Use a fresh output
 directory for each. The 4³ dense fixture and very large stellar aperture
 exercise the code in a few steps. They describe no physical galaxy.
 
@@ -48,9 +79,10 @@ The three required `--k08-bh` values are
 The library calls are `Universe::enable_stars(config)` followed by
 `enable_k08(K08Config { seed_a, anchor, radius_kpc_h })` before stepping.
 Use `k08()` for the model, diagnostics and budgets. `black_hole()` returns
-the particle once assembly has begun. The source path requires an undivided
-periodic box and at least 41 gas cells for K08. Legacy gas and dark runs
-do not enable stellar or BH sources.
+the particle once assembly has begun. These examples use an undivided
+periodic box. See [MPI commands](COSMIC_MPI.md#run-and-resume-on-a-different-rank-count)
+for the divided case. K08 requires at least 41 gas cells in the box. Legacy gas
+and dark runs do not enable stellar or BH sources.
 
 ## Seed, freeze and activation
 
@@ -140,8 +172,15 @@ transfers, already present in `released`. Take these terms from
 `holes.tsv`, `sources.tsv` and, when enabled, `winds.tsv`. Include the
 BH inventory in total mass, metal and momentum comparisons.
 
-`stellar_checkpoint()` selects the SHA-256 checked `C3k08v01` schema
-when enabled. It binds the seed settings and existing stellar and wind
+For divided sources use [the collective checkpoint API](COSMIC_MPI.md#distributed-checkpoint).
+The reader checks the K08 configuration and next gravity clock with the
+source key. It restores the seed state, orbit, latch and both budgets.
+The [normal MPI driver](../../benchmarks/cosmology/source-driver-mpi/README.md)
+resumed an active seed on three ranks after a two-rank write.
+
+For an undivided box with a black hole enabled, `stellar_checkpoint()`
+selects the SHA-256 checked `C3k08v01` schema. The checkpoint binds
+the seed settings and existing stellar and wind
 configuration, stores the particle, latch, sample and both budgets and
 rebuilds gravity with the hole on load. Use `from_source_checkpoint` with
 the original configuration or repeat the driver command with the same
@@ -155,7 +194,7 @@ The standard 50 Mpc/h, 128³ gas input has a mean gas mass of about
 7.97 × 10⁸ solar masses/h, roughly 40 times the seed. K08 had
 1.48 × 10⁶ solar masses/h per gas particle. The box also uses one
 comoving softening for all species. The code has no bound group finder,
-automatic halo seeding, cosmological BH mergers or multi-rank sources.
+automatic halo seeding or cosmological BH mergers.
 The zero-UV gas model, existing metal range and [C1 and C2 validation
 limits](../DEVELOPMENT_STATUS.md) still apply. A calibrated zoom and a
 matched comparison of galaxies with and without AGN remain separate work.

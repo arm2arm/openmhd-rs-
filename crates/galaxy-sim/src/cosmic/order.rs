@@ -124,6 +124,16 @@ impl Universe {
     /// run in another order, which changes the last digits of later steps, so call
     /// this at times that do not depend on the number of processes.
     pub fn sort(&mut self) -> Result<(), CosmicError> {
+        self.sort_rows(None)
+    }
+
+    /// Sort as in [Self::sort] and carry one external ID per owned dark row.
+    /// All peers must call the same variant. IDs never enter the ordering key.
+    pub fn sort_with_dark_ids(&mut self, ids: &mut [u32]) -> Result<(), CosmicError> {
+        self.sort_rows(Some(ids))
+    }
+
+    fn sort_rows(&mut self, ids: Option<&mut [u32]>) -> Result<(), CosmicError> {
         if self.sources.is_some() {
             return Err(CosmicError::Setup(
                 "star formation requires stable cell order",
@@ -131,6 +141,16 @@ impl Universe {
         }
         let peers = current().filter(|_| self.divided.is_some());
         let peers = peers.as_deref();
+        // A bad label count must fail before any carried field is reordered.
+        if let Some(labels) = ids.as_deref() {
+            let valid = labels.len() == self.dark.len();
+            if !peers
+                .map_or(Ok(valid), |p| peers_agree(p, valid))
+                .map_err(CosmicError::Gravity)?
+            {
+                return Err(CosmicError::Setup("wrong number of dark IDs"));
+            }
+        }
         let (rank, size) = peers.map_or((0, 1), |p| (p.rank(), p.size()));
         let gas = &self.gas;
         let (own, domain) = (gas.own(), gas.domain);
@@ -171,6 +191,17 @@ impl Universe {
             .par_iter()
             .map(|p| hilbert(p.position, &domain))
             .collect();
+        // Repeat the same permutation on the labels alone. In particular
+        // equal keys use the old global row, even across a rank boundary.
+        // Every u32 is exactly representable in the exchange's f64 words.
+        let labels = if let Some(ids) = ids {
+            let rows = ids.iter().map(|&id| [f64::from(id)]).collect();
+            let sorted_ids =
+                sorted(peers, &keys, rows, ends[rank], &ends).map_err(CosmicError::Gravity)?;
+            Some((ids, sorted_ids))
+        } else {
+            None
+        };
         let rows = self.dark.par_iter().enumerate().map(|(k, p)| {
             let k = own.len() + k;
             let ([x, y, z], [u, v, w], [a, b, c]) = (p.position, p.velocity, self.pull[k]);
@@ -218,6 +249,11 @@ impl Universe {
             } else {
                 Vec::new()
             };
+        }
+        if let Some((ids, sorted_ids)) = labels {
+            for (id, [value]) in ids.iter_mut().zip(sorted_ids) {
+                *id = value as u32;
+            }
         }
         self.dark = dark
             .iter()

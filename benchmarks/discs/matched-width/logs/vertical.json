@@ -1,0 +1,122 @@
+[
+  {
+    "args": [
+      "python3",
+      "-B",
+      "test_vertical.py",
+      "Vertical.test_energy",
+      "-v"
+    ],
+    "command_sha256": "e272d9587b110bfb4b5b4b1b33161aee9c91727591eade96d944d1574a07d95b",
+    "cpu": 1,
+    "end": "Tue Dec 29 11:38:08 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "capture.py": "edf8403c395773d1ae7a1da0fa310a034746bcbdd500fffdda06a92661a97713",
+      "reduce_flux.py": "3cc9a53a88e33f77fb969cda83d390349bf228ff91f3bdba09e6b4f02553b5bd",
+      "test_vertical.py": "cae83b3fd6ad786d3585861b755a62913a21f0602ed6acb82f584c5b3934db54",
+      "vertical.py": "e27206cb292a1557e5efb150d801a85c5b14f35ba89db0acbd416ddc5b7dd632"
+    },
+    "memory": "2Gi",
+    "name": "dct29r1-vertical-energy.1",
+    "output_sha256": "44a6cf12f87bd6929ba9cd03aec799697b00826f65fe435b25529a1b691326fe",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "2147483648"
+    ],
+    "start": "Tue Dec 29 11:38:08 PM UTC 2026",
+    "threads": 1
+  },
+  {
+    "args": [
+      "python3",
+      "-B",
+      "test_vertical.py",
+      "Vertical.test_moments",
+      "-v"
+    ],
+    "command_sha256": "208ae35486d95db30e85809a6a1220651e9ca19e9f35a481574d96844a54842d",
+    "cpu": 1,
+    "end": "Tue Dec 29 11:38:06 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "capture.py": "edf8403c395773d1ae7a1da0fa310a034746bcbdd500fffdda06a92661a97713",
+      "reduce_flux.py": "3cc9a53a88e33f77fb969cda83d390349bf228ff91f3bdba09e6b4f02553b5bd",
+      "test_vertical.py": "cae83b3fd6ad786d3585861b755a62913a21f0602ed6acb82f584c5b3934db54",
+      "vertical.py": "e27206cb292a1557e5efb150d801a85c5b14f35ba89db0acbd416ddc5b7dd632"
+    },
+    "memory": "2Gi",
+    "name": "dct29r1-vertical-moments.1",
+    "output_sha256": "b954cb1d5b8bc9044eeec8c7186be4db9b2f0701d656ea182381bbb8552ddae5",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "2147483648"
+    ],
+    "start": "Tue Dec 29 11:38:06 PM UTC 2026",
+    "threads": 1
+  },
+  {
+    "args": [
+      "python3",
+      "-B",
+      "test_vertical.py",
+      "Vertical.test_regression",
+      "-v"
+    ],
+    "command_sha256": "ade1f4e9f7c636e7a2fef8f766665873bf8cb60d020339f9f7c760d8226179c2",
+    "cpu": 1,
+    "end": "Tue Dec 29 11:38:04 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "capture.py": "edf8403c395773d1ae7a1da0fa310a034746bcbdd500fffdda06a92661a97713",
+      "reduce_flux.py": "3cc9a53a88e33f77fb969cda83d390349bf228ff91f3bdba09e6b4f02553b5bd",
+      "test_vertical.py": "cae83b3fd6ad786d3585861b755a62913a21f0602ed6acb82f584c5b3934db54",
+      "vertical.py": "e27206cb292a1557e5efb150d801a85c5b14f35ba89db0acbd416ddc5b7dd632"
+    },
+    "memory": "2Gi",
+    "name": "dct29r1-vertical-regression.1",
+    "output_sha256": "c85b088474561c687b655a3c4c59302340ca7b91cca7ae4465917c2dd9bbd4da",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "2147483648"
+    ],
+    "start": "Tue Dec 29 11:38:04 PM UTC 2026",
+    "threads": 1
+  },
+  {
+    "args": [
+      "python3",
+      "-B",
+      "test_vertical.py",
+      "Vertical.test_rows",
+      "-v"
+    ],
+    "command_sha256": "415aaa87aa0cb4018e0140582313cc0d24bf06255cfc1789ca705e02e0119433",
+    "cpu": 1,
+    "end": "Tue Dec 29 11:38:58 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "capture.py": "edf8403c395773d1ae7a1da0fa310a034746bcbdd500fffdda06a92661a97713",
+      "reduce_flux.py": "3cc9a53a88e33f77fb969cda83d390349bf228ff91f3bdba09e6b4f02553b5bd",
+      "test_vertical.py": "cae83b3fd6ad786d3585861b755a62913a21f0602ed6acb82f584c5b3934db54",
+      "vertical.py": "e27206cb292a1557e5efb150d801a85c5b14f35ba89db0acbd416ddc5b7dd632"
+    },
+    "memory": "2Gi",
+    "name": "dct29r1-vertical-rows.1",
+    "output_sha256": "c712262ffb6ecc4088b8775ba9132cfb463c39a219fb29ac3a38d933c9b00ad8",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "2147483648"
+    ],
+    "start": "Tue Dec 29 11:38:58 PM UTC 2026",
+    "threads": 1
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "comparison": "247e1aa0b428337a50d8cb3038f97d47d118c71ad0a32d0bc24b1a9c7f90ba4b",
+  "job": {
+    "ended": "2026-12-30T17:57:16",
+    "name": "om26-stops-ca9dff3bc1-compare",
+    "run_number": "1",
+    "started": "2026-12-30T17:57:09",
+    "status": "finished"
+  }
+}

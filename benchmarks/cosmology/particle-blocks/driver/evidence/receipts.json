@@ -1,0 +1,136 @@
+{
+  "clock3": {
+    "args": [
+      "timeout",
+      "900",
+      "python3",
+      "-B",
+      "case.py",
+      "clock3"
+    ],
+    "command_sha256": "1aea0a196cb8dec8d97fec64925e9dec8406c366c62e27fcf10dc23fc205bd7d",
+    "cpu": 3,
+    "end": "Wed Dec 30 10:15:47 AM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "case.py": "30ae114df0d3eca947b6fde207d48305b48b28dd28dc9ea8b46d446c2cea4389",
+      "mpi.tar": "8a311d773305e02e310380531e8c11b4a420df5952b31dca7cfad22ee4933095",
+      "previous.xz": "1a23f8f15883180ae33e15356454f73a455ac446f7a860850c2450380db1abcd",
+      "solver": "1d3e435fcc4d6bc86eea3ee1b629419c825368cf7763e7ee6fe4c41e6bc5e30f"
+    },
+    "memory": "8Gi",
+    "name": "om26-jdrv30c4876f9eclock3-box.1",
+    "output_sha256": "3816dec4fe67d317f807fd9821204336e17770648413fd3c118371b2f2ec4eff",
+    "progress": "INPUT 1a23f8f15883180ae33e15356454f73a455ac446f7a860850c2450380db1abcd\nCOMMAND [\"./bin/mpiexec\", \"-launcher\", \"fork\", \"-iface\", \"lo\", \"-n\", \"3\", \"./solver\", \"stars-zero-uv\", \"--dense\", \"16\", \"0.010101\", \"1\", \"run\", \"0.678\", \"1e-12\", \"17\", \"--k08-bh\", \"0.0101\", \"4095\", \"245\", \"--dark-blocks\", \"6e-14\", \"8\"]\nrank rank 2: setup: different distributed checkpoint settings or paths\nAbort(1) on node 2 (rank 2 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 1) - process 2\n0: setup: different distributed checkpoint settings or paths\nrank 1: setup: different distributed checkpoint settings or paths\nAbort(1) on node 1 (rank 1 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 1) - process 1\nAbort(1) on node 0 (rank 0 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 1) - process 0\nREFUSED clock3 unchanged\nverified clock3\n",
+    "receipt": "Wed Dec 30 10:15:45 AM UTC 2026\nx86_64\n1\nmax 100000\n8589934592\n1d3e435fcc4d6bc86eea3ee1b629419c825368cf7763e7ee6fe4c41e6bc5e30f  solver\n30ae114df0d3eca947b6fde207d48305b48b28dd28dc9ea8b46d446c2cea4389  case.py\n8a311d773305e02e310380531e8c11b4a420df5952b31dca7cfad22ee4933095  mpi.tar\n1a23f8f15883180ae33e15356454f73a455ac446f7a860850c2450380db1abcd  previous.xz\nWed Dec 30 10:15:47 AM UTC 2026\nstatus 0\n3816dec4fe67d317f807fd9821204336e17770648413fd3c118371b2f2ec4eff  progress\n",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "8589934592"
+    ],
+    "source": "c4876f9ef034ccbb2bc0741e1118abcf17dfc5e5",
+    "start": "Wed Dec 30 10:15:45 AM UTC 2026",
+    "threads": 1
+  },
+  "direct3": {
+    "args": [
+      "timeout",
+      "900",
+      "python3",
+      "-B",
+      "case.py",
+      "direct3"
+    ],
+    "command_sha256": "6ec0c46795cdbb516f98c55ffc27a6162e1026537e558322b09efe2d5f74c182",
+    "cpu": 3,
+    "end": "Wed Dec 30 10:16:49 AM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "case.py": "30ae114df0d3eca947b6fde207d48305b48b28dd28dc9ea8b46d446c2cea4389",
+      "mpi.tar": "8a311d773305e02e310380531e8c11b4a420df5952b31dca7cfad22ee4933095",
+      "solver": "1d3e435fcc4d6bc86eea3ee1b629419c825368cf7763e7ee6fe4c41e6bc5e30f"
+    },
+    "memory": "8Gi",
+    "name": "om26-jdrv30c4876f9edirect3-box.1",
+    "output_sha256": "ca6fc0fba6e748885483d6d8858b556f04016ade7f92e3954b710169a4ef40a7",
+    "progress": "COMMAND [\"./bin/mpiexec\", \"-launcher\", \"fork\", \"-iface\", \"lo\", \"-n\", \"3\", \"./solver\", \"stars-zero-uv\", \"--dense\", \"16\", \"0.010101\", \"1\", \"run\", \"0.678\", \"1e-12\", \"17\", \"--k08-bh\", \"0.0101\", \"4095\", \"245\", \"--particle-blocks\", \"6e-14\", \"8\"]\nparticle-blocks step=1 a=0.0101 dark=[4096] stars=[0] hole=None kicks=[0] drifts=1\nparticle-blocks step=2 a=0.010101 dark=[4088, 8] stars=[4090, 6] hole=Some(0) kicks=[0, 41580] drifts=2\nCOMPLETE a = 0.0101 in 2 steps, 2.34 s for each of the last 2\nCOMPLETE a = 0.0101 in 2 steps, 2.34 s for each of the last 2\nCOMPLETE a = 0.0101 in 2 steps, 2.34 s for each of the last 2\nTIME 2 0.001 39 copies\nTIME 2 0.023 3 first waits\nMEMORY 2 0.028 first waits\nTIME 2 1.560 3 first walks\nMEMORY 2 0.031 first walks\nTIME 2 0.047 2 gas\nMEMORY 2 0.030 gas\nTIME 2 0.033 2 gas mesh\nMEMORY 2 0.028 gas mesh\nTIME 2 0.001 2 gas slips\nTIME 2 2.084 5 gravity\nMEMORY 2 0.031 gravity\nTIME 2 0.211 5 gravity energy\nMEMORY 2 0.031 gravity energy\nTIME 2 0.035 5 gravity mesh\nTIME 2 0.000 5 gravity messages\nTIME 2 0.072 5 mesh cells\nMEMORY 2 0.028 mesh cells\nTIME 2 0.003 2 mesh copies\nTIME 2 0.019 7 mesh deposit\nTIME 2 0.000 5 mesh faces\nTIME 2 0.010 7 mesh fields\nTIME 2 0.013 7 mesh gather\nTIME 2 0.032 5 mesh import\nMEMORY 2 0.018 mesh import\nTIME 2 0.015 72 mesh messages\nTIME 2 0.002 10 mesh search\nTIME 2 0.019 5 mesh wait\nMEMORY 2 0.019 mesh wait\nTIME 2 0.477 2 particle blocks\nMEMORY 2 0.028 particle blocks\nTIME 2 0.012 5 tree build\nTIME 2 0.012 16 tree import\nTIME 2 0.002 16 tree moments\nTIME 2 0.005 5 tree order\nTIME 2 0.000 2 tree wait\nTIME 2 0.444 2 tree walk\nMEMORY 2 0.030 tree walk\nTIME 2 0.000 4 volume sums\nSOURCE rank=2 size=3 pid=33\nTIME 1 0.008 39 copies\nTIME 1 0.021 3 first waits\nMEMORY 1 0.029 first waits\nTIME 1 1.562 3 first walks\nMEMORY 1 0.029 first walks\nTIME 1 0.047 2 gas\nMEMORY 1 0.027 gas\nTIME 1 0.032 2 gas mesh\nMEMORY 1 0.027 gas mesh\nTIME 1 0.003 2 gas slips\nTIME 1 2.084 5 gravity\nMEMORY 1 0.029 gravity\nTIME 1 0.212 5 gravity energy\nMEMORY 1 0.030 gravity energy\nTIME 1 0.035 5 gravity mesh\nTIME 1 0.000 5 gravity messages\nTIME 1 0.031 5 mesh cells\nTIME 1 0.004 2 mesh copies\nTIME 1 0.019 7 mesh deposit\nTIME 1 0.001 5 mesh faces\nTIME 1 0.010 7 mesh fields\nTIME 1 0.013 7 mesh gather\nTIME 1 0.057 5 mesh import\nMEMORY 1 0.018 mesh import\nTIME 1 0.015 72 mesh messages\nTIME 1 0.001 10 mesh search\nTIME 1 0.035 5 mesh wait\nTIME 1 0.477 2 particle blocks\nMEMORY 1 0.027 particle blocks\nTIME 1 0.012 5 tree build\nTIME 1 0.012 16 tree import\nTIME 1 0.002 16 tree moments\nTIME 1 0.006 5 tree order\nTIME 1 0.005 2 tree wait\nTIME 1 0.439 2 tree walk\nMEMORY 1 0.028 tree walk\nTIME 1 0.002 4 volume sums\nSOURCE rank=1 size=3 pid=32\nTIME 0 0.008 39 copies\nTIME 0 0.015 3 first waits\nMEMORY 0 0.031 first waits\nTIME 0 1.568 3 first walks\nMEMORY 0 0.033 first walks\nTIME 0 0.047 2 gas\nMEMORY 0 0.031 gas\nTIME 0 0.032 2 gas mesh\nMEMORY 0 0.031 gas mesh\nTIME 0 0.002 2 gas slips\nTIME 0 2.084 5 gravity\nMEMORY 0 0.033 gravity\nTIME 0 0.211 5 gravity energy\nMEMORY 0 0.033 gravity energy\nTIME 0 0.035 5 gravity mesh\nTIME 0 0.000 5 gravity messages\nTIME 0 0.034 5 mesh cells\nTIME 0 0.003 2 mesh copies\nTIME 0 0.019 7 mesh deposit\nTIME 0 0.001 5 mesh faces\nTIME 0 0.010 7 mesh fields\nTIME 0 0.013 7 mesh gather\nTIME 0 0.045 5 mesh import\nMEMORY 0 0.020 mesh import\nTIME 0 0.011 72 mesh messages\nTIME 0 0.001 10 mesh search\nTIME 0 0.045 5 mesh wait\nMEMORY 0 0.021 mesh wait\nTIME 0 0.477 2 particle blocks\nMEMORY 0 0.031 particle blocks\nTIME 0 0.012 5 tree build\nTIME 0 0.012 16 tree import\nTIME 0 0.002 16 tree moments\nTIME 0 0.006 5 tree order\nTIME 0 0.004 2 tree wait\nTIME 0 0.440 2 tree walk\nMEMORY 0 0.031 tree walk\nTIME 0 0.002 4 volume sums\nSOURCE rank=0 size=3 pid=31\nFILES {\"a-0.01.bin\": \"78510158adbbdb4bbeaed6bed764a8638ab9f970e34acb0a64a28b44510c96cb\", \"a-0.010101.bin\": \"72d1f1827e522c571e72e69fa53dc5021f5a35017ae1b08f26bb8dbf6920f648\", \"births-rank-000000.tsv\": \"508d2c7495a8ef1ee9470212dda0fa7cad42f0318b5765deed0abc5b1bf5158a\", \"births-rank-000001.tsv\": \"d78bc65641b61937fde631e55e29cb1a8777471139b71cbdbda0e7c9c2be5d58\", \"births-rank-000002.tsv\": \"0a84b5b642b0e9449ee6b3ab7dce34be0677f162d70a790b1c00673b0a4e487a\", \"history.tsv\": \"cadf12826b664070de9db9fa5bd927793244d1994c02209f8f8bd05feb13b3b5\", \"holes.tsv\": \"5363b804eebd4c663b9182c8272bb2298a044adb42a04776b76692a8bf7f6ed6\", \"restart.bin\": \"72d1f1827e522c571e72e69fa53dc5021f5a35017ae1b08f26bb8dbf6920f648\", \"sources.tsv\": \"e264d5157b999d4adf3d1ec06fff0e68f1967d55c553d8d37df9942fba52fcd9\"}\nOUTPUT dcce72faa6901e805b5ee27b241e72cb7a8c715b08efeb71d68d5030034daf31 361456\nverified direct3\n",
+    "receipt": "Wed Dec 30 10:16:42 AM UTC 2026\nx86_64\n1\nmax 100000\n8589934592\n1d3e435fcc4d6bc86eea3ee1b629419c825368cf7763e7ee6fe4c41e6bc5e30f  solver\n30ae114df0d3eca947b6fde207d48305b48b28dd28dc9ea8b46d446c2cea4389  case.py\n8a311d773305e02e310380531e8c11b4a420df5952b31dca7cfad22ee4933095  mpi.tar\nWed Dec 30 10:16:49 AM UTC 2026\nstatus 0\nca6fc0fba6e748885483d6d8858b556f04016ade7f92e3954b710169a4ef40a7  progress\n",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "8589934592"
+    ],
+    "source": "c4876f9ef034ccbb2bc0741e1118abcf17dfc5e5",
+    "start": "Wed Dec 30 10:16:42 AM UTC 2026",
+    "threads": 1
+  },
+  "resume3": {
+    "args": [
+      "timeout",
+      "900",
+      "python3",
+      "-B",
+      "case.py",
+      "resume3"
+    ],
+    "command_sha256": "462d027d6ec020a1f1e132e83c1a54132ae4dff34d472fe89f48bf1e70535614",
+    "cpu": 3,
+    "end": "Wed Dec 30 10:15:52 AM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "case.py": "30ae114df0d3eca947b6fde207d48305b48b28dd28dc9ea8b46d446c2cea4389",
+      "mpi.tar": "8a311d773305e02e310380531e8c11b4a420df5952b31dca7cfad22ee4933095",
+      "previous.xz": "1a23f8f15883180ae33e15356454f73a455ac446f7a860850c2450380db1abcd",
+      "solver": "1d3e435fcc4d6bc86eea3ee1b629419c825368cf7763e7ee6fe4c41e6bc5e30f"
+    },
+    "memory": "8Gi",
+    "name": "om26-jdrv30c4876f9eresume3-box.1",
+    "output_sha256": "95a3cdc735361e9cd9313eebd9c8d6ad8724784757e8b4f682be86280bd4dfcd",
+    "progress": "INPUT 1a23f8f15883180ae33e15356454f73a455ac446f7a860850c2450380db1abcd\nCOMMAND [\"./bin/mpiexec\", \"-launcher\", \"fork\", \"-iface\", \"lo\", \"-n\", \"3\", \"./solver\", \"stars-zero-uv\", \"--dense\", \"16\", \"0.010101\", \"1\", \"run\", \"0.678\", \"1e-12\", \"17\", \"--k08-bh\", \"0.0101\", \"4095\", \"245\", \"--particle-blocks\", \"6e-14\", \"8\"]\nparticle-blocks step=2 a=0.010101 dark=[4088, 8] stars=[4090, 6] hole=Some(0) kicks=[0, 41580] drifts=2\nCOMPLETE a = 0.0101 in 2 steps, 1.80 s for each of the last 1\nCOMPLETE a = 0.0101 in 2 steps, 1.80 s for each of the last 1\nCOMPLETE a = 0.0101 in 2 steps, 1.80 s for each of the last 1\nTIME 2 0.001 22 copies\nTIME 2 0.000 2 first waits\nTIME 2 1.373 2 first walks\nMEMORY 2 0.031 first walks\nTIME 2 0.024 1 gas\nMEMORY 2 0.030 gas\nTIME 2 0.016 1 gas mesh\nMEMORY 2 0.028 gas mesh\nTIME 2 0.000 1 gas slips\nTIME 2 1.721 3 gravity\nMEMORY 2 0.031 gravity\nTIME 2 0.146 3 gravity energy\nMEMORY 2 0.031 gravity energy\nTIME 2 0.020 3 gravity mesh\nTIME 2 0.000 3 gravity messages\nTIME 2 0.046 3 mesh cells\nMEMORY 2 0.027 mesh cells\nTIME 2 0.002 1 mesh copies\nTIME 2 0.011 4 mesh deposit\nTIME 2 0.000 3 mesh faces\nTIME 2 0.005 4 mesh fields\nTIME 2 0.008 4 mesh gather\nTIME 2 0.004 3 mesh import\nTIME 2 0.006 40 mesh messages\nTIME 2 0.001 6 mesh search\nTIME 2 0.000 3 mesh wait\nTIME 2 0.424 1 particle blocks\nMEMORY 2 0.027 particle blocks\nTIME 2 0.009 3 tree build\nTIME 2 0.009 10 tree import\nTIME 2 0.002 10 tree moments\nTIME 2 0.004 3 tree order\nTIME 2 0.017 1 tree wait\nMEMORY 2 0.030 tree wait\nTIME 2 0.295 1 tree walk\nMEMORY 2 0.030 tree walk\nTIME 2 0.000 2 volume sums\nSOURCE rank=2 size=3 pid=37\nTIME 1 0.005 22 copies\nTIME 1 0.025 2 first waits\nMEMORY 1 0.030 first waits\nTIME 1 1.348 2 first walks\nMEMORY 1 0.030 first walks\nTIME 1 0.024 1 gas\nMEMORY 1 0.026 gas\nTIME 1 0.016 1 gas mesh\nMEMORY 1 0.026 gas mesh\nTIME 1 0.001 1 gas slips\nTIME 1 1.721 3 gravity\nMEMORY 1 0.030 gravity\nTIME 1 0.146 3 gravity energy\nMEMORY 1 0.030 gravity energy\nTIME 1 0.020 3 gravity mesh\nTIME 1 0.000 3 gravity messages\nTIME 1 0.019 3 mesh cells\nTIME 1 0.002 1 mesh copies\nTIME 1 0.011 4 mesh deposit\nTIME 1 0.001 3 mesh faces\nTIME 1 0.005 4 mesh fields\nTIME 1 0.008 4 mesh gather\nTIME 1 0.005 3 mesh import\nTIME 1 0.007 40 mesh messages\nTIME 1 0.001 6 mesh search\nTIME 1 0.028 3 mesh wait\nTIME 1 0.424 1 particle blocks\nMEMORY 1 0.026 particle blocks\nTIME 1 0.009 3 tree build\nTIME 1 0.009 10 tree import\nTIME 1 0.002 10 tree moments\nTIME 1 0.004 3 tree order\nTIME 1 0.000 1 tree wait\nTIME 1 0.312 1 tree walk\nMEMORY 1 0.028 tree walk\nTIME 1 0.001 2 volume sums\nSOURCE rank=1 size=3 pid=36\nTIME 0 0.005 22 copies\nTIME 0 0.030 2 first waits\nMEMORY 0 0.030 first waits\nTIME 0 1.343 2 first walks\nMEMORY 0 0.030 first walks\nTIME 0 0.024 1 gas\nMEMORY 0 0.027 gas\nTIME 0 0.016 1 gas mesh\nMEMORY 0 0.027 gas mesh\nTIME 0 0.001 1 gas slips\nTIME 0 1.721 3 gravity\nMEMORY 0 0.030 gravity\nTIME 0 0.146 3 gravity energy\nMEMORY 0 0.030 gravity energy\nTIME 0 0.020 3 gravity mesh\nTIME 0 0.000 3 gravity messages\nTIME 0 0.023 3 mesh cells\nTIME 0 0.002 1 mesh copies\nTIME 0 0.011 4 mesh deposit\nTIME 0 0.000 3 mesh faces\nTIME 0 0.005 4 mesh fields\nTIME 0 0.008 4 mesh gather\nTIME 0 0.005 3 mesh import\nTIME 0 0.007 40 mesh messages\nTIME 0 0.001 6 mesh search\nTIME 0 0.024 3 mesh wait\nTIME 0 0.424 1 particle blocks\nMEMORY 0 0.027 particle blocks\nTIME 0 0.009 3 tree build\nTIME 0 0.009 10 tree import\nTIME 0 0.002 10 tree moments\nTIME 0 0.004 3 tree order\nTIME 0 0.005 1 tree wait\nTIME 0 0.307 1 tree walk\nMEMORY 0 0.028 tree walk\nTIME 0 0.001 2 volume sums\nSOURCE rank=0 size=3 pid=35\nFILES {\"a-0.010101.bin\": \"a9ea47b13c7694bc68af51f9dcf8b910c878ecef74cd9316784df3f34972b3db\", \"births-rank-000000.tsv\": \"b6b53e5b6935f75ee57138af501017da66efa282dc58c98776dd17aff67af5d6\", \"births-rank-000001.tsv\": \"d7e5629d406cacb21e9bf5c72754edc10cab89d917b9980fa0131af5c77e45fc\", \"births-rank-000002.tsv\": \"e9ed5a645b08e97b3ecf963b0bdc1b92227d43544727d9c41cf242a105ebc126\", \"history.tsv\": \"fde6e03e8ca3c3733cf425ece365f2f779f041eeaee2d37564c40b68ccd56ade\", \"holes.tsv\": \"5363b804eebd4c663b9182c8272bb2298a044adb42a04776b76692a8bf7f6ed6\", \"restart.bin\": \"a9ea47b13c7694bc68af51f9dcf8b910c878ecef74cd9316784df3f34972b3db\", \"sources.tsv\": \"599fc7e030aaa62f2016d055b6152f97b374bc631ac225853c5672af31f232fe\"}\nOUTPUT 9aee669932f955f7aaeaf4f18d19059fce94606476236e79298be0dda6f75e5f 352712\nverified resume3\n",
+    "receipt": "Wed Dec 30 10:15:48 AM UTC 2026\nx86_64\n1\nmax 100000\n8589934592\n1d3e435fcc4d6bc86eea3ee1b629419c825368cf7763e7ee6fe4c41e6bc5e30f  solver\n30ae114df0d3eca947b6fde207d48305b48b28dd28dc9ea8b46d446c2cea4389  case.py\n8a311d773305e02e310380531e8c11b4a420df5952b31dca7cfad22ee4933095  mpi.tar\n1a23f8f15883180ae33e15356454f73a455ac446f7a860850c2450380db1abcd  previous.xz\nWed Dec 30 10:15:52 AM UTC 2026\nstatus 0\n95a3cdc735361e9cd9313eebd9c8d6ad8724784757e8b4f682be86280bd4dfcd  progress\n",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "8589934592"
+    ],
+    "source": "c4876f9ef034ccbb2bc0741e1118abcf17dfc5e5",
+    "start": "Wed Dec 30 10:15:48 AM UTC 2026",
+    "threads": 1
+  },
+  "seed2": {
+    "args": [
+      "timeout",
+      "900",
+      "python3",
+      "-B",
+      "case.py",
+      "seed2"
+    ],
+    "command_sha256": "52afaa4cc7fab2f0d974cb8c9c34818937e07a57727a1496a83c6c77229505d7",
+    "cpu": 2,
+    "end": "Wed Dec 30 10:15:06 AM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "case.py": "30ae114df0d3eca947b6fde207d48305b48b28dd28dc9ea8b46d446c2cea4389",
+      "mpi.tar": "8a311d773305e02e310380531e8c11b4a420df5952b31dca7cfad22ee4933095",
+      "solver": "1d3e435fcc4d6bc86eea3ee1b629419c825368cf7763e7ee6fe4c41e6bc5e30f"
+    },
+    "memory": "8Gi",
+    "name": "om26-jdrv30c4876f9eseed2-box.1",
+    "output_sha256": "7ca139050fae174128bd78f8f5cca8d3e166b04dad0935664b34215b20e4e144",
+    "progress": "COMMAND [\"./bin/mpiexec\", \"-launcher\", \"fork\", \"-iface\", \"lo\", \"-n\", \"2\", \"./solver\", \"stars-zero-uv\", \"--dense\", \"16\", \"0.0101\", \"1\", \"run\", \"0.678\", \"1e-12\", \"17\", \"--k08-bh\", \"0.0101\", \"4095\", \"245\", \"--particle-blocks\", \"6e-14\", \"8\"]\nparticle-blocks step=1 a=0.0101 dark=[4096] stars=[0] hole=None kicks=[0] drifts=1\nCOMPLETE a = 0.0101 in 1 steps, 3.51 s for each of the last 1\nCOMPLETE a = 0.0101 in 1 steps, 3.51 s for each of the last 1\nTIME 1 0.005 23 copies\nTIME 1 0.019 2 first waits\nMEMORY 1 0.029 first waits\nTIME 1 1.226 2 first walks\nMEMORY 1 0.029 first walks\nTIME 1 0.025 1 gas\nMEMORY 1 0.028 gas\nTIME 1 0.018 1 gas mesh\nMEMORY 1 0.027 gas mesh\nTIME 1 0.001 1 gas slips\nTIME 1 1.496 3 gravity\nMEMORY 1 0.029 gravity\nTIME 1 0.161 3 gravity energy\nMEMORY 1 0.032 gravity energy\nTIME 1 0.024 3 gravity mesh\nMEMORY 1 0.029 gravity mesh\nTIME 1 0.000 3 gravity messages\nTIME 1 0.042 3 mesh cells\nMEMORY 1 0.025 mesh cells\nTIME 1 0.002 1 mesh copies\nTIME 1 0.011 4 mesh deposit\nTIME 1 0.001 3 mesh faces\nTIME 1 0.009 4 mesh fields\nTIME 1 0.008 4 mesh gather\nTIME 1 0.005 3 mesh import\nTIME 1 0.005 43 mesh messages\nTIME 1 0.001 6 mesh search\nTIME 1 0.001 3 mesh wait\nTIME 1 0.091 1 particle blocks\nMEMORY 1 0.025 particle blocks\nTIME 1 0.005 3 tree build\nTIME 1 0.004 8 tree import\nTIME 1 0.001 8 tree moments\nTIME 1 0.004 3 tree order\nTIME 1 0.009 1 tree wait\nTIME 1 0.206 1 tree walk\nMEMORY 1 0.028 tree walk\nTIME 1 0.000 2 volume sums\nSOURCE rank=1 size=2 pid=31\nTIME 0 0.005 23 copies\nTIME 0 0.022 2 first waits\nMEMORY 0 0.029 first waits\nTIME 0 1.223 2 first walks\nMEMORY 0 0.029 first walks\nTIME 0 0.025 1 gas\nMEMORY 0 0.029 gas\nTIME 0 0.018 1 gas mesh\nMEMORY 0 0.027 gas mesh\nTIME 0 0.000 1 gas slips\nTIME 0 1.496 3 gravity\nMEMORY 0 0.029 gravity\nTIME 0 0.161 3 gravity energy\nMEMORY 0 0.032 gravity energy\nTIME 0 0.024 3 gravity mesh\nMEMORY 0 0.029 gravity mesh\nTIME 0 0.000 3 gravity messages\nTIME 0 0.043 3 mesh cells\nMEMORY 0 0.025 mesh cells\nTIME 0 0.002 1 mesh copies\nTIME 0 0.011 4 mesh deposit\nTIME 0 0.001 3 mesh faces\nTIME 0 0.009 4 mesh fields\nTIME 0 0.008 4 mesh gather\nTIME 0 0.005 3 mesh import\nTIME 0 0.005 43 mesh messages\nTIME 0 0.001 6 mesh search\nTIME 0 0.000 3 mesh wait\nTIME 0 0.091 1 particle blocks\nMEMORY 0 0.025 particle blocks\nTIME 0 0.005 3 tree build\nTIME 0 0.004 8 tree import\nTIME 0 0.001 8 tree moments\nTIME 0 0.003 3 tree order\nTIME 0 0.000 1 tree wait\nTIME 0 0.215 1 tree walk\nMEMORY 0 0.029 tree walk\nTIME 0 0.000 2 volume sums\nSOURCE rank=0 size=2 pid=30\nFILES {\"a-0.01.bin\": \"b144de2b01d0ef2be8bf301495a6d1655f3dfcdb76f9132e127865e43d3b656e\", \"a-0.0101.bin\": \"d25309a1e83a89f3ae4619078ae5f54dc3a7d68e69f7b80054fefc22131cd70c\", \"births-rank-000000.tsv\": \"f060795d3879b80700ab324d5ec8a0985ad326422536987553b374466234af8d\", \"births-rank-000001.tsv\": \"a4da84254f50ccaea3f928bf9e6cf44498a88a58664d4f2d2850a9118ebbc05f\", \"history.tsv\": \"642fdf236c97025d10e58d45ec9bec2331130ce5760302f1e0bfd71c2f74cf64\", \"holes.tsv\": \"78c5e190b23846d6f91318c815fa3ac73811f3f295132a060f901e32c6351761\", \"restart.bin\": \"d25309a1e83a89f3ae4619078ae5f54dc3a7d68e69f7b80054fefc22131cd70c\", \"sources.tsv\": \"03683eab881e79d3e99c5ce4398df6bccf7737cb65c443c51c5ebadf0ebb3f0b\"}\nOUTPUT 1a23f8f15883180ae33e15356454f73a455ac446f7a860850c2450380db1abcd 192428\nverified seed2\n",
+    "receipt": "Wed Dec 30 10:15:00 AM UTC 2026\nx86_64\n1\nmax 100000\n8589934592\n1d3e435fcc4d6bc86eea3ee1b629419c825368cf7763e7ee6fe4c41e6bc5e30f  solver\n30ae114df0d3eca947b6fde207d48305b48b28dd28dc9ea8b46d446c2cea4389  case.py\n8a311d773305e02e310380531e8c11b4a420df5952b31dca7cfad22ee4933095  mpi.tar\nWed Dec 30 10:15:06 AM UTC 2026\nstatus 0\n7ca139050fae174128bd78f8f5cca8d3e166b04dad0935664b34215b20e4e144  progress\n",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "8589934592"
+    ],
+    "source": "c4876f9ef034ccbb2bc0741e1118abcf17dfc5e5",
+    "start": "Wed Dec 30 10:15:00 AM UTC 2026",
+    "threads": 1
+  }
+}

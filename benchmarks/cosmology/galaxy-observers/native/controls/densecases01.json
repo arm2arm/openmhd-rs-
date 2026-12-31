@@ -1,0 +1,98 @@
+[
+  {
+    "args": [
+      "python3",
+      "-B",
+      "run.py",
+      "active",
+      "snapshots"
+    ],
+    "command_sha256": "7c01b371eb468c75b7317ec160f8a197c201c6166cea417ecf9a4bfc241a85b1",
+    "cpu": 1,
+    "end": "Wed Dec 30 12:08:07 AM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "measure.py": "d9fb25b81afcc5a3f04355764528b31882f452d7e21434ec58ac7efc5dce06f0",
+      "observers.py": "ff4991aef70caa43f4be325f5ce507e943191d1a9f8b6e4aa2bc41ed5c3057b8",
+      "parent_halo.py": "31518a14084135acd2ab3d2a727ac58232d20dd4869ebd017d6fe151c6e5544d",
+      "run.py": "1b1b097e5a7d82cba3a0732823c8d046a58ddea75c81e1bfc34736a8ec111190",
+      "solver": "042f5b1362c9feaad15d29c3ff9eac702ddc9208ad7b055074a9ad2333d81b22"
+    },
+    "memory": "4Gi",
+    "name": "c1a30-densecases01-active.1",
+    "output_sha256": "8a2a52a318697d5a6e1a6bbce1d57bd47e5cc7b208847f9dce7286ad0992e4a9",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "4294967296"
+    ],
+    "snapshots_sha256": "050c6567174505c181ec3047dfc0c99628d28c35898d9a45e4f33956022f7c83",
+    "start": "Wed Dec 30 12:08:06 AM UTC 2026",
+    "threads": 1
+  },
+  {
+    "args": [
+      "python3",
+      "-B",
+      "run.py",
+      "dense",
+      "snapshots"
+    ],
+    "command_sha256": "23d54f2280608ed4a2fde8e82b8714d9b4ca3be6449e41373e5cea5cb729f497",
+    "cpu": 1,
+    "end": "Wed Dec 30 12:08:09 AM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "measure.py": "d9fb25b81afcc5a3f04355764528b31882f452d7e21434ec58ac7efc5dce06f0",
+      "observers.py": "ff4991aef70caa43f4be325f5ce507e943191d1a9f8b6e4aa2bc41ed5c3057b8",
+      "parent_halo.py": "31518a14084135acd2ab3d2a727ac58232d20dd4869ebd017d6fe151c6e5544d",
+      "run.py": "1b1b097e5a7d82cba3a0732823c8d046a58ddea75c81e1bfc34736a8ec111190",
+      "solver": "042f5b1362c9feaad15d29c3ff9eac702ddc9208ad7b055074a9ad2333d81b22"
+    },
+    "memory": "4Gi",
+    "name": "c1a30-densecases01-dense.1",
+    "output_sha256": "19b52440eb163ddfc54a9b363b732eb8269576c7cabb4d9b2a81779c9933e6b3",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "4294967296"
+    ],
+    "snapshots_sha256": "f77b2319e4fc23796640e52ac630c52baa7baba25d6e8a843aefba5f0f9e9ba0",
+    "start": "Wed Dec 30 12:08:08 AM UTC 2026",
+    "threads": 1
+  },
+  {
+    "args": [
+      "python3",
+      "-B",
+      "run.py",
+      "seed",
+      "snapshots"
+    ],
+    "command_sha256": "4edd99e20f58bbd1a4cd63ad792200b3451b5cf9debd7b95b7983d8a9ed5431e",
+    "cpu": 1,
+    "end": "Wed Dec 30 12:08:28 AM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "measure.py": "d9fb25b81afcc5a3f04355764528b31882f452d7e21434ec58ac7efc5dce06f0",
+      "observers.py": "ff4991aef70caa43f4be325f5ce507e943191d1a9f8b6e4aa2bc41ed5c3057b8",
+      "parent_halo.py": "31518a14084135acd2ab3d2a727ac58232d20dd4869ebd017d6fe151c6e5544d",
+      "run.py": "1b1b097e5a7d82cba3a0732823c8d046a58ddea75c81e1bfc34736a8ec111190",
+      "solver": "042f5b1362c9feaad15d29c3ff9eac702ddc9208ad7b055074a9ad2333d81b22"
+    },
+    "memory": "4Gi",
+    "name": "c1a30-densecases01-seed.1",
+    "output_sha256": "3864651f2fe0cf87b8bcbbea85a5fb700528fded4859055b3df3175e7c6ceb03",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "4294967296"
+    ],
+    "snapshots_sha256": "5255de3e9149486f2fcd64b00af3ffda959e41b71f3c3019637415d25d87b1cc",
+    "start": "Wed Dec 30 12:08:27 AM UTC 2026",
+    "threads": 1
+  }
+]

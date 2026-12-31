@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="688" viewBox="0 0 940 688" role="img" aria-labelledby="title desc">
+<title id="title">Thermal source time by rank at fixed cell count</title>
+<desc id="desc">Four MPI ranks each own 1024 gas cells. At eight ranks the even ranks have none, spending most of the time inside birth routing.</desc>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="DejaVu Sans,Arial,sans-serif">
+<text x="30" y="39" text-anchor="start" font-size="26" font-weight="700" fill="#192f46">Four gas partitions, up to eight MPI ranks</text>
+<text x="30" y="67" text-anchor="start" font-size="16" font-weight="400" fill="#425a72">4,096 gas cells   ·   Two source steps   ·   One worker per rank</text>
+<rect x="30.00" y="87" width="18.00" height="14" fill="#087f75"/>
+<text x="56" y="100" text-anchor="start" font-size="15" font-weight="400" fill="#192f46">Cell cooling and stellar draws</text>
+<rect x="347.00" y="87" width="18.00" height="14" fill="#ce681e"/>
+<text x="373" y="100" text-anchor="start" font-size="15" font-weight="400" fill="#192f46">Birth routing, including waiting for other ranks</text>
+<text x="92" y="136" text-anchor="end" font-size="14" font-weight="600" fill="#425a72">Rank</text>
+<text x="184" y="136" text-anchor="end" font-size="14" font-weight="600" fill="#425a72">Cells</text>
+<rect x="214.00" y="150" width="1.00" height="456" fill="#dce5eb"/>
+<text x="214.0" y="136" text-anchor="middle" font-size="14" font-weight="400" fill="#425a72">0.0 s</text>
+<rect x="368.50" y="150" width="1.00" height="456" fill="#dce5eb"/>
+<text x="368.5" y="136" text-anchor="middle" font-size="14" font-weight="400" fill="#425a72">0.3 s</text>
+<rect x="523.00" y="150" width="1.00" height="456" fill="#dce5eb"/>
+<text x="523.0" y="136" text-anchor="middle" font-size="14" font-weight="400" fill="#425a72">0.6 s</text>
+<rect x="677.50" y="150" width="1.00" height="456" fill="#dce5eb"/>
+<text x="677.5" y="136" text-anchor="middle" font-size="14" font-weight="400" fill="#425a72">0.9 s</text>
+<rect x="832.00" y="150" width="1.00" height="456" fill="#dce5eb"/>
+<text x="832.0" y="136" text-anchor="middle" font-size="14" font-weight="400" fill="#425a72">1.2 s</text>
+<text x="30" y="178" text-anchor="start" font-size="16" font-weight="700" fill="#192f46">4×</text>
+<text x="92" y="178" text-anchor="end" font-size="15" font-weight="400" fill="#192f46">0</text>
+<text x="184" y="178" text-anchor="end" font-size="15" font-weight="400" fill="#425a72">1,024</text>
+<rect x="214.00" y="163" width="542.50" height="20" fill="#087f75"/>
+<rect x="756.50" y="163" width="14.12" height="20" fill="#ce681e"/>
+<text x="905" y="178" text-anchor="end" font-size="14" font-weight="400" fill="#425a72">1.081 s</text>
+<text x="92" y="214" text-anchor="end" font-size="15" font-weight="400" fill="#192f46">1</text>
+<text x="184" y="214" text-anchor="end" font-size="15" font-weight="400" fill="#425a72">1,024</text>
+<rect x="214.00" y="199" width="556.32" height="20" fill="#087f75"/>
+<rect x="770.32" y="199" width="0.37" height="20" fill="#ce681e"/>
+<text x="905" y="214" text-anchor="end" font-size="14" font-weight="400" fill="#425a72">1.081 s</text>
+<text x="92" y="250" text-anchor="end" font-size="15" font-weight="400" fill="#192f46">2</text>
+<text x="184" y="250" text-anchor="end" font-size="15" font-weight="400" fill="#425a72">1,024</text>
+<rect x="214.00" y="235" width="536.67" height="20" fill="#087f75"/>
+<rect x="750.67" y="235" width="20.02" height="20" fill="#ce681e"/>
+<text x="905" y="250" text-anchor="end" font-size="14" font-weight="400" fill="#425a72">1.081 s</text>
+<text x="92" y="286" text-anchor="end" font-size="15" font-weight="400" fill="#192f46">3</text>
+<text x="184" y="286" text-anchor="end" font-size="15" font-weight="400" fill="#425a72">1,024</text>
+<rect x="214.00" y="271" width="549.16" height="20" fill="#087f75"/>
+<rect x="763.16" y="271" width="7.45" height="20" fill="#ce681e"/>
+<text x="905" y="286" text-anchor="end" font-size="14" font-weight="400" fill="#425a72">1.081 s</text>
+<rect x="30.00" y="316" width="880.00" height="1" fill="#b9cad5"/>
+<text x="30" y="346" text-anchor="start" font-size="16" font-weight="700" fill="#192f46">8×</text>
+<text x="92" y="346" text-anchor="end" font-size="15" font-weight="400" fill="#192f46">0</text>
+<text x="184" y="346" text-anchor="end" font-size="15" font-weight="400" fill="#425a72">0</text>
+<rect x="214.00" y="331" width="0.00" height="20" fill="#087f75"/>
+<rect x="214.00" y="331" width="591.69" height="20" fill="#ce681e"/>
+<text x="905" y="346" text-anchor="end" font-size="14" font-weight="400" fill="#425a72">1.149 s</text>
+<text x="92" y="382" text-anchor="end" font-size="15" font-weight="400" fill="#192f46">1</text>
+<text x="184" y="382" text-anchor="end" font-size="15" font-weight="400" fill="#425a72">1,024</text>
+<rect x="214.00" y="367" width="590.07" height="20" fill="#087f75"/>
+<rect x="804.07" y="367" width="1.87" height="20" fill="#ce681e"/>
+<text x="905" y="382" text-anchor="end" font-size="14" font-weight="400" fill="#425a72">1.149 s</text>
+<text x="92" y="418" text-anchor="end" font-size="15" font-weight="400" fill="#192f46">2</text>
+<text x="184" y="418" text-anchor="end" font-size="15" font-weight="400" fill="#425a72">0</text>
+<rect x="214.00" y="403" width="0.01" height="20" fill="#087f75"/>
+<rect x="214.01" y="403" width="591.56" height="20" fill="#ce681e"/>
+<text x="905" y="418" text-anchor="end" font-size="14" font-weight="400" fill="#425a72">1.149 s</text>
+<text x="92" y="454" text-anchor="end" font-size="15" font-weight="400" fill="#192f46">3</text>
+<text x="184" y="454" text-anchor="end" font-size="15" font-weight="400" fill="#425a72">1,024</text>
+<rect x="214.00" y="439" width="580.05" height="20" fill="#087f75"/>
+<rect x="794.05" y="439" width="11.95" height="20" fill="#ce681e"/>
+<text x="905" y="454" text-anchor="end" font-size="14" font-weight="400" fill="#425a72">1.150 s</text>
+<text x="92" y="490" text-anchor="end" font-size="15" font-weight="400" fill="#192f46">4</text>
+<text x="184" y="490" text-anchor="end" font-size="15" font-weight="400" fill="#425a72">0</text>
+<rect x="214.00" y="475" width="0.00" height="20" fill="#087f75"/>
+<rect x="214.00" y="475" width="591.79" height="20" fill="#ce681e"/>
+<text x="905" y="490" text-anchor="end" font-size="14" font-weight="400" fill="#425a72">1.149 s</text>
+<text x="92" y="526" text-anchor="end" font-size="15" font-weight="400" fill="#192f46">5</text>
+<text x="184" y="526" text-anchor="end" font-size="15" font-weight="400" fill="#425a72">1,024</text>
+<rect x="214.00" y="511" width="577.74" height="20" fill="#087f75"/>
+<rect x="791.74" y="511" width="13.98" height="20" fill="#ce681e"/>
+<text x="905" y="526" text-anchor="end" font-size="14" font-weight="400" fill="#425a72">1.149 s</text>
+<text x="92" y="562" text-anchor="end" font-size="15" font-weight="400" fill="#192f46">6</text>
+<text x="184" y="562" text-anchor="end" font-size="15" font-weight="400" fill="#425a72">0</text>
+<rect x="214.00" y="547" width="0.00" height="20" fill="#087f75"/>
+<rect x="214.00" y="547" width="591.84" height="20" fill="#ce681e"/>
+<text x="905" y="562" text-anchor="end" font-size="14" font-weight="400" fill="#425a72">1.149 s</text>
+<text x="92" y="598" text-anchor="end" font-size="15" font-weight="400" fill="#192f46">7</text>
+<text x="184" y="598" text-anchor="end" font-size="15" font-weight="400" fill="#425a72">1,024</text>
+<rect x="214.00" y="583" width="569.53" height="20" fill="#087f75"/>
+<rect x="783.53" y="583" width="21.96" height="20" fill="#ce681e"/>
+<text x="905" y="598" text-anchor="end" font-size="14" font-weight="400" fill="#425a72">1.149 s</text>
+<text x="30" y="640" text-anchor="start" font-size="15" font-weight="400" fill="#425a72">Bars sum two consecutive phases on each rank. They exclude gravity and checkpoint writes.</text>
+<text x="30" y="665" text-anchor="start" font-size="14" font-weight="400" fill="#425a72">These are single observations within jobs on REANA. They do not measure multi-node scaling.</text>
+</g>
+</svg>

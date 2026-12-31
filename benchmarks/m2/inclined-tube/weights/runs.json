@@ -1,0 +1,439 @@
+{
+  "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+  "reader_source": "c58fcd088d07af9423112a0a6a30d5d9406146b2",
+  "runs": {
+    "full-16-d64": {
+      "args": [
+        "timeout",
+        "3600",
+        "bash",
+        "-ec",
+        "export PAIR_N=16 PAIR_STOP=full WEIGHT=d64; ./solver --ignored --exact moving3::frozen_tube::weights::trajectory --nocapture; xz -T1 -1 pairs.bin stages.txt weights.txt; sha256sum pairs.bin.xz stages.txt.xz weights.txt.xz"
+      ],
+      "command_sha256": "1c718dd1a65f4313411482baacee64a04a7e3e1dbf93c7df676379262bbfaffd",
+      "cpu": 4,
+      "memory": "4Gi",
+      "progress": "\nrunning 1 test\ntest moving3::frozen_tube::weights::trajectory ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 380 filtered out; finished in 668.71s\n\n5a689bfb0742504688b2e13ea25f98c1d37f73ffb3726ba8d758ab71ef733a4b  pairs.bin.xz\n7986a0841b0a53b52988463458d2ecab4f081e71fe4c7a4cabb2115a11afa9a6  stages.txt.xz\n3b98dbb89b95b784845fc7be1b861059f6d2fc797193267a836cf8bfa546cabb  weights.txt.xz\n",
+      "receipt": "Wed Dec 30 01:21:27 AM UTC 2026\nx86_64\n1\nmax 100000\n4294967296\nd6597fc0920f15db15fea851805f1aaa80e0802446b3f0c6e7a2849146d95427  solver\nWed Dec 30 01:32:36 AM UTC 2026\nstatus 0\n1378d10c5b6f0c3252bb30015de24d84fde4f3bdb70fc547beecb045aaa82f2f  progress\n",
+      "threads": 4,
+      "workflow": "om26-itw30-1a11c984-f16-full-16-d64.1"
+    },
+    "full-16-d8": {
+      "args": [
+        "timeout",
+        "3600",
+        "bash",
+        "-ec",
+        "export PAIR_N=16 PAIR_STOP=full WEIGHT=d8; ./solver --ignored --exact moving3::frozen_tube::weights::trajectory --nocapture; xz -T1 -1 pairs.bin stages.txt weights.txt; sha256sum pairs.bin.xz stages.txt.xz weights.txt.xz"
+      ],
+      "command_sha256": "24e984e4a0df7ed38e1ca696ec152fcc88f41c20a2dbd661bdfa3113792197db",
+      "cpu": 4,
+      "memory": "4Gi",
+      "progress": "\nrunning 1 test\ntest moving3::frozen_tube::weights::trajectory ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 380 filtered out; finished in 1073.77s\n\n28bbf60764cc47cdc57703706de494353e96363ed26b1d42bb5301e8f803f15b  pairs.bin.xz\n0ba933be03e523fa9cfd031354798f7a607057221f19811a0c770585d54b6230  stages.txt.xz\n9f2d1646ed703cff7fd458d68f237cc1706031f7043a42e4b3355cb63c302691  weights.txt.xz\n",
+      "receipt": "Wed Dec 30 01:21:31 AM UTC 2026\nx86_64\n1\nmax 100000\n4294967296\nd6597fc0920f15db15fea851805f1aaa80e0802446b3f0c6e7a2849146d95427  solver\nWed Dec 30 01:39:26 AM UTC 2026\nstatus 0\ne39c4a5de6fb51bc615d47bdd5aa054b6e72ee9e6febc4722b574d4831053b14  progress\n",
+      "threads": 4,
+      "workflow": "om26-itw30-1a11c984-f16-full-16-d8.1"
+    },
+    "full-16-eight": {
+      "args": [
+        "timeout",
+        "3600",
+        "bash",
+        "-ec",
+        "export PAIR_N=16 PAIR_STOP=full WEIGHT=eight; ./solver --ignored --exact moving3::frozen_tube::weights::trajectory --nocapture; xz -T1 -1 pairs.bin stages.txt weights.txt; sha256sum pairs.bin.xz stages.txt.xz weights.txt.xz"
+      ],
+      "command_sha256": "69ee6939d787ef00cc37c22e64c677c5b42a7d7c978f96103b792bda3d03ae2a",
+      "cpu": 4,
+      "memory": "4Gi",
+      "progress": "\nrunning 1 test\ntest moving3::frozen_tube::weights::trajectory ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 380 filtered out; finished in 1065.40s\n\n9f56986530664e3965bbf214f741ab179b0336d7055ab1c2c4fc7dc7f5325d1e  pairs.bin.xz\n61544db3af6e80e8abcc0d43cdb4af5cf1d5de1cec2debef396ade5b50a23540  stages.txt.xz\n9970df774c07b9bd025a88061df800367c8f06f99e7450b4327603dfc4810b0b  weights.txt.xz\n",
+      "receipt": "Wed Dec 30 01:21:55 AM UTC 2026\nx86_64\n1\nmax 100000\n4294967296\nd6597fc0920f15db15fea851805f1aaa80e0802446b3f0c6e7a2849146d95427  solver\nWed Dec 30 01:39:42 AM UTC 2026\nstatus 0\n5cb2a96abdfc5e5212769be6ae99d53b01a805ddb1e8caee8a8404e5acc68df6  progress\n",
+      "threads": 4,
+      "workflow": "om26-itw30-1a11c984-f16-full-16-eight.1"
+    },
+    "full-16-one": {
+      "args": [
+        "timeout",
+        "3600",
+        "bash",
+        "-ec",
+        "export PAIR_N=16 PAIR_STOP=full WEIGHT=one; ./solver --ignored --exact moving3::frozen_tube::weights::trajectory --nocapture; xz -T1 -1 pairs.bin stages.txt weights.txt; sha256sum pairs.bin.xz stages.txt.xz weights.txt.xz"
+      ],
+      "command_sha256": "db17d893fd3ec54f82a2453f4c3acd4f11555cfd4d290445dfad04afb5a2febf",
+      "cpu": 4,
+      "memory": "4Gi",
+      "progress": "\nrunning 1 test\ntest moving3::frozen_tube::weights::trajectory ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 380 filtered out; finished in 1058.16s\n\n7f366c0bea11e2b67665146d3d23d20cfe5b6613f96ff4186b3193cb22432653  pairs.bin.xz\na9cbaaeb14bf1c5f49bc1878ba35a16229db0af467174756980c6fa1e199a233  stages.txt.xz\n0229a06879b4d1c57686695140a3e739926518c3d275c5d5c181ba643bfd2358  weights.txt.xz\n",
+      "receipt": "Wed Dec 30 01:21:29 AM UTC 2026\nx86_64\n1\nmax 100000\n4294967296\nd6597fc0920f15db15fea851805f1aaa80e0802446b3f0c6e7a2849146d95427  solver\nWed Dec 30 01:39:08 AM UTC 2026\nstatus 0\nf312e3c5e426fb6e8ca14f208dae5c86002443591efa11223a4eed80560cf542  progress\n",
+      "threads": 4,
+      "workflow": "om26-itw30-1a11c984-f16-full-16-one.1"
+    },
+    "full-16-quarter": {
+      "args": [
+        "timeout",
+        "3600",
+        "bash",
+        "-ec",
+        "export PAIR_N=16 PAIR_STOP=full WEIGHT=quarter; ./solver --ignored --exact moving3::frozen_tube::weights::trajectory --nocapture; xz -T1 -1 pairs.bin stages.txt weights.txt; sha256sum pairs.bin.xz stages.txt.xz weights.txt.xz"
+      ],
+      "command_sha256": "39d9a1c4a887ae64dc2ca778e5bf28f5c0cb04b3a7acd085534cc872d2681844",
+      "cpu": 4,
+      "memory": "4Gi",
+      "progress": "\nrunning 1 test\ntest moving3::frozen_tube::weights::trajectory ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 380 filtered out; finished in 1073.19s\n\n538f12951f2a95789d5d525f3d4fd20283fae4054be3d3e0634a227e06800450  pairs.bin.xz\nd487fb34f32ce5ef3e6d4476ba7a9d6ab39cc0f5c8d8f69ceab260559399f2cc  stages.txt.xz\n51d0c87ab1fa79c22c2ce4bff37d0905f350d1271478fd5bb3b9f043c30c30cc  weights.txt.xz\n",
+      "receipt": "Wed Dec 30 01:21:25 AM UTC 2026\nx86_64\n1\nmax 100000\n4294967296\nd6597fc0920f15db15fea851805f1aaa80e0802446b3f0c6e7a2849146d95427  solver\nWed Dec 30 01:39:19 AM UTC 2026\nstatus 0\n71160eaff7e41017848c0442967e56d49a32ca78417bc0c26370f8fe1239bf28  progress\n",
+      "threads": 4,
+      "workflow": "om26-itw30-1a11c984-f16-full-16-quarter.1"
+    },
+    "history": {
+      "args": [
+        "timeout",
+        "600",
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_audit.Reader.test_history"
+      ],
+      "command_sha256": "f092a1eddce41331ffc173b6e1f0b3f689cdacbfe7b76c326150481b56da72ef",
+      "cpu": 1,
+      "memory": "3Gi",
+      "progress": "test_history (test_audit.Reader.test_history) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK\n",
+      "receipt": "Wed Dec 30 01:19:00 AM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\n84a8db422f6fed98fb2dc7b3fff03c0177040eb4205f0de6a30a6810a8b34569  audit.py\n209d14faa217539c081a1e7e20e900f6e1a564a680f050cae810b792477c599f  test_audit.py\n014dbac260abe2541caa01713ae2b9f46f52d511e78d3cacc51fd12d274ebba5  reduce.py\nWed Dec 30 01:19:00 AM UTC 2026\nstatus 0\n36c22770520cf723af079c7b82a3151e57ec4de1c9a89b8ff6566c645393ac09  progress\n",
+      "threads": 1,
+      "workflow": "om26-itw30-c58fcd08-reader-history.1"
+    },
+    "identity": {
+      "args": [
+        "timeout",
+        "600",
+        "./solver",
+        "--exact",
+        "moving3::frozen_tube::identity",
+        "--nocapture"
+      ],
+      "command_sha256": "b3707a33cd3e7d4e65f7086c38cf72cc0f88d914a9f92fae7fcfcccc759e7d0e",
+      "cpu": 1,
+      "memory": "3Gi",
+      "progress": "\nrunning 1 test\ntest moving3::frozen_tube::identity ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 380 filtered out; finished in 0.56s\n\n",
+      "receipt": "Wed Dec 30 01:15:50 AM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\nd6597fc0920f15db15fea851805f1aaa80e0802446b3f0c6e7a2849146d95427  solver\nWed Dec 30 01:15:51 AM UTC 2026\nstatus 0\n2af90823f32a04ee389ba2ce1cb7598884f63013adceb5323c762118f2be9c40  progress\n",
+      "threads": 1,
+      "workflow": "om26-itw30-1a11c984-c-identity.1"
+    },
+    "invalid_weight": {
+      "args": [
+        "timeout",
+        "600",
+        "./solver",
+        "--exact",
+        "moving3::frozen_tube::weights::invalid_weight",
+        "--nocapture"
+      ],
+      "command_sha256": "d8aefbb0f3ccf9a1ba62a2f26b25df0c37680e29cf8075fb7b6231b08793b49c",
+      "cpu": 1,
+      "memory": "3Gi",
+      "progress": "\nrunning 1 test\ntest moving3::frozen_tube::weights::invalid_weight ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 380 filtered out; finished in 0.25s\n\n",
+      "receipt": "Wed Dec 30 01:15:54 AM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\nd6597fc0920f15db15fea851805f1aaa80e0802446b3f0c6e7a2849146d95427  solver\nWed Dec 30 01:15:55 AM UTC 2026\nstatus 0\n8e0b7f89bc6c6783d25075837cd721a8994178599a3f322398b48b51b8e25069  progress\n",
+      "threads": 1,
+      "workflow": "om26-itw30-1a11c984-c-invalid-weight.1"
+    },
+    "mesh_identity": {
+      "args": [
+        "timeout",
+        "600",
+        "./solver",
+        "--exact",
+        "moving3::frozen_tube::weights::mesh_identity",
+        "--nocapture"
+      ],
+      "command_sha256": "be3799d4549d4d8de1e9998a12a1500b58c7cc35fb6d4e1fa2f85646d9fc3908",
+      "cpu": 1,
+      "memory": "3Gi",
+      "progress": "\nrunning 1 test\ntest moving3::frozen_tube::weights::mesh_identity ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 380 filtered out; finished in 0.59s\n\n",
+      "receipt": "Wed Dec 30 01:15:48 AM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\nd6597fc0920f15db15fea851805f1aaa80e0802446b3f0c6e7a2849146d95427  solver\nWed Dec 30 01:15:49 AM UTC 2026\nstatus 0\n029587d4eeca00f9436d8d9ce88decb17365f7859c8d7b7ac57744ce08878127  progress\n",
+      "threads": 1,
+      "workflow": "om26-itw30-1a11c984-c-mesh-identity.1"
+    },
+    "no_increment": {
+      "args": [
+        "timeout",
+        "600",
+        "./solver",
+        "--exact",
+        "moving3::frozen_tube::no_increment",
+        "--nocapture"
+      ],
+      "command_sha256": "dd90e194d72f36b5fcce2e05ed733dc9a8e14e9d3e1493321edd3571be010187",
+      "cpu": 1,
+      "memory": "3Gi",
+      "progress": "\nrunning 1 test\ntest moving3::frozen_tube::no_increment ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 380 filtered out; finished in 0.34s\n\n",
+      "receipt": "Wed Dec 30 01:15:52 AM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\nd6597fc0920f15db15fea851805f1aaa80e0802446b3f0c6e7a2849146d95427  solver\nWed Dec 30 01:15:52 AM UTC 2026\nstatus 0\nce80aadd590cb1581226f363e59d5c849017c32df515bf890cf182800ca4c7a2  progress\n",
+      "threads": 1,
+      "workflow": "om26-itw30-1a11c984-c-no-increment.1"
+    },
+    "reject_face_change": {
+      "args": [
+        "timeout",
+        "600",
+        "./solver",
+        "--exact",
+        "moving3::frozen_tube::reject_face_change",
+        "--nocapture"
+      ],
+      "command_sha256": "b3b894155df1cf0d691f82c1f59a9bf6c8254e44b118fd8308953fcc44671b48",
+      "cpu": 1,
+      "memory": "3Gi",
+      "progress": "\nrunning 1 test\ntest moving3::frozen_tube::reject_face_change ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 380 filtered out; finished in 0.22s\n\n",
+      "receipt": "Wed Dec 30 01:16:45 AM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\nd6597fc0920f15db15fea851805f1aaa80e0802446b3f0c6e7a2849146d95427  solver\nWed Dec 30 01:16:45 AM UTC 2026\nstatus 0\n9daaa96f706f73bb9a1551f15d11f34bd293db382c7a78560a13f46872a1927c  progress\n",
+      "threads": 1,
+      "workflow": "om26-itw30-1a11c984-c-reject-face-change.1"
+    },
+    "scoring": {
+      "args": [
+        "timeout",
+        "600",
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_audit.Reader.test_scoring"
+      ],
+      "command_sha256": "a8896ca00b014cd4d64c8df88cb67b7121aab0fa006f54ffd7d61f2118a1f990",
+      "cpu": 1,
+      "memory": "3Gi",
+      "progress": "test_scoring (test_audit.Reader.test_scoring) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+      "receipt": "Wed Dec 30 01:19:02 AM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\n84a8db422f6fed98fb2dc7b3fff03c0177040eb4205f0de6a30a6810a8b34569  audit.py\n209d14faa217539c081a1e7e20e900f6e1a564a680f050cae810b792477c599f  test_audit.py\n014dbac260abe2541caa01713ae2b9f46f52d511e78d3cacc51fd12d274ebba5  reduce.py\nWed Dec 30 01:19:02 AM UTC 2026\nstatus 0\ne5de1365838a6b49c4909796be29a359ffa55cdb4cb6489dec0b1e978f726b8e  progress\n",
+      "threads": 1,
+      "workflow": "om26-itw30-c58fcd08-reader-scoring.1"
+    },
+    "short-16-d64": {
+      "args": [
+        "timeout",
+        "3600",
+        "bash",
+        "-ec",
+        "export PAIR_N=16 PAIR_STOP=short WEIGHT=d64; ./solver --ignored --exact moving3::frozen_tube::weights::trajectory --nocapture; xz -T1 -1 pairs.bin stages.txt weights.txt; sha256sum pairs.bin.xz stages.txt.xz weights.txt.xz"
+      ],
+      "command_sha256": "d5dde4298aebd8aec6e73e77391cb04a11a59d4fcef20a35e9ae27cb49c87de6",
+      "cpu": 4,
+      "memory": "4Gi",
+      "progress": "\nrunning 1 test\ntest moving3::frozen_tube::weights::trajectory ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 380 filtered out; finished in 68.72s\n\n277f432840b98f72bb930d504a74614ae5f8bacefe0943148b7f4d5b9311dedc  pairs.bin.xz\n7d209a39f60ea3bbe65a6af512bba14a86c33c89cf67842d2688d0b1ea3fd548  stages.txt.xz\na5ebde5bb34a9851cff85aecf6ab0fc4c3969e6f191abaf0f420cc605871dadd  weights.txt.xz\n",
+      "receipt": "Wed Dec 30 01:18:49 AM UTC 2026\nx86_64\n1\nmax 100000\n4294967296\nd6597fc0920f15db15fea851805f1aaa80e0802446b3f0c6e7a2849146d95427  solver\nWed Dec 30 01:19:58 AM UTC 2026\nstatus 0\n5adabb23f2b36780559fa54a51175360ab4f0ed7c16d4f9b03bc93292c1fd58e  progress\n",
+      "threads": 4,
+      "workflow": "om26-itw30-1a11c984-s16-short-16-d64.1"
+    },
+    "short-16-d8": {
+      "args": [
+        "timeout",
+        "3600",
+        "bash",
+        "-ec",
+        "export PAIR_N=16 PAIR_STOP=short WEIGHT=d8; ./solver --ignored --exact moving3::frozen_tube::weights::trajectory --nocapture; xz -T1 -1 pairs.bin stages.txt weights.txt; sha256sum pairs.bin.xz stages.txt.xz weights.txt.xz"
+      ],
+      "command_sha256": "8cad5221299d174365025eae6daf5f8d1dbb0ff477457929c7f42c5463d9098b",
+      "cpu": 4,
+      "memory": "4Gi",
+      "progress": "\nrunning 1 test\ntest moving3::frozen_tube::weights::trajectory ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 380 filtered out; finished in 58.07s\n\n51f9238f17d1bcbd7232d13634ccce8c150808daafa2b6b0d8c9b9aa6e85a8ec  pairs.bin.xz\neff65b7baa387b8cdfda3d5611955ce928abd15e97237e88df25ecf0a3a4b491  stages.txt.xz\na2f392528d307aad295af100f143920e90da60bedcff9889afd7f184271a80ca  weights.txt.xz\n",
+      "receipt": "Wed Dec 30 01:18:43 AM UTC 2026\nx86_64\n1\nmax 100000\n4294967296\nd6597fc0920f15db15fea851805f1aaa80e0802446b3f0c6e7a2849146d95427  solver\nWed Dec 30 01:19:42 AM UTC 2026\nstatus 0\n622aec3f8967125e6085675bb90f5277ed55d02a350d4dc78310cb308233b4b8  progress\n",
+      "threads": 4,
+      "workflow": "om26-itw30-1a11c984-s16-short-16-d8.1"
+    },
+    "short-16-eight": {
+      "args": [
+        "timeout",
+        "3600",
+        "bash",
+        "-ec",
+        "export PAIR_N=16 PAIR_STOP=short WEIGHT=eight; ./solver --ignored --exact moving3::frozen_tube::weights::trajectory --nocapture; xz -T1 -1 pairs.bin stages.txt weights.txt; sha256sum pairs.bin.xz stages.txt.xz weights.txt.xz"
+      ],
+      "command_sha256": "162ec13ee26c45ccd68ffd2f622e4805ffef2a6180f65c55b0bc750089b9fef8",
+      "cpu": 4,
+      "memory": "4Gi",
+      "progress": "\nrunning 1 test\ntest moving3::frozen_tube::weights::trajectory ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 380 filtered out; finished in 69.21s\n\nd84521750e532d91041ab4a7451e60644ecd0929bd4f97573b372ae07cb47c92  pairs.bin.xz\n682fccfda6717f355bb3d63460068e8ce292548486c53679b13ac5c255baddce  stages.txt.xz\n3d8a96014c485de1950843a667df0c58eec56cd68d673e871236838227966cbd  weights.txt.xz\n",
+      "receipt": "Wed Dec 30 01:18:50 AM UTC 2026\nx86_64\n1\nmax 100000\n4294967296\nd6597fc0920f15db15fea851805f1aaa80e0802446b3f0c6e7a2849146d95427  solver\nWed Dec 30 01:20:00 AM UTC 2026\nstatus 0\nbabe1a9c8ceaf8af13b16745410fc054fbd526fa40d0bba6fb9056b4fd124492  progress\n",
+      "threads": 4,
+      "workflow": "om26-itw30-1a11c984-s16-short-16-eight.1"
+    },
+    "short-16-mesh": {
+      "args": [
+        "timeout",
+        "3600",
+        "bash",
+        "-ec",
+        "export PAIR_N=16 PAIR_STOP=short WEIGHT=mesh; ./solver --ignored --exact moving3::frozen_tube::weights::trajectory --nocapture; xz -T1 -1 pairs.bin stages.txt weights.txt; sha256sum pairs.bin.xz stages.txt.xz weights.txt.xz"
+      ],
+      "command_sha256": "e914d31b172e42bbce85849af15cf15624c8d39cabbe3307e32aea40a626793f",
+      "cpu": 4,
+      "memory": "4Gi",
+      "progress": "\nrunning 1 test\ntest moving3::frozen_tube::weights::trajectory ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 380 filtered out; finished in 57.40s\n\n0626ace924a447b3be53e4c9bd3a6e9d155f5ae5826a85a293e45c43830a8eaa  pairs.bin.xz\nd90d20ea3a6a92d5e64a0b5116c4c4f4b3803d243c2c214e961ff5fae092a0bf  stages.txt.xz\na4f46f706e1b915bfea22cae9ad9ce7ac44bbc8523d505511c84188b0a31b37e  weights.txt.xz\n",
+      "receipt": "Wed Dec 30 01:18:54 AM UTC 2026\nx86_64\n1\nmax 100000\n4294967296\nd6597fc0920f15db15fea851805f1aaa80e0802446b3f0c6e7a2849146d95427  solver\nWed Dec 30 01:19:52 AM UTC 2026\nstatus 0\n1b5ee6c6e9495a48b13b5b98435e8c8154e359cb73caeabe4f150ee2ac94c13a  progress\n",
+      "threads": 4,
+      "workflow": "om26-itw30-1a11c984-s16-short-16-mesh.1"
+    },
+    "short-16-one": {
+      "args": [
+        "timeout",
+        "3600",
+        "bash",
+        "-ec",
+        "export PAIR_N=16 PAIR_STOP=short WEIGHT=one; ./solver --ignored --exact moving3::frozen_tube::weights::trajectory --nocapture; xz -T1 -1 pairs.bin stages.txt weights.txt; sha256sum pairs.bin.xz stages.txt.xz weights.txt.xz"
+      ],
+      "command_sha256": "510640a49cedcaf0c33f83d8a2ae270b08ec1d29dd6ddab06f45a03d95f765d1",
+      "cpu": 4,
+      "memory": "4Gi",
+      "progress": "\nrunning 1 test\ntest moving3::frozen_tube::weights::trajectory ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 380 filtered out; finished in 69.52s\n\n47c6a0649fa9c39c2673da00f5d7e311b14a411fcea0d672ba157543b61d7d63  pairs.bin.xz\n3c6647fbdb79e16a4ce100d8a396b0b75e3a0d792777059c8347e0b5d0a3409d  stages.txt.xz\n421aa38ec8e5d1741216695dffe41fbd88b1011c838352bbf162750898396538  weights.txt.xz\n",
+      "receipt": "Wed Dec 30 01:18:59 AM UTC 2026\nx86_64\n1\nmax 100000\n4294967296\nd6597fc0920f15db15fea851805f1aaa80e0802446b3f0c6e7a2849146d95427  solver\nWed Dec 30 01:20:09 AM UTC 2026\nstatus 0\n912de696efa169b6582173d0b186e434882ec49e15f490e3b63e0f35f6730b6f  progress\n",
+      "threads": 4,
+      "workflow": "om26-itw30-1a11c984-s16-short-16-one.1"
+    },
+    "short-16-quarter": {
+      "args": [
+        "timeout",
+        "3600",
+        "bash",
+        "-ec",
+        "export PAIR_N=16 PAIR_STOP=short WEIGHT=quarter; ./solver --ignored --exact moving3::frozen_tube::weights::trajectory --nocapture; xz -T1 -1 pairs.bin stages.txt weights.txt; sha256sum pairs.bin.xz stages.txt.xz weights.txt.xz"
+      ],
+      "command_sha256": "7e6cad0562e019dbae70c3c27cfb1f4a7282cbf003171f4d4ed3cd4b04de3b65",
+      "cpu": 4,
+      "memory": "4Gi",
+      "progress": "\nrunning 1 test\ntest moving3::frozen_tube::weights::trajectory ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 380 filtered out; finished in 69.97s\n\na77d5ec4b10b2b5405a3186dd04cbf371ed5c2219b5a586937af7cc1f8cf7e37  pairs.bin.xz\na5ba97b3fab1b9c796004775ec245b7436b21fe9c6e23eba3e2e6f3aeff68ad6  stages.txt.xz\n1592f0690681dd4beaef4bfbff99ed4c1286bbca9b103c8997a4bd0212e2d560  weights.txt.xz\n",
+      "receipt": "Wed Dec 30 01:19:05 AM UTC 2026\nx86_64\n1\nmax 100000\n4294967296\nd6597fc0920f15db15fea851805f1aaa80e0802446b3f0c6e7a2849146d95427  solver\nWed Dec 30 01:20:16 AM UTC 2026\nstatus 0\nd973231e2ed7bce4d26ae71825c01bdab2d93ebebdec2faa7f6bdb30677045dc  progress\n",
+      "threads": 4,
+      "workflow": "om26-itw30-1a11c984-s16-short-16-quarter.1"
+    },
+    "short-32-d64": {
+      "args": [
+        "timeout",
+        "3600",
+        "bash",
+        "-ec",
+        "export PAIR_N=32 PAIR_STOP=short WEIGHT=d64; ./solver --ignored --exact moving3::frozen_tube::weights::trajectory --nocapture; xz -T1 -1 pairs.bin stages.txt weights.txt; sha256sum pairs.bin.xz stages.txt.xz weights.txt.xz"
+      ],
+      "command_sha256": "ef62196fdb5c89d8ba9a3a263cff31d9714aba908549306ccbf9e38b82c6544e",
+      "cpu": 4,
+      "memory": "12Gi",
+      "progress": "\nrunning 1 test\ntest moving3::frozen_tube::weights::trajectory ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 380 filtered out; finished in 1003.62s\n\ndc3f3d81c8be9fb5d0b83508680d6bfa01d9be66eec63b17977ac79330e1302b  pairs.bin.xz\n1af466dbe7d47b9bdd5e4778221572d4bde38519e54f5f3b6d3ac5cb95791d0b  stages.txt.xz\n2104a4a7ace0d3a2a8e8e3e5831dfc8b03a1a6ddaca429ad790d855161ff118b  weights.txt.xz\n",
+      "receipt": "Wed Dec 30 01:18:41 AM UTC 2026\nx86_64\n1\nmax 100000\n12884901888\nd6597fc0920f15db15fea851805f1aaa80e0802446b3f0c6e7a2849146d95427  solver\nWed Dec 30 01:35:26 AM UTC 2026\nstatus 0\n3c226bdd53ea8c325c0a4876e7236878c58828c067fd714d7f925d3ce6db97e2  progress\n",
+      "threads": 4,
+      "workflow": "om26-itw30-1a11c984-s32-short-32-d64.1"
+    },
+    "short-32-d8": {
+      "args": [
+        "timeout",
+        "3600",
+        "bash",
+        "-ec",
+        "export PAIR_N=32 PAIR_STOP=short WEIGHT=d8; ./solver --ignored --exact moving3::frozen_tube::weights::trajectory --nocapture; xz -T1 -1 pairs.bin stages.txt weights.txt; sha256sum pairs.bin.xz stages.txt.xz weights.txt.xz"
+      ],
+      "command_sha256": "ba284d2e69b373f8034fb187db2a79aef82e09edce22d8ee3944bef00ee1f806",
+      "cpu": 4,
+      "memory": "12Gi",
+      "progress": "\nrunning 1 test\ntest moving3::frozen_tube::weights::trajectory ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 380 filtered out; finished in 1012.45s\n\nc6d7bf9e1d8788b34b74e4f9206300c78c6fc644185f2a25a1fa02cdd7bb9ed8  pairs.bin.xz\n5db9615975f51eb04eadca9d3e3878d4b4afdbc9246be01eccee25ec28a4d1a1  stages.txt.xz\n8656961bd732b07214b0564f3ec32e87db389185e1251d25004813b56eb709d4  weights.txt.xz\n",
+      "receipt": "Wed Dec 30 01:18:52 AM UTC 2026\nx86_64\n1\nmax 100000\n12884901888\nd6597fc0920f15db15fea851805f1aaa80e0802446b3f0c6e7a2849146d95427  solver\nWed Dec 30 01:35:46 AM UTC 2026\nstatus 0\n0d41c482cc7063050309fa20673696b26bf305c0df2d496d8c1d2e363a93b302  progress\n",
+      "threads": 4,
+      "workflow": "om26-itw30-1a11c984-s32-short-32-d8.1"
+    },
+    "short-32-eight": {
+      "args": [
+        "timeout",
+        "3600",
+        "bash",
+        "-ec",
+        "export PAIR_N=32 PAIR_STOP=short WEIGHT=eight; ./solver --ignored --exact moving3::frozen_tube::weights::trajectory --nocapture; xz -T1 -1 pairs.bin stages.txt weights.txt; sha256sum pairs.bin.xz stages.txt.xz weights.txt.xz"
+      ],
+      "command_sha256": "b5d79f21bd6e99fbccf25bca8a9de930571a3dcd4f9a773b699bbfc52fb91c33",
+      "cpu": 4,
+      "memory": "12Gi",
+      "progress": "\nrunning 1 test\ntest moving3::frozen_tube::weights::trajectory ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 380 filtered out; finished in 1003.75s\n\n3cfe3c4d82eeeef2e60c11266efa0f97700f5641b9c872730c7b38f7cfbb6820  pairs.bin.xz\n624a756e323cab37282ffc9a91fdaffc4bb8029e149281e212ec1a87a84ab7fa  stages.txt.xz\nc4c314fa289742d3c7da78df2152dae061142053b64510a398c6ae670a404ad5  weights.txt.xz\n",
+      "receipt": "Wed Dec 30 01:18:40 AM UTC 2026\nx86_64\n1\nmax 100000\n12884901888\nd6597fc0920f15db15fea851805f1aaa80e0802446b3f0c6e7a2849146d95427  solver\nWed Dec 30 01:35:25 AM UTC 2026\nstatus 0\nf53f574201ffbf70490ffac10ec36c376f8bb90a9e74369a739ed8ff42b6e4d3  progress\n",
+      "threads": 4,
+      "workflow": "om26-itw30-1a11c984-s32-short-32-eight.1"
+    },
+    "short-32-mesh": {
+      "args": [
+        "timeout",
+        "3600",
+        "bash",
+        "-ec",
+        "export PAIR_N=32 PAIR_STOP=short WEIGHT=mesh; ./solver --ignored --exact moving3::frozen_tube::weights::trajectory --nocapture; xz -T1 -1 pairs.bin stages.txt weights.txt; sha256sum pairs.bin.xz stages.txt.xz weights.txt.xz"
+      ],
+      "command_sha256": "9e16b9417cbef2ab331344c6bdd418379cb29a79ae04465fad41fc134e469020",
+      "cpu": 4,
+      "memory": "12Gi",
+      "progress": "\nrunning 1 test\ntest moving3::frozen_tube::weights::trajectory ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 380 filtered out; finished in 1005.26s\n\nd40b74f61b650884fda73a52af0f4786840512a3ecc946b88ad9d0000d020d5b  pairs.bin.xz\n68280706a002b630f95badb66e30abfd0e2e412d0301c1aec052b478a10508e4  stages.txt.xz\n146669f575b0af0be2ab4592724014a1db0be7f49b1c584eda4ca4ba9c2a5139  weights.txt.xz\n",
+      "receipt": "Wed Dec 30 01:18:45 AM UTC 2026\nx86_64\n1\nmax 100000\n12884901888\nd6597fc0920f15db15fea851805f1aaa80e0802446b3f0c6e7a2849146d95427  solver\nWed Dec 30 01:35:32 AM UTC 2026\nstatus 0\n94d64219ddd020deea3ff5daebd0b195f1ca6ca5cb23e4643b29e80e05a3ea13  progress\n",
+      "threads": 4,
+      "workflow": "om26-itw30-1a11c984-s32-short-32-mesh.1"
+    },
+    "short-32-one": {
+      "args": [
+        "timeout",
+        "3600",
+        "bash",
+        "-ec",
+        "export PAIR_N=32 PAIR_STOP=short WEIGHT=one; ./solver --ignored --exact moving3::frozen_tube::weights::trajectory --nocapture; xz -T1 -1 pairs.bin stages.txt weights.txt; sha256sum pairs.bin.xz stages.txt.xz weights.txt.xz"
+      ],
+      "command_sha256": "9e9583c1e85345781fe34436b999c020de63005aaae31f3fe4003f7982439166",
+      "cpu": 4,
+      "memory": "12Gi",
+      "progress": "\nrunning 1 test\ntest moving3::frozen_tube::weights::trajectory ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 380 filtered out; finished in 1004.44s\n\n5fe061df079636303b4d245d64ae71d40a33933a09d756e4bf2425f08e16d7b7  pairs.bin.xz\n18842a3f4837dbf551570707dc5b321a684f7c48660b126b0b0184c736a3fccd  stages.txt.xz\n76f1d0ac1b32269071f9dd89cd6e88252d6a005f1b81064063c1c5d5ab5ec302  weights.txt.xz\n",
+      "receipt": "Wed Dec 30 01:19:07 AM UTC 2026\nx86_64\n1\nmax 100000\n12884901888\nd6597fc0920f15db15fea851805f1aaa80e0802446b3f0c6e7a2849146d95427  solver\nWed Dec 30 01:35:53 AM UTC 2026\nstatus 0\n0e21e22145a8d62ae62ae47dddcbfee197b0cf94a990bd72b56048f6b8ee5041  progress\n",
+      "threads": 4,
+      "workflow": "om26-itw30-1a11c984-s32-short-32-one.1"
+    },
+    "short-32-quarter": {
+      "args": [
+        "timeout",
+        "3600",
+        "bash",
+        "-ec",
+        "export PAIR_N=32 PAIR_STOP=short WEIGHT=quarter; ./solver --ignored --exact moving3::frozen_tube::weights::trajectory --nocapture; xz -T1 -1 pairs.bin stages.txt weights.txt; sha256sum pairs.bin.xz stages.txt.xz weights.txt.xz"
+      ],
+      "command_sha256": "434deb1602c3f5530335589050fd53131f7edd94fd42e7e31919da15be975de9",
+      "cpu": 4,
+      "memory": "12Gi",
+      "progress": "\nrunning 1 test\ntest moving3::frozen_tube::weights::trajectory ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 380 filtered out; finished in 996.59s\n\n2b1823d225023fba2f3bd7e95d8081c3778e77a09579e6004c5bc8e71bc9ffac  pairs.bin.xz\n412766a890fe3042f0eb46358cc1fdc4487f89a02fee235143c087ecdb048ad9  stages.txt.xz\n8ec816b7fd706f0b687c34febb9047494b97a194034029a50eaf9ab6b4e7903d  weights.txt.xz\n",
+      "receipt": "Wed Dec 30 01:18:30 AM UTC 2026\nx86_64\n1\nmax 100000\n12884901888\nd6597fc0920f15db15fea851805f1aaa80e0802446b3f0c6e7a2849146d95427  solver\nWed Dec 30 01:35:08 AM UTC 2026\nstatus 0\n72d81b61a77736d0771ceb977a9b7addd29ef0f2abd2812feb7e217e808be126  progress\n",
+      "threads": 4,
+      "workflow": "om26-itw30-1a11c984-s32-short-32-quarter.1"
+    },
+    "solves": {
+      "args": [
+        "timeout",
+        "600",
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_audit.Reader.test_solves"
+      ],
+      "command_sha256": "dd5ffa46723e6c3c7fb32d7f43b6f12a6665c87978b01896ddef03c3031fa864",
+      "cpu": 1,
+      "memory": "3Gi",
+      "progress": "test_solves (test_audit.Reader.test_solves) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+      "receipt": "Wed Dec 30 01:18:56 AM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\n84a8db422f6fed98fb2dc7b3fff03c0177040eb4205f0de6a30a6810a8b34569  audit.py\n209d14faa217539c081a1e7e20e900f6e1a564a680f050cae810b792477c599f  test_audit.py\n014dbac260abe2541caa01713ae2b9f46f52d511e78d3cacc51fd12d274ebba5  reduce.py\nWed Dec 30 01:18:56 AM UTC 2026\nstatus 0\n37b0f2a0c6036d818b893fdfa9c8601ce3ad9ca4a760a6aa52b9530e71fb466f  progress\n",
+      "threads": 1,
+      "workflow": "om26-itw30-c58fcd08-reader-solves.1"
+    },
+    "squared_remainder": {
+      "args": [
+        "timeout",
+        "600",
+        "./solver",
+        "--exact",
+        "moving3::frozen_tube::weights::squared_remainder",
+        "--nocapture"
+      ],
+      "command_sha256": "65891335527d3192cabee79a8f56fa65e1984195002fe5fc000d94b092e5ac82",
+      "cpu": 1,
+      "memory": "3Gi",
+      "progress": "\nrunning 1 test\ntest moving3::frozen_tube::weights::squared_remainder ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 380 filtered out; finished in 0.30s\n\n",
+      "receipt": "Wed Dec 30 01:16:26 AM UTC 2026\nx86_64\n1\nmax 100000\n3221225472\nd6597fc0920f15db15fea851805f1aaa80e0802446b3f0c6e7a2849146d95427  solver\nWed Dec 30 01:16:27 AM UTC 2026\nstatus 0\n0a1cf02122c607479afc1c8a640c1b4ce2ec13ee09dee85a250bf973739fa746  progress\n",
+      "threads": 1,
+      "workflow": "om26-itw30-1a11c984-c-squared-remainder.1"
+    }
+  },
+  "solver_sha256": "d6597fc0920f15db15fea851805f1aaa80e0802446b3f0c6e7a2849146d95427",
+  "solver_source": "1a11c98428e10ff56d69616ce7352bdf30e0ad96"
+}

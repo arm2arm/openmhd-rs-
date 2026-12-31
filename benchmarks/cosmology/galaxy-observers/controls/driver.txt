@@ -1,0 +1,6 @@
+test_driver (__main__.Observers.test_driver) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+OK

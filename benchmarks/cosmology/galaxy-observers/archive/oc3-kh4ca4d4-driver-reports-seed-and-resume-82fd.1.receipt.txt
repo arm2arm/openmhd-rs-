@@ -1,0 +1,6 @@
+Sat Dec 26 10:40:37 PM UTC 2026
+x86_64
+max 100000
+71d3135140daf36a874e594eeecea23e50596c0a6700ac5cfbe402817a03b8c2  solver
+Sat Dec 26 10:40:37 PM UTC 2026
+status 0

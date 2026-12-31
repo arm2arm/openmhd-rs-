@@ -2,6 +2,25 @@
 
 Use the [GitHub Issues tab](https://github.com/arm2arm/openmhd-rs-/issues) to track tasks. This file is a version-controlled map of milestone dependencies and proposed acceptance criteria.
 
+## Seven open issues on 30 December 2026
+
+The GitHub list at 14:23 UTC spans several [roadmap items](ROADMAP.md).
+The following links include local results under review.
+
+| Issue | What the latest comparisons leave open |
+| --- | --- |
+| [#9](https://github.com/arm2arm/openmhd-rs-/issues/9) · 3D MHD | The [Figure 15 rim test](../benchmarks/m2/inclined-tube/recovery/rim-history/README.md) preserved the ordering of the two resolutions but raised three magnetic divergence estimates. Agreement with the published curves remains open. |
+| [#66](https://github.com/arm2arm/openmhd-rs-/issues/66) · matched dark matter | The [close-pair clock restarts](../benchmarks/cosmology/nonlinear-clock/softening/histories/crossing-restart/RESULTS.md) reproduce six snapshots. The [halo comparison](../benchmarks/cosmology/nonlinear-clock/softening/histories/matched-objects/RESULTS.md) still gives 35 against 42 in one bin. |
+| [#486](https://github.com/arm2arm/openmhd-rs-/issues/486) · magnetic discs | The [static field check](../benchmarks/galaxy/stellar-winds/magnetic/COLUMNS.md) passed. The [48 pc pilots](../benchmarks/galaxy/stellar-winds/magnetic/DAMPING.md) leave a matched damped 40 pc control and magnetic boundary checks open. |
+| [#488](https://github.com/arm2arm/openmhd-rs-/issues/488) · maintenance | The [repository and workflow review](MAINTENANCE_REVIEW_20261230.md) identifies archived work, unique histories and outstanding cluster checks. |
+| [#492](https://github.com/arm2arm/openmhd-rs-/issues/492) · rotating collapse | A [centered opening kick](../benchmarks/gravity/blob-surface/isolated/projected/stencil/cross/RESULTS.md) raised the minimum closing error on all 256 recorded steps. The combined error, isolated boundary force and outflow still need verification. |
+| [#546](https://github.com/arm2arm/openmhd-rs-/issues/546) · UV reionization | [Serial and MPI UV histories](../benchmarks/cosmology/ultraviolet/README.md) include explicit prehistory and matched synthetic controls. Resolve the pressure mismatch and timestep sensitivity and verify physical FG20 execution on an authorized private route. |
+| [#547](https://github.com/arm2arm/openmhd-rs-/issues/547) · Cooling tables | [Thermal source controls](../benchmarks/cosmology/cooling-tables/coupled/README.md) exercise primordial tables and hot carbon gas. Enriched low-temperature rates, shielding, star formation and BH fueling need matched validation. |
+
+Both additions belong to [C3](https://github.com/arm2arm/openmhd-rs-/milestone/2).
+The [current controls](galaxy/COSMIC_STARS.md#radiation-and-cooling-in-cosmological-runs)
+remain reproducible.
+
 ## Update on 27 December 2026
 
 [#15](https://github.com/arm2arm/openmhd-rs-/issues/15) closes on a magnetized slab.

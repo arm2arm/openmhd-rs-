@@ -1,0 +1,25 @@
+{
+  "cpu": 1,
+  "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+  "launcher_revision": "03295c40d45849c76fc3fca62a61e9b096b761fa",
+  "memory": "2Gi",
+  "runs": {
+    "scores": {
+      "args": [
+        "python3",
+        "-B",
+        "shock/planes/inertia/reduce.py",
+        ".",
+        "profiles.json"
+      ],
+      "command_sha256": "3b58e1f33a6c07d627549208048c1b845579cabc89cb980c65701b0555d79122",
+      "ended": "2026-12-30T16:16:15",
+      "name": "om26-inert-03295c40-scores.1",
+      "output_sha256": "7d864e66383511901f871b29e65d2dfe023e48faa923313775f2d1a6003c843c",
+      "progress": null,
+      "receipt": "Wed Dec 30 04:16:06 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n3b58e1f33a6c07d627549208048c1b845579cabc89cb980c65701b0555d79122  execute.sh\nWed Dec 30 04:16:06 PM UTC 2026\nstatus 0\n7d864e66383511901f871b29e65d2dfe023e48faa923313775f2d1a6003c843c  progress\n53697c817b765cb5a79d696a87ace779fdb60de111d6898322e54dded27b8232  scores.json\n",
+      "started": "2026-12-30T16:16:03"
+    }
+  },
+  "threads": 1
+}

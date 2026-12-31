@@ -1,0 +1,20 @@
+om26-msj-c6f63bc90-payment.1
+c9a66e312daceba7a15120a8d1b4d75d316cf45f9a8462dfbcf8c1319c5f7b63  execute.sh
+
+running 1 test
+test magnetic::carried::heat::tests::crossing::direct_heat_keeps_every_payment_and_resets ... PLACEMENT true 1 1.0000000000000026e-5
+PLACEMENT false 83 9.9999999999991589e-6
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 101 filtered out; finished in 0.04s
+
+--- REANA receipt ---
+Wed Dec 30 10:07:04 AM UTC 2026
+x86_64
+1
+max 100000
+4294967296
+c1f9d14be8e3a06ffa98f6fc43f1647600f251337828d22d4a7e52154658337e  solver
+Wed Dec 30 10:07:05 AM UTC 2026
+status 0
+3a5b623f8097e32140b6af23a7aee7825188016063c316e2153f6dee96088df9  progress

@@ -1,0 +1,57 @@
+{
+  "cpu": 1,
+  "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+  "launcher_revision": "ed5f435e67ec016f83add74ca14a5b348cf99eea",
+  "memory": "2Gi",
+  "runs": {
+    "boost": {
+      "args": [
+        "./unit",
+        "--exact",
+        "material::collision::tests::strain_velocity_first_step_energy_and_boost",
+        "--nocapture"
+      ],
+      "command_sha256": "0699e04114baa6ef344bcf730b41e8065a87bd0b0df31f3cfca58c6ff3c7cf18",
+      "ended": "2026-12-30T19:13:04",
+      "name": "om26-win-ed5f435e-boost.1",
+      "output_sha256": "3e32f7049737c7a00b90607ec9ea8360eb5ff5ad1b33d1708bcd526087f47547",
+      "outputs": {},
+      "progress": "\nrunning 1 test\ntest material::collision::tests::strain_velocity_first_step_energy_and_boost ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 78 filtered out; finished in 0.00s\n\n",
+      "receipt": "Wed Dec 30 07:12:59 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\nPython 3.11.6\n0699e04114baa6ef344bcf730b41e8065a87bd0b0df31f3cfca58c6ff3c7cf18  execute.sh\nWed Dec 30 07:12:59 PM UTC 2026\nstatus 0\n3e32f7049737c7a00b90607ec9ea8360eb5ff5ad1b33d1708bcd526087f47547  progress\n",
+      "started": "2026-12-30T19:12:58"
+    },
+    "grid": {
+      "args": [
+        "./unit",
+        "--exact",
+        "material::collision::tests::collision_grid_and_frame_inventory",
+        "--nocapture"
+      ],
+      "command_sha256": "f56d714dd65a6e722f5d73b310a4f23482c79a73eca2d19575bb632c849ce6e1",
+      "ended": "2026-12-30T19:12:35",
+      "name": "om26-win-ed5f435e-grid.1",
+      "output_sha256": "5b3449a41f7480696814e88d0f9d5355ca25ec1f3c583a5e3b4ac059848ff360",
+      "outputs": {},
+      "progress": "\nrunning 1 test\ntest material::collision::tests::collision_grid_and_frame_inventory ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 78 filtered out; finished in 0.00s\n\n",
+      "receipt": "Wed Dec 30 07:12:30 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\nPython 3.11.6\nf56d714dd65a6e722f5d73b310a4f23482c79a73eca2d19575bb632c849ce6e1  execute.sh\nWed Dec 30 07:12:30 PM UTC 2026\nstatus 0\n5b3449a41f7480696814e88d0f9d5355ca25ec1f3c583a5e3b4ac059848ff360  progress\n",
+      "started": "2026-12-30T19:12:28"
+    },
+    "impulses": {
+      "args": [
+        "./unit",
+        "--exact",
+        "material::collision::tests::collision_impulses_cancel_pairwise",
+        "--nocapture"
+      ],
+      "command_sha256": "0971ca54c4b6384cf60193f14f0c01670e9ddb53d53719d0769b491e630278bb",
+      "ended": "2026-12-30T19:12:09",
+      "name": "om26-win-ed5f435e-impulses.1",
+      "output_sha256": "f0c67da5337698814745963e8c52bf18401c06ee8caa20293a2bde92432e9615",
+      "outputs": {},
+      "progress": "\nrunning 1 test\ntest material::collision::tests::collision_impulses_cancel_pairwise ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 78 filtered out; finished in 0.00s\n\n",
+      "receipt": "Wed Dec 30 07:12:01 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\nPython 3.11.6\n0971ca54c4b6384cf60193f14f0c01670e9ddb53d53719d0769b491e630278bb  execute.sh\nWed Dec 30 07:12:01 PM UTC 2026\nstatus 0\nf0c67da5337698814745963e8c52bf18401c06ee8caa20293a2bde92432e9615  progress\n",
+      "started": "2026-12-30T19:12:00"
+    }
+  },
+  "threads": 1
+}

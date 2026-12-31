@@ -1,0 +1,92 @@
+[
+  {
+    "args": [
+      "python3",
+      "-B",
+      "test_bridges.py",
+      "Bridges.test_indirect",
+      "-v"
+    ],
+    "command_sha256": "44ff6609608564c0b5ad2038cdebdbddbe80700f405a24750533a54860578c24",
+    "cpu": 1,
+    "end": "Tue Dec 29 11:32:37 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "adaptive_overlap.py": "0031322c127b0e24313376248c791fd0d638daaaf84fd82605d571e2659f364d",
+      "bridges.py": "9d8aa1d3b6dd43d61613ff742f8564aa41c396711c38ab2bb4a1a61304e4666d",
+      "ledger.py": "420a86a94584910f733aeabc01bf55fca260a8e1c79c0809ef16794b08f7aacf",
+      "test_bridges.py": "feb3fadd7c94260259b5c5de29516896b83aae0db2b38e64ba358be192cba292"
+    },
+    "memory": "1Gi",
+    "name": "c1a30-bridge01-indirect.1",
+    "output_sha256": "850548e47a68a667226c4636fc5ba7d8d05db0f7f10e280c46bbb7531abe8537",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "1073741824"
+    ],
+    "start": "Tue Dec 29 11:32:37 PM UTC 2026",
+    "threads": 1
+  },
+  {
+    "args": [
+      "python3",
+      "-B",
+      "test_bridges.py",
+      "Bridges.test_periodic",
+      "-v"
+    ],
+    "command_sha256": "6f301c279c87833321368283d63e45b2e6c9f8d8c9d3362e0963838ce9b4dafe",
+    "cpu": 1,
+    "end": "Tue Dec 29 11:32:42 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "adaptive_overlap.py": "0031322c127b0e24313376248c791fd0d638daaaf84fd82605d571e2659f364d",
+      "bridges.py": "9d8aa1d3b6dd43d61613ff742f8564aa41c396711c38ab2bb4a1a61304e4666d",
+      "ledger.py": "420a86a94584910f733aeabc01bf55fca260a8e1c79c0809ef16794b08f7aacf",
+      "test_bridges.py": "feb3fadd7c94260259b5c5de29516896b83aae0db2b38e64ba358be192cba292"
+    },
+    "memory": "1Gi",
+    "name": "c1a30-bridge01-periodic.1",
+    "output_sha256": "62b0a6b982fb4f357f28fd742d3b515634dda157596f758b84d958369eb0ac23",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "1073741824"
+    ],
+    "start": "Tue Dec 29 11:32:42 PM UTC 2026",
+    "threads": 1
+  },
+  {
+    "args": [
+      "python3",
+      "-B",
+      "test_bridges.py",
+      "Bridges.test_sets",
+      "-v"
+    ],
+    "command_sha256": "c51b12ebed84080f4fae6c27e11bdeb8c5b6be4fdea45d61e53cbfe51a8a947f",
+    "cpu": 1,
+    "end": "Tue Dec 29 11:32:39 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "adaptive_overlap.py": "0031322c127b0e24313376248c791fd0d638daaaf84fd82605d571e2659f364d",
+      "bridges.py": "9d8aa1d3b6dd43d61613ff742f8564aa41c396711c38ab2bb4a1a61304e4666d",
+      "ledger.py": "420a86a94584910f733aeabc01bf55fca260a8e1c79c0809ef16794b08f7aacf",
+      "test_bridges.py": "feb3fadd7c94260259b5c5de29516896b83aae0db2b38e64ba358be192cba292"
+    },
+    "memory": "1Gi",
+    "name": "c1a30-bridge01-sets.1",
+    "output_sha256": "762b7cded998ccfe338c00cc5d292da64f8b6ccfc026cde91ddb515a49fe2418",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "1073741824"
+    ],
+    "start": "Tue Dec 29 11:32:39 PM UTC 2026",
+    "threads": 1
+  }
+]

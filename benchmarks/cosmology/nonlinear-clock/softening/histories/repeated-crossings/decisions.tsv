@@ -1,0 +1,4 @@
+case	r0	r1	next_r1	next_r2	proposed	holds	final	if_previous_applied	final_counts	kicks
+same_pair_exits_without_inheriting_either_hold	0.0105	0.004499216502	0.004499216502	0.01949561165	[[3,3],[2,2],[2,2]]	[[[100,2,3],[103,2,3]],[]]	[2,2]	[3,3]	[0,0,2]	[0,0,8]
+a_new_slowdown_reuses_only_the_previous_proposal	0.009	0.07899434753	0.0129006698	0.001902770001	[[3,2,2],[2,0,1],[1,0,0]]	[[[100,2,3]],[[100,1,2]]]	[2,0,0]	[3,0,0]	[2,0,1]	[2,0,16]
+a_faster_encounter_refines_immediately_after_a_hold	0.009	0.07899450826	0.05400354052	0.008014052514	[[2,1,0],[1,0,0],[3,0,0]]	[[[100,1,2]],[]]	[3,0,0]	[3,0,0]	[2,0,0,1]	[2,0,0,32]

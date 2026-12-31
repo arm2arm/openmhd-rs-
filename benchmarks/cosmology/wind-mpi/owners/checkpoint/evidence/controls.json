@@ -1,0 +1,243 @@
+{
+  "codegen_units": 16,
+  "lto": "off",
+  "platform": "x86_64-unknown-linux-gnu",
+  "profile": "release",
+  "revision": "6c280ce0495e255cf1d377384a19faba2741c640",
+  "runs": {
+    "bounded_io_calls": {
+      "args": [
+        "./solver",
+        "--exact",
+        "cosmic::stars::checkpoint::divided::pages::transfers::bounded_io_calls",
+        "--nocapture"
+      ],
+      "command_sha256": "c100c67247d9a1178b1fdaf8763f22777414ae0631caceef67fcfe0fc0442951",
+      "cpu": 1,
+      "end": "Wed Dec 30 01:35:04 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "e5a3a7eed16ed9a11790d1c16c5e0a2381ae93e7ece7da39f09c5335ceaff8a3"
+      },
+      "memory": "2Gi",
+      "name": "om26-c3ck306c280ce0bounded-io-calls-test.1",
+      "output_sha256": "fd146cf3d2a546e3fa7ec18dad1fdc84bae53400975fbcd9d92c193a7df07b57",
+      "progress": "\nrunning 1 test\ntest cosmic::stars::checkpoint::divided::pages::transfers::bounded_io_calls ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 178 filtered out; finished in 0.00s\n\n",
+      "receipt": "Wed Dec 30 01:35:03 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\ne5a3a7eed16ed9a11790d1c16c5e0a2381ae93e7ece7da39f09c5335ceaff8a3  solver\nWed Dec 30 01:35:04 PM UTC 2026\nstatus 0\nfd146cf3d2a546e3fa7ec18dad1fdc84bae53400975fbcd9d92c193a7df07b57  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "resumed": false,
+      "start": "Wed Dec 30 01:35:03 PM UTC 2026",
+      "threads": 1
+    },
+    "changed_reader_period": {
+      "args": [
+        "./solver",
+        "--exact",
+        "cosmic::stars::checkpoint::divided::pages::transfers::changed_reader_period",
+        "--nocapture"
+      ],
+      "command_sha256": "c396486811bddabcae3375f0bc315c69cbc1f86ba7b34848899130ce99e61287",
+      "cpu": 1,
+      "end": "Wed Dec 30 01:35:00 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "e5a3a7eed16ed9a11790d1c16c5e0a2381ae93e7ece7da39f09c5335ceaff8a3"
+      },
+      "memory": "2Gi",
+      "name": "om26-c3ck306c280ce0changed-reader-period-test.1",
+      "output_sha256": "1e93b35334095db31c97e3d1e653d7328a3dc431fecb02826816fc9ad3b1b4d1",
+      "progress": "\nrunning 1 test\ntest cosmic::stars::checkpoint::divided::pages::transfers::changed_reader_period ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 178 filtered out; finished in 0.01s\n\n",
+      "receipt": "Wed Dec 30 01:35:00 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\ne5a3a7eed16ed9a11790d1c16c5e0a2381ae93e7ece7da39f09c5335ceaff8a3  solver\nWed Dec 30 01:35:00 PM UTC 2026\nstatus 0\n1e93b35334095db31c97e3d1e653d7328a3dc431fecb02826816fc9ad3b1b4d1  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "resumed": false,
+      "start": "Wed Dec 30 01:35:00 PM UTC 2026",
+      "threads": 1
+    },
+    "empty_writers_and_ranges": {
+      "args": [
+        "./solver",
+        "--exact",
+        "cosmic::stars::checkpoint::divided::pages::transfers::empty_writers_and_ranges",
+        "--nocapture"
+      ],
+      "command_sha256": "eb30f44a5a3ca2108033eee87710fedf6e998f25cfe4b1f7f47f022728aff9dc",
+      "cpu": 1,
+      "end": "Wed Dec 30 01:35:10 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "e5a3a7eed16ed9a11790d1c16c5e0a2381ae93e7ece7da39f09c5335ceaff8a3"
+      },
+      "memory": "2Gi",
+      "name": "om26-c3ck306c280ce0empty-writers-and-ranges-test.1",
+      "output_sha256": "54f72d73096b2fee2bc93a08381ae26bc5217a354e8e2e936ce1e1387e13cf1c",
+      "progress": "\nrunning 1 test\ntest cosmic::stars::checkpoint::divided::pages::transfers::empty_writers_and_ranges ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 178 filtered out; finished in 0.00s\n\n",
+      "receipt": "Wed Dec 30 01:35:10 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\ne5a3a7eed16ed9a11790d1c16c5e0a2381ae93e7ece7da39f09c5335ceaff8a3  solver\nWed Dec 30 01:35:10 PM UTC 2026\nstatus 0\n54f72d73096b2fee2bc93a08381ae26bc5217a354e8e2e936ce1e1387e13cf1c  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "resumed": false,
+      "start": "Wed Dec 30 01:35:10 PM UTC 2026",
+      "threads": 1
+    },
+    "failed_write_stays_failed": {
+      "args": [
+        "./solver",
+        "--exact",
+        "cosmic::stars::checkpoint::divided::pages::transfers::failed_write_stays_failed",
+        "--nocapture"
+      ],
+      "command_sha256": "7d4a14126eaffb704bcc9c013b1b5b21c31b0787a773605d76e6a94e842605ac",
+      "cpu": 1,
+      "end": "Wed Dec 30 01:35:06 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "e5a3a7eed16ed9a11790d1c16c5e0a2381ae93e7ece7da39f09c5335ceaff8a3"
+      },
+      "memory": "2Gi",
+      "name": "om26-c3ck306c280ce0failed-write-stays-failed-test.1",
+      "output_sha256": "5cdc70aca6f75e5abeb6fa51569b26160a5e460581a57def66bf84321089a4b0",
+      "progress": "\nrunning 1 test\ntest cosmic::stars::checkpoint::divided::pages::transfers::failed_write_stays_failed ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 178 filtered out; finished in 0.00s\n\n",
+      "receipt": "Wed Dec 30 01:35:06 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\ne5a3a7eed16ed9a11790d1c16c5e0a2381ae93e7ece7da39f09c5335ceaff8a3  solver\nWed Dec 30 01:35:06 PM UTC 2026\nstatus 0\n5cdc70aca6f75e5abeb6fa51569b26160a5e460581a57def66bf84321089a4b0  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "resumed": false,
+      "start": "Wed Dec 30 01:35:06 PM UTC 2026",
+      "threads": 1
+    },
+    "late_corruption_and_truncation": {
+      "args": [
+        "./solver",
+        "--exact",
+        "cosmic::stars::checkpoint::divided::pages::transfers::late_corruption_and_truncation",
+        "--nocapture"
+      ],
+      "command_sha256": "9a7546479b81b1dab5e9ea00214bcf10d0acce601ea7792d34a4d5ea18cdcf11",
+      "cpu": 1,
+      "end": "Wed Dec 30 01:35:02 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "e5a3a7eed16ed9a11790d1c16c5e0a2381ae93e7ece7da39f09c5335ceaff8a3"
+      },
+      "memory": "2Gi",
+      "name": "om26-c3ck306c280ce0late-corruption-and-truncation-test.1",
+      "output_sha256": "10bd8e7e229db70b22f984e7a536f3bf1f07f39e35e1e0d22795bb797da35ec0",
+      "progress": "\nrunning 1 test\ntest cosmic::stars::checkpoint::divided::pages::transfers::late_corruption_and_truncation ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 178 filtered out; finished in 0.00s\n\n",
+      "receipt": "Wed Dec 30 01:35:01 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\ne5a3a7eed16ed9a11790d1c16c5e0a2381ae93e7ece7da39f09c5335ceaff8a3  solver\nWed Dec 30 01:35:02 PM UTC 2026\nstatus 0\n10bd8e7e229db70b22f984e7a536f3bf1f07f39e35e1e0d22795bb797da35ec0  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "resumed": false,
+      "start": "Wed Dec 30 01:35:01 PM UTC 2026",
+      "threads": 1
+    },
+    "new_reader_checks_even_the_unused_prefix_of_a_partial_page": {
+      "args": [
+        "./solver",
+        "--exact",
+        "cosmic::stars::checkpoint::divided::pages::tests::new_reader_checks_even_the_unused_prefix_of_a_partial_page",
+        "--nocapture"
+      ],
+      "command_sha256": "410326abb108e71ec493ac238428c7ae8e0a5e71c0408d60300a633e556a56c4",
+      "cpu": 1,
+      "end": "Wed Dec 30 01:35:12 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "e5a3a7eed16ed9a11790d1c16c5e0a2381ae93e7ece7da39f09c5335ceaff8a3"
+      },
+      "memory": "2Gi",
+      "name": "om26-c3ck306c280ce0new-reader-checks-even-the-unused-prefix-of-a-partial-page-test.1",
+      "output_sha256": "0d94a81183966458cfa87135cd4b129af3618548bbd2a6296f65655595343d10",
+      "progress": "\nrunning 1 test\ntest cosmic::stars::checkpoint::divided::pages::tests::new_reader_checks_even_the_unused_prefix_of_a_partial_page ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 178 filtered out; finished in 0.00s\n\n",
+      "receipt": "Wed Dec 30 01:35:12 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\ne5a3a7eed16ed9a11790d1c16c5e0a2381ae93e7ece7da39f09c5335ceaff8a3  solver\nWed Dec 30 01:35:12 PM UTC 2026\nstatus 0\n0d94a81183966458cfa87135cd4b129af3618548bbd2a6296f65655595343d10  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "resumed": false,
+      "start": "Wed Dec 30 01:35:12 PM UTC 2026",
+      "threads": 1
+    },
+    "page_prefixes_cover_empty_partial_and_split_runs": {
+      "args": [
+        "./solver",
+        "--exact",
+        "cosmic::stars::checkpoint::divided::pages::tests::page_prefixes_cover_empty_partial_and_split_runs",
+        "--nocapture"
+      ],
+      "command_sha256": "9b2a1339115028ee2e61364a1c8e3f4cc380b9ce1d5faa17c8f3073a087d7271",
+      "cpu": 1,
+      "end": "Wed Dec 30 01:35:08 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "e5a3a7eed16ed9a11790d1c16c5e0a2381ae93e7ece7da39f09c5335ceaff8a3"
+      },
+      "memory": "2Gi",
+      "name": "om26-c3ck306c280ce0page-prefixes-cover-empty-partial-and-split-runs-test.1",
+      "output_sha256": "0b77d05459e950413c3b3b3bd2cc74b2c65a37843f0082f6705b29aa8e47802b",
+      "progress": "\nrunning 1 test\ntest cosmic::stars::checkpoint::divided::pages::tests::page_prefixes_cover_empty_partial_and_split_runs ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 178 filtered out; finished in 0.00s\n\n",
+      "receipt": "Wed Dec 30 01:35:08 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\ne5a3a7eed16ed9a11790d1c16c5e0a2381ae93e7ece7da39f09c5335ceaff8a3  solver\nWed Dec 30 01:35:08 PM UTC 2026\nstatus 0\n0b77d05459e950413c3b3b3bd2cc74b2c65a37843f0082f6705b29aa8e47802b  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "resumed": false,
+      "start": "Wed Dec 30 01:35:08 PM UTC 2026",
+      "threads": 1
+    },
+    "same_page_stream": {
+      "args": [
+        "./solver",
+        "--exact",
+        "cosmic::stars::checkpoint::divided::pages::transfers::same_page_stream",
+        "--nocapture"
+      ],
+      "command_sha256": "632c76ae48f3f90deea051cd58a5ccd57acdfcc6def1c340dcfe5298b51d695f",
+      "cpu": 1,
+      "end": "Wed Dec 30 01:35:15 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "e5a3a7eed16ed9a11790d1c16c5e0a2381ae93e7ece7da39f09c5335ceaff8a3"
+      },
+      "memory": "2Gi",
+      "name": "om26-c3ck306c280ce0same-page-stream-test.1",
+      "output_sha256": "73c958e8e236f0919b9102ac302134487891852e2d04037ee3e6a40bffa91415",
+      "progress": "\nrunning 1 test\ntest cosmic::stars::checkpoint::divided::pages::transfers::same_page_stream ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 178 filtered out; finished in 0.03s\n\n",
+      "receipt": "Wed Dec 30 01:35:14 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\ne5a3a7eed16ed9a11790d1c16c5e0a2381ae93e7ece7da39f09c5335ceaff8a3  solver\nWed Dec 30 01:35:15 PM UTC 2026\nstatus 0\n73c958e8e236f0919b9102ac302134487891852e2d04037ee3e6a40bffa91415  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "resumed": false,
+      "start": "Wed Dec 30 01:35:14 PM UTC 2026",
+      "threads": 1
+    }
+  },
+  "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+  "solver": "e5a3a7eed16ed9a11790d1c16c5e0a2381ae93e7ece7da39f09c5335ceaff8a3"
+}

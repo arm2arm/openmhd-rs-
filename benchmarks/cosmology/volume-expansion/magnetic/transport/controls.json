@@ -1,0 +1,892 @@
+{
+  "binary": "4d5ce8d7cc86e00cef0dbb2fd4a99d1f5ef644274ccf7de7e1d28a45b5c71ddc",
+  "controls": {
+    "base": {
+      "case0": {
+        "args": [
+          "timeout",
+          "240",
+          "./solver",
+          "--exact",
+          "tests::registered_arguments",
+          "--nocapture"
+        ],
+        "command_sha256": "165e06c67bd5390fa321e6b37e1e6c52cb85f9ead3b1804eae76b0522a079efe",
+        "cpu": 1,
+        "end": "Wed Dec 30 02:14:13 PM UTC 2026",
+        "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+        "inputs": {
+          "solver": "f195f00e4be4b3568c7d6a9b29f072a1f4ed8d4c80ab71b9e9a87db2a0e734ea"
+        },
+        "memory": "2Gi",
+        "name": "om26-c2mw6ac1e216base-case0.1",
+        "output_sha256": "a5c375316126c4365916065ae52f0f984319ee2af1d7a684a73af937d2f50e54",
+        "progress": "\nrunning 1 test\ntest tests::registered_arguments ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.00s\n\n",
+        "receipt": "Wed Dec 30 02:14:12 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\nf195f00e4be4b3568c7d6a9b29f072a1f4ed8d4c80ab71b9e9a87db2a0e734ea  solver\nWed Dec 30 02:14:13 PM UTC 2026\nstatus 0\na5c375316126c4365916065ae52f0f984319ee2af1d7a684a73af937d2f50e54  progress\n",
+        "resources": [
+          "x86_64",
+          "1",
+          "max 100000",
+          "2147483648"
+        ],
+        "start": "Wed Dec 30 02:14:12 PM UTC 2026",
+        "threads": 1
+      },
+      "case1": {
+        "args": [
+          "timeout",
+          "240",
+          "./solver",
+          "--exact",
+          "tests::eds_factors_and_impulses",
+          "--nocapture"
+        ],
+        "command_sha256": "95232800b8d4ed2004707e76faf90957d5bcbaa92cab8cb7d47e2d4eedde53c0",
+        "cpu": 1,
+        "end": "Wed Dec 30 02:14:16 PM UTC 2026",
+        "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+        "inputs": {
+          "solver": "f195f00e4be4b3568c7d6a9b29f072a1f4ed8d4c80ab71b9e9a87db2a0e734ea"
+        },
+        "memory": "2Gi",
+        "name": "om26-c2mw6ac1e216base-case1.1",
+        "output_sha256": "5dd30e8d697fa9220a522bd4890faa14b472daef8404d94dee0f755df5b9b8b3",
+        "progress": "\nrunning 1 test\ntest tests::eds_factors_and_impulses ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.00s\n\n",
+        "receipt": "Wed Dec 30 02:14:16 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\nf195f00e4be4b3568c7d6a9b29f072a1f4ed8d4c80ab71b9e9a87db2a0e734ea  solver\nWed Dec 30 02:14:16 PM UTC 2026\nstatus 0\n5dd30e8d697fa9220a522bd4890faa14b472daef8404d94dee0f755df5b9b8b3  progress\n",
+        "resources": [
+          "x86_64",
+          "1",
+          "max 100000",
+          "2147483648"
+        ],
+        "start": "Wed Dec 30 02:14:16 PM UTC 2026",
+        "threads": 1
+      },
+      "case2": {
+        "args": [
+          "timeout",
+          "240",
+          "./solver",
+          "--exact",
+          "tests::finite_volume_modes",
+          "--nocapture"
+        ],
+        "command_sha256": "d37c55245261938907622e7ac817cd7e98c971b91ab370d305044fbbdd68d440",
+        "cpu": 1,
+        "end": "Wed Dec 30 02:13:01 PM UTC 2026",
+        "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+        "inputs": {
+          "solver": "f195f00e4be4b3568c7d6a9b29f072a1f4ed8d4c80ab71b9e9a87db2a0e734ea"
+        },
+        "memory": "2Gi",
+        "name": "om26-c2mw6ac1e216base-case2.1",
+        "output_sha256": "90205ca9cc80bde81a39cab1f1c897bba6b1bc837e1c74111b3158352d4ec5c3",
+        "progress": "\nrunning 1 test\ntest tests::finite_volume_modes ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.05s\n\n",
+        "receipt": "Wed Dec 30 02:13:01 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\nf195f00e4be4b3568c7d6a9b29f072a1f4ed8d4c80ab71b9e9a87db2a0e734ea  solver\nWed Dec 30 02:13:01 PM UTC 2026\nstatus 0\n90205ca9cc80bde81a39cab1f1c897bba6b1bc837e1c74111b3158352d4ec5c3  progress\n",
+        "resources": [
+          "x86_64",
+          "1",
+          "max 100000",
+          "2147483648"
+        ],
+        "start": "Wed Dec 30 02:13:01 PM UTC 2026",
+        "threads": 1
+      },
+      "case3": {
+        "args": [
+          "timeout",
+          "240",
+          "./solver",
+          "--exact",
+          "tests::checkpoint_identity",
+          "--nocapture"
+        ],
+        "command_sha256": "dd846bb61b0da7f29115971c35e1a37abbce0b893fd1c32d5002e84ca5cd5f83",
+        "cpu": 1,
+        "end": "Wed Dec 30 02:15:34 PM UTC 2026",
+        "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+        "inputs": {
+          "solver": "f195f00e4be4b3568c7d6a9b29f072a1f4ed8d4c80ab71b9e9a87db2a0e734ea"
+        },
+        "memory": "2Gi",
+        "name": "om26-c2mw6ac1e216base-case3.1",
+        "output_sha256": "2ecb7957a263f8e3dbdc34653992e77592cd7993d66a15f189bdd6890dbfa5ba",
+        "progress": "\nrunning 1 test\ntest tests::checkpoint_identity ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.07s\n\n",
+        "receipt": "Wed Dec 30 02:15:34 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\nf195f00e4be4b3568c7d6a9b29f072a1f4ed8d4c80ab71b9e9a87db2a0e734ea  solver\nWed Dec 30 02:15:34 PM UTC 2026\nstatus 0\n2ecb7957a263f8e3dbdc34653992e77592cd7993d66a15f189bdd6890dbfa5ba  progress\n",
+        "resources": [
+          "x86_64",
+          "1",
+          "max 100000",
+          "2147483648"
+        ],
+        "start": "Wed Dec 30 02:15:34 PM UTC 2026",
+        "threads": 1
+      },
+      "case4": {
+        "args": [
+          "timeout",
+          "240",
+          "./solver",
+          "--exact",
+          "tests::late_rejection_rolls_back",
+          "--nocapture"
+        ],
+        "command_sha256": "60c6716cf778ff35caa0a60f801dcc6d03fd3054189c3c8ae5fa09babd15350e",
+        "cpu": 1,
+        "end": "Wed Dec 30 02:14:21 PM UTC 2026",
+        "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+        "inputs": {
+          "solver": "f195f00e4be4b3568c7d6a9b29f072a1f4ed8d4c80ab71b9e9a87db2a0e734ea"
+        },
+        "memory": "2Gi",
+        "name": "om26-c2mw6ac1e216base-case4.1",
+        "output_sha256": "83f49066047e7c513afc9e829a70451df91a2d8351d4d9e2153d6a32567fb7c9",
+        "progress": "\nrunning 1 test\ntest tests::late_rejection_rolls_back ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.04s\n\n",
+        "receipt": "Wed Dec 30 02:14:21 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\nf195f00e4be4b3568c7d6a9b29f072a1f4ed8d4c80ab71b9e9a87db2a0e734ea  solver\nWed Dec 30 02:14:21 PM UTC 2026\nstatus 0\n83f49066047e7c513afc9e829a70451df91a2d8351d4d9e2153d6a32567fb7c9  progress\n",
+        "resources": [
+          "x86_64",
+          "1",
+          "max 100000",
+          "2147483648"
+        ],
+        "start": "Wed Dec 30 02:14:21 PM UTC 2026",
+        "threads": 1
+      },
+      "case5": {
+        "args": [
+          "timeout",
+          "240",
+          "./solver",
+          "--exact",
+          "sampling::tests::policy_matrix",
+          "--nocapture"
+        ],
+        "command_sha256": "3c5b525668ff0ccba7a83fb167a4c111bc21c55e68f3d09f1bda4fd691ca0db9",
+        "cpu": 1,
+        "end": "Wed Dec 30 02:14:14 PM UTC 2026",
+        "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+        "inputs": {
+          "solver": "f195f00e4be4b3568c7d6a9b29f072a1f4ed8d4c80ab71b9e9a87db2a0e734ea"
+        },
+        "memory": "2Gi",
+        "name": "om26-c2mw6ac1e216base-case5.1",
+        "output_sha256": "49e9206ff4b8266e065052f587e99ff311b15a351656a0ffbc32699a7d60ca83",
+        "progress": "\nrunning 1 test\ntest sampling::tests::policy_matrix ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.00s\n\n",
+        "receipt": "Wed Dec 30 02:14:14 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\nf195f00e4be4b3568c7d6a9b29f072a1f4ed8d4c80ab71b9e9a87db2a0e734ea  solver\nWed Dec 30 02:14:14 PM UTC 2026\nstatus 0\n49e9206ff4b8266e065052f587e99ff311b15a351656a0ffbc32699a7d60ca83  progress\n",
+        "resources": [
+          "x86_64",
+          "1",
+          "max 100000",
+          "2147483648"
+        ],
+        "start": "Wed Dec 30 02:14:14 PM UTC 2026",
+        "threads": 1
+      },
+      "case6": {
+        "args": [
+          "timeout",
+          "240",
+          "./solver",
+          "--exact",
+          "sampling::tests::sampled_exchange_is_atomic",
+          "--nocapture"
+        ],
+        "command_sha256": "4fb6d37fbeead47acad164960809104b6f1805b25769856fc207edeefb049176",
+        "cpu": 1,
+        "end": "Wed Dec 30 02:14:23 PM UTC 2026",
+        "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+        "inputs": {
+          "solver": "f195f00e4be4b3568c7d6a9b29f072a1f4ed8d4c80ab71b9e9a87db2a0e734ea"
+        },
+        "memory": "2Gi",
+        "name": "om26-c2mw6ac1e216base-case6.1",
+        "output_sha256": "b05c499ee41b292a70e7ea2568b1a38dcecc347fe1d88647c3aa77fe7de38c20",
+        "progress": "\nrunning 1 test\ntest sampling::tests::sampled_exchange_is_atomic ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.05s\n\n",
+        "receipt": "Wed Dec 30 02:14:23 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\nf195f00e4be4b3568c7d6a9b29f072a1f4ed8d4c80ab71b9e9a87db2a0e734ea  solver\nWed Dec 30 02:14:23 PM UTC 2026\nstatus 0\nb05c499ee41b292a70e7ea2568b1a38dcecc347fe1d88647c3aa77fe7de38c20  progress\n",
+        "resources": [
+          "x86_64",
+          "1",
+          "max 100000",
+          "2147483648"
+        ],
+        "start": "Wed Dec 30 02:14:23 PM UTC 2026",
+        "threads": 1
+      },
+      "case7": {
+        "args": [
+          "timeout",
+          "240",
+          "./solver",
+          "--exact",
+          "sites::tests::tetrahedral_moments",
+          "--nocapture"
+        ],
+        "command_sha256": "d29a1b9f94895d0aa9ec08614d1f57671fe27e5147d57ef23f78cc31430b71f1",
+        "cpu": 1,
+        "end": "Wed Dec 30 02:12:52 PM UTC 2026",
+        "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+        "inputs": {
+          "solver": "f195f00e4be4b3568c7d6a9b29f072a1f4ed8d4c80ab71b9e9a87db2a0e734ea"
+        },
+        "memory": "2Gi",
+        "name": "om26-c2mw6ac1e216base-case7.1",
+        "output_sha256": "5606226893c9dbec4db1f78c606fffe303e969c64d4cc5cec4da34cf017f0c05",
+        "progress": "\nrunning 1 test\ntest sites::tests::tetrahedral_moments ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.01s\n\n",
+        "receipt": "Wed Dec 30 02:12:52 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\nf195f00e4be4b3568c7d6a9b29f072a1f4ed8d4c80ab71b9e9a87db2a0e734ea  solver\nWed Dec 30 02:12:52 PM UTC 2026\nstatus 0\n5606226893c9dbec4db1f78c606fffe303e969c64d4cc5cec4da34cf017f0c05  progress\n",
+        "resources": [
+          "x86_64",
+          "1",
+          "max 100000",
+          "2147483648"
+        ],
+        "start": "Wed Dec 30 02:12:52 PM UTC 2026",
+        "threads": 1
+      },
+      "case8": {
+        "args": [
+          "timeout",
+          "240",
+          "./solver",
+          "--exact",
+          "sites::tests::retained_shape_and_fresh_width",
+          "--nocapture"
+        ],
+        "command_sha256": "fbcda2c5370c1fa3d6ae74f7466e07914d3307106423258b5fb62febdb8889b3",
+        "cpu": 1,
+        "end": "Wed Dec 30 02:15:32 PM UTC 2026",
+        "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+        "inputs": {
+          "solver": "f195f00e4be4b3568c7d6a9b29f072a1f4ed8d4c80ab71b9e9a87db2a0e734ea"
+        },
+        "memory": "2Gi",
+        "name": "om26-c2mw6ac1e216base-case8.1",
+        "output_sha256": "88c43f1615aad7bef5b3829ff3a00cea849bbbf55c12bbcd09f60d12decfbe2c",
+        "progress": "\nrunning 1 test\ntest sites::tests::retained_shape_and_fresh_width ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.01s\n\n",
+        "receipt": "Wed Dec 30 02:15:31 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\nf195f00e4be4b3568c7d6a9b29f072a1f4ed8d4c80ab71b9e9a87db2a0e734ea  solver\nWed Dec 30 02:15:32 PM UTC 2026\nstatus 0\n88c43f1615aad7bef5b3829ff3a00cea849bbbf55c12bbcd09f60d12decfbe2c  progress\n",
+        "resources": [
+          "x86_64",
+          "1",
+          "max 100000",
+          "2147483648"
+        ],
+        "start": "Wed Dec 30 02:15:31 PM UTC 2026",
+        "threads": 1
+      },
+      "case9": {
+        "args": [
+          "timeout",
+          "240",
+          "./solver",
+          "--exact",
+          "sites::tests::matched_long_force",
+          "--nocapture"
+        ],
+        "command_sha256": "963abd588d2a624c61deec3320ad914b036be3c6c395b5fca52d13d9712d06f9",
+        "cpu": 1,
+        "end": "Wed Dec 30 02:13:02 PM UTC 2026",
+        "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+        "inputs": {
+          "solver": "f195f00e4be4b3568c7d6a9b29f072a1f4ed8d4c80ab71b9e9a87db2a0e734ea"
+        },
+        "memory": "2Gi",
+        "name": "om26-c2mw6ac1e216base-case9.1",
+        "output_sha256": "b6e9ab1d599346ccc3d3fc6a0129b73db0a513539eee8a4b39a2e0a794feff74",
+        "progress": "\nrunning 1 test\ntest sites::tests::matched_long_force ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.02s\n\n",
+        "receipt": "Wed Dec 30 02:13:02 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\nf195f00e4be4b3568c7d6a9b29f072a1f4ed8d4c80ab71b9e9a87db2a0e734ea  solver\nWed Dec 30 02:13:02 PM UTC 2026\nstatus 0\nb6e9ab1d599346ccc3d3fc6a0129b73db0a513539eee8a4b39a2e0a794feff74  progress\n",
+        "resources": [
+          "x86_64",
+          "1",
+          "max 100000",
+          "2147483648"
+        ],
+        "start": "Wed Dec 30 02:13:02 PM UTC 2026",
+        "threads": 1
+      }
+    },
+    "lib": {
+      "case0": {
+        "args": [
+          "timeout",
+          "240",
+          "./solver",
+          "--exact",
+          "mesh::volume::tests::between::same_geometry_recovers_the_actual_endpoint_potential",
+          "--nocapture"
+        ],
+        "command_sha256": "48676b2039502f1e8e7c2216709485c602f084a57b40abb91ac677fd462f3da4",
+        "cpu": 1,
+        "end": "Wed Dec 30 02:14:22 PM UTC 2026",
+        "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+        "inputs": {
+          "solver": "a81d085b1ada16abacf483ce2ede6e917a6d71bdadcbc268e83b864ffe44842d"
+        },
+        "memory": "2Gi",
+        "name": "om26-c2mw6ac1e216lib-case0.1",
+        "output_sha256": "72dc2e48adfe5aea8196e462b67c425b11ff26219c7d16f6b9f178536f50a2f9",
+        "progress": "\nrunning 1 test\ntest mesh::volume::tests::between::same_geometry_recovers_the_actual_endpoint_potential ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 149 filtered out; finished in 3.23s\n\n",
+        "receipt": "Wed Dec 30 02:14:19 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\na81d085b1ada16abacf483ce2ede6e917a6d71bdadcbc268e83b864ffe44842d  solver\nWed Dec 30 02:14:22 PM UTC 2026\nstatus 0\n72dc2e48adfe5aea8196e462b67c425b11ff26219c7d16f6b9f178536f50a2f9  progress\n",
+        "resources": [
+          "x86_64",
+          "1",
+          "max 100000",
+          "2147483648"
+        ],
+        "start": "Wed Dec 30 02:14:19 PM UTC 2026",
+        "threads": 1
+      },
+      "case1": {
+        "args": [
+          "timeout",
+          "240",
+          "./solver",
+          "--exact",
+          "mesh::volume::tests::between::reversal_reciprocity_and_binding_with_deforming_polyhedra",
+          "--nocapture"
+        ],
+        "command_sha256": "4ff0ae87e31931f70dfc5c95576bca2dcd9adc05b5d7ca7639e002b6e7cf07f3",
+        "cpu": 1,
+        "end": "Wed Dec 30 02:13:59 PM UTC 2026",
+        "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+        "inputs": {
+          "solver": "a81d085b1ada16abacf483ce2ede6e917a6d71bdadcbc268e83b864ffe44842d"
+        },
+        "memory": "2Gi",
+        "name": "om26-c2mw6ac1e216lib-case1.1",
+        "output_sha256": "684592e308eb6ac8f16ca89106048fdb5d3975c2f344f076b678273a3a1c7f3a",
+        "progress": "\nrunning 1 test\ntest mesh::volume::tests::between::reversal_reciprocity_and_binding_with_deforming_polyhedra ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 149 filtered out; finished in 65.13s\n\n",
+        "receipt": "Wed Dec 30 02:12:54 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\na81d085b1ada16abacf483ce2ede6e917a6d71bdadcbc268e83b864ffe44842d  solver\nWed Dec 30 02:13:59 PM UTC 2026\nstatus 0\n684592e308eb6ac8f16ca89106048fdb5d3975c2f344f076b678273a3a1c7f3a  progress\n",
+        "resources": [
+          "x86_64",
+          "1",
+          "max 100000",
+          "2147483648"
+        ],
+        "start": "Wed Dec 30 02:12:54 PM UTC 2026",
+        "threads": 1
+      },
+      "case2": {
+        "args": [
+          "timeout",
+          "240",
+          "./solver",
+          "--exact",
+          "mesh::volume::tests::between::invalid_budget_or_carriers_reject_before_integration",
+          "--nocapture"
+        ],
+        "command_sha256": "2b519dbf877883cbabe8664609d4f637b24e29f0c03883660de4d060e8b8c2eb",
+        "cpu": 1,
+        "end": "Wed Dec 30 02:15:30 PM UTC 2026",
+        "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+        "inputs": {
+          "solver": "a81d085b1ada16abacf483ce2ede6e917a6d71bdadcbc268e83b864ffe44842d"
+        },
+        "memory": "2Gi",
+        "name": "om26-c2mw6ac1e216lib-case2.1",
+        "output_sha256": "31a8779b275a1da400d8f89a83d0d683c60873e210f4b2c5ca051bba60b16baf",
+        "progress": "\nrunning 1 test\ntest mesh::volume::tests::between::invalid_budget_or_carriers_reject_before_integration ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 149 filtered out; finished in 0.00s\n\n",
+        "receipt": "Wed Dec 30 02:15:30 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\na81d085b1ada16abacf483ce2ede6e917a6d71bdadcbc268e83b864ffe44842d  solver\nWed Dec 30 02:15:30 PM UTC 2026\nstatus 0\n31a8779b275a1da400d8f89a83d0d683c60873e210f4b2c5ca051bba60b16baf  progress\n",
+        "resources": [
+          "x86_64",
+          "1",
+          "max 100000",
+          "2147483648"
+        ],
+        "start": "Wed Dec 30 02:15:30 PM UTC 2026",
+        "threads": 1
+      }
+    },
+    "magn": {
+      "case0": {
+        "args": [
+          "timeout",
+          "240",
+          "./solver",
+          "--exact",
+          "magnetic::tests::registered_cases",
+          "--nocapture"
+        ],
+        "command_sha256": "a8c7124b66e4ea1fa7e70f4fba70af69b249cd0f03da3a8a8cd0577276c4cafe",
+        "cpu": 1,
+        "end": "Wed Dec 30 02:12:50 PM UTC 2026",
+        "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+        "inputs": {
+          "solver": "f195f00e4be4b3568c7d6a9b29f072a1f4ed8d4c80ab71b9e9a87db2a0e734ea"
+        },
+        "memory": "2Gi",
+        "name": "om26-c2mw6ac1e216magn-case0.1",
+        "output_sha256": "33ba5daddda865d537e64fe8b49fb99f0f66e7f6473a363fb6e3ba32327c0355",
+        "progress": "\nrunning 1 test\ntest magnetic::tests::registered_cases ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.00s\n\n",
+        "receipt": "Wed Dec 30 02:12:49 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\nf195f00e4be4b3568c7d6a9b29f072a1f4ed8d4c80ab71b9e9a87db2a0e734ea  solver\nWed Dec 30 02:12:50 PM UTC 2026\nstatus 0\n33ba5daddda865d537e64fe8b49fb99f0f66e7f6473a363fb6e3ba32327c0355  progress\n",
+        "resources": [
+          "x86_64",
+          "1",
+          "max 100000",
+          "2147483648"
+        ],
+        "start": "Wed Dec 30 02:12:49 PM UTC 2026",
+        "threads": 1
+      },
+      "case1": {
+        "args": [
+          "timeout",
+          "240",
+          "./solver",
+          "--exact",
+          "magnetic::tests::paired_material_and_harmonic_energy",
+          "--nocapture"
+        ],
+        "command_sha256": "f04beb80c439716b2efd246d10f2f04701496edc0771a2a509578844a1e552ef",
+        "cpu": 1,
+        "end": "Wed Dec 30 02:13:11 PM UTC 2026",
+        "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+        "inputs": {
+          "solver": "f195f00e4be4b3568c7d6a9b29f072a1f4ed8d4c80ab71b9e9a87db2a0e734ea"
+        },
+        "memory": "2Gi",
+        "name": "om26-c2mw6ac1e216magn-case1.1",
+        "output_sha256": "c155ae70c505e7d213595aa3bb4ef008b63c230dab41f2aae5439d9fb2cb98c1",
+        "progress": "\nrunning 1 test\ntest magnetic::tests::paired_material_and_harmonic_energy ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.04s\n\n",
+        "receipt": "Wed Dec 30 02:13:11 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\nf195f00e4be4b3568c7d6a9b29f072a1f4ed8d4c80ab71b9e9a87db2a0e734ea  solver\nWed Dec 30 02:13:11 PM UTC 2026\nstatus 0\nc155ae70c505e7d213595aa3bb4ef008b63c230dab41f2aae5439d9fb2cb98c1  progress\n",
+        "resources": [
+          "x86_64",
+          "1",
+          "max 100000",
+          "2147483648"
+        ],
+        "start": "Wed Dec 30 02:13:11 PM UTC 2026",
+        "threads": 1
+      },
+      "case2": {
+        "args": [
+          "timeout",
+          "240",
+          "./solver",
+          "--exact",
+          "magnetic::tests::source_order_and_kick_work",
+          "--nocapture"
+        ],
+        "command_sha256": "f6caeace4b640540dea5547f861b7dac57d88d2a819c8265ad0260553c1b1d9c",
+        "cpu": 1,
+        "end": "Wed Dec 30 02:12:48 PM UTC 2026",
+        "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+        "inputs": {
+          "solver": "f195f00e4be4b3568c7d6a9b29f072a1f4ed8d4c80ab71b9e9a87db2a0e734ea"
+        },
+        "memory": "2Gi",
+        "name": "om26-c2mw6ac1e216magn-case2.1",
+        "output_sha256": "915e795940ce6dd368291aad3b9e21ae7dc4dc74ebaf4a1dcff1b6b0ecabcf6d",
+        "progress": "\nrunning 1 test\ntest magnetic::tests::source_order_and_kick_work ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.01s\n\n",
+        "receipt": "Wed Dec 30 02:12:48 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\nf195f00e4be4b3568c7d6a9b29f072a1f4ed8d4c80ab71b9e9a87db2a0e734ea  solver\nWed Dec 30 02:12:48 PM UTC 2026\nstatus 0\n915e795940ce6dd368291aad3b9e21ae7dc4dc74ebaf4a1dcff1b6b0ecabcf6d  progress\n",
+        "resources": [
+          "x86_64",
+          "1",
+          "max 100000",
+          "2147483648"
+        ],
+        "start": "Wed Dec 30 02:12:48 PM UTC 2026",
+        "threads": 1
+      },
+      "case3": {
+        "args": [
+          "timeout",
+          "240",
+          "./solver",
+          "--exact",
+          "magnetic::tests::magnetic_checkpoint_identity",
+          "--nocapture"
+        ],
+        "command_sha256": "6415ec9701d03b4e0549125f30a319f3c33fe549a0b3b8683019130f475281a8",
+        "cpu": 1,
+        "end": "Wed Dec 30 02:13:14 PM UTC 2026",
+        "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+        "inputs": {
+          "solver": "f195f00e4be4b3568c7d6a9b29f072a1f4ed8d4c80ab71b9e9a87db2a0e734ea"
+        },
+        "memory": "2Gi",
+        "name": "om26-c2mw6ac1e216magn-case3.1",
+        "output_sha256": "0a35f24291a8c762ff5c02223a9c766a85a6e0776679e0cb40c8cd1a7edba689",
+        "progress": "\nrunning 1 test\ntest magnetic::tests::magnetic_checkpoint_identity ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.05s\n\n",
+        "receipt": "Wed Dec 30 02:13:13 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\nf195f00e4be4b3568c7d6a9b29f072a1f4ed8d4c80ab71b9e9a87db2a0e734ea  solver\nWed Dec 30 02:13:14 PM UTC 2026\nstatus 0\n0a35f24291a8c762ff5c02223a9c766a85a6e0776679e0cb40c8cd1a7edba689  progress\n",
+        "resources": [
+          "x86_64",
+          "1",
+          "max 100000",
+          "2147483648"
+        ],
+        "start": "Wed Dec 30 02:13:13 PM UTC 2026",
+        "threads": 1
+      },
+      "case4": {
+        "args": [
+          "timeout",
+          "240",
+          "./solver",
+          "--exact",
+          "magnetic::tests::volume_restart_binds_work_policy_and_seed",
+          "--nocapture"
+        ],
+        "command_sha256": "89d004fd8f6f46026e00e94a6d39a7c7cdea870bd82c4f0d4c61a9bd628c23c6",
+        "cpu": 1,
+        "end": "Wed Dec 30 02:13:00 PM UTC 2026",
+        "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+        "inputs": {
+          "solver": "f195f00e4be4b3568c7d6a9b29f072a1f4ed8d4c80ab71b9e9a87db2a0e734ea"
+        },
+        "memory": "2Gi",
+        "name": "om26-c2mw6ac1e216magn-case4.1",
+        "output_sha256": "eed174b69500abdba377c306e3ee4dd4d606ee6e0410ef6b0577760459a82a2c",
+        "progress": "\nrunning 1 test\ntest magnetic::tests::volume_restart_binds_work_policy_and_seed ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.14s\n\n",
+        "receipt": "Wed Dec 30 02:13:00 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\nf195f00e4be4b3568c7d6a9b29f072a1f4ed8d4c80ab71b9e9a87db2a0e734ea  solver\nWed Dec 30 02:13:00 PM UTC 2026\nstatus 0\need174b69500abdba377c306e3ee4dd4d606ee6e0410ef6b0577760459a82a2c  progress\n",
+        "resources": [
+          "x86_64",
+          "1",
+          "max 100000",
+          "2147483648"
+        ],
+        "start": "Wed Dec 30 02:13:00 PM UTC 2026",
+        "threads": 1
+      },
+      "case5": {
+        "args": [
+          "timeout",
+          "240",
+          "./solver",
+          "--exact",
+          "magnetic::tests::moving_work_preserves_momentum_field_and_closure_on_rejection",
+          "--nocapture"
+        ],
+        "command_sha256": "48025b3037ebe970a328d39dfbced9f16fd51eaef967d6eb48e32f3ddad86c10",
+        "cpu": 1,
+        "end": "Wed Dec 30 02:13:05 PM UTC 2026",
+        "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+        "inputs": {
+          "solver": "f195f00e4be4b3568c7d6a9b29f072a1f4ed8d4c80ab71b9e9a87db2a0e734ea"
+        },
+        "memory": "2Gi",
+        "name": "om26-c2mw6ac1e216magn-case5.1",
+        "output_sha256": "2038d785b95d79cef847ee85eb58cb613d53dfc5ee1ad182abbbd8afffddf6df",
+        "progress": "\nrunning 1 test\ntest magnetic::tests::moving_work_preserves_momentum_field_and_closure_on_rejection ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.08s\n\n",
+        "receipt": "Wed Dec 30 02:13:04 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\nf195f00e4be4b3568c7d6a9b29f072a1f4ed8d4c80ab71b9e9a87db2a0e734ea  solver\nWed Dec 30 02:13:05 PM UTC 2026\nstatus 0\n2038d785b95d79cef847ee85eb58cb613d53dfc5ee1ad182abbbd8afffddf6df  progress\n",
+        "resources": [
+          "x86_64",
+          "1",
+          "max 100000",
+          "2147483648"
+        ],
+        "start": "Wed Dec 30 02:13:04 PM UTC 2026",
+        "threads": 1
+      },
+      "case6": {
+        "args": [
+          "timeout",
+          "240",
+          "./solver",
+          "--exact",
+          "magnetic::tests::failed_late_volume_check_restores_both_species_and_budget",
+          "--nocapture"
+        ],
+        "command_sha256": "c10ce501fafa2ec42323d7f1eb91f925b320a362cd54c5534481208862e03929",
+        "cpu": 1,
+        "end": "Wed Dec 30 02:13:15 PM UTC 2026",
+        "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+        "inputs": {
+          "solver": "f195f00e4be4b3568c7d6a9b29f072a1f4ed8d4c80ab71b9e9a87db2a0e734ea"
+        },
+        "memory": "2Gi",
+        "name": "om26-c2mw6ac1e216magn-case6.1",
+        "output_sha256": "615938edeaa8798ed7f93b8f03db8ed2b667a4ded784b4f2929b552478b0d60f",
+        "progress": "\nrunning 1 test\ntest magnetic::tests::failed_late_volume_check_restores_both_species_and_budget ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 19.13s\n\n",
+        "receipt": "Wed Dec 30 02:12:56 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\nf195f00e4be4b3568c7d6a9b29f072a1f4ed8d4c80ab71b9e9a87db2a0e734ea  solver\nWed Dec 30 02:13:15 PM UTC 2026\nstatus 0\n615938edeaa8798ed7f93b8f03db8ed2b667a4ded784b4f2929b552478b0d60f  progress\n",
+        "resources": [
+          "x86_64",
+          "1",
+          "max 100000",
+          "2147483648"
+        ],
+        "start": "Wed Dec 30 02:12:56 PM UTC 2026",
+        "threads": 1
+      },
+      "case7": {
+        "args": [
+          "timeout",
+          "240",
+          "./solver",
+          "--exact",
+          "magnetic::transport::tests::oriented_face_is_gauge_invariant_and_shared",
+          "--nocapture"
+        ],
+        "command_sha256": "f11a2f86c666dc3b1fd16b864374aadb79380af93e4899a54ad889df5975aa00",
+        "cpu": 1,
+        "end": "Wed Dec 30 02:12:58 PM UTC 2026",
+        "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+        "inputs": {
+          "solver": "f195f00e4be4b3568c7d6a9b29f072a1f4ed8d4c80ab71b9e9a87db2a0e734ea"
+        },
+        "memory": "2Gi",
+        "name": "om26-c2mw6ac1e216magn-case7.1",
+        "output_sha256": "4a5422f66261778dab9e1b041c9ec151088a0666e1e8ccbd80417a12aac01c22",
+        "progress": "\nrunning 1 test\ntest magnetic::transport::tests::oriented_face_is_gauge_invariant_and_shared ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.00s\n\n",
+        "receipt": "Wed Dec 30 02:12:58 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\nf195f00e4be4b3568c7d6a9b29f072a1f4ed8d4c80ab71b9e9a87db2a0e734ea  solver\nWed Dec 30 02:12:58 PM UTC 2026\nstatus 0\n4a5422f66261778dab9e1b041c9ec151088a0666e1e8ccbd80417a12aac01c22  progress\n",
+        "resources": [
+          "x86_64",
+          "1",
+          "max 100000",
+          "2147483648"
+        ],
+        "start": "Wed Dec 30 02:12:58 PM UTC 2026",
+        "threads": 1
+      }
+    },
+    "py": {
+      "case0": {
+        "args": [
+          "python3",
+          "-B",
+          "test_magnetic.py",
+          "Magnetic.test_release",
+          "-v"
+        ],
+        "command_sha256": "0ee903488baa3704d65db6a9aafde2010a9e4dd826cb032cf6e859aaef91950c",
+        "cpu": 1,
+        "end": "Wed Dec 30 02:12:35 PM UTC 2026",
+        "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+        "inputs": {
+          "magnetic.py": "e9d3d214a7b7aabb0c7621e6602bf7818a939ba0ba7e2d20578a8d06b681e7cc",
+          "review.py": "bf3921cbad53b92a9d49982e267bb555347e5c327f96f2b0727ed83aee59d794",
+          "test_magnetic.py": "3a255ced324d3980ca422ac1c2e6cfa8e992a7c6a79ec442f02301f34ae102bf"
+        },
+        "memory": "1Gi",
+        "name": "om26-c2mw6ac1e216py-case0.1",
+        "output_sha256": "0b332aa93665093d841ef1aab732ec586189fa57d0e7b1efe9f40f979cd5ff37",
+        "progress": "test_release (__main__.Magnetic.test_release) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+        "receipt": "Wed Dec 30 02:12:34 PM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\nbf3921cbad53b92a9d49982e267bb555347e5c327f96f2b0727ed83aee59d794  review.py\n3a255ced324d3980ca422ac1c2e6cfa8e992a7c6a79ec442f02301f34ae102bf  test_magnetic.py\ne9d3d214a7b7aabb0c7621e6602bf7818a939ba0ba7e2d20578a8d06b681e7cc  magnetic.py\nWed Dec 30 02:12:35 PM UTC 2026\nstatus 0\n0b332aa93665093d841ef1aab732ec586189fa57d0e7b1efe9f40f979cd5ff37  progress\n",
+        "resources": [
+          "x86_64",
+          "1",
+          "max 100000",
+          "1073741824"
+        ],
+        "start": "Wed Dec 30 02:12:34 PM UTC 2026",
+        "threads": 1
+      },
+      "case1": {
+        "args": [
+          "python3",
+          "-B",
+          "test_magnetic.py",
+          "Magnetic.test_receipt",
+          "-v"
+        ],
+        "command_sha256": "22f32a3da24ea26368c102a8554c6ad93e4ca84f27b7a2e0511b8fde5980d432",
+        "cpu": 1,
+        "end": "Wed Dec 30 02:11:59 PM UTC 2026",
+        "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+        "inputs": {
+          "magnetic.py": "e9d3d214a7b7aabb0c7621e6602bf7818a939ba0ba7e2d20578a8d06b681e7cc",
+          "review.py": "bf3921cbad53b92a9d49982e267bb555347e5c327f96f2b0727ed83aee59d794",
+          "test_magnetic.py": "3a255ced324d3980ca422ac1c2e6cfa8e992a7c6a79ec442f02301f34ae102bf"
+        },
+        "memory": "1Gi",
+        "name": "om26-c2mw6ac1e216py-case1.1",
+        "output_sha256": "902a9e851550613438e2917ec10a94d6e4e51bdec444bab807d6ffc6973a9138",
+        "progress": "test_receipt (__main__.Magnetic.test_receipt) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK\n",
+        "receipt": "Wed Dec 30 02:11:59 PM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\nbf3921cbad53b92a9d49982e267bb555347e5c327f96f2b0727ed83aee59d794  review.py\n3a255ced324d3980ca422ac1c2e6cfa8e992a7c6a79ec442f02301f34ae102bf  test_magnetic.py\ne9d3d214a7b7aabb0c7621e6602bf7818a939ba0ba7e2d20578a8d06b681e7cc  magnetic.py\nWed Dec 30 02:11:59 PM UTC 2026\nstatus 0\n902a9e851550613438e2917ec10a94d6e4e51bdec444bab807d6ffc6973a9138  progress\n",
+        "resources": [
+          "x86_64",
+          "1",
+          "max 100000",
+          "1073741824"
+        ],
+        "start": "Wed Dec 30 02:11:59 PM UTC 2026",
+        "threads": 1
+      },
+      "case2": {
+        "args": [
+          "python3",
+          "-B",
+          "test_magnetic.py",
+          "Magnetic.test_uniform",
+          "-v"
+        ],
+        "command_sha256": "7ff0b25f85adc6f46b2815e0b7a67d70b32ba96984b8d6d2e983846716ebb307",
+        "cpu": 1,
+        "end": "Wed Dec 30 02:12:12 PM UTC 2026",
+        "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+        "inputs": {
+          "magnetic.py": "e9d3d214a7b7aabb0c7621e6602bf7818a939ba0ba7e2d20578a8d06b681e7cc",
+          "review.py": "bf3921cbad53b92a9d49982e267bb555347e5c327f96f2b0727ed83aee59d794",
+          "test_magnetic.py": "3a255ced324d3980ca422ac1c2e6cfa8e992a7c6a79ec442f02301f34ae102bf"
+        },
+        "memory": "1Gi",
+        "name": "om26-c2mw6ac1e216py-case2.1",
+        "output_sha256": "00fe36cfed59ca8a8c86d0411d6d631cf2940fd623a172255e807b26805010fa",
+        "progress": "test_uniform (__main__.Magnetic.test_uniform) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.060s\n\nOK\n",
+        "receipt": "Wed Dec 30 02:12:12 PM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\nbf3921cbad53b92a9d49982e267bb555347e5c327f96f2b0727ed83aee59d794  review.py\n3a255ced324d3980ca422ac1c2e6cfa8e992a7c6a79ec442f02301f34ae102bf  test_magnetic.py\ne9d3d214a7b7aabb0c7621e6602bf7818a939ba0ba7e2d20578a8d06b681e7cc  magnetic.py\nWed Dec 30 02:12:12 PM UTC 2026\nstatus 0\n00fe36cfed59ca8a8c86d0411d6d631cf2940fd623a172255e807b26805010fa  progress\n",
+        "resources": [
+          "x86_64",
+          "1",
+          "max 100000",
+          "1073741824"
+        ],
+        "start": "Wed Dec 30 02:12:12 PM UTC 2026",
+        "threads": 1
+      },
+      "case3": {
+        "args": [
+          "python3",
+          "-B",
+          "test_magnetic.py",
+          "Magnetic.test_source",
+          "-v"
+        ],
+        "command_sha256": "f1bc329eea3d2e10b86d0f9cba281d8a15c0897f9b8dad6cf1b9f7365cdd6779",
+        "cpu": 1,
+        "end": "Wed Dec 30 02:11:51 PM UTC 2026",
+        "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+        "inputs": {
+          "magnetic.py": "e9d3d214a7b7aabb0c7621e6602bf7818a939ba0ba7e2d20578a8d06b681e7cc",
+          "review.py": "bf3921cbad53b92a9d49982e267bb555347e5c327f96f2b0727ed83aee59d794",
+          "test_magnetic.py": "3a255ced324d3980ca422ac1c2e6cfa8e992a7c6a79ec442f02301f34ae102bf"
+        },
+        "memory": "1Gi",
+        "name": "om26-c2mw6ac1e216py-case3.1",
+        "output_sha256": "d6036e0e709cd526ab1590eec0e26b9b5a02d01be2e13ad3e15491ccdc36b212",
+        "progress": "test_source (__main__.Magnetic.test_source) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK\n",
+        "receipt": "Wed Dec 30 02:11:51 PM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\nbf3921cbad53b92a9d49982e267bb555347e5c327f96f2b0727ed83aee59d794  review.py\n3a255ced324d3980ca422ac1c2e6cfa8e992a7c6a79ec442f02301f34ae102bf  test_magnetic.py\ne9d3d214a7b7aabb0c7621e6602bf7818a939ba0ba7e2d20578a8d06b681e7cc  magnetic.py\nWed Dec 30 02:11:51 PM UTC 2026\nstatus 0\nd6036e0e709cd526ab1590eec0e26b9b5a02d01be2e13ad3e15491ccdc36b212  progress\n",
+        "resources": [
+          "x86_64",
+          "1",
+          "max 100000",
+          "1073741824"
+        ],
+        "start": "Wed Dec 30 02:11:51 PM UTC 2026",
+        "threads": 1
+      },
+      "case4": {
+        "args": [
+          "python3",
+          "-B",
+          "test_magnetic.py",
+          "Magnetic.test_divergence",
+          "-v"
+        ],
+        "command_sha256": "1e715e28dcace5b3c1f61b8506e9ddfe05c9422125c333534193cdbf1f4e8b5b",
+        "cpu": 1,
+        "end": "Wed Dec 30 02:12:14 PM UTC 2026",
+        "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+        "inputs": {
+          "magnetic.py": "e9d3d214a7b7aabb0c7621e6602bf7818a939ba0ba7e2d20578a8d06b681e7cc",
+          "review.py": "bf3921cbad53b92a9d49982e267bb555347e5c327f96f2b0727ed83aee59d794",
+          "test_magnetic.py": "3a255ced324d3980ca422ac1c2e6cfa8e992a7c6a79ec442f02301f34ae102bf"
+        },
+        "memory": "1Gi",
+        "name": "om26-c2mw6ac1e216py-case4.1",
+        "output_sha256": "6566d63db0975cf8df8a421f58238890f8e5a677867dc3134cd59cd498381cd5",
+        "progress": "test_divergence (__main__.Magnetic.test_divergence) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK\n",
+        "receipt": "Wed Dec 30 02:12:14 PM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\nbf3921cbad53b92a9d49982e267bb555347e5c327f96f2b0727ed83aee59d794  review.py\n3a255ced324d3980ca422ac1c2e6cfa8e992a7c6a79ec442f02301f34ae102bf  test_magnetic.py\ne9d3d214a7b7aabb0c7621e6602bf7818a939ba0ba7e2d20578a8d06b681e7cc  magnetic.py\nWed Dec 30 02:12:14 PM UTC 2026\nstatus 0\n6566d63db0975cf8df8a421f58238890f8e5a677867dc3134cd59cd498381cd5  progress\n",
+        "resources": [
+          "x86_64",
+          "1",
+          "max 100000",
+          "1073741824"
+        ],
+        "start": "Wed Dec 30 02:12:14 PM UTC 2026",
+        "threads": 1
+      },
+      "case5": {
+        "args": [
+          "python3",
+          "-B",
+          "test_magnetic.py",
+          "Magnetic.test_sweeps",
+          "-v"
+        ],
+        "command_sha256": "0b0c4db91177f5ec4a3036796f56d049e5f2d87ed5fc93417d4ff7fd5f6722af",
+        "cpu": 1,
+        "end": "Wed Dec 30 02:12:45 PM UTC 2026",
+        "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+        "inputs": {
+          "magnetic.py": "e9d3d214a7b7aabb0c7621e6602bf7818a939ba0ba7e2d20578a8d06b681e7cc",
+          "review.py": "bf3921cbad53b92a9d49982e267bb555347e5c327f96f2b0727ed83aee59d794",
+          "test_magnetic.py": "3a255ced324d3980ca422ac1c2e6cfa8e992a7c6a79ec442f02301f34ae102bf"
+        },
+        "memory": "1Gi",
+        "name": "om26-c2mw6ac1e216py-case5.1",
+        "output_sha256": "9cb0c2fd7742ee76d9a32e758588e83b8da2161192e292e9beda7b7421b76df6",
+        "progress": "test_sweeps (__main__.Magnetic.test_sweeps) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK\n",
+        "receipt": "Wed Dec 30 02:12:45 PM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\nbf3921cbad53b92a9d49982e267bb555347e5c327f96f2b0727ed83aee59d794  review.py\n3a255ced324d3980ca422ac1c2e6cfa8e992a7c6a79ec442f02301f34ae102bf  test_magnetic.py\ne9d3d214a7b7aabb0c7621e6602bf7818a939ba0ba7e2d20578a8d06b681e7cc  magnetic.py\nWed Dec 30 02:12:45 PM UTC 2026\nstatus 0\n9cb0c2fd7742ee76d9a32e758588e83b8da2161192e292e9beda7b7421b76df6  progress\n",
+        "resources": [
+          "x86_64",
+          "1",
+          "max 100000",
+          "1073741824"
+        ],
+        "start": "Wed Dec 30 02:12:45 PM UTC 2026",
+        "threads": 1
+      },
+      "case6": {
+        "args": [
+          "python3",
+          "-B",
+          "test_magnetic.py",
+          "Magnetic.test_flux",
+          "-v"
+        ],
+        "command_sha256": "27785512c00d12cc68a1ee89e71cd8da2a76406bbbcbaff4144550c326760245",
+        "cpu": 1,
+        "end": "Wed Dec 30 02:12:43 PM UTC 2026",
+        "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+        "inputs": {
+          "magnetic.py": "e9d3d214a7b7aabb0c7621e6602bf7818a939ba0ba7e2d20578a8d06b681e7cc",
+          "review.py": "bf3921cbad53b92a9d49982e267bb555347e5c327f96f2b0727ed83aee59d794",
+          "test_magnetic.py": "3a255ced324d3980ca422ac1c2e6cfa8e992a7c6a79ec442f02301f34ae102bf"
+        },
+        "memory": "1Gi",
+        "name": "om26-c2mw6ac1e216py-case6.1",
+        "output_sha256": "37a96114efcfbabc13cd728deb3462ff98da66e331f4bc6deb658231aa4fbca3",
+        "progress": "test_flux (__main__.Magnetic.test_flux) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK\n",
+        "receipt": "Wed Dec 30 02:12:43 PM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\nbf3921cbad53b92a9d49982e267bb555347e5c327f96f2b0727ed83aee59d794  review.py\n3a255ced324d3980ca422ac1c2e6cfa8e992a7c6a79ec442f02301f34ae102bf  test_magnetic.py\ne9d3d214a7b7aabb0c7621e6602bf7818a939ba0ba7e2d20578a8d06b681e7cc  magnetic.py\nWed Dec 30 02:12:43 PM UTC 2026\nstatus 0\n37a96114efcfbabc13cd728deb3462ff98da66e331f4bc6deb658231aa4fbca3  progress\n",
+        "resources": [
+          "x86_64",
+          "1",
+          "max 100000",
+          "1073741824"
+        ],
+        "start": "Wed Dec 30 02:12:43 PM UTC 2026",
+        "threads": 1
+      },
+      "case7": {
+        "args": [
+          "python3",
+          "-B",
+          "test_magnetic.py",
+          "Magnetic.test_reject",
+          "-v"
+        ],
+        "command_sha256": "f9c2d5e1b631632c95955f9baa9c8c66223f35902ebc3fd7958bd3ac78b38390",
+        "cpu": 1,
+        "end": "Wed Dec 30 02:12:36 PM UTC 2026",
+        "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+        "inputs": {
+          "magnetic.py": "e9d3d214a7b7aabb0c7621e6602bf7818a939ba0ba7e2d20578a8d06b681e7cc",
+          "review.py": "bf3921cbad53b92a9d49982e267bb555347e5c327f96f2b0727ed83aee59d794",
+          "test_magnetic.py": "3a255ced324d3980ca422ac1c2e6cfa8e992a7c6a79ec442f02301f34ae102bf"
+        },
+        "memory": "1Gi",
+        "name": "om26-c2mw6ac1e216py-case7.1",
+        "output_sha256": "a58866894749fe55ee4ad715d5e1fd1bf2ace5b43407e4215bba52d90537424b",
+        "progress": "test_reject (__main__.Magnetic.test_reject) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.044s\n\nOK\n",
+        "receipt": "Wed Dec 30 02:12:36 PM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\nbf3921cbad53b92a9d49982e267bb555347e5c327f96f2b0727ed83aee59d794  review.py\n3a255ced324d3980ca422ac1c2e6cfa8e992a7c6a79ec442f02301f34ae102bf  test_magnetic.py\ne9d3d214a7b7aabb0c7621e6602bf7818a939ba0ba7e2d20578a8d06b681e7cc  magnetic.py\nWed Dec 30 02:12:36 PM UTC 2026\nstatus 0\na58866894749fe55ee4ad715d5e1fd1bf2ace5b43407e4215bba52d90537424b  progress\n",
+        "resources": [
+          "x86_64",
+          "1",
+          "max 100000",
+          "1073741824"
+        ],
+        "start": "Wed Dec 30 02:12:36 PM UTC 2026",
+        "threads": 1
+      }
+    }
+  },
+  "source": "6ac1e216575dd3174d2891f28ef449a478d4fac3"
+}

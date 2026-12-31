@@ -1,0 +1,97 @@
+{
+  "accreted_msun_per_h": 1159.463029688078,
+  "cases": {
+    "direct3": {
+      "baryon_error": 5.274869268104711e-14,
+      "dark": 901100.4118274408,
+      "epoch": 0.010101,
+      "gas": 167165.41073934676,
+      "hashes": {
+        "dark": "00fc3ce965a9153d187a7d56949ae728997b73c8b4c95ecd29fa2597da2fc5dc",
+        "gas": "72b6d465a951afc62e35d6bdc8ee9abc25620ad76587b6b7e3b7654bb9ea144c",
+        "stars": "8b88d1da286f62f3cce4e68b683ad8e5985746e35dee7be0abd0fc0c7cc9a01a"
+      },
+      "metal_error": 6.042638300585553e-14,
+      "pages": 67,
+      "repeated": 0,
+      "sfr_msun_yr": 743814.6156279775,
+      "stars": 8192,
+      "steps": 2
+    },
+    "resume3": {
+      "baryon_error": 5.274869268104711e-14,
+      "dark": 901100.4118274408,
+      "epoch": 0.010101,
+      "gas": 167165.41073934676,
+      "hashes": {
+        "dark": "00fc3ce965a9153d187a7d56949ae728997b73c8b4c95ecd29fa2597da2fc5dc",
+        "gas": "72b6d465a951afc62e35d6bdc8ee9abc25620ad76587b6b7e3b7654bb9ea144c",
+        "stars": "8b88d1da286f62f3cce4e68b683ad8e5985746e35dee7be0abd0fc0c7cc9a01a"
+      },
+      "metal_error": 6.042638300585553e-14,
+      "pages": 67,
+      "repeated": 0,
+      "sfr_msun_yr": 743814.6156279775,
+      "stars": 8192,
+      "steps": 2
+    },
+    "seed2": {
+      "baryon_error": 3.725485225658171e-14,
+      "dark": 901100.4118274408,
+      "epoch": 0.0101,
+      "gas": 167165.5424458573,
+      "hashes": {
+        "dark": "06a346926de7ef5915d1193c30c62525c59a76339409f9be1789d19e5d2c321d",
+        "gas": "73bd2debafce718de6f85efbabd3593966da55eb324c813a0989158c8fba4772",
+        "stars": "307270d1f94272e2394a287e250b3368f17c9b19161118ea188ef21ac0ea35dd"
+      },
+      "metal_error": 1.7822668618985022e-14,
+      "pages": 48,
+      "repeated": 0,
+      "sfr_msun_yr": 747789.3548493308,
+      "stars": 4096,
+      "steps": 1
+    }
+  },
+  "clocks": [
+    {
+      "dark": [
+        4096
+      ],
+      "drifts": 1,
+      "kicks": [
+        0
+      ],
+      "sink": null,
+      "stars": [
+        0
+      ],
+      "step": 1
+    },
+    {
+      "dark": [
+        4088,
+        8
+      ],
+      "drifts": 2,
+      "kicks": [
+        0,
+        41580
+      ],
+      "sink": 0,
+      "stars": [
+        4090,
+        6
+      ],
+      "step": 2
+    }
+  ],
+  "heat_box_units": 52.10367012430203,
+  "host_stars_at_activation": 6.239554859346452,
+  "identical_hole_and_birth_tables": true,
+  "identical_restart_bytes": false,
+  "max_relative_source_difference": 2.4925353494725822e-14,
+  "refused": [
+    "clock3"
+  ]
+}

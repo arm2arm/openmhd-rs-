@@ -1,0 +1,245 @@
+{
+  "revision": "650e5f2f607d2723fcf557b91e753741b1acaded",
+  "runs": {
+    "bad_budget": {
+      "args": [
+        "python3",
+        "-B",
+        "test_cosmic_formation.py",
+        "Rates.test_bad_budget",
+        "-v"
+      ],
+      "command_sha256": "36daffd8302b84a9b6705ba33800eacac104283b34c99c60de35d09adf3f565c",
+      "cpu": 1,
+      "end": "Wed Dec 30 12:18:10 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "cosmic_formation.py": "7989385d55e914bd1816f43d883b9b0de6abf588f3266ea538e413d5d2669496",
+        "test_cosmic_formation.py": "8a60f071e4f85f04f1066fa0dfd67a8fb1ac6a020fc86bf068126039d16ad1c6"
+      },
+      "memory": "1Gi",
+      "name": "om26-c3rates30650e5f2f-bad-budget.1",
+      "output_sha256": "a783ca51d148f8ced5c69640e694ea3776cca9f09daedd78e162754d05953610",
+      "progress": "test_bad_budget (__main__.Rates.test_bad_budget) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK\n",
+      "receipt": "Wed Dec 30 12:18:09 PM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\n7989385d55e914bd1816f43d883b9b0de6abf588f3266ea538e413d5d2669496  cosmic_formation.py\n8a60f071e4f85f04f1066fa0dfd67a8fb1ac6a020fc86bf068126039d16ad1c6  test_cosmic_formation.py\nWed Dec 30 12:18:10 PM UTC 2026\nstatus 0\na783ca51d148f8ced5c69640e694ea3776cca9f09daedd78e162754d05953610  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "start": "Wed Dec 30 12:18:09 PM UTC 2026",
+      "threads": 1
+    },
+    "bad_shards": {
+      "args": [
+        "python3",
+        "-B",
+        "test_cosmic_formation.py",
+        "Rates.test_bad_shards",
+        "-v"
+      ],
+      "command_sha256": "2ec23d3afaeb07e24f5ffd7205a0bdafe7ca1bf70fff40ac30fb26ebd8d66490",
+      "cpu": 1,
+      "end": "Wed Dec 30 12:18:16 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "cosmic_formation.py": "7989385d55e914bd1816f43d883b9b0de6abf588f3266ea538e413d5d2669496",
+        "test_cosmic_formation.py": "8a60f071e4f85f04f1066fa0dfd67a8fb1ac6a020fc86bf068126039d16ad1c6"
+      },
+      "memory": "1Gi",
+      "name": "om26-c3rates30650e5f2f-bad-shards.1",
+      "output_sha256": "e5bbe85e2c561142dc7cdae4e85ece75e56c51d79c97a81b9ebbd6b3ba84b99a",
+      "progress": "test_bad_shards (__main__.Rates.test_bad_shards) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK\n",
+      "receipt": "Wed Dec 30 12:18:16 PM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\n7989385d55e914bd1816f43d883b9b0de6abf588f3266ea538e413d5d2669496  cosmic_formation.py\n8a60f071e4f85f04f1066fa0dfd67a8fb1ac6a020fc86bf068126039d16ad1c6  test_cosmic_formation.py\nWed Dec 30 12:18:16 PM UTC 2026\nstatus 0\ne5bbe85e2c561142dc7cdae4e85ece75e56c51d79c97a81b9ebbd6b3ba84b99a  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "start": "Wed Dec 30 12:18:16 PM UTC 2026",
+      "threads": 1
+    },
+    "bad_sink": {
+      "args": [
+        "python3",
+        "-B",
+        "test_cosmic_formation.py",
+        "Rates.test_bad_sink",
+        "-v"
+      ],
+      "command_sha256": "e4a112d67e285f797ba8052985c1211632b7f83f03bfa05dabdc60d0f9b5f0c5",
+      "cpu": 1,
+      "end": "Wed Dec 30 12:18:12 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "cosmic_formation.py": "7989385d55e914bd1816f43d883b9b0de6abf588f3266ea538e413d5d2669496",
+        "test_cosmic_formation.py": "8a60f071e4f85f04f1066fa0dfd67a8fb1ac6a020fc86bf068126039d16ad1c6"
+      },
+      "memory": "1Gi",
+      "name": "om26-c3rates30650e5f2f-bad-sink.1",
+      "output_sha256": "9244e2f137b6e520e8c8e87a7bfe1a7cecf9bc8561f3fea1fc8ebbc4992b0f38",
+      "progress": "test_bad_sink (__main__.Rates.test_bad_sink) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK\n",
+      "receipt": "Wed Dec 30 12:18:12 PM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\n7989385d55e914bd1816f43d883b9b0de6abf588f3266ea538e413d5d2669496  cosmic_formation.py\n8a60f071e4f85f04f1066fa0dfd67a8fb1ac6a020fc86bf068126039d16ad1c6  test_cosmic_formation.py\nWed Dec 30 12:18:12 PM UTC 2026\nstatus 0\n9244e2f137b6e520e8c8e87a7bfe1a7cecf9bc8561f3fea1fc8ebbc4992b0f38  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "start": "Wed Dec 30 12:18:12 PM UTC 2026",
+      "threads": 1
+    },
+    "irregular_clock": {
+      "args": [
+        "python3",
+        "-B",
+        "test_cosmic_formation.py",
+        "Rates.test_irregular_clock",
+        "-v"
+      ],
+      "command_sha256": "b84168da986074372e64b94fe0f9345998565221d687b26df63f9f6f69488762",
+      "cpu": 1,
+      "end": "Wed Dec 30 12:17:59 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "cosmic_formation.py": "7989385d55e914bd1816f43d883b9b0de6abf588f3266ea538e413d5d2669496",
+        "test_cosmic_formation.py": "8a60f071e4f85f04f1066fa0dfd67a8fb1ac6a020fc86bf068126039d16ad1c6"
+      },
+      "memory": "1Gi",
+      "name": "om26-c3rates30650e5f2f-irregular-clock.1",
+      "output_sha256": "11fccbd1788f0e7dc0ac65feaaaf07708e5becc0ec2c43b919d1cec0ace0497b",
+      "progress": "test_irregular_clock (__main__.Rates.test_irregular_clock) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+      "receipt": "Wed Dec 30 12:17:59 PM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\n7989385d55e914bd1816f43d883b9b0de6abf588f3266ea538e413d5d2669496  cosmic_formation.py\n8a60f071e4f85f04f1066fa0dfd67a8fb1ac6a020fc86bf068126039d16ad1c6  test_cosmic_formation.py\nWed Dec 30 12:17:59 PM UTC 2026\nstatus 0\n11fccbd1788f0e7dc0ac65feaaaf07708e5becc0ec2c43b919d1cec0ace0497b  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "start": "Wed Dec 30 12:17:59 PM UTC 2026",
+      "threads": 1
+    },
+    "layout_change": {
+      "args": [
+        "python3",
+        "-B",
+        "test_cosmic_formation.py",
+        "Rates.test_layout_change",
+        "-v"
+      ],
+      "command_sha256": "f2a0c856c88d854534fc58a2120c1a0747e884cde8e244293483b44b4d59ad42",
+      "cpu": 1,
+      "end": "Wed Dec 30 12:18:21 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "cosmic_formation.py": "7989385d55e914bd1816f43d883b9b0de6abf588f3266ea538e413d5d2669496",
+        "test_cosmic_formation.py": "8a60f071e4f85f04f1066fa0dfd67a8fb1ac6a020fc86bf068126039d16ad1c6"
+      },
+      "memory": "1Gi",
+      "name": "om26-c3rates30650e5f2f-layout-change.1",
+      "output_sha256": "0a57d180d25da91470b55d4791a21fb29566ede0d94c8fb59969e06fa942d7f4",
+      "progress": "test_layout_change (__main__.Rates.test_layout_change) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK\n",
+      "receipt": "Wed Dec 30 12:18:21 PM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\n7989385d55e914bd1816f43d883b9b0de6abf588f3266ea538e413d5d2669496  cosmic_formation.py\n8a60f071e4f85f04f1066fa0dfd67a8fb1ac6a020fc86bf068126039d16ad1c6  test_cosmic_formation.py\nWed Dec 30 12:18:21 PM UTC 2026\nstatus 0\n0a57d180d25da91470b55d4791a21fb29566ede0d94c8fb59969e06fa942d7f4  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "start": "Wed Dec 30 12:18:21 PM UTC 2026",
+      "threads": 1
+    },
+    "partial_and_nonfinite": {
+      "args": [
+        "python3",
+        "-B",
+        "test_cosmic_formation.py",
+        "Rates.test_partial_and_nonfinite",
+        "-v"
+      ],
+      "command_sha256": "573caeb261033557fbcbfe89fc804c0cf85bf0ae11388c418ed7ca9a866d28c4",
+      "cpu": 1,
+      "end": "Wed Dec 30 12:18:25 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "cosmic_formation.py": "7989385d55e914bd1816f43d883b9b0de6abf588f3266ea538e413d5d2669496",
+        "test_cosmic_formation.py": "8a60f071e4f85f04f1066fa0dfd67a8fb1ac6a020fc86bf068126039d16ad1c6"
+      },
+      "memory": "1Gi",
+      "name": "om26-c3rates30650e5f2f-partial-and-nonfinite.1",
+      "output_sha256": "495b5abf5efd252209d4bae00d97f962ba8b3f14b7f014264aeadd99958f8a37",
+      "progress": "test_partial_and_nonfinite (__main__.Rates.test_partial_and_nonfinite) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+      "receipt": "Wed Dec 30 12:18:25 PM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\n7989385d55e914bd1816f43d883b9b0de6abf588f3266ea538e413d5d2669496  cosmic_formation.py\n8a60f071e4f85f04f1066fa0dfd67a8fb1ac6a020fc86bf068126039d16ad1c6  test_cosmic_formation.py\nWed Dec 30 12:18:25 PM UTC 2026\nstatus 0\n495b5abf5efd252209d4bae00d97f962ba8b3f14b7f014264aeadd99958f8a37  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "start": "Wed Dec 30 12:18:25 PM UTC 2026",
+      "threads": 1
+    },
+    "quiescent": {
+      "args": [
+        "python3",
+        "-B",
+        "test_cosmic_formation.py",
+        "Rates.test_quiescent",
+        "-v"
+      ],
+      "command_sha256": "9778de681237ad083b764130d7a1e31b07466ccc41227e79a79a10d341e5390f",
+      "cpu": 1,
+      "end": "Wed Dec 30 12:18:18 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "cosmic_formation.py": "7989385d55e914bd1816f43d883b9b0de6abf588f3266ea538e413d5d2669496",
+        "test_cosmic_formation.py": "8a60f071e4f85f04f1066fa0dfd67a8fb1ac6a020fc86bf068126039d16ad1c6"
+      },
+      "memory": "1Gi",
+      "name": "om26-c3rates30650e5f2f-quiescent.1",
+      "output_sha256": "112ff5dd4472d1a64059979ad36a9cd39f1bdda4b59b07fd9193f265b74b033d",
+      "progress": "test_quiescent (__main__.Rates.test_quiescent) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+      "receipt": "Wed Dec 30 12:18:18 PM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\n7989385d55e914bd1816f43d883b9b0de6abf588f3266ea538e413d5d2669496  cosmic_formation.py\n8a60f071e4f85f04f1066fa0dfd67a8fb1ac6a020fc86bf068126039d16ad1c6  test_cosmic_formation.py\nWed Dec 30 12:18:18 PM UTC 2026\nstatus 0\n112ff5dd4472d1a64059979ad36a9cd39f1bdda4b59b07fd9193f265b74b033d  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "start": "Wed Dec 30 12:18:18 PM UTC 2026",
+      "threads": 1
+    },
+    "seed_and_gas": {
+      "args": [
+        "python3",
+        "-B",
+        "test_cosmic_formation.py",
+        "Rates.test_seed_and_gas",
+        "-v"
+      ],
+      "command_sha256": "1bb8682681900442b77af561c5b3d801751c20be7b6cd5ea41016865a4efbfd0",
+      "cpu": 1,
+      "end": "Wed Dec 30 12:18:22 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "cosmic_formation.py": "7989385d55e914bd1816f43d883b9b0de6abf588f3266ea538e413d5d2669496",
+        "test_cosmic_formation.py": "8a60f071e4f85f04f1066fa0dfd67a8fb1ac6a020fc86bf068126039d16ad1c6"
+      },
+      "memory": "1Gi",
+      "name": "om26-c3rates30650e5f2f-seed-and-gas.1",
+      "output_sha256": "112afbab1d682ae75dd3c0feecc2c4774e66b59013ed7e42f784064c4fe1cf9a",
+      "progress": "test_seed_and_gas (__main__.Rates.test_seed_and_gas) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+      "receipt": "Wed Dec 30 12:18:22 PM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\n7989385d55e914bd1816f43d883b9b0de6abf588f3266ea538e413d5d2669496  cosmic_formation.py\n8a60f071e4f85f04f1066fa0dfd67a8fb1ac6a020fc86bf068126039d16ad1c6  test_cosmic_formation.py\nWed Dec 30 12:18:22 PM UTC 2026\nstatus 0\n112afbab1d682ae75dd3c0feecc2c4774e66b59013ed7e42f784064c4fe1cf9a  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "start": "Wed Dec 30 12:18:22 PM UTC 2026",
+      "threads": 1
+    }
+  }
+}

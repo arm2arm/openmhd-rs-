@@ -47,6 +47,39 @@ pub enum TreePmBalance {
     /// Counted work alone, also for the shortest walks. Boundaries then
     /// repeat exactly from run to run.
     Counted,
+    /// Like `Counted`, but when no prior workload is available, keep
+    /// the first particle-count partition for the force solve. The first
+    /// walk supplies work estimates for the next decomposition. On
+    /// clustered inputs that first partition can be poorly balanced.
+    CountedSinglePass,
+}
+
+thread_local! {
+    static BALANCE: std::cell::Cell<TreePmBalance> = const {
+        std::cell::Cell::new(TreePmBalance::Measured)
+    };
+}
+
+impl TreePmBalance {
+    fn current() -> Self {
+        BALANCE.get()
+    }
+
+    /// Construct fields in `run` using this execution policy on the calling thread.
+    /// Use the same policy on all ranks. Explicit `with_balance` arguments still win.
+    /// Existing fields and other threads (including worker threads) are unaffected.
+    /// This lets a driver profile repeatable partitions across multiple short-lived
+    /// fields without adding execution options to physical checkpoint data.
+    pub fn scope<T>(self, run: impl FnOnce() -> T) -> T {
+        struct Restore(TreePmBalance);
+        impl Drop for Restore {
+            fn drop(&mut self) {
+                BALANCE.set(self.0);
+            }
+        }
+        let _restore = Restore(BALANCE.replace(self));
+        run()
+    }
 }
 
 /// Periodic TreePM on particles owned along a Peano–Hilbert curve. All ranks
@@ -174,6 +207,13 @@ fn kick(bodies: &mut [Body], force: &[Vec3], factor: f64) -> Result<()> {
     Ok(())
 }
 
+/// A component drift lies between two full kicks supplied by the mixed solver.
+#[derive(Clone, Copy, PartialEq)]
+enum Kicks {
+    Full,
+    ShortCorrection,
+}
+
 impl<'a, L: Reductions> DistributedTreePm<'a, L> {
     /// `particles` is any disjoint local part of the catalogue, in any order.
     /// The mesh needs a Gaussian split and an octree. Positions are comoving
@@ -185,7 +225,7 @@ impl<'a, L: Reductions> DistributedTreePm<'a, L> {
         scale_factor: f64,
         particles: Vec<ComovingParticle>,
     ) -> Result<Self> {
-        let balance = TreePmBalance::default();
+        let balance = TreePmBalance::current();
         Self::with_balance(layout, background, mesh, scale_factor, particles, balance)
     }
 
@@ -200,7 +240,7 @@ impl<'a, L: Reductions> DistributedTreePm<'a, L> {
         particles: Vec<ComovingParticle>,
         work: &[f64],
     ) -> Result<Self> {
-        let balance = TreePmBalance::default();
+        let balance = TreePmBalance::current();
         let work = Some(work);
         Self::start(
             layout,
@@ -211,6 +251,7 @@ impl<'a, L: Reductions> DistributedTreePm<'a, L> {
             balance,
             work,
             false,
+            None,
         )
     }
 
@@ -224,7 +265,7 @@ impl<'a, L: Reductions> DistributedTreePm<'a, L> {
         particles: Vec<ComovingParticle>,
         work: Option<&[f64]>,
     ) -> Result<Self> {
-        let balance = TreePmBalance::default();
+        let balance = TreePmBalance::current();
         Self::start(
             layout,
             background,
@@ -234,6 +275,7 @@ impl<'a, L: Reductions> DistributedTreePm<'a, L> {
             balance,
             work,
             true,
+            None,
         )
     }
 
@@ -255,6 +297,7 @@ impl<'a, L: Reductions> DistributedTreePm<'a, L> {
             balance,
             None,
             false,
+            None,
         )
     }
 
@@ -268,6 +311,7 @@ impl<'a, L: Reductions> DistributedTreePm<'a, L> {
         balance: TreePmBalance,
         work: Option<&[f64]>,
         weigh: bool,
+        other_mass: Option<f64>,
     ) -> Result<Self> {
         let opening = mesh.opening.ok_or("distributed TreePM needs an octree")?;
         let kernel = mesh.short_kernel().ok_or("missing Gaussian split")?;
@@ -280,7 +324,12 @@ impl<'a, L: Reductions> DistributedTreePm<'a, L> {
         key.boolean(opening.order == crate::Multipole::Quadrupole);
         key.float(scale_factor);
         key.boolean(balance == TreePmBalance::Measured);
+        key.boolean(balance == TreePmBalance::CountedSinglePass);
         key.boolean(work.is_some());
+        if let Some(mass) = other_mass {
+            key.string("component-drift-v1");
+            key.float(mass);
+        }
         layout.agree(&key.finish())?;
         background.hubble(scale_factor).map_err(text)?;
         let expected = positive(
@@ -288,6 +337,11 @@ impl<'a, L: Reductions> DistributedTreePm<'a, L> {
             "comoving box mass",
         )
         .map_err(text)?;
+        let expected = match other_mass {
+            Some(mass) if mass > 0. && mass < expected => expected - mass,
+            Some(_) => return Err("invalid mass outside the TreePM component".into()),
+            None => expected,
+        };
         let count = census(layout, &particles, expected)?;
         let known = match work {
             Some(work) if work.len() != particles.len() => {
@@ -331,14 +385,16 @@ impl<'a, L: Reductions> DistributedTreePm<'a, L> {
             weigh: false,
             failed: false,
         };
-        let first = layout.ranks().get() > 1 && work.is_none();
-        state.weigh = weigh && !first;
-        // Without known work start from equal particle counts, then balance the
-        // measured work.
+        // A provisional walk only estimates cost. All other first walks
+        // supply the actual forces and any requested potential together.
+        let repartition = layout.ranks().get() > 1
+            && work.is_none()
+            && balance != TreePmBalance::CountedSinglePass;
+        state.weigh = weigh && !repartition;
         state.place(0)?;
         state.complete_short()?;
         // Forces do not depend on the boundaries, and one rank has none.
-        if first {
+        if repartition {
             state.weigh = weigh;
             state.work[0] = 0;
             state.place(0)?;
@@ -429,7 +485,7 @@ impl<'a, L: Reductions> DistributedTreePm<'a, L> {
         let bodies = std::mem::take(&mut self.bodies);
         let least = match self.balance {
             TreePmBalance::Measured => WORTH_MOVING * l.ranks().get() as u64,
-            TreePmBalance::Counted => 1,
+            TreePmBalance::Counted | TreePmBalance::CountedSinglePass => 1,
         };
         self.cut = choose(self.level, self.cut, &self.known, least);
         let (domain, bodies) = timed(&mut self.seconds.decompose, || {
@@ -606,6 +662,83 @@ impl<'a, L: Reductions> DistributedTreePm<'a, L> {
         self.block_step(end, eta, maximum_bin, true)
     }
 
+    /// Replace the shared drift of one component in a mixed KDK step.
+    ///
+    /// The caller has already applied the joint opening kick and must apply
+    /// the joint closing kick at the returned positions. Only the difference
+    /// between the fine and coarse *short* impulses within this component is
+    /// applied here. Its own initial TreePM force sets the bins. The mixed
+    /// mesh and all cross-component interactions stay on the outer clock.
+    ///
+    /// Supply the total mass in the other components on every rank. The
+    /// returned disjoint slices keep particle IDs but can change owners.
+    #[expect(clippy::too_many_arguments)]
+    pub fn drift_component(
+        layout: &'a L,
+        background: FlatLambdaCdm,
+        mesh: ParticleMesh,
+        interval: std::ops::Range<f64>,
+        particles: Vec<ComovingParticle>,
+        other_mass: f64,
+        eta: f64,
+        maximum_bin: u8,
+    ) -> Result<(Vec<ComovingParticle>, BlockStepReport)> {
+        Self::drift_component_observed(
+            layout,
+            background,
+            mesh,
+            interval,
+            particles,
+            other_mass,
+            eta,
+            maximum_bin,
+            |_, _| {},
+        )
+    }
+
+    /// As [Self::drift_component], visiting each returned local particle
+    /// with the bin carried through the drift. Use this to count species
+    /// without gathering IDs or repeating the initial TreePM evaluation.
+    /// The callback runs after the successful final correction. It must
+    /// not perform collectives since the number of local particles varies.
+    #[expect(clippy::too_many_arguments)]
+    pub fn drift_component_observed(
+        layout: &'a L,
+        background: FlatLambdaCdm,
+        mesh: ParticleMesh,
+        interval: std::ops::Range<f64>,
+        particles: Vec<ComovingParticle>,
+        other_mass: f64,
+        eta: f64,
+        maximum_bin: u8,
+        mut observe: impl FnMut(&ComovingParticle, u8),
+    ) -> Result<(Vec<ComovingParticle>, BlockStepReport)> {
+        let mut field = Self::start(
+            layout,
+            background,
+            mesh,
+            interval.start,
+            particles,
+            TreePmBalance::current(),
+            None,
+            false,
+            Some(other_mass),
+        )?;
+        let end = interval.end;
+        field.epoch("component-drift-v1", end, &[eta, f64::from(maximum_bin)])?;
+        let bins = field.bins(end, eta, maximum_bin)?;
+        let report = field.block(end, bins, true, Kicks::ShortCorrection)?;
+        let particles = field
+            .bodies
+            .into_iter()
+            .map(|b| {
+                observe(&b.p, b.bin);
+                b.p
+            })
+            .collect();
+        Ok((particles, report))
+    }
+
     fn block_step(
         &mut self,
         end: f64,
@@ -619,6 +752,11 @@ impl<'a, L: Reductions> DistributedTreePm<'a, L> {
             "rank-owned-treepm-block"
         };
         self.epoch(label, end, &[eta, f64::from(maximum_bin)])?;
+        let bins = self.bins(end, eta, maximum_bin)?;
+        self.guarded(|s| s.block(end, bins, active_imports, Kicks::Full))
+    }
+
+    fn bins(&self, end: f64, eta: f64, maximum_bin: u8) -> Result<Vec<u8>> {
         let softening = self.mesh.comoving_softening().ok_or("missing softening")?;
         let rule = BinRule::new(
             self.background,
@@ -630,17 +768,22 @@ impl<'a, L: Reductions> DistributedTreePm<'a, L> {
         )
         .map_err(text)?;
         let force = self.forces()?;
-        let bins = joined(
+        joined(
             self.layout,
             force
                 .iter()
                 .map(|&g| rule.bin(g).map_err(text))
                 .collect::<Result<Vec<_>>>(),
-        )?;
-        self.guarded(|s| s.block(end, bins, active_imports))
+        )
     }
 
-    fn block(&mut self, end: f64, bins: Vec<u8>, active_imports: bool) -> Result<BlockStepReport> {
+    fn block(
+        &mut self,
+        end: f64,
+        bins: Vec<u8>,
+        active_imports: bool,
+        kicks: Kicks,
+    ) -> Result<BlockStepReport> {
         self.interior = [0; 2];
         let mut population = [0i64; CLOCKS];
         let mut changed = false;
@@ -661,8 +804,6 @@ impl<'a, L: Reductions> DistributedTreePm<'a, L> {
             .background
             .log_step_factors(start, stop)
             .map_err(text)?;
-        let kicked = kick(&mut self.bodies, &self.long, first);
-        joined(self.layout, kicked)?;
         let mut clock = Clock {
             finest,
             single,
@@ -671,13 +812,24 @@ impl<'a, L: Reductions> DistributedTreePm<'a, L> {
             pairs: [0; CLOCKS],
             drifts: 0,
         };
+        if kicks == Kicks::Full {
+            let kicked = kick(&mut self.bodies, &self.long, first);
+            joined(self.layout, kicked)?;
+        } else {
+            clock.subtract_outer(first);
+        }
         self.level = 0;
         self.advance(&mut clock, 0, start, stop)?;
+        if kicks == Kicks::ShortCorrection {
+            clock.subtract_outer(last);
+        }
         self.flush(&mut clock)?;
-        self.complete_short()?;
-        self.solve_mesh()?;
-        let kicked = kick(&mut self.bodies, &self.long, last);
-        joined(self.layout, kicked)?;
+        if kicks == Kicks::Full {
+            self.complete_short()?;
+            self.solve_mesh()?;
+            let kicked = kick(&mut self.bodies, &self.long, last);
+            joined(self.layout, kicked)?;
+        }
         self.close();
         self.scale = end;
         let pairs = self.layout.sum_words(clock.pairs.map(|n| n as i64));
@@ -719,7 +871,7 @@ impl<'a, L: Reductions> DistributedTreePm<'a, L> {
         if clock.single {
             // Every pair is on the only occupied clock.
             let (factor, count) = pending[clock.finest];
-            if count > 0 {
+            if count > 0 && factor != 0. {
                 self.complete_short()?;
                 let short = self.short.as_ref().ok_or("incomplete TreePM state")?;
                 clock.pairs[clock.finest] += short.counts.covered[0] * count;
@@ -752,6 +904,15 @@ struct Clock {
 }
 
 impl Clock {
+    /// Each pair already receives both outer half kicks from the mixed
+    /// solver. Subtract their coefficients before the walk, so bin zero
+    /// cancels exactly, including in the presence of faster neighbours.
+    fn subtract_outer(&mut self, factor: f64) {
+        for (sum, _) in &mut self.pending[..=self.finest] {
+            *sum -= factor;
+        }
+    }
+
     /// Count one more finest interval and find the slowest clock that ends
     /// with it. The end of the step is on all clocks.
     fn drifted(&mut self) -> usize {
@@ -773,7 +934,32 @@ impl Clock {
 
 #[cfg(test)]
 mod tests {
-    use super::{CLOCKS, Clock, LEVELS, choose, pace};
+    use super::{CLOCKS, Clock, LEVELS, TreePmBalance, choose, pace};
+
+    #[test]
+    fn balance_scope_is_rank_thread_local() {
+        use TreePmBalance::{Counted, Measured};
+        assert_eq!(TreePmBalance::current(), TreePmBalance::default());
+        let chosen = Counted.scope(|| {
+            assert_eq!(
+                std::thread::spawn(TreePmBalance::current).join().unwrap(),
+                Measured
+            );
+            assert_eq!(Measured.scope(TreePmBalance::current), Measured);
+            TreePmBalance::current()
+        });
+        assert_eq!(chosen, Counted);
+        assert_eq!(TreePmBalance::current(), Measured);
+    }
+
+    #[test]
+    fn balance_scope_restores_on_unwind() {
+        let failed = std::panic::catch_unwind(|| {
+            TreePmBalance::Counted.scope(|| panic!("interrupted walk"));
+        });
+        assert!(failed.is_err());
+        assert_eq!(TreePmBalance::current(), TreePmBalance::Measured);
+    }
 
     #[test]
     fn levels_follow_the_dyadic_clocks() {

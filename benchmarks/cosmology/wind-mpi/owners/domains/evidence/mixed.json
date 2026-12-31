@@ -1,0 +1,29 @@
+{
+  "args": [
+    "python3",
+    "-B",
+    "mixed.py"
+  ],
+  "command_sha256": "6a7db33363f19a457444c42747c086a75e49d4911b1b8e3c9574239d0593f353",
+  "cpu": 2,
+  "end": "Wed Dec 30 12:46:27 PM UTC 2026",
+  "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+  "inputs": {
+    "mixed.py": "7ee84253ae59845d714a279388c0920f41b8cfdd843e3f175b5f968bffe43d3f",
+    "mpi.tar": "8a311d773305e02e310380531e8c11b4a420df5952b31dca7cfad22ee4933095",
+    "solver": "e1e5163257b28cd760eb44ddf0c9a25edaed6790b3dcaa9a615465f34ebf92c9"
+  },
+  "memory": "2Gi",
+  "name": "om26-c3dom30e20133afmixed-test.1",
+  "output_sha256": "d26052610ad80b340e3f36763ec26576d30b518b2a2aa87b59fbd9dd0932f67b",
+  "progress": "verified mixed profile refusal\n",
+  "receipt": "Wed Dec 30 12:46:26 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\n7ee84253ae59845d714a279388c0920f41b8cfdd843e3f175b5f968bffe43d3f  mixed.py\n8a311d773305e02e310380531e8c11b4a420df5952b31dca7cfad22ee4933095  mpi.tar\ne1e5163257b28cd760eb44ddf0c9a25edaed6790b3dcaa9a615465f34ebf92c9  solver\nWed Dec 30 12:46:27 PM UTC 2026\nstatus 0\nd26052610ad80b340e3f36763ec26576d30b518b2a2aa87b59fbd9dd0932f67b  progress\n",
+  "resources": [
+    "x86_64",
+    "1",
+    "max 100000",
+    "2147483648"
+  ],
+  "start": "Wed Dec 30 12:46:26 PM UTC 2026",
+  "threads": 1
+}

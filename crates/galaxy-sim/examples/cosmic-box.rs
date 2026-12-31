@@ -12,31 +12,76 @@
 //! lighter ones are joined to their neighbours, heavier ones split. It needs a single
 //! process, and `history.tsv` then ends with the number of cells.
 //!
+//! Append `--dark-blocks ETA MAX_BIN` to `gas`, `gas-angled`, `gas-collapsing`,
+//! `gas-flow` or the seed of `gas-magnetic` to subcycle short-range dark gravity.
+//! The magnetic field follows the gas substeps. The outer step still
+//! satisfies the gas and total-gravity limits. The clock joins the motion in
+//! `motion.txt` and must match on restart. See [`Universe::step_dark_blocks`].
+//!
 //! `cosmic-box gas-magnetic START.csv GROUP END HOURS FOLDER SEED` is `gas` with a magnetic
 //! field, see `benchmarks/cosmology/gas-box/magnetic/PROTOCOL.md`. At the start it is the same
 //! everywhere, along z, and `SEED` is the comoving field a² B in units of h gauss. It needs a
 //! single process. `history.tsv` then has more columns, see [`Seen`], and next to every
 //! `a-N.NNNN.bin` the file `b-N.NNNN.bin` has the comoving field of the cells in h gauss.
+//! Keep the matching `.field` file with each snapshot or restart. The gas bytes alone
+//! cannot distinguish a magnetic box from a hydrodynamic one.
 //!
 //! `cosmic-box stars-zero-uv START.csv GROUP END HOURS FOLDER H TARGET SEED [--k08-bh SEED_A DARK_INDEX RADIUS_KPC_H] [--wind-fraction F --wind-loading ETA]`
 //!
+//! For the same source with an evolving uniform UV background, replace the
+//! mode with `stars-test-uv` (public synthetic), `stars-fg20` (table only)
+//! or `stars-fg20-dark` (explicit dark prehistory). Select the logarithmic
+//! step bound with `--uv-dex D`, default 0.05. Each FG20 reader requires
+//! the registered private member via `OPENMHD_FG20_FILE` on every start.
+//! `--cooling-grid z4` or `--cooling-grid z4-fine` swaps direct rates for
+//! an H/He interpolation control limited to 3.875 ≤ z ≤ 4. Metals stay passive.
+//!
 //! For a small manufactured source fixture, replace `START.csv GROUP` with
-//! `--dense SIDE`. See `docs/galaxy/COSMIC_STARS.md`. Both source forms are
-//! single-process and use a separate checkpoint format.
+//! `--dense SIDE`. For an MPI source start on an evolved gas box use
+//! `--c2-collapsing SNAPSHOT`, `--c2-angled SNAPSHOT` or `--c2-flow SNAPSHOT`
+//! matching its original motion. Cite the same file when resuming.
+//! See `docs/galaxy/COSMIC_STARS.md`. The MPI driver
+//! divides thermal sources and paired winds and resumes across rank counts. Select either
+//! `--dark-blocks ETA MAX_BIN` for dark pairs or `--particle-blocks ETA MAX_BIN`
+//! for all short dark, stellar and K08 pairs. Winds on an undivided
+//! mesh still require a shared clock. A divided source restart checks
+//! the original tables, including all earlier birth shards, before append.
+//! See `benchmarks/cosmology/resume-audit` for the restart contract.
+//! For matched histories, `--source-stops A1,A2,...` adds increasing scale
+//! factors at which to end a step and record the box. All stability limits
+//! still apply. Give the same full list when resuming at a later listed end.
 //!
 //! `START.csv` holds the 128³ dark matter particles at z = 63. `GROUP` joins that
 //! many neighbours along each axis. `END` is the last scale factor. The run
 //! goes on from `FOLDER/restart.bin` if that exists, and stops after `HOURS`.
 //! `FOLDER/history.tsv` gets a row and `FOLDER/a-N.NNNN.bin` the state at each
 //! of the epochs. Units: Mpc/h, 10^10 solar masses/h and km/s.
+//!
+//! Add `--dark-ids` after FOLDER for shared-step `gas`, `gas-angled`
+//! or `gas-collapsing`. Block clocks alone never request a label file.
+//! Keep the initial snapshot and the .bin.ids companions when moving a run.
 
+#[path = "cosmic_box/dark_ids.rs"]
+pub(crate) mod dark_ids;
+use dark_ids::DarkIds;
+
+#[path = "cosmic_box/parent.rs"]
+mod parent;
+#[path = "cosmic_box/resume.rs"]
+mod resume;
+
+#[path = "galaxy/catalogue.rs"]
+pub(crate) mod catalogue;
 #[path = "galaxy/options.rs"]
 mod options;
 
 use cosmology::FlatLambdaCdm;
 use galaxy_sim::{
-    cosmic::{Accuracy, Dark, FAINT, GAMMA, K08Config, StarConfig, Universe, WEIGHED},
-    gas::{Conserved, Gas, Motion, Primitive, TRACERS, bounds},
+    cosmic::{
+        Accuracy, Background, Before, Dark, FAINT, GAMMA, GravityClock, K08Config, StarConfig,
+        ThermalHistory, Universe, WEIGHED,
+    },
+    gas::{Conserved, Gas, Motion, Primitive, TRACERS, bounds, conserved},
     magnetic::carried::Carried,
     vector::{Vec3, add, scale, shift, sub},
     voronoi::Domain,
@@ -72,8 +117,8 @@ const EPOCHS: [f64; 12] = [20.0, 10.0, 7.0, 5.0, 4.0, 3.0, 2.0, 1.5, 1.0, 0.5, 0
 type Result<T> = std::result::Result<T, Box<dyn Error>>;
 
 /// Mass, position and velocity a v of the joined particles.
-fn read(path: &Path, group: usize) -> Result<Vec<Dark>> {
-    let mut all = vec![None; SIDE.pow(3)];
+pub(crate) fn read(path: &Path, group: usize, input_side: usize) -> Result<Vec<Dark>> {
+    let mut all = vec![None; input_side.pow(3)];
     for line in BufReader::with_capacity(1 << 20, File::open(path)?)
         .lines()
         .skip(1)
@@ -94,17 +139,17 @@ fn read(path: &Path, group: usize) -> Result<Vec<Dark>> {
             velocity: scale(FIRST, [u, v, w]),
         });
     }
-    let side = SIDE / group;
-    if side * group != SIDE {
+    let side = input_side / group;
+    if side * group != input_side {
         return Err("GROUP must divide 128".into());
     }
     // The last axis runs fastest.
-    let index = |k: Vec3Index| (k[0] * SIDE + k[1]) * SIDE + k[2];
+    let index = |k: Vec3Index| (k[0] * input_side + k[1]) * input_side + k[2];
     let near = |x: Vec3| x.map(|d| d - WIDTH * (d / WIDTH).round());
     let mut joined = Vec::with_capacity(side.pow(3));
     for i in 0..side.pow(3) {
         let corner = [i / (side * side), i / side % side, i % side].map(|k| k * group);
-        let lattice = corner.map(|k| k as f64 * WIDTH / SIDE as f64);
+        let lattice = corner.map(|k| k as f64 * WIDTH / input_side as f64);
         let (mut mass, mut place, mut velocity) = (0.0, [0.0; 3], [0.0; 3]);
         for j in 0..group.pow(3) {
             let step = [j / (group * group), j / group % group, j % group];
@@ -172,8 +217,38 @@ pub(crate) fn keep_motion(folder: &Path, kind: &str, resumed: bool) -> Result<()
     })
 }
 
-fn start(kind: &str, path: &Path, group: usize) -> Result<(Gas, Vec<Dark>)> {
-    let mut dark = read(path, group)?;
+// Restarts need neither the CSV nor a full catalogue. The uniform
+// volume is just the initial search guess for the distributed mesh.
+fn gas_range(count: usize, divided: bool) -> Range<usize> {
+    if divided {
+        let p = peers::current().expect("divided start needs peers");
+        let b = bounds(count, p.size());
+        b[p.rank()]..b[p.rank() + 1]
+    } else {
+        0..count
+    }
+}
+
+fn initial_mesh(count: usize, sites: Vec<Vec3>) -> Result<Gas> {
+    let n = sites.len();
+    Ok(Gas::divided(
+        BOX,
+        GAMMA,
+        Motion::Flow,
+        count,
+        (sites, vec![Conserved::default(); n]),
+        &vec![BOX.volume() / count as f64; n],
+    )?)
+}
+
+fn start(kind: &str, path: &Path, group: usize, divided: bool) -> Result<(Gas, Vec<Dark>)> {
+    let (gas_rows, mut dark) =
+        if let Some(team) = peers::current().filter(|p| divided && p.size() > 1) {
+            let parts = catalogue::read(path, SIDE, group, &*team)?;
+            (Some(parts.gas), parts.dark)
+        } else {
+            (None, collectively(read(path, group, SIDE))?)
+        };
     let nothing = |_| Primitive {
         density: 1.0,
         velocity: [0.0; 3],
@@ -188,14 +263,21 @@ fn start(kind: &str, path: &Path, group: usize) -> Result<(Gas, Vec<Dark>)> {
     }
     let part = BARYONS / MATTER;
     let spacing = WIDTH * group as f64 / SIDE as f64;
-    let sites = dark
+    let parents = gas_rows.as_deref().unwrap_or(&dark);
+    let sites = parents
         .iter()
         .map(|p| BOX.wrap(add(p.position, [-0.5 * (1.0 - part) * spacing; 3])))
         .collect();
-    let mut gas = Gas::new(BOX, GAMMA, motion(kind), sites, nothing)?;
+    let mut gas = if divided {
+        initial_mesh((SIDE / group).pow(3), sites)?
+    } else {
+        Gas::new(BOX, GAMMA, motion(kind), sites, nothing)?
+    };
     let mean = MATTER_DENSITY * part;
     let heat = 1.5 * BOLTZMANN * KELVIN / NEUTRAL * FIRST * FIRST;
-    for ((cell, shape), p) in gas.cells.iter_mut().zip(&gas.mesh.shapes).zip(&mut dark) {
+    for (i, p) in gas.own().zip(parents) {
+        let cell = &mut gas.cells[i];
+        let shape = &gas.mesh.shapes[i];
         let mass = part * p.mass;
         // Denser gas has been compressed without gain or loss of heat.
         let warm = heat * (mass / shape.volume / mean).powf(GAMMA - 1.0);
@@ -206,7 +288,12 @@ fn start(kind: &str, path: &Path, group: usize) -> Result<(Gas, Vec<Dark>)> {
             energy: mass * (warm + 0.5 * speed),
             tracers: [0.0; TRACERS],
         };
-        p.mass -= mass;
+    }
+    if divided {
+        gas.refresh();
+    }
+    for p in &mut dark {
+        p.mass -= part * p.mass;
         p.position = BOX.wrap(add(p.position, [0.5 * part * spacing; 3]));
     }
     Ok((gas, dark))
@@ -218,6 +305,10 @@ const MATTER_DENSITY: f64 = 3.0 * MATTER * 100.0 * 100.0 / (8.0 * std::f64::cons
 /// Short source control, with the box mean mass and deliberately prepared
 /// clouds at high redshift. This is not a sample of cosmological fluctuations.
 pub(crate) fn dense_box(side: usize) -> Result<(Gas, Vec<Dark>)> {
+    dense_start(side, false)
+}
+
+fn dense_start(side: usize, divided: bool) -> Result<(Gas, Vec<Dark>)> {
     let count = side.pow(3);
     let lattice = |i: usize, offset: f64| {
         [i % side, i / side % side, i / (side * side)]
@@ -226,15 +317,32 @@ pub(crate) fn dense_box(side: usize) -> Result<(Gas, Vec<Dark>)> {
     let density = MATTER_DENSITY * BARYONS / MATTER;
     let velocity = scale(DENSE_FIRST, [7.0, -3.0, 2.0]);
     let heat = 1.5 * BOLTZMANN * (0.6 * 1000.0 + 0.4 * 40000.0) / NEUTRAL * DENSE_FIRST.powi(2);
-    let sites = (0..count).map(|i| lattice(i, 0.25)).collect();
-    let gas = Gas::new(BOX, GAMMA, Motion::Flow, sites, |_| Primitive {
+    let sites = gas_range(count, divided)
+        .map(|i| lattice(i, 0.25))
+        .collect();
+    let primitive = Primitive {
         density,
         velocity,
         pressure: (GAMMA - 1.0) * density * heat,
         tracers: [0.001, 0.6, 0.0, 0.0],
-    })?;
+    };
+    let gas = if divided {
+        let mut gas = initial_mesh(count, sites)?;
+        for i in gas.own() {
+            gas.cells[i] = conserved(&primitive, gas.mesh.shapes[i].volume, GAMMA);
+        }
+        gas.refresh();
+        gas
+    } else {
+        Gas::new(BOX, GAMMA, Motion::Flow, sites, |_| primitive)?
+    };
     let mass = (MATTER_DENSITY - density) * BOX.volume() / count as f64;
-    let dark = (0..count)
+    let ids = if divided {
+        own_particles(count)
+    } else {
+        0..count
+    };
+    let dark = ids
         .map(|i| Dark {
             mass,
             position: lattice(i, 0.75),
@@ -253,7 +361,25 @@ const PARTICLE: usize = 7;
 /// site, contents, centre and volume; then mass, place and velocity of the dark matter.
 ///
 /// Processes that divide the box write their own parts.
-fn save(universe: &Universe, path: &Path) -> Result<()> {
+pub(crate) fn save(
+    universe: &Universe,
+    path: &Path,
+    clock: GravityClock,
+    ids: &mut Option<DarkIds>,
+) -> Result<()> {
+    save_native(universe, path, clock)?;
+    if let Some(labels) = ids {
+        labels.write(universe, path)?;
+    }
+    Ok(())
+}
+
+fn save_native(universe: &Universe, path: &Path, clock: GravityClock) -> Result<()> {
+    if universe.sources().is_some() && universe.gas.part().is_some() {
+        return Ok(peers::profile::phase("save checkpoint", || {
+            universe.write_divided_checkpoint_with_clock(path, clock)
+        })?);
+    }
     let part = path.with_extension("part");
     if universe.sources().is_some() {
         let bytes = universe.stellar_checkpoint()?;
@@ -381,10 +507,101 @@ impl Seen {
 
 /// Waits for all processes, and fails if one has failed.
 fn in_step(own: std::io::Result<()>) -> Result<()> {
-    let good = peers::agree(own.is_ok());
-    own?;
-    if good {
+    collectively(own.map_err(Into::into))
+}
+
+fn select_uv(kind: &str, flags: &mut Vec<String>) -> Result<Background> {
+    let dex = if let Some(i) = flags.iter().position(|f| f == "--uv-dex") {
+        if kind == "stars-zero-uv" {
+            return Err("zero UV has no radiation clock".into());
+        }
+        let dex = flags.get(i + 1).ok_or("missing UV step bound")?.parse()?;
+        flags.drain(i..i + 2);
+        dex
+    } else {
+        0.05
+    };
+    let history = match kind {
+        "stars-zero-uv" => return Ok(Background::zero()),
+        "stars-test-uv" => Background::synthetic(dex),
+        "stars-fg20" | "stars-fg20-dark" => {
+            let policy = if kind == "stars-fg20-dark" {
+                Before::Dark
+            } else {
+                Before::Reject
+            };
+            // Never propagate an OS error, path, input token or rate sample.
+            let mut member = Vec::new();
+            std::env::var_os("OPENMHD_FG20_FILE")
+                .and_then(|path| File::open(path).ok())
+                .and_then(|f| f.take(15_211).read_to_end(&mut member).ok())
+                .ok_or("PrivateUvInputUnavailable")?;
+            Background::fg20(&member, policy, dex)
+        }
+        _ => return Err("unknown UV model".into()),
+    };
+    history.map_err(|_| "invalid UV input or step bound".into())
+}
+
+fn select_thermal(uv: Background, flags: &mut Vec<String>) -> Result<ThermalHistory> {
+    let Some(i) = flags.iter().position(|f| f == "--cooling-grid") else {
+        return Ok(uv.into());
+    };
+    let fine = match flags.get(i + 1).map(String::as_str) {
+        Some("z4") => false,
+        Some("z4-fine") => true,
+        _ => return Err("unsupported cooling grid".into()),
+    };
+    flags.drain(i..i + 2);
+    Ok(ThermalHistory::z4_control(uv, fine)?)
+}
+
+/// Extra step boundaries only. Never enlarge a stability-limited step.
+fn source_stops(flags: &mut Vec<String>) -> Result<Vec<f64>> {
+    let Some(i) = flags.iter().position(|f| f == "--source-stops") else {
+        return Ok(Vec::new());
+    };
+    let mut stops = Vec::new();
+    for word in flags.get(i + 1).ok_or("missing source stops")?.split(',') {
+        let a = word.parse::<f64>().map_err(|_| "invalid source stop")?;
+        if !(a > stops.last().copied().unwrap_or(0.0) && a <= 1.0) {
+            return Err("source stops must increase in (0, 1]".into());
+        }
+        stops.push(a);
+    }
+    flags.drain(i..i + 2);
+    if flags.iter().any(|f| f == "--source-stops") {
+        return Err("duplicate source stops".into());
+    }
+    Ok(stops)
+}
+
+fn bind_receipt(folder: &Path, file: &str, receipt: Option<&str>, resumed: bool) -> Result<()> {
+    let path = folder.join(file);
+    if resumed {
+        match receipt {
+            Some(expected) if fs::read_to_string(&path)? == format!("{expected}\n") => Ok(()),
+            None if !path.try_exists()? => Ok(()),
+            _ => Err(format!("{} receipt mismatch", file.trim_end_matches(".txt")).into()),
+        }
+    } else if writes() {
+        if let Some(line) = receipt {
+            writeln!(File::create_new(path)?, "{line}")?;
+        } else if path.try_exists()? {
+            return Err(format!("unexpected {file}").into());
+        }
         Ok(())
+    } else {
+        Ok(())
+    }
+}
+
+/// A local history or checkpoint error must stop all ranks before the next solve.
+fn collectively<T>(own: Result<T>) -> Result<T> {
+    let good = peers::agree(own.is_ok());
+    let value = own?;
+    if good {
+        Ok(value)
     } else {
         Err("another process failed".into())
     }
@@ -401,7 +618,7 @@ fn write_at(file: &File, first: usize, values: impl Iterator<Item = f64>) -> std
     file.flush()
 }
 
-fn read_at(file: &File, first: usize, count: usize) -> Result<Vec<f64>> {
+fn read_at(file: &File, first: usize, count: usize) -> std::io::Result<Vec<f64>> {
     let mut place = file;
     place.seek(SeekFrom::Start(8 * first as u64))?;
     let mut bytes = vec![0; 8 * count];
@@ -416,16 +633,25 @@ fn own_particles(count: usize) -> Range<usize> {
 }
 
 /// The numbers at the start of a file, the gas and the own dark matter.
-fn load(path: &Path, motion: Motion) -> Result<([f64; HEAD], Gas, Vec<Dark>)> {
+pub(crate) fn load(path: &Path, motion: Motion) -> Result<([f64; HEAD], Gas, Vec<Dark>)> {
     let file = File::open(path)?;
     let head: [f64; HEAD] = read_at(&file, 0, HEAD)?
         .try_into()
         .map_err(|_| "short restart file")?;
     if matches!(
         head[0].to_le_bytes(),
-        Universe::STELLAR_MAGIC | Universe::WIND_MAGIC | Universe::K08_MAGIC
+        Universe::STELLAR_MAGIC
+            | Universe::RADIATION_MAGIC
+            | Universe::COOLING_MAGIC
+            | Universe::WIND_MAGIC
+            | Universe::K08_MAGIC
+            | Universe::DIVIDED_STELLAR_MAGIC
+            | Universe::PARTICLE_BLOCK_MAGIC
+            | Universe::DIVIDED_WIND_MAGIC
     ) {
-        return Err("stellar checkpoint requires stars-zero-uv and its original settings".into());
+        return Err(
+            "stellar checkpoint requires its original radiation and source settings".into(),
+        );
     }
     let (cells, particles) = (head[4] as usize, head[5] as usize);
     let shared = peers::current().filter(|peers| peers.size() > 1);
@@ -462,7 +688,7 @@ fn load(path: &Path, motion: Motion) -> Result<([f64; HEAD], Gas, Vec<Dark>)> {
 }
 
 /// Leaves each process its own part of a box that all have found.
-fn divide(gas: Gas, dark: Vec<Dark>) -> Result<(Gas, Vec<Dark>)> {
+pub(crate) fn divide(gas: Gas, dark: Vec<Dark>) -> Result<(Gas, Vec<Dark>)> {
     let Some(peers) = peers::current().filter(|peers| peers.size() > 1) else {
         return Ok((gas, dark));
     };
@@ -477,20 +703,42 @@ fn divide(gas: Gas, dark: Vec<Dark>) -> Result<(Gas, Vec<Dark>)> {
     Ok((part, dark[own_particles(dark.len())].to_vec()))
 }
 
+/// Maximum net component relative to the sum of momentum norms. When all
+/// material is at rest the numerator and denominator both vanish.
+pub(crate) fn momentum_drift(sum: Vec3, size: f64) -> Result<f64> {
+    if size == 0.0 && sum == [0.0; 3] {
+        return Ok(0.0);
+    }
+    if !(size > 0.0 && size.is_finite() && sum.iter().all(|v| v.is_finite())) {
+        return Err("invalid box momentum or norm".into());
+    }
+    let drift = sum.iter().map(|p| p.abs()).fold(0.0, f64::max) / size;
+    if !drift.is_finite() {
+        return Err("nonfinite box momentum drift".into());
+    }
+    Ok(drift)
+}
+
 /// The first process writes what is not divided.
 fn writes() -> bool {
     peers::current().is_none_or(|peers| peers.rank() == 0)
 }
 
+const SOURCES: &str = "step a z dt_s expected_sfr_msun_yr expected_step drawn_step stars elapsed_s gas gas_metals formed returned expected drawn new_metals stellar_metals px py pz cooled heated supernovae stellar_thermal stellar_kinetic scaled_thermal scaled_binding";
+const BIRTHS: &str = "step a elapsed_s id parent mass metals thermal x y z u v w";
+const WINDS: &str =
+    "step a fraction loading earned_J pending_J spent_J events launched_kg scaled_wind";
+const HOLES: &str = "step a host_stars mass metals x y z u v w active_since radius_kpc_h density_kg_m3 sound_m_s bondi_kg_s eddington_kg_s actual_kg_s seeded_step accreted_step heat_step swallowed_step seeded accreted heat swallowed scaled_exchange";
+
 struct SourceHistory {
-    steps: BufWriter<File>,
+    steps: Box<dyn Write>,
     births: BufWriter<File>,
     winds: Option<BufWriter<File>>,
     holes: Option<BufWriter<File>>,
 }
 
 impl SourceHistory {
-    fn open(folder: &Path, with_winds: bool, with_hole: bool) -> Result<Self> {
+    fn open(folder: &Path, with_winds: bool, with_hole: bool, divided: bool) -> Result<Self> {
         let table = |name: &str, columns: &str| -> Result<_> {
             let file = OpenOptions::new()
                 .create(true)
@@ -503,32 +751,80 @@ impl SourceHistory {
             }
             Ok(out)
         };
+        let birth_path = if divided {
+            format!("births-rank-{:06}.tsv", peers::current().unwrap().rank())
+        } else {
+            "births.tsv".to_string()
+        };
         Ok(Self {
-            steps: table(
-                "sources.tsv",
-                "step a z dt_s expected_sfr_msun_yr expected_step drawn_step stars elapsed_s gas gas_metals formed returned expected drawn new_metals stellar_metals px py pz cooled heated supernovae stellar_thermal stellar_kinetic scaled_thermal scaled_binding",
-            )?,
-            births: table(
-                "births.tsv",
-                "step a elapsed_s id parent mass metals thermal x y z u v w",
-            )?,
-            winds: with_winds.then(|| table(
-                "winds.tsv",
-                "step a fraction loading earned_J pending_J spent_J events launched_kg scaled_wind",
-            )).transpose()?,
-            holes: with_hole.then(|| table(
-                "holes.tsv",
-                "step a host_stars mass metals x y z u v w active_since radius_kpc_h density_kg_m3 sound_m_s bondi_kg_s eddington_kg_s actual_kg_s seeded_step accreted_step heat_step swallowed_step seeded accreted heat swallowed scaled_exchange",
-            )).transpose()?,
+            steps: if writes() {
+                Box::new(table("sources.tsv", SOURCES)?)
+            } else {
+                Box::new(std::io::sink())
+            },
+            births: table(&birth_path, BIRTHS)?,
+            winds: (with_winds && writes())
+                .then(|| table("winds.tsv", WINDS))
+                .transpose()?,
+            holes: (with_hole && writes())
+                .then(|| table("holes.tsv", HOLES))
+                .transpose()?,
         })
     }
 
     fn record(&mut self, run: &Universe) -> Result<()> {
+        Self::summary(
+            run,
+            &mut self.steps,
+            self.holes.as_mut().map(|w| w as &mut dyn Write),
+            self.winds.as_mut().map(|w| w as &mut dyn Write),
+        )?;
+        let s = run.sources().ok_or("missing source history")?;
+        let first = s.stars.partition_point(|p| p.step < run.steps);
+        for p in &s.stars[first..] {
+            let ([x, y, z], [u, v, w]) = (p.position, p.velocity);
+            writeln!(
+                self.births,
+                "{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{x}\t{y}\t{z}\t{u}\t{v}\t{w}",
+                p.step,
+                p.birth_a,
+                p.birth_seconds,
+                p.id.entity(),
+                p.parent.entity(),
+                p.mass,
+                p.metals,
+                p.thermal
+            )?;
+        }
+        self.births.flush()?;
+        Ok(())
+    }
+
+    // Use the writer itself to reconstruct the endpoint rows on resume.
+    fn summary(
+        run: &Universe,
+        steps: &mut dyn Write,
+        holes: Option<&mut dyn Write>,
+        winds: Option<&mut dyn Write>,
+    ) -> Result<()> {
         let s = run.sources().ok_or("missing source history")?;
         let (last, b) = (s.last, s.total);
-        let gas = run.gas.total();
+        // A rank's gas vector includes ghost cells. Count only owners in
+        // catalogue order so that the mass history has the serial rounding.
+        let sum = |start: [f64; 2]| {
+            run.gas.own().fold(start, |[m, z], i| {
+                let q = run.gas.cells[i];
+                [m + q.mass, z + q.tracers[0]]
+            })
+        };
+        let [gas, metals] =
+            if let Some(team) = peers::current().filter(|_| run.gas.part().is_some()) {
+                peers::ordered(&*team, [0., 0.], sum)?
+            } else {
+                sum([0., 0.])
+            };
         write!(
-            self.steps,
+            steps,
             "{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}",
             run.steps,
             run.a,
@@ -537,13 +833,13 @@ impl SourceHistory {
             last.expected_sfr(s.config),
             last.expected,
             last.drawn,
-            s.stars.len()
+            s.star_count()
         )?;
         let [px, py, pz] = b.stellar_momentum;
         for value in [
             b.seconds,
-            gas.mass,
-            gas.tracers[0],
+            gas,
+            metals,
             b.formed,
             b.returned,
             b.expected,
@@ -561,28 +857,11 @@ impl SourceHistory {
             b.scaled_thermal,
             b.scaled_binding,
         ] {
-            write!(self.steps, "\t{value}")?;
+            write!(steps, "\t{value}")?;
         }
-        writeln!(self.steps)?;
-        let first = s.stars.partition_point(|p| p.step < run.steps);
-        for p in &s.stars[first..] {
-            let ([x, y, z], [u, v, w]) = (p.position, p.velocity);
-            writeln!(
-                self.births,
-                "{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{x}\t{y}\t{z}\t{u}\t{v}\t{w}",
-                p.step,
-                p.birth_a,
-                p.birth_seconds,
-                p.id.entity(),
-                p.parent.entity(),
-                p.mass,
-                p.metals,
-                p.thermal
-            )?;
-        }
-        self.steps.flush()?;
-        self.births.flush()?;
-        if let Some(out) = &mut self.holes {
+        writeln!(steps)?;
+        steps.flush()?;
+        if let Some(out) = holes {
             let model = run.k08().ok_or("missing K08 history")?;
             let (q, b, t) = (model.sample, model.last, model.total);
             let hole = model.hole;
@@ -621,7 +900,7 @@ impl SourceHistory {
             writeln!(out)?;
             out.flush()?;
         }
-        if let Some(winds) = &mut self.winds {
+        if let Some(winds) = winds {
             let model = s.config.wind.ok_or("missing wind model")?;
             let budget = s.wind_budget().ok_or("missing wind budget")?;
             writeln!(
@@ -644,12 +923,59 @@ impl SourceHistory {
     }
 }
 
+// Match the resolved motion name. Some driver revisions name an older
+// default explicitly on restart. Unknown modes fall back to Flow in
+// motion(), so their names alone must never enable a new mode.
+fn supports_dark_ids(kind: &str) -> bool {
+    matches!(kind, "gas" | "gas-collapsing" | "gas-angled") && motion(kind) != Motion::Flow
+}
+
+pub(crate) fn tracks_dark_ids(kind: &str, extra: &[String]) -> bool {
+    supports_dark_ids(kind) && matches!(extra, [flag] if flag == "--dark-ids")
+}
+
 fn main() -> Result<()> {
     run(&std::env::args().skip(1).collect::<Vec<_>>())
 }
 
+fn block_clock(eta: &str, maximum: &str) -> Result<(f64, u8)> {
+    let (eta, maximum) = (eta.parse::<f64>()?, maximum.parse::<u8>()?);
+    if !(eta > 0. && eta.is_finite() && maximum <= 16) {
+        return Err("gravity blocks require a finite positive ETA and MAX_BIN in 0..=16".into());
+    }
+    Ok((eta, maximum))
+}
+
+// One-rank MPI can still read older single-process source files. A new
+// MPI source run always uses the divided schema, including with one rank.
+fn divided_sources(restart: &Path, resumed: bool) -> Result<bool> {
+    let Some(team) = peers::current() else {
+        return Ok(false);
+    };
+    if team.size() > 1 {
+        return Ok(true);
+    }
+    if resumed {
+        let mut magic = [0; 8];
+        File::open(restart)?.read_exact(&mut magic)?;
+        return Ok(matches!(
+            magic,
+            Universe::DIVIDED_STELLAR_MAGIC
+                | Universe::PARTICLE_BLOCK_MAGIC
+                | Universe::DIVIDED_WIND_MAGIC
+        ));
+    }
+    Ok(true)
+}
+
 pub fn run(args: &[String]) -> Result<()> {
-    const USAGE: &str = "expected {gas|gas-collapsing|gas-refined|gas-flow|dark} START.csv GROUP END HOURS FOLDER, gas-magnetic START.csv GROUP END HOURS FOLDER SEED or stars-zero-uv {START.csv GROUP|--dense SIDE} END HOURS FOLDER H TARGET SEED [--k08-bh SEED_A DARK_INDEX RADIUS_KPC_H] [--wind-fraction F --wind-loading ETA]";
+    if peers::current().is_some_and(|p| p.size() > 1) {
+        let words = args.join("\0").bytes().map(f64::from).collect::<Vec<_>>();
+        if !peers::alike(&words) {
+            return Err("different cosmic-box arguments across ranks".into());
+        }
+    }
+    const USAGE: &str = "expected {gas|gas-collapsing|gas-refined|gas-flow|dark} START.csv GROUP END HOURS FOLDER [--dark-blocks ETA MAX_BIN | --dark-ids], gas-magnetic START.csv GROUP END HOURS FOLDER SEED [--dark-blocks ETA MAX_BIN] or {stars-zero-uv|stars-test-uv|stars-fg20|stars-fg20-dark} {START.csv GROUP|--dense SIDE|--c2-{flow,collapsing,angled} SNAPSHOT} END HOURS FOLDER H TARGET SEED [--uv-dex D] [--source-stops A1,A2,...] [--cooling-grid z4|z4-fine] [--k08-bh SEED_A DARK_INDEX RADIUS_KPC_H] [--wind-fraction F --wind-loading ETA] [--dark-blocks ETA MAX_BIN | --particle-blocks ETA MAX_BIN]";
     let [kind, input, group, end, hours, folder, extra @ ..] = args else {
         return Err(USAGE.into());
     };
@@ -657,16 +983,51 @@ pub fn run(args: &[String]) -> Result<()> {
         "gas" => "gas-angled",
         kind => kind,
     };
+    let mut thermal = ThermalHistory::default();
+    let mut stops = Vec::new();
     let mut k08 = None;
+    let mut gravity = GravityClock::Shared;
     let mut seed = None;
     let stars = match (kind, extra) {
-        ("gas-magnetic", [value]) => {
-            seed = Some(value.parse::<f64>()?);
+        ("gas-magnetic", [value, flags @ ..]) => {
+            if peers::current().is_some_and(|p| p.size() > 1) {
+                return Err("gas-magnetic requires a single process".into());
+            }
+            let field = value.parse::<f64>()?;
+            if !(FIRST.sqrt() * field * gauss()).is_finite() {
+                return Err("invalid magnetic seed".into());
+            }
+            seed = Some(field);
+            match flags {
+                [] => {}
+                [flag, eta, maximum] if flag == "--dark-blocks" => {
+                    gravity = Some(block_clock(eta, maximum)?).into();
+                }
+                _ => return Err(USAGE.into()),
+            }
             None
         }
         ("gas-angled" | "gas-collapsing" | "gas-refined" | "gas-flow" | "dark", []) => None,
-        ("stars-zero-uv", [h, target, seed, flags @ ..]) => {
+        ("gas-angled" | "gas-collapsing" | "gas-flow", [flag, eta, maximum])
+            if flag == "--dark-blocks" =>
+        {
+            gravity = Some(block_clock(eta, maximum)?).into();
+            None
+        }
+        (
+            "stars-zero-uv" | "stars-test-uv" | "stars-fg20" | "stars-fg20-dark",
+            [h, target, seed, flags @ ..],
+        ) => {
             let mut flags = flags.to_vec();
+            stops = source_stops(&mut flags)?;
+            let radiation = collectively(select_uv(kind, &mut flags))?;
+            if !peers::alike(&radiation.identity().map(f64::from)) {
+                return Err("different UV histories across ranks".into());
+            }
+            thermal = collectively(select_thermal(radiation, &mut flags))?;
+            if !peers::alike(&thermal.table_identity().unwrap_or_default().map(f64::from)) {
+                return Err("different cooling grids across ranks".into());
+            }
             if let Some(i) = flags.iter().position(|f| f == "--k08-bh") {
                 let values = flags.get(i + 1..i + 4).ok_or(USAGE)?;
                 k08 = Some(K08Config {
@@ -676,12 +1037,34 @@ pub fn run(args: &[String]) -> Result<()> {
                 });
                 flags.drain(i..i + 4);
             }
+            if let Some(i) = flags
+                .iter()
+                .position(|f| matches!(f.as_str(), "--dark-blocks" | "--particle-blocks"))
+            {
+                let values = flags.get(i + 1..i + 3).ok_or(USAGE)?;
+                let (eta, depth) = block_clock(&values[0], &values[1])?;
+                gravity = if flags[i] == "--particle-blocks" {
+                    GravityClock::Particles(eta, depth)
+                } else {
+                    GravityClock::Dark(eta, depth)
+                };
+                flags.drain(i..i + 3);
+                if flags
+                    .iter()
+                    .any(|f| matches!(f.as_str(), "--dark-blocks" | "--particle-blocks"))
+                {
+                    return Err("select only one block gravity clock".into());
+                }
+            }
             let options = options::parse(&flags)?;
             if !options.positional.is_empty() || options.sfr {
                 return Err(USAGE.into());
             }
-            if peers::current().is_some_and(|peers| peers.size() > 1) {
-                return Err("stars-zero-uv requires a single process".into());
+            if options.wind.is_some()
+                && gravity != GravityClock::Shared
+                && peers::current().is_none()
+            {
+                return Err("wind subcycling requires the divided MPI driver".into());
             }
             let mut key = [0; 32];
             key[..8].copy_from_slice(&seed.parse::<u64>()?.to_le_bytes());
@@ -692,15 +1075,33 @@ pub fn run(args: &[String]) -> Result<()> {
                 wind: options.wind,
             })
         }
+        (mode, flags) if tracks_dark_ids(mode, flags) => None,
         _ => return Err(USAGE.into()),
     };
-    let (group, end, hours): (usize, f64, f64) = (group.parse()?, end.parse()?, hours.parse()?);
+    let parent = if stars.is_some() {
+        parent::Parent::open(input, group)?
+    } else {
+        None
+    };
+    let (end, hours): (f64, f64) = (end.parse()?, hours.parse()?);
+    let group: usize = if parent.is_some() { 0 } else { group.parse()? };
+    let tracked = tracks_dark_ids(kind, extra);
+    if tracked && end > FIRST && format!("{end:.4}") == "0.0156" {
+        return Err("end would overwrite the dark ID origin snapshot".into());
+    }
     let dense = stars.is_some() && input == "--dense";
-    let first = if dense { DENSE_FIRST } else { FIRST };
+    let first = parent
+        .as_ref()
+        .map_or(if dense { DENSE_FIRST } else { FIRST }, parent::Parent::a);
     if stars.is_some() && !(end >= first && end <= 1.0) {
         return Err("source run must end between its starting epoch and a = 1".into());
     }
-    let side = if dense {
+    if !stops.is_empty() && (stops[0] <= first || (end != first && !stops.contains(&end))) {
+        return Err("source stops must follow the start and include the requested end".into());
+    }
+    let side = if let Some(p) = &parent {
+        p.side
+    } else if dense {
         if !(4..=128).contains(&group) {
             return Err("dense SIDE must be in 4..=128".into());
         }
@@ -712,7 +1113,7 @@ pub fn run(args: &[String]) -> Result<()> {
         SIDE / group
     };
     let folder = Path::new(folder);
-    fs::create_dir_all(folder)?;
+    in_step(fs::create_dir_all(folder))?;
     let clock = Instant::now();
     let restart = folder.join("restart.bin");
     let accuracy = Accuracy {
@@ -727,23 +1128,69 @@ pub fn run(args: &[String]) -> Result<()> {
         cool: 1.5 * BOLTZMANN * 1e4 / NEUTRAL,
     };
     let background = FlatLambdaCdm::new(100.0, MATTER, GRAVITY)?;
-    let resumed = restart.exists();
-    if kind.starts_with("gas") {
-        keep_motion(folder, kind, resumed)?;
+    let resumed = collectively(restart.try_exists().map_err(Into::into))?;
+    if !peers::alike(&[f64::from(resumed)]) {
+        return Err("inconsistent restart file visibility".into());
     }
+    if seed.is_none() {
+        let field = collectively(magnetic(&restart).try_exists().map_err(Into::into))?;
+        if !peers::agree(!field) {
+            return Err("a magnetic restart requires gas-magnetic".into());
+        }
+    }
+    let divided = match stars {
+        Some(_) => divided_sources(&restart, resumed)?,
+        None => false,
+    };
+    if parent.is_some() && !divided {
+        return Err("C2 starts need a divided source checkpoint".into());
+    }
+    if !divided && gravity != GravityClock::Shared && stars.is_some_and(|s| s.wind.is_some()) {
+        return Err("wind subcycling requires a divided source checkpoint".into());
+    }
+    if kind.starts_with("gas")
+        || (!divided
+            && stars.is_some()
+            && (gravity != GravityClock::Shared || folder.join("motion.txt").exists()))
+    {
+        let word = match gravity {
+            GravityClock::Shared => None,
+            GravityClock::Dark(eta, maximum) => {
+                Some(format!("{kind} dark-blocks-v1 {eta} {maximum}"))
+            }
+            GravityClock::Particles(eta, maximum) => {
+                Some(format!("{kind} particle-blocks-v1 {eta} {maximum}"))
+            }
+        };
+        keep_motion(folder, word.as_deref().unwrap_or(kind), resumed)?;
+    }
+    let mut ids = if supports_dark_ids(kind) {
+        DarkIds::begin(&restart, side.pow(3), resumed, tracked)?
+    } else {
+        None
+    };
     let mut universe = if let Some(config) = stars {
         if resumed {
-            let run = Universe::from_source_checkpoint(
-                &fs::read(&restart)?,
-                background,
-                accuracy,
-                config,
-                k08,
-            )?;
+            let run = if divided {
+                peers::profile::phase("load checkpoint", || {
+                    Universe::from_divided_checkpoint_with_radiation(
+                        &restart, background, accuracy, config, k08, gravity, thermal,
+                    )
+                })?
+            } else {
+                Universe::from_source_checkpoint_with_radiation(
+                    &fs::read(&restart)?,
+                    background,
+                    accuracy,
+                    config,
+                    k08,
+                    thermal,
+                )?
+            };
             if run.gas.domain != BOX
-                || run.gas.motion != Motion::Flow
-                || run.gas.len() != side.pow(3)
-                || run.dark.len() != side.pow(3)
+                || run.gas.motion != parent.as_ref().map_or(Motion::Flow, |p| p.motion)
+                || run.gas.count() != side.pow(3)
+                || run.particles() != side.pow(3)
                 || run.sources().is_none_or(|s| s.start_a != first)
                 || run.a > end
             {
@@ -751,23 +1198,39 @@ pub fn run(args: &[String]) -> Result<()> {
             }
             run
         } else {
-            let (gas, dark) = if dense {
-                dense_box(side)?
+            let (gas, dark) = if let Some(p) = &parent {
+                p.start()?
+            } else if dense {
+                if divided {
+                    dense_start(side, true)?
+                } else {
+                    dense_box(side)?
+                }
             } else {
-                start(kind, Path::new(input), group)?
+                start(kind, Path::new(input), group, divided)?
             };
-            let mut run = Universe::new(background, accuracy, first, gas, dark)?;
-            run.enable_stars(config)?;
-            if let Some(model) = k08 {
-                run.enable_k08(model)?;
+            if divided {
+                let mut run =
+                    Universe::divided(background, accuracy, first, gas, dark, side.pow(3))?;
+                run.enable_divided_stars_with_radiation(config, thermal)?;
+                if let Some(model) = k08 {
+                    run.enable_divided_k08(model)?;
+                }
+                run
+            } else {
+                let mut run = Universe::new(background, accuracy, first, gas, dark)?;
+                run.enable_stars_with_radiation(config, thermal)?;
+                if let Some(model) = k08 {
+                    run.enable_k08(model)?;
+                }
+                run
             }
-            run
         }
     } else {
         let (head, gas, dark) = if resumed {
             load(&restart, motion(kind))?
         } else {
-            let (gas, dark) = start(kind, Path::new(input), group)?;
+            let (gas, dark) = start(kind, Path::new(input), group, false)?;
             let head = [FIRST, 0.0, 0.0, 0.0, gas.len() as f64, dark.len() as f64];
             let (gas, dark) = divide(gas, dark)?;
             (head, gas, dark)
@@ -798,20 +1261,57 @@ pub fn run(args: &[String]) -> Result<()> {
         }
         run
     };
-    let mut sources = stars
-        .map(|s| SourceHistory::open(folder, s.wind.is_some(), k08.is_some()))
-        .transpose()?;
+    if divided {
+        resume::check(folder, &universe, resumed)?;
+        parent::bind(folder, parent.as_ref(), resumed)?;
+    }
+    if let Some(s) = universe.sources() {
+        let receipt = s.radiation().receipt();
+        collectively(bind_receipt(
+            folder,
+            "radiation.txt",
+            receipt.as_deref(),
+            resumed,
+        ))?;
+        let cooling = s.thermal_history().table_receipt();
+        collectively(bind_receipt(
+            folder,
+            "cooling.txt",
+            cooling.as_deref(),
+            resumed,
+        ))?;
+        let schedule = (!stops.is_empty()).then(|| {
+            let values = stops.iter().map(f64::to_string).collect::<Vec<_>>();
+            format!("C3STOPS1 {}", values.join(" "))
+        });
+        collectively(bind_receipt(
+            folder,
+            "source-stops.txt",
+            schedule.as_deref(),
+            resumed,
+        ))?;
+    }
+    let mut sources = collectively(
+        stars
+            .map(|s| SourceHistory::open(folder, s.wind.is_some(), k08.is_some(), divided))
+            .transpose(),
+    )?;
     let history = folder.join("history.tsv");
-    let mut history: Box<dyn Write> = if writes() {
-        Box::new(OpenOptions::new().create(true).append(true).open(history)?)
+    let mut history = collectively(if writes() {
+        OpenOptions::new()
+            .create(true)
+            .append(true)
+            .open(history)
+            .map(|file| Box::new(file) as Box<dyn Write>)
+            .map_err(Into::into)
     } else {
-        Box::new(std::io::sink())
-    };
+        Ok(Box::new(std::io::sink()) as Box<dyn Write>)
+    })?;
     let mut write = |u: &mut Universe| -> Result<()> {
         u.weigh()?;
         let (e, (sum, size)) = (u.energy(), u.momentum());
         let [least, most, mass] = u.cell_masses();
-        let drift = sum.iter().map(|p| p.abs()).fold(0.0, f64::max) / size;
+        let drift = momentum_drift(sum, size)?;
         write!(
             history,
             "{:.6}\t{}\t{}\t{:.10e}\t{:.10e}\t{:.10e}\t{:.10e}\t{:.10e}\t{:.12e}\t{drift:.3e}\t{least:.4e}\t{most:.4e}\t{:.1}",
@@ -844,8 +1344,8 @@ pub fn run(args: &[String]) -> Result<()> {
         }
     };
     if !resumed {
-        write(&mut universe)?;
-        save(&universe, &snapshot(first))?;
+        collectively(write(&mut universe))?;
+        save(&universe, &snapshot(first), gravity, &mut ids)?;
         Seen::cells(&universe, folder)?;
     }
     let mut row = universe.a * WEIGHED;
@@ -855,23 +1355,59 @@ pub fn run(args: &[String]) -> Result<()> {
         let epoch = epoch.min(end);
         while universe.a < epoch {
             let begun = Instant::now();
-            universe.step(epoch)?;
+            let next = stops.partition_point(|&a| a <= universe.a);
+            let boundary = stops.get(next).copied().unwrap_or(epoch).min(epoch);
+            match gravity {
+                GravityClock::Shared => universe.step(boundary)?,
+                GravityClock::Particles(eta, maximum) => {
+                    let p = universe.step_particle_blocks(boundary, eta, maximum)?;
+                    if writes() {
+                        println!(
+                            "particle-blocks step={} a={} dark={:?} stars={:?} hole={:?} kicks={:?} drifts={}",
+                            universe.steps,
+                            universe.a,
+                            p.dark_per_bin,
+                            p.stars_per_bin,
+                            p.hole_bin,
+                            p.gravity.pair_kicks_per_bin,
+                            p.gravity.finest_intervals
+                        );
+                    }
+                }
+                GravityClock::Dark(eta, maximum) => {
+                    let report = universe.step_dark_blocks(boundary, eta, maximum)?;
+                    if writes() {
+                        println!(
+                            "dark-blocks step={} a={} bins={:?} kicks={:?} drifts={}",
+                            universe.steps,
+                            universe.a,
+                            report.particles_per_bin,
+                            report.pair_kicks_per_bin,
+                            report.finest_intervals
+                        );
+                    }
+                }
+            }
             // Matter moves away from its neighbours in memory. The rule depends on the
             // state alone, so that restarts and the number of processes do not matter.
             if let Some(history) = &mut sources {
-                history.record(&universe)?;
+                collectively(history.record(&universe))?;
             } else if universe.steps % SORTED == 0 {
-                universe.sort()?;
+                if let Some(labels) = &mut ids {
+                    labels.sort(&mut universe)?;
+                } else {
+                    universe.sort()?;
+                }
             }
             spent += begun.elapsed().as_secs_f64();
-            if universe.a >= row || universe.a >= epoch {
-                write(&mut universe)?;
+            if universe.a >= row || universe.a >= boundary {
+                collectively(write(&mut universe))?;
                 row = universe.a * WEIGHED;
             }
             // The clocks of the processes differ.
             let stop = !peers::agree(clock.elapsed().as_secs_f64() <= 3600.0 * hours);
             if stop || !peers::agree(saved.elapsed().as_secs() <= 900) {
-                save(&universe, &restart)?;
+                save(&universe, &restart, gravity, &mut ids)?;
                 saved = Instant::now();
                 if stop {
                     println!(
@@ -882,9 +1418,9 @@ pub fn run(args: &[String]) -> Result<()> {
                 }
             }
             if universe.a == epoch {
-                save(&universe, &snapshot(epoch))?;
+                save(&universe, &snapshot(epoch), gravity, &mut ids)?;
                 Seen::cells(&universe, folder)?;
-                save(&universe, &restart)?;
+                save(&universe, &restart, gravity, &mut ids)?;
             }
         }
     }

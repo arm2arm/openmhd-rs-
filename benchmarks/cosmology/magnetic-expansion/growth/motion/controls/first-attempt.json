@@ -1,0 +1,214 @@
+{
+  "note": "Workspace path removed from traceback. SHA-256 values refer to original bytes.",
+  "revision": "4bbace44a286c70c86f93ab5cf39524b1ca27954",
+  "runs": {
+    "divergence": {
+      "args": [
+        "python3",
+        "-B",
+        "test_motion.py",
+        "Motion.test_divergence",
+        "-v"
+      ],
+      "command_sha256": "bf0b067bb276eca8a5b93a47a5201d02a9077eb9bbd3fbb85314343c4667ae83",
+      "cpu": 1,
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "growth.py": "a9830f6eb198cc242c0aa476e1b67baaab1fdaed5b9b4d5e557121b76e493f50",
+        "joint.py": "e007db694b6b22825a157c69b2e03c2cc019d960a491b56c215b4ba860241b77",
+        "motion.py": "fffde1e10bb99745b21eca7dd9810f856d40b2c874e074fe73fb1a07e1a3c3ff",
+        "test_growth.py": "df6761478ae8260a93e82805090ba0b86ce5be05082cfb83f207388a76f08746",
+        "test_motion.py": "0ac078765d8ac0f83b0a06913cefcff29416e2692b1ae198082946988069dcf1"
+      },
+      "memory": "1Gi",
+      "name": "om26-cmg3086f92ad1py-divergence.1",
+      "output": "test_divergence (__main__.Motion.test_divergence) ... FAIL\n\n======================================================================\nFAIL: test_divergence (__main__.Motion.test_divergence)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"test_motion.py\", line 63, in test_divergence\n    self.assertLess(max(m.divergences(transverse, h, 4).values()), 1e-14)\nAssertionError: 0.02120521398516139 not less than 1e-14\n\n----------------------------------------------------------------------\nRan 1 test in 0.008s\n\nFAILED (failures=1)\n",
+      "output_sha256": "475948368cf8a411b557ea652f032073c29863c655cdd6b3da171a5905c9676f",
+      "passed": false,
+      "receipt": "Wed Dec 30 11:56:13 AM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\nfffde1e10bb99745b21eca7dd9810f856d40b2c874e074fe73fb1a07e1a3c3ff  motion.py\n0ac078765d8ac0f83b0a06913cefcff29416e2692b1ae198082946988069dcf1  test_motion.py\na9830f6eb198cc242c0aa476e1b67baaab1fdaed5b9b4d5e557121b76e493f50  growth.py\ne007db694b6b22825a157c69b2e03c2cc019d960a491b56c215b4ba860241b77  joint.py\ndf6761478ae8260a93e82805090ba0b86ce5be05082cfb83f207388a76f08746  test_growth.py\nWed Dec 30 11:56:13 AM UTC 2026\nstatus 1\n475948368cf8a411b557ea652f032073c29863c655cdd6b3da171a5905c9676f  progress\n",
+      "threads": 1
+    },
+    "endpoint_geometry": {
+      "args": [
+        "python3",
+        "-B",
+        "test_motion.py",
+        "Motion.test_endpoint_geometry",
+        "-v"
+      ],
+      "command_sha256": "f3ce4d4ba17688cdb6307ffc66d0a58acaa8c6ab3c67236cdbe2806d7df0b4ff",
+      "cpu": 1,
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "growth.py": "a9830f6eb198cc242c0aa476e1b67baaab1fdaed5b9b4d5e557121b76e493f50",
+        "joint.py": "e007db694b6b22825a157c69b2e03c2cc019d960a491b56c215b4ba860241b77",
+        "motion.py": "fffde1e10bb99745b21eca7dd9810f856d40b2c874e074fe73fb1a07e1a3c3ff",
+        "test_growth.py": "df6761478ae8260a93e82805090ba0b86ce5be05082cfb83f207388a76f08746",
+        "test_motion.py": "0ac078765d8ac0f83b0a06913cefcff29416e2692b1ae198082946988069dcf1"
+      },
+      "memory": "1Gi",
+      "name": "om26-cmg3086f92ad1py-endpoint-geometry.1",
+      "output": "test_endpoint_geometry (__main__.Motion.test_endpoint_geometry) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.025s\n\nOK\n",
+      "output_sha256": "1e62c35994fa6e646c6e455d8a34b962c661939b32cd0b0b0dafc7af9b249528",
+      "passed": true,
+      "receipt": "Wed Dec 30 11:56:21 AM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\nfffde1e10bb99745b21eca7dd9810f856d40b2c874e074fe73fb1a07e1a3c3ff  motion.py\n0ac078765d8ac0f83b0a06913cefcff29416e2692b1ae198082946988069dcf1  test_motion.py\na9830f6eb198cc242c0aa476e1b67baaab1fdaed5b9b4d5e557121b76e493f50  growth.py\ne007db694b6b22825a157c69b2e03c2cc019d960a491b56c215b4ba860241b77  joint.py\ndf6761478ae8260a93e82805090ba0b86ce5be05082cfb83f207388a76f08746  test_growth.py\nWed Dec 30 11:56:22 AM UTC 2026\nstatus 0\n1e62c35994fa6e646c6e455d8a34b962c661939b32cd0b0b0dafc7af9b249528  progress\n",
+      "threads": 1
+    },
+    "framing": {
+      "args": [
+        "python3",
+        "-B",
+        "test_motion.py",
+        "Motion.test_framing",
+        "-v"
+      ],
+      "command_sha256": "7eb6b4693638dcdd85b65155b88730b7634a57abe6f0228d5e6def62ca9989a2",
+      "cpu": 1,
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "growth.py": "a9830f6eb198cc242c0aa476e1b67baaab1fdaed5b9b4d5e557121b76e493f50",
+        "joint.py": "e007db694b6b22825a157c69b2e03c2cc019d960a491b56c215b4ba860241b77",
+        "motion.py": "fffde1e10bb99745b21eca7dd9810f856d40b2c874e074fe73fb1a07e1a3c3ff",
+        "test_growth.py": "df6761478ae8260a93e82805090ba0b86ce5be05082cfb83f207388a76f08746",
+        "test_motion.py": "0ac078765d8ac0f83b0a06913cefcff29416e2692b1ae198082946988069dcf1"
+      },
+      "memory": "1Gi",
+      "name": "om26-cmg3086f92ad1py-framing.1",
+      "output": "test_framing (__main__.Motion.test_framing) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.159s\n\nOK\n",
+      "output_sha256": "1bfa6ca1b7963ac7692d8a1322c88654c226eeef1aa16b269a71483ee6a1fa19",
+      "passed": true,
+      "receipt": "Wed Dec 30 11:56:07 AM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\nfffde1e10bb99745b21eca7dd9810f856d40b2c874e074fe73fb1a07e1a3c3ff  motion.py\n0ac078765d8ac0f83b0a06913cefcff29416e2692b1ae198082946988069dcf1  test_motion.py\na9830f6eb198cc242c0aa476e1b67baaab1fdaed5b9b4d5e557121b76e493f50  growth.py\ne007db694b6b22825a157c69b2e03c2cc019d960a491b56c215b4ba860241b77  joint.py\ndf6761478ae8260a93e82805090ba0b86ce5be05082cfb83f207388a76f08746  test_growth.py\nWed Dec 30 11:56:07 AM UTC 2026\nstatus 0\n1bfa6ca1b7963ac7692d8a1322c88654c226eeef1aa16b269a71483ee6a1fa19  progress\n",
+      "threads": 1
+    },
+    "integrated_modes": {
+      "args": [
+        "python3",
+        "-B",
+        "test_motion.py",
+        "Motion.test_integrated_modes",
+        "-v"
+      ],
+      "command_sha256": "4a2a40059ee847f235443b489724dccfcb3d571066dba44c0b735bd89457464f",
+      "cpu": 1,
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "growth.py": "a9830f6eb198cc242c0aa476e1b67baaab1fdaed5b9b4d5e557121b76e493f50",
+        "joint.py": "e007db694b6b22825a157c69b2e03c2cc019d960a491b56c215b4ba860241b77",
+        "motion.py": "fffde1e10bb99745b21eca7dd9810f856d40b2c874e074fe73fb1a07e1a3c3ff",
+        "test_growth.py": "df6761478ae8260a93e82805090ba0b86ce5be05082cfb83f207388a76f08746",
+        "test_motion.py": "0ac078765d8ac0f83b0a06913cefcff29416e2692b1ae198082946988069dcf1"
+      },
+      "memory": "1Gi",
+      "name": "om26-cmg3086f92ad1py-integrated-modes.1",
+      "output": "test_integrated_modes (__main__.Motion.test_integrated_modes) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+      "output_sha256": "1e6ae5989b374e0f46287d43627fe68feba053fd15608df3f0606e83fc710e8d",
+      "passed": true,
+      "receipt": "Wed Dec 30 11:56:09 AM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\nfffde1e10bb99745b21eca7dd9810f856d40b2c874e074fe73fb1a07e1a3c3ff  motion.py\n0ac078765d8ac0f83b0a06913cefcff29416e2692b1ae198082946988069dcf1  test_motion.py\na9830f6eb198cc242c0aa476e1b67baaab1fdaed5b9b4d5e557121b76e493f50  growth.py\ne007db694b6b22825a157c69b2e03c2cc019d960a491b56c215b4ba860241b77  joint.py\ndf6761478ae8260a93e82805090ba0b86ce5be05082cfb83f207388a76f08746  test_growth.py\nWed Dec 30 11:56:09 AM UTC 2026\nstatus 0\n1e6ae5989b374e0f46287d43627fe68feba053fd15608df3f0606e83fc710e8d  progress\n",
+      "threads": 1
+    },
+    "inventory": {
+      "args": [
+        "python3",
+        "-B",
+        "test_motion.py",
+        "Motion.test_inventory",
+        "-v"
+      ],
+      "command_sha256": "42538aa297f7b7e5fbf0df3b16c4df91447fcb262f2a50fa29d9d82ab7afa239",
+      "cpu": 1,
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "growth.py": "a9830f6eb198cc242c0aa476e1b67baaab1fdaed5b9b4d5e557121b76e493f50",
+        "joint.py": "e007db694b6b22825a157c69b2e03c2cc019d960a491b56c215b4ba860241b77",
+        "motion.py": "fffde1e10bb99745b21eca7dd9810f856d40b2c874e074fe73fb1a07e1a3c3ff",
+        "test_growth.py": "df6761478ae8260a93e82805090ba0b86ce5be05082cfb83f207388a76f08746",
+        "test_motion.py": "0ac078765d8ac0f83b0a06913cefcff29416e2692b1ae198082946988069dcf1"
+      },
+      "memory": "1Gi",
+      "name": "om26-cmg3086f92ad1py-inventory.1",
+      "output": "test_inventory (__main__.Motion.test_inventory) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.011s\n\nOK\n",
+      "output_sha256": "4c03f329d2c62208ab713977f6c7755934533d65bb3a173352b9ca6e37a22b88",
+      "passed": true,
+      "receipt": "Wed Dec 30 11:56:17 AM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\nfffde1e10bb99745b21eca7dd9810f856d40b2c874e074fe73fb1a07e1a3c3ff  motion.py\n0ac078765d8ac0f83b0a06913cefcff29416e2692b1ae198082946988069dcf1  test_motion.py\na9830f6eb198cc242c0aa476e1b67baaab1fdaed5b9b4d5e557121b76e493f50  growth.py\ne007db694b6b22825a157c69b2e03c2cc019d960a491b56c215b4ba860241b77  joint.py\ndf6761478ae8260a93e82805090ba0b86ce5be05082cfb83f207388a76f08746  test_growth.py\nWed Dec 30 11:56:18 AM UTC 2026\nstatus 0\n4c03f329d2c62208ab713977f6c7755934533d65bb3a173352b9ca6e37a22b88  progress\n",
+      "threads": 1
+    },
+    "missing_motion": {
+      "args": [
+        "python3",
+        "-B",
+        "test_motion.py",
+        "Motion.test_missing_motion",
+        "-v"
+      ],
+      "command_sha256": "4f856487661d760a9e715b701d52831426c6948d6df172b2f26dae8677df7857",
+      "cpu": 1,
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "growth.py": "a9830f6eb198cc242c0aa476e1b67baaab1fdaed5b9b4d5e557121b76e493f50",
+        "joint.py": "e007db694b6b22825a157c69b2e03c2cc019d960a491b56c215b4ba860241b77",
+        "motion.py": "fffde1e10bb99745b21eca7dd9810f856d40b2c874e074fe73fb1a07e1a3c3ff",
+        "test_growth.py": "df6761478ae8260a93e82805090ba0b86ce5be05082cfb83f207388a76f08746",
+        "test_motion.py": "0ac078765d8ac0f83b0a06913cefcff29416e2692b1ae198082946988069dcf1"
+      },
+      "memory": "1Gi",
+      "name": "om26-cmg3086f92ad1py-missing-motion.1",
+      "output": "test_missing_motion (__main__.Motion.test_missing_motion) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.054s\n\nOK\n",
+      "output_sha256": "cdb9ab800f220e32254ccfb4fd1f8398a722f9c910f70ca19b7bab9cfaa85582",
+      "passed": true,
+      "receipt": "Wed Dec 30 11:56:11 AM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\nfffde1e10bb99745b21eca7dd9810f856d40b2c874e074fe73fb1a07e1a3c3ff  motion.py\n0ac078765d8ac0f83b0a06913cefcff29416e2692b1ae198082946988069dcf1  test_motion.py\na9830f6eb198cc242c0aa476e1b67baaab1fdaed5b9b4d5e557121b76e493f50  growth.py\ne007db694b6b22825a157c69b2e03c2cc019d960a491b56c215b4ba860241b77  joint.py\ndf6761478ae8260a93e82805090ba0b86ce5be05082cfb83f207388a76f08746  test_growth.py\nWed Dec 30 11:56:12 AM UTC 2026\nstatus 0\ncdb9ab800f220e32254ccfb4fd1f8398a722f9c910f70ca19b7bab9cfaa85582  progress\n",
+      "threads": 1
+    },
+    "periodic_planes": {
+      "args": [
+        "python3",
+        "-B",
+        "test_motion.py",
+        "Motion.test_periodic_planes",
+        "-v"
+      ],
+      "command_sha256": "9c85bda55b52be557e9c36ed89142318801056c33765b1ec80568297a1794e08",
+      "cpu": 1,
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "growth.py": "a9830f6eb198cc242c0aa476e1b67baaab1fdaed5b9b4d5e557121b76e493f50",
+        "joint.py": "e007db694b6b22825a157c69b2e03c2cc019d960a491b56c215b4ba860241b77",
+        "motion.py": "fffde1e10bb99745b21eca7dd9810f856d40b2c874e074fe73fb1a07e1a3c3ff",
+        "test_growth.py": "df6761478ae8260a93e82805090ba0b86ce5be05082cfb83f207388a76f08746",
+        "test_motion.py": "0ac078765d8ac0f83b0a06913cefcff29416e2692b1ae198082946988069dcf1"
+      },
+      "memory": "1Gi",
+      "name": "om26-cmg3086f92ad1py-periodic-planes.1",
+      "output": "test_periodic_planes (__main__.Motion.test_periodic_planes) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+      "output_sha256": "cba9b7cdf7a5fafe052ec4e3718a1b55a6792d94961a35e6968a3ea3b3ddfcc9",
+      "passed": true,
+      "receipt": "Wed Dec 30 11:56:15 AM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\nfffde1e10bb99745b21eca7dd9810f856d40b2c874e074fe73fb1a07e1a3c3ff  motion.py\n0ac078765d8ac0f83b0a06913cefcff29416e2692b1ae198082946988069dcf1  test_motion.py\na9830f6eb198cc242c0aa476e1b67baaab1fdaed5b9b4d5e557121b76e493f50  growth.py\ne007db694b6b22825a157c69b2e03c2cc019d960a491b56c215b4ba860241b77  joint.py\ndf6761478ae8260a93e82805090ba0b86ce5be05082cfb83f207388a76f08746  test_growth.py\nWed Dec 30 11:56:15 AM UTC 2026\nstatus 0\ncba9b7cdf7a5fafe052ec4e3718a1b55a6792d94961a35e6968a3ea3b3ddfcc9  progress\n",
+      "threads": 1
+    },
+    "velocity_and_residual": {
+      "args": [
+        "python3",
+        "-B",
+        "test_motion.py",
+        "Motion.test_velocity_and_residual",
+        "-v"
+      ],
+      "command_sha256": "ea4d92c0b0a450df93eefeaf098ccb4f64b8ffeacab449e4aa3fd1fbeb0683ba",
+      "cpu": 1,
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "growth.py": "a9830f6eb198cc242c0aa476e1b67baaab1fdaed5b9b4d5e557121b76e493f50",
+        "joint.py": "e007db694b6b22825a157c69b2e03c2cc019d960a491b56c215b4ba860241b77",
+        "motion.py": "fffde1e10bb99745b21eca7dd9810f856d40b2c874e074fe73fb1a07e1a3c3ff",
+        "test_growth.py": "df6761478ae8260a93e82805090ba0b86ce5be05082cfb83f207388a76f08746",
+        "test_motion.py": "0ac078765d8ac0f83b0a06913cefcff29416e2692b1ae198082946988069dcf1"
+      },
+      "memory": "1Gi",
+      "name": "om26-cmg3086f92ad1py-velocity-and-residual.1",
+      "output": "test_velocity_and_residual (__main__.Motion.test_velocity_and_residual) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.051s\n\nOK\n",
+      "output_sha256": "af5933dd18b6eb374b35368dd6e4f3b9059328c98b5b6026138ba927dbe39e0b",
+      "passed": true,
+      "receipt": "Wed Dec 30 11:56:20 AM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\nfffde1e10bb99745b21eca7dd9810f856d40b2c874e074fe73fb1a07e1a3c3ff  motion.py\n0ac078765d8ac0f83b0a06913cefcff29416e2692b1ae198082946988069dcf1  test_motion.py\na9830f6eb198cc242c0aa476e1b67baaab1fdaed5b9b4d5e557121b76e493f50  growth.py\ne007db694b6b22825a157c69b2e03c2cc019d960a491b56c215b4ba860241b77  joint.py\ndf6761478ae8260a93e82805090ba0b86ce5be05082cfb83f207388a76f08746  test_growth.py\nWed Dec 30 11:56:20 AM UTC 2026\nstatus 0\naf5933dd18b6eb374b35368dd6e4f3b9059328c98b5b6026138ba927dbe39e0b  progress\n",
+      "threads": 1
+    }
+  }
+}

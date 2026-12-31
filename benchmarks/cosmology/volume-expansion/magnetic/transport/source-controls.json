@@ -1,0 +1,70 @@
+{
+  "test_known_external_mode": {
+    "args": [
+      "python3",
+      "-B",
+      "test_sources.py",
+      "Sources.test_known_external_mode",
+      "-v"
+    ],
+    "command_sha256": "594fdeaf5f90b83d6e7a219bb6ab6a791e5e685f3cbf2286aa75e43c3c9f7a60",
+    "cpu": 1,
+    "end": "Wed Dec 30 02:23:26 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "assignment.py": "eafb25fc71fb9047a7506ddd6ccf868d0936f390d62c2be90d3e71688b8ba677",
+      "points.py": "9b6d2023dcd2ce87045ff48330c1333d30b54ce6fa81e8cab67eabf573dd017e",
+      "review.py": "bf3921cbad53b92a9d49982e267bb555347e5c327f96f2b0727ed83aee59d794",
+      "shape.py": "08e0431159af80d5586cb3353777b4ea0f6faaeee04ca3e1eda5273e62595dc0",
+      "sources.py": "8c92215435457dd86914f879bd8aa97b355b34322d78865a6f0cffccb8b90a3c",
+      "test_sources.py": "31f0efeb2366abf32e21536f0fe0328e93df2bd08449c39130b9b644fe4381b5"
+    },
+    "memory": "1Gi",
+    "name": "om26-c2mw6ac1e216source-test-known-external-mode.1",
+    "output_sha256": "d52c877ed9db584590bbd7c4a17c2960757dbde2cbe6672e2da66420f099e638",
+    "progress": "test_known_external_mode (__main__.Sources.test_known_external_mode) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.011s\n\nOK\n",
+    "receipt": "Wed Dec 30 02:23:26 PM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\n9b6d2023dcd2ce87045ff48330c1333d30b54ce6fa81e8cab67eabf573dd017e  points.py\n8c92215435457dd86914f879bd8aa97b355b34322d78865a6f0cffccb8b90a3c  sources.py\n31f0efeb2366abf32e21536f0fe0328e93df2bd08449c39130b9b644fe4381b5  test_sources.py\neafb25fc71fb9047a7506ddd6ccf868d0936f390d62c2be90d3e71688b8ba677  assignment.py\n08e0431159af80d5586cb3353777b4ea0f6faaeee04ca3e1eda5273e62595dc0  shape.py\nbf3921cbad53b92a9d49982e267bb555347e5c327f96f2b0727ed83aee59d794  review.py\nWed Dec 30 02:23:26 PM UTC 2026\nstatus 0\nd52c877ed9db584590bbd7c4a17c2960757dbde2cbe6672e2da66420f099e638  progress\n",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "1073741824"
+    ],
+    "start": "Wed Dec 30 02:23:26 PM UTC 2026",
+    "threads": 1
+  },
+  "test_self_cancels": {
+    "args": [
+      "python3",
+      "-B",
+      "test_sources.py",
+      "Sources.test_self_cancels",
+      "-v"
+    ],
+    "command_sha256": "44f06f1515fd9a8406e1342739627822124d6fe1c98e3143e3a0332e7fbdca3d",
+    "cpu": 1,
+    "end": "Wed Dec 30 02:23:24 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "assignment.py": "eafb25fc71fb9047a7506ddd6ccf868d0936f390d62c2be90d3e71688b8ba677",
+      "points.py": "9b6d2023dcd2ce87045ff48330c1333d30b54ce6fa81e8cab67eabf573dd017e",
+      "review.py": "bf3921cbad53b92a9d49982e267bb555347e5c327f96f2b0727ed83aee59d794",
+      "shape.py": "08e0431159af80d5586cb3353777b4ea0f6faaeee04ca3e1eda5273e62595dc0",
+      "sources.py": "8c92215435457dd86914f879bd8aa97b355b34322d78865a6f0cffccb8b90a3c",
+      "test_sources.py": "31f0efeb2366abf32e21536f0fe0328e93df2bd08449c39130b9b644fe4381b5"
+    },
+    "memory": "1Gi",
+    "name": "om26-c2mw6ac1e216source-test-self-cancels.1",
+    "output_sha256": "b34aa89998a4593bc800f2f931671a3ac2fb4653148325c3d72b3bf26a8fc2ca",
+    "progress": "test_self_cancels (__main__.Sources.test_self_cancels) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.011s\n\nOK\n",
+    "receipt": "Wed Dec 30 02:23:23 PM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\n9b6d2023dcd2ce87045ff48330c1333d30b54ce6fa81e8cab67eabf573dd017e  points.py\n8c92215435457dd86914f879bd8aa97b355b34322d78865a6f0cffccb8b90a3c  sources.py\n31f0efeb2366abf32e21536f0fe0328e93df2bd08449c39130b9b644fe4381b5  test_sources.py\neafb25fc71fb9047a7506ddd6ccf868d0936f390d62c2be90d3e71688b8ba677  assignment.py\n08e0431159af80d5586cb3353777b4ea0f6faaeee04ca3e1eda5273e62595dc0  shape.py\nbf3921cbad53b92a9d49982e267bb555347e5c327f96f2b0727ed83aee59d794  review.py\nWed Dec 30 02:23:24 PM UTC 2026\nstatus 0\nb34aa89998a4593bc800f2f931671a3ac2fb4653148325c3d72b3bf26a8fc2ca  progress\n",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "1073741824"
+    ],
+    "start": "Wed Dec 30 02:23:23 PM UTC 2026",
+    "threads": 1
+  }
+}

@@ -1,0 +1,212 @@
+{
+  "clocks": {
+    "active": [
+      {
+        "a": 0.25,
+        "bins": [
+          2047,
+          2047,
+          0,
+          2
+        ],
+        "drifts": 8,
+        "kicks": [
+          0,
+          2249180,
+          0,
+          12528
+        ],
+        "step": 1
+      },
+      {
+        "a": 0.25505033500668894,
+        "bins": [
+          2047,
+          2047,
+          0,
+          2
+        ],
+        "drifts": 8,
+        "kicks": [
+          0,
+          2249180,
+          0,
+          12528
+        ],
+        "step": 2
+      }
+    ],
+    "coarse": [
+      {
+        "a": 0.25,
+        "bins": [
+          4096
+        ],
+        "drifts": 1,
+        "kicks": [
+          0
+        ],
+        "step": 1
+      },
+      {
+        "a": 0.25505033500668894,
+        "bins": [
+          4096
+        ],
+        "drifts": 1,
+        "kicks": [
+          0
+        ],
+        "step": 2
+      }
+    ],
+    "half": [
+      {
+        "a": 0.24751245843729203,
+        "bins": [
+          4094,
+          0,
+          2
+        ],
+        "drifts": 4,
+        "kicks": [
+          0,
+          0,
+          6264
+        ],
+        "step": 1
+      },
+      {
+        "a": 0.25,
+        "bins": [
+          4094,
+          0,
+          2
+        ],
+        "drifts": 4,
+        "kicks": [
+          0,
+          0,
+          6264
+        ],
+        "step": 2
+      },
+      {
+        "a": 0.252512541771042,
+        "bins": [
+          4094,
+          0,
+          2
+        ],
+        "drifts": 4,
+        "kicks": [
+          0,
+          0,
+          6264
+        ],
+        "step": 3
+      },
+      {
+        "a": 0.25505033500668894,
+        "bins": [
+          4094,
+          0,
+          2
+        ],
+        "drifts": 4,
+        "kicks": [
+          0,
+          0,
+          6264
+        ],
+        "step": 4
+      }
+    ]
+  },
+  "conservation": {
+    "active": {
+      "dark_mass_relative": 0.0,
+      "gas_mass_relative": 0.0,
+      "least_thermal": 4000.133874924089,
+      "momentum_relative": 6.350502796962762e-17
+    },
+    "coarse": {
+      "dark_mass_relative": 0.0,
+      "gas_mass_relative": 0.0,
+      "least_thermal": 4000.133874930875,
+      "momentum_relative": 8.209519827760235e-17
+    },
+    "fine": {
+      "dark_mass_relative": 0.0,
+      "gas_mass_relative": 0.0,
+      "least_thermal": 3998.9236385171134,
+      "momentum_relative": 3.515948172611031e-17
+    },
+    "half": {
+      "dark_mass_relative": 0.0,
+      "gas_mass_relative": 0.0,
+      "least_thermal": 3999.6558883269026,
+      "momentum_relative": 1.1240309721963415e-16
+    },
+    "mpi": {
+      "dark_mass_relative": 0.0,
+      "gas_mass_relative": 0.0,
+      "least_thermal": 4000.133874924089,
+      "momentum_relative": 6.350502796962762e-17
+    },
+    "resume": {
+      "dark_mass_relative": 0.0,
+      "gas_mass_relative": 0.0,
+      "least_thermal": 4000.133874924089,
+      "momentum_relative": 6.350502796962762e-17
+    },
+    "shared": {
+      "dark_mass_relative": 0.0,
+      "gas_mass_relative": 0.0,
+      "least_thermal": 4000.133874930875,
+      "momentum_relative": 8.209519827760235e-17
+    }
+  },
+  "end_sha256": {
+    "active": "6bf11f9ed0a89ba5e9cecb8c1b547a7c35c2a66e594cd57e05aadc280a432f72",
+    "coarse": "1169c3c54ae854ca66889e165bcab3ac2937a2c69ea105d67a272ce225a5cd61",
+    "fine": "afec23b95880d09326fe14beaf3fb940d6722a119bd8634a41871789e009989d",
+    "half": "b092b2a9a32c01d22125b9e0f1844b605193fed1ae4f620e3b44155922f2ca5c",
+    "mpi": "6bf11f9ed0a89ba5e9cecb8c1b547a7c35c2a66e594cd57e05aadc280a432f72",
+    "resume": "6bf11f9ed0a89ba5e9cecb8c1b547a7c35c2a66e594cd57e05aadc280a432f72",
+    "shared": "1169c3c54ae854ca66889e165bcab3ac2937a2c69ea105d67a272ce225a5cd61"
+  },
+  "rms": {
+    "active": {
+      "dark_position": 1.3457302287098997e-07,
+      "dark_velocity": 6.3237828410195125e-06,
+      "gas_mass": 1.2475418423460232e-05,
+      "gas_momentum": 8.069473181974826e-05
+    },
+    "half": {
+      "dark_position": 1.949049558093581e-09,
+      "dark_velocity": 5.757183279223629e-07,
+      "gas_mass": 1.1915663839037707e-05,
+      "gas_momentum": 5.812186679316293e-05
+    },
+    "shared": {
+      "dark_position": 7.757841099135687e-09,
+      "dark_velocity": 2.9348642878287894e-05,
+      "gas_mass": 1.247541766184418e-05,
+      "gas_momentum": 8.07480160965623e-05
+    }
+  },
+  "start_sha256": "01b2cfe6da9531fe3ad9ff3ada8292469ab10f826522c85c5a30d76d1bc0e735",
+  "tests": {
+    "changed_trajectory": true,
+    "conservation": true,
+    "epochs": true,
+    "momentum_decreases": true,
+    "multi_level": true,
+    "same_clocks": true,
+    "same_coarse": true,
+    "same_ranks": true,
+    "step_counts": true,
+    "velocity_decreases": true
+  }
+}

@@ -53,7 +53,16 @@ codex
 
 Do not assume Codex CLI is installed by the desktop application. Refer to the official Codex CLI documentation for installation and authentication.
 
-## 5. Build and check the serial workspace
+## 5. Send the build to REANA
+
+The [owner's execution policy](REANA.md#current-execution-policy-2026-12-30)
+keeps compilation, cross-compilation, workspace checks, numerical runs,
+large reductions and rendering off the laptop. Follow the
+[Linux build instructions](REANA.md#linux-builds-on-reana) to stage
+the committed source and check the build receipts. Use the same
+verified Linux executable for every segment of a restart.
+
+### Historical setup for an independent Mac installation
 
 After installing rustup, run these commands in the repository root:
 
@@ -75,4 +84,5 @@ For long `vector-potential` runs, follow the [Mac checkpoint/restart commands](C
 
 When M3 introduces distributed execution, configure an MPI implementation compatible with rsmpi and verify `mpicc --version` and linking before enabling those builds.
 
-Mac Pro local tests are useful for development. Slurm/MPI multi-node tests require access to an HPC cluster and a configured compatible runtime; the repository does not grant that access.
+The historical commands above describe an independent installation.
+Current project tests run on REANA.

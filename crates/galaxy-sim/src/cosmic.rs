@@ -13,7 +13,9 @@
 //! field that [`Carried`] holds here is √a times the comoving one, or a^2.5 B.
 //!
 //! [`Universe::enable_stars`] adds the opt-in single-process G3 source.
-//! [`Universe::enable_k08`] adds one gas-funded central black hole to that box.
+//! [`Universe::enable_divided_stars`] adds thermal-only G3 to a divided box.
+//! [`Universe::enable_k08`] and [`Universe::enable_divided_k08`] add
+//! one gas-funded central black hole on their respective layouts.
 //! See `docs/galaxy/COSMIC_STARS.md` for units, splitting and restart.
 
 use crate::{
@@ -34,11 +36,19 @@ use rayon::prelude::*;
 use std::num::NonZeroUsize;
 
 mod adapt;
+mod block_clock;
 mod order;
+mod particle_clock;
+pub use particle_clock::{GravityClock, ParticleStepReport};
+mod returns;
+mod seed;
 pub(crate) use order::hilbert;
 mod stars;
+mod thermal;
+pub use galaxy_ism::radiation::{Background, Before};
 pub use stars::k08::{BlackHole, HoleBudget, K08, K08Config, K08Sample};
 pub use stars::{SourceBudget, Star, StarConfig, StellarSources};
+pub use thermal::ThermalHistory;
 
 /// The only ratio of specific heats for which the expansion drops out.
 pub const GAMMA: f64 = 5.0 / 3.0;
@@ -70,6 +80,49 @@ pub struct Accuracy {
     pub cool: f64,
 }
 
+impl Accuracy {
+    // These controls can change the number or order of collectives in the
+    // flow or gravity solves. Compare them before entering either kernel.
+    fn matches(self, background: FlatLambdaCdm, gas: &Gas, clock: &[f64]) -> bool {
+        if current().is_none_or(|p| p.size() == 1) {
+            return true;
+        }
+        let mut controls = vec![
+            self.mesh as f64,
+            self.softening,
+            self.opening,
+            self.longest,
+            self.fall,
+            self.courant,
+            f64::from(self.gas_steps),
+            self.cool,
+            background.hubble(1.0).unwrap_or(f64::NAN),
+            background.mean_density_today(),
+            background.gravitational_constant(),
+            gas.count() as f64,
+            gas.gamma,
+            f64::from(gas.motion as u8),
+            f64::from(gas.part().is_some()),
+            gas.domain.shear.rate,
+            gas.domain.shear.moved,
+            gas.faint,
+        ];
+        controls.extend(gas.domain.width);
+        controls.extend(gas.domain.periodic.map(f64::from));
+        controls.extend(gas.floor);
+        controls.extend_from_slice(clock);
+        peers::alike(&controls)
+    }
+}
+
+// Which opening kicks and drifts have already been supplied. In the
+// all-particle case the updated orbits live inside the private G3 trial.
+enum Drift {
+    Shared,
+    Dark(Vec<Dark>),
+    Particles,
+}
+
 /// A particle of dark matter.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Dark {
@@ -83,6 +136,8 @@ pub struct Dark {
 #[derive(Clone, Debug, PartialEq)]
 pub enum CosmicError {
     Gas(GasError),
+    /// A shared checkpoint could not be opened, read, written or published.
+    Checkpoint(std::io::ErrorKind),
     Gravity(String),
     Source {
         cell: usize,
@@ -100,6 +155,7 @@ impl std::fmt::Display for CosmicError {
     fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             Self::Gas(error) => error.fmt(formatter),
+            Self::Checkpoint(kind) => write!(formatter, "checkpoint I/O: {kind}"),
             Self::Gravity(error) => write!(formatter, "gravity: {error}"),
             Self::Source { cell, error } => write!(formatter, "source in cell {cell}: {error}"),
             Self::Wind(error) => write!(formatter, "stellar wind: {error}"),
@@ -111,6 +167,12 @@ impl std::fmt::Display for CosmicError {
 }
 
 impl std::error::Error for CosmicError {}
+
+impl From<std::io::Error> for CosmicError {
+    fn from(error: std::io::Error) -> Self {
+        Self::Checkpoint(error.kind())
+    }
+}
 
 impl From<GasError> for CosmicError {
     fn from(error: GasError) -> Self {
@@ -166,7 +228,8 @@ pub struct Universe {
     potential: f64,
     /// Scale factor for which `potential` was found.
     weighed: f64,
-    /// For each row of `pull`, the rank that found it and the work it took.
+    /// For each owned gravity row, the rank that found it and the work it took.
+    /// The replicated hole contributes one work entry on rank zero only.
     loads: Vec<(usize, f64)>,
     /// The number of all particles of dark matter, if the processes divide the box.
     /// Each then holds those of [`range`].
@@ -294,21 +357,33 @@ impl Universe {
         if !peers::agree(own && gas.part().is_some()) {
             return Err(CosmicError::Setup("wrong parts of a divided box"));
         }
+        if !accuracy.matches(background, &gas, &[a, count as f64]) {
+            return Err(CosmicError::Setup(
+                "different divided box controls across ranks",
+            ));
+        }
         Self::with(background, accuracy, a, gas, dark, Some(count), None)
     }
 
     /// Finds g at the present positions, and with `weigh` the potential energy.
     fn gravity(&self, weigh: bool) -> Result<Found, CosmicError> {
+        let seed = self
+            .k08()
+            .filter(|model| weigh && model.hole.is_none() && self.a >= model.config.seed_a);
+        self.gravity_for(weigh, seed)
+    }
+
+    fn gravity_for(&self, weigh: bool, seed: Option<&K08>) -> Result<Found, CosmicError> {
         let found = if let Some(dark) = self.divided {
-            self.solve_own(dark, weigh)
+            self.solve_own(dark, weigh, seed)
         } else if let Some(peers) = current().filter(|peers| peers.size() > 1) {
-            self.solve(&PeerLayout::new(peers.clone()), weigh, |own| {
+            self.solve(&PeerLayout::new(peers.clone()), weigh, seed, |own| {
                 share(&*peers, own.into_flattened())
             })
         } else {
             let threads = NonZeroUsize::new(rayon::current_num_threads());
             let layout = LocalLayout(threads.unwrap_or(NonZeroUsize::MIN));
-            self.solve(&layout, weigh, |own| Ok(vec![own.into_flattened()]))
+            self.solve(&layout, weigh, seed, |own| Ok(vec![own.into_flattened()]))
         };
         found.map_err(CosmicError::Gravity)
     }
@@ -327,7 +402,7 @@ impl Universe {
 
     /// Gravity of a divided box with `dark` particles of dark matter in all. Every
     /// process gives its own matter and receives only its own rows.
-    fn solve_own(&self, dark: usize, weigh: bool) -> Result<Found, String> {
+    fn solve_own(&self, dark: usize, weigh: bool, seed: Option<&K08>) -> Result<Found, String> {
         let peers = current().ok_or("a divided box needs its peers")?;
         let (rank, size) = (peers.rank(), peers.size());
         let layout = PeerLayout::new(peers.clone());
@@ -335,31 +410,57 @@ impl Universe {
         let part = gas.part().ok_or("the gas is not divided")?;
         let (cells, own) = (gas.count(), gas.own());
         let mine = range(rank, size, dark);
+        let stars = self.stars();
+        // The hole is integrated identically on every rank. Rank zero
+        // alone supplies its mass to gravity, after the last live star.
+        let hole = self.black_hole();
+        let hole_name = cells + dark + self.sources().map_or(0, StellarSources::star_count);
+        let all = hole_name + usize::from(hole.is_some());
         let matter = |k: usize| -> Result<ComovingParticle, String> {
             let (name, mass, position) = match k.checked_sub(own.len()) {
                 None => {
                     let cell = own.start + k;
                     (gas.name(cell), gas.cells[cell].mass, gas.home(cell))
                 }
-                Some(k) => {
+                Some(k) if k < self.dark.len() => {
                     let p = &self.dark[k];
                     (cells + mine.start + k, p.mass, p.position)
+                }
+                Some(k) if k == self.dark.len() + stars.len() => {
+                    let p = hole.ok_or("missing sink for the final gravity row")?;
+                    (hole_name, p.mass, p.position)
+                }
+                Some(k) => {
+                    let p = &stars[k - self.dark.len()];
+                    (p.id.entity().counter() as usize, p.mass, p.position)
                 }
             };
             let id = ParticleId::new(EntityId::new(0, name as u64));
             ComovingParticle::from_canonical_momentum(id, mass, position, [0.0; 3]).map_err(failed)
         };
-        let count = own.len() + self.dark.len();
+        let count =
+            own.len() + self.dark.len() + stars.len() + usize::from(rank == 0 && hole.is_some());
         let matter: Result<Vec<_>, _> = (0..count).into_par_iter().map(matter).collect();
-        if !peers::agree(matter.is_ok()) {
-            return Err(matter.err().unwrap_or("another process failed".into()));
+        let split = self.split();
+        if !peers::agree(matter.is_ok() && split.is_ok()) {
+            return Err(matter
+                .err()
+                .or_else(|| split.err())
+                .unwrap_or_else(|| "another process failed".into()));
         }
         let matter = matter?;
-        let split = self.split()?;
+        let split = split?;
+        // TreePM requires the same work mode everywhere. If a rank can
+        // own no matter, an empty load vector is valid work on that rank.
+        let reuse = if dark < size {
+            peers::agree(self.loads.len() == count)
+        } else {
+            !self.loads.is_empty()
+        };
         let field = noted("gravity", || {
             let (matter, a) = (matter.clone(), self.a);
             let work: Vec<_> = self.loads.iter().map(|load| load.1).collect();
-            let work = (!work.is_empty()).then_some(&work[..]);
+            let work = reuse.then_some(&work[..]);
             let background = self.background;
             if weigh {
                 DistributedTreePm::weighed(&layout, background, split, a, matter, work)
@@ -370,8 +471,9 @@ impl Universe {
             }
         })?;
         let spent = field.seconds();
-        // Without known loads there are two walks, and the first is not balanced.
-        let kernels = if self.loads.is_empty() {
+        // Without known loads the first partition follows particle counts.
+        // The default policy then repartitions and walks again.
+        let kernels = if !reuse {
             ["first walks", "first waits"]
         } else {
             ["tree walk", "tree wait"]
@@ -385,14 +487,20 @@ impl Universe {
         ] {
             peers.record(kernel, seconds);
         }
-        let forces = field.forces()?;
+        // A failed local field still participates in the exchange and the
+        // common acceptance vote. Its missing rows cannot be committed.
+        let forces = field.forces();
+        let local = forces.as_deref().unwrap_or_default();
         let mut out = vec![Vec::new(); size];
-        for ((particle, force), works) in field.particles().zip(&forces).zip(field.works()) {
+        for ((particle, force), works) in field.particles().zip(local).zip(field.works()) {
             let name = particle.id().entity().counter() as usize;
             let owner = match name.checked_sub(cells) {
                 None => part.bounds().partition_point(|&first| first <= name) - 1,
                 // The inverse of `range`.
-                Some(k) => ((k + 1) * size - 1) / dark,
+                Some(k) if k < dark => ((k + 1) * size - 1) / dark,
+                Some(_) if name == hole_name => 0,
+                // Round-robin by global birth order. Old stars never migrate.
+                Some(k) => (k - dark) % size,
             };
             out[owner].push(name as f64);
             out[owner].extend(force);
@@ -401,38 +509,47 @@ impl Universe {
         let home = std::mem::take(&mut out[rank]);
         let mut rows = noted("gravity messages", || exchange_sized(&*peers, out))?;
         rows[rank] = home;
-        let mut pull = vec![[f64::NAN; 3]; count];
-        let mut loads = vec![(0, 0.0); count];
-        let mut found = 0;
-        for (source, words) in rows.iter().enumerate() {
-            for row in words.as_chunks::<5>().0 {
-                let name = row[0] as usize;
-                let place = match name.checked_sub(cells) {
-                    None => name.checked_sub(part.bounds()[rank]),
-                    Some(k) => k.checked_sub(mine.start).map(|k| own.len() + k),
-                };
-                let place = place
-                    .filter(|&k| k < count)
-                    .ok_or("row of another process")?;
-                pull[place] = [row[1], row[2], row[3]];
-                loads[place] = (source, row[4]);
-                found += 1;
+        let returns::Forces { mut pull, loads } = returns::Catalogue {
+            bounds: part.bounds(),
+            dark,
+            stars: hole_name - cells - dark,
+            hole: hole.is_some(),
+        }
+        .receive(rank, &rows, count, forces.is_ok())?;
+        if hole.is_some() {
+            if rank != 0 {
+                pull.push([0.0; 3]);
             }
+            layout.broadcast_row(0, pull.last_mut().expect("the sink follows the stars"));
         }
-        if !peers::agree(found == count) {
-            return Err("the ranks lost particles".into());
-        }
+        let mut seed_site = None;
         let potential = if weigh {
             Some(noted("gravity energy", || {
                 let near = field.short_potential()?;
                 let [short] = ordered(&*peers, [0.0], |[sum]| {
-                    let rows = field.particles().zip(near);
+                    let rows = field.particles().zip(&near);
                     [rows.fold(sum, |sum, (p, near)| sum + p.mass() * near)]
                 })?;
-                let matter = by_name(&*peers, &matter, cells + dark)?;
+                let matter = by_name(&*peers, &matter, all)?;
                 let constant = self.background.gravitational_constant();
                 let mesh = self.mesh()?;
-                let long = mesh.distributed_mesh_energy(&layout, &matter, constant)?;
+                let long = if let Some(model) = seed {
+                    let (long, mut specific) =
+                        mesh.distributed_mesh_potentials(&layout, &matter, constant)?;
+                    seed::add_short(&*peers, all, &mut specific, field.particles().zip(near))?;
+                    seed_site = Some(
+                        seed::Aperture {
+                            domain: gas.domain,
+                            anchor: cells + model.config.anchor,
+                            radius: model.config.radius(self.a),
+                            count: all,
+                        }
+                        .minimum(&layout, &matter, &specific)?,
+                    );
+                    long
+                } else {
+                    mesh.distributed_mesh_energy(&layout, &matter, constant)?
+                };
                 Ok::<_, String>(long.binding() + 0.5 * short)
             })?)
         } else {
@@ -442,7 +559,7 @@ impl Universe {
             pull,
             loads,
             potential,
-            seed_site: None,
+            seed_site,
         })
     }
 
@@ -451,6 +568,7 @@ impl Universe {
         &self,
         layout: &L,
         weigh: bool,
+        seed: Option<&K08>,
         all: impl FnOnce(Vec<[f64; 6]>) -> Result<Vec<Vec<f64>>, String>,
     ) -> Result<Found, String> {
         let gas = &self.gas;
@@ -537,10 +655,7 @@ impl Universe {
             });
             let long = long?;
             let energy = long.pairs() + 0.5 * short;
-            if let Some(model) = self.k08()
-                && model.hole.is_none()
-                && a >= model.config.seed_a
-            {
+            if let Some(model) = seed {
                 // The short potentials are in owner order, the mesh in input
                 // order. Both omit the self term and already contain G.
                 let mut potentials = long.potential;
@@ -602,6 +717,11 @@ impl Universe {
         Ok(())
     }
 
+    fn owned_hole(&self) -> Option<&BlackHole> {
+        self.black_hole()
+            .filter(|_| self.divided.is_none() || current().is_some_and(|p| p.rank() == 0))
+    }
+
     /// Thermal, owed and kinetic energy now. The potential energy is that of the
     /// last [`Universe::weigh`].
     pub fn energy(&self) -> Energy {
@@ -625,7 +745,7 @@ impl Universe {
                 .iter()
                 .map(|p| (p.mass, p.velocity))
                 .chain(self.stars().iter().map(|p| (p.mass, p.velocity)))
-                .chain(self.black_hole().map(|p| (p.mass, p.velocity)));
+                .chain(self.owned_hole().map(|p| (p.mass, p.velocity)));
             let parts = parts.map(|(mass, v)| 0.5 * mass * dot(v, v));
             [parts.fold(sum, |sum, part| sum + part)]
         });
@@ -659,7 +779,7 @@ impl Universe {
         let [x, y, z, size] = self.sum(sums, |sums| {
             let dark = self.dark.iter().map(|p| scale(p.mass, p.velocity));
             let stars = self.stars().iter().map(|p| scale(p.mass, p.velocity));
-            let hole = self.black_hole().map(|p| scale(p.mass, p.velocity));
+            let hole = self.owned_hole().map(|p| scale(p.mass, p.velocity));
             dark.chain(stars).chain(hole).fold(sums, add)
         });
         ([x, y, z], size)
@@ -691,6 +811,7 @@ impl Universe {
     }
 
     /// Accelerations g of the own cells, then dark matter, stars and any hole.
+    /// The final hole acceleration is the same on every participating rank.
     pub fn pull(&self) -> &[Vec3] {
         &self.pull
     }
@@ -716,18 +837,22 @@ impl Universe {
         Ok(s.longest.min(fall).min(flow))
     }
 
-    fn kick(&mut self, factor: f64) {
+    fn kick(&mut self, factor: f64, drift: &Drift) {
         let own = self.gas.own();
         let (cells, dark) = self.pull.split_at(own.len());
         self.gas.cells[own]
             .par_iter_mut()
             .zip(cells)
             .for_each(|(cell, g)| cell.kick(scale(factor, *g)));
-        self.dark
-            .par_iter_mut()
-            .zip(dark)
-            .for_each(|(p, g)| p.velocity = shift(p.velocity, factor, *g));
-        if let Some(sources) = &mut self.sources {
+        if matches!(drift, Drift::Shared) {
+            self.dark
+                .par_iter_mut()
+                .zip(dark)
+                .for_each(|(p, g)| p.velocity = shift(p.velocity, factor, *g));
+        }
+        if !matches!(drift, Drift::Particles)
+            && let Some(sources) = &mut self.sources
+        {
             for (p, g) in sources.stars.iter_mut().zip(&dark[self.dark.len()..]) {
                 p.velocity = shift(p.velocity, factor, *g);
             }
@@ -741,47 +866,97 @@ impl Universe {
         }
     }
 
+    // The first collective is shared by all public step entry points.
+    // A rank selecting the wrong method must not enter a different solver.
+    fn matching_step(&self, end: f64, clock: GravityClock) -> bool {
+        let (mode, eta, maximum) = clock.settings();
+        self.accuracy.matches(
+            self.background,
+            &self.gas,
+            &[
+                self.a,
+                end,
+                f64::from_bits(self.steps),
+                mode,
+                eta,
+                f64::from(maximum),
+                self.particles() as f64,
+                f64::from(self.divided.is_some()),
+                f64::from(self.sources.is_some()),
+                f64::from(self.k08().is_some()),
+                f64::from(self.black_hole().is_some()),
+                self.lightest,
+                self.heaviest,
+            ],
+        )
+    }
+
     /// Advances by one step that ends at the scale factor `end` at the latest.
     pub fn step(&mut self, end: f64) -> Result<(), CosmicError> {
+        if !self.matching_step(end, GravityClock::Shared) {
+            return Err(CosmicError::Setup(
+                "different box clocks or controls across ranks",
+            ));
+        }
         if self.sources.is_some() {
             return self.step_with_sources(end);
         }
         self.advance(end).map(|_| ())
     }
 
-    fn advance(&mut self, end: f64) -> Result<Option<Vec3>, CosmicError> {
+    fn next_epoch(&self, end: f64) -> Result<f64, CosmicError> {
         let longest = self.longest()?;
-        let next = if (end / self.a).ln() <= longest * (1.0 + 1e-9) {
+        Ok(if (end / self.a).ln() <= longest * (1.0 + 1e-9) {
             end
         } else {
             self.a * longest.exp()
-        };
+        })
+    }
+
+    fn advance(&mut self, end: f64) -> Result<Option<Vec3>, CosmicError> {
+        self.advance_to(self.next_epoch(end)?, end, Drift::Shared)
+    }
+
+    /// Follow a common gas interval. For each subcycled species the
+    /// opening impulse and corrected drift have already been computed.
+    fn advance_to(
+        &mut self,
+        next: f64,
+        end: f64,
+        drifted: Drift,
+    ) -> Result<Option<Vec3>, CosmicError> {
         let (first, drift, last) = self
             .background
             .step_factors(self.a, next)
             .map_err(|error| CosmicError::Gravity(error.to_string()))?;
         let adapting = self.adapts()?;
+        if adapting && self.carried.is_some() {
+            return Err(CosmicError::Setup(
+                "a magnetic field needs the same cells at all times",
+            ));
+        }
         self.gas.cool = self.accuracy.cool * self.a * self.a;
-        self.kick(first);
+        self.kick(first, &drifted);
         let strength = (first + last) / drift;
         if self.carried.is_some() {
-            if adapting {
-                return Err(CosmicError::Setup(
-                    "a magnetic field needs the same cells at all times",
-                ));
-            }
             noted("gas", || self.flow_magnetic(drift, strength, next))?;
         } else {
             noted("gas", || self.flow(drift, strength))?;
         }
         if adapting {
-            noted("adapt", || self.adapt((first + last) / drift))?;
+            noted("adapt", || self.adapt(strength))?;
         }
         let domain = self.gas.domain;
-        self.dark
-            .par_iter_mut()
-            .for_each(|p| p.position = domain.wrap(shift(p.position, drift, p.velocity)));
-        if let Some(sources) = &mut self.sources {
+        let move_stars = !matches!(drifted, Drift::Particles);
+        match drifted {
+            Drift::Dark(dark) => self.dark = dark,
+            Drift::Shared => self
+                .dark
+                .par_iter_mut()
+                .for_each(|p| p.position = domain.wrap(shift(p.position, drift, p.velocity))),
+            Drift::Particles => {}
+        }
+        if move_stars && let Some(sources) = &mut self.sources {
             for p in &mut sources.stars {
                 p.position = domain.wrap(shift(p.position, drift, p.velocity));
             }
@@ -792,7 +967,7 @@ impl Universe {
         self.a = next;
         let seed_site =
             self.attract(self.sources.is_some() || next >= WEIGHED * self.weighed || next == end)?;
-        self.kick(last);
+        self.kick(last, &Drift::Shared);
         self.steps += 1;
         Ok(seed_site)
     }
@@ -931,7 +1106,7 @@ impl Universe {
             // Equal steps to the end, up to 10% longer than wanted.
             let count = (left / (1.1 * safe)).ceil().max(1.0);
             let ds = left / count;
-            let lags = match self.gas.step(&prepared, ds) {
+            let lags = match self.gas.transport(&prepared, ds, self.sources.is_some()) {
                 Ok(moved) => moved.lags,
                 Err(error) => {
                     self.repeated += 1;
