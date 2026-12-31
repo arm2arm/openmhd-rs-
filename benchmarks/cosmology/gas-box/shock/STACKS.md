@@ -68,6 +68,48 @@ If every limit holds, the item can be closed for this program, with all four rec
 A result here holds for a plane wave on a lattice, with this softening and this motion of the mesh. The cosmological box keeps `Motion::Angled` and its short softening:
 its haloes are round, their cells are not stacked, and [their gas is tested apart](../angle/heat/README.md).
 
+## Result: every limit holds
+
+Added on 31 December 2026, after `128-stacked`. The state of the evening before is kept below.
+
+`128-stacked` reached a = 1.5 in 594 steps, none repeated. At a = 1.5 the energy equation is open by 4.4e-5 of the kinetic energy, against a limit of 2%, and the momentum by 6.5e-17, against 1e-6.
+54 742 cells were joined, 2.6% of all.
+
+| Measure | a = 1.2 | a = 1.35 | a = 1.5 | Limit for 128³ |
+|---|---:|---:|---:|---:|
+| Total heat | 0.2% | 0.3% | 0.2% | 5% |
+| Mass inside the front | 0.0026 | 0.0043 | 0.0002 | 0.016 |
+| Distance of the front | 9.7% | 6.2% | 6.1% | 15% |
+| Density | 4.7% | 4.8% | 4.8% | 10% |
+| Speed | 0.18% | 0.22% | 0.22% | 1% |
+| Heat | 2.8% | 1.7% | 1.7% | 10% |
+| Entropy, dex | 0.088 | 0.099 | 0.105 | 0.25 |
+| Distance of the fold | 0.9% | 0.5% | 0.4% | 5% |
+| Jump | | | 0.902 | 0.85 to 1.10 |
+
+Before the fold the heat is within 0.7% of pure compression at a = 0.5, 0.8 and 0.9, and no gas is too cold.
+
+**Between the runs.** The four errors of the first rule fall on every refinement at every epoch:
+
+| Error | Cells | a = 1.2 | a = 1.35 | a = 1.5 |
+|---|---|---:|---:|---:|
+| Density | 32³, 64³, 128³ | 14.2, 7.3, 4.7% | 13.9, 9.0, 4.8% | 13.9, 8.5, 4.8% |
+| Speed | 32³, 64³, 128³ | 2.08, 0.49, 0.18% | 1.49, 0.50, 0.22% | 1.43, 0.59, 0.22% |
+| Heat | 32³, 64³, 128³ | 32.8, 8.9, 2.8% | 14.5, 5.8, 1.7% | 11.7, 4.7, 1.7% |
+| Entropy, dex | 32³, 64³, 128³ | 0.239, 0.155, 0.088 | 0.269, 0.169, 0.099 | 0.282, 0.165, 0.105 |
+
+The finer time step at 64³ moves the front by at most 0.0007 in mass and the total heat by at most 0.15%. The limits are 0.016 and 3%.
+
+**Three starts.** The first `128-stacked` ended at a = 1.27 when its node failed. The second stood still from a = 0.8 because its node could no longer write to a disk server.
+The third used the same program and settings on a node with 96 cores instead of 48 and took 3.2 hours. Up to where the others stopped, all three histories are the same digit by digit, apart from the clock time.
+No profile of a 128³ run was looked at before the third had ended.
+
+**What this closes.** By the rule above, the gas shock item of the roadmap closes for this program, with all four records. The first three registrations stay failed.
+It holds for a plane wave on a lattice, with this softening and this motion of the mesh. It does not repair the one-dimensional solver, whose [pressure](planes/RESULTS.md), [inertia](planes/inertia/RESULTS.md) and
+[subcell](planes/subcell/RESULTS.md) tests keep their failures. It says nothing about the shocks around round haloes in the cosmological box.
+
+Numbers: [128-stacked.json](rows/128-stacked.json) with its [history](rows/128-stacked-history.tsv), [32-stacked.json](rows/32-stacked.json).
+
 ## State on 30 December 2026: both runs with 64³ cells hold, 128³ is not finished
 
 Written at 18:20 UTC. **This is no verdict.** The registration needs `128-stacked` and the first two rules between the runs, so the item stays open.
