@@ -1428,6 +1428,9 @@ pub fn run(args: &[String]) -> Result<()> {
         let (e, (sum, size)) = (u.energy(), u.momentum());
         let [least, most, mass] = u.cell_masses();
         let drift = momentum_drift(sum, size)?;
+        // Finish the field reductions before a rank-local write can fail.
+        // All ranks must reach the same error vote in collectively().
+        let field = Seen::row(u).unwrap_or_default();
         write!(
             history,
             "{:.6}\t{}\t{}\t{:.10e}\t{:.10e}\t{:.10e}\t{:.10e}\t{:.10e}\t{:.12e}\t{drift:.3e}\t{least:.4e}\t{most:.4e}\t{:.1}",
@@ -1445,7 +1448,7 @@ pub fn run(args: &[String]) -> Result<()> {
         if u.lightest > 0.0 {
             write!(history, "\t{}", u.gas.len())?;
         }
-        for value in Seen::row(u).unwrap_or_default() {
+        for value in field {
             write!(history, "\t{value:.8e}")?;
         }
         writeln!(history)?;
@@ -1538,21 +1541,22 @@ pub fn run(args: &[String]) -> Result<()> {
             }
             // The clocks of the processes differ.
             let stop = !peers::agree(clock.elapsed().as_secs_f64() <= 3600.0 * hours);
-            if stop || !peers::agree(saved.elapsed().as_secs() <= 900) {
+            // A restart at this epoch skips the step loop. Publish both
+            // samples now even when this step used up the time budget.
+            if universe.a == epoch {
+                checkpoint(&universe, &snapshot(epoch), &mut ids)?;
+                Seen::cells(&universe, folder)?;
+            }
+            if universe.a == epoch || stop || !peers::agree(saved.elapsed().as_secs() <= 900) {
                 checkpoint(&universe, &restart, &mut ids)?;
                 saved = Instant::now();
-                if stop {
+                if stop && universe.a < end {
                     println!(
                         "STOPPED at a = {:.4} after {} steps",
                         universe.a, universe.steps
                     );
                     return Ok(());
                 }
-            }
-            if universe.a == epoch {
-                checkpoint(&universe, &snapshot(epoch), &mut ids)?;
-                Seen::cells(&universe, folder)?;
-                checkpoint(&universe, &restart, &mut ids)?;
             }
         }
     }

@@ -87,6 +87,42 @@ fn advance(run: &mut Universe, a: f64) {
 }
 
 #[test]
+fn timed_endpoint_saves_gas_and_field() {
+    let dir = Scratch::new("timed-field");
+    let args = [
+        "stars-zero-uv",
+        "--dense",
+        "4",
+        "0.0100002",
+        "0",
+        dir.0.to_str().unwrap(),
+        "0.678",
+        "1e-12",
+        "17",
+        "--magnetic-seed",
+        "1e-12",
+        "--source-stops",
+        "0.0100001,0.0100002",
+    ]
+    .map(str::to_owned);
+    // Both invocations exhaust their budget on the first accepted step.
+    // Only the second reaches the output epoch.
+    let restart = dir.0.join("restart.bin");
+    let gas = dir.0.join("a-0.0100002.bin");
+    let field = dir.0.join("b-0.0100002.bin");
+    local::run(2, |_| driver::run(&args).unwrap());
+    assert!(restart.is_file() && !gas.exists() && !field.exists());
+    local::run(3, |_| driver::run(&args).unwrap());
+    assert_eq!(fs::read(gas).unwrap(), fs::read(restart).unwrap());
+    let bytes = fs::read(field).unwrap();
+    assert_eq!(bytes.len(), 64 * 3 * 8);
+    assert!(bytes.iter().any(|&v| v != 0));
+    let history = fs::read_to_string(dir.0.join("history.tsv")).unwrap();
+    assert_eq!(history.lines().count(), 3);
+    assert!(history.lines().all(|row| row.split('\t').count() == 26));
+}
+
+#[test]
 fn rejected_owner_keeps_the_collective_source_step_atomic() {
     local::run(2, |rank| {
         let mut run = initial(rank, 2, None);
