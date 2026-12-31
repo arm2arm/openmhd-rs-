@@ -1,0 +1,2248 @@
+{
+  "complete": true,
+  "complete_ranking": [
+    {
+      "closing": 3.041020480865078e-05,
+      "fraction": 0.4375,
+      "opening": 2.5022071552759694e-05,
+      "ratio": 0.25062440779212136,
+      "total": 5.5432276361410475e-05
+    },
+    {
+      "closing": 1.0620023644676132e-05,
+      "fraction": 0.375,
+      "opening": 5.309117587520735e-05,
+      "ratio": 0.2686885345234978,
+      "total": 6.371119951988348e-05
+    },
+    {
+      "closing": 6.045701198566133e-05,
+      "fraction": 0.5,
+      "opening": 7.428274397929845e-06,
+      "ratio": 0.27735146729115207,
+      "total": 6.788528638359118e-05
+    },
+    {
+      "closing": 1.18689801273108e-06,
+      "fraction": 0.3125,
+      "opening": 9.163585324343852e-05,
+      "ratio": 0.3243150871590527,
+      "total": 9.28227512561696e-05
+    },
+    {
+      "closing": 0.00010089661259080738,
+      "fraction": 0.5625,
+      "opening": 3.0981110646797817e-07,
+      "ratio": 0.3386470054487032,
+      "total": 0.00010120642369727535
+    },
+    {
+      "closing": 2.192050520700177e-06,
+      "fraction": 0.25,
+      "opening": 0.0001406562211352269,
+      "ratio": 0.4023238033371849,
+      "total": 0.00014284827165592708
+    },
+    {
+      "closing": 0.00015222986391965915,
+      "fraction": 0.625,
+      "opening": 3.6668279995171316e-06,
+      "ratio": 0.420302588296989,
+      "total": 0.0001558966919191763
+    },
+    {
+      "closing": 0.00021441227474099038,
+      "fraction": 0.6875,
+      "opening": 1.7499687783214397e-05,
+      "ratio": 0.5126317502411832,
+      "total": 0.00023191196252420477
+    },
+    {
+      "closing": 0.00028748888110816914,
+      "fraction": 0.75,
+      "opening": 4.180885300974308e-05,
+      "ratio": 0.6108554796869023,
+      "total": 0.0003292977341179122
+    }
+  ],
+  "fractions": {
+    "0.2500": {
+      "guide-minus": {
+        "accepted": 32,
+        "budget": {
+          "j0": -0.0032823350694444445,
+          "j1": -0.0034758575096134397,
+          "measured": 0.058958770532147486,
+          "residual": 2.0122792321330962e-16,
+          "terms": {
+            "arm": -0.04706223527791613,
+            "body": -0.00010799009143635277,
+            "face": 0.2613549174453932,
+            "mass": -0.15522592154389342
+          }
+        },
+        "closing": 5.542158205109982e-07,
+        "closing_ratio": 0.07089718254137135,
+        "complete": true,
+        "contacts": 0,
+        "core": {
+          "angular_ratio": 1.2535407957444449,
+          "inward": 0.007018771667544482,
+          "magnetic_ratio": 1.3255350672342707,
+          "mass_ratio": 1.183748442929951,
+          "outward": 6.755420845320264e-05,
+          "polar_outward": 0.0,
+          "specific_angular_ratio": 1.0589587705321475
+        },
+        "divergence": {
+          "div_cell_ls_rms": 0.0003682057666583259,
+          "div_face_limited_rms": 0.002245680992437814,
+          "div_face_mean_rms": 0.0003682057666583264
+        },
+        "factor_range": [
+          0.9604529906627803,
+          0.9993756550615329
+        ],
+        "fraction": 0.25,
+        "impulse_distortion": 0.22967579172137637,
+        "max_opening_error": 0.001056249347595851,
+        "max_witness_error": 3.2526065174565133e-18,
+        "max_work_error": 3.686287386450715e-18,
+        "min_density": 0.861805139686144,
+        "min_margin": 3.6921572738265554e-06,
+        "min_pressure": 0.07891934436358268,
+        "opening": 3.516432857585909e-05,
+        "opening_ratio": 0.5644495159135972,
+        "peak_contrast": 2.6851745033472154,
+        "ratio": 0.402358870380437,
+        "raw_closing": 0.00011026075593298764,
+        "raw_opening": 0.00011037027372436253,
+        "raw_total": 0.00022063102965735017,
+        "seam_mass": 6.695310760533677e-05,
+        "thermal": {
+          "change": 0.013360803962269685,
+          "entropy_kick": -9.449165919148212e-18,
+          "min_step_change": 1.3830627425104325e-05,
+          "thermal_kick": -1.0289961384037154e-18
+        },
+        "total": 3.571854439637009e-05
+      },
+      "guide-plus": {
+        "accepted": 32,
+        "budget": {
+          "j0": 0.0032823350694444445,
+          "j1": 0.0034758575096134393,
+          "measured": 0.058958770532147264,
+          "residual": 1.0408340855860843e-16,
+          "terms": {
+            "arm": -0.047062235277916066,
+            "body": -0.00010799009143637148,
+            "face": 0.261354917445393,
+            "mass": -0.15522592154389342
+          }
+        },
+        "closing": 5.542158205110059e-07,
+        "closing_ratio": 0.07089718254137185,
+        "complete": true,
+        "contacts": 0,
+        "core": {
+          "angular_ratio": 1.2535407957444449,
+          "inward": 0.007018771667544483,
+          "magnetic_ratio": 1.3255350672342707,
+          "mass_ratio": 1.1837484429299512,
+          "outward": 6.75542084532026e-05,
+          "polar_outward": 0.0,
+          "specific_angular_ratio": 1.0589587705321473
+        },
+        "divergence": {
+          "div_cell_ls_rms": 0.0003682057666583318,
+          "div_face_limited_rms": 0.002245680992437828,
+          "div_face_mean_rms": 0.0003682057666583357
+        },
+        "factor_range": [
+          0.9604529906627814,
+          0.9993756550615329
+        ],
+        "fraction": 0.25,
+        "impulse_distortion": 0.2296757917213765,
+        "max_opening_error": 0.001056249347595851,
+        "max_witness_error": 3.3610267347050637e-18,
+        "max_work_error": 3.469446951953614e-18,
+        "min_density": 0.861805139686144,
+        "min_margin": 3.6921572738265554e-06,
+        "min_pressure": 0.07891934436358268,
+        "opening": 3.516432857585909e-05,
+        "opening_ratio": 0.5644495159135972,
+        "peak_contrast": 2.6851745033472154,
+        "ratio": 0.40235887038043705,
+        "raw_closing": 0.00011026075593298764,
+        "raw_opening": 0.00011037027372436253,
+        "raw_total": 0.00022063102965735017,
+        "seam_mass": 6.695310760533731e-05,
+        "thermal": {
+          "change": 0.013360803962268797,
+          "entropy_kick": -7.876842516099876e-18,
+          "min_step_change": 1.3830627425104325e-05,
+          "thermal_kick": -8.326747461816049e-19
+        },
+        "total": 3.57185443963701e-05
+      },
+      "zero-minus": {
+        "accepted": 32,
+        "budget": {
+          "j0": -0.0032823350694444445,
+          "j1": -0.003491738534834051,
+          "measured": 0.06379710205059874,
+          "residual": 1.3877787807814457e-16,
+          "terms": {
+            "arm": -0.047187390006885856,
+            "body": -0.00012091792348792198,
+            "face": 0.26669534715519216,
+            "mass": -0.1555899371742195
+          }
+        },
+        "closing": 5.418094398390905e-07,
+        "closing_ratio": 0.0700996849361565,
+        "complete": true,
+        "contacts": 0,
+        "core": {
+          "angular_ratio": 1.2598110194123566,
+          "inward": 0.0070380966640151595,
+          "magnetic_ratio": null,
+          "mass_ratio": 1.1842587434990348,
+          "outward": 6.75744958953729e-05,
+          "polar_outward": 0.0,
+          "specific_angular_ratio": 1.0637971020505987
+        },
+        "divergence": {
+          "div_cell_ls_rms": 0.0,
+          "div_face_limited_rms": 0.0,
+          "div_face_mean_rms": 0.0
+        },
+        "factor_range": [
+          0.9602384913299937,
+          0.9994336707602403
+        ],
+        "fraction": 0.25,
+        "impulse_distortion": 0.22949265511404504,
+        "max_opening_error": 0.001056249347595851,
+        "max_witness_error": 2.303929616531697e-18,
+        "max_work_error": 1.951563910473908e-18,
+        "min_density": 0.8616475336214628,
+        "min_margin": 3.6901893720119515e-06,
+        "min_pressure": 0.07891399341391939,
+        "opening": 3.516378199175437e-05,
+        "opening_ratio": 0.5644488121729804,
+        "peak_contrast": 2.686332051714296,
+        "ratio": 0.4022887327446679,
+        "raw_closing": 0.0001102590980050111,
+        "raw_opening": 0.00011036883337057087,
+        "raw_total": 0.00022062793137558198,
+        "seam_mass": 6.438665738051706e-05,
+        "thermal": {
+          "change": 0.013100909279945672,
+          "entropy_kick": -1.2621679566819641e-17,
+          "min_step_change": 1.3056595870253318e-05,
+          "thermal_kick": -6.543494953661981e-19
+        },
+        "total": 3.570559143159346e-05
+      },
+      "zero-plus": {
+        "accepted": 32,
+        "budget": {
+          "j0": 0.0032823350694444445,
+          "j1": 0.0034917385348340498,
+          "measured": 0.06379710205059852,
+          "residual": 1.249000902703301e-16,
+          "terms": {
+            "arm": -0.047187390006885786,
+            "body": -0.00012091792348810415,
+            "face": 0.26669534715519205,
+            "mass": -0.1555899371742195
+          }
+        },
+        "closing": 5.418094398390825e-07,
+        "closing_ratio": 0.07009968493615597,
+        "complete": true,
+        "contacts": 0,
+        "core": {
+          "angular_ratio": 1.2598110194123562,
+          "inward": 0.0070380966640151595,
+          "magnetic_ratio": null,
+          "mass_ratio": 1.1842587434990348,
+          "outward": 6.757449589537287e-05,
+          "polar_outward": 0.0,
+          "specific_angular_ratio": 1.0637971020505983
+        },
+        "divergence": {
+          "div_cell_ls_rms": 0.0,
+          "div_face_limited_rms": 0.0,
+          "div_face_mean_rms": 0.0
+        },
+        "factor_range": [
+          0.960238491329994,
+          0.9994336707602403
+        ],
+        "fraction": 0.25,
+        "impulse_distortion": 0.2294926551140449,
+        "max_opening_error": 0.001056249347595851,
+        "max_witness_error": 2.358139725155972e-18,
+        "max_work_error": 2.3852447794681098e-18,
+        "min_density": 0.8616475336214628,
+        "min_margin": 3.690189372011955e-06,
+        "min_pressure": 0.0789139934139194,
+        "opening": 3.516378199175436e-05,
+        "opening_ratio": 0.5644488121729804,
+        "peak_contrast": 2.686332051714296,
+        "ratio": 0.4022887327446678,
+        "raw_closing": 0.00011025909800501109,
+        "raw_opening": 0.00011036883337057086,
+        "raw_total": 0.00022062793137558195,
+        "seam_mass": 6.438665738051672e-05,
+        "thermal": {
+          "change": 0.013100909279945672,
+          "entropy_kick": -5.831894797796707e-18,
+          "min_step_change": 1.3056595870253318e-05,
+          "thermal_kick": -4.433026338794186e-20
+        },
+        "total": 3.570559143159344e-05
+      }
+    },
+    "0.3125": {
+      "guide-minus": {
+        "accepted": 32,
+        "budget": {
+          "j0": -0.0032823350694444445,
+          "j1": -0.003475825767618409,
+          "measured": 0.05894909997921505,
+          "residual": 3.0531133177191805e-16,
+          "terms": {
+            "arm": -0.047061846415074104,
+            "body": -0.00010577034002864974,
+            "face": 0.2613449350952606,
+            "mass": -0.15522821836094308
+          }
+        },
+        "closing": 2.888138655412436e-07,
+        "closing_ratio": 0.051179996223104374,
+        "complete": true,
+        "contacts": 0,
+        "core": {
+          "angular_ratio": 1.2535327564145233,
+          "inward": 0.007018895708458307,
+          "magnetic_ratio": 1.3255590765343663,
+          "mass_ratio": 1.1837516613774237,
+          "outward": 6.755649525629268e-05,
+          "polar_outward": 0.0,
+          "specific_angular_ratio": 1.058949099979215
+        },
+        "divergence": {
+          "div_cell_ls_rms": 0.00036816877545208307,
+          "div_face_limited_rms": 0.002245375131927217,
+          "div_face_mean_rms": 0.0003681687754520913
+        },
+        "factor_range": [
+          0.9695325195315916,
+          1.0030879287598653
+        ],
+        "fraction": 0.3125,
+        "impulse_distortion": 0.22988296386889454,
+        "max_opening_error": 0.0008538500865694804,
+        "max_witness_error": 3.3881317890172014e-18,
+        "max_work_error": 3.686287386450715e-18,
+        "min_density": 0.8619207670585564,
+        "min_margin": 3.5876806303061726e-06,
+        "min_pressure": 0.07892745549930512,
+        "opening": 2.2909160242191576e-05,
+        "opening_ratio": 0.45559628944093206,
+        "peak_contrast": 2.685181803963445,
+        "ratio": 0.324260028620688,
+        "raw_closing": 0.00011025988628815172,
+        "raw_opening": 0.00011036943346377705,
+        "raw_total": 0.00022062931975192878,
+        "seam_mass": 6.734089534536297e-05,
+        "thermal": {
+          "change": 0.013261552332868298,
+          "entropy_kick": 8.770747467093009e-18,
+          "min_step_change": 1.372290898515871e-05,
+          "thermal_kick": 7.817187660871133e-19
+        },
+        "total": 2.319797410773282e-05
+      },
+      "guide-plus": {
+        "accepted": 32,
+        "budget": {
+          "j0": 0.0032823350694444445,
+          "j1": 0.0034758257676184077,
+          "measured": 0.058949099979214825,
+          "residual": 2.983724378680108e-16,
+          "terms": {
+            "arm": -0.04706184641507403,
+            "body": -0.00010577034002888456,
+            "face": 0.2613449350952605,
+            "mass": -0.15522821836094308
+          }
+        },
+        "closing": 2.888138655412395e-07,
+        "closing_ratio": 0.05117999622310401,
+        "complete": true,
+        "contacts": 0,
+        "core": {
+          "angular_ratio": 1.2535327564145229,
+          "inward": 0.007018895708458307,
+          "magnetic_ratio": 1.3255590765343666,
+          "mass_ratio": 1.1837516613774237,
+          "outward": 6.755649525629271e-05,
+          "polar_outward": 0.0,
+          "specific_angular_ratio": 1.0589490999792146
+        },
+        "divergence": {
+          "div_cell_ls_rms": 0.0003681687754520838,
+          "div_face_limited_rms": 0.0022453751319271987,
+          "div_face_mean_rms": 0.0003681687754520853
+        },
+        "factor_range": [
+          0.9695325195315923,
+          1.0030879287598649
+        ],
+        "fraction": 0.3125,
+        "impulse_distortion": 0.22988296386889454,
+        "max_opening_error": 0.0008538500865694804,
+        "max_witness_error": 4.851804721872632e-18,
+        "max_work_error": 5.204170427930421e-18,
+        "min_density": 0.8619207670585564,
+        "min_margin": 3.5876806303061793e-06,
+        "min_pressure": 0.07892745549930515,
+        "opening": 2.2909160242191576e-05,
+        "opening_ratio": 0.45559628944093206,
+        "peak_contrast": 2.685181803963445,
+        "ratio": 0.3242600286206879,
+        "raw_closing": 0.00011025988628815172,
+        "raw_opening": 0.00011036943346377705,
+        "raw_total": 0.00022062931975192878,
+        "seam_mass": 6.734089534536286e-05,
+        "thermal": {
+          "change": 0.013261552332868298,
+          "entropy_kick": 1.2898918024762343e-17,
+          "min_step_change": 1.372290898515871e-05,
+          "thermal_kick": 1.1688938866823587e-18
+        },
+        "total": 2.3197974107732815e-05
+      },
+      "zero-minus": {
+        "accepted": 32,
+        "budget": {
+          "j0": -0.0032823350694444445,
+          "j1": -0.0034917056652990115,
+          "measured": 0.06378708798002286,
+          "residual": 2.3592239273284576e-16,
+          "terms": {
+            "arm": -0.047187549068906626,
+            "body": -0.00011867198069669036,
+            "face": 0.266685872165732,
+            "mass": -0.15559256313610603
+          }
+        },
+        "closing": 3.04635140824305e-07,
+        "closing_ratio": 0.05256353102942382,
+        "complete": true,
+        "contacts": 0,
+        "core": {
+          "angular_ratio": 1.2598030779204157,
+          "inward": 0.007038237711881319,
+          "magnetic_ratio": null,
+          "mass_ratio": 1.1842624263400288,
+          "outward": 6.757622160887171e-05,
+          "polar_outward": 0.0,
+          "specific_angular_ratio": 1.063787087980023
+        },
+        "divergence": {
+          "div_cell_ls_rms": 0.0,
+          "div_face_limited_rms": 0.0,
+          "div_face_mean_rms": 0.0
+        },
+        "factor_range": [
+          0.9692593507811373,
+          1.0031504883032785
+        ],
+        "fraction": 0.3125,
+        "impulse_distortion": 0.2296963885278388,
+        "max_opening_error": 0.0008538500865694804,
+        "max_witness_error": 3.144186300207963e-18,
+        "max_work_error": 3.0357660829594124e-18,
+        "min_density": 0.8617650185966023,
+        "min_margin": 3.5852017576484947e-06,
+        "min_pressure": 0.07892247136886309,
+        "opening": 2.2908766379527685e-05,
+        "opening_ratio": 0.45559538305834657,
+        "peak_contrast": 2.6863404057449145,
+        "ratio": 0.3243701371339852,
+        "raw_closing": 0.00011025820950857928,
+        "raw_opening": 0.00011036797509312629,
+        "raw_total": 0.00022062618460170558,
+        "seam_mass": 6.477174338298509e-05,
+        "thermal": {
+          "change": 0.013002952202317175,
+          "entropy_kick": 2.1169442823273426e-18,
+          "min_step_change": 1.2951676836792103e-05,
+          "thermal_kick": 1.5748526246274583e-19
+        },
+        "total": 2.321340152035199e-05
+      },
+      "zero-plus": {
+        "accepted": 32,
+        "budget": {
+          "j0": 0.0032823350694444445,
+          "j1": 0.0034917056652990115,
+          "measured": 0.06378708798002286,
+          "residual": 2.498001805406602e-16,
+          "terms": {
+            "arm": -0.047187549068906556,
+            "body": -0.00011867198069663709,
+            "face": 0.26668587216573186,
+            "mass": -0.15559256313610606
+          }
+        },
+        "closing": 3.0463514082429187e-07,
+        "closing_ratio": 0.0525635310294227,
+        "complete": true,
+        "contacts": 0,
+        "core": {
+          "angular_ratio": 1.2598030779204157,
+          "inward": 0.007038237711881319,
+          "magnetic_ratio": null,
+          "mass_ratio": 1.1842624263400288,
+          "outward": 6.757622160887165e-05,
+          "polar_outward": 0.0,
+          "specific_angular_ratio": 1.063787087980023
+        },
+        "divergence": {
+          "div_cell_ls_rms": 0.0,
+          "div_face_limited_rms": 0.0,
+          "div_face_mean_rms": 0.0
+        },
+        "factor_range": [
+          0.9692593507811373,
+          1.003150488303278
+        ],
+        "fraction": 0.3125,
+        "impulse_distortion": 0.22969638852783894,
+        "max_opening_error": 0.0008538500865694804,
+        "max_witness_error": 3.577867169202165e-18,
+        "max_work_error": 3.469446951953614e-18,
+        "min_density": 0.8617650185966023,
+        "min_margin": 3.5852017576485015e-06,
+        "min_pressure": 0.07892247136886309,
+        "opening": 2.290876637952768e-05,
+        "opening_ratio": 0.45559538305834657,
+        "peak_contrast": 2.6863404057449145,
+        "ratio": 0.32437013713398516,
+        "raw_closing": 0.00011025820950857927,
+        "raw_opening": 0.00011036797509312627,
+        "raw_total": 0.00022062618460170553,
+        "seam_mass": 6.477174338298548e-05,
+        "thermal": {
+          "change": 0.013002952202317175,
+          "entropy_kick": 9.731750214121276e-18,
+          "min_step_change": 1.2951676836792103e-05,
+          "thermal_kick": 8.695256424708423e-19
+        },
+        "total": 2.3213401520351973e-05
+      }
+    },
+    "0.3750": {
+      "guide-minus": {
+        "accepted": 32,
+        "budget": {
+          "j0": -0.0032823350694444445,
+          "j1": -0.003475796929683494,
+          "measured": 0.05894031418059775,
+          "residual": 7.008282842946301e-16,
+          "terms": {
+            "arm": -0.04706188303486187,
+            "body": -0.00010372525339555423,
+            "face": 0.26133607096300754,
+            "mass": -0.15523014849415306
+          }
+        },
+        "closing": 2.6325564217239466e-06,
+        "closing_ratio": 0.1545188229407339,
+        "complete": true,
+        "contacts": 0,
+        "core": {
+          "angular_ratio": 1.2535252202632239,
+          "inward": 0.007019000206699169,
+          "magnetic_ratio": 1.325579811153378,
+          "mass_ratio": 1.1837543660174983,
+          "outward": 6.7558676759087e-05,
+          "polar_outward": 0.0,
+          "specific_angular_ratio": 1.0589403141805978
+        },
+        "divergence": {
+          "div_cell_ls_rms": 0.0003681132236136781,
+          "div_face_limited_rms": 0.00224496439051492,
+          "div_face_mean_rms": 0.00036811322361366794
+        },
+        "factor_range": [
+          0.9868787652986135,
+          1.0321334454305569
+        ],
+        "fraction": 0.375,
+        "impulse_distortion": 0.23006190269373059,
+        "max_opening_error": 0.0006515227394090525,
+        "max_witness_error": 2.913793338554793e-18,
+        "max_work_error": 2.8189256484623115e-18,
+        "min_density": 0.8620001371941388,
+        "min_margin": 3.549867615061046e-06,
+        "min_pressure": 0.07893012994219696,
+        "opening": 1.327292490833263e-05,
+        "opening_ratio": 0.3467849027285574,
+        "peak_contrast": 2.6851879390765365,
+        "ratio": 0.2684992574047508,
+        "raw_closing": 0.00011025921736136875,
+        "raw_opening": 0.00011036878787594311,
+        "raw_total": 0.00022062800523731186,
+        "seam_mass": 6.753338157495652e-05,
+        "thermal": {
+          "change": 0.013167551610733685,
+          "entropy_kick": -2.903478948751665e-18,
+          "min_step_change": 1.3617850004976617e-05,
+          "thermal_kick": -2.4215546996367375e-19
+        },
+        "total": 1.5905481330056576e-05
+      },
+      "guide-plus": {
+        "accepted": 32,
+        "budget": {
+          "j0": 0.0032823350694444445,
+          "j1": 0.003475796929683493,
+          "measured": 0.05894031418059753,
+          "residual": 5.412337245047638e-16,
+          "terms": {
+            "arm": -0.0470618830348618,
+            "body": -0.00010372525339574006,
+            "face": 0.2613360709630076,
+            "mass": -0.15523014849415306
+          }
+        },
+        "closing": 2.632556421723982e-06,
+        "closing_ratio": 0.15451882294073496,
+        "complete": true,
+        "contacts": 0,
+        "core": {
+          "angular_ratio": 1.2535252202632237,
+          "inward": 0.007019000206699169,
+          "magnetic_ratio": 1.325579811153378,
+          "mass_ratio": 1.1837543660174983,
+          "outward": 6.755867675908701e-05,
+          "polar_outward": 0.0,
+          "specific_angular_ratio": 1.0589403141805975
+        },
+        "divergence": {
+          "div_cell_ls_rms": 0.00036811322361368214,
+          "div_face_limited_rms": 0.002244964390514912,
+          "div_face_mean_rms": 0.00036811322361367596
+        },
+        "factor_range": [
+          0.9868787652986131,
+          1.0321334454305569
+        ],
+        "fraction": 0.375,
+        "impulse_distortion": 0.23006190269373042,
+        "max_opening_error": 0.0006515227394090525,
+        "max_witness_error": 4.689174395999807e-18,
+        "max_work_error": 4.119968255444917e-18,
+        "min_density": 0.8620001371941388,
+        "min_margin": 3.5498676150610427e-06,
+        "min_pressure": 0.07893012994219696,
+        "opening": 1.327292490833263e-05,
+        "opening_ratio": 0.3467849027285574,
+        "peak_contrast": 2.6851879390765356,
+        "ratio": 0.26849925740475106,
+        "raw_closing": 0.00011025921736136875,
+        "raw_opening": 0.00011036878787594311,
+        "raw_total": 0.00022062800523731186,
+        "seam_mass": 6.753338157495576e-05,
+        "thermal": {
+          "change": 0.013167551610733685,
+          "entropy_kick": -1.4298914227729644e-18,
+          "min_step_change": 1.3617850004976617e-05,
+          "thermal_kick": -1.9289851884736605e-20
+        },
+        "total": 1.5905481330056613e-05
+      },
+      "zero-minus": {
+        "accepted": 32,
+        "budget": {
+          "j0": -0.0032823350694444445,
+          "j1": -0.0034916760444159943,
+          "measured": 0.06377806364753069,
+          "residual": 9.43689570931383e-16,
+          "terms": {
+            "arm": -0.0471880276039874,
+            "body": -0.00011660137641851138,
+            "face": 0.2666774903500008,
+            "mass": -0.15559479772206516
+          }
+        },
+        "closing": 2.6774554006141025e-06,
+        "closing_ratio": 0.15583212912087827,
+        "complete": true,
+        "contacts": 0,
+        "core": {
+          "angular_ratio": 1.259795724585541,
+          "inward": 0.007038357897406259,
+          "magnetic_ratio": null,
+          "mass_ratio": 1.18426556030484,
+          "outward": 6.75778490085791e-05,
+          "polar_outward": 0.0,
+          "specific_angular_ratio": 1.063778063647531
+        },
+        "divergence": {
+          "div_cell_ls_rms": 0.0,
+          "div_face_limited_rms": 0.0,
+          "div_face_mean_rms": 0.0
+        },
+        "factor_range": [
+          0.9865567025411368,
+          1.0321861747156134
+        ],
+        "fraction": 0.375,
+        "impulse_distortion": 0.2298718976994386,
+        "max_opening_error": 0.0006515227394090525,
+        "max_witness_error": 6.342582709040201e-18,
+        "max_work_error": 6.071532165918825e-18,
+        "min_density": 0.861845937375403,
+        "min_margin": 3.547095757960892e-06,
+        "min_pressure": 0.07892552980167725,
+        "opening": 1.3272663029271046e-05,
+        "opening_ratio": 0.34678379732141323,
+        "peak_contrast": 2.686347514723562,
+        "ratio": 0.26887768111441857,
+        "raw_closing": 0.0001102575242470094,
+        "raw_opening": 0.00011036731387416185,
+        "raw_total": 0.00022062483812117125,
+        "seam_mass": 6.496374428849471e-05,
+        "thermal": {
+          "change": 0.012910234026374923,
+          "entropy_kick": 4.2884277510785296e-19,
+          "min_step_change": 1.2849072350107349e-05,
+          "thermal_kick": -5.026793126097e-19
+        },
+        "total": 1.595011842988515e-05
+      },
+      "zero-plus": {
+        "accepted": 32,
+        "budget": {
+          "j0": 0.0032823350694444445,
+          "j1": 0.0034916760444159926,
+          "measured": 0.06377806364753025,
+          "residual": 2.498001805406602e-16,
+          "terms": {
+            "arm": -0.047188027603987374,
+            "body": -0.00011660137641820177,
+            "face": 0.2666774903500007,
+            "mass": -0.15559479772206514
+          }
+        },
+        "closing": 2.6774554006141016e-06,
+        "closing_ratio": 0.15583212912087827,
+        "complete": true,
+        "contacts": 0,
+        "core": {
+          "angular_ratio": 1.2597957245855402,
+          "inward": 0.007038357897406259,
+          "magnetic_ratio": null,
+          "mass_ratio": 1.18426556030484,
+          "outward": 6.757784900857905e-05,
+          "polar_outward": 0.0,
+          "specific_angular_ratio": 1.0637780636475302
+        },
+        "divergence": {
+          "div_cell_ls_rms": 0.0,
+          "div_face_limited_rms": 0.0,
+          "div_face_mean_rms": 0.0
+        },
+        "factor_range": [
+          0.9865567025411364,
+          1.0321861747156138
+        ],
+        "fraction": 0.375,
+        "impulse_distortion": 0.2298718976994386,
+        "max_opening_error": 0.0006515227394090525,
+        "max_witness_error": 3.821812658011403e-18,
+        "max_work_error": 3.903127820947816e-18,
+        "min_density": 0.861845937375403,
+        "min_margin": 3.5470957579608886e-06,
+        "min_pressure": 0.07892552980167726,
+        "opening": 1.3272663029271048e-05,
+        "opening_ratio": 0.34678379732141323,
+        "peak_contrast": 2.686347514723562,
+        "ratio": 0.26887768111441857,
+        "raw_closing": 0.0001102575242470094,
+        "raw_opening": 0.00011036731387416186,
+        "raw_total": 0.00022062483812117125,
+        "seam_mass": 6.496374428849422e-05,
+        "thermal": {
+          "change": 0.012910234026374923,
+          "entropy_kick": -1.622482174746492e-18,
+          "min_step_change": 1.2849072350107349e-05,
+          "thermal_kick": -4.986608691939174e-19
+        },
+        "total": 1.595011842988515e-05
+      }
+    },
+    "0.4375": {
+      "guide-minus": {
+        "accepted": 32,
+        "budget": {
+          "j0": -0.0032823350694444445,
+          "j1": -0.0034757712449254275,
+          "measured": 0.058932489032487156,
+          "residual": 5.551115123125783e-17,
+          "terms": {
+            "arm": -0.047062318817847545,
+            "body": -0.00010177370575613087,
+            "face": 0.26132798102629384,
+            "mass": -0.15523139947020295
+          }
+        },
+        "closing": 7.5651064711450816e-06,
+        "closing_ratio": 0.2619394099220006,
+        "complete": true,
+        "contacts": 0,
+        "core": {
+          "angular_ratio": 1.253517813479783,
+          "inward": 0.007019068501685773,
+          "magnetic_ratio": 1.3255989543991908,
+          "mass_ratio": 1.183756118980807,
+          "outward": 6.756065701147755e-05,
+          "polar_outward": 0.0,
+          "specific_angular_ratio": 1.0589324890324872
+        },
+        "divergence": {
+          "div_cell_ls_rms": 0.000367997426743626,
+          "div_face_limited_rms": 0.0022445347765222864,
+          "div_face_mean_rms": 0.00036799742674363875
+        },
+        "factor_range": [
+          1.0056396648517305,
+          1.0702025675245648
+        ],
+        "fraction": 0.4375,
+        "impulse_distortion": 0.23020080500214135,
+        "max_opening_error": 0.0004493644547511091,
+        "max_witness_error": 4.9060148304969076e-18,
+        "max_work_error": 4.336808689942018e-18,
+        "min_density": 0.8620416314310255,
+        "min_margin": 3.641539839872997e-06,
+        "min_pressure": 0.07892736963740941,
+        "opening": 6.255592940575297e-06,
+        "opening_ratio": 0.23807393336673305,
+        "peak_contrast": 2.6851919154385833,
+        "ratio": 0.2502853621625748,
+        "raw_closing": 0.00011025882372690911,
+        "raw_opening": 0.00011036841008777213,
+        "raw_total": 0.00022062723381468125,
+        "seam_mass": 6.766160889550074e-05,
+        "thermal": {
+          "change": 0.013079952624456936,
+          "entropy_kick": 6.254674226068771e-18,
+          "min_step_change": 1.3506605236912606e-05,
+          "thermal_kick": 2.0424081940669317e-19
+        },
+        "total": 1.382069941172038e-05
+      },
+      "guide-plus": {
+        "accepted": 32,
+        "budget": {
+          "j0": 0.0032823350694444445,
+          "j1": 0.0034757712449254275,
+          "measured": 0.058932489032487156,
+          "residual": 2.0816681711721685e-17,
+          "terms": {
+            "arm": -0.04706231881784748,
+            "body": -0.00010177370575606531,
+            "face": 0.2613279810262937,
+            "mass": -0.15523139947020295
+          }
+        },
+        "closing": 7.565106471145093e-06,
+        "closing_ratio": 0.2619394099220008,
+        "complete": true,
+        "contacts": 0,
+        "core": {
+          "angular_ratio": 1.253517813479783,
+          "inward": 0.007019068501685773,
+          "magnetic_ratio": 1.3255989543991908,
+          "mass_ratio": 1.183756118980807,
+          "outward": 6.75606570114776e-05,
+          "polar_outward": 0.0,
+          "specific_angular_ratio": 1.0589324890324872
+        },
+        "divergence": {
+          "div_cell_ls_rms": 0.0003679974267436248,
+          "div_face_limited_rms": 0.002244534776522289,
+          "div_face_mean_rms": 0.00036799742674363555
+        },
+        "factor_range": [
+          1.0056396648517305,
+          1.0702025675245657
+        ],
+        "fraction": 0.4375,
+        "impulse_distortion": 0.2302008050021413,
+        "max_opening_error": 0.0004493644547511091,
+        "max_witness_error": 4.7027269231558755e-18,
+        "max_work_error": 4.119968255444917e-18,
+        "min_density": 0.8620416314310255,
+        "min_margin": 3.641539839872987e-06,
+        "min_pressure": 0.07892736963740941,
+        "opening": 6.255592940575298e-06,
+        "opening_ratio": 0.23807393336673308,
+        "peak_contrast": 2.685191915438584,
+        "ratio": 0.2502853621625749,
+        "raw_closing": 0.00011025882372690911,
+        "raw_opening": 0.00011036841008777214,
+        "raw_total": 0.00022062723381468125,
+        "seam_mass": 6.766160889549987e-05,
+        "thermal": {
+          "change": 0.013079952624456936,
+          "entropy_kick": -6.318429106928201e-18,
+          "min_step_change": 1.3506605236912606e-05,
+          "thermal_kick": -8.437093355530623e-19
+        },
+        "total": 1.382069941172039e-05
+      },
+      "zero-minus": {
+        "accepted": 32,
+        "budget": {
+          "j0": -0.0032823350694444445,
+          "j1": -0.0034916519511148177,
+          "measured": 0.06377072335451772,
+          "residual": 4.579669976578771e-16,
+          "terms": {
+            "arm": -0.04718849126112848,
+            "body": -0.00011459809158474368,
+            "face": 0.26667014727794025,
+            "mass": -0.15559633457070884
+          }
+        },
+        "closing": 7.639995933180305e-06,
+        "closing_ratio": 0.2632347551227069,
+        "complete": true,
+        "contacts": 0,
+        "core": {
+          "angular_ratio": 1.259789324592405,
+          "inward": 0.00703844096891721,
+          "magnetic_ratio": null,
+          "mass_ratio": 1.184267715715806,
+          "outward": 6.757938116007397e-05,
+          "polar_outward": 0.0,
+          "specific_angular_ratio": 1.0637707233545177
+        },
+        "divergence": {
+          "div_cell_ls_rms": 0.0,
+          "div_face_limited_rms": 0.0,
+          "div_face_mean_rms": 0.0
+        },
+        "factor_range": [
+          1.0056695625963297,
+          1.0702814463453314
+        ],
+        "fraction": 0.4375,
+        "impulse_distortion": 0.23000672623373086,
+        "max_opening_error": 0.0004493644547511091,
+        "max_witness_error": 3.496552006265752e-18,
+        "max_work_error": 4.119968255444917e-18,
+        "min_density": 0.8618879920970475,
+        "min_margin": 3.6384371147644874e-06,
+        "min_pressure": 0.07892305700705972,
+        "opening": 6.255442835804549e-06,
+        "opening_ratio": 0.23807267106103092,
+        "peak_contrast": 2.686352403984118,
+        "ratio": 0.25096300024848545,
+        "raw_closing": 0.00011025712638956883,
+        "raw_opening": 0.00011036693212850094,
+        "raw_total": 0.00022062405851806978,
+        "seam_mass": 6.508909995866157e-05,
+        "thermal": {
+          "change": 0.01282404760891609,
+          "entropy_kick": -1.1730772115730083e-17,
+          "min_step_change": 1.274078645163712e-05,
+          "thermal_kick": -1.107141545232825e-18
+        },
+        "total": 1.3895438768984855e-05
+      },
+      "zero-plus": {
+        "accepted": 32,
+        "budget": {
+          "j0": 0.0032823350694444445,
+          "j1": 0.0034916519511148177,
+          "measured": 0.06377072335451772,
+          "residual": 2.636779683484747e-16,
+          "terms": {
+            "arm": -0.047188491261128444,
+            "body": -0.00011459809158494601,
+            "face": 0.26667014727794025,
+            "mass": -0.15559633457070887
+          }
+        },
+        "closing": 7.6399959331803e-06,
+        "closing_ratio": 0.2632347551227068,
+        "complete": true,
+        "contacts": 0,
+        "core": {
+          "angular_ratio": 1.259789324592405,
+          "inward": 0.007038440968917211,
+          "magnetic_ratio": null,
+          "mass_ratio": 1.184267715715806,
+          "outward": 6.757938116007392e-05,
+          "polar_outward": 0.0,
+          "specific_angular_ratio": 1.0637707233545177
+        },
+        "divergence": {
+          "div_cell_ls_rms": 0.0,
+          "div_face_limited_rms": 0.0,
+          "div_face_mean_rms": 0.0
+        },
+        "factor_range": [
+          1.0056695625963297,
+          1.0702814463453314
+        ],
+        "fraction": 0.4375,
+        "impulse_distortion": 0.23000672623373086,
+        "max_opening_error": 0.0004493644547511091,
+        "max_witness_error": 3.5236570605778894e-18,
+        "max_work_error": 4.119968255444917e-18,
+        "min_density": 0.8618879920970475,
+        "min_margin": 3.6384371147644908e-06,
+        "min_pressure": 0.07892305700705973,
+        "opening": 6.255442835804551e-06,
+        "opening_ratio": 0.23807267106103094,
+        "peak_contrast": 2.686352403984118,
+        "ratio": 0.2509630002484854,
+        "raw_closing": 0.00011025712638956884,
+        "raw_opening": 0.00011036693212850095,
+        "raw_total": 0.00022062405851806978,
+        "seam_mass": 6.508909995866168e-05,
+        "thermal": {
+          "change": 0.01282404760891609,
+          "entropy_kick": -1.3164319061420806e-17,
+          "min_step_change": 1.274078645163712e-05,
+          "thermal_kick": -1.1168691892364486e-18
+        },
+        "total": 1.3895438768984851e-05
+      }
+    },
+    "0.5000": {
+      "guide-minus": {
+        "accepted": 32,
+        "budget": {
+          "j0": -0.0032823350694444445,
+          "j1": -0.003475744386511703,
+          "measured": 0.05892430631708612,
+          "residual": 5.342948306008566e-16,
+          "terms": {
+            "arm": -0.04706297751353703,
+            "body": -0.0001000474425312928,
+            "face": 0.2613198043224637,
+            "mass": -0.15523247304930873
+          }
+        },
+        "closing": 1.5061348545081516e-05,
+        "closing_ratio": 0.36959483759706535,
+        "complete": true,
+        "contacts": 0,
+        "core": {
+          "angular_ratio": 1.2535097201704999,
+          "inward": 0.007019126848879101,
+          "magnetic_ratio": 1.325614908272847,
+          "mass_ratio": 1.1837576233660905,
+          "outward": 6.756209319602575e-05,
+          "polar_outward": 0.0,
+          "specific_angular_ratio": 1.0589243063170861
+        },
+        "divergence": {
+          "div_cell_ls_rms": 0.0003679230071648168,
+          "div_face_limited_rms": 0.0022440522887297604,
+          "div_face_mean_rms": 0.0003679230071648249
+        },
+        "factor_range": [
+          1.0077356729001696,
+          1.1069292591728899
+        ],
+        "fraction": 0.5,
+        "impulse_distortion": 0.23033090410286083,
+        "max_opening_error": 0.0002477893662261669,
+        "max_witness_error": 4.9060148304969076e-18,
+        "max_work_error": 4.9873299934333204e-18,
+        "min_density": 0.8620751963041311,
+        "min_margin": 3.8662420772941606e-06,
+        "min_pressure": 0.07892328162472899,
+        "opening": 1.8570998226401407e-06,
+        "opening_ratio": 0.12971668660405578,
+        "peak_contrast": 2.6851953279347356,
+        "ratio": 0.27691809500230774,
+        "raw_closing": 0.00011025849647540402,
+        "raw_opening": 0.00011036809712934107,
+        "raw_total": 0.00022062659360474508,
+        "seam_mass": 6.775202321828505e-05,
+        "thermal": {
+          "change": 0.012993836610801335,
+          "entropy_kick": -8.340240509294454e-18,
+          "min_step_change": 1.3395890082978923e-05,
+          "thermal_kick": -7.419016001212607e-19
+        },
+        "total": 1.6918448367721656e-05
+      },
+      "guide-plus": {
+        "accepted": 32,
+        "budget": {
+          "j0": 0.0032823350694444445,
+          "j1": 0.003475744386511703,
+          "measured": 0.05892430631708612,
+          "residual": 6.106226635438361e-16,
+          "terms": {
+            "arm": -0.047062977513536976,
+            "body": -0.00010004744253124742,
+            "face": 0.2613198043224637,
+            "mass": -0.15523247304930876
+          }
+        },
+        "closing": 1.5061348545081594e-05,
+        "closing_ratio": 0.3695948375970663,
+        "complete": true,
+        "contacts": 0,
+        "core": {
+          "angular_ratio": 1.2535097201704999,
+          "inward": 0.007019126848879101,
+          "magnetic_ratio": 1.325614908272847,
+          "mass_ratio": 1.1837576233660905,
+          "outward": 6.756209319602581e-05,
+          "polar_outward": 0.0,
+          "specific_angular_ratio": 1.0589243063170861
+        },
+        "divergence": {
+          "div_cell_ls_rms": 0.00036792300716481473,
+          "div_face_limited_rms": 0.0022440522887297813,
+          "div_face_mean_rms": 0.00036792300716481207
+        },
+        "factor_range": [
+          1.0077356729001696,
+          1.106929259172888
+        ],
+        "fraction": 0.5,
+        "impulse_distortion": 0.2303309041028607,
+        "max_opening_error": 0.0002477893662261669,
+        "max_witness_error": 5.299038118022903e-18,
+        "max_work_error": 5.637851296924623e-18,
+        "min_density": 0.8620751963041311,
+        "min_margin": 3.866242077294171e-06,
+        "min_pressure": 0.07892328162472897,
+        "opening": 1.8570998226401413e-06,
+        "opening_ratio": 0.1297166866040558,
+        "peak_contrast": 2.6851953279347356,
+        "ratio": 0.27691809500230835,
+        "raw_closing": 0.00011025849647540403,
+        "raw_opening": 0.00011036809712934107,
+        "raw_total": 0.00022062659360474508,
+        "seam_mass": 6.775202321828473e-05,
+        "thermal": {
+          "change": 0.012993836610801335,
+          "entropy_kick": -1.3279147027472034e-17,
+          "min_step_change": 1.3395890082978923e-05,
+          "thermal_kick": -1.1803999690029713e-18
+        },
+        "total": 1.6918448367721734e-05
+      },
+      "zero-minus": {
+        "accepted": 32,
+        "budget": {
+          "j0": -0.0032823350694444445,
+          "j1": -0.003491628288620506,
+          "measured": 0.06376351431162264,
+          "residual": 9.575673587391975e-16,
+          "terms": {
+            "arm": -0.0471888855306107,
+            "body": -0.00011283875990494665,
+            "face": 0.266662906204837,
+            "mass": -0.15559766760269778
+          }
+        },
+        "closing": 1.5167157447749122e-05,
+        "closing_ratio": 0.3708936642028563,
+        "complete": true,
+        "contacts": 0,
+        "core": {
+          "angular_ratio": 1.2597827759328217,
+          "inward": 0.007038513097584433,
+          "magnetic_ratio": null,
+          "mass_ratio": 1.1842695852828213,
+          "outward": 6.758078396604898e-05,
+          "polar_outward": 0.0,
+          "specific_angular_ratio": 1.0637635143116226
+        },
+        "divergence": {
+          "div_cell_ls_rms": 0.0,
+          "div_face_limited_rms": 0.0,
+          "div_face_mean_rms": 0.0
+        },
+        "factor_range": [
+          1.007756168664928,
+          1.1070347275123416
+        ],
+        "fraction": 0.5,
+        "impulse_distortion": 0.2301327695816371,
+        "max_opening_error": 0.0002477893662261669,
+        "max_witness_error": 2.927345865710862e-18,
+        "max_work_error": 2.8189256484623115e-18,
+        "min_density": 0.8619220320540673,
+        "min_margin": 3.862805777031163e-06,
+        "min_pressure": 0.07891926027794892,
+        "opening": 1.8570373763247806e-06,
+        "opening_ratio": 0.12971537619132073,
+        "peak_contrast": 2.6863566448460277,
+        "ratio": 0.2777841697112475,
+        "raw_closing": 0.00011025679550619971,
+        "raw_opening": 0.0001103666157837759,
+        "raw_total": 0.00022062341128997563,
+        "seam_mass": 6.517945286723812e-05,
+        "thermal": {
+          "change": 0.012739362844724766,
+          "entropy_kick": -1.6749004409040018e-17,
+          "min_step_change": 1.2633449175236677e-05,
+          "thermal_kick": -1.343576234080082e-18
+        },
+        "total": 1.7024194824073905e-05
+      },
+      "zero-plus": {
+        "accepted": 32,
+        "budget": {
+          "j0": 0.0032823350694444445,
+          "j1": 0.003491628288620506,
+          "measured": 0.06376351431162264,
+          "residual": 9.992007221626409e-16,
+          "terms": {
+            "arm": -0.04718888553061066,
+            "body": -0.00011283875990494234,
+            "face": 0.266662906204837,
+            "mass": -0.15559766760269778
+          }
+        },
+        "closing": 1.5167157447749097e-05,
+        "closing_ratio": 0.37089366420285597,
+        "complete": true,
+        "contacts": 0,
+        "core": {
+          "angular_ratio": 1.2597827759328217,
+          "inward": 0.007038513097584434,
+          "magnetic_ratio": null,
+          "mass_ratio": 1.1842695852828213,
+          "outward": 6.758078396604897e-05,
+          "polar_outward": 0.0,
+          "specific_angular_ratio": 1.0637635143116226
+        },
+        "divergence": {
+          "div_cell_ls_rms": 0.0,
+          "div_face_limited_rms": 0.0,
+          "div_face_mean_rms": 0.0
+        },
+        "factor_range": [
+          1.007756168664928,
+          1.1070347275123407
+        ],
+        "fraction": 0.5,
+        "impulse_distortion": 0.23013276958163711,
+        "max_opening_error": 0.0002477893662261669,
+        "max_witness_error": 2.8189256484623115e-18,
+        "max_work_error": 3.0357660829594124e-18,
+        "min_density": 0.8619220320540673,
+        "min_margin": 3.862805777031163e-06,
+        "min_pressure": 0.07891926027794892,
+        "opening": 1.8570373763247819e-06,
+        "opening_ratio": 0.12971537619132076,
+        "peak_contrast": 2.6863566448460277,
+        "ratio": 0.27778416971124725,
+        "raw_closing": 0.00011025679550619973,
+        "raw_opening": 0.00011036661578377592,
+        "raw_total": 0.00022062341128997563,
+        "seam_mass": 6.517945286723824e-05,
+        "thermal": {
+          "change": 0.012739362844724766,
+          "entropy_kick": -1.2670392806047077e-17,
+          "min_step_change": 1.2633449175236677e-05,
+          "thermal_kick": -9.623849380360452e-19
+        },
+        "total": 1.7024194824073878e-05
+      }
+    },
+    "0.5625": {
+      "guide-minus": {
+        "accepted": 32,
+        "budget": {
+          "j0": -0.0032823350694444445,
+          "j1": -0.0034757140071458837,
+          "measured": 0.0589150509043459,
+          "residual": 3.400058012914542e-16,
+          "terms": {
+            "arm": -0.04706390448386851,
+            "body": -9.828491618692506e-05,
+            "face": 0.2613102337213445,
+            "mass": -0.1552329934169435
+          }
+        },
+        "closing": 2.515523598076985e-05,
+        "closing_ratio": 0.4776488474681996,
+        "complete": true,
+        "contacts": 0,
+        "core": {
+          "angular_ratio": 1.2534995361472308,
+          "inward": 0.007019156049250612,
+          "magnetic_ratio": 1.325629505733296,
+          "mass_ratio": 1.1837583525483972,
+          "outward": 6.756370854585596e-05,
+          "polar_outward": 0.0,
+          "specific_angular_ratio": 1.058915050904346
+        },
+        "divergence": {
+          "div_cell_ls_rms": 0.0003678894168150252,
+          "div_face_limited_rms": 0.002243505301773034,
+          "div_face_mean_rms": 0.00036788941681500936
+        },
+        "factor_range": [
+          1.0098368351165568,
+          1.147234760830942
+        ],
+        "fraction": 0.5625,
+        "impulse_distortion": 0.23046868695794867,
+        "max_opening_error": 5.380846058091434e-05,
+        "max_witness_error": 3.178067618098135e-18,
+        "max_work_error": 3.2526065174565133e-18,
+        "min_density": 0.8621083089817069,
+        "min_margin": 4.028242509707024e-06,
+        "min_pressure": 0.07891877842031446,
+        "opening": 7.74522370935045e-08,
+        "opening_ratio": 0.02649084120202368,
+        "peak_contrast": 2.6851969819869534,
+        "ratio": 0.33818425752341563,
+        "raw_closing": 0.00011025820742803647,
+        "raw_opening": 0.00011036782082432097,
+        "raw_total": 0.00022062602825235746,
+        "seam_mass": 6.769260626864568e-05,
+        "thermal": {
+          "change": 0.01290743941533945,
+          "entropy_kick": 1.678289589799963e-18,
+          "min_step_change": 1.330446828173848e-05,
+          "thermal_kick": 2.9585024506632843e-19
+        },
+        "total": 2.5232688217863352e-05
+      },
+      "guide-plus": {
+        "accepted": 32,
+        "budget": {
+          "j0": 0.0032823350694444445,
+          "j1": 0.0034757140071458837,
+          "measured": 0.0589150509043459,
+          "residual": 2.498001805406602e-16,
+          "terms": {
+            "arm": -0.04706390448386844,
+            "body": -9.828491618678963e-05,
+            "face": 0.2613102337213444,
+            "mass": -0.1552329934169435
+          }
+        },
+        "closing": 2.5155235980769893e-05,
+        "closing_ratio": 0.47764884746819997,
+        "complete": true,
+        "contacts": 0,
+        "core": {
+          "angular_ratio": 1.2534995361472308,
+          "inward": 0.007019156049250612,
+          "magnetic_ratio": 1.325629505733296,
+          "mass_ratio": 1.1837583525483972,
+          "outward": 6.756370854585597e-05,
+          "polar_outward": 0.0,
+          "specific_angular_ratio": 1.058915050904346
+        },
+        "divergence": {
+          "div_cell_ls_rms": 0.00036788941681502075,
+          "div_face_limited_rms": 0.00224350530177303,
+          "div_face_mean_rms": 0.0003678894168150127
+        },
+        "factor_range": [
+          1.0098368351165568,
+          1.1472347608309428
+        ],
+        "fraction": 0.5625,
+        "impulse_distortion": 0.23046868695794864,
+        "max_opening_error": 5.380846058091434e-05,
+        "max_witness_error": 3.469446951953614e-18,
+        "max_work_error": 3.2526065174565133e-18,
+        "min_density": 0.8621083089817069,
+        "min_margin": 4.028242509707014e-06,
+        "min_pressure": 0.07891877842031444,
+        "opening": 7.745223709350431e-08,
+        "opening_ratio": 0.02649084120202365,
+        "peak_contrast": 2.6851969819869534,
+        "ratio": 0.3381842575234159,
+        "raw_closing": 0.00011025820742803647,
+        "raw_opening": 0.00011036782082432097,
+        "raw_total": 0.00022062602825235746,
+        "seam_mass": 6.769260626864576e-05,
+        "thermal": {
+          "change": 0.01290743941533945,
+          "entropy_kick": 4.263137085803364e-18,
+          "min_step_change": 1.330446828173848e-05,
+          "thermal_kick": 4.523230384593094e-19
+        },
+        "total": 2.5232688217863397e-05
+      },
+      "zero-minus": {
+        "accepted": 32,
+        "budget": {
+          "j0": -0.0032823350694444445,
+          "j1": -0.0034916015270002394,
+          "measured": 0.06375536108542823,
+          "residual": 1.1796119636642288e-15,
+          "terms": {
+            "arm": -0.047189481755562965,
+            "body": -0.00011103720570632097,
+            "face": 0.26665432714601445,
+            "mass": -0.1555984470993181
+          }
+        },
+        "closing": 2.5293070314633835e-05,
+        "closing_ratio": 0.47895936443283615,
+        "complete": true,
+        "contacts": 0,
+        "core": {
+          "angular_ratio": 1.2597742832556664,
+          "inward": 0.007038557468160568,
+          "magnetic_ratio": null,
+          "mass_ratio": 1.1842706785235146,
+          "outward": 6.75837971642677e-05,
+          "polar_outward": 0.0,
+          "specific_angular_ratio": 1.0637553610854282
+        },
+        "divergence": {
+          "div_cell_ls_rms": 0.0,
+          "div_face_limited_rms": 0.0,
+          "div_face_mean_rms": 0.0
+        },
+        "factor_range": [
+          1.0098479574351948,
+          1.1473584994882704
+        ],
+        "fraction": 0.5625,
+        "impulse_distortion": 0.23026634912318192,
+        "max_opening_error": 5.380846058091434e-05,
+        "max_witness_error": 3.835365185167472e-18,
+        "max_work_error": 3.903127820947816e-18,
+        "min_density": 0.8619556190373683,
+        "min_margin": 4.024895137337213e-06,
+        "min_pressure": 0.07891506441110709,
+        "opening": 7.745331614048485e-08,
+        "opening_ratio": 0.026491203906643338,
+        "peak_contrast": 2.6863591247158456,
+        "ratio": 0.33910912858457876,
+        "raw_closing": 0.00011025650295287917,
+        "raw_opening": 0.00011036633621777597,
+        "raw_total": 0.00022062283917065513,
+        "seam_mass": 6.51189272169133e-05,
+        "thermal": {
+          "change": 0.012654410140765293,
+          "entropy_kick": 4.850353143570438e-20,
+          "min_step_change": 1.2545177542566677e-05,
+          "thermal_kick": -5.898542230054385e-20
+        },
+        "total": 2.537052363077432e-05
+      },
+      "zero-plus": {
+        "accepted": 32,
+        "budget": {
+          "j0": 0.0032823350694444445,
+          "j1": 0.0034916015270002386,
+          "measured": 0.06375536108542801,
+          "residual": 1.0824674490095276e-15,
+          "terms": {
+            "arm": -0.04718948175556294,
+            "body": -0.00011103720570642177,
+            "face": 0.2666543271460144,
+            "mass": -0.1555984470993181
+          }
+        },
+        "closing": 2.5293070314633798e-05,
+        "closing_ratio": 0.4789593644328358,
+        "complete": true,
+        "contacts": 0,
+        "core": {
+          "angular_ratio": 1.2597742832556662,
+          "inward": 0.0070385574681605684,
+          "magnetic_ratio": null,
+          "mass_ratio": 1.1842706785235146,
+          "outward": 6.75837971642677e-05,
+          "polar_outward": 0.0,
+          "specific_angular_ratio": 1.0637553610854282
+        },
+        "divergence": {
+          "div_cell_ls_rms": 0.0,
+          "div_face_limited_rms": 0.0,
+          "div_face_mean_rms": 0.0
+        },
+        "factor_range": [
+          1.0098479574351948,
+          1.1473584994882726
+        ],
+        "fraction": 0.5625,
+        "impulse_distortion": 0.23026634912318197,
+        "max_opening_error": 5.380846058091434e-05,
+        "max_witness_error": 4.0793106739767104e-18,
+        "max_work_error": 4.119968255444917e-18,
+        "min_density": 0.8619556190373684,
+        "min_margin": 4.024895137337216e-06,
+        "min_pressure": 0.07891506441110709,
+        "opening": 7.745331614048451e-08,
+        "opening_ratio": 0.02649120390664328,
+        "peak_contrast": 2.6863591247158456,
+        "ratio": 0.3391091285845785,
+        "raw_closing": 0.00011025650295287916,
+        "raw_opening": 0.00011036633621777596,
+        "raw_total": 0.00022062283917065513,
+        "seam_mass": 6.511892721691267e-05,
+        "thermal": {
+          "change": 0.012654410140765293,
+          "entropy_kick": 3.166936919040133e-18,
+          "min_step_change": 1.2545177542566677e-05,
+          "thermal_kick": 2.915786843831046e-19
+        },
+        "total": 2.5370523630774282e-05
+      }
+    },
+    "0.6250": {
+      "guide-minus": {
+        "accepted": 32,
+        "budget": {
+          "j0": -0.0032823350694444445,
+          "j1": -0.003475685898553278,
+          "measured": 0.0589064873080003,
+          "residual": 2.498001805406602e-16,
+          "terms": {
+            "arm": -0.047065056831513345,
+            "body": -9.620124232551726e-05,
+            "face": 0.26130047850162974,
+            "mass": -0.15523273311979083
+          }
+        },
+        "closing": 3.797136728581882e-05,
+        "closing_ratio": 0.5868445460866936,
+        "complete": true,
+        "contacts": 0,
+        "core": {
+          "angular_ratio": 1.253489012682302,
+          "inward": 0.007019145515255811,
+          "magnetic_ratio": 1.325647328726231,
+          "mass_ratio": 1.1837579877983164,
+          "outward": 6.756697307412103e-05,
+          "polar_outward": 0.0,
+          "specific_angular_ratio": 1.0589064873080003
+        },
+        "divergence": {
+          "div_cell_ls_rms": 0.0003678407786093829,
+          "div_face_limited_rms": 0.002242804088958572,
+          "div_face_mean_rms": 0.0003678407786093711
+        },
+        "factor_range": [
+          1.0119444505069408,
+          1.2029147596057883
+        ],
+        "fraction": 0.625,
+        "impulse_distortion": 0.23064978231061234,
+        "max_opening_error": 0.00018257898686425215,
+        "max_witness_error": 5.922454367202068e-18,
+        "max_work_error": 6.071532165918825e-18,
+        "min_density": 0.8621484955276826,
+        "min_margin": 3.7498561845727812e-06,
+        "min_pressure": 0.07891462135156786,
+        "opening": 9.166866622130409e-07,
+        "opening_ratio": 0.0911359289971676,
+        "peak_contrast": 2.6851961546003396,
+        "ratio": 0.4198364513055581,
+        "raw_closing": 0.00011025799484138929,
+        "raw_opening": 0.00011036761622689794,
+        "raw_total": 0.00022062561106828723,
+        "seam_mass": 6.749968828690857e-05,
+        "thermal": {
+          "change": 0.012817127961109787,
+          "entropy_kick": 1.7241825427782876e-18,
+          "min_step_change": 1.326516696531499e-05,
+          "thermal_kick": 6.921971442935619e-20
+        },
+        "total": 3.888805394803186e-05
+      },
+      "guide-plus": {
+        "accepted": 32,
+        "budget": {
+          "j0": 0.0032823350694444445,
+          "j1": 0.0034756858985532774,
+          "measured": 0.05890648730800008,
+          "residual": 6.938893903907228e-18,
+          "terms": {
+            "arm": -0.04706505683151328,
+            "body": -9.620124232548701e-05,
+            "face": 0.2613004785016297,
+            "mass": -0.15523273311979083
+          }
+        },
+        "closing": 3.797136728581903e-05,
+        "closing_ratio": 0.5868445460866952,
+        "complete": true,
+        "contacts": 0,
+        "core": {
+          "angular_ratio": 1.2534890126823017,
+          "inward": 0.007019145515255811,
+          "magnetic_ratio": 1.325647328726231,
+          "mass_ratio": 1.1837579877983164,
+          "outward": 6.756697307412106e-05,
+          "polar_outward": 0.0,
+          "specific_angular_ratio": 1.058906487308
+        },
+        "divergence": {
+          "div_cell_ls_rms": 0.000367840778609383,
+          "div_face_limited_rms": 0.002242804088958567,
+          "div_face_mean_rms": 0.00036784077860937237
+        },
+        "factor_range": [
+          1.0119444505069404,
+          1.2029147596057879
+        ],
+        "fraction": 0.625,
+        "impulse_distortion": 0.23064978231061206,
+        "max_opening_error": 0.00018257898686425196,
+        "max_witness_error": 2.6698478497455547e-18,
+        "max_work_error": 3.0357660829594124e-18,
+        "min_density": 0.8621484955276826,
+        "min_margin": 3.7498561845727812e-06,
+        "min_pressure": 0.07891462135156788,
+        "opening": 9.166866622130414e-07,
+        "opening_ratio": 0.09113592899716765,
+        "peak_contrast": 2.6851961546003396,
+        "ratio": 0.4198364513055592,
+        "raw_closing": 0.00011025799484138929,
+        "raw_opening": 0.00011036761622689794,
+        "raw_total": 0.00022062561106828723,
+        "seam_mass": 6.749968828690914e-05,
+        "thermal": {
+          "change": 0.012817127961109787,
+          "entropy_kick": 4.190774879785355e-18,
+          "min_step_change": 1.326516696531499e-05,
+          "thermal_kick": 4.375318083359424e-19
+        },
+        "total": 3.888805394803207e-05
+      },
+      "zero-minus": {
+        "accepted": 32,
+        "budget": {
+          "j0": -0.0032823350694444445,
+          "j1": -0.0034915755583938037,
+          "measured": 0.0637474494597452,
+          "residual": 6.938893903907228e-17,
+          "terms": {
+            "arm": -0.04719068614229838,
+            "body": -0.00010889931432785295,
+            "face": 0.26664557287945173,
+            "mass": -0.15559853796308024
+          }
+        },
+        "closing": 3.814356467401075e-05,
+        "closing_ratio": 0.5881782462679511,
+        "complete": true,
+        "contacts": 0,
+        "core": {
+          "angular_ratio": 1.2597650493092523,
+          "inward": 0.0070385660314119265,
+          "magnetic_ratio": null,
+          "mass_ratio": 1.1842708059596854,
+          "outward": 6.758753949565982e-05,
+          "polar_outward": 0.0,
+          "specific_angular_ratio": 1.0637474494597452
+        },
+        "divergence": {
+          "div_cell_ls_rms": 0.0,
+          "div_face_limited_rms": 0.0,
+          "div_face_mean_rms": 0.0
+        },
+        "factor_range": [
+          1.011946253123761,
+          1.2030767615192492
+        ],
+        "fraction": 0.625,
+        "impulse_distortion": 0.23044258162917655,
+        "max_opening_error": 0.0001825941668150494,
+        "max_witness_error": 6.0308745844506184e-18,
+        "max_work_error": 6.288372600415926e-18,
+        "min_density": 0.861996291423706,
+        "min_margin": 3.746444453285715e-06,
+        "min_pressure": 0.07891124727560449,
+        "opening": 9.167273375455248e-07,
+        "opening_ratio": 0.09113856538681958,
+        "peak_contrast": 2.686359413787699,
+        "ratio": 0.42076821563373334,
+        "raw_closing": 0.00011025628647668911,
+        "raw_opening": 0.00011036612801417396,
+        "raw_total": 0.0002206224144908631,
+        "seam_mass": 6.492898157184662e-05,
+        "thermal": {
+          "change": 0.012565581302177886,
+          "entropy_kick": 2.8175522048240565e-18,
+          "min_step_change": 1.2508123257148895e-05,
+          "thermal_kick": 2.4919767210864395e-19
+        },
+        "total": 3.9060292011556275e-05
+      },
+      "zero-plus": {
+        "accepted": 32,
+        "budget": {
+          "j0": 0.0032823350694444445,
+          "j1": 0.0034915755583938015,
+          "measured": 0.06374744945974453,
+          "residual": 3.885780586188048e-16,
+          "terms": {
+            "arm": -0.047190686142298335,
+            "body": -0.00010889931432810496,
+            "face": 0.2666455728794516,
+            "mass": -0.15559853796308026
+          }
+        },
+        "closing": 3.814356467401058e-05,
+        "closing_ratio": 0.5881782462679498,
+        "complete": true,
+        "contacts": 0,
+        "core": {
+          "angular_ratio": 1.2597650493092514,
+          "inward": 0.0070385660314119265,
+          "magnetic_ratio": null,
+          "mass_ratio": 1.1842708059596854,
+          "outward": 6.758753949565979e-05,
+          "polar_outward": 0.0,
+          "specific_angular_ratio": 1.0637474494597445
+        },
+        "divergence": {
+          "div_cell_ls_rms": 0.0,
+          "div_face_limited_rms": 0.0,
+          "div_face_mean_rms": 0.0
+        },
+        "factor_range": [
+          1.011946253123761,
+          1.2030767615192492
+        ],
+        "fraction": 0.625,
+        "impulse_distortion": 0.2304425816291767,
+        "max_opening_error": 0.00018259416681504884,
+        "max_witness_error": 6.220609964635582e-18,
+        "max_work_error": 6.5052130349130266e-18,
+        "min_density": 0.861996291423706,
+        "min_margin": 3.7464444532857182e-06,
+        "min_pressure": 0.0789112472756045,
+        "opening": 9.167273375455246e-07,
+        "opening_ratio": 0.09113856538681957,
+        "peak_contrast": 2.686359413787699,
+        "ratio": 0.42076821563373246,
+        "raw_closing": 0.00011025628647668911,
+        "raw_opening": 0.00011036612801417396,
+        "raw_total": 0.0002206224144908631,
+        "seam_mass": 6.492898157184564e-05,
+        "thermal": {
+          "change": 0.012565581302177886,
+          "entropy_kick": 6.950142094883218e-18,
+          "min_step_change": 1.2508123257148895e-05,
+          "thermal_kick": 6.147287847958269e-19
+        },
+        "total": 3.9060292011556105e-05
+      }
+    },
+    "0.6875": {
+      "guide-minus": {
+        "accepted": 32,
+        "budget": {
+          "j0": -0.0032823350694444445,
+          "j1": -0.0034756526615807234,
+          "measured": 0.058896361293485855,
+          "residual": 5.551115123125783e-17,
+          "terms": {
+            "arm": -0.04706695991851498,
+            "body": -9.358832520667525e-05,
+            "face": 0.26128851466324743,
+            "mass": -0.15523160512603998
+          }
+        },
+        "closing": 5.3498506550054433e-05,
+        "closing_ratio": 0.6965721281173284,
+        "complete": true,
+        "contacts": 0,
+        "core": {
+          "angular_ratio": 1.2534753522016808,
+          "inward": 0.007019089547324343,
+          "magnetic_ratio": 1.325669500277667,
+          "mass_ratio": 1.1837564071619895,
+          "outward": 6.757080073415206e-05,
+          "polar_outward": 0.0,
+          "specific_angular_ratio": 1.0588963612934859
+        },
+        "divergence": {
+          "div_cell_ls_rms": 0.0003677697530863199,
+          "div_face_limited_rms": 0.0022418479447206606,
+          "div_face_mean_rms": 0.0003677697530863263
+        },
+        "factor_range": [
+          1.0140599524216407,
+          1.2516223066716696
+        ],
+        "fraction": 0.6875,
+        "impulse_distortion": 0.23090183095310632,
+        "max_opening_error": 0.0003827049688423433,
+        "max_witness_error": 4.289374844895777e-18,
+        "max_work_error": 4.336808689942018e-18,
+        "min_density": 0.8622069064593435,
+        "min_margin": 3.264634874696361e-06,
+        "min_pressure": 0.07891206105922023,
+        "opening": 4.3748933011124584e-06,
+        "opening_ratio": 0.19909630769312409,
+        "peak_contrast": 2.685192569138927,
+        "ratio": 0.5121672942519464,
+        "raw_closing": 0.00011025783801354537,
+        "raw_opening": 0.00011036746146972232,
+        "raw_total": 0.00022062529948326768,
+        "seam_mass": 6.713145911583983e-05,
+        "thermal": {
+          "change": 0.012719292296661244,
+          "entropy_kick": -1.1888225150215972e-17,
+          "min_step_change": 1.3256240456449575e-05,
+          "thermal_kick": -1.0660155727427604e-18
+        },
+        "total": 5.787339985116689e-05
+      },
+      "guide-plus": {
+        "accepted": 32,
+        "budget": {
+          "j0": 0.0032823350694444445,
+          "j1": 0.003475652661580726,
+          "measured": 0.05889636129348674,
+          "residual": 8.465450562766819e-16,
+          "terms": {
+            "arm": -0.04706695991851493,
+            "body": -9.358832520656792e-05,
+            "face": 0.2612885146632474,
+            "mass": -0.15523160512603998
+          }
+        },
+        "closing": 5.3498506550054345e-05,
+        "closing_ratio": 0.6965721281173278,
+        "complete": true,
+        "contacts": 0,
+        "core": {
+          "angular_ratio": 1.2534753522016817,
+          "inward": 0.007019089547324343,
+          "magnetic_ratio": 1.325669500277667,
+          "mass_ratio": 1.1837564071619895,
+          "outward": 6.757080073415209e-05,
+          "polar_outward": 0.0,
+          "specific_angular_ratio": 1.0588963612934865
+        },
+        "divergence": {
+          "div_cell_ls_rms": 0.00036776975308632095,
+          "div_face_limited_rms": 0.002241847944720657,
+          "div_face_mean_rms": 0.00036776975308631927
+        },
+        "factor_range": [
+          1.0140599524216407,
+          1.2516223066716683
+        ],
+        "fraction": 0.6875,
+        "impulse_distortion": 0.23090183095310643,
+        "max_opening_error": 0.0003827049688423434,
+        "max_witness_error": 4.208059681959364e-18,
+        "max_work_error": 4.553649124439119e-18,
+        "min_density": 0.8622069064593435,
+        "min_margin": 3.264634874696356e-06,
+        "min_pressure": 0.07891206105922022,
+        "opening": 4.374893301112458e-06,
+        "opening_ratio": 0.19909630769312406,
+        "peak_contrast": 2.685192569138927,
+        "ratio": 0.5121672942519461,
+        "raw_closing": 0.00011025783801354537,
+        "raw_opening": 0.00011036746146972232,
+        "raw_total": 0.00022062529948326768,
+        "seam_mass": 6.713145911583924e-05,
+        "thermal": {
+          "change": 0.012719292296661244,
+          "entropy_kick": -1.4137148140945516e-17,
+          "min_step_change": 1.3256240456449575e-05,
+          "thermal_kick": -1.2526622605204507e-18
+        },
+        "total": 5.7873399851166805e-05
+      },
+      "zero-minus": {
+        "accepted": 32,
+        "budget": {
+          "j0": -0.0032823350694444445,
+          "j1": -0.0034915445755739263,
+          "measured": 0.06373801019799341,
+          "residual": 9.298117831235686e-16,
+          "terms": {
+            "arm": -0.04719276460446382,
+            "body": -0.0001062053274388608,
+            "face": 0.2666349091202969,
+            "mass": -0.1555979289903999
+          }
+        },
+        "closing": 5.370763082044075e-05,
+        "closing_ratio": 0.6979376624000851,
+        "complete": true,
+        "contacts": 0,
+        "core": {
+          "angular_ratio": 1.2597529621476975,
+          "inward": 0.007038537232749659,
+          "magnetic_ratio": null,
+          "mass_ratio": 1.184269951877737,
+          "outward": 6.759105081797256e-05,
+          "polar_outward": 0.0,
+          "specific_angular_ratio": 1.0637380101979934
+        },
+        "divergence": {
+          "div_cell_ls_rms": 0.0,
+          "div_face_limited_rms": 0.0,
+          "div_face_mean_rms": 0.0
+        },
+        "factor_range": [
+          1.0140525497446937,
+          1.2517505874168222
+        ],
+        "fraction": 0.6875,
+        "impulse_distortion": 0.23068913808175318,
+        "max_opening_error": 0.0003827151020232554,
+        "max_witness_error": 5.875020522155827e-18,
+        "max_work_error": 5.637851296924623e-18,
+        "min_density": 0.8620552620805617,
+        "min_margin": 3.261023419801617e-06,
+        "min_pressure": 0.0789090729001715,
+        "opening": 4.374950590494741e-06,
+        "opening_ratio": 0.19909895734858982,
+        "peak_contrast": 2.6863574764174034,
+        "ratio": 0.5130957925417949,
+        "raw_closing": 0.00011025612524259266,
+        "raw_opening": 0.00011036596912465405,
+        "raw_total": 0.00022062209436724673,
+        "seam_mass": 6.456268195926287e-05,
+        "thermal": {
+          "change": 0.012469288024499203,
+          "entropy_kick": 1.536377775865138e-18,
+          "min_step_change": 1.2499614240990553e-05,
+          "thermal_kick": 2.563335524579858e-19
+        },
+        "total": 5.808258141093549e-05
+      },
+      "zero-plus": {
+        "accepted": 32,
+        "budget": {
+          "j0": 0.0032823350694444445,
+          "j1": 0.0034915445755739263,
+          "measured": 0.06373801019799341,
+          "residual": 1.0408340855860843e-15,
+          "terms": {
+            "arm": -0.04719276460446379,
+            "body": -0.00010620532743883777,
+            "face": 0.26663490912029697,
+            "mass": -0.1555979289903999
+          }
+        },
+        "closing": 5.370763082044085e-05,
+        "closing_ratio": 0.6979376624000858,
+        "complete": true,
+        "contacts": 0,
+        "core": {
+          "angular_ratio": 1.2597529621476975,
+          "inward": 0.00703853723274966,
+          "magnetic_ratio": null,
+          "mass_ratio": 1.184269951877737,
+          "outward": 6.759105081797253e-05,
+          "polar_outward": 0.0,
+          "specific_angular_ratio": 1.0637380101979934
+        },
+        "divergence": {
+          "div_cell_ls_rms": 0.0,
+          "div_face_limited_rms": 0.0,
+          "div_face_mean_rms": 0.0
+        },
+        "factor_range": [
+          1.0140525497446937,
+          1.2517505874168227
+        ],
+        "fraction": 0.6875,
+        "impulse_distortion": 0.23068913808175306,
+        "max_opening_error": 0.0003827151020232554,
+        "max_witness_error": 6.3358064454621665e-18,
+        "max_work_error": 6.288372600415926e-18,
+        "min_density": 0.8620552620805616,
+        "min_margin": 3.2610234198016135e-06,
+        "min_pressure": 0.0789090729001715,
+        "opening": 4.374950590494742e-06,
+        "opening_ratio": 0.19909895734858984,
+        "peak_contrast": 2.6863574764174034,
+        "ratio": 0.5130957925417954,
+        "raw_closing": 0.00011025612524259266,
+        "raw_opening": 0.00011036596912465405,
+        "raw_total": 0.00022062209436724673,
+        "seam_mass": 6.456268195926268e-05,
+        "thermal": {
+          "change": 0.012469288024499203,
+          "entropy_kick": 3.240463974801346e-18,
+          "min_step_change": 1.2499614240990553e-05,
+          "thermal_kick": 2.9886883391668757e-19
+        },
+        "total": 5.8082581410935595e-05
+      }
+    },
+    "0.7500": {
+      "guide-minus": {
+        "accepted": 32,
+        "budget": {
+          "j0": -0.0032823350694444445,
+          "j1": -0.003475618818231717,
+          "measured": 0.05888605053962004,
+          "residual": 7.355227538141662e-16,
+          "terms": {
+            "arm": -0.04706941102377,
+            "body": -9.069772473366826e-05,
+            "face": 0.2612749149498763,
+            "mass": -0.15522875566175187
+          }
+        },
+        "closing": 7.174742379056303e-05,
+        "closing_ratio": 0.8066749819917344,
+        "complete": true,
+        "contacts": 0,
+        "core": {
+          "angular_ratio": 1.253458918774039,
+          "inward": 0.0070189474908554355,
+          "magnetic_ratio": 1.3256942634071724,
+          "mass_ratio": 1.1837524142803304,
+          "outward": 6.757979527966982e-05,
+          "polar_outward": 0.0,
+          "specific_angular_ratio": 1.05888605053962
+        },
+        "divergence": {
+          "div_cell_ls_rms": 0.00036774069299359125,
+          "div_face_limited_rms": 0.0022407383687398467,
+          "div_face_mean_rms": 0.0003677406929935702
+        },
+        "factor_range": [
+          1.0161835260165946,
+          1.2937710323412603
+        ],
+        "fraction": 0.75,
+        "impulse_distortion": 0.231211611714097,
+        "max_opening_error": 0.0005839710493946673,
+        "max_witness_error": 4.4520051707686026e-18,
+        "max_work_error": 4.553649124439119e-18,
+        "min_density": 0.862284213069977,
+        "min_margin": 2.7419901639011373e-06,
+        "min_pressure": 0.07891115490170982,
+        "opening": 1.0452187272471352e-05,
+        "opening_ratio": 0.3077394965209349,
+        "peak_contrast": 2.685183511822662,
+        "ratio": 0.6103899812882957,
+        "raw_closing": 0.00011025775249105274,
+        "raw_opening": 0.00011036737277383233,
+        "raw_total": 0.00022062512526488506,
+        "seam_mass": 6.664572547701896e-05,
+        "thermal": {
+          "change": 0.012615400303370272,
+          "entropy_kick": -1.2716379169540629e-17,
+          "min_step_change": 1.3260776586143663e-05,
+          "thermal_kick": -1.1391625339253653e-18
+        },
+        "total": 8.219961106303438e-05
+      },
+      "guide-plus": {
+        "accepted": 32,
+        "budget": {
+          "j0": 0.0032823350694444445,
+          "j1": 0.0034756188182317196,
+          "measured": 0.058886050539620705,
+          "residual": 1.5959455978986625e-16,
+          "terms": {
+            "arm": -0.04706941102376994,
+            "body": -9.069772473366178e-05,
+            "face": 0.26127491494987637,
+            "mass": -0.1552287556617519
+          }
+        },
+        "closing": 7.174742379056325e-05,
+        "closing_ratio": 0.8066749819917356,
+        "complete": true,
+        "contacts": 0,
+        "core": {
+          "angular_ratio": 1.25345891877404,
+          "inward": 0.0070189474908554355,
+          "magnetic_ratio": 1.3256942634071724,
+          "mass_ratio": 1.1837524142803304,
+          "outward": 6.757979527966982e-05,
+          "polar_outward": 0.0,
+          "specific_angular_ratio": 1.0588860505396207
+        },
+        "divergence": {
+          "div_cell_ls_rms": 0.00036774069299359114,
+          "div_face_limited_rms": 0.002240738368739854,
+          "div_face_mean_rms": 0.0003677406929935833
+        },
+        "factor_range": [
+          1.016183526016595,
+          1.2937710323412608
+        ],
+        "fraction": 0.75,
+        "impulse_distortion": 0.23121161171409685,
+        "max_opening_error": 0.0005839710493946675,
+        "max_witness_error": 3.899739689158799e-18,
+        "max_work_error": 3.686287386450715e-18,
+        "min_density": 0.8622842130699769,
+        "min_margin": 2.741990163901124e-06,
+        "min_pressure": 0.07891115490170987,
+        "opening": 1.0452187272471354e-05,
+        "opening_ratio": 0.30773949652093496,
+        "peak_contrast": 2.685183511822662,
+        "ratio": 0.6103899812882965,
+        "raw_closing": 0.00011025775249105274,
+        "raw_opening": 0.00011036737277383233,
+        "raw_total": 0.00022062512526488506,
+        "seam_mass": 6.664572547701944e-05,
+        "thermal": {
+          "change": 0.012615400303370272,
+          "entropy_kick": -2.192694547780494e-17,
+          "min_step_change": 1.3260776586143663e-05,
+          "thermal_kick": -1.9998307263969897e-18
+        },
+        "total": 8.21996110630346e-05
+      },
+      "zero-minus": {
+        "accepted": 32,
+        "budget": {
+          "j0": -0.0032823350694444445,
+          "j1": -0.0034915129113632782,
+          "measured": 0.0637283633429413,
+          "residual": 7.771561172376096e-16,
+          "terms": {
+            "arm": -0.047195377066313514,
+            "body": -0.00010325338162865052,
+            "face": 0.26662276935974366,
+            "mass": -0.15559577556886098
+          }
+        },
+        "closing": 7.199701676352137e-05,
+        "closing_ratio": 0.808083182399175,
+        "complete": true,
+        "contacts": 0,
+        "core": {
+          "angular_ratio": 1.2597383250416068,
+          "inward": 0.007038430667233671,
+          "magnetic_ratio": null,
+          "mass_ratio": 1.184266931721809,
+          "outward": 6.759873802852901e-05,
+          "polar_outward": 0.0,
+          "specific_angular_ratio": 1.0637283633429413
+        },
+        "divergence": {
+          "div_cell_ls_rms": 0.0,
+          "div_face_limited_rms": 0.0,
+          "div_face_mean_rms": 0.0
+        },
+        "factor_range": [
+          1.0161669503420576,
+          1.2939320110211772
+        ],
+        "fraction": 0.75,
+        "impulse_distortion": 0.23099218252330506,
+        "max_opening_error": 0.0005839769607911334,
+        "max_witness_error": 3.1001405869507392e-18,
+        "max_work_error": 2.8189256484623115e-18,
+        "min_density": 0.8621330662865697,
+        "min_margin": 2.7381546968870886e-06,
+        "min_pressure": 0.07890858500040894,
+        "opening": 1.0452239232400185e-05,
+        "opening_ratio": 0.3077423501638155,
+        "peak_contrast": 2.686350625598936,
+        "ratio": 0.6113206304057214,
+        "raw_closing": 0.00011025603353931893,
+        "raw_opening": 0.00011036587459554816,
+        "raw_total": 0.00022062190813486708,
+        "seam_mass": 6.408603677412545e-05,
+        "thermal": {
+          "change": 0.012367109784390706,
+          "entropy_kick": 1.0136134375709189e-17,
+          "min_step_change": 1.2503747097714069e-05,
+          "thermal_kick": 7.872459869401926e-19
+        },
+        "total": 8.244925599592155e-05
+      },
+      "zero-plus": {
+        "accepted": 32,
+        "budget": {
+          "j0": 0.0032823350694444445,
+          "j1": 0.0034915129113632782,
+          "measured": 0.0637283633429413,
+          "residual": 7.077671781985373e-16,
+          "terms": {
+            "arm": -0.047195377066313465,
+            "body": -0.00010325338162863253,
+            "face": 0.26662276935974366,
+            "mass": -0.15559577556886098
+          }
+        },
+        "closing": 7.19970167635215e-05,
+        "closing_ratio": 0.8080831823991758,
+        "complete": true,
+        "contacts": 0,
+        "core": {
+          "angular_ratio": 1.2597383250416068,
+          "inward": 0.00703843066723367,
+          "magnetic_ratio": null,
+          "mass_ratio": 1.184266931721809,
+          "outward": 6.759873802852901e-05,
+          "polar_outward": 0.0,
+          "specific_angular_ratio": 1.0637283633429413
+        },
+        "divergence": {
+          "div_cell_ls_rms": 0.0,
+          "div_face_limited_rms": 0.0,
+          "div_face_mean_rms": 0.0
+        },
+        "factor_range": [
+          1.0161669503420576,
+          1.2939320110211785
+        ],
+        "fraction": 0.75,
+        "impulse_distortion": 0.23099218252330497,
+        "max_opening_error": 0.0005839769607911339,
+        "max_witness_error": 3.3034284942917713e-18,
+        "max_work_error": 3.2526065174565133e-18,
+        "min_density": 0.8621330662865697,
+        "min_margin": 2.738154696887085e-06,
+        "min_pressure": 0.07890858500040894,
+        "opening": 1.0452239232400185e-05,
+        "opening_ratio": 0.3077423501638155,
+        "peak_contrast": 2.686350625598936,
+        "ratio": 0.6113206304057218,
+        "raw_closing": 0.00011025603353931893,
+        "raw_opening": 0.00011036587459554816,
+        "raw_total": 0.00022062190813486708,
+        "seam_mass": 6.408603677412594e-05,
+        "thermal": {
+          "change": 0.012367109784390706,
+          "entropy_kick": 8.69761685916985e-18,
+          "min_step_change": 1.2503747097714069e-05,
+          "thermal_kick": 7.147022472192921e-19
+        },
+        "total": 8.244925599592168e-05
+      }
+    }
+  }
+}

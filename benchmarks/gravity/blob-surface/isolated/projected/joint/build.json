@@ -1,0 +1,101 @@
+{
+  "commands": [
+    {
+      "argv": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "log": "build-0.log",
+      "seconds": 2.9078897590079578,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": 0
+    },
+    {
+      "argv": [
+        "cargo",
+        "clippy",
+        "--locked",
+        "--offline",
+        "--all-targets",
+        "--all-features"
+      ],
+      "log": "build-1.log",
+      "seconds": 44.56908043099975,
+      "sha256": "5b1bcb864676532c39cd8bb41461071800897111edec746858a951081c4053b8",
+      "status": 0
+    },
+    {
+      "argv": [
+        "cargo",
+        "build",
+        "--locked",
+        "--offline",
+        "--release",
+        "-p",
+        "cosmology",
+        "--example",
+        "gas-blob"
+      ],
+      "log": "build-2.log",
+      "seconds": 251.05738713000028,
+      "sha256": "b7b29c0e0ab1839d0c29a0b04b9a2cb33637839b5fafeb7c524e8d29b0080f64",
+      "status": 0
+    },
+    {
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--release",
+        "-p",
+        "cosmology",
+        "--example",
+        "gas-blob",
+        "--no-run",
+        "--message-format=json"
+      ],
+      "log": "build-3.log",
+      "seconds": 51.61811619000218,
+      "sha256": "fdb2363f840cd8e260f505d26478d153ccacc81dc187c67db2a327e6d349822c",
+      "status": 0
+    }
+  ],
+  "cpu.max": "max 100000",
+  "input_sha256": "44cd2008f23be6f690768208271829722bc61fb6013dc92c882cebd813f3e243",
+  "jobs": 4,
+  "memory.max": "17179869184",
+  "nproc": 16,
+  "platform": "Linux-5.14.0-741.33.1.el9_9.x86_64-x86_64-with-glibc2.35",
+  "registry_archives": 85,
+  "revision": "a4e353b1080e93a8e654f400f0004aa543da8a09",
+  "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)\nbinary: rustc\ncommit-hash: 4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25\ncommit-date: 2026-12-22\nhost: x86_64-unknown-linux-gnu\nrelease: 1.101.0\nLLVM version: 23.1.8\n",
+  "solver_sha256": "0894fae629df6ee3aa08f977c2b4c28042f270f1398ef76c61ce7b76dd8b238a",
+  "status": "finished",
+  "tester_sha256": "8cbab96b12d6b0aff5aeb02de18bf8902668d509410869ecd2b99971f16382a0",
+  "toolchain": {
+    "cargo": {
+      "sha256": "3e345d27736d3fd84da125f6d9023c493bceaa3a8a6d5007cb3988a28fbca20e",
+      "url": "https://static.rust-lang.org/dist/2026-12-24/cargo-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+    },
+    "clippy-preview": {
+      "sha256": "f5c4516c2e69d95a10ee2103d723470654b9b8ab17c499827736df52299ea40f",
+      "url": "https://static.rust-lang.org/dist/2026-12-24/clippy-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+    },
+    "rust-std": {
+      "sha256": "6114df92459b012144a6cdefd7779549344a115cb145d55541a51cba7719b3b4",
+      "url": "https://static.rust-lang.org/dist/2026-12-24/rust-std-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+    },
+    "rustc": {
+      "sha256": "e4b015cbd2cc8abd44ab79e97f813e9f6053069ef1cb3093829d2f25e1a6baed",
+      "url": "https://static.rust-lang.org/dist/2026-12-24/rustc-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+    },
+    "rustfmt-preview": {
+      "sha256": "e7e9e6336f64abfb6931ebf86fe53f0f5a335d9f839b7e0f8e0a50ad2ea98e05",
+      "url": "https://static.rust-lang.org/dist/2026-12-24/rustfmt-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+    }
+  }
+}

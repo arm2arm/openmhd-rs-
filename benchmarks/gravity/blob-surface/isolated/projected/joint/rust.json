@@ -1,0 +1,1090 @@
+{
+  "source": "a4e353b1080e93a8e654f400f0004aa543da8a09",
+  "controls": [
+    {
+      "name": "om26-jnta4e353b-r00.1",
+      "args": [
+        "./solver",
+        "--exact",
+        "tests::spin_grid_preserves_legacy_and_fixed_endpoint",
+        "--include-ignored"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "8cbab96b12d6b0aff5aeb02de18bf8902668d509410869ecd2b99971f16382a0"
+      },
+      "command_sha256": "b8a498a77f773d86554dbfee7f2e3194358e956cb501faeb323a11edc73f70d2",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "a5178f5b48d0e556b926b869a0396efde815273efccebd02c911af7bd4039264",
+      "start": "Thu Dec 31 05:00:21 PM UTC 2026",
+      "end": "Thu Dec 31 05:00:21 PM UTC 2026",
+      "resources": [
+        "x86_64",
+        "16",
+        "max 100000",
+        "2147483648"
+      ],
+      "receipt": "Thu Dec 31 05:00:21 PM UTC 2026\nx86_64\n16\nmax 100000\n2147483648\n8cbab96b12d6b0aff5aeb02de18bf8902668d509410869ecd2b99971f16382a0  solver\nThu Dec 31 05:00:21 PM UTC 2026\nstatus 0\na5178f5b48d0e556b926b869a0396efde815273efccebd02c911af7bd4039264  progress\n",
+      "return_code": 0,
+      "timeout_seconds": 240,
+      "source": "a4e353b1080e93a8e654f400f0004aa543da8a09",
+      "progress": "\nrunning 1 test\ntest tests::spin_grid_preserves_legacy_and_fixed_endpoint ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 34 filtered out; finished in 0.00s\n\n"
+    },
+    {
+      "name": "om26-jnta4e353b-r01.1",
+      "args": [
+        "./solver",
+        "--exact",
+        "tests::spin_grid_rejects_invalid_requests",
+        "--include-ignored"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "8cbab96b12d6b0aff5aeb02de18bf8902668d509410869ecd2b99971f16382a0"
+      },
+      "command_sha256": "4df2f9fb92c9a0375219781ed2695513d315ab71effa03f50769bee3ef965eb6",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "228e94bc355b23eaf9888c73440c4910593539a8201406e96175a66b472519ec",
+      "start": "Thu Dec 31 05:02:01 PM UTC 2026",
+      "end": "Thu Dec 31 05:02:02 PM UTC 2026",
+      "resources": [
+        "x86_64",
+        "16",
+        "max 100000",
+        "2147483648"
+      ],
+      "receipt": "Thu Dec 31 05:02:01 PM UTC 2026\nx86_64\n16\nmax 100000\n2147483648\n8cbab96b12d6b0aff5aeb02de18bf8902668d509410869ecd2b99971f16382a0  solver\nThu Dec 31 05:02:02 PM UTC 2026\nstatus 0\n228e94bc355b23eaf9888c73440c4910593539a8201406e96175a66b472519ec  progress\n",
+      "return_code": 0,
+      "timeout_seconds": 240,
+      "source": "a4e353b1080e93a8e654f400f0004aa543da8a09",
+      "progress": "\nrunning 1 test\ntest tests::spin_grid_rejects_invalid_requests ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 34 filtered out; finished in 0.00s\n\n"
+    },
+    {
+      "name": "om26-jnta4e353b-r02.1",
+      "args": [
+        "./solver",
+        "--exact",
+        "tests::spin_zero_restricts_grid_and_clock",
+        "--include-ignored"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "8cbab96b12d6b0aff5aeb02de18bf8902668d509410869ecd2b99971f16382a0"
+      },
+      "command_sha256": "742747be8bffe543557ec2ccace19eeadd4915d01f5ce049fa521f40c9810e38",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "63d9b35aed55e828b4fbb411beced6a343ab3694c54c70c239802a9e6388f969",
+      "start": "Thu Dec 31 04:59:46 PM UTC 2026",
+      "end": "Thu Dec 31 04:59:46 PM UTC 2026",
+      "resources": [
+        "x86_64",
+        "16",
+        "max 100000",
+        "2147483648"
+      ],
+      "receipt": "Thu Dec 31 04:59:46 PM UTC 2026\nx86_64\n16\nmax 100000\n2147483648\n8cbab96b12d6b0aff5aeb02de18bf8902668d509410869ecd2b99971f16382a0  solver\nThu Dec 31 04:59:46 PM UTC 2026\nstatus 0\n63d9b35aed55e828b4fbb411beced6a343ab3694c54c70c239802a9e6388f969  progress\n",
+      "return_code": 0,
+      "timeout_seconds": 240,
+      "source": "a4e353b1080e93a8e654f400f0004aa543da8a09",
+      "progress": "\nrunning 1 test\ntest tests::spin_zero_restricts_grid_and_clock ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 34 filtered out; finished in 0.00s\n\n"
+    },
+    {
+      "name": "om26-jnta4e353b-r03.1",
+      "args": [
+        "./solver",
+        "--exact",
+        "tests::spin_zero_matches_rotating_material",
+        "--include-ignored"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "8cbab96b12d6b0aff5aeb02de18bf8902668d509410869ecd2b99971f16382a0"
+      },
+      "command_sha256": "2fa6d2364fe8932a8d1c671b832557379f4ae1e7691359ffc60b255133308d8a",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "a6a2851e9a059b38d9bc421844cfe35d06a896951c73008b770b597b18487b69",
+      "start": "Thu Dec 31 05:00:44 PM UTC 2026",
+      "end": "Thu Dec 31 05:00:44 PM UTC 2026",
+      "resources": [
+        "x86_64",
+        "16",
+        "max 100000",
+        "2147483648"
+      ],
+      "receipt": "Thu Dec 31 05:00:44 PM UTC 2026\nx86_64\n16\nmax 100000\n2147483648\n8cbab96b12d6b0aff5aeb02de18bf8902668d509410869ecd2b99971f16382a0  solver\nThu Dec 31 05:00:44 PM UTC 2026\nstatus 0\na6a2851e9a059b38d9bc421844cfe35d06a896951c73008b770b597b18487b69  progress\n",
+      "return_code": 0,
+      "timeout_seconds": 240,
+      "source": "a4e353b1080e93a8e654f400f0004aa543da8a09",
+      "progress": "\nrunning 1 test\ntest tests::spin_zero_matches_rotating_material ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 34 filtered out; finished in 0.17s\n\n"
+    },
+    {
+      "name": "om26-jnta4e353b-r04.1",
+      "args": [
+        "./solver",
+        "--exact",
+        "tests::spin_pair_preserves_blob_density_pressure_and_guide",
+        "--include-ignored"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "8cbab96b12d6b0aff5aeb02de18bf8902668d509410869ecd2b99971f16382a0"
+      },
+      "command_sha256": "0e04c4e1eb6323b92e6f3390c2a3f7cda453c9b33ceb5092707f0b4676d8ed02",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "f930c0799e129e16d43d02589cc1f49e702159d7ec09e1548e710fabfec6b751",
+      "start": "Thu Dec 31 05:02:04 PM UTC 2026",
+      "end": "Thu Dec 31 05:02:04 PM UTC 2026",
+      "resources": [
+        "x86_64",
+        "16",
+        "max 100000",
+        "2147483648"
+      ],
+      "receipt": "Thu Dec 31 05:02:04 PM UTC 2026\nx86_64\n16\nmax 100000\n2147483648\n8cbab96b12d6b0aff5aeb02de18bf8902668d509410869ecd2b99971f16382a0  solver\nThu Dec 31 05:02:04 PM UTC 2026\nstatus 0\nf930c0799e129e16d43d02589cc1f49e702159d7ec09e1548e710fabfec6b751  progress\n",
+      "return_code": 0,
+      "timeout_seconds": 240,
+      "source": "a4e353b1080e93a8e654f400f0004aa543da8a09",
+      "progress": "\nrunning 1 test\ntest tests::spin_pair_preserves_blob_density_pressure_and_guide ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 34 filtered out; finished in 0.12s\n\n"
+    },
+    {
+      "name": "om26-jnta4e353b-r05.1",
+      "args": [
+        "./solver",
+        "--exact",
+        "tests::spin_pair_reverses_angular_momentum_without_bulk_motion",
+        "--include-ignored"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "8cbab96b12d6b0aff5aeb02de18bf8902668d509410869ecd2b99971f16382a0"
+      },
+      "command_sha256": "41381a9b0b6091bacbebc6def13d754771d99d1482e0ad0a0ab33e4da1f93a59",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "812a3bc99f133d3e9c71d90b4c60c3357d4da788a017ad35fce22b3815a3e376",
+      "start": "Thu Dec 31 05:02:08 PM UTC 2026",
+      "end": "Thu Dec 31 05:02:08 PM UTC 2026",
+      "resources": [
+        "x86_64",
+        "16",
+        "max 100000",
+        "2147483648"
+      ],
+      "receipt": "Thu Dec 31 05:02:08 PM UTC 2026\nx86_64\n16\nmax 100000\n2147483648\n8cbab96b12d6b0aff5aeb02de18bf8902668d509410869ecd2b99971f16382a0  solver\nThu Dec 31 05:02:08 PM UTC 2026\nstatus 0\n812a3bc99f133d3e9c71d90b4c60c3357d4da788a017ad35fce22b3815a3e376  progress\n",
+      "return_code": 0,
+      "timeout_seconds": 240,
+      "source": "a4e353b1080e93a8e654f400f0004aa543da8a09",
+      "progress": "\nrunning 1 test\ntest tests::spin_pair_reverses_angular_momentum_without_bulk_motion ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 34 filtered out; finished in 0.12s\n\n"
+    },
+    {
+      "name": "om26-jnta4e353b-r06.1",
+      "args": [
+        "./solver",
+        "--exact",
+        "tests::initial_frame_records_every_cell_and_its_density",
+        "--include-ignored"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "8cbab96b12d6b0aff5aeb02de18bf8902668d509410869ecd2b99971f16382a0"
+      },
+      "command_sha256": "b0703821c77f715a347a15713c8e360fa4f546a4d43178f78d09b660f4284425",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "5247aa3111ce5f059421e34d015b83518d3d6a6ac1ea6c27f2ef2f0edaed8a79",
+      "start": "Thu Dec 31 05:01:51 PM UTC 2026",
+      "end": "Thu Dec 31 05:01:51 PM UTC 2026",
+      "resources": [
+        "x86_64",
+        "16",
+        "max 100000",
+        "2147483648"
+      ],
+      "receipt": "Thu Dec 31 05:01:51 PM UTC 2026\nx86_64\n16\nmax 100000\n2147483648\n8cbab96b12d6b0aff5aeb02de18bf8902668d509410869ecd2b99971f16382a0  solver\nThu Dec 31 05:01:51 PM UTC 2026\nstatus 0\n5247aa3111ce5f059421e34d015b83518d3d6a6ac1ea6c27f2ef2f0edaed8a79  progress\n",
+      "return_code": 0,
+      "timeout_seconds": 240,
+      "source": "a4e353b1080e93a8e654f400f0004aa543da8a09",
+      "progress": "\nrunning 1 test\ntest tests::initial_frame_records_every_cell_and_its_density ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 34 filtered out; finished in 0.05s\n\n"
+    },
+    {
+      "name": "om26-jnta4e353b-r07.1",
+      "args": [
+        "./solver",
+        "--exact",
+        "tests::gas_kick_is_atomic_and_preserves_thermal_state",
+        "--include-ignored"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "8cbab96b12d6b0aff5aeb02de18bf8902668d509410869ecd2b99971f16382a0"
+      },
+      "command_sha256": "ffae98b256abf6a4231c14b0a7b3711412f94ace666166906e3c80631ed0ac78",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "018f0ba12a36fe782183ebf407364e82b16252ff888d8422981bcbc571b681f8",
+      "start": "Thu Dec 31 05:04:19 PM UTC 2026",
+      "end": "Thu Dec 31 05:04:20 PM UTC 2026",
+      "resources": [
+        "x86_64",
+        "16",
+        "max 100000",
+        "2147483648"
+      ],
+      "receipt": "Thu Dec 31 05:04:19 PM UTC 2026\nx86_64\n16\nmax 100000\n2147483648\n8cbab96b12d6b0aff5aeb02de18bf8902668d509410869ecd2b99971f16382a0  solver\nThu Dec 31 05:04:20 PM UTC 2026\nstatus 0\n018f0ba12a36fe782183ebf407364e82b16252ff888d8422981bcbc571b681f8  progress\n",
+      "return_code": 0,
+      "timeout_seconds": 240,
+      "source": "a4e353b1080e93a8e654f400f0004aa543da8a09",
+      "progress": "\nrunning 1 test\ntest tests::gas_kick_is_atomic_and_preserves_thermal_state ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 34 filtered out; finished in 0.06s\n\n"
+    },
+    {
+      "name": "om26-jnta4e353b-r08.1",
+      "args": [
+        "./solver",
+        "--exact",
+        "tests::fixed_mhd_impulse_preserves_field_pressure_and_restart",
+        "--include-ignored"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "8cbab96b12d6b0aff5aeb02de18bf8902668d509410869ecd2b99971f16382a0"
+      },
+      "command_sha256": "b6d0902cb263b4e76bd5b77b8e4e8533711529c99f84e9e6f471a5247ff57839",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "477512f12448f53e572a9fe4a53d9179aa58cbe874be39c688604cb8860f09b5",
+      "start": "Thu Dec 31 05:02:52 PM UTC 2026",
+      "end": "Thu Dec 31 05:02:52 PM UTC 2026",
+      "resources": [
+        "x86_64",
+        "16",
+        "max 100000",
+        "2147483648"
+      ],
+      "receipt": "Thu Dec 31 05:02:52 PM UTC 2026\nx86_64\n16\nmax 100000\n2147483648\n8cbab96b12d6b0aff5aeb02de18bf8902668d509410869ecd2b99971f16382a0  solver\nThu Dec 31 05:02:52 PM UTC 2026\nstatus 0\n477512f12448f53e572a9fe4a53d9179aa58cbe874be39c688604cb8860f09b5  progress\n",
+      "return_code": 0,
+      "timeout_seconds": 240,
+      "source": "a4e353b1080e93a8e654f400f0004aa543da8a09",
+      "progress": "\nrunning 1 test\ntest tests::fixed_mhd_impulse_preserves_field_pressure_and_restart ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 34 filtered out; finished in 0.26s\n\n"
+    },
+    {
+      "name": "om26-jnta4e353b-r09.1",
+      "args": [
+        "./solver",
+        "--exact",
+        "isolated::joint::tests::joint_fraction_is_bounded",
+        "--include-ignored"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "8cbab96b12d6b0aff5aeb02de18bf8902668d509410869ecd2b99971f16382a0"
+      },
+      "command_sha256": "e0dcb340ae2e0f174649609df9d4b98eb9732ed79527aca739f1957e9ef23629",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "144c7ec7e5630825324c1b93464f0072ed95a0715d9495bf1ed9bf4c8fb45418",
+      "start": "Thu Dec 31 05:03:20 PM UTC 2026",
+      "end": "Thu Dec 31 05:03:20 PM UTC 2026",
+      "resources": [
+        "x86_64",
+        "16",
+        "max 100000",
+        "2147483648"
+      ],
+      "receipt": "Thu Dec 31 05:03:20 PM UTC 2026\nx86_64\n16\nmax 100000\n2147483648\n8cbab96b12d6b0aff5aeb02de18bf8902668d509410869ecd2b99971f16382a0  solver\nThu Dec 31 05:03:20 PM UTC 2026\nstatus 0\n144c7ec7e5630825324c1b93464f0072ed95a0715d9495bf1ed9bf4c8fb45418  progress\n",
+      "return_code": 0,
+      "timeout_seconds": 240,
+      "source": "a4e353b1080e93a8e654f400f0004aa543da8a09",
+      "progress": "\nrunning 1 test\ntest isolated::joint::tests::joint_fraction_is_bounded ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 34 filtered out; finished in 0.00s\n\n"
+    },
+    {
+      "name": "om26-jnta4e353b-r10.1",
+      "args": [
+        "./solver",
+        "--exact",
+        "isolated::joint::tests::joint_step_balances_work_and_entropy",
+        "--include-ignored"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "8cbab96b12d6b0aff5aeb02de18bf8902668d509410869ecd2b99971f16382a0"
+      },
+      "command_sha256": "e969768484854ecd12edf76ed9d126bed0cea06f03c578dd3004c9f9d84772cd",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "8b5367a6507a75f2146aa9f348e5a300ad3d0671a66b2a040f56d251ecb74514",
+      "start": "Thu Dec 31 05:02:58 PM UTC 2026",
+      "end": "Thu Dec 31 05:02:59 PM UTC 2026",
+      "resources": [
+        "x86_64",
+        "16",
+        "max 100000",
+        "2147483648"
+      ],
+      "receipt": "Thu Dec 31 05:02:58 PM UTC 2026\nx86_64\n16\nmax 100000\n2147483648\n8cbab96b12d6b0aff5aeb02de18bf8902668d509410869ecd2b99971f16382a0  solver\nThu Dec 31 05:02:59 PM UTC 2026\nstatus 0\n8b5367a6507a75f2146aa9f348e5a300ad3d0671a66b2a040f56d251ecb74514  progress\n",
+      "return_code": 0,
+      "timeout_seconds": 240,
+      "source": "a4e353b1080e93a8e654f400f0004aa543da8a09",
+      "progress": "\nrunning 1 test\ntest isolated::joint::tests::joint_step_balances_work_and_entropy ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 34 filtered out; finished in 0.06s\n\n"
+    },
+    {
+      "name": "om26-jnta4e353b-r11.1",
+      "args": [
+        "./solver",
+        "--exact",
+        "isolated::live::tests::exact_saving",
+        "--include-ignored"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "8cbab96b12d6b0aff5aeb02de18bf8902668d509410869ecd2b99971f16382a0"
+      },
+      "command_sha256": "41216b24005a5597a607a215d469f3725d219a9caf0a8200269e0cbe8b8d6389",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "0977bb4e965ec3680aafb44972f705511a58e045267a5840ab34d94012b520a2",
+      "start": "Thu Dec 31 05:03:18 PM UTC 2026",
+      "end": "Thu Dec 31 05:03:18 PM UTC 2026",
+      "resources": [
+        "x86_64",
+        "16",
+        "max 100000",
+        "2147483648"
+      ],
+      "receipt": "Thu Dec 31 05:03:18 PM UTC 2026\nx86_64\n16\nmax 100000\n2147483648\n8cbab96b12d6b0aff5aeb02de18bf8902668d509410869ecd2b99971f16382a0  solver\nThu Dec 31 05:03:18 PM UTC 2026\nstatus 0\n0977bb4e965ec3680aafb44972f705511a58e045267a5840ab34d94012b520a2  progress\n",
+      "return_code": 0,
+      "timeout_seconds": 240,
+      "source": "a4e353b1080e93a8e654f400f0004aa543da8a09",
+      "progress": "\nrunning 1 test\ntest isolated::live::tests::exact_saving ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 34 filtered out; finished in 0.00s\n\n"
+    },
+    {
+      "name": "om26-jnta4e353b-r12.1",
+      "args": [
+        "./solver",
+        "--exact",
+        "isolated::live::tests::rejects_missing_margin",
+        "--include-ignored"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "8cbab96b12d6b0aff5aeb02de18bf8902668d509410869ecd2b99971f16382a0"
+      },
+      "command_sha256": "1945cf978c01ca198e3cda25261dba9d068db3b1397ee7b8ec130b3eb55e4819",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "8cbe3c948b5fc53160ac200d7f5f8a9278feb5ef25af4c3a2492f91feebe5bcb",
+      "start": "Thu Dec 31 05:04:24 PM UTC 2026",
+      "end": "Thu Dec 31 05:04:24 PM UTC 2026",
+      "resources": [
+        "x86_64",
+        "16",
+        "max 100000",
+        "2147483648"
+      ],
+      "receipt": "Thu Dec 31 05:04:24 PM UTC 2026\nx86_64\n16\nmax 100000\n2147483648\n8cbab96b12d6b0aff5aeb02de18bf8902668d509410869ecd2b99971f16382a0  solver\nThu Dec 31 05:04:24 PM UTC 2026\nstatus 0\n8cbe3c948b5fc53160ac200d7f5f8a9278feb5ef25af4c3a2492f91feebe5bcb  progress\n",
+      "return_code": 0,
+      "timeout_seconds": 240,
+      "source": "a4e353b1080e93a8e654f400f0004aa543da8a09",
+      "progress": "\nrunning 1 test\ntest isolated::live::tests::rejects_missing_margin ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 34 filtered out; finished in 0.00s\n\n"
+    },
+    {
+      "name": "om26-jnta4e353b-r13.1",
+      "args": [
+        "./solver",
+        "--exact",
+        "isolated::live::tests::guard_rejects_bad_energy_and_entropy",
+        "--include-ignored"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "8cbab96b12d6b0aff5aeb02de18bf8902668d509410869ecd2b99971f16382a0"
+      },
+      "command_sha256": "1b73cdfdb6e2ccd30771765d7623977d8c0dc78144fe4bfe54e1467e658b8a3d",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "80e72658a509c8cb3e61541ec87c849fda0c6ecf75194e3da91eb2b9bb519aa1",
+      "start": "Thu Dec 31 05:04:17 PM UTC 2026",
+      "end": "Thu Dec 31 05:04:18 PM UTC 2026",
+      "resources": [
+        "x86_64",
+        "16",
+        "max 100000",
+        "2147483648"
+      ],
+      "receipt": "Thu Dec 31 05:04:17 PM UTC 2026\nx86_64\n16\nmax 100000\n2147483648\n8cbab96b12d6b0aff5aeb02de18bf8902668d509410869ecd2b99971f16382a0  solver\nThu Dec 31 05:04:18 PM UTC 2026\nstatus 0\n80e72658a509c8cb3e61541ec87c849fda0c6ecf75194e3da91eb2b9bb519aa1  progress\n",
+      "return_code": 0,
+      "timeout_seconds": 240,
+      "source": "a4e353b1080e93a8e654f400f0004aa543da8a09",
+      "progress": "\nrunning 1 test\ntest isolated::live::tests::guard_rejects_bad_energy_and_entropy ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 34 filtered out; finished in 0.06s\n\n"
+    },
+    {
+      "name": "om26-jnta4e353b-r14.1",
+      "args": [
+        "./solver",
+        "--exact",
+        "isolated::opening::tests::reciprocal_opening",
+        "--include-ignored"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "8cbab96b12d6b0aff5aeb02de18bf8902668d509410869ecd2b99971f16382a0"
+      },
+      "command_sha256": "f375f549da16352ef7056bd9e32b8475123f140379a5ef34d8b84384fa231373",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "ae70daf3498a6dfd20416a47a75b1f818be9bc845682a571ba338aa53e3043e1",
+      "start": "Thu Dec 31 05:06:54 PM UTC 2026",
+      "end": "Thu Dec 31 05:06:54 PM UTC 2026",
+      "resources": [
+        "x86_64",
+        "16",
+        "max 100000",
+        "2147483648"
+      ],
+      "receipt": "Thu Dec 31 05:06:54 PM UTC 2026\nx86_64\n16\nmax 100000\n2147483648\n8cbab96b12d6b0aff5aeb02de18bf8902668d509410869ecd2b99971f16382a0  solver\nThu Dec 31 05:06:54 PM UTC 2026\nstatus 0\nae70daf3498a6dfd20416a47a75b1f818be9bc845682a571ba338aa53e3043e1  progress\n",
+      "return_code": 0,
+      "timeout_seconds": 240,
+      "source": "a4e353b1080e93a8e654f400f0004aa543da8a09",
+      "progress": "\nrunning 1 test\ntest isolated::opening::tests::reciprocal_opening ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 34 filtered out; finished in 0.00s\n\n"
+    },
+    {
+      "name": "om26-jnta4e353b-r15.1",
+      "args": [
+        "./solver",
+        "--exact",
+        "isolated::opening::tests::signed_transport",
+        "--include-ignored"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "8cbab96b12d6b0aff5aeb02de18bf8902668d509410869ecd2b99971f16382a0"
+      },
+      "command_sha256": "aaba4ba3aeb334b9f44dec93542f5e76c775abfdb7dc17ff5f75470fa46f114c",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "b5f284d9f34861df2bc4d1b56ea9e146ce5526acf8ba1b5beb863cd842c62a66",
+      "start": "Thu Dec 31 05:04:21 PM UTC 2026",
+      "end": "Thu Dec 31 05:04:22 PM UTC 2026",
+      "resources": [
+        "x86_64",
+        "16",
+        "max 100000",
+        "2147483648"
+      ],
+      "receipt": "Thu Dec 31 05:04:21 PM UTC 2026\nx86_64\n16\nmax 100000\n2147483648\n8cbab96b12d6b0aff5aeb02de18bf8902668d509410869ecd2b99971f16382a0  solver\nThu Dec 31 05:04:22 PM UTC 2026\nstatus 0\nb5f284d9f34861df2bc4d1b56ea9e146ce5526acf8ba1b5beb863cd842c62a66  progress\n",
+      "return_code": 0,
+      "timeout_seconds": 240,
+      "source": "a4e353b1080e93a8e654f400f0004aa543da8a09",
+      "progress": "\nrunning 1 test\ntest isolated::opening::tests::signed_transport ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 34 filtered out; finished in 0.00s\n\n"
+    },
+    {
+      "name": "om26-jnta4e353b-r16.1",
+      "args": [
+        "./solver",
+        "--exact",
+        "isolated::projected::tests::projected_root_keeps_small_work_and_identity",
+        "--include-ignored"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "8cbab96b12d6b0aff5aeb02de18bf8902668d509410869ecd2b99971f16382a0"
+      },
+      "command_sha256": "9c2dd3e96c322bfb725940d62e433285ff3b388dc083f61eb93f6cb48731a1f8",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "19da0caeae0c58e264747bdedfbb9a3a5458b93ec710d09d35273443ba836416",
+      "start": "Thu Dec 31 05:06:05 PM UTC 2026",
+      "end": "Thu Dec 31 05:06:05 PM UTC 2026",
+      "resources": [
+        "x86_64",
+        "16",
+        "max 100000",
+        "2147483648"
+      ],
+      "receipt": "Thu Dec 31 05:06:05 PM UTC 2026\nx86_64\n16\nmax 100000\n2147483648\n8cbab96b12d6b0aff5aeb02de18bf8902668d509410869ecd2b99971f16382a0  solver\nThu Dec 31 05:06:05 PM UTC 2026\nstatus 0\n19da0caeae0c58e264747bdedfbb9a3a5458b93ec710d09d35273443ba836416  progress\n",
+      "return_code": 0,
+      "timeout_seconds": 240,
+      "source": "a4e353b1080e93a8e654f400f0004aa543da8a09",
+      "progress": "\nrunning 1 test\ntest isolated::projected::tests::projected_root_keeps_small_work_and_identity ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 34 filtered out; finished in 0.00s\n\n"
+    },
+    {
+      "name": "om26-jnta4e353b-r17.1",
+      "args": [
+        "./solver",
+        "--exact",
+        "isolated::projected::tests::projected_root_rejects_unsupported_work",
+        "--include-ignored"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "8cbab96b12d6b0aff5aeb02de18bf8902668d509410869ecd2b99971f16382a0"
+      },
+      "command_sha256": "e910b95926c7c8530e3e2109c3b9b1024f6e26423caaafd6cfb3641d03504677",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "476cf1453b5270ac63f1803358f1ba59a9b59fff3ca0fed5a4f140d725ad4892",
+      "start": "Thu Dec 31 05:07:15 PM UTC 2026",
+      "end": "Thu Dec 31 05:07:15 PM UTC 2026",
+      "resources": [
+        "x86_64",
+        "16",
+        "max 100000",
+        "2147483648"
+      ],
+      "receipt": "Thu Dec 31 05:07:15 PM UTC 2026\nx86_64\n16\nmax 100000\n2147483648\n8cbab96b12d6b0aff5aeb02de18bf8902668d509410869ecd2b99971f16382a0  solver\nThu Dec 31 05:07:15 PM UTC 2026\nstatus 0\n476cf1453b5270ac63f1803358f1ba59a9b59fff3ca0fed5a4f140d725ad4892  progress\n",
+      "return_code": 0,
+      "timeout_seconds": 240,
+      "source": "a4e353b1080e93a8e654f400f0004aa543da8a09",
+      "progress": "\nrunning 1 test\ntest isolated::projected::tests::projected_root_rejects_unsupported_work ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 34 filtered out; finished in 0.00s\n\n"
+    },
+    {
+      "name": "om26-jnta4e353b-r18.1",
+      "args": [
+        "./solver",
+        "--exact",
+        "isolated::projected::tests::projected_options_keep_legacy_work_separate",
+        "--include-ignored"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "8cbab96b12d6b0aff5aeb02de18bf8902668d509410869ecd2b99971f16382a0"
+      },
+      "command_sha256": "98bb1ee13d84ab7a6b365ad76a4cfe03852e125af1d4f61d46957de4bcdf5022",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "29ce8eccc23a9313e1631ac16e77e74c048ebc1c54c64a3c6af53d67cb3bdab0",
+      "start": "Thu Dec 31 05:06:14 PM UTC 2026",
+      "end": "Thu Dec 31 05:06:15 PM UTC 2026",
+      "resources": [
+        "x86_64",
+        "16",
+        "max 100000",
+        "2147483648"
+      ],
+      "receipt": "Thu Dec 31 05:06:14 PM UTC 2026\nx86_64\n16\nmax 100000\n2147483648\n8cbab96b12d6b0aff5aeb02de18bf8902668d509410869ecd2b99971f16382a0  solver\nThu Dec 31 05:06:15 PM UTC 2026\nstatus 0\n29ce8eccc23a9313e1631ac16e77e74c048ebc1c54c64a3c6af53d67cb3bdab0  progress\n",
+      "return_code": 0,
+      "timeout_seconds": 240,
+      "source": "a4e353b1080e93a8e654f400f0004aa543da8a09",
+      "progress": "\nrunning 1 test\ntest isolated::projected::tests::projected_options_keep_legacy_work_separate ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 34 filtered out; finished in 0.00s\n\n"
+    },
+    {
+      "name": "om26-jnta4e353b-r19.1",
+      "args": [
+        "./solver",
+        "--exact",
+        "isolated::projected::tests::projected_fine_lanes_preserve_direct_pairs",
+        "--include-ignored"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "8cbab96b12d6b0aff5aeb02de18bf8902668d509410869ecd2b99971f16382a0"
+      },
+      "command_sha256": "9852ed2da77f21508451212913a673df35f11ecbb4a71b40397c556acfa14981",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "d3b4eef98881ea7d57272079b586cf7a472c05f917a9efddb4e67e804856bb84",
+      "start": "Thu Dec 31 05:07:59 PM UTC 2026",
+      "end": "Thu Dec 31 05:07:59 PM UTC 2026",
+      "resources": [
+        "x86_64",
+        "16",
+        "max 100000",
+        "2147483648"
+      ],
+      "receipt": "Thu Dec 31 05:07:59 PM UTC 2026\nx86_64\n16\nmax 100000\n2147483648\n8cbab96b12d6b0aff5aeb02de18bf8902668d509410869ecd2b99971f16382a0  solver\nThu Dec 31 05:07:59 PM UTC 2026\nstatus 0\nd3b4eef98881ea7d57272079b586cf7a472c05f917a9efddb4e67e804856bb84  progress\n",
+      "return_code": 0,
+      "timeout_seconds": 240,
+      "source": "a4e353b1080e93a8e654f400f0004aa543da8a09",
+      "progress": "\nrunning 1 test\ntest isolated::projected::tests::projected_fine_lanes_preserve_direct_pairs ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 34 filtered out; finished in 0.04s\n\n"
+    },
+    {
+      "name": "om26-jnta4e353b-r20.1",
+      "args": [
+        "./solver",
+        "--exact",
+        "isolated::projected::tests::projected_impulse_keeps_the_raw_field_and_matches_pair_energy",
+        "--include-ignored"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "8cbab96b12d6b0aff5aeb02de18bf8902668d509410869ecd2b99971f16382a0"
+      },
+      "command_sha256": "192cbbe8198e2623a616b279cb67d8fac4369fac212f5a31f46db0eaf237ce9b",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "518c6024971040749575e018438f1ff109b5e61eec6921f4344bb792a3764f8b",
+      "start": "Thu Dec 31 05:08:08 PM UTC 2026",
+      "end": "Thu Dec 31 05:08:09 PM UTC 2026",
+      "resources": [
+        "x86_64",
+        "16",
+        "max 100000",
+        "2147483648"
+      ],
+      "receipt": "Thu Dec 31 05:08:08 PM UTC 2026\nx86_64\n16\nmax 100000\n2147483648\n8cbab96b12d6b0aff5aeb02de18bf8902668d509410869ecd2b99971f16382a0  solver\nThu Dec 31 05:08:09 PM UTC 2026\nstatus 0\n518c6024971040749575e018438f1ff109b5e61eec6921f4344bb792a3764f8b  progress\n",
+      "return_code": 0,
+      "timeout_seconds": 240,
+      "source": "a4e353b1080e93a8e654f400f0004aa543da8a09",
+      "progress": "\nrunning 1 test\ntest isolated::projected::tests::projected_impulse_keeps_the_raw_field_and_matches_pair_energy ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 34 filtered out; finished in 0.07s\n\n"
+    },
+    {
+      "name": "om26-jnta4e353b-r21.1",
+      "args": [
+        "./solver",
+        "--exact",
+        "isolated::stencil::tests::closest_admissible_pair",
+        "--include-ignored"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "8cbab96b12d6b0aff5aeb02de18bf8902668d509410869ecd2b99971f16382a0"
+      },
+      "command_sha256": "9bf7de362c4e7a63656aefc17a5b0107b536d768116a2d7d7b2c37527961b2b2",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "a03c81bac7f9ca79849e0f0826cf425ab6c6ab764e4bf31f3467f33d886b1e09",
+      "start": "Thu Dec 31 05:07:06 PM UTC 2026",
+      "end": "Thu Dec 31 05:07:06 PM UTC 2026",
+      "resources": [
+        "x86_64",
+        "16",
+        "max 100000",
+        "2147483648"
+      ],
+      "receipt": "Thu Dec 31 05:07:06 PM UTC 2026\nx86_64\n16\nmax 100000\n2147483648\n8cbab96b12d6b0aff5aeb02de18bf8902668d509410869ecd2b99971f16382a0  solver\nThu Dec 31 05:07:06 PM UTC 2026\nstatus 0\na03c81bac7f9ca79849e0f0826cf425ab6c6ab764e4bf31f3467f33d886b1e09  progress\n",
+      "return_code": 0,
+      "timeout_seconds": 240,
+      "source": "a4e353b1080e93a8e654f400f0004aa543da8a09",
+      "progress": "\nrunning 1 test\ntest isolated::stencil::tests::closest_admissible_pair ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 34 filtered out; finished in 0.00s\n\n"
+    },
+    {
+      "name": "om26-jnta4e353b-r22.1",
+      "args": [
+        "./solver",
+        "--exact",
+        "isolated::stencil::tests::reject_reversed_or_missing_saving",
+        "--include-ignored"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "8cbab96b12d6b0aff5aeb02de18bf8902668d509410869ecd2b99971f16382a0"
+      },
+      "command_sha256": "de3455bc217f3fc5f0e16f0d802cc69e0ed10ec6db0341f70f236a64e4f59f07",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "4be410441b26fe0405283e59e4c9343bcb147687f8b96d4c8d40b3682e8431a3",
+      "start": "Thu Dec 31 05:10:19 PM UTC 2026",
+      "end": "Thu Dec 31 05:10:19 PM UTC 2026",
+      "resources": [
+        "x86_64",
+        "16",
+        "max 100000",
+        "2147483648"
+      ],
+      "receipt": "Thu Dec 31 05:10:19 PM UTC 2026\nx86_64\n16\nmax 100000\n2147483648\n8cbab96b12d6b0aff5aeb02de18bf8902668d509410869ecd2b99971f16382a0  solver\nThu Dec 31 05:10:19 PM UTC 2026\nstatus 0\n4be410441b26fe0405283e59e4c9343bcb147687f8b96d4c8d40b3682e8431a3  progress\n",
+      "return_code": 0,
+      "timeout_seconds": 240,
+      "source": "a4e353b1080e93a8e654f400f0004aa543da8a09",
+      "progress": "\nrunning 1 test\ntest isolated::stencil::tests::reject_reversed_or_missing_saving ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 34 filtered out; finished in 0.00s\n\n"
+    },
+    {
+      "name": "om26-jnta4e353b-r23.1",
+      "args": [
+        "./solver",
+        "--exact",
+        "isolated::stencil::tests::periodic_stencil_keeps_pair_force",
+        "--include-ignored"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "8cbab96b12d6b0aff5aeb02de18bf8902668d509410869ecd2b99971f16382a0"
+      },
+      "command_sha256": "645422c714ea42425c1aab05ebb22c00c4ffaa988b163d6d1a11566153fd884a",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "57a6e2d82a17745aaf2c8b5f1d0b272006bc33b49f7004432cb21e0c4c8c35f2",
+      "start": "Thu Dec 31 05:13:59 PM UTC 2026",
+      "end": "Thu Dec 31 05:13:59 PM UTC 2026",
+      "resources": [
+        "x86_64",
+        "16",
+        "max 100000",
+        "2147483648"
+      ],
+      "receipt": "Thu Dec 31 05:13:59 PM UTC 2026\nx86_64\n16\nmax 100000\n2147483648\n8cbab96b12d6b0aff5aeb02de18bf8902668d509410869ecd2b99971f16382a0  solver\nThu Dec 31 05:13:59 PM UTC 2026\nstatus 0\n57a6e2d82a17745aaf2c8b5f1d0b272006bc33b49f7004432cb21e0c4c8c35f2  progress\n",
+      "return_code": 0,
+      "timeout_seconds": 240,
+      "source": "a4e353b1080e93a8e654f400f0004aa543da8a09",
+      "progress": "\nrunning 1 test\ntest isolated::stencil::tests::periodic_stencil_keeps_pair_force ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 34 filtered out; finished in 0.05s\n\n"
+    },
+    {
+      "name": "om26-jnta4e353b-r24.1",
+      "args": [
+        "./solver",
+        "--exact",
+        "isolated::torque::tests::torque_options_are_closed",
+        "--include-ignored"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "8cbab96b12d6b0aff5aeb02de18bf8902668d509410869ecd2b99971f16382a0"
+      },
+      "command_sha256": "4b0cfac573134333f8fd2eb89786c37985c902eb69b088b4be47864377cc6426",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "880644ef7c8ed88d7e8e5035316917bbdc6cfd07b32007e891636c2bf38b4da9",
+      "start": "Thu Dec 31 05:08:13 PM UTC 2026",
+      "end": "Thu Dec 31 05:08:13 PM UTC 2026",
+      "resources": [
+        "x86_64",
+        "16",
+        "max 100000",
+        "2147483648"
+      ],
+      "receipt": "Thu Dec 31 05:08:13 PM UTC 2026\nx86_64\n16\nmax 100000\n2147483648\n8cbab96b12d6b0aff5aeb02de18bf8902668d509410869ecd2b99971f16382a0  solver\nThu Dec 31 05:08:13 PM UTC 2026\nstatus 0\n880644ef7c8ed88d7e8e5035316917bbdc6cfd07b32007e891636c2bf38b4da9  progress\n",
+      "return_code": 0,
+      "timeout_seconds": 240,
+      "source": "a4e353b1080e93a8e654f400f0004aa543da8a09",
+      "progress": "\nrunning 1 test\ntest isolated::torque::tests::torque_options_are_closed ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 34 filtered out; finished in 0.00s\n\n"
+    },
+    {
+      "name": "om26-jnta4e353b-r25.1",
+      "args": [
+        "./solver",
+        "--exact",
+        "isolated::torque::tests::torque_files_are_exclusive",
+        "--include-ignored"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "8cbab96b12d6b0aff5aeb02de18bf8902668d509410869ecd2b99971f16382a0"
+      },
+      "command_sha256": "afd290306bbb906e21ee3244fe384a3506aadb0e8ef1db1ae2baecb4167644ea",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "f5424e8c9728d3442491133846b8796fdf2371a4755afd781107935f618e8610",
+      "start": "Thu Dec 31 05:08:16 PM UTC 2026",
+      "end": "Thu Dec 31 05:08:16 PM UTC 2026",
+      "resources": [
+        "x86_64",
+        "16",
+        "max 100000",
+        "2147483648"
+      ],
+      "receipt": "Thu Dec 31 05:08:16 PM UTC 2026\nx86_64\n16\nmax 100000\n2147483648\n8cbab96b12d6b0aff5aeb02de18bf8902668d509410869ecd2b99971f16382a0  solver\nThu Dec 31 05:08:16 PM UTC 2026\nstatus 0\nf5424e8c9728d3442491133846b8796fdf2371a4755afd781107935f618e8610  progress\n",
+      "return_code": 0,
+      "timeout_seconds": 240,
+      "source": "a4e353b1080e93a8e654f400f0004aa543da8a09",
+      "progress": "\nrunning 1 test\ntest isolated::torque::tests::torque_files_are_exclusive ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 34 filtered out; finished in 0.00s\n\n"
+    },
+    {
+      "name": "om26-jnta4e353b-r26.1",
+      "args": [
+        "./solver",
+        "--exact",
+        "isolated::torque::tests::torque_ledger_preserves_kinetic_step",
+        "--include-ignored"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "8cbab96b12d6b0aff5aeb02de18bf8902668d509410869ecd2b99971f16382a0"
+      },
+      "command_sha256": "6893cbf73f7e161a54da867079e7eecf364d261c7e78c57bb34b6ebc3a52eee4",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "da2fcc977afa3a74866c7d5c7273d7bf8329db9d135382dbb99e6f0242a3146b",
+      "start": "Thu Dec 31 05:09:00 PM UTC 2026",
+      "end": "Thu Dec 31 05:09:01 PM UTC 2026",
+      "resources": [
+        "x86_64",
+        "16",
+        "max 100000",
+        "2147483648"
+      ],
+      "receipt": "Thu Dec 31 05:09:00 PM UTC 2026\nx86_64\n16\nmax 100000\n2147483648\n8cbab96b12d6b0aff5aeb02de18bf8902668d509410869ecd2b99971f16382a0  solver\nThu Dec 31 05:09:01 PM UTC 2026\nstatus 0\nda2fcc977afa3a74866c7d5c7273d7bf8329db9d135382dbb99e6f0242a3146b  progress\n",
+      "return_code": 0,
+      "timeout_seconds": 240,
+      "source": "a4e353b1080e93a8e654f400f0004aa543da8a09",
+      "progress": "\nrunning 1 test\ntest isolated::torque::tests::torque_ledger_preserves_kinetic_step ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 34 filtered out; finished in 0.28s\n\n"
+    },
+    {
+      "name": "om26-jnta4e353b-r27.1",
+      "args": [
+        "./solver",
+        "--exact",
+        "isolated::tests::isolated_options_are_closed",
+        "--include-ignored"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "8cbab96b12d6b0aff5aeb02de18bf8902668d509410869ecd2b99971f16382a0"
+      },
+      "command_sha256": "e39bbdb600327608ce5ffb93a97f111530acb74888273eea31769140a1692900",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "016f5fb82e345fde3660b1014dc32ce1c1fdbc77c2755d540ec5a63b8a9c3fe7",
+      "start": "Thu Dec 31 05:10:24 PM UTC 2026",
+      "end": "Thu Dec 31 05:10:24 PM UTC 2026",
+      "resources": [
+        "x86_64",
+        "16",
+        "max 100000",
+        "2147483648"
+      ],
+      "receipt": "Thu Dec 31 05:10:24 PM UTC 2026\nx86_64\n16\nmax 100000\n2147483648\n8cbab96b12d6b0aff5aeb02de18bf8902668d509410869ecd2b99971f16382a0  solver\nThu Dec 31 05:10:24 PM UTC 2026\nstatus 0\n016f5fb82e345fde3660b1014dc32ce1c1fdbc77c2755d540ec5a63b8a9c3fe7  progress\n",
+      "return_code": 0,
+      "timeout_seconds": 240,
+      "source": "a4e353b1080e93a8e654f400f0004aa543da8a09",
+      "progress": "\nrunning 1 test\ntest isolated::tests::isolated_options_are_closed ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 34 filtered out; finished in 0.00s\n\n"
+    },
+    {
+      "name": "om26-jnta4e353b-r28.1",
+      "args": [
+        "./solver",
+        "--exact",
+        "isolated::tests::finite_cube_has_no_periodic_images_or_self_force",
+        "--include-ignored"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "8cbab96b12d6b0aff5aeb02de18bf8902668d509410869ecd2b99971f16382a0"
+      },
+      "command_sha256": "f20eeff68988226cb7f9803296aa0a160f911bdd11fe328458b527fcce08d7fb",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "55dc789f710e8edb37f1ac99d442559245bcf7d66802155290035cccf0407f76",
+      "start": "Thu Dec 31 05:09:30 PM UTC 2026",
+      "end": "Thu Dec 31 05:09:30 PM UTC 2026",
+      "resources": [
+        "x86_64",
+        "16",
+        "max 100000",
+        "2147483648"
+      ],
+      "receipt": "Thu Dec 31 05:09:30 PM UTC 2026\nx86_64\n16\nmax 100000\n2147483648\n8cbab96b12d6b0aff5aeb02de18bf8902668d509410869ecd2b99971f16382a0  solver\nThu Dec 31 05:09:30 PM UTC 2026\nstatus 0\n55dc789f710e8edb37f1ac99d442559245bcf7d66802155290035cccf0407f76  progress\n",
+      "return_code": 0,
+      "timeout_seconds": 240,
+      "source": "a4e353b1080e93a8e654f400f0004aa543da8a09",
+      "progress": "\nrunning 1 test\ntest isolated::tests::finite_cube_has_no_periodic_images_or_self_force ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 34 filtered out; finished in 0.00s\n\n"
+    },
+    {
+      "name": "om26-jnta4e353b-r29.1",
+      "args": [
+        "./solver",
+        "--exact",
+        "isolated::tests::heun_work_closes_the_pair_energy",
+        "--include-ignored"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "8cbab96b12d6b0aff5aeb02de18bf8902668d509410869ecd2b99971f16382a0"
+      },
+      "command_sha256": "748c67ee0defafbe212c858b9c33c850b8aae9694f35362b450103e39a5c7e87",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "60c202b624065b75d2d0df86b1a52357c6281fa6292a2fe58e03a90ee6f4efe3",
+      "start": "Thu Dec 31 05:11:59 PM UTC 2026",
+      "end": "Thu Dec 31 05:11:59 PM UTC 2026",
+      "resources": [
+        "x86_64",
+        "16",
+        "max 100000",
+        "2147483648"
+      ],
+      "receipt": "Thu Dec 31 05:11:59 PM UTC 2026\nx86_64\n16\nmax 100000\n2147483648\n8cbab96b12d6b0aff5aeb02de18bf8902668d509410869ecd2b99971f16382a0  solver\nThu Dec 31 05:11:59 PM UTC 2026\nstatus 0\n60c202b624065b75d2d0df86b1a52357c6281fa6292a2fe58e03a90ee6f4efe3  progress\n",
+      "return_code": 0,
+      "timeout_seconds": 240,
+      "source": "a4e353b1080e93a8e654f400f0004aa543da8a09",
+      "progress": "\nrunning 1 test\ntest isolated::tests::heun_work_closes_the_pair_energy ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 34 filtered out; finished in 0.00s\n\n"
+    },
+    {
+      "name": "om26-jnta4e353b-r30.1",
+      "args": [
+        "./solver",
+        "--exact",
+        "isolated::tests::magnetic_step_exchanges_gas_and_potential_energy",
+        "--include-ignored"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "8cbab96b12d6b0aff5aeb02de18bf8902668d509410869ecd2b99971f16382a0"
+      },
+      "command_sha256": "d65245afcd0489ef988d5894d854844d97734183897cbf6d05cf93b4c8f93bba",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "d5b62ab7fc7620c5e5647afc932d787580f3d3d43363e7956f1460bc3a09395b",
+      "start": "Thu Dec 31 05:10:21 PM UTC 2026",
+      "end": "Thu Dec 31 05:10:21 PM UTC 2026",
+      "resources": [
+        "x86_64",
+        "16",
+        "max 100000",
+        "2147483648"
+      ],
+      "receipt": "Thu Dec 31 05:10:21 PM UTC 2026\nx86_64\n16\nmax 100000\n2147483648\n8cbab96b12d6b0aff5aeb02de18bf8902668d509410869ecd2b99971f16382a0  solver\nThu Dec 31 05:10:21 PM UTC 2026\nstatus 0\nd5b62ab7fc7620c5e5647afc932d787580f3d3d43363e7956f1460bc3a09395b  progress\n",
+      "return_code": 0,
+      "timeout_seconds": 240,
+      "source": "a4e353b1080e93a8e654f400f0004aa543da8a09",
+      "progress": "\nrunning 1 test\ntest isolated::tests::magnetic_step_exchanges_gas_and_potential_energy ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 34 filtered out; finished in 0.06s\n\n"
+    },
+    {
+      "name": "om26-jnta4e353b-r31.1",
+      "args": [
+        "./solver",
+        "--exact",
+        "surface::tests::spin_headers_keep_legacy_baseline",
+        "--include-ignored"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "8cbab96b12d6b0aff5aeb02de18bf8902668d509410869ecd2b99971f16382a0"
+      },
+      "command_sha256": "843b028b3ff4073cb1c8a594abac71fdfd002cfbbaf7a95396d3916deb3bbbeb",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "d84154dbbce324dd5559d7e0ffa92f9140d9da0872a347eb285c9baf0064735b",
+      "start": "Thu Dec 31 05:11:08 PM UTC 2026",
+      "end": "Thu Dec 31 05:11:08 PM UTC 2026",
+      "resources": [
+        "x86_64",
+        "16",
+        "max 100000",
+        "2147483648"
+      ],
+      "receipt": "Thu Dec 31 05:11:08 PM UTC 2026\nx86_64\n16\nmax 100000\n2147483648\n8cbab96b12d6b0aff5aeb02de18bf8902668d509410869ecd2b99971f16382a0  solver\nThu Dec 31 05:11:08 PM UTC 2026\nstatus 0\nd84154dbbce324dd5559d7e0ffa92f9140d9da0872a347eb285c9baf0064735b  progress\n",
+      "return_code": 0,
+      "timeout_seconds": 240,
+      "source": "a4e353b1080e93a8e654f400f0004aa543da8a09",
+      "progress": "\nrunning 1 test\ntest surface::tests::spin_headers_keep_legacy_baseline ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 34 filtered out; finished in 0.00s\n\n"
+    },
+    {
+      "name": "om26-jnta4e353b-r32.1",
+      "args": [
+        "./solver",
+        "--exact",
+        "surface::tests::spin_grid_headers_follow_resolution_and_clock",
+        "--include-ignored"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "8cbab96b12d6b0aff5aeb02de18bf8902668d509410869ecd2b99971f16382a0"
+      },
+      "command_sha256": "b7c6dec983d9c4be91d3b6838dda39c6616d4ee970089d9406a4a384750f4d5d",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "5dca0d9e7923c8aa7d657f9e2d9fac12afe709b280e9c05c59682fa811c2706e",
+      "start": "Thu Dec 31 05:11:10 PM UTC 2026",
+      "end": "Thu Dec 31 05:11:10 PM UTC 2026",
+      "resources": [
+        "x86_64",
+        "16",
+        "max 100000",
+        "2147483648"
+      ],
+      "receipt": "Thu Dec 31 05:11:10 PM UTC 2026\nx86_64\n16\nmax 100000\n2147483648\n8cbab96b12d6b0aff5aeb02de18bf8902668d509410869ecd2b99971f16382a0  solver\nThu Dec 31 05:11:10 PM UTC 2026\nstatus 0\n5dca0d9e7923c8aa7d657f9e2d9fac12afe709b280e9c05c59682fa811c2706e  progress\n",
+      "return_code": 0,
+      "timeout_seconds": 240,
+      "source": "a4e353b1080e93a8e654f400f0004aa543da8a09",
+      "progress": "\nrunning 1 test\ntest surface::tests::spin_grid_headers_follow_resolution_and_clock ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 34 filtered out; finished in 0.00s\n\n"
+    },
+    {
+      "name": "om26-jnta4e353b-r33.1",
+      "args": [
+        "./solver",
+        "--exact",
+        "surface::tests::spin_zero_headers_are_distinct",
+        "--include-ignored"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "8cbab96b12d6b0aff5aeb02de18bf8902668d509410869ecd2b99971f16382a0"
+      },
+      "command_sha256": "f9f5ecf3f96621f6c6f102870ecbf1eeb9b75bccdf8c98d0c8489db44160aa21",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "a089bd07074622f05e9527a7b39948651ab6f2d6697b629fd46966912413c0f1",
+      "start": "Thu Dec 31 05:11:56 PM UTC 2026",
+      "end": "Thu Dec 31 05:11:56 PM UTC 2026",
+      "resources": [
+        "x86_64",
+        "16",
+        "max 100000",
+        "2147483648"
+      ],
+      "receipt": "Thu Dec 31 05:11:56 PM UTC 2026\nx86_64\n16\nmax 100000\n2147483648\n8cbab96b12d6b0aff5aeb02de18bf8902668d509410869ecd2b99971f16382a0  solver\nThu Dec 31 05:11:56 PM UTC 2026\nstatus 0\na089bd07074622f05e9527a7b39948651ab6f2d6697b629fd46966912413c0f1  progress\n",
+      "return_code": 0,
+      "timeout_seconds": 240,
+      "source": "a4e353b1080e93a8e654f400f0004aa543da8a09",
+      "progress": "\nrunning 1 test\ntest surface::tests::spin_zero_headers_are_distinct ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 34 filtered out; finished in 0.00s\n\n"
+    },
+    {
+      "name": "om26-jnta4e353b-r34.1",
+      "args": [
+        "./solver",
+        "--exact",
+        "surface::tests::ledger_preserves_the_kicked_magnetic_step",
+        "--include-ignored"
+      ],
+      "threads": 1,
+      "cpu": 1,
+      "memory": "2Gi",
+      "inputs": {
+        "solver": "8cbab96b12d6b0aff5aeb02de18bf8902668d509410869ecd2b99971f16382a0"
+      },
+      "command_sha256": "04415414472582d3f36a1b95ca87ab17176c5c9abc342ca53de414ae22449205",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "output_sha256": "63e642deea9095b64f23b29d87c043c77330971b9c55f23d6267ea78d1e2e915",
+      "start": "Thu Dec 31 05:11:48 PM UTC 2026",
+      "end": "Thu Dec 31 05:11:49 PM UTC 2026",
+      "resources": [
+        "x86_64",
+        "16",
+        "max 100000",
+        "2147483648"
+      ],
+      "receipt": "Thu Dec 31 05:11:48 PM UTC 2026\nx86_64\n16\nmax 100000\n2147483648\n8cbab96b12d6b0aff5aeb02de18bf8902668d509410869ecd2b99971f16382a0  solver\nThu Dec 31 05:11:49 PM UTC 2026\nstatus 0\n63e642deea9095b64f23b29d87c043c77330971b9c55f23d6267ea78d1e2e915  progress\n",
+      "return_code": 0,
+      "timeout_seconds": 240,
+      "source": "a4e353b1080e93a8e654f400f0004aa543da8a09",
+      "progress": "\nrunning 1 test\ntest surface::tests::ledger_preserves_the_kicked_magnetic_step ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 34 filtered out; finished in 0.13s\n\n"
+    }
+  ]
+}
