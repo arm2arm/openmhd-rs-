@@ -1770,8 +1770,11 @@ includes a bounded hot carbon control. Its [expanding comparisons](../benchmarks
 use the same primordial composition at two gas resolutions.
 The [low-temperature carbon experiment](../benchmarks/cosmology/cooling-tables/cii/expanding/mpi/README.md)
 passed 19 MPI controls, including two-to-four rank restarts in a
-uniform 16³ volume with no ionizing radiation. The physical FG20 run,
-threshold choice under UV, enriched multiphase gas and converged
+uniform 16³ volume with no ionizing radiation. All eight [manufactured
+feedback controls](../benchmarks/cosmology/cooling-tables/coupled/feedback/README.md)
+passed for ordinary and star-forming gas. The largest four-to-eight
+step change in formed mass was 0.0684%. The physical FG20 run,
+threshold choice under UV, physical enriched multiphase gas and converged
 galaxy population remain open.
 
 - [ ] [#546](https://github.com/arm2arm/openmhd-rs-/issues/546) Couple the evolving ultraviolet background to H I, He I and He II ionization and heating. Specify the treatment before the table begins, resolve the reionization transitions in time and check the thermal history, energy budget and star formation threshold. Verify that serial, MPI and restarted runs use the same rates. Use a matched zero-UV control.

@@ -89,3 +89,5 @@ threshold and the resulting effects on phase balance, feedback and
 black-hole fueling remain open.
 See the separate [source and restart checks](coupled/PROTOCOL.md) and
 [matched expanding volumes](coupled/VOLUME.md) for the driver integration.
+The [manufactured feedback cases](coupled/feedback/README.md) check
+metal-dependent rates during star formation at two fixed redshifts.
