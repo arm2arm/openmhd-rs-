@@ -189,7 +189,8 @@ fn local_density_bound_ignores_distant_extremes() {
         m.config.cells[0] * m.config.cells[1]
     ];
     q[0].density = 100.;
-    q[q.len() - 1].density = 0.01;
+    let last = q.len() - 1;
+    q[last].density = 0.01;
     let slopes: Vec<_> = (0..q.len())
         .map(|i| {
             m.gradient(i, PRIMITIVE_ODD, |j| {
