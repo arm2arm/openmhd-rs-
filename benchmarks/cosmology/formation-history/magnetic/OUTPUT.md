@@ -23,3 +23,40 @@ The driver must complete collective field diagnostics before rank zero
 can fail to write a history row. The stellar driver must reject
 diagnostic holes instead of reporting their zero placeholders as
 physical fields. Retain the gas-only reporting convention.
+
+## Result on REANA
+
+The [reduction](output/comparison.json) on
+`9182f95d8adf5b3d4158c1ac189105e22e6c2820` found **no change to
+any of the 19 physical records** from the original release, including
+the rejected configurations. All eleven internal comparisons remained
+exact. Both builds passed formatting, Clippy and test compilation.
+All 20 stellar and 14 divided-field Rust tests passed. The [receipts](output/controls.json)
+include both timed and uninterrupted MPICH controls.
+
+With zero hours, both ranks stopped after the first interval. All
+three ranks on resumption reported completion at the final epoch and
+saved both samples. The reconstructed magnetic file, complete final
+checkpoint, source table and non-timing columns of the three history
+rows were identical to the uninterrupted three-rank run. The two
+jobs have different wall times. The original measurement script at
+`08ec32263` removed the retry counter instead of the elapsed seconds.
+The archived evidence includes each original history. The [replay](output.py)
+checks that extraction and compares only after restoring the retry
+counter and removing column 13. No trajectories were repeated for
+this correction.
+
+On output, the driver now derives the magnetic diagnostics and
+mass weighting from one set of samples. If the quadratic field
+diagnostic supplies a zero placeholder for an unresolved cell, the
+stellar driver stops with an error. This prevents a false zero in
+the history. The placeholder test supplies a failure count explicitly.
+It does not demonstrate a mesh that reaches the fallback. The MPI
+write order fix is covered by code inspection and the existing
+failed-checkpoint regression. No storage device was filled to force
+a physical write failure.
+
+Run `python3 -B output.py` in this directory on REANA for the archive
+and transcript replay. The [receipt](output/receipt.json) binds the
+comparison to both versions. Preserve the original thermal results
+at their recorded executable revision.
