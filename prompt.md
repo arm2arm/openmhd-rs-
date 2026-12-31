@@ -5095,3 +5095,9 @@ The question was: "Should I tell that session to mark it ready and merge it?", a
 **23:02 UTC · Orca coordinator (#556 owned wave integration)**
 
 > PR #565 merged at 5dc2c1fcc7b99dab1319ca14dd83827ad1a72611. Please incorporate origin/main into #567 now if needed, resolve conflicts, and verify compatibility with the merged wave path. Keep ownership through fresh checks and reviews, then finish with the exact tested head and validation limits so I can perform the approved merge. No cluster work or merge to main yourself. Use a merge commit and preserve both prompt.md histories in UTC order. No rebase or force-push.
+
+## 2026-12-31
+
+**16:20 UTC · OpenCode in Orca (user)**
+
+> https://github.com/arm2arm/openmhd-rs-/issues/492
