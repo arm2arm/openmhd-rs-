@@ -195,7 +195,9 @@ type Vec3Index = [usize; 3];
 fn motion(kind: &str) -> Motion {
     match kind {
         "gas-collapsing" | "gas-refined" => Motion::Collapsing,
-        "gas-angled" | "gas-magnetic" | "gas-magnetic-mpi" | "gas-magnetic-mpi-blocks" => Motion::Angled,
+        "gas-angled" | "gas-magnetic" | "gas-magnetic-mpi" | "gas-magnetic-mpi-blocks" => {
+            Motion::Angled
+        }
         _ => Motion::Flow,
     }
 }
