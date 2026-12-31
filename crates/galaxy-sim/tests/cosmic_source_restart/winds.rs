@@ -4,6 +4,9 @@ use galaxy_ism::wind::Wind;
 use galaxy_sim::cosmic::GravityClock;
 use sha2::{Digest, Sha256};
 
+#[path = "winds/field.rs"]
+mod field;
+
 #[path = "winds/ledger.rs"]
 mod ledger;
 
