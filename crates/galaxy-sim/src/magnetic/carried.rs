@@ -549,6 +549,13 @@ impl Carried {
 
     /// Sums over the field, with the axis through `middle`.
     pub fn summary(&self, gas: &Gas, middle: Vec3) -> Summary {
+        self.summary_with_field(gas, middle).0
+    }
+
+    /// Retain the same centre samples used for the sums. The returned
+    /// field has the same zero placeholders as [Self::field]. Check
+    /// [Summary::failed] before using these values as physical samples.
+    pub fn summary_with_field(&self, gas: &Gas, middle: Vec3) -> (Summary, Vec<Vec3>) {
         let (b, failed) = self.field(gas);
         let divergence: Vec<_> = gas
             .own()
@@ -582,7 +589,7 @@ impl Carried {
         });
         let mut sum = Summary::from_row(row, failed);
         sum.divergence = sum.divergence.map(|d| d / sum.magnitude);
-        sum
+        (sum, b)
     }
 
     /// The potential as bytes that belong to one restart file.

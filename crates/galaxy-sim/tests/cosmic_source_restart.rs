@@ -87,6 +87,15 @@ fn advance(run: &mut Universe, a: f64) {
 }
 
 #[test]
+fn stellar_samples_refuse_placeholder_fields() {
+    local::run(2, |rank| {
+        let run = initial(rank, 2, None);
+        assert!(driver::Seen::check_sample(&run, 0).is_ok());
+        assert!(driver::Seen::check_sample(&run, 1).is_err());
+    });
+}
+
+#[test]
 fn timed_endpoint_saves_gas_and_field() {
     let dir = Scratch::new("timed-field");
     let args = [

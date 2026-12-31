@@ -476,19 +476,31 @@ fn gauss() -> f64 {
 }
 
 /// What `history.tsv` has of the magnetic field.
-struct Seen;
+pub(crate) struct Seen;
 
 impl Seen {
+    pub(crate) fn check_sample(universe: &Universe, failed: usize) -> Result<()> {
+        // A missing quadratic diagnostic is represented by a zero vector.
+        // Never publish that placeholder as an observed stellar field.
+        if failed != 0 && universe.sources().is_some() {
+            return Err(format!("unresolved stellar magnetic field in {failed} cells").into());
+        }
+        Ok(())
+    }
+
     /// Σ V b² / 2 / Σ V, Σ V |b| / Σ V, Σ m |b| / Σ m and the largest |b| for the comoving field
     /// b in h gauss, h |∇·b| over |b| with a linear fit and with the fluxes through the faces, the
     /// largest ratio of magnetic to thermal pressure, then in the units of the energies: the
     /// magnetic energy, what the expansion gave to it, the work on the gas, and the heat that
     /// went to and from the gas. At the end the number of linear fits.
-    fn row(universe: &Universe) -> Option<Vec<f64>> {
-        let (gas, field) = (&universe.gas, universe.carried()?);
+    fn row(universe: &Universe) -> Result<Option<Vec<f64>>> {
+        let Some(field) = universe.carried() else {
+            return Ok(None);
+        };
+        let gas = &universe.gas;
         let unit = 1.0 / (gauss() * universe.a.sqrt());
-        let sum = field.summary(gas, [0.0; 3]);
-        let (b, _) = field.field(gas);
+        let (sum, b) = field.summary_with_field(gas, [0.0; 3]);
+        Self::check_sample(universe, sum.failed)?;
         let size = |b: &Vec3| b.iter().map(|x| x * x).sum::<f64>().sqrt();
         let accumulate = |mut sums: [f64; 2]| {
             for i in gas.own() {
@@ -509,7 +521,7 @@ impl Seen {
         };
         let heat = field.heat.as_ref();
         let volume = BOX.volume();
-        Some(vec![
+        Ok(Some(vec![
             sum.energy / volume * unit * unit,
             sum.magnitude / volume * unit,
             weighted / mass * unit,
@@ -523,7 +535,7 @@ impl Seen {
             heat.map_or(0.0, |heat| heat.given),
             heat.map_or(0.0, |heat| heat.taken),
             field.linear as f64,
-        ])
+        ]))
     }
 
     /// The comoving field of every cell in h gauss, in the order of the state.
@@ -532,7 +544,8 @@ impl Seen {
             return Ok(());
         };
         let unit = 1.0 / (gauss() * universe.a.sqrt());
-        let (b, _) = field.field(&universe.gas);
+        let (b, failed) = field.field(&universe.gas);
+        Self::check_sample(universe, failed)?;
         let path = if universe.sources().is_some() {
             folder.join(format!("b-{}.bin", universe.a))
         } else {
@@ -1430,7 +1443,7 @@ pub fn run(args: &[String]) -> Result<()> {
         let drift = momentum_drift(sum, size)?;
         // Finish the field reductions before a rank-local write can fail.
         // All ranks must reach the same error vote in collectively().
-        let field = Seen::row(u).unwrap_or_default();
+        let field = Seen::row(u)?.unwrap_or_default();
         write!(
             history,
             "{:.6}\t{}\t{}\t{:.10e}\t{:.10e}\t{:.10e}\t{:.10e}\t{:.10e}\t{:.12e}\t{drift:.3e}\t{least:.4e}\t{most:.4e}\t{:.1}",

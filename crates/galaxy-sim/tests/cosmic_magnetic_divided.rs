@@ -134,7 +134,9 @@ fn sample(run: &Universe) -> Sample {
     let f = run.carried().unwrap();
     let h = f.heat.as_ref().unwrap();
     let (b, failed) = f.field(g);
-    let m = f.summary(g, [0.; 3]);
+    let (m, samples) = f.summary_with_field(g, [0.; 3]);
+    assert_eq!(samples, b);
+    assert_eq!(m.failed, failed);
     let e = run.energy();
     let balance = e.thermal + e.owed + e.kinetic + m.energy - f.grown + run.released_now().unwrap();
     let mut totals = vec![

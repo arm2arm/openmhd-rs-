@@ -349,7 +349,7 @@ pub(super) fn check(folder: &Path, run: &Universe, resumed: bool) -> Result<()> 
     }
     // Field diagnostics include reductions. Compute on every rank before
     // rank zero validates the last sample, which may predate a timed save.
-    let field = super::Seen::row(run);
+    let field = agree(super::Seen::row(run))?;
     agree(if root {
         tables(folder, run, [sources, holes, winds], field)
     } else {
