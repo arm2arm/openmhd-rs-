@@ -223,7 +223,7 @@ fn pressure_follows_the_accepted_epoch_and_restores() {
         let before = run.stellar_checkpoint().unwrap();
         assert!(run.step(run.a).is_err());
         assert_eq!(before, run.stellar_checkpoint().unwrap());
-        run.step_particle_blocks(0.3, 0.001, 8).unwrap();
+        run.step(0.3).unwrap();
         assert!(run.a > 0.205 && run.a < 0.3);
         let rho = run.sources().unwrap().threshold();
         assert_ne!(rho, initial);
