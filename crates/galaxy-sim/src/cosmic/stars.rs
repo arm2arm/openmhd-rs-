@@ -28,9 +28,9 @@ mod stellar_mpi;
 mod sum;
 mod wind_mpi;
 
-/// Explicit choices for the zero-UV, evolving-CMB profile. Box units are Mpc/h,
-/// 10^10 solar masses/h and km/s. The profile uses the ionized G3 threshold
-/// calibrated once at z = 0. No UV table is queried or extrapolated.
+/// Stellar settings in Mpc/h, 10^10 solar masses/h and km/s. The default
+/// threshold uses the ionized G3 calibration at z = 0 with zero UV.
+/// [ThermalHistory] selects radiation and any evolving pressure match.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct StarConfig {
     pub h: f64,

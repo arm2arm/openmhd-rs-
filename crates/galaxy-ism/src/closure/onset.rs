@@ -1,7 +1,8 @@
 //! Finite sign scans for comparing ordinary gas with a two-phase pressure.
 //!
-//! Diagnostic only. A scan can miss a tangency or two crossings in a cell.
-//! It provides no interval certificate and never updates a runtime threshold.
+//! The experimental atomic pressure rule requires a single resolved crossing.
+//! A scan can miss a tangency or two crossings in one interval. It provides
+//! no interval certificate of uniqueness.
 
 use super::{Closure, DENSITY_NODES, Parameters};
 use crate::{

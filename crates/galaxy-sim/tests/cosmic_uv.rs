@@ -199,7 +199,8 @@ fn thermal_response_and_serial_restart() {
 #[test]
 fn pressure_follows_the_accepted_epoch_and_restores() {
     use galaxy_ism::{constants::hydrogen_per_cm3, wind::Wind};
-    use galaxy_sim::cosmic::{PressureMatch, ThermalHistory};
+    use galaxy_sim::cosmic::{CosmicError, PressureMatch, ThermalHistory};
+    use sha2::{Digest, Sha256};
 
     let config = StarConfig {
         wind: Some(Wind::new(0.25, 2.).unwrap()),
@@ -220,9 +221,15 @@ fn pressure_follows_the_accepted_epoch_and_restores() {
             .unwrap();
         let initial = run.sources().unwrap().threshold();
         assert!((hydrogen_per_cm3(initial) - target).abs() < 1e-8);
+        // A bad abundance fails in the source solve after the trial has
+        // advanced its clock and recomputed the pressure threshold.
+        let last = run.gas.cells.last_mut().unwrap();
+        last.tracers[0] = 0.03 * last.mass;
         let before = run.stellar_checkpoint().unwrap();
-        assert!(run.step(run.a).is_err());
+        let error = run.step(0.20501).unwrap_err();
+        assert!(matches!(error, CosmicError::Source { .. }));
         assert_eq!(before, run.stellar_checkpoint().unwrap());
+        run.gas.cells.last_mut().unwrap().tracers[0] = 0.;
         run.step(0.3).unwrap();
         assert!(run.a > 0.205 && run.a < 0.3);
         let rho = run.sources().unwrap().threshold();
@@ -245,8 +252,16 @@ fn pressure_follows_the_accepted_epoch_and_restores() {
         };
         assert!(restore(&bytes, matched(other)).is_err());
         assert!(restore(&bytes, uv.clone().into()).is_err());
+        // Keep a valid checksum and the correct rule, but supply a stale
+        // threshold from the opening epoch. The reader must recompute it.
         let mut altered = bytes.clone();
-        altered[8] ^= 1;
+        let pos = altered
+            .windows(8)
+            .position(|value| value == rho.to_le_bytes())
+            .unwrap();
+        altered[pos..pos + 8].copy_from_slice(&initial.to_le_bytes());
+        let (payload, digest) = altered.split_at_mut(bytes.len() - 32);
+        digest.copy_from_slice(&Sha256::digest(payload));
         assert!(restore(&altered, history.clone()).is_err());
         let mut resumed = restore(&bytes, history).unwrap();
         assert_eq!(resumed.stellar_checkpoint().unwrap(), bytes);
