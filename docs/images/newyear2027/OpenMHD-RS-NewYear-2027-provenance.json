@@ -1,0 +1,106 @@
+{
+  "title": "OpenMHD-RS — What Rust Can Do (New Year 2027 promo film)",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "frames": 2250,
+  "seconds": 75.0,
+  "video_codec": "h264",
+  "pix_fmt": "yuv420p",
+  "profile": "High",
+  "level": 42,
+  "bytes": 60787905,
+  "sha256": "291be12119cf78b6c787283724733874235d7df48c927c052e082348e5d1b653",
+  "scene_start_seconds": [
+    0.0,
+    6.0,
+    18.0,
+    37.5,
+    50.5,
+    62.5
+  ],
+  "scene_duration_seconds": [
+    6.0,
+    12.0,
+    19.5,
+    13.0,
+    12.0,
+    12.5
+  ],
+  "source_sha256": {
+    "Orszag-Tang-4K.mp4": "ca72f9f295c81b23a84a47844907b2d23350c42dbb06851bd9b79ca18306a779",
+    "refinement-comparison.mp4": "b6bc8a72c63473cfc16601f6fa8f58b04d799ebb9145ee81920676c8a8b3d592",
+    "exponential-15k-voronoi-disk.mp4": "92be5850c975d7e0ad9e39a928d6818cfe90645c574425fdbd6048dfbf5b238a",
+    "flows.mp4": "c52d9e0493fa6f99927a9833386070b31dd120f0ec0fc0c7c7565962705b853d",
+    "gas.mp4": "04e60d3b2ccd80017269dbd79c0351b45c13646fa6c679bc4d50e51c810be03d",
+    "particles-density-voronoi.mp4": "5caa4d6ddeb0ac8dda7a9ff9df74e34caac11249d050eac413842ed1bccd5508",
+    "knowledge_graph_evolution.mp4": "a30a63ce7289d17832ea34144eaa0c67c9c3aca1a06977ef6d1b8c49edc3bc21"
+  },
+  "source_loops": "Six capability panels: 300 frames = 10 s at 30 fps, 0.5 s cross-fade at loop boundary. Knowledge-graph evolution: 315 frames = 10.5 s played once, ending at the 26 Dec 2026 snapshot.",
+  "milestones": [
+    {
+      "date": "27 NOV 2026",
+      "display": "M2b",
+      "dsize": 144,
+      "title": "Static MHD operators",
+      "detail": "Quadratic periodic curl and Fourier convergence pass their scoped checks."
+    },
+    {
+      "date": "08 DEC 2026",
+      "display": "M2c",
+      "dsize": 144,
+      "title": "Scoped M2c wave tests",
+      "detail": "Regular fixed and rigid C02 wave families pass on one executable."
+    },
+    {
+      "date": "12 DEC 2026",
+      "display": "4,918",
+      "dsize": 140,
+      "title": "Gas + dark matter in a moving mesh",
+      "detail": "A 64² planar cosmological box adapts to 4,918 gas cells by z = 0."
+    },
+    {
+      "date": "13 DEC 2026",
+      "display": "500 Myr",
+      "dsize": 116,
+      "title": "Galaxies, winds and dust",
+      "detail": "500 Myr disc comparison with cooling, stars, vertical winds and mock-HST dust."
+    },
+    {
+      "date": "26 DEC 2026",
+      "display": "12 / 12",
+      "dsize": 124,
+      "title": "Full-period Alfvén wave families pass",
+      "detail": "64³ field errors 0.170–1.958% · paired divergence checks pass · M5 release archived."
+    },
+    {
+      "date": "30 DEC 2026",
+      "display": "135 / 144",
+      "dsize": 108,
+      "title": "Roadmap decisions checked",
+      "detail": "All 92 core & release items checked · matched 3D IC closed, limits on record."
+    }
+  ],
+  "knowledge_graph_stats": [
+    {
+      "value": "3,714",
+      "target": 3714,
+      "label": "reachable commits"
+    },
+    {
+      "value": "204,568",
+      "target": 204568,
+      "label": "lines of Rust"
+    },
+    {
+      "value": "115",
+      "target": 115,
+      "label": "works & named methods"
+    },
+    {
+      "value": "54",
+      "target": 54,
+      "label": "components tracked"
+    }
+  ]
+}
