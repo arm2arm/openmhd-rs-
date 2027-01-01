@@ -47,7 +47,7 @@ def moving(i):
     phase = smooth((i-168)/86)*smooth((433-i)/86)
     zoom = 8**phase
     alpha = 0.53*smooth((zoom-3)/4)
-    center = (8/9+(1.18-8/9)*phase, 0.5+(0.31-0.5)*phase)
+    center = (8/9+(1.18-8/9)*phase, 0.5+(0.338-0.5)*phase)
     path = RESULTS / "adapt" / f"cells{i:04}.bin"
     n = path.stat().st_size//32
     data = subprocess.check_output([RESULTS/"paint", path, RESULTS/"inferno.rgb",

@@ -64,7 +64,7 @@ and 19.4 cells from 10% to 90%, respectively. With smoothed fraction f,
   The digit contours add many wavelengths of their own. Streams meet
   or separate across inclined and vertical edges, launching compression
   and rarefaction waves. The curls in the movie are part of this mixed
-  flow. Only A tests the growth of an isolated seeded mode.
+  flow. The clean tests in A and C isolate the seeded mode.
 
 At 320 × 180 on the Mac we compared three trials with 11 outputs each.
 The smoothing is underresolved there. These trials were for composition.
@@ -74,6 +74,42 @@ The smoothing is underresolved there. These trials were for composition.
 | 2 | 0.4 | 0.8 | Distinct curled tips and separated bright cores, selected |
 | 3 | 0.65 | 0.6 | Stronger compression and higher density peaks |
 | 1.6 | 0.6 | 0.7 | Outlines harder to follow as wave contrast increases |
+
+### Resolution comparison
+
+| Grid | Cells | Steps | Δmass / M₀ | ΔPx / M₀ | ΔPy / M₀ | Δenergy / E₀ |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1920 × 1080 | 2,073,600 | 6,803 | 2.84e-15 | 5.66e-15 | 2.35e-17 | 9.49e-15 |
+| 3840 × 2160 | 8,294,400 | 13,445 | 5.88e-15 | 1.05e-14 | 2.61e-17 | 9.36e-15 |
+
+See [trial and production extrema and budgets](digits.csv) for maximum
+absolute changes over 541 production samples. The mean absolute
+difference in density between the two runs grew from 2.15e-9 initially
+to 0.00752 at t = 0.4 and 0.03556 at t = 0.8. The corresponding final
+RMS difference was 0.11332. We averaged fine densities over 2 × 2
+blocks for [this comparison](comparison.csv). The late structure
+depends on resolution. No physical viscosity fixes a dissipation scale.
+
+On 48 cores the 512² clean test used about 51 ns per cell update.
+At the observed coarse-trial rate of 1,035 steps for 180 rows, a
+7680 × 4320 run would require about 24,840 steps, or 11.7 hours before
+any safety allowance. Our largest safe factor-two rung was 3840 × 2160.
+Its measured 5,593 s would project to 12.4 hours at eight times the work.
+
+## Movies
+
+The local files are under the ignored `results/` directory. The main
+pair is `2027-voronoi.mp4` and `2027-voronoi.png`. The fixed-grid
+reference is `2027.mp4` and `2027.png`. Each uses 541 real outputs
+from t = 0 to 0.8. Hold the initial state for 30 frames, then show
+one frame per remaining output. There is **no time interpolation**.
+[render.py](render.py) uses the perceptually uniform Inferno palette
+with a fixed linear density range of 0.8–2.4, saturating outside it
+for display only. The reference uses the same block averages as above.
+The main movie zooms to 8× and outlines the true cells around the
+lower spiral of the second 2. The posters use outputs 168 (moving)
+and 210 (fixed). Both movies are silent, 570 frames, 19 seconds,
+H.264 yuv420p at 1920 × 1080 and 30 frames per second.
 
 ## Solver and execution
 

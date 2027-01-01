@@ -150,3 +150,25 @@ python3 slab_results.py results/reference.txt --digits
 python3 render.py --mesh
 ffprobe -v error -show_streams -show_format results/2027-voronoi.mp4
 ```
+
+## Matched timing before the two runs shared a node
+
+A 48-core adaptive pilot and the final 24-core run used the same executable
+and input. The first 26 binary snapshots matched byte for byte, and all
+18 non-timing columns matched at every output through step 189.
+The opening period includes 2,231 splits and 516 merges. The timer
+difference from output 0 to output 25 includes snapshot writes.
+
+| Rayon workers | Seconds | Seconds per step | Cell updates/s | Average busy cores |
+|---:|---:|---:|---:|---:|
+| 48 | 132.7235 | 0.7022 | 185,857 | 35.5 |
+| 24 | 104.0599 | 0.5506 | 237,052 | 17.5 |
+
+The count is 24,667,626 cell updates, summing the number of cells before
+each step. For utilization we divided Slurm step CPU seconds by job
+elapsed seconds at early readings (4,938/139 and 2,327/133).
+Both batch logs confirmed that the CPUs per task equalled the Rayon
+worker count. The 24-core opening was about 22% faster in elapsed
+time. We ended the full-node timing sample and ran the two production
+cases side by side with 24 cores apiece. This measures one opening
+interval and does not identify a cause of the scaling loss.
