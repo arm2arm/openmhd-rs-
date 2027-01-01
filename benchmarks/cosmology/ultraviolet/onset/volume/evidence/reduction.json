@@ -1,0 +1,15 @@
+{
+  "cpu": 1,
+  "folder": "",
+  "image_digest": "sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+  "memory": "2Gi",
+  "report": "199bb6d4f0fef27a71aa3005cb63e0f4f83e55a001b858fdb7f4b2f019d7d9ac",
+  "spec": "be2c148c502215b49d897c08ffbd045853106010fb60d0a0abc87ac329d5f132",
+  "workflow": {
+    "ended": "2027-01-01T09:14:44",
+    "name": "om27-uv-wind-c1502493e0",
+    "run_number": "1",
+    "started": "2027-01-01T09:14:37",
+    "status": "finished"
+  }
+}

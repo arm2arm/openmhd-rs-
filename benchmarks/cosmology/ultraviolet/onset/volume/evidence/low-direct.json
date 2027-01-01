@@ -1,0 +1,360 @@
+{
+  "inputs": {
+    "PROTOCOL.md": "b089f590cc40283783df44be101936ddff9939c421d8881a1246fa4196473857",
+    "build.json": "bd6d0faa1694b58bd025baa2afecae9c758159f47c88ac5c75c574f85a8605dc",
+    "compare.py": "e9cd7dabb35866c63aaa392299d2505014a1fa1dff3dc5b30c704534563d1cc4",
+    "parent.json": "d9f49db94ede7051f1482c1f9d60713bfa75e195e2056fa7a0440fedb6d45ab7",
+    "reference.py": "00592d15735b2eba97955288fb134418d3a81d952784970495b3675e27ea965f",
+    "response.py": "9cc1b1fae7f7f8ad3f5797788442b262128272170c347beef0bafdc7d4eaed73",
+    "solver.gz": "3f6bea514b2fa889526d9c70120634d963d8e04f7e71759b80aea15ed9dc549a"
+  },
+  "parent": {
+    "a": 0.205,
+    "archive": "6ecf90991c52928e3b560caaeb573befef77097c2a121689a5b780110a839b12",
+    "checkpoint": "78636b6f68677b2af6d6141c2e679fcf29257fbfb4f041eaa09f68be9e591648",
+    "dense_cells": 0,
+    "dense_mass": 0.0,
+    "donor": {
+      "created": "2026-12-30T16:39:17",
+      "ended": "2026-12-30T16:39:35",
+      "name": "om26-uv-22fc5bb8e8-low-direct",
+      "progress": "1/1",
+      "run_number": "1.1",
+      "started": "2026-12-30T16:39:28",
+      "status": "finished"
+    },
+    "gas": 167178.7503097871,
+    "gas_cells": 32768,
+    "key": "low-direct",
+    "radiation": "C3UV1 synthetic-v1 dark-through-onset 0.05 0.005 1042c6b845de89241ea9c2dab044ac63416c72413c60c0c243fc96077a5ddf66 25c3a2a53edaa012cd57d5962002b3c64e300d585679ee2bbbf4bc184f6df64c log10-rates right-endpoint unscaled cmb-once ionized-zero-z0",
+    "rows": "22a9e7fbf94b7124badeca29d7e077999b51aefd57f83ac53fae129289d54d72",
+    "run": {
+      "ended": "2026-12-30T16:39:07",
+      "name": "om26-uv-22fc5bb8e8-low-direct",
+      "run_number": "1",
+      "started": "2026-12-30T16:38:00",
+      "status": "finished"
+    },
+    "thermal": 4070149.2113344846,
+    "threshold": 1.080066913079277e-22
+  },
+  "passed": true,
+  "results": {
+    "synthetic-atomic": {
+      "above": [],
+      "above_mass": 0.0,
+      "levels": {
+        "1": {
+          "cold": 0.0,
+          "formed": 0.0,
+          "forming": [],
+          "gas": 0.0,
+          "locked": 0.0,
+          "refused": 0.0,
+          "rows": {},
+          "steps": 0.0,
+          "wind_J": 0.0,
+          "worst": 0.0
+        },
+        "4": {
+          "cold": 0.0,
+          "formed": 0.0,
+          "forming": [],
+          "gas": 0.0,
+          "locked": 0.0,
+          "refused": 0.0,
+          "rows": {},
+          "steps": 0.0,
+          "wind_J": 0.0,
+          "worst": 0.0
+        },
+        "8": {
+          "cold": 0.0,
+          "formed": 0.0,
+          "forming": [],
+          "gas": 0.0,
+          "locked": 0.0,
+          "refused": 0.0,
+          "rows": {},
+          "steps": 0.0,
+          "wind_J": 0.0,
+          "worst": 0.0
+        }
+      },
+      "passed": true,
+      "phases": {},
+      "refinement": 0.0
+    },
+    "synthetic-fixed": {
+      "above": [],
+      "above_mass": 0.0,
+      "levels": {
+        "1": {
+          "cold": 0.0,
+          "formed": 0.0,
+          "forming": [],
+          "gas": 0.0,
+          "locked": 0.0,
+          "refused": 0.0,
+          "rows": {},
+          "steps": 0.0,
+          "wind_J": 0.0,
+          "worst": 0.0
+        },
+        "4": {
+          "cold": 0.0,
+          "formed": 0.0,
+          "forming": [],
+          "gas": 0.0,
+          "locked": 0.0,
+          "refused": 0.0,
+          "rows": {},
+          "steps": 0.0,
+          "wind_J": 0.0,
+          "worst": 0.0
+        },
+        "8": {
+          "cold": 0.0,
+          "formed": 0.0,
+          "forming": [],
+          "gas": 0.0,
+          "locked": 0.0,
+          "refused": 0.0,
+          "rows": {},
+          "steps": 0.0,
+          "wind_J": 0.0,
+          "worst": 0.0
+        }
+      },
+      "passed": true,
+      "phases": {},
+      "refinement": 0.0
+    },
+    "synthetic-ionized": {
+      "above": [],
+      "above_mass": 0.0,
+      "levels": {
+        "1": {
+          "cold": 0.0,
+          "formed": 0.0,
+          "forming": [],
+          "gas": 0.0,
+          "locked": 0.0,
+          "refused": 0.0,
+          "rows": {},
+          "steps": 0.0,
+          "wind_J": 0.0,
+          "worst": 0.0
+        },
+        "4": {
+          "cold": 0.0,
+          "formed": 0.0,
+          "forming": [],
+          "gas": 0.0,
+          "locked": 0.0,
+          "refused": 0.0,
+          "rows": {},
+          "steps": 0.0,
+          "wind_J": 0.0,
+          "worst": 0.0
+        },
+        "8": {
+          "cold": 0.0,
+          "formed": 0.0,
+          "forming": [],
+          "gas": 0.0,
+          "locked": 0.0,
+          "refused": 0.0,
+          "rows": {},
+          "steps": 0.0,
+          "wind_J": 0.0,
+          "worst": 0.0
+        }
+      },
+      "passed": true,
+      "phases": {},
+      "refinement": 0.0
+    },
+    "zero-atomic": {
+      "above": [],
+      "above_mass": 0.0,
+      "levels": {
+        "1": {
+          "cold": 0.0,
+          "formed": 0.0,
+          "forming": [],
+          "gas": 0.0,
+          "locked": 0.0,
+          "refused": 0.0,
+          "rows": {},
+          "steps": 0.0,
+          "wind_J": 0.0,
+          "worst": 0.0
+        },
+        "4": {
+          "cold": 0.0,
+          "formed": 0.0,
+          "forming": [],
+          "gas": 0.0,
+          "locked": 0.0,
+          "refused": 0.0,
+          "rows": {},
+          "steps": 0.0,
+          "wind_J": 0.0,
+          "worst": 0.0
+        },
+        "8": {
+          "cold": 0.0,
+          "formed": 0.0,
+          "forming": [],
+          "gas": 0.0,
+          "locked": 0.0,
+          "refused": 0.0,
+          "rows": {},
+          "steps": 0.0,
+          "wind_J": 0.0,
+          "worst": 0.0
+        }
+      },
+      "passed": true,
+      "phases": {},
+      "refinement": 0.0
+    },
+    "zero-fixed": {
+      "above": [],
+      "above_mass": 0.0,
+      "levels": {
+        "1": {
+          "cold": 0.0,
+          "formed": 0.0,
+          "forming": [],
+          "gas": 0.0,
+          "locked": 0.0,
+          "refused": 0.0,
+          "rows": {},
+          "steps": 0.0,
+          "wind_J": 0.0,
+          "worst": 0.0
+        },
+        "4": {
+          "cold": 0.0,
+          "formed": 0.0,
+          "forming": [],
+          "gas": 0.0,
+          "locked": 0.0,
+          "refused": 0.0,
+          "rows": {},
+          "steps": 0.0,
+          "wind_J": 0.0,
+          "worst": 0.0
+        },
+        "8": {
+          "cold": 0.0,
+          "formed": 0.0,
+          "forming": [],
+          "gas": 0.0,
+          "locked": 0.0,
+          "refused": 0.0,
+          "rows": {},
+          "steps": 0.0,
+          "wind_J": 0.0,
+          "worst": 0.0
+        }
+      },
+      "passed": true,
+      "phases": {},
+      "refinement": 0.0
+    },
+    "zero-ionized": {
+      "above": [],
+      "above_mass": 0.0,
+      "levels": {
+        "1": {
+          "cold": 0.0,
+          "formed": 0.0,
+          "forming": [],
+          "gas": 0.0,
+          "locked": 0.0,
+          "refused": 0.0,
+          "rows": {},
+          "steps": 0.0,
+          "wind_J": 0.0,
+          "worst": 0.0
+        },
+        "4": {
+          "cold": 0.0,
+          "formed": 0.0,
+          "forming": [],
+          "gas": 0.0,
+          "locked": 0.0,
+          "refused": 0.0,
+          "rows": {},
+          "steps": 0.0,
+          "wind_J": 0.0,
+          "worst": 0.0
+        },
+        "8": {
+          "cold": 0.0,
+          "formed": 0.0,
+          "forming": [],
+          "gas": 0.0,
+          "locked": 0.0,
+          "refused": 0.0,
+          "rows": {},
+          "steps": 0.0,
+          "wind_J": 0.0,
+          "worst": 0.0
+        }
+      },
+      "passed": true,
+      "phases": {},
+      "refinement": 0.0
+    }
+  },
+  "selected": {},
+  "thresholds": {
+    "synthetic-atomic": {
+      "density": 1.9392439657510668e-22,
+      "jump_atomic": 4.440892098500626e-16,
+      "jump_ionized": -0.13939657213991463,
+      "nH": 0.08811467738794117,
+      "reference": 0.08811467738794107
+    },
+    "synthetic-fixed": {
+      "density": 1.080066913079277e-22,
+      "jump_atomic": 0.2800584252795695,
+      "jump_ionized": 0.14691694681902923,
+      "nH": 0.0490756961394029,
+      "reference": 0.04907569613940287
+    },
+    "synthetic-ionized": {
+      "density": 1.4272814406528496e-22,
+      "jump_atomic": 0.13607064063177865,
+      "jump_ionized": 6.661338147750939e-16,
+      "nH": 0.06485230631423589,
+      "reference": 0.06485230631423584
+    },
+    "zero-atomic": {
+      "density": 5.586133544923149e-22,
+      "jump_atomic": 8.881784197001252e-16,
+      "jump_ionized": -0.5171015871700099,
+      "nH": 0.25382074862675835,
+      "reference": 0.2538207486267587
+    },
+    "zero-fixed": {
+      "density": 1.080066913079277e-22,
+      "jump_atomic": 1.0701379803347653,
+      "jump_ionized": -0.0003336549572616754,
+      "nH": 0.0490756961394029,
+      "reference": 0.04907569613940287
+    },
+    "zero-ionized": {
+      "density": 1.0792543979350942e-22,
+      "jump_atomic": 1.0708289226704562,
+      "jump_ionized": 8.881784197001252e-16,
+      "nH": 0.0490387773653513,
+      "reference": 0.04903877736535132
+    }
+  },
+  "unit": 2.932757921383556e+40
+}

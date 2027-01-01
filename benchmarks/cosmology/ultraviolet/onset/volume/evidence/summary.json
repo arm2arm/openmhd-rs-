@@ -1,0 +1,702 @@
+{
+  "cases": {
+    "fine": {
+      "synthetic-atomic": {
+        "cold": 0.0,
+        "dense": 0,
+        "eligible_mass": 0.0,
+        "forming": 0,
+        "four_to_eight": 0.0,
+        "gas": 59.8036701143253,
+        "gross": 0.0,
+        "locked": 0.0,
+        "opening_phases": {
+          "Exit": 2,
+          "Ordinary": 12
+        },
+        "passed": true,
+        "wind_J": 0.0,
+        "worst": 4.0649425161507827e-16
+      },
+      "synthetic-fixed": {
+        "cold": 6.933255279640304,
+        "dense": 14,
+        "eligible_mass": 59.8036701143253,
+        "forming": 2,
+        "four_to_eight": 0.0015577922363363417,
+        "gas": 59.799706715746375,
+        "gross": 0.0044037761988073385,
+        "locked": 0.003963398578926605,
+        "opening_phases": {
+          "Condensing": 2,
+          "Ordinary": 12
+        },
+        "passed": true,
+        "wind_J": 6.796215519529593e+48,
+        "worst": 2.76391194695816e-16
+      },
+      "synthetic-ionized": {
+        "cold": 6.910509783849883,
+        "dense": 6,
+        "eligible_mass": 31.453081447497986,
+        "forming": 2,
+        "four_to_eight": 0.0017444116968854395,
+        "gas": 59.80022871451564,
+        "gross": 0.0038237775662950686,
+        "locked": 0.0034413998096655615,
+        "opening_phases": {
+          "Condensing": 2,
+          "Ordinary": 12
+        },
+        "passed": true,
+        "wind_J": 5.901121052954888e+48,
+        "worst": 2.76391194695816e-16
+      },
+      "zero-atomic": {
+        "cold": 0.0,
+        "dense": 0,
+        "eligible_mass": 0.0,
+        "forming": 0,
+        "four_to_eight": 0.0,
+        "gas": 59.8036701143253,
+        "gross": 0.0,
+        "locked": 0.0,
+        "opening_phases": {
+          "Exit": 2,
+          "Ordinary": 12
+        },
+        "passed": true,
+        "wind_J": 0.0,
+        "worst": 4.632143797474148e-16
+      },
+      "zero-fixed": {
+        "cold": 6.933259736743914,
+        "dense": 14,
+        "eligible_mass": 59.8036701143253,
+        "forming": 2,
+        "four_to_eight": 0.0015577460930858988,
+        "gas": 59.79970671438069,
+        "gross": 0.004403777716245562,
+        "locked": 0.003963399944621005,
+        "opening_phases": {
+          "Condensing": 2,
+          "Ordinary": 12
+        },
+        "passed": true,
+        "wind_J": 6.79621786134642e+48,
+        "worst": 2.737159882050264e-16
+      },
+      "zero-ionized": {
+        "cold": 6.933318543566216,
+        "dense": 14,
+        "eligible_mass": 59.8036701143253,
+        "forming": 2,
+        "four_to_eight": 0.0015572638814929096,
+        "gas": 59.799705203826946,
+        "gross": 0.0044054561092777885,
+        "locked": 0.003964910498350011,
+        "opening_phases": {
+          "Condensing": 2,
+          "Ordinary": 12
+        },
+        "passed": true,
+        "wind_J": 6.798808074894643e+48,
+        "worst": 5.033908354411636e-16
+      }
+    },
+    "low-direct": {
+      "synthetic-atomic": {
+        "cold": 0.0,
+        "dense": 0,
+        "eligible_mass": 0.0,
+        "forming": 0,
+        "four_to_eight": 0.0,
+        "gas": 0.0,
+        "gross": 0.0,
+        "locked": 0.0,
+        "opening_phases": {},
+        "passed": true,
+        "wind_J": 0.0,
+        "worst": 0.0
+      },
+      "synthetic-fixed": {
+        "cold": 0.0,
+        "dense": 0,
+        "eligible_mass": 0.0,
+        "forming": 0,
+        "four_to_eight": 0.0,
+        "gas": 0.0,
+        "gross": 0.0,
+        "locked": 0.0,
+        "opening_phases": {},
+        "passed": true,
+        "wind_J": 0.0,
+        "worst": 0.0
+      },
+      "synthetic-ionized": {
+        "cold": 0.0,
+        "dense": 0,
+        "eligible_mass": 0.0,
+        "forming": 0,
+        "four_to_eight": 0.0,
+        "gas": 0.0,
+        "gross": 0.0,
+        "locked": 0.0,
+        "opening_phases": {},
+        "passed": true,
+        "wind_J": 0.0,
+        "worst": 0.0
+      },
+      "zero-atomic": {
+        "cold": 0.0,
+        "dense": 0,
+        "eligible_mass": 0.0,
+        "forming": 0,
+        "four_to_eight": 0.0,
+        "gas": 0.0,
+        "gross": 0.0,
+        "locked": 0.0,
+        "opening_phases": {},
+        "passed": true,
+        "wind_J": 0.0,
+        "worst": 0.0
+      },
+      "zero-fixed": {
+        "cold": 0.0,
+        "dense": 0,
+        "eligible_mass": 0.0,
+        "forming": 0,
+        "four_to_eight": 0.0,
+        "gas": 0.0,
+        "gross": 0.0,
+        "locked": 0.0,
+        "opening_phases": {},
+        "passed": true,
+        "wind_J": 0.0,
+        "worst": 0.0
+      },
+      "zero-ionized": {
+        "cold": 0.0,
+        "dense": 0,
+        "eligible_mass": 0.0,
+        "forming": 0,
+        "four_to_eight": 0.0,
+        "gas": 0.0,
+        "gross": 0.0,
+        "locked": 0.0,
+        "opening_phases": {},
+        "passed": true,
+        "wind_J": 0.0,
+        "worst": 0.0
+      }
+    },
+    "public": {
+      "synthetic-atomic": {
+        "cold": 2.490725865386623,
+        "dense": 1,
+        "eligible_mass": 6.78180306493963,
+        "forming": 1,
+        "four_to_eight": 0.0008519202793313418,
+        "gas": 59.72253838200679,
+        "gross": 0.0012020111161485088,
+        "locked": 0.001081810004533658,
+        "opening_phases": {
+          "Condensing": 1,
+          "Exit": 1,
+          "Ordinary": 12
+        },
+        "passed": true,
+        "wind_J": 1.855027647505794e+48,
+        "worst": 5.491552400269708e-16
+      },
+      "synthetic-fixed": {
+        "cold": 7.720202511069723,
+        "dense": 14,
+        "eligible_mass": 59.72362019201133,
+        "forming": 2,
+        "four_to_eight": 0.00018099001510474277,
+        "gas": 59.71927134311624,
+        "gross": 0.004832054327868429,
+        "locked": 0.004348848895081586,
+        "opening_phases": {
+          "Condensing": 2,
+          "Ordinary": 12
+        },
+        "passed": true,
+        "wind_J": 7.457164290765598e+48,
+        "worst": 4.664783361281886e-16
+      },
+      "synthetic-ionized": {
+        "cold": 7.713380419541322,
+        "dense": 5,
+        "eligible_mass": 27.36602691855242,
+        "forming": 2,
+        "four_to_eight": 0.00011280525296319954,
+        "gas": 59.71984020778163,
+        "gross": 0.0041999824774308445,
+        "locked": 0.003779984229687761,
+        "opening_phases": {
+          "Condensing": 2,
+          "Ordinary": 12
+        },
+        "passed": true,
+        "wind_J": 6.481706791230296e+48,
+        "worst": 2.6989782453047093e-16
+      },
+      "zero-atomic": {
+        "cold": 0.0,
+        "dense": 0,
+        "eligible_mass": 0.0,
+        "forming": 0,
+        "four_to_eight": 0.0,
+        "gas": 59.72362019201133,
+        "gross": 0.0,
+        "locked": 0.0,
+        "opening_phases": {
+          "Exit": 2,
+          "Ordinary": 12
+        },
+        "passed": true,
+        "wind_J": 0.0,
+        "worst": 2.4606779705404576e-16
+      },
+      "zero-fixed": {
+        "cold": 7.727148931184622,
+        "dense": 14,
+        "eligible_mass": 59.72362019201133,
+        "forming": 2,
+        "four_to_eight": 0.00014363991206423066,
+        "gas": 59.71926899434268,
+        "gross": 0.00483466407627879,
+        "locked": 0.004351197668650912,
+        "opening_phases": {
+          "Condensing": 2,
+          "Ordinary": 12
+        },
+        "passed": true,
+        "wind_J": 7.461191837091269e+48,
+        "worst": 4.049969247670004e-16
+      },
+      "zero-ionized": {
+        "cold": 7.727161042727799,
+        "dense": 14,
+        "eligible_mass": 59.72362019201133,
+        "forming": 2,
+        "four_to_eight": 0.00014389471188558378,
+        "gas": 59.71926734903232,
+        "gross": 0.00483649219888839,
+        "locked": 0.004352842978999551,
+        "opening_phases": {
+          "Condensing": 2,
+          "Ordinary": 12
+        },
+        "passed": true,
+        "wind_J": 7.464013123798418e+48,
+        "worst": 2.5646184949628514e-16
+      }
+    },
+    "resume": {
+      "synthetic-atomic": {
+        "cold": 2.490725865386623,
+        "dense": 1,
+        "eligible_mass": 6.78180306493963,
+        "forming": 1,
+        "four_to_eight": 0.0008519202793313418,
+        "gas": 59.72253838200679,
+        "gross": 0.0012020111161485088,
+        "locked": 0.001081810004533658,
+        "opening_phases": {
+          "Condensing": 1,
+          "Exit": 1,
+          "Ordinary": 12
+        },
+        "passed": true,
+        "wind_J": 1.855027647505794e+48,
+        "worst": 5.491552400269708e-16
+      },
+      "synthetic-fixed": {
+        "cold": 7.720202511069723,
+        "dense": 14,
+        "eligible_mass": 59.72362019201133,
+        "forming": 2,
+        "four_to_eight": 0.00018099001510474277,
+        "gas": 59.71927134311624,
+        "gross": 0.004832054327868429,
+        "locked": 0.004348848895081586,
+        "opening_phases": {
+          "Condensing": 2,
+          "Ordinary": 12
+        },
+        "passed": true,
+        "wind_J": 7.457164290765598e+48,
+        "worst": 4.664783361281886e-16
+      },
+      "synthetic-ionized": {
+        "cold": 7.713380419541322,
+        "dense": 5,
+        "eligible_mass": 27.36602691855242,
+        "forming": 2,
+        "four_to_eight": 0.00011280525296319954,
+        "gas": 59.71984020778163,
+        "gross": 0.0041999824774308445,
+        "locked": 0.003779984229687761,
+        "opening_phases": {
+          "Condensing": 2,
+          "Ordinary": 12
+        },
+        "passed": true,
+        "wind_J": 6.481706791230296e+48,
+        "worst": 2.6989782453047093e-16
+      },
+      "zero-atomic": {
+        "cold": 0.0,
+        "dense": 0,
+        "eligible_mass": 0.0,
+        "forming": 0,
+        "four_to_eight": 0.0,
+        "gas": 59.72362019201133,
+        "gross": 0.0,
+        "locked": 0.0,
+        "opening_phases": {
+          "Exit": 2,
+          "Ordinary": 12
+        },
+        "passed": true,
+        "wind_J": 0.0,
+        "worst": 2.4606779705404576e-16
+      },
+      "zero-fixed": {
+        "cold": 7.727148931184622,
+        "dense": 14,
+        "eligible_mass": 59.72362019201133,
+        "forming": 2,
+        "four_to_eight": 0.00014363991206423066,
+        "gas": 59.71926899434268,
+        "gross": 0.00483466407627879,
+        "locked": 0.004351197668650912,
+        "opening_phases": {
+          "Condensing": 2,
+          "Ordinary": 12
+        },
+        "passed": true,
+        "wind_J": 7.461191837091269e+48,
+        "worst": 4.049969247670004e-16
+      },
+      "zero-ionized": {
+        "cold": 7.727161042727799,
+        "dense": 14,
+        "eligible_mass": 59.72362019201133,
+        "forming": 2,
+        "four_to_eight": 0.00014389471188558378,
+        "gas": 59.71926734903232,
+        "gross": 0.00483649219888839,
+        "locked": 0.004352842978999551,
+        "opening_phases": {
+          "Condensing": 2,
+          "Ordinary": 12
+        },
+        "passed": true,
+        "wind_J": 7.464013123798418e+48,
+        "worst": 2.5646184949628514e-16
+      }
+    },
+    "zero": {
+      "synthetic-atomic": {
+        "cold": 2.488496530902119,
+        "dense": 1,
+        "eligible_mass": 6.781294920003363,
+        "forming": 1,
+        "four_to_eight": 0.0008566243163903309,
+        "gas": 59.71616674034843,
+        "gross": 0.0012010819635146033,
+        "locked": 0.0010809737671631434,
+        "opening_phases": {
+          "Condensing": 1,
+          "Exit": 1,
+          "Ordinary": 12
+        },
+        "passed": true,
+        "wind_J": 1.8535937141573487e+48,
+        "worst": 3.392495209119962e-16
+      },
+      "synthetic-fixed": {
+        "cold": 7.726585927230261,
+        "dense": 14,
+        "eligible_mass": 59.717247714115594,
+        "forming": 2,
+        "four_to_eight": 0.00021953623479054052,
+        "gas": 59.71289371080651,
+        "gross": 0.004837781454542157,
+        "locked": 0.0043540033090879405,
+        "opening_phases": {
+          "Condensing": 2,
+          "Ordinary": 12
+        },
+        "passed": true,
+        "wind_J": 7.466002793320031e+48,
+        "worst": 3.392495209119962e-16
+      },
+      "synthetic-ionized": {
+        "cold": 7.71958195665135,
+        "dense": 5,
+        "eligible_mass": 27.39782625746135,
+        "forming": 2,
+        "four_to_eight": 0.0001530004955735409,
+        "gas": 59.71346329448956,
+        "gross": 0.004204910695596437,
+        "locked": 0.003784419626036793,
+        "opening_phases": {
+          "Condensing": 2,
+          "Ordinary": 12
+        },
+        "passed": true,
+        "wind_J": 6.489312362283087e+48,
+        "worst": 3.392495209119962e-16
+      },
+      "zero-atomic": {
+        "cold": 0.0,
+        "dense": 0,
+        "eligible_mass": 0.0,
+        "forming": 0,
+        "four_to_eight": 0.0,
+        "gas": 59.717247714115594,
+        "gross": 0.0,
+        "locked": 0.0,
+        "opening_phases": {
+          "Exit": 2,
+          "Ordinary": 12
+        },
+        "passed": true,
+        "wind_J": 0.0,
+        "worst": 3.140238717857601e-16
+      },
+      "zero-fixed": {
+        "cold": 7.733451070005586,
+        "dense": 14,
+        "eligible_mass": 59.717247714115594,
+        "forming": 2,
+        "four_to_eight": 0.00018218356591004348,
+        "gas": 59.71289139462725,
+        "gross": 0.004840354987050792,
+        "locked": 0.004356319488345713,
+        "opening_phases": {
+          "Condensing": 2,
+          "Ordinary": 12
+        },
+        "passed": true,
+        "wind_J": 7.469974448732478e+48,
+        "worst": 4.515861760917682e-16
+      },
+      "zero-ionized": {
+        "cold": 7.733463659650972,
+        "dense": 14,
+        "eligible_mass": 59.717247714115594,
+        "forming": 2,
+        "four_to_eight": 0.00018243412917007262,
+        "gas": 59.712889747242606,
+        "gross": 0.004842185414434936,
+        "locked": 0.004357966872991443,
+        "opening_phases": {
+          "Condensing": 2,
+          "Ordinary": 12
+        },
+        "passed": true,
+        "wind_J": 7.472799292328951e+48,
+        "worst": 4.201714243767246e-16
+      }
+    }
+  },
+  "contrasts": {
+    "fine": {
+      "atomic": {
+        "dense_difference": 0,
+        "gross_difference": 0.0,
+        "gross_relative": null
+      },
+      "fixed": {
+        "dense_difference": 0,
+        "gross_difference": -1.5174382236859962e-09,
+        "gross_relative": -3.4457647990482343e-07
+      },
+      "ionized": {
+        "dense_difference": -8,
+        "gross_difference": -0.00058167854298272,
+        "gross_relative": -0.13203594101362592
+      },
+      "synthetic": {
+        "dense_difference": -14,
+        "gross_difference": -0.0044037761988073385,
+        "gross_relative": -1.0
+      },
+      "zero": {
+        "dense_difference": -14,
+        "gross_difference": -0.004403777716245562,
+        "gross_relative": -1.0
+      }
+    },
+    "low-direct": {
+      "atomic": {
+        "dense_difference": 0,
+        "gross_difference": 0.0,
+        "gross_relative": null
+      },
+      "fixed": {
+        "dense_difference": 0,
+        "gross_difference": 0.0,
+        "gross_relative": null
+      },
+      "ionized": {
+        "dense_difference": 0,
+        "gross_difference": 0.0,
+        "gross_relative": null
+      },
+      "synthetic": {
+        "dense_difference": 0,
+        "gross_difference": 0.0,
+        "gross_relative": null
+      },
+      "zero": {
+        "dense_difference": 0,
+        "gross_difference": 0.0,
+        "gross_relative": null
+      }
+    },
+    "public": {
+      "atomic": {
+        "dense_difference": 1,
+        "gross_difference": 0.0012020111161485088,
+        "gross_relative": null
+      },
+      "fixed": {
+        "dense_difference": 0,
+        "gross_difference": -2.609748410361233e-06,
+        "gross_relative": -0.0005397993261136991
+      },
+      "ionized": {
+        "dense_difference": -9,
+        "gross_difference": -0.0006365097214575451,
+        "gross_relative": -0.13160565452867667
+      },
+      "synthetic": {
+        "dense_difference": -13,
+        "gross_difference": -0.0036300432117199206,
+        "gross_relative": -0.7512422181977507
+      },
+      "zero": {
+        "dense_difference": -14,
+        "gross_difference": -0.00483466407627879,
+        "gross_relative": -1.0
+      }
+    },
+    "resume": {
+      "atomic": {
+        "dense_difference": 1,
+        "gross_difference": 0.0012020111161485088,
+        "gross_relative": null
+      },
+      "fixed": {
+        "dense_difference": 0,
+        "gross_difference": -2.609748410361233e-06,
+        "gross_relative": -0.0005397993261136991
+      },
+      "ionized": {
+        "dense_difference": -9,
+        "gross_difference": -0.0006365097214575451,
+        "gross_relative": -0.13160565452867667
+      },
+      "synthetic": {
+        "dense_difference": -13,
+        "gross_difference": -0.0036300432117199206,
+        "gross_relative": -0.7512422181977507
+      },
+      "zero": {
+        "dense_difference": -14,
+        "gross_difference": -0.00483466407627879,
+        "gross_relative": -1.0
+      }
+    },
+    "zero": {
+      "atomic": {
+        "dense_difference": 1,
+        "gross_difference": 0.0012010819635146033,
+        "gross_relative": null
+      },
+      "fixed": {
+        "dense_difference": 0,
+        "gross_difference": -2.5735325086349153e-06,
+        "gross_relative": -0.0005316825967350836
+      },
+      "ionized": {
+        "dense_difference": -9,
+        "gross_difference": -0.0006372747188384984,
+        "gross_relative": -0.13160890471866948
+      },
+      "synthetic": {
+        "dense_difference": -13,
+        "gross_difference": -0.0036366994910275534,
+        "gross_relative": -0.7517287676592095
+      },
+      "zero": {
+        "dense_difference": -14,
+        "gross_difference": -0.004840354987050792,
+        "gross_relative": -1.0
+      }
+    }
+  },
+  "failed": [],
+  "inputs": {
+    "fine.json": "1c8ed46f27658ee5f07c00d2d3f33a23a398d78e99d95d023dfd1b1657bbe10b",
+    "low-direct.json": "430b4a940c238cf85ded123056c9aff344a8abf3d4266194783deacbe23f58e3",
+    "public.json": "b7d98e6679d5b3e6efaa30a4606f10c95e028740b7dea54549cf04556b398f27",
+    "receipts.json": "418b15dda3d5b995c858a61f40c603382ce50c7b4444757ff61bf13bd7257a51",
+    "reduce.py": "ae596e150fb76043adc20e2029c1ca021f15399a7d13e1bfef8dd7b1ff762728",
+    "resume.json": "c03d27b1c1fbb2fc1ab228dc19e53536468e975ba3ec31fab198e1efefb96875",
+    "zero.json": "abe5d00af3068226de2c03fa22901e0f3a8264506aa236d3ee01a6fca98a3477"
+  },
+  "passed": true,
+  "same": true,
+  "thresholds": {
+    "synthetic-atomic": {
+      "density": 1.9392439657510668e-22,
+      "jump_atomic": 4.440892098500626e-16,
+      "jump_ionized": -0.13939657213991463,
+      "nH": 0.08811467738794117,
+      "reference": 0.08811467738794107
+    },
+    "synthetic-fixed": {
+      "density": 1.080066913079277e-22,
+      "jump_atomic": 0.2800584252795695,
+      "jump_ionized": 0.14691694681902923,
+      "nH": 0.0490756961394029,
+      "reference": 0.04907569613940287
+    },
+    "synthetic-ionized": {
+      "density": 1.4272814406528496e-22,
+      "jump_atomic": 0.13607064063177865,
+      "jump_ionized": 6.661338147750939e-16,
+      "nH": 0.06485230631423589,
+      "reference": 0.06485230631423584
+    },
+    "zero-atomic": {
+      "density": 5.586133544923149e-22,
+      "jump_atomic": 8.881784197001252e-16,
+      "jump_ionized": -0.5171015871700099,
+      "nH": 0.25382074862675835,
+      "reference": 0.2538207486267587
+    },
+    "zero-fixed": {
+      "density": 1.080066913079277e-22,
+      "jump_atomic": 1.0701379803347653,
+      "jump_ionized": -0.0003336549572616754,
+      "nH": 0.0490756961394029,
+      "reference": 0.04907569613940287
+    },
+    "zero-ionized": {
+      "density": 1.0792543979350942e-22,
+      "jump_atomic": 1.0708289226704562,
+      "jump_ionized": 8.881784197001252e-16,
+      "nH": 0.0490387773653513,
+      "reference": 0.04903877736535132
+    }
+  }
+}

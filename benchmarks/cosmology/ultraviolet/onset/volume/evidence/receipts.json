@@ -1,0 +1,340 @@
+{
+  "cases": {
+    "fine": {
+      "cpu": 1,
+      "folder": "threshold-f65ee58a45",
+      "image_digest": "sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "PROTOCOL.md": "b089f590cc40283783df44be101936ddff9939c421d8881a1246fa4196473857",
+        "build.json": "bd6d0faa1694b58bd025baa2afecae9c758159f47c88ac5c75c574f85a8605dc",
+        "compare.py": "e9cd7dabb35866c63aaa392299d2505014a1fa1dff3dc5b30c704534563d1cc4",
+        "parent.json": "81feacafacbdb49ee8fac403da2f62db950b4a8ade015c633de2ef583c823b76",
+        "reference.py": "00592d15735b2eba97955288fb134418d3a81d952784970495b3675e27ea965f",
+        "response.py": "9cc1b1fae7f7f8ad3f5797788442b262128272170c347beef0bafdc7d4eaed73",
+        "solver.gz": "3f6bea514b2fa889526d9c70120634d963d8e04f7e71759b80aea15ed9dc549a"
+      },
+      "memory": "4Gi",
+      "report": "1c8ed46f27658ee5f07c00d2d3f33a23a398d78e99d95d023dfd1b1657bbe10b",
+      "spec": "4e4a0afa428a9df3ca61068c1dbd43f33f4a4f3611bc58598b1e15cfea0d6fc9",
+      "workflow": {
+        "ended": "2027-01-01T09:14:11",
+        "name": "om26-uv-54bba77fa0-fine",
+        "run_number": "1.6",
+        "started": "2027-01-01T09:14:02",
+        "status": "finished"
+      }
+    },
+    "low-direct": {
+      "cpu": 1,
+      "folder": "threshold-a9f422ea01",
+      "image_digest": "sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "PROTOCOL.md": "b089f590cc40283783df44be101936ddff9939c421d8881a1246fa4196473857",
+        "build.json": "bd6d0faa1694b58bd025baa2afecae9c758159f47c88ac5c75c574f85a8605dc",
+        "compare.py": "e9cd7dabb35866c63aaa392299d2505014a1fa1dff3dc5b30c704534563d1cc4",
+        "parent.json": "d9f49db94ede7051f1482c1f9d60713bfa75e195e2056fa7a0440fedb6d45ab7",
+        "reference.py": "00592d15735b2eba97955288fb134418d3a81d952784970495b3675e27ea965f",
+        "response.py": "9cc1b1fae7f7f8ad3f5797788442b262128272170c347beef0bafdc7d4eaed73",
+        "solver.gz": "3f6bea514b2fa889526d9c70120634d963d8e04f7e71759b80aea15ed9dc549a"
+      },
+      "memory": "4Gi",
+      "report": "430b4a940c238cf85ded123056c9aff344a8abf3d4266194783deacbe23f58e3",
+      "spec": "0c0bc1e8531c608667286aac62c21b2cadb63659f40d148c3fe23f9996c08cb1",
+      "workflow": {
+        "ended": "2027-01-01T09:14:04",
+        "name": "om26-uv-22fc5bb8e8-low-direct",
+        "run_number": "1.2",
+        "started": "2027-01-01T09:13:58",
+        "status": "finished"
+      }
+    },
+    "public": {
+      "cpu": 1,
+      "folder": "threshold-9baf1ff427",
+      "image_digest": "sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "PROTOCOL.md": "b089f590cc40283783df44be101936ddff9939c421d8881a1246fa4196473857",
+        "build.json": "bd6d0faa1694b58bd025baa2afecae9c758159f47c88ac5c75c574f85a8605dc",
+        "compare.py": "e9cd7dabb35866c63aaa392299d2505014a1fa1dff3dc5b30c704534563d1cc4",
+        "parent.json": "88bb52046e52f613c219278390dc9cbb6d057609a871176de66d9322597cdfc8",
+        "reference.py": "00592d15735b2eba97955288fb134418d3a81d952784970495b3675e27ea965f",
+        "response.py": "9cc1b1fae7f7f8ad3f5797788442b262128272170c347beef0bafdc7d4eaed73",
+        "solver.gz": "3f6bea514b2fa889526d9c70120634d963d8e04f7e71759b80aea15ed9dc549a"
+      },
+      "memory": "4Gi",
+      "report": "b7d98e6679d5b3e6efaa30a4606f10c95e028740b7dea54549cf04556b398f27",
+      "spec": "e15fb6c116121300d86d906e4266626f39c0d53a87218456d883dc863f88eacf",
+      "workflow": {
+        "ended": "2027-01-01T09:14:12",
+        "name": "om26-uv-5a2853fc18-public",
+        "run_number": "1.6",
+        "started": "2027-01-01T09:14:06",
+        "status": "finished"
+      }
+    },
+    "resume": {
+      "cpu": 1,
+      "folder": "threshold-38ef7ea787",
+      "image_digest": "sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "PROTOCOL.md": "b089f590cc40283783df44be101936ddff9939c421d8881a1246fa4196473857",
+        "build.json": "bd6d0faa1694b58bd025baa2afecae9c758159f47c88ac5c75c574f85a8605dc",
+        "compare.py": "e9cd7dabb35866c63aaa392299d2505014a1fa1dff3dc5b30c704534563d1cc4",
+        "parent.json": "a862c92a8581b6fc7f326ba7f4ab2fe879092cbd2a22de06fd2963ff3f9ef40a",
+        "reference.py": "00592d15735b2eba97955288fb134418d3a81d952784970495b3675e27ea965f",
+        "response.py": "9cc1b1fae7f7f8ad3f5797788442b262128272170c347beef0bafdc7d4eaed73",
+        "solver.gz": "3f6bea514b2fa889526d9c70120634d963d8e04f7e71759b80aea15ed9dc549a"
+      },
+      "memory": "4Gi",
+      "report": "c03d27b1c1fbb2fc1ab228dc19e53536468e975ba3ec31fab198e1efefb96875",
+      "spec": "4cd09c87425db09d4794b87ba4316359e5c144efd0d7cdc34c994f550dac70f6",
+      "workflow": {
+        "ended": "2027-01-01T09:14:13",
+        "name": "om26-uv-78ae1000af-resume",
+        "run_number": "1.2",
+        "started": "2027-01-01T09:14:04",
+        "status": "finished"
+      }
+    },
+    "zero": {
+      "cpu": 1,
+      "folder": "threshold-c9fb4b01f8",
+      "image_digest": "sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "PROTOCOL.md": "b089f590cc40283783df44be101936ddff9939c421d8881a1246fa4196473857",
+        "build.json": "bd6d0faa1694b58bd025baa2afecae9c758159f47c88ac5c75c574f85a8605dc",
+        "compare.py": "e9cd7dabb35866c63aaa392299d2505014a1fa1dff3dc5b30c704534563d1cc4",
+        "parent.json": "cd665cd914edca1b4032d05f90c484971db480107aab1699c40d8d70ef7208da",
+        "reference.py": "00592d15735b2eba97955288fb134418d3a81d952784970495b3675e27ea965f",
+        "response.py": "9cc1b1fae7f7f8ad3f5797788442b262128272170c347beef0bafdc7d4eaed73",
+        "solver.gz": "3f6bea514b2fa889526d9c70120634d963d8e04f7e71759b80aea15ed9dc549a"
+      },
+      "memory": "4Gi",
+      "report": "abe5d00af3068226de2c03fa22901e0f3a8264506aa236d3ee01a6fca98a3477",
+      "spec": "7ca91c7049bf1416eab135b5036f51d33175e5949c0e526c9f1dd602f4f8ade9",
+      "workflow": {
+        "ended": "2027-01-01T09:14:09",
+        "name": "om26-uv-153f47d4de-zero",
+        "run_number": "1.6",
+        "started": "2027-01-01T09:14:00",
+        "status": "finished"
+      }
+    }
+  },
+  "current": {
+    "commands": [
+      {
+        "argv": [
+          "cargo",
+          "fmt",
+          "--all",
+          "--",
+          "--check"
+        ],
+        "name": "fmt",
+        "seconds": 2.408003082004143,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": 0,
+        "warnings": 0
+      },
+      {
+        "argv": [
+          "cargo",
+          "clippy",
+          "--locked",
+          "--offline",
+          "--workspace",
+          "--all-targets",
+          "--all-features"
+        ],
+        "name": "clippy",
+        "seconds": 20.15253529898473,
+        "sha256": "bc71dc2df7e1b06b34412e97b1f8d90ad1e7ec345a4c4f6096af624dac25bdc9",
+        "status": 0,
+        "warnings": 0
+      },
+      {
+        "argv": [
+          "cargo",
+          "test",
+          "--locked",
+          "--offline",
+          "-p",
+          "galaxy-ism",
+          "--example",
+          "uv-response"
+        ],
+        "name": "response",
+        "seconds": 0.9829050679982174,
+        "sha256": "6d39a8503c552b263df46e6085241f1f3c0ff544ecb59d060f0cf530674bd5d3",
+        "status": 0,
+        "warnings": 0
+      },
+      {
+        "argv": [
+          "cargo",
+          "test",
+          "--locked",
+          "--offline",
+          "-p",
+          "galaxy-ism"
+        ],
+        "name": "galaxy",
+        "seconds": 13.324684598017484,
+        "sha256": "a5865fdc8f4ae4d696acb87acbcb838e5a748121c81aca331759b1db276d2052",
+        "status": 0,
+        "warnings": 0
+      },
+      {
+        "argv": [
+          "cargo",
+          "build",
+          "--release",
+          "--locked",
+          "--offline",
+          "-p",
+          "galaxy-ism",
+          "--example",
+          "uv-response"
+        ],
+        "name": "solver",
+        "seconds": 1.301691878004931,
+        "sha256": "37f9345c5578b5c284aed7ec8ae38bd55fbad6e645a4e187281aeb2820a73ca1",
+        "status": 0,
+        "warnings": 0
+      }
+    ],
+    "cpu": 4,
+    "delta": "a5a345e8b23ed8b6c13b4009ab9d337d190fc6df559045b45eeebfdefdcdcbb5",
+    "folder": "threshold-343abb2797",
+    "format_diff": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "galaxy_passed": 91,
+    "image_digest": "sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "memory": "16Gi",
+    "plan": "343abb279758ffb0ef159e0d5ad2f68a17076a1b30cd2d62f6d244eccb2d8ade",
+    "report": "bd6d0faa1694b58bd025baa2afecae9c758159f47c88ac5c75c574f85a8605dc",
+    "response_passed": 2,
+    "rust": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+    "solver": {
+      "gz": "3f6bea514b2fa889526d9c70120634d963d8e04f7e71759b80aea15ed9dc549a",
+      "raw": "2962b271f55973714e3e0970c04b8eda82f9ef8ad847872b33e3cde9b61ddd9d"
+    },
+    "source": "70839fd97e31d280a3b8f9d17b3886fba180a58d",
+    "spec": "14d32313583df525a31c36898cb17ce5003dc36240356f6c1b01a2e9761d52e0",
+    "workflow": {
+      "ended": "2027-01-01T09:13:25",
+      "name": "om26-uv-9cfae10acd-root",
+      "run_number": "1.25",
+      "started": "2027-01-01T09:12:19",
+      "status": "finished"
+    }
+  },
+  "initial": {
+    "commands": [
+      {
+        "argv": [
+          "cargo",
+          "fmt",
+          "--all",
+          "--",
+          "--check"
+        ],
+        "name": "fmt",
+        "seconds": 2.473934031993849,
+        "sha256": "4e9b46e49682d72f88d0337063293b64f2d10d48bdcf16c5e3dda1e435f823ac",
+        "status": 1,
+        "warnings": 0
+      },
+      {
+        "argv": [
+          "cargo",
+          "clippy",
+          "--locked",
+          "--offline",
+          "--workspace",
+          "--all-targets",
+          "--all-features"
+        ],
+        "name": "clippy",
+        "seconds": 20.78462059298181,
+        "sha256": "45e517d3a04bd875b7e4fce8d8993a3bd1781eb66ebcf0e30a94391e32da65dd",
+        "status": 0,
+        "warnings": 0
+      },
+      {
+        "argv": [
+          "cargo",
+          "test",
+          "--locked",
+          "--offline",
+          "-p",
+          "galaxy-ism",
+          "--example",
+          "uv-response"
+        ],
+        "name": "response",
+        "seconds": 1.0614623759756796,
+        "sha256": "bc92ad92d2d706e0736768b0d9ca0b9775df14bc1e05a3b922e56a8edfc5ccda",
+        "status": 0,
+        "warnings": 0
+      },
+      {
+        "argv": [
+          "cargo",
+          "test",
+          "--locked",
+          "--offline",
+          "-p",
+          "galaxy-ism"
+        ],
+        "name": "galaxy",
+        "seconds": 13.452567040018039,
+        "sha256": "96077a36b30026f8d7a678ab0310652c746d0db3e3f04101a89dbfde50143f40",
+        "status": 0,
+        "warnings": 0
+      },
+      {
+        "argv": [
+          "cargo",
+          "build",
+          "--release",
+          "--locked",
+          "--offline",
+          "-p",
+          "galaxy-ism",
+          "--example",
+          "uv-response"
+        ],
+        "name": "solver",
+        "seconds": 1.273894484009361,
+        "sha256": "2c421e2a56e9c61cc96b317ed441ff3cf8bdb9e46dabf35e5babef687a590177",
+        "status": 0,
+        "warnings": 0
+      }
+    ],
+    "cpu": 4,
+    "delta": "f5834718aea52181458c96927c41e335979f0a97eed080cf1e3b390e54cc8cf4",
+    "folder": "threshold-a256726ec9",
+    "format_diff": "03a898c925973389c9d96ed2795feaf1b1b4006c97f969eb5eb169ebe0341d9e",
+    "galaxy_passed": 91,
+    "image_digest": "sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "memory": "16Gi",
+    "plan": "a256726ec9c6c61913abd683bbed110d859fdfd8ea5fba8d26fa1d771f2f1032",
+    "report": "de8ad815f284f3a860d4a492133bfe1e2e6c238136748b886ceb48989e3980cc",
+    "response_passed": 2,
+    "rust": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+    "solver": {
+      "gz": "6f5971db6d27a2b15be07b585fdc0a6cc93c561b301fb18cf04726b315933d93",
+      "raw": "6daaaa205329a66b9fbb092674446635b098dc16fb33838b9034e977f4a1ffac"
+    },
+    "source": "9e05778ca0c1b7a95f11342299a9d49d63d5de36",
+    "spec": "8c99fef3081c53b4ac8c8da3d4bfd13b5e2c36a5cfbf2011e7fe380d18e4df77",
+    "workflow": {
+      "ended": "2027-01-01T09:11:30",
+      "name": "om26-uv-9cfae10acd-root",
+      "run_number": "1.24",
+      "started": "2027-01-01T09:10:20",
+      "status": "finished"
+    }
+  }
+}
