@@ -1831,6 +1831,9 @@ galaxy population remain open.
     failed exact budget agreement. Four pairs using the divided solver
     at both rank counts agreed exactly. A prescribed host and zero
     ionizing radiation leave the forming-galaxy comparison open.
+    A [fixed-epoch test](../benchmarks/cosmology/cooling-tables/coupled/fuel/SEED.md)
+    found that the transfer cap extended seed assembly from one call
+    at 16³ and 32³ to four at 64³. All three MPI rank pairs agreed.
 
 - [ ] Combine the validated C2 solver with the cooling, multiphase interstellar medium, star formation and feedback model after its one-zone and isolated-galaxy tests pass. [Galaxy physics stages G3 and G4](GALAXY_MERGER_PLAN.md#dependency-order-and-acceptance)
   - The one-cell part exists since 24 December: primordial cooling, the two-phase gas of Springel & Hernquist (2003), star formation, supernova heating and metals. It passes its [registered checks](../benchmarks/g3/one-zone/README.md). A separate gas solver without a magnetic field now uses it in three-dimensional galaxies with gravity and star particles. One galaxy [keeps its disk for 1 Gyr](../benchmarks/galaxy/merger-3d/README.md) at two resolutions. Two of them [merge within 2.5 Gyr](../benchmarks/galaxy/merger-3d/README.md#two-galaxies-merge) at both resolutions. The starburst peak increases from 13.8 to 16.8 solar masses per year. In isolated galaxies, black holes that grow, heat the gas and merge exist since 25 December ([plan](galaxy/BLACK_HOLES.md), [results](../benchmarks/galaxy/black-holes/README.md)). The heated bubble failed on 32³ and passed on 64³ under its registered amendment.

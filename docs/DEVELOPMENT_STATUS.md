@@ -61,7 +61,8 @@ matched exactly. Summing those contributions in cell order or with
 one rounding per interval reproduced the two totals.
 All 16 cases using divided ownership passed, including four exact
 rank comparisons. The gas formed no stars. A prescribed stellar host
-activated the sink after expansion. Physical UV, multiphase gas and
+activated the sink after expansion. In [six fixed-epoch tests](../benchmarks/cosmology/cooling-tables/coupled/fuel/SEED.md)
+the seed took one transfer at 16³ and 32³ and four at 64³. Physical UV, multiphase gas and
 growth in a live halo remain open.
 
 ### Where the parallel work stands

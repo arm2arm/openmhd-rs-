@@ -59,3 +59,6 @@ To repeat, use [kernel.py](kernel.py), [case.py](case.py),
 [summary.json](evidence/summary.json) in a fresh REANA directory.
 Run `timeout 900 python3 -Bu kernel.py` and compare the file digest
 against [the receipt](evidence/kernel-receipt.json).
+
+The [subsequent source experiment](SEED.md) tested these capacities
+at 16³, 32³ and 64³ using a separate fixed-epoch gas state.

@@ -57,6 +57,12 @@ comparison changes the physical sampling volume and the fraction
 removed by the seed. It cannot establish spatial convergence of
 accretion in a resolved halo.
 
+A [separate fixed-epoch test](SEED.md) confirmed a change in the
+activation sequence. The seed required one transfer at 16³ and
+32³ but four at 64³. Only the next source call could accrete.
+These higher-resolution runs use a prescribed gas state. They do
+not extend the expanding histories above.
+
 ## Numerical checks
 
 The [initial serial test](PARTITION.md) **failed** exact agreement
