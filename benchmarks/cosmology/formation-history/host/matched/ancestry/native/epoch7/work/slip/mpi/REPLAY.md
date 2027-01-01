@@ -41,3 +41,18 @@ four inputs and `apertures.py`. Include its checked result under
 with the same resource limits and run `python3 -Bu tail.py 32`
 or `python3 -Bu tail.py 64`. Verify inputs and output against
 [the tail receipts](evidence/tail-receipts.json).
+
+## Workspace regression checks
+
+The [1 January 2027 receipts](evidence/workspace.json) cover both
+Cargo workspaces on REANA. The root at `5f3448e26` passed 2,104 tests
+with zero failures and 114 ignored across 135 harness summaries.
+The separate MPI workspace at `9c1006a42` passed four tests with
+zero failures and none ignored. Between the two builds the only
+Rust or manifest changes were the MPI examples. Both used
+`cargo test --workspace --locked --offline --no-fail-fast`. The
+root run used test optimization level one with debug assertions
+and overflow checks enabled. The [root preflight](../evidence/receipts.json)
+and MPI build record the formatting and Clippy invocations separately.
+The original serial cooling total comparison is a separate
+[scientific result](../../../../../../../../../cooling-tables/coupled/fuel/ROUNDING.md).
