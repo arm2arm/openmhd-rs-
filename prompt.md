@@ -5521,3 +5521,13 @@ The question was whether to make a cleaned copy of the thin-gas branch for GitHu
 > - Also finish the fixed-grid movie you already planned. Report it as soon as it is ready, in a progress message, and carry on with C and D.
 >
 > The compute limits, the no-push rule and the other limits of the task are unchanged.
+
+**16:39 UTC · Codex in Orca (coordinator follow-up)**
+
+> The owner asked for more cores to speed up the 2027 Voronoi runs. Please change the two pending digit jobs before they start, at about 17:45 CET.
+>
+> - khadapt (8219, the main movie): give it all 48 cores of the node that khp256 frees, and run it first. Editing the pending job is fine if digit.sh then uses 48 threads (it reads SLURM_CPUS_PER_TASK, so check that value too). Otherwise cancel your own pending job and resubmit it.
+> - khconst (8220): also 48 cores, on the next free node. kh2160 should free its node at about 18:27 CET. Do not let it run on the same cores as khadapt.
+> - Leave the running jobs 8210 and 8217 alone, and do not touch the C2 job 8218. If 8218 becomes ready first, it may go first.
+> - Measure seconds per step and the average cores used early in khadapt. From the finished ladder I get about 11,000 cell updates per second per core at 128 squared on 12 cores and about 6,300 at 256 squared on 30 cores, so scaling may be weak. If 48 cores give no real gain, say so and go back to two jobs side by side.
+> - Same solver, initial data, limits and outputs. Update your sync script if the job ids change.
