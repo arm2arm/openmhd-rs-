@@ -41,3 +41,18 @@ resolution and t = 1.5 using measured wall seconds per cell per
 synchronized interval, allowing for the Courant scaling with resolution.
 If a resolved comparison would exceed a 12-hour job, retain the pilot
 and cost estimate only. A pilot alone cannot validate a growth rate.
+
+## C2 · In-plane generator velocities, registered after C failures
+
+The first single-site-thick periodic runs at 64² and 128² fail the
+vertical test by t = 0.16 and 0.12. End a failed run early if it leaves
+the plane. Retain all original verdicts and histories.
+
+Repeat all three resolutions with the same limits and domain. Use the
+public Prepared velocity array to impose zero vertical **generator**
+speed before every Gas::step, with the original Courant estimate.
+Never reset any gas variable. Check gas vz independently. A site's own
+periodic images bound its cell vertically. The initial cuboid of the
+galaxy clipper marks the two uncut caps as walls, so test explicitly
+that the aligned extrusion stays planar. For digits require both split
+sites to start at mid-height and use only planar split proposals.
