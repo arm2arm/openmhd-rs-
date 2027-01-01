@@ -5501,3 +5501,23 @@ The question was whether to make a cleaned copy of the thin-gas branch for GitHu
 >
 > DONE MEANS
 > Part A has its verdict against the frozen limits. Part B has run at two resolutions. The movie and poster exist and you have looked at them. Report: full absolute paths of the movie, poster and README; the measured growth against the reference; the solver, mesh and cell counts; compute used; what failed or stays uncertain; branch and commit.
+
+**16:07 UTC · Codex in Orca (coordinator follow-up)**
+
+> The owner asked why this is not on an adaptive moving Voronoi mesh, and about adaptive timesteps too. They want the project's own method, so please add it. Keep what you have: let jobs 8209 and 8210 finish, and keep the fixed-grid results as the high-resolution reference.
+>
+> PART C: moving, adaptive Voronoi version (this becomes the main movie)
+> - Look at crates/galaxy-sim, Gas in src/gas.rs with src/gas/adapt.rs. It is a periodic moving Voronoi gas solver whose rotating-vortex test passed at 16, 32 and 64 cells across with order 2.49 (benchmarks/galaxy/merger-3d). That is relevant evidence for shear flow, so check it before concluding that no moving mesh is reliable here. Use a thin periodic layer if it has no true 2D mode, and check that the layer stays two-dimensional.
+> - First repeat the clean one-mode test of Part A on the moving mesh at three resolutions, with limits frozen and committed before measuring. Then run "2027".
+> - Adaptive cells: split and merge where the digit edges and vortices need it, if the existing split/merge code can be called without changing core numerics. Compare with the same run at fixed cell count. Report splits, merges, cell-count range and conservation.
+> - If it fails, keep the failure on record and say why. Do not change core solvers.
+>
+> PART D: individual timesteps
+> - As far as I can see, the galaxy-sim gas uses one common step, while MovingSteps3 and AdaptiveSteps3 in crates/mhd-vector-pot combine moving cells, split/merge and up to four timestep levels but are slow and tested on small meshes. Confirm this in the source.
+> - Time a small case there first. If it is affordable, run the one-mode test with equal and with individual timesteps, and report the difference in the answer and in the number of cell updates. If it is not affordable, give the measured cost and stop there.
+>
+> MOVIE
+> - Main movie: the Voronoi "2027" run, with a passage that zooms in on the real cells so the moving and adapting mesh is visible. Draw the actual cells from the run. Same format and checks as before.
+> - Also finish the fixed-grid movie you already planned. Report it as soon as it is ready, in a progress message, and carry on with C and D.
+>
+> The compute limits, the no-push rule and the other limits of the task are unchanged.
