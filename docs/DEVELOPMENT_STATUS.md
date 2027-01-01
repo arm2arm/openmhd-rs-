@@ -56,6 +56,9 @@ found a 0.347% increase in radiation loss and a 0.00151% increase in
 the conditional Bondi rate. Doubling the grid resolution reduced the
 rate by 0.823% as the 40-neighbour radius halved. The initial serial
 and MPI comparison failed exact agreement in two radiation totals.
+[All 16,384 individual losses](../benchmarks/cosmology/cooling-tables/coupled/fuel/ROUNDING.md)
+matched exactly. Summing those contributions in cell order or with
+one rounding per interval reproduced the two totals.
 All 16 cases using divided ownership passed, including four exact
 rank comparisons. The gas formed no stars. A prescribed stellar host
 activated the sink after expansion. Physical UV, multiphase gas and

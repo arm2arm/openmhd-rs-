@@ -60,7 +60,9 @@ accretion in a resolved halo.
 
 The [initial serial test](PARTITION.md) **failed** exact agreement
 in two accumulated radiation fields. The original runs and verdict
-are preserved. The separate MPI series kept the divided solver on
+are preserved. An [independent reconstruction](ROUNDING.md) found
+all 16,384 cell losses identical. The two summation methods reproduce
+the discrepancy exactly. The separate MPI series kept the divided solver on
 both one and three processes. All 16 jobs passed individual checks,
 and all four matched rank pairs agreed exactly. Both four-interval
 carbon controls at 16³ also reproduced the original three-rank result.
