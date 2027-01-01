@@ -62,6 +62,11 @@ def reduce(cases, records):
         ref = cases[name("direct", side, 4)]["values"]
         need(data["FIRST"] == ref["FIRST"] and data["UNITS"] == ref["UNITS"], key+" IC")
     need(len(set(identities.values())) == 3 and identities["direct"] == "00"*32, "model")
+    previous = json.loads(Path("reference.json").read_bytes())
+    need(digest(Path("reference.json")) == records["reference"] and
+         previous["plan"]["ranks"] == 3 and previous["audit"]["passed"] and
+         previous["values"] == values["carbon-16-4-3"] == values["carbon-16-4-1"],
+         "original three-rank comparison")
     mpi = {name(*k): values[name(*k, 3)] == values[name(*k)] for k in pairs}
     time = {f"{m}-{n}": compare(values[name(m, n, 8)], values[name(m, n, 4)])
             for m, n in product(MODES, SIDES)}
@@ -87,7 +92,7 @@ def reduce(cases, records):
 
 
 if __name__ == "__main__":
-    files = [Path(p) for p in ("cases.json", "receipts.json", "case.py", "reduce.py")]
+    files = [Path(p) for p in ("cases.json", "receipts.json", "reference.json", "case.py", "reduce.py")]
     result = reduce(*(json.loads(p.read_bytes()) for p in files[:2]))
     result["inputs"] = {p.name: digest(p) for p in files}
     out = Path("result.json")
