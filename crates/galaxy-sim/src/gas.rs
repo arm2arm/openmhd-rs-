@@ -212,6 +212,16 @@ impl Columns {
     }
 }
 
+enum SlipWork {
+    FinalDensity,
+    TransportedMass,
+}
+
+struct SlipTransfers<'a> {
+    volumes: &'a [f64],
+    donor_density: Option<&'a [f64]>,
+}
+
 /// The gas and its mesh.
 #[derive(Clone)]
 pub struct Gas {
@@ -859,12 +869,33 @@ impl Gas {
         self.transport(prepared, dt, false)
     }
 
+    /// Like [`Self::step`], but count the actual mass of each volume correction
+    /// in [`Moved::lags`]. This changes only the work diagnostic returned to
+    /// the caller. The gas update and the default cosmology step are unchanged.
+    pub fn step_with_transport_work(
+        &mut self,
+        prepared: &Prepared,
+        dt: f64,
+    ) -> Result<Moved, GasError> {
+        self.transport_work(prepared, dt, false, SlipWork::TransportedMass)
+    }
+
     /// The G3 source requires nonnegative metal and cold cloud masses.
     pub(crate) fn transport(
         &mut self,
         prepared: &Prepared,
         dt: f64,
         check_reservoirs: bool,
+    ) -> Result<Moved, GasError> {
+        self.transport_work(prepared, dt, check_reservoirs, SlipWork::FinalDensity)
+    }
+
+    fn transport_work(
+        &mut self,
+        prepared: &Prepared,
+        dt: f64,
+        check_reservoirs: bool,
+        work: SlipWork,
     ) -> Result<Moved, GasError> {
         let domain = self.domain.later(dt);
         let mut course = self.course(prepared, domain, dt);
@@ -898,7 +929,7 @@ impl Gas {
         let mut retries = 0;
         // They follow from the motion of the sites alone and serve all trials.
         let mut slips = None;
-        let (mut cells, [first, second], slips) = loop {
+        let (mut cells, [first, second], slips, density) = loop {
             let slopes_now = &slopes[..];
             let predicted: Vec<_> = (0..self.len())
                 .into_par_iter()
@@ -1031,7 +1062,14 @@ impl Gas {
                         trial,
                     },
                 );
-                break (cells, [first, second], std::mem::take(slips));
+                // Keep only the accepted trial. A boost changes velocity, never density.
+                let density = match work {
+                    SlipWork::TransportedMass if !slips.is_empty() => {
+                        Some(predicted.iter().map(|q| q.density).collect::<Vec<_>>())
+                    }
+                    _ => None,
+                };
+                break (cells, [first, second], std::mem::take(slips), density);
             }
             // Cells without thermal energy, and their neighbours, repeat the
             // step without gradients. All faces stay conservative.
@@ -1082,7 +1120,11 @@ impl Gas {
             return Err(GasError::Empty(lowest as usize));
         }
         let speeds = [&velocities[..], &velocities_after];
-        let lags = self.lags(new_mesh, speeds, &cells, [&first, &second], &slips, dt);
+        let transfers = SlipTransfers {
+            volumes: &slips,
+            donor_density: density.as_deref(),
+        };
+        let lags = self.lags(new_mesh, speeds, &cells, [&first, &second], transfers, dt);
         self.added += added;
         self.cells = cells;
         let old = mesh.map(|mesh| {
@@ -1107,7 +1149,7 @@ impl Gas {
         velocities: [&[Vec3]; 2],
         cells: &[Conserved],
         fluxes: [&[(Row, f64)]; 2],
-        slips: &[f64],
+        transfers: SlipTransfers<'_>,
         dt: f64,
     ) -> Vec<Vec3> {
         // Seen as at the start of the step or, after leaving through a side, at its end.
@@ -1130,11 +1172,13 @@ impl Gas {
                     }
                     let (left, right) = (face.left as usize, face.right as usize);
                     let mut mass = 0.5 * dt * fluxes[which][index].0[0];
-                    if which == 1 && !slips.is_empty() {
-                        // As in `step`, up to the prediction of the density.
-                        let slip = slips[index];
+                    if which == 1 && !transfers.volumes.is_empty() {
+                        let slip = transfers.volumes[index];
                         let giver = if slip > 0.0 { right } else { left };
-                        mass -= slip * cells[giver].mass / mesh.shapes[giver].volume;
+                        mass -= match transfers.donor_density {
+                            Some(density) => slip * density[giver],
+                            None => slip * cells[giver].mass / mesh.shapes[giver].volume,
+                        };
                     }
                     let centers = sub(mesh.shapes[right].center, mesh.shapes[left].center);
                     let sign = if which == 0 { 0.5 } else { -0.5 };
@@ -2029,6 +2073,54 @@ mod tests {
             tracers: [0.0; TRACERS],
         };
         Gas::new(Domain::cube(1.0, true), 5.0 / 3.0, motion, sites, still).unwrap()
+    }
+
+    /// Reflecting walls let us check all face transfers from endpoint data alone.
+    #[test]
+    fn work_tracks_the_first_mass_moment() {
+        let sites = scattered(Motion::Fixed, 0.6).sites;
+        let domain = Domain::cube(1.0, false);
+        let state = |[x, y, z]: Vec3| Primitive {
+            density: 1.0 + x + 0.5 * y * z,
+            velocity: [0.4 - x, 0.3 * z, y * x - 0.25],
+            pressure: 1.0,
+            tracers: [0.0; TRACERS],
+        };
+        let moment = |gas: &Gas| {
+            (0..gas.len()).fold([0.0; 3], |sum, i| {
+                shift(sum, gas.cells[i].mass, gas.center(i))
+            })
+        };
+        let dt = 0.01;
+        for motion in [Motion::Fixed, Motion::Collapsing] {
+            let mut gas = Gas::new(domain, 5.0 / 3.0, motion, sites.clone(), state).unwrap();
+            let mut control = gas.clone();
+            let opening = moment(&gas);
+            let before = gas.total();
+            let ready = gas.prepare();
+            let old = control.step(&ready, dt).unwrap();
+            let new = gas.step_with_transport_work(&ready, dt).unwrap();
+            assert_eq!(gas.cells, control.cells);
+            assert_eq!(gas.sites, control.sites);
+            assert_eq!(new.slips, old.slips);
+            let after = gas.total();
+            assert!((after.mass - before.mass).abs() < 1e-12);
+            let change = sub(moment(&gas), opening);
+            let expected = shift(change, -0.5 * dt, add(before.momentum, after.momentum));
+            let error = |step: &Moved| {
+                let lag = step.lags.iter().copied().fold([0.0; 3], add);
+                norm(sub(lag, expected))
+            };
+            let (prior, actual) = (error(&old), error(&new));
+            eprintln!("{motion:?} final-density={prior:e} transported={actual:e}");
+            assert!(actual < 1e-12, "{actual:e}");
+            if motion == Motion::Fixed {
+                assert_eq!(old.lags, new.lags);
+            } else {
+                assert!(new.slips.iter().any(|&v| v != 0.0));
+                assert!(prior > 1e-12, "{prior:e}");
+            }
+        }
     }
 
     /// A site off the centre of its cell stays there as long as no face is seen under a
