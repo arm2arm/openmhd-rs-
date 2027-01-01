@@ -88,6 +88,11 @@ first order. At a fixed density, the synthetic gas can be cooler
 while carrying more thermal energy per unit mass because it is much
 more ionized. The fixed eligibility threshold misses its nominal
 pressure target in **all nine** synthetic tests, by up to 8.31%.
+These one-zone checks use the full supernova heat budget.
+The [wind-enabled pressure check](onset/volume/README.md) measures a
+14.69% excess over the ionized pressure target at a = 0.205 using
+the box calibration. Changing the density threshold strongly affects
+which measured cells can still form stars.
 The [pressure matching study](onset/README.md) found a join at
 10⁴ K in all 22 cases, but the thermal prescription missed full density
 coverage at six illuminated epochs. Keep the same threshold for these

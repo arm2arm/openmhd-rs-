@@ -50,6 +50,18 @@ Inside 200 physical kpc/h the median changes across eight haloes
 were 5.84 and 4.01 parts per million of absolute work. The effect on halo
 profiles over an entire evolution remains unmeasured.
 
+### UV and the star formation threshold
+
+The [wind-enabled source check](../benchmarks/cosmology/ultraviolet/onset/volume/README.md)
+passed on five saved snapshots. On the standard 64³ endpoint, switching
+the field at fixed threshold reduced smooth formation by 0.054%.
+Matching the ordinary 10⁴ K pressure under synthetic UV reduced it
+by 75.1%. One of the two forming cells stopped forming stars.
+Both did so on the tighter-clock state. These 1 Myr calculations
+hold volume and redshift fixed. The changed-rank restart matched
+exactly. The new example passed two tests alongside 91 galaxy-ism
+tests, formatting and workspace Clippy on REANA.
+
 ### Cooling and black hole fuel
 
 The [hot carbon experiment](../benchmarks/cosmology/cooling-tables/coupled/fuel/README.md)

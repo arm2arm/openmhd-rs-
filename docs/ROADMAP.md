@@ -1824,6 +1824,14 @@ threshold choice under UV, physical enriched multiphase gas and converged
 galaxy population remain open.
 
 - [ ] [#546](https://github.com/arm2arm/openmhd-rs-/issues/546) Couple the evolving ultraviolet background to H I, He I and He II ionization and heating. Specify the treatment before the table begins, resolve the reionization transitions in time and check the thermal history, energy budget and star formation threshold. Verify that serial, MPI and restarted runs use the same rates. Use a matched zero-UV control.
+  - The [wind-enabled threshold check](../benchmarks/cosmology/ultraviolet/onset/volume/README.md)
+    recovered the box calibration of 0.049076 H cm⁻³. The synthetic UV
+    pressure exceeds its ionized target by 14.69% at a = 0.205.
+    In a 1 Myr source calculation on the standard 64³ endpoint,
+    matching ordinary gas at 10⁴ K lowered gross formation by 75.1%.
+    The changed-rank restart gave identical responses. Only two
+    cells formed stars under the fixed rule. Keep the calibration
+    unchanged pending an evolving comparison with physical rates.
 - [ ] [#547](https://github.com/arm2arm/openmhd-rs-/issues/547) Add cooling and heating tables that depend on physical density, temperature, redshift and metallicity. Record composition, radiation, units, provenance and input hashes. Test interpolation and bounds, recover the matched primordial limit and measure enriched gas cooling times, equilibrium, energy conservation and convergence in a matched expanding volume. Count each UV and microwave term once.
   - In [uniform hot gas](../benchmarks/cosmology/cooling-tables/coupled/fuel/README.md)
     carbon increased the integrated cooling loss by 0.347% and the

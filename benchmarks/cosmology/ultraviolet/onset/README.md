@@ -12,6 +12,11 @@ physical reionization table.
 [Detailed reduction](evidence/overview.json) ·
 [Case records](evidence/receipts.json) · [Workflow records](evidence/workflows.json) · [Replay](#replay)
 
+The [wind-enabled comparison](volume/README.md) repeats the pressure
+match with the 25% energy reservation used in the expanding boxes.
+Its fixed threshold is 0.049076 H cm⁻³. The thresholds below refer to
+the separate calculation with no wind reservation.
+
 ## Thresholds
 
 The 22 REANA comparisons use binary64. Each compares five prescriptions.
