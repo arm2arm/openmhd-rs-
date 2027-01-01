@@ -5,6 +5,11 @@ The rules are in [PROTOCOL.md](PROTOCOL.md). They were written on 30 December 20
 **The first comparison fails.** All limits on the boxes of this project hold, but three of thirteen against AREPO do not.
 In thin gas the field is up to 1.7 times too strong. There the right answer is known without any code, and AREPO has it.
 
+On 1 January 2027 the [local curl trial](thin/README.md) reduced
+the thin-gas excess at z = 3 but triggered the magnetic pressure
+guard at 32³ before z = 0. No 64³ trial followed. The original
+results and limits below are unchanged.
+
 The [divided periodic gas comparison](divided/README.md) tests the opt-in
 MPI path on a small gas box. The external limits below are unchanged.
 

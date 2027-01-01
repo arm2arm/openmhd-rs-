@@ -23,6 +23,10 @@ read from scontrol during the session.
 | 8165 | [Five paired release controls](waves.txt) | 32 | 32 | 15 | 303 | 9696 |
 | 8166 | Affine and smooth curl | 4 | 4 | 2 | 1 | 4 |
 | 8167 | Static native replay including build | 8 | 12 | 5 | 16 | 128 |
+| 8168 | Trial 32³, pressure guard, exit 1 | 48 | 48 | 35 | 379 | 18192 |
+| 8169 | Nine trial and 13 original snapshots | 4 | 8 | 8 | 24 | 96 |
+| 8170 | Initial bytes, restart pair and historical verdicts | 1 | 2 | 2 | 5 | 5 |
+| 8171 | Patch comparison and archive replay | 1 | 2 | 2 | 4 | 4 |
 
 The first setup used an archive mount absent on pilot nodes. Job 8157
 identified the shared pilot volume. Only copies were used there.
@@ -62,3 +66,25 @@ At 12:59 CET origin/main remained 25c466285035d64c9b2282d6bdf58d132b077ba0
 and PR 574 was unmerged with its workspace test still running.
 Freeze the above tested executable for the trial. A later branch
 integration cannot retroactively qualify that source.
+
+## Stop
+
+Job 8168 ran from 13:00:22 to 13:06:41 CET. Job 8169 was expected
+to take under a minute from 8160 and the two small audits a few
+seconds each. The total including all failures is 32,273 allocated
+core seconds, **8.965 core hours**. There is no outstanding job.
+No fine run was submitted. No full workspace test was run for
+this bounded package experiment.
+
+The evolution was admitted at 424595680247af09799fe370f7e0f4d52576f635.
+The partial reader is at 9c7b8a41c and the initial audit at 9c804c5d3.
+After the unsuccessful run, 77d4629dc retained the failed source and
+tests as a patch against the original base and restored the solver.
+PR 574 landed on main as fb9f8e036cbe49faf24d5a9dc1de7af5d99ba7f7
+after the trial. Local merge 2f3385d6a5bc464819afc2109ead302e3830ecdf
+integrated that main with both UTC histories. Its changes include
+the magnetic driver, fits, checkpoint and MPI paths. The original
+protocol, field, frozen and table readers and reference rows were
+unchanged. The final [audit](audit.txt) on
+b747c8c5fb03e8b74ac6694b58e5b53d6bc46484 checked the replay after
+integration. No candidate evolution used the later MPI code.

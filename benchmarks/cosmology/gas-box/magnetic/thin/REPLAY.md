@@ -46,6 +46,19 @@ rejects missing and malformed rows and replays checked-in decisions.
 
 ## Candidate
 
+**Rejected.** For source inspection use the [archived patch](local-curl.patch)
+against 25c466285035d64c9b2282d6bdf58d132b077ba0. In an empty
+staging directory extract the Rust workspace from that revision,
+then apply the patch there. Do not apply it to the later main.
+The measured files are also in 2b2b74b8087cd685b87c49c2ffe336d149a3d725.
+Keep `D` pointing to the absolute path of this evidence directory
+when working from the staging tree. These are historical commands.
+
+```sh
+git apply --check "$D/local-curl.patch"
+git apply "$D/local-curl.patch"
+```
+
 ```sh
 cargo fmt -p galaxy-sim --check
 cargo clippy --locked --offline -p galaxy-sim --all-targets --all-features -- -D warnings
@@ -64,14 +77,19 @@ controls pass, with 48 Rayon threads.
 
 ```sh
 "$CARGO_TARGET_DIR/release/examples/cosmic-box" gas-magnetic "$DATA/particles.csv" 4 1 0.53 "$DATA/local32" 1e-14 --local-curl
-python3.12 "$D/trace.py" "$DATA/local32" "$DATA/arepo32" "$DATA/local-trace.json" candidate
-python3.12 "$D/decide.py" 32 "$DATA/local32" "$DATA/result-32.json"
 ```
 
-Stop unless all registered coarse checks hold and admission is recorded.
-The fine command, conditional on that decision, uses group 2, limit
-4.8 hours and a fresh local64 folder. Pass 64, that directory, an
-output path and the recorded result-32.json to decide.py.
+The evolution exited 1. For the actual archived outputs use
+
+```sh
+python3.12 "$D/trace.py" "$DATA/local32" "$DATA/arepo32" "$DATA/local-trace.json" incomplete
+python3.12 "$D/initial.py" "$DATA/native32/a-0.0156.bin" "$DATA/local32/a-0.0156.bin" "$DATA/initial.json"
+python3.12 "$D/replay.py" --original "$DATA/original.json"
+```
+
+Only a completed history could use `candidate` in place of
+`incomplete` and pass 32, its folder and an output path to decide.py.
+The stop bars the fine comparison.
 Keep divergence separate for each code. For this solver
 `magnetic::resolution::divergence` gives the velocity-style linear
 gradient trace and arithmetic field flux through faces, reported as
@@ -79,9 +97,8 @@ gradient trace and arithmetic field flux through faces, reported as
 
 After observing large peaks in the candidate history during the
 evolution, add peak density and both weighted means as diagnostics,
-without introducing a new gate. If the run terminates before the last
-epoch, replace `candidate` in the trace command with `incomplete`.
-This only accepts a prefix of fewer than 13 epochs, marks admission
+without introducing a new gate. Incomplete mode accepts only a prefix
+of fewer than 13 epochs, marks admission
 false and does not compute endpoint checks. Never pass a partial
 history to the admission step. The initial [baseline](baseline.json)
 is at a8890a2e6 plus its reduction in 8bdf103b0, before the extra
