@@ -1,0 +1,8 @@
+78a3278174d2054de49d1c3f71297913eef807584cae7cc2bdf4b2f1736ae2b8  crates/galaxy-sim/examples/cosmic-box.rs
+69d7d335169ac124d15750abdf3d8357653a372fd7889d902caff1e985b6829a  crates/galaxy-sim/src/magnetic/carried.rs
+b39f8467937d86e8e7fa85cee6844fe34b9dd375a0b1c4586bebb0315cfa22f5  crates/galaxy-sim/src/magnetic/carried/tests.rs
+0b21d92d22a27ad19fc6401ed5ccd29b6a686a24d55501175ec483ea0e04889a  crates/galaxy-sim/src/magnetic/resolution.rs
+2fb2953d2d47420ec6da240ab8af8caf62bb4bc42947c1f942fdbf639ae95ac4  crates/galaxy-sim/tests/cosmic_magnetic.rs
+e0794491e98143534edf1959df9eeea75ee2b467660b6b1ff6856ddf6d90f9e4  crates/galaxy-sim/examples/probe.rs
+202ef75e880e9311fde9fe6906ef14dbee7c4bd2127ad596b3ec608a4ce6226d  ../material-target/release/examples/cosmic-box
+47bf5ff4615bc96c91deba8f7d54ba794fc0b49187660829ed0c3f8a43969aca  ../particles.csv
