@@ -1833,6 +1833,12 @@ galaxy population remain open.
     cells formed stars under the fixed rule. Keep the calibration
     unchanged pending an evolving comparison with physical rates.
 - [ ] [#547](https://github.com/arm2arm/openmhd-rs-/issues/547) Add cooling and heating tables that depend on physical density, temperature, redshift and metallicity. Record composition, radiation, units, provenance and input hashes. Test interpolation and bounds, recover the matched primordial limit and measure enriched gas cooling times, equilibrium, energy conservation and convergence in a matched expanding volume. Count each UV and microwave term once.
+  - In the [expanding enrichment test](../benchmarks/cosmology/cooling-tables/coupled/feedback/expanding/README.md),
+    the opening abundance controlled the first step. Fresh metals changed
+    cooling on the second. A two-rank checkpoint restored on three simulated
+    ranks matched exactly. An earlier step could leave the table after
+    stellar return. The corrected solver rejects that trial on every owner.
+    The metal dependence is manufactured. Physical enriched rates remain open.
   - In [uniform hot gas](../benchmarks/cosmology/cooling-tables/coupled/fuel/README.md)
     carbon increased the integrated cooling loss by 0.347% and the
     conditional Bondi rate by 0.00151%. The initial serial comparison

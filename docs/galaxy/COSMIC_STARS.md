@@ -40,7 +40,10 @@ The [thermal selection](../../crates/galaxy-sim/src/cosmic/thermal.rs)
 accepts either direct primordial rates, a generated primordial grid with
 passive metals, or `ThermalHistory::tabulated` for composition-dependent
 exchange. The latter binds the opening cell metal mass fraction for
-the entire implicit solve. Returned metals affect the next step. The
+the entire implicit solve. [Returned metals](../../benchmarks/cosmology/cooling-tables/coupled/feedback/expanding/README.md)
+affect the next step. If the final abundance exceeds the selected
+table after stellar or sink transfers, every owner rejects the trial.
+The passive grid still evaluates the zero-metal plane. The
 [lookup](../../benchmarks/cosmology/cooling-tables/MODEL.md)
 replaces the direct rates in the phase, cooling and heating calculations.
 It includes gross photoheating and adds signed CMB exchange exactly once.

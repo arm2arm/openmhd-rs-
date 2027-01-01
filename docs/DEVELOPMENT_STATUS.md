@@ -50,6 +50,14 @@ Inside 200 physical kpc/h the median changes across eight haloes
 were 5.84 and 4.01 parts per million of absolute work. The effect on halo
 profiles over an entire evolution remains unmeasured.
 
+### Metal return in expanding gas
+
+The [new two-step check](../benchmarks/cosmology/cooling-tables/coupled/feedback/expanding/README.md)
+caught a step that committed gas outside the cooling table after stellar
+return. The corrected solver rolls it back. With adequate table coverage
+the first step matched the pristine control exactly and the second used
+the returned metals. The abundance dependence is artificial.
+
 ### UV and the star formation threshold
 
 The [wind-enabled source check](../benchmarks/cosmology/ultraviolet/onset/volume/README.md)
