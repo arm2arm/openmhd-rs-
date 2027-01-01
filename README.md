@@ -325,7 +325,8 @@ orbit. Refinement acts on the displayed mesh, with the gas evolved on a fixed gr
 [![Cyan magnetic field lines thread amber current sheets beside a violet gas density slice at t = 0.833](docs/images/orszag_tang_vortex/Orszag-Tang-poster.jpg)](docs/images/orszag_tang_vortex/Orszag-Tang-4K.mp4?raw=true)
 
 **[Download the 4K movie](docs/images/orszag_tang_vortex/Orszag-Tang-4K.mp4?raw=true)** (MP4, 20 seconds, 49.8 MB) ·
-[C03 Drift run receipt](tests/reference/m2_c03_recovery/bdeda42e1f/outcome.json)
+[C03 Drift run receipt](tests/reference/m2_c03_recovery/bdeda42e1f/outcome.json) ·
+[Render tools and provenance](scripts/films/orszag_tang_vortex/README.md)
 
 The camera orbits a fixed, periodic 64³ mesh from the C03 Drift run
 `bdeda42e1f`. Cyan arrows trace the magnetic field. Amber marks current

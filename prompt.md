@@ -5024,6 +5024,19 @@ This approved merging PR #514 into the branch for #513, keeping both prompt hist
 
 > why laptop cpu is heavy load, why? could you migrate  all heavy jobs runs to reana?
 
+**17:20 UTC · Orca dispatch (owner request relayed by coordinator)**
+
+> Make a high-resolution 4K movie of the three-dimensional OpenMHD-RS Orszag–Tang vortex, with magnetic field lines, current sheets and density.
+> The owner chose the movie proposed after viewing the 64³ Drift comparison at https://arm2arm.github.io/blog/openmhd-rs-development-progress-report.html#mhd-recovery . The goal is to see these structures evolving together. Deliver a polished playable film, not a plan or renderer alone. New isolated visualization work. No changes to solver, shared branches, jobs, other agents or workspaces, public posting, GitHub writes, pushes or PRs. Keep reproducible render tools and provenance in your own workspace. Follow project rules including compute placement. No new cluster jobs, cluster time or fresh simulations without owner approval. Do not disturb current runs. Use only permitted resources for postprocessing. Read-only retrieval of existing authorized archives is fine. Respect service sign-in restrictions.
+> Find and validate the best available actual 3D magnetic vector field and density snapshots from one run, ideally the native 64³ Drift vortex. Look at PRs #130 and #123, C03 Drift recovery and archive manifests, release assets and existing data caches. The Git evidence for #130 includes projected 16³ endpoint fields, full checkpoints may be external. Other real 3D OpenMHD-RS C03 histories such as #113 Newton 1662 may also be available. Verify run identity, timestamps, axis ordering, field conventions, spatial variation, resolution and checksums. Avoid mixing methods, grids, controls or reference solutions. No fabricated time evolution, extruding 2D slices, image morphs, or claiming higher simulation resolution. For sparse snapshots label physical samples and interpolations honestly. If only one suitable epoch is available, make a clearly labeled fixed-time 3D orbit with an evolving cut plane revealing the interior if permitted, then tell me what obtaining a genuine time sequence would require. If blocked by a resource rule, complete the independent preparation including data inventory and give me a concrete bounded request with resources, costs and the exact restriction via ask. Do not claim completion for a script or static plot.
+> Produce a striking, legible scientific render in true 3D. Trace streamlines of the actual B field in both directions with periodic boundaries, stable seeds, no wrap chords, controlled line density and depth shading. Reveal high-current sheets via restrained luminous translucent surfaces or volume rendering of |curl B| with the appropriate grid spacing and units, not a proxy from |B|. Show gas density e.g. on a readable cutaway slice without occluding the structures. Keep scales stable, use complementary colors, clean high-contrast background, subtle orientation and minimal readable labels including grid, physical time, quantity key and threshold. Slow smooth camera and clear evolution, allow time to see the sheets. Aim for 15–25 seconds at 3840 × 2160 native render, 24 or 30 fps, high quality H.264 yuv420p faststart MP4, silent. No invented physics or decorative filler. Verify orientation, curl and streamline direction, inspect representative decoded images for visual quality and clipping, fully decode the final encode and check dimensions, duration and playback. Provide a smaller easy-to-share MP4 preview below 50 MB and a clear still.
+> Place final deliverables, including the 4K MP4, preview, poster PNG and short provenance Markdown with reproduction commands, in a new uniquely named subfolder of [private local scratch directory] . Report exact absolute paths, sizes, native grid, number and range of actual physical times, interpolation or other limitations. Do not attempt to post them yourself.
+> Placement: this machine (local), set up on this machine.
+
+**17:24 UTC · Orca coordinator (owner follow-up)**
+
+> The owner asks to see a preview and know how long it will take. Can you prioritize a real rendered 3D preview once you verify the fields, then reply to this question promptly with its absolute path and an ETA before the full 4K encode? A representative late-time still with field lines and current sheets is fine first, plus a short small motion clip if practical. Save the preview in the same chat scratch delivery folder. Estimate time to final verification in Berlin time from a small timed sample at the target resolution, stating assumptions and any uncertainty. If a render or reliable timing is blocked, give the exact reason. Continue the original 4K movie without waiting for approval of the preview and deliver the final via worker_done. Keep the existing scope and compute rules.
+
 **17:26 UTC · Codex in Orca (user)**
 
 > are all recent developments landed in main?
@@ -5466,6 +5479,124 @@ The question was whether to make a cleaned copy of the thin-gas branch for GitHu
 
 > yes, open the pull request and merge once checks pass
 
+**12:57 UTC · Claude in Orca (user)**
+
+> show progress of pull request 575
+
+**12:58 UTC · Claude in Orca (user)**
+
+> show progress of pull request 575
+
+**13:14 UTC · Claude in Orca (user)**
+
+> show progress of pull request 575
+
+**13:15 UTC · Claude in Orca (user)**
+
+> show progress of pull request 575
+
+**14:12 UTC · Claude in Orca (user)**
+
+> can we delete this tree?
+
+**14:13 UTC · Claude in Orca (user)**
+
+> yes
+
+The question was whether to delete the two finished worktree folders for the thin-gas copy and keep their branches.
+
+**14:14 UTC · Claude in Orca (user)**
+
+> we don't  need backup
+
+**14:14 UTC · Claude in Orca (user)**
+
+> list what exists only in this chat's folder
+
+**14:24 UTC · Claude in Orca (user)**
+
+> yes, delete those and keep the folder
+
+**14:27 UTC · Claude in Orca (user)**
+
+> list what can go in the three larger results folders
+
+**14:41 UTC · Claude in Orca (user)**
+
+> yes, delete those three groups
+
+**14:45 UTC · Claude in Orca (user)**
+
+> yes, check those two source copies and delete them
+
+**14:47 UTC · Claude in Orca (user)**
+
+> list what can go in the roadmap-validation results folder
+
+**14:54 UTC · Claude in Orca (user)**
+
+> check which of its runs are still on REANA
+
+**15:01 UTC · Claude in Orca (user)**
+
+> ok, leave them on REANA and keep cleanup paused
+
+**15:02 UTC · Claude in Orca (user)**
+
+> yes, tell the Codex sessions the REANA cleanup stays paused
+
+**15:03 UTC · Claude in Orca (user)**
+
+> list which other worktrees can be deleted
+
+**15:14 UTC · Claude in Orca (user)**
+
+> yes, delete those 21 folders and keep their branches
+
+**15:19 UTC · Claude in Orca (user)**
+
+> save the results from the other five worktrees and delete them
+
+**15:24 UTC · Claude in Orca (user)**
+
+> push the mhd-local-steps branch to GitHub
+
+**15:26 UTC · Claude in Orca (user)**
+
+> push the c03-vortex-ct128-gap branch to GitHub too
+
+**15:27 UTC · Claude in Orca (user)**
+
+> check whether the c03-vortex scratch files are worth keeping
+
+**15:30 UTC · Claude in Orca (user)**
+
+> yes, save those files and delete the worktree
+
+**15:31 UTC · Claude in Orca (user)**
+
+> check whether the orszag-tang-vortex-film worktree can be deleted too
+
+**15:39 UTC · Claude in Orca (user)**
+
+> yes, save those files pr mr ,  and delete the worktree
+
+**15:41 UTC · Claude in Orca (user)**
+
+> show progress of pull request 576
+
+**15:42 UTC · Claude in Orca (user)**
+
+> show progress of pull request 576
+
+**15:44 UTC · Claude in Orca (user)**
+
+> show progress of pull request 576
+
+**15:48 UTC · Claude in Orca (user)**
+
+> show progress of pull request 576
+
 **15:49 UTC · Codex in Orca (coordinator dispatch, private details redacted)**
 
 > GOAL
@@ -5522,6 +5653,30 @@ The question was whether to make a cleaned copy of the thin-gas branch for GitHu
 >
 > The compute limits, the no-push rule and the other limits of the task are unchanged.
 
+**16:13 UTC · Claude in Orca (user)**
+
+> show progress of pull request 576
+
+**16:15 UTC · Claude in Orca (user)**
+
+> show progress of pull request 576
+
+**16:21 UTC · Claude in Orca (user)**
+
+> show progress of pull request 576
+
+**16:28 UTC · Claude in Orca (user)**
+
+> check whether the m1-run-alfv-n-wave worktree can be deleted too
+
+**16:36 UTC · Claude in Orca (user)**
+
+> yes, move the results and delete the m1-run worktree
+
+**16:38 UTC · Claude in Orca (user)**
+
+> check whether the worktrees inside the main results folder can go
+
 **16:39 UTC · Codex in Orca (coordinator follow-up)**
 
 > The owner asked for more cores to speed up the 2027 Voronoi runs. Please change the two pending digit jobs before they start, at about 17:45 CET.
@@ -5532,6 +5687,70 @@ The question was whether to make a cleaned copy of the thin-gas branch for GitHu
 > - Measure seconds per step and the average cores used early in khadapt. From the finished ladder I get about 11,000 cell updates per second per core at 128 squared on 12 cores and about 6,300 at 256 squared on 30 cores, so scaling may be weak. If 48 cores give no real gain, say so and go back to two jobs side by side.
 > - Same solver, initial data, limits and outputs. Update your sync script if the job ids change.
 
+**16:41 UTC · Claude in Orca (user)**
+
+> yes, remove those eight worktrees and keep all branches
+
+**16:43 UTC · Claude in Orca (user)**
+
+> check whether the unsaved dark matter code is worth keeping
+
+**16:48 UTC · Claude in Orca (user)**
+
+> yes, delete the dark matter worktree and keep its branch
+
+**16:51 UTC · Claude in Orca (user)**
+
+> list what else can go in the main results folder
+
+**16:55 UTC · Claude in Orca (user)**
+
+> yes, share the repeats and delete the pieces and build output
+
+**17:01 UTC · Claude in Orca (user)**
+
+> check whether the four old Git copies can be deleted too
+
+**17:05 UTC · Claude in Orca (user)**
+
+> yes, save those items and delete all five folders
+
+**17:10 UTC · Claude in Orca (user)**
+
+> check whether the 9 GB of unpacked files can go too
+
+**17:14 UTC · Claude in Orca (user)**
+
+> yes, delete the 146 test programs and keep the rest
+
+**17:15 UTC · Claude in Orca (user)**
+
+> list what else takes up space in the orca folder
+
+**17:24 UTC · Claude in Orca (user)**
+
+> yes, share the repeats in this chat's folder
+
+**17:42 UTC · Claude in Orca (user)**
+
+> yes, check whether the wind frames are still on the cluster
+
+**17:45 UTC · Claude in Orca (user)**
+
+> yes, delete the local frames and keep the REANA runs
+
+**17:47 UTC · Claude in Orca (user)**
+
+> yes, tell the Codex sessions to keep those four runs
+
 **17:47 UTC · Codex in Orca (coordinator follow-up)**
 
 > The owner is waiting for the Voronoi 2027 movie. Once it is encoded and you have looked at the start, middle, end and zoomed-in frames, send me its full path and the poster path straight away, before the final write-up and the comparison of the two runs. Everything else stays as agreed.
+
+**17:48 UTC · Claude in Orca (user)**
+
+> check what can go in the archives and acceptance-runs folders
+
+**17:52 UTC · Claude in Orca (user)**
+
+> yes, save those files and clean up both folders
