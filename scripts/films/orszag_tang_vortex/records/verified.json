@@ -1,0 +1,28 @@
+{
+  "Orszag-Tang-4K.mp4": {
+    "bytes": 49766583,
+    "sha256": "ca72f9f295c81b23a84a47844907b2d23350c42dbb06851bd9b79ca18306a779",
+    "size": [
+      3840,
+      2160
+    ],
+    "frames": 480,
+    "seconds": 20,
+    "faststart": true
+  },
+  "Orszag-Tang-preview.mp4": {
+    "bytes": 12171521,
+    "sha256": "e607709f1bfdb17c61c7d1354459dcf629535af13d6a384f91d227230d3af286",
+    "size": [
+      1920,
+      1080
+    ],
+    "frames": 480,
+    "seconds": 20,
+    "faststart": true
+  },
+  "Orszag-Tang-poster.png": {
+    "bytes": 3066678,
+    "sha256": "1be7eb24c86e6d7a1bcbc04420440f87f52925b0272d9147e9f9dae8c7d2677e"
+  }
+}

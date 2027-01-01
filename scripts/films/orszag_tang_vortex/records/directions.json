@@ -1,0 +1,227 @@
+[
+  {
+    "frame": 12,
+    "max_J_error": 3.5762786865234375e-07,
+    "median_signed_cosine": 0.9999999999915793,
+    "min_arrow_cosine": 0.9999999892084372,
+    "min_cosine": 0.9999999707141545,
+    "nonpositive": 0,
+    "wrap_segments": 59
+  },
+  {
+    "frame": 30,
+    "max_J_error": 2.4628439518892264e-06,
+    "median_signed_cosine": 0.9999999999661455,
+    "min_arrow_cosine": 0.9999999722642762,
+    "min_cosine": 0.9999988026647766,
+    "nonpositive": 0,
+    "wrap_segments": 58
+  },
+  {
+    "frame": 48,
+    "max_J_error": 4.061460622040158e-06,
+    "median_signed_cosine": 0.9999999999572005,
+    "min_arrow_cosine": 0.9999999691630034,
+    "min_cosine": 0.9999890902782869,
+    "nonpositive": 0,
+    "wrap_segments": 65
+  },
+  {
+    "frame": 66,
+    "max_J_error": 4.784367845900306e-06,
+    "median_signed_cosine": 0.9999999999468712,
+    "min_arrow_cosine": 0.9999999902618858,
+    "min_cosine": 0.9999577162170504,
+    "nonpositive": 0,
+    "wrap_segments": 61
+  },
+  {
+    "frame": 84,
+    "max_J_error": 5.6828983332479766e-06,
+    "median_signed_cosine": 0.9999999999335414,
+    "min_arrow_cosine": 0.9999999430994675,
+    "min_cosine": 0.9996960546683117,
+    "nonpositive": 0,
+    "wrap_segments": 74
+  },
+  {
+    "frame": 102,
+    "max_J_error": 5.453168981262024e-06,
+    "median_signed_cosine": 0.9999999998774045,
+    "min_arrow_cosine": 0.9999998126362659,
+    "min_cosine": 0.9993376055212675,
+    "nonpositive": 0,
+    "wrap_segments": 67
+  },
+  {
+    "frame": 120,
+    "max_J_error": 3.565425267026967e-06,
+    "median_signed_cosine": 0.9999999998247151,
+    "min_arrow_cosine": 0.9999993017228512,
+    "min_cosine": 0.9999063676674376,
+    "nonpositive": 0,
+    "wrap_segments": 61
+  },
+  {
+    "frame": 138,
+    "max_J_error": 4.027966966191343e-06,
+    "median_signed_cosine": 0.9999999998142776,
+    "min_arrow_cosine": 0.9999999210026309,
+    "min_cosine": 0.9999599045217739,
+    "nonpositive": 0,
+    "wrap_segments": 59
+  },
+  {
+    "frame": 156,
+    "max_J_error": 4.632792638403771e-06,
+    "median_signed_cosine": 0.9999999997620386,
+    "min_arrow_cosine": 0.9999998903706565,
+    "min_cosine": 0.9999828810244373,
+    "nonpositive": 0,
+    "wrap_segments": 60
+  },
+  {
+    "frame": 174,
+    "max_J_error": 4.896154941036457e-06,
+    "median_signed_cosine": 0.9999999997885072,
+    "min_arrow_cosine": 0.9999997452251975,
+    "min_cosine": 0.9999628346789718,
+    "nonpositive": 0,
+    "wrap_segments": 60
+  },
+  {
+    "frame": 192,
+    "max_J_error": 5.129349311516762e-06,
+    "median_signed_cosine": 0.9999999997447666,
+    "min_arrow_cosine": 0.9999999507430851,
+    "min_cosine": 0.9999065644400484,
+    "nonpositive": 0,
+    "wrap_segments": 61
+  },
+  {
+    "frame": 210,
+    "max_J_error": 4.717994208647269e-06,
+    "median_signed_cosine": 0.9999999997250779,
+    "min_arrow_cosine": 0.9999993592587184,
+    "min_cosine": 0.9995732469850374,
+    "nonpositive": 0,
+    "wrap_segments": 65
+  },
+  {
+    "frame": 228,
+    "max_J_error": 5.925097433134852e-06,
+    "median_signed_cosine": 0.9999999996134277,
+    "min_arrow_cosine": 0.9999939223363006,
+    "min_cosine": 0.9976131620360807,
+    "nonpositive": 0,
+    "wrap_segments": 67
+  },
+  {
+    "frame": 246,
+    "max_J_error": 6.750855810366829e-06,
+    "median_signed_cosine": 0.9999999996468754,
+    "min_arrow_cosine": 0.9999975856375559,
+    "min_cosine": 0.9996730425704639,
+    "nonpositive": 0,
+    "wrap_segments": 72
+  },
+  {
+    "frame": 264,
+    "max_J_error": 5.9326543961901734e-06,
+    "median_signed_cosine": 0.9999999994398283,
+    "min_arrow_cosine": 0.9999903444264369,
+    "min_cosine": 0.9997265679703081,
+    "nonpositive": 0,
+    "wrap_segments": 70
+  },
+  {
+    "frame": 282,
+    "max_J_error": 6.485267221023605e-06,
+    "median_signed_cosine": 0.999999999521815,
+    "min_arrow_cosine": 0.9999966152898065,
+    "min_cosine": 0.9997433892954636,
+    "nonpositive": 0,
+    "wrap_segments": 73
+  },
+  {
+    "frame": 300,
+    "max_J_error": 5.459996607726225e-06,
+    "median_signed_cosine": 0.99999999928441,
+    "min_arrow_cosine": 0.9999994756678204,
+    "min_cosine": 0.9985336280615398,
+    "nonpositive": 0,
+    "wrap_segments": 78
+  },
+  {
+    "frame": 318,
+    "max_J_error": 6.267119083247508e-06,
+    "median_signed_cosine": 0.999999999434457,
+    "min_arrow_cosine": 0.9999996230023426,
+    "min_cosine": 0.9996480464755474,
+    "nonpositive": 0,
+    "wrap_segments": 74
+  },
+  {
+    "frame": 336,
+    "max_J_error": 5.270184800565403e-06,
+    "median_signed_cosine": 0.9999999991707997,
+    "min_arrow_cosine": 0.9999994340392293,
+    "min_cosine": 0.9996417428847527,
+    "nonpositive": 0,
+    "wrap_segments": 71
+  },
+  {
+    "frame": 354,
+    "max_J_error": 6.377219783360033e-06,
+    "median_signed_cosine": 0.9999999993794944,
+    "min_arrow_cosine": 0.999999894494056,
+    "min_cosine": 0.9998963032839899,
+    "nonpositive": 0,
+    "wrap_segments": 72
+  },
+  {
+    "frame": 372,
+    "max_J_error": 5.433066093019079e-06,
+    "median_signed_cosine": 0.9999999989373914,
+    "min_arrow_cosine": 0.9999994685789296,
+    "min_cosine": 0.9995134457744714,
+    "nonpositive": 0,
+    "wrap_segments": 74
+  },
+  {
+    "frame": 390,
+    "max_J_error": 6.023781445207987e-06,
+    "median_signed_cosine": 0.9999999991678891,
+    "min_arrow_cosine": 0.9999992975050038,
+    "min_cosine": 0.9998062213033947,
+    "nonpositive": 0,
+    "wrap_segments": 69
+  },
+  {
+    "frame": 408,
+    "max_J_error": 5.57672267120779e-06,
+    "median_signed_cosine": 0.9999999987715447,
+    "min_arrow_cosine": 0.9999972880889219,
+    "min_cosine": 0.9998131341521478,
+    "nonpositive": 0,
+    "wrap_segments": 70
+  },
+  {
+    "frame": 426,
+    "max_J_error": 5.660440706378722e-06,
+    "median_signed_cosine": 0.9999999990341599,
+    "min_arrow_cosine": 0.9999995890659896,
+    "min_cosine": 0.9995509802630544,
+    "nonpositive": 0,
+    "wrap_segments": 71
+  },
+  {
+    "frame": 444,
+    "max_J_error": 4.083807837673703e-06,
+    "median_signed_cosine": 0.9999999985915582,
+    "min_arrow_cosine": 0.9999962656615783,
+    "min_cosine": 0.9997242552144185,
+    "nonpositive": 0,
+    "wrap_segments": 71
+  }
+]
