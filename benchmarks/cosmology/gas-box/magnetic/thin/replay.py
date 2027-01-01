@@ -13,7 +13,9 @@ HERE = Path(__file__).resolve().parent
 
 
 def rerun(side, box, history, coarse):
-    return compare(side, box, np.loadtxt(history), coarse)
+    # compare uses tuple keys for bin edges. Stored JSON represents them as lists.
+    result = compare(side, box, np.loadtxt(history), coarse)
+    return json.loads(json.dumps(result, allow_nan=False))
 
 
 def main():
