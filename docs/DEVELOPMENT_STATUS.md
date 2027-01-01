@@ -1,6 +1,6 @@
 # OpenMHD-RS development review
 
-**31 December 2026.** [The expanding MPI box](../benchmarks/cosmology/formation-history/magnetic/README.md)
+**1 January 2027.** [The expanding MPI box](../benchmarks/cosmology/formation-history/magnetic/README.md)
 now includes a carried magnetic field alongside live stellar sources,
 winds and one black hole. Gravity subcycles for collisionless particles.
 Gas and field share the outer step. Eleven small physical comparisons
@@ -10,8 +10,7 @@ an eight-rank start matched all nine particle schedules. Across three
 the physical rows, temperatures and gravity schedules agreed exactly.
 [The thermal response](../benchmarks/cosmology/formation-history/magnetic/evolution.svg)
 changed with resolution. Each 64³ run sampled one stellar particle.
-The separate
-[128³ gas shock](../benchmarks/cosmology/gas-box/shock/STACKS.md#result-every-limit-holds)
+The [128³ gas shock](../benchmarks/cosmology/gas-box/shock/STACKS.md#result-every-limit-holds)
 closed one C2 item. **Nine roadmap items remain open.**
 
 ### Where the parallel work stands
@@ -115,6 +114,7 @@ items. [Roadmap measurements and replay](../benchmarks/roadmap-20261227/README.m
 | [Moving 3D solver](../crates/mhd-vector-pot/src/moving3.rs) | Five conservative gas integrals, a three-component potential A and a cleaning scalar φ at cell centroids | Rebuilds B from the periodic mean and a discrete curl of A. Checks divergence with cell least squares, arithmetic face averages and limited face reconstruction. |
 | [Constrained transport](../crates/mhd-vector-pot/src/ct.rs) | Magnetic fluxes on a fixed or rigid Voronoi mesh | Independent [2.5D comparator](M1_CT_COMPARATOR.md). It supplies no evidence for a deforming 3D calculation. |
 | [Magnetic shearing box](../crates/mhd-vector-pot/src/shearing.rs) | Gas, a residual vector potential, cleaning scalar, winding mean field, sheared self-gravity and thermal cooling on regular sliding Voronoi rows | [Horizontal boundary controls](../benchmarks/discs/magnetic-shear/README.md) in 2.5D and 3D and [coupled MRI tests](../benchmarks/discs/magnetic-disc/README.md). Periodic in y. In z use periodic boundaries or [reflecting vertical-field walls](../benchmarks/discs/stratified-magnetic/README.md) with vacuum gravity. Motion is prescribed and steps are synchronized. |
+| [Carried field in the expanding box](galaxy/COSMIC_MPI.md#magnetic-field-with-live-sources) | Moving gas cells, comoving vector potential and field energy, coupled to particle gravity and optional stellar sources in `galaxy-sim` | [Matched 64³ runs](../benchmarks/cosmology/formation-history/magnetic/README.md#eight-versus-sixteen-ranks) agree on eight and sixteen ranks. Gas cell count stays fixed. Three [external magnetic comparisons](../benchmarks/cosmology/gas-box/magnetic/README.md) still fail. |
 
 The [moving-face solver](../crates/mhd-core/src/lib.rs) uses HLLD with HLL fallback.
 Each shared gas flux enters the two neighbouring cells with opposite signs.
@@ -227,13 +227,18 @@ matched-box and magnetic tests.
    [one-dimensional comparison](../benchmarks/discs/vertical-equilibrium/README.md)
    agrees with the published profile widths only after an exploratory
    change in normalization. The 3D box-width and resolution limits still fail.
-3. **Cosmology.** Decide on the C1 [softening comparison](../benchmarks/cosmology/nonlinear-clock/softening/histories/RESULTS.md) and continue C2 gas work. Demonstrate comoving magnetic
-   expansion, then test a matched non-radiative volume before introducing
-   C3 source terms. Keep the existing galaxy driver as the local control.
+3. **Cosmology.** Verify magnetic flux freezing under general motion in C2.
+   Compare the non-radiative runs before interpreting the source terms.
+   The [dark IDs](../benchmarks/cosmology/formation-history/host/matched/ancestry/native/README.md)
+   identify a comparison target at scale factor 0.4. Check whether both
+   mass cuts retain the same host across resolutions. The short C3 runs
+   have too few stars to measure a population trend.
 
 <a id="what-do-the-13-checked-c2-items-cover"></a>
 
-## What do the 14 checked C2 items cover?
+<a id="what-do-the-14-checked-c2-items-cover"></a>
+
+## What do the 16 checked C2 items cover?
 
 The [expanding gas and dark matter boxes](../benchmarks/cosmology/gas-box/README.md)
 use the nonmagnetic gas code. With 128³ cells and as many particles, the
@@ -248,15 +253,22 @@ a face-based work prescription lost pressure at all three tested softening
 lengths. The [gas sampling study](../benchmarks/cosmology/volume-expansion/sites/RESULTS.md)
 measured force errors and memory on 27 deforming cells at fixed scale
 and during expansion. It did not combine expansion with split and merge.
-The [four open items](ROADMAP.md#c2--gas-and-magnetic-fields-in-an-expanding-box)
-cover consistent gravity work and momentum, shock heating,
-magnetic evolution with expansion, and flux freezing
-followed by a matched AREPO comparison. The rotating disc tests below
+The [gravity work](../benchmarks/cosmology/gas-box/angle/heat/README.md)
+and [shock heating](../benchmarks/cosmology/gas-box/shock/STACKS.md#result-every-limit-holds)
+checks have since passed. The [two open items](ROADMAP.md#c2--gas-and-magnetic-fields-in-an-expanding-box)
+cover magnetic evolution in the expanding gas and a matched
+non-radiative comparison with AREPO, including flux freezing. The rotating disc tests below
 do not include cosmological expansion.
 
 ## Can we form stars in a cosmological volume?
 
-**Yes, in a small single-process, nonmagnetic experiment.** The [one-cell tests](../benchmarks/g3/one-zone/README.md) cover primordial cooling,
+**Yes, including in an expanding magnetic MPI box.** The
+[57.93 Myr runs](../benchmarks/cosmology/formation-history/magnetic/README.md#thermal-response-and-stellar-sampling)
+produced one stellar particle per 64³ run and none at 32³. The seed
+black hole did not accrete. A separate dense control exercised feedback
+and accretion under artificial conditions.
+
+The [one-cell tests](../benchmarks/g3/one-zone/README.md) cover primordial cooling,
 cold clouds in a hot medium, star formation, immediate recycling, supernova heating
 and cloud evaporation. Metals are a passive tracer. The [galaxy driver](../crates/galaxy-sim/src/system.rs)
 couples these terms to gas and star particles. The [expanding box](galaxy/COSMIC_STARS.md)
@@ -282,7 +294,12 @@ The [25 short controls](../benchmarks/cosmology/k08/README.md) include a dense s
   the accepted epoch. Stars enter the periodic gravity solve and the restart.
   The optional black hole takes mass from gas and uses a stellar aperture to
   estimate host membership. The ten stellar source checks passed on REANA.
-  The code uses an evolving microwave background and zero UV. A validated cosmic
+  The microwave background evolves in the zero-UV control and the
+  [synthetic UV histories](../benchmarks/cosmology/ultraviolet/README.md).
+  The [fine H/He grid](../benchmarks/cosmology/cooling-tables/coupled/README.md)
+  includes photoheating and adds microwave exchange once. The coupled
+  magnetic runs transport metals but use primordial cooling rates.
+  A validated cosmic
   star formation history, a stellar-to-halo mass relation and a resolved
   cosmological black hole comparison remain open.
 - **Stellar winds** spend a configurable share of supernova energy on opposing

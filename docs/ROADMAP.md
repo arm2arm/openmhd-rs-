@@ -4,7 +4,9 @@ Time ranges below are historical estimates. Scientific tests determine acceptanc
 See the [development status and implementation order](DEVELOPMENT_STATUS.md) and
 the [paper-to-code review](SOLVER_REVIEW.md).
 
-## Current progress, 31 December 2026
+## Current progress, 1 January 2027
+
+<a id="current-progress-31-december-2026"></a>
 
 <a id="current-progress-30-december-2026"></a>
 
@@ -37,7 +39,9 @@ the gas and the dust of the stratified disc separately brings the total to 145. 
 The [30 December comparison of cosmology and magnetic transport](../benchmarks/roadmap-20261230/README.md)
 covers the UV clocks, cold carbon, dark identities, failed shock work
 and two carried-field MPI controls. The [27 December evidence](../benchmarks/roadmap-20261227/README.md) links three issues to measurements and replay commands.
-Seven GitHub issues were open at 14:23 UTC on 30 December. The scientific work covers
+On 1 January at 05:20 UTC there were sixteen open GitHub issues.
+Ten concern [parallel moving MHD and the carried-field drivers](DEVELOPMENT_STATUS.md#where-the-parallel-work-stands).
+The remaining six cover
 [published MHD benchmarks](https://github.com/arm2arm/openmhd-rs-/issues/9),
 [matched dark matter](https://github.com/arm2arm/openmhd-rs-/issues/66),
 [magnetic disc initial conditions](https://github.com/arm2arm/openmhd-rs-/issues/486),
@@ -45,7 +49,7 @@ Seven GitHub issues were open at 14:23 UTC on 30 December. The scientific work c
 [UV reionization](https://github.com/arm2arm/openmhd-rs-/issues/546)
 and [cooling tables](https://github.com/arm2arm/openmhd-rs-/issues/547).
 [Workflow and branch maintenance](https://github.com/arm2arm/openmhd-rs-/issues/488)
-is tracked separately. An issue may span several checks.
+closed with [a record of the cleanup](MAINTENANCE_ACTIONS_20261231.md). An issue may span several checks.
 The [development overview](DEVELOPMENT_STATUS.md) distinguishes the moving
 magnetic solver, the separate gas applications and their remaining validation.
 The [30 December comparison](DEVELOPMENT_UPDATE_20261230.md)
