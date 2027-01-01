@@ -58,7 +58,7 @@ accounts for seam work and heat. The separate nonmagnetic solver passes
 and [two self-gravitating profile checks](benchmarks/discs/joint-vertical/RESULTS.md).
 Nonlinear saturation and turbulent settling remain open.
 
-The [roadmap](docs/ROADMAP.md) records 135 of 144 items checked, including
+The [roadmap](docs/ROADMAP.md) records 136 of 145 items checked, including
 all 92 core and release decisions. The [galaxy formation milestone](https://github.com/arm2arm/openmhd-rs-/milestone/2)
 includes a UV reionization history and tabulated gas cooling.
 [Matched radiation runs](benchmarks/cosmology/ultraviolet/README.md)

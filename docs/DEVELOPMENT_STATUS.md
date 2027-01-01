@@ -16,9 +16,9 @@ closed one C2 item. **Nine roadmap items remain open.**
 
 ### Where the parallel work stands
 
-On 31 December at 12:25 UTC GitHub listed 17 open issues and no open
+On 1 January 2027 at 05:20 UTC GitHub listed 16 open issues and two open
 pull requests. Ten issues cover parallel magnetic work. The roadmap
-has 135 of 144 checked items. Issues and roadmap items have different
+has 136 of 145 checked items. Issues and roadmap items have different
 scopes.
 
 | Work | Evidence | What remains |
@@ -102,7 +102,7 @@ face exchange, changes of neighbours, individual gas clocks, refinement and grav
 Each test below has its own scope. No one experiment combines these features in
 a magnetized cosmological volume or a galaxy merger.
 
-**135 of 144 items checked.** The [full breakdown](#roadmap-at-a-glance)
+**136 of 145 items checked.** The [full breakdown](#roadmap-at-a-glance)
 separates the 92 closed core and release items from nine open application
 items. [Roadmap measurements and replay](../benchmarks/roadmap-20261227/README.md) · [Release evidence](M5_RELEASE.md) · [Knowledge graph](KNOWLEDGE_GRAPH.md)
 · [Manuscript](../paper/final/main.pdf)
@@ -187,7 +187,7 @@ difference fails (26.4% against 10%).
 
 ## Roadmap at a glance
 
-The [roadmap](ROADMAP.md) has **135 of 144 items checked**, including **92 of 92**
+The [roadmap](ROADMAP.md) has **136 of 145 items checked**, including **92 of 92**
 for M0–M5. A checked item may record a scoped decision with failed limits.
 The counts measure neither general scientific validity nor time remaining.
 
@@ -200,7 +200,7 @@ The counts measure neither general scientific validity nor time remaining.
 | M4 · refinement, clocks and gravity | 15/15 | 0 | The linear MRI and adaptive slab checks now have their wave prerequisite. Stronger collapse and turbulent magnetic shear remain outside this scope. |
 | M5 · release | 6/6 | 0 | [m5-science-v1](M5_RELEASE.md) reproduces the eleven core benchmark families. The release record preserves the Mac grid replay discrepancy. A binary distribution needs its own review. |
 | M6a · razor-thin discs | 8/10 | 2 | Linear gravitational modes and explicit transport pass. Saturated stress and quantitative magnetised run comparisons remain open. |
-| M6b · stratified gas and dust | 9/10 | 1 | [Joint vacuum gravity](../benchmarks/discs/joint-gravity/RESULTS.md) and [prescribed support](../benchmarks/discs/dust-support/RESULTS.md) pass. The [joint vertical profiles](../benchmarks/discs/joint-vertical/RESULTS.md) pass. Resolved turbulent settling remains open. |
+| M6b · stratified gas and dust | 10/11 | 1 | [Joint vacuum gravity](../benchmarks/discs/joint-gravity/RESULTS.md) and [prescribed support](../benchmarks/discs/dust-support/RESULTS.md) pass. The [joint vertical profiles](../benchmarks/discs/joint-vertical/RESULTS.md) pass. The [turbulent gas](../benchmarks/discs/layer-turbulence/PROTOCOL.md#result-every-limit-holds) keeps every limit against Riols et al. (2017). Resolved turbulent settling remains open. |
 | C1 · dark matter | 10/10 | 0 | [Analytic tests and matched inputs](../benchmarks/cosmology/nonlinear-clock/FOUNDATION.md) and [distributed dark matter](../benchmarks/cosmology/treepm/distributed/README.md) are in place. With adaptive steps the 64³ history [matches GADGET-4](../benchmarks/cosmology/nonlinear-clock/MATCHED.md) in power and halo counts. The [softening histories](../benchmarks/cosmology/nonlinear-clock/softening/histories/RESULTS.md) missed one of 24 halo counts. The owner closed the item with that failure on record. |
 | C2 · gas plus dark matter | 16/18 | 2 | The [energy equation](../benchmarks/cosmology/gas-box/angle/heat/README.md) of the gas box closes. A [plane shock](../benchmarks/cosmology/gas-box/shock/STACKS.md#result-every-limit-holds) keeps every limit up to 128³. Open are magnetic expansion and a matched 3D box. |
 | C3 · galaxy formation | 0/4 | 4 | Validate the [UV history](https://github.com/arm2arm/openmhd-rs-/issues/546) and [cooling tables](https://github.com/arm2arm/openmhd-rs-/issues/547), couple sources to C2 and measure galaxy formation across resolutions. |
@@ -208,8 +208,8 @@ The counts measure neither general scientific validity nor time remaining.
 ## What changed since the 25 December snapshot?
 
 The [earlier inventory](https://github.com/arm2arm/openmhd-rs-/blob/cb8a0cadc1d5cf2c44f0b51c21d5b8f0089839a4/docs/ROADMAP.md)
-had 101 items checked. The increase of 34 comprises three in M2, one
-in M3, two in M4, two in M5, eight in M6a, nine in M6b, six in
+had 101 items checked. The increase of 35 comprises three in M2, one
+in M3, two in M4, two in M5, eight in M6a, ten in M6b, six in
 C1 and three in C2. The 128³ gas box reached
 redshift zero, but its five endpoint checks do not resolve the
 matched-box and magnetic tests.
