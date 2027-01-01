@@ -37,9 +37,17 @@ fraction there. Both modified runs failed the 2% energy limit.
 The production and modified fine-grid residuals were −0.075% and
 +2.614% respectively. The production solver retains this work.
 
+The [opt-in gas work calculation](../benchmarks/cosmology/formation-history/host/matched/ancestry/native/epoch7/work/slip/README.md)
+uses the actual donor mass for the swept-volume correction. In a
+closed moving box the first-moment residual fell from 1.30 × 10⁻⁸
+to 9.35 × 10⁻¹⁶. Replaying a single step from z = 1.5 changed
+transport work by 6.17 parts per million at 32³ and 3.77 at 64³
+when summing absolute differences over cells. The effect on halo
+profiles over an entire evolution remains unmeasured.
+
 ### Where the parallel work stands
 
-On 1 January 2027 at 06:48 UTC GitHub listed 16 open issues and two open
+On 1 January 2027 at 08:04 UTC GitHub listed 16 open issues and two open
 pull requests. Ten issues cover parallel magnetic work. The roadmap
 has 136 of 145 checked items. Issues and roadmap items have different
 scopes.

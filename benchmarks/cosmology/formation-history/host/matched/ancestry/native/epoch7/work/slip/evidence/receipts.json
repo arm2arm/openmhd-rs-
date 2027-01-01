@@ -1,0 +1,371 @@
+{
+  "5f3448e26": {
+    "commands": [
+      {
+        "argv": [
+          "cargo",
+          "fmt",
+          "--all",
+          "--",
+          "--check"
+        ],
+        "name": "fmt",
+        "seconds": 2.470559562003473,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": 0,
+        "warnings": 0
+      },
+      {
+        "argv": [
+          "cargo",
+          "clippy",
+          "--locked",
+          "--offline",
+          "--workspace",
+          "--all-targets",
+          "--all-features"
+        ],
+        "name": "clippy",
+        "seconds": 20.90018549701199,
+        "sha256": "cf4ed0dcef1a32d2c71fb6162e40b60973b76618a055ae33a8fb6a1fc0508040",
+        "status": 0,
+        "warnings": 0
+      },
+      {
+        "argv": [
+          "cargo",
+          "test",
+          "--locked",
+          "--offline",
+          "-p",
+          "galaxy-sim",
+          "--lib",
+          "gas::tests::work_",
+          "--",
+          "--nocapture"
+        ],
+        "name": "moment",
+        "seconds": 14.677241353987483,
+        "sha256": "966fc122aecbef0c73bacdaa4a40f426eab6aab76ff27e31d28c0fc3fe6c1845",
+        "status": 0,
+        "warnings": 0
+      },
+      {
+        "argv": [
+          "cargo",
+          "test",
+          "--locked",
+          "--offline",
+          "-p",
+          "galaxy-sim",
+          "--lib",
+          "gas::"
+        ],
+        "name": "gas",
+        "seconds": 17.487722557008965,
+        "sha256": "f67012c48b6897ebd014809366264af958a9a09b1e418e04b68707d3f3c7616c",
+        "status": 0,
+        "warnings": 0
+      },
+      {
+        "argv": [
+          "cargo",
+          "test",
+          "--workspace",
+          "--locked",
+          "--offline",
+          "--no-run"
+        ],
+        "name": "workspace",
+        "seconds": 83.2593412050046,
+        "sha256": "2fb4edc58ba7939895d972e950a756093d0ea797ec36bfe354bbcd9822935563",
+        "status": 0,
+        "warnings": 0
+      }
+    ],
+    "cpu": 4,
+    "delta": "e3b8eaa1eb24a321a83871a3b4c16cf5f05e8692ee2af632dbae0a8985b59f59",
+    "folder": "moment-877d4eadbc",
+    "gas_passed": 23,
+    "image_digest": "sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "measurements": [
+      "Fixed final-density=4.580430940075198e-16 transported=4.580430940075198e-16",
+      "Periodic crossed=71 lag=7.423048998033193e-19 mass=1.3877787807814457e-17",
+      "Collapsing final-density=1.2962920905639887e-8 transported=9.348411994507306e-16"
+    ],
+    "memory": "16Gi",
+    "plan": "877d4eadbcef6bdb854e91b217dc8610d6b6ed4fda651fc9b382aedf3ddde993",
+    "report": "06217e99a8e2aeb4e20dd646cfad5aed1fad051917e694598935008fb854e844",
+    "rust": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+    "source": "5f3448e2698abdb3f56a1893588983a961200fba",
+    "spec": "97a18438b46642c354556dca452d34b76d097710aa42c16737205b3a82b3b137",
+    "workflow": {
+      "ended": "2027-01-01T08:11:17",
+      "name": "om26-uv-9cfae10acd-root",
+      "run_number": "1.21",
+      "started": "2027-01-01T08:08:28",
+      "status": "finished"
+    },
+    "workspace_compiled": 124
+  },
+  "cedd4897f": {
+    "commands": [
+      {
+        "argv": [
+          "cargo",
+          "fmt",
+          "--all",
+          "--",
+          "--check"
+        ],
+        "name": "fmt",
+        "seconds": 2.448159964988008,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": 0,
+        "warnings": 0
+      },
+      {
+        "argv": [
+          "cargo",
+          "clippy",
+          "--locked",
+          "--offline",
+          "--workspace",
+          "--all-targets",
+          "--all-features"
+        ],
+        "name": "clippy",
+        "seconds": 21.0836816719966,
+        "sha256": "773e97824ea491941b600cb919bb9523888fa7d790b89fb971c7ece7005f89d6",
+        "status": 0,
+        "warnings": 0
+      },
+      {
+        "argv": [
+          "cargo",
+          "test",
+          "--locked",
+          "--offline",
+          "-p",
+          "galaxy-sim",
+          "--lib",
+          "gas::tests::work_tracks_the_first_mass_moment",
+          "--",
+          "--exact",
+          "--nocapture"
+        ],
+        "name": "moment",
+        "seconds": 14.174042392027332,
+        "sha256": "46eb53d2df31b8fe63510f7a2d6396594f0da85fc82eaf1d5e9c3514f3d1c4b0",
+        "status": 0,
+        "warnings": 0
+      },
+      {
+        "argv": [
+          "cargo",
+          "test",
+          "--locked",
+          "--offline",
+          "-p",
+          "galaxy-sim",
+          "--lib",
+          "gas::"
+        ],
+        "name": "gas",
+        "seconds": 17.081359046016587,
+        "sha256": "e5f3073c05d73d1ff9dbd5f04a2b5ea1cbd80ac9184c8ae4b846cfa953f5c979",
+        "status": 0,
+        "warnings": 0
+      },
+      {
+        "argv": [
+          "cargo",
+          "test",
+          "--workspace",
+          "--locked",
+          "--offline",
+          "--no-run"
+        ],
+        "name": "workspace",
+        "seconds": 82.28974965400994,
+        "sha256": "91d7394dd885a3759f750bf9fc6abf9f3e8398ea789de4da7a7fbecee4667995",
+        "status": 0,
+        "warnings": 0
+      }
+    ],
+    "cpu": 4,
+    "delta": "9545a82a6bba9f50e4de1c61011feda41e8cf14b211a82c054b47c49ce9f0cc6",
+    "folder": "moment-254e0c4585",
+    "gas_passed": 22,
+    "image_digest": "sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "measurements": [
+      "Fixed final-density=4.580430940075198e-16 transported=4.580430940075198e-16",
+      "Collapsing final-density=1.2962920905639887e-8 transported=9.348411994507306e-16"
+    ],
+    "memory": "16Gi",
+    "plan": "254e0c4585b54ad7d1caf805113d67c23701b00dd998e37e55203a5c762f1573",
+    "report": "31a481cab96f3d44b1e049565763ec40b0b085d96c72ffd76c43671c830cb2ce",
+    "rust": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+    "source": "cedd4897f50b8425475f4feaef15f0f0e12f7226",
+    "spec": "1799e8b266bf7a0cb1f444acdf36337aadb290a1c7c3d37217dd8f5b1e095af9",
+    "workflow": {
+      "ended": "2027-01-01T08:07:41",
+      "name": "om26-uv-9cfae10acd-root",
+      "run_number": "1.20",
+      "started": "2027-01-01T08:04:56",
+      "status": "finished"
+    },
+    "workspace_compiled": 124
+  },
+  "release": {
+    "commands": [
+      {
+        "argv": [
+          "cargo",
+          "fmt",
+          "--all",
+          "--",
+          "--check"
+        ],
+        "name": "fmt",
+        "seconds": 2.4261551410018,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": 0,
+        "warnings": 0
+      },
+      {
+        "argv": [
+          "cargo",
+          "clippy",
+          "--locked",
+          "--offline",
+          "--workspace",
+          "--all-targets",
+          "--all-features"
+        ],
+        "name": "clippy",
+        "seconds": 19.784276274003787,
+        "sha256": "1062d2c3f62626a624d97e019af581abdb722f341c8442b93a7d7ac1fd364c0c",
+        "status": 0,
+        "warnings": 0
+      },
+      {
+        "argv": [
+          "cargo",
+          "test",
+          "--locked",
+          "--offline",
+          "-p",
+          "galaxy-sim",
+          "--test",
+          "cosmic_ids"
+        ],
+        "name": "ids",
+        "seconds": 36.0572075349919,
+        "sha256": "69b683c1b61fb05fa7895fdc2d0fb0e71a141b9867365bfb180dfe4cefee07ef",
+        "status": 0,
+        "warnings": 0
+      },
+      {
+        "argv": [
+          "cargo",
+          "build",
+          "--release",
+          "--locked",
+          "--offline",
+          "-p",
+          "galaxy-sim",
+          "--example",
+          "cosmic-box"
+        ],
+        "name": "solver",
+        "seconds": 34.88738634498441,
+        "sha256": "bb09e528e1c1679ecc312f7eee4dcfd36e3202d96a0585316ce5e31a96861088",
+        "status": 0,
+        "warnings": 0
+      }
+    ],
+    "cpu": 4,
+    "delta": "e3b8eaa1eb24a321a83871a3b4c16cf5f05e8692ee2af632dbae0a8985b59f59",
+    "folder": "pair-c965b1b0ca",
+    "id_tests": 8,
+    "image_digest": "sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "memory": "16Gi",
+    "plan": "877d4eadbcef6bdb854e91b217dc8610d6b6ed4fda651fc9b382aedf3ddde993",
+    "probe": {
+      "flow": "3d166f70e74e3e87837913ada8f99cde318fcd2a32d171f67f066ac3135eb57a",
+      "gas": "4fa1f9ab1fe44f57cbfb34907d442d9901db6356ce54e4866d69779845d318fe",
+      "instrumented": "2dd5a0d777abdfc9ccccdda1dbd73e73dc927dd42d87e6ca2429f3e1fe7a229e"
+    },
+    "report": "2f2451b2574afeeb3fb524287c1baf669e467666ca04ecbdca989a54f6a96214",
+    "rust": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+    "script": "7150e6a0cfe8491e65d6f9839136e3287107b3e628ead88b7facf174e22cd21f",
+    "solver": {
+      "gz": "d2fc479ab7730d74fe0913d04086245194e1060dd3ee35c984a2031fe22987ec",
+      "raw": "cc927fdfcfde620ffdad2cf0b51f08ab8328bfd82d120b791ed0252ec7b1c6f4"
+    },
+    "source": "5f3448e2698abdb3f56a1893588983a961200fba",
+    "spec": "35640490bf325b01069fa587fec8c8e3d40c4215b6f14e803cad640b4b2c8526",
+    "workflow": {
+      "ended": "2027-01-01T08:14:07",
+      "name": "om26-uv-9cfae10acd-root",
+      "run_number": "1.22",
+      "started": "2027-01-01T08:12:06",
+      "status": "finished"
+    }
+  },
+  "step-32": {
+    "cpu": 16,
+    "folder": "paired-c76f583cff",
+    "image_digest": "sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "build.json": "2f2451b2574afeeb3fb524287c1baf669e467666ca04ecbdca989a54f6a96214",
+      "cosmic_groups.py": "4e37746e80ac82c734930db1a19da6c2953e97c6e32b93bed76d8b4e70384704",
+      "lineage.py": "306dd320b86eca5dc5d8c2b08e8e148bccea5ae3037fce0eba5c4d8cfea4ec37",
+      "measure.py": "1e8a01019bfecfc9fa071201ba26817d308d18c67ff5e315cfc9540c67040e7e",
+      "measure_work.py": "7297b4b56c1f6d439d84bb4b392102d83a73d4925830c088ce9169f29a0aabb1",
+      "opening.py": "762378d68e653ea9f73620723a8d87f07f799765da9b995cc2a54b8cafc8d2d9",
+      "prior.json": "0b0792e911a069411f7e1f23c9622f2aac6ba603b183dcc198b435311fedf8d6",
+      "probe.py": "70948e46e960210abf00bb83ad279afd21f5634e4f0334e9d7ddaca03e99ce65",
+      "solver.gz": "d2fc479ab7730d74fe0913d04086245194e1060dd3ee35c984a2031fe22987ec",
+      "trajectory.py": "e48488e4e3305af03d327084fe4c10558bf714c9d53d7629f733e1c0f71176c1"
+    },
+    "memory": "16Gi",
+    "report": "72c169551866c774cf51a8e9243a4855e27fb301e9bde3663096405853e303b7",
+    "spec": "a2768bd31f240d1cb27fa480a81339998ae64d744bf2c3cb758b34ca5e08de6e",
+    "workflow": {
+      "ended": "2027-01-01T08:14:48",
+      "name": "om26-c3n30d28c391bnative32-native-32",
+      "run_number": "1.8",
+      "started": "2027-01-01T08:14:36",
+      "status": "finished"
+    }
+  },
+  "step-64": {
+    "cpu": 16,
+    "folder": "paired-976408eb4f",
+    "image_digest": "sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "build.json": "2f2451b2574afeeb3fb524287c1baf669e467666ca04ecbdca989a54f6a96214",
+      "cosmic_groups.py": "4e37746e80ac82c734930db1a19da6c2953e97c6e32b93bed76d8b4e70384704",
+      "lineage.py": "306dd320b86eca5dc5d8c2b08e8e148bccea5ae3037fce0eba5c4d8cfea4ec37",
+      "measure.py": "1e8a01019bfecfc9fa071201ba26817d308d18c67ff5e315cfc9540c67040e7e",
+      "measure_work.py": "7297b4b56c1f6d439d84bb4b392102d83a73d4925830c088ce9169f29a0aabb1",
+      "opening.py": "762378d68e653ea9f73620723a8d87f07f799765da9b995cc2a54b8cafc8d2d9",
+      "prior.json": "bd33e7bbcf4b5629adbbe0a93ec0de54375970bd0f66bf7eb7dd826abe500c06",
+      "probe.py": "70948e46e960210abf00bb83ad279afd21f5634e4f0334e9d7ddaca03e99ce65",
+      "solver.gz": "d2fc479ab7730d74fe0913d04086245194e1060dd3ee35c984a2031fe22987ec",
+      "trajectory.py": "e48488e4e3305af03d327084fe4c10558bf714c9d53d7629f733e1c0f71176c1"
+    },
+    "memory": "24Gi",
+    "report": "01d7c5623faba419f33a170a6af044d83ae6fa781ae9716450617ec0ab164ec1",
+    "spec": "0f3c69f44a9f57bbf2a0a91be9b5897a19a94464d36c775188e6726f11d3c07b",
+    "workflow": {
+      "ended": "2027-01-01T08:15:11",
+      "name": "om26-c3n30d28c391bnative64-native-64",
+      "run_number": "1.8",
+      "started": "2027-01-01T08:14:38",
+      "status": "finished"
+    }
+  }
+}

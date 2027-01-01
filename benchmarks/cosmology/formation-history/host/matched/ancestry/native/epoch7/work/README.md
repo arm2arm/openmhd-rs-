@@ -101,3 +101,9 @@ The workspace tests were compiled and the eight ID tests executed.
 The changed profiles show sensitivity to the work term. They cannot
 establish the exact AREPO implementation, the correct physical gas
 profile, or convergence. The production code and C2 limits are unchanged.
+
+The [donor-density check](slip/README.md) retains the work and changes
+only how the volume correction contributes to it. This restores the
+first mass moment in a closed box. At z = 1.5 the sum of absolute
+work changes in one step is 6.17 and 3.77 parts per million of the
+absolute transport work on 32³ and 64³ respectively.
