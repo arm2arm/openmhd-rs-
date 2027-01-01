@@ -20,6 +20,14 @@ def encoded(item):
 def inputs(key, phase):
     paths = [HERE/"match.py", NATIVE/"pair.py", ANCESTRY/"measure.py",
              ANCESTRY/"lineage.py", ROOT/"scripts/cosmic_groups.py"]
+    if key == "gas-test":
+        box = ROOT/"benchmarks/cosmology/gas-box"
+        paths.extend([HERE/"gas.py", box/"judge.py", box/"arepo/compare.py"])
+    if key == "gas-summary":
+        paths.extend([HERE/"fractions.py", HERE/"evidence/joint.json"])
+        for side in (32, 64):
+            for code in ("native", "ref"):
+                paths.extend(HERE/"evidence"/f"{prefix}{code}-{side}.json" for prefix in ("gas-", ""))
     if key in ("joint", "follow"):
         paths.extend(ANCESTRY/"evidence"/f"initial.{ext}" for ext in ("json", "gz"))
     if key == "joint":
@@ -51,7 +59,8 @@ def write(key, out, phase):
             archive.addfile(item, io.BytesIO(blob))
     payload = packet.getvalue()
     image = re.search("^IMAGE = '([^']+)'", (ROOT/"reana/remote.py").read_text(), re.M)[1]
-    command = "seed.py" if key == "follow" else "match.py "+key.replace("-", " ")
+    special = {"follow": "seed.py", "gas-test": "gas.py test", "gas-summary": "fractions.py"}
+    command = special.get(key, "match.py "+key.replace("-", " "))
     digest = sha256(payload).hexdigest()
     cmd = (f"cat in-* > input.tar && echo '{digest}  input.tar' | sha256sum -c - && "
            "python3 -m tarfile -e input.tar . && OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 "
@@ -78,7 +87,8 @@ def write(key, out, phase):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("key", choices=("test", "joint", "follow", "same-32", "same-64"))
+    parser.add_argument("key", choices=("test", "joint", "follow", "same-32", "same-64",
+                                        "gas-test", "gas-summary"))
     parser.add_argument("out", type=Path)
     parser.add_argument("--phase", type=Path, default=Path("."))
     args = parser.parse_args()
