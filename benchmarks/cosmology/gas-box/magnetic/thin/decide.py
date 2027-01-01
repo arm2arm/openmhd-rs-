@@ -84,8 +84,8 @@ def compare(side, box, history, coarse=None):
         admission.append(thin[2]["vs_frozen"] <= 1.25)
         passed = all(admission) and all(r["passed"] for r in own.values())
     else:
-        require(side == 64 and len(external) == 13 and coarse["side"] == 32 and coarse["passed"],
-                "incomplete comparison or failed admission")
+        require(side == 64 and len(external) == 13 and coarse["side"] == 32,
+                "incomplete comparison")
         lo = bins(coarse["field"])
         changes = [abs(row["native"]/lo[tuple(row["over"])]["field"][1] - 1) for row in thin]
         own["thin_change"] = dict(value=changes, limit=0.25, passed=max(changes) <= 0.25)
@@ -99,6 +99,7 @@ def compare(side, box, history, coarse=None):
 def main():
     side, folder, out = int(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3])
     coarse = json.loads(Path(sys.argv[4]).read_text()) if side == 64 else None
+    require(side == 32 or (side == 64 and coarse["passed"]), "failed admission")
     history = np.loadtxt(folder/"history.tsv")
     path = folder / "a-1.0000.bin"
     state, b = field.ours(path, SEED)
