@@ -32,3 +32,30 @@ For planning only, evaluate the same first-transfer capacity at
 offset. If the seed is capped, report the capacity and leave the
 single-interval active rate undefined. Do not extrapolate this
 calculation to clustered gas, a different offset or another kernel.
+
+## Result
+
+[All predictions](evidence/kernel.json) agreed within 2.00 × 10⁻¹⁵.
+The normalized weights give Σ wᵢ² = 0.09774342 and max wᵢ = 0.2027294.
+Removing the same mass for the seed reduces the measured density by
+0.11742% at 8³ and 0.93936% at 16³. The predicted ratio of Bondi
+rates is 0.9917709343. This accounts for the observed 0.823% drop
+without changing the radiation model.
+
+| Grid | Evidence for this grid | First transfer capacity | Complete 0.002 seed in one transfer |
+|---|---|---:|---|
+| 8³ | Expansion and source | 0.410609 | Yes |
+| 16³ | Expansion and source | 0.0513261 | Yes |
+| 32³ | Analytic projection | 0.00641577 | Yes |
+| 64³ | Analytic projection | 0.000801971 | No |
+
+At 64³ the most heavily weighted donor would reach the half-cell
+cap before the seed was complete. Even with the prescribed host,
+activation requires the completed seed. A single additional interval
+would no longer be the same active-source measurement.
+
+To repeat, use [kernel.py](kernel.py), [case.py](case.py),
+[reduce.py](reduce.py), [cases.json](evidence/cases.json) and
+[summary.json](evidence/summary.json) in a fresh REANA directory.
+Run `timeout 900 python3 -Bu kernel.py` and compare the file digest
+against [the receipt](evidence/kernel-receipt.json).

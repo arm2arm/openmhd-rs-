@@ -51,7 +51,8 @@ units. The energy check includes the sink's kinetic energy.
 
 The 40-neighbour radius fell from 272.798 to 136.399 physical kpc/h.
 After seeding, the sampled density fell from 2.58623 to 2.56495
-times 10⁻²⁶ kg/m³. The rate changed in the same proportion. This
+times 10⁻²⁶ kg/m³. The [uniform lattice calculation](KERNEL.md) predicts the observed
+rate ratio to within 2 × 10⁻¹⁵ from removal of the seed alone. This
 comparison changes the physical sampling volume and the fraction
 removed by the seed. It cannot establish spatial convergence of
 accretion in a resolved halo.
