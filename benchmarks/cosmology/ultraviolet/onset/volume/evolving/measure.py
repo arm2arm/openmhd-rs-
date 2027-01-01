@@ -73,7 +73,7 @@ def run(plan, env):
             need(not folder.exists(), "rejected flags wrote output")
         launch(4, .202, flags)
         before = {p.name: digest(p) for p in folder.iterdir()}
-        launch(8, epochs[-1], ["--pressure-match", "ionized"], "invalid stellar checkpoint")
+        launch(8, epochs[-1], ["--pressure-match", "ionized"], "different distributed checkpoint settings")
         need(before == {p.name: digest(p) for p in folder.iterdir()}, "rejection changed prefix")
     launch(8, epochs[-1], flags)
     log = "\n".join(logs)
