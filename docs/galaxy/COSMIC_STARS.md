@@ -174,7 +174,7 @@ stellar aperture. K08 can accompany winds in both the serial and MPI modes.
 
 The first-order split applies [G3's finite source and random star
 law](../../benchmarks/g3/one-zone/PROTOCOL.md#amendment-1-24-december-2026-star-particles-and-cold-gas)
-after the closing gravity kick. The fixed physical threshold uses G3's
+after the closing gravity kick. By default the physical threshold uses G3's
 ionized 10⁴ K convention calibrated at z = 0 with zero UV. It provides
 matched eligibility. [All nine synthetic epochs](../../benchmarks/cosmology/ultraviolet/reference/README.md)
 missed the pressure-continuity target at that fixed density. The H/He
@@ -184,6 +184,25 @@ fractions outside 0–2% can reject the step. Tables impose their own
 density, temperature, abundance and epoch bounds. The source omits
 molecular cooling and delayed return. The [MPI magnetic control](COSMIC_MPI.md#magnetic-field-with-live-sources)
 keeps the field on the gas mesh during source transfers.
+
+For the [pressure comparison](../../benchmarks/cosmology/ultraviolet/onset/volume/evolving/PROTOCOL.md),
+choose one experimental option with direct primordial rates. Both use
+the energy left after the wind reservation and include signed CMB exchange.
+
+| Option | Target pressure at the onset density |
+|---|---|
+| Omit the option | Retain the original fixed density calibrated at z = 0 without UV |
+| `--pressure-match ionized` | Fully ionized H/He at 10⁴ K |
+| `--pressure-match atomic` | H/He at 10⁴ K with ionization fractions from the current network |
+
+The moving choices recompute the density at activation and at the
+actual source endpoint after clock limits. Atomic matching requires
+a single resolved crossing. Both choices reject a relative mismatch
+above 10⁻⁹. Rejected trials leave the previous state intact. This
+matches the pressure at one density. It imposes neither thermal balance
+nor continuity of the pressure slope. Table cooling and pressure
+matching cannot be combined. Rank zero prints `PRESSURE` followed
+by the step, scale factor and threshold in kg/m³ for each such update.
 
 For Mpc/h, 10¹⁰ solar masses/h and km/s, the SI conversion factors are
 L = 1000 × `system::LENGTH` / h, M = `system::MASS` / h and V = 1000.
@@ -210,7 +229,11 @@ and after births make this a small-box implementation.
 The original direct zero-UV checkpoint has its historical layout.
 In the source header an enabled UV history adds `C3rad001` followed
 by 32 digest bytes. A table adds `C3tab001` and 32 more digest bytes
-before the UV or legacy header. These fields follow the common gravity
+before the UV or legacy header. A moving pressure rule instead prefixes
+the UV or legacy header with `C3join01` and the 32-byte digest of the
+rule and UV identity, including in the dark control. Restore recalculates
+the threshold at the saved scale factor and checks its exact value.
+These fields follow the common gravity
 clock on divided checkpoints. A resumed run must supply the original
 radiation, early-time policy, step bound, table bytes and composition
 policy. The driver also checks `radiation.txt` and `cooling.txt` when
