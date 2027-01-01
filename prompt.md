@@ -5531,3 +5531,7 @@ The question was whether to make a cleaned copy of the thin-gas branch for GitHu
 > - Leave the running jobs 8210 and 8217 alone, and do not touch the C2 job 8218. If 8218 becomes ready first, it may go first.
 > - Measure seconds per step and the average cores used early in khadapt. From the finished ladder I get about 11,000 cell updates per second per core at 128 squared on 12 cores and about 6,300 at 256 squared on 30 cores, so scaling may be weak. If 48 cores give no real gain, say so and go back to two jobs side by side.
 > - Same solver, initial data, limits and outputs. Update your sync script if the job ids change.
+
+**17:47 UTC · Codex in Orca (coordinator follow-up)**
+
+> The owner is waiting for the Voronoi 2027 movie. Once it is encoded and you have looked at the start, middle, end and zoomed-in frames, send me its full path and the poster path straight away, before the final write-up and the comparison of the two runs. Everything else stays as agreed.

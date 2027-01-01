@@ -96,6 +96,29 @@ At the observed coarse-trial rate of 1,035 steps for 180 rows, a
 any safety allowance. Our largest safe factor-two rung was 3840 × 2160.
 Its measured 5,593 s would project to 12.4 hours at eight times the work.
 
+## Moving gas · results for the digits
+
+Both [moving runs](MOVING.md) reached t = 0.8 with all 541 samples
+inside the registered conservation, volume, positivity and planarity
+limits. The adaptive run began at 129,600 cells and finished at its
+maximum of 139,317, with [26,444 splits and 16,727 merges](cell_edits.csv).
+Vertical site displacement stayed zero. The maximum absolute vertical
+gas velocity across both runs was 1.50e-14 or less.
+
+| Run | Steps | Δmass / M₀ | ΔPx / M₀ | ΔPy / M₀ | ΔPz / M₀ | Δenergy / E₀ |
+|---|---:|---:|---:|---:|---:|---:|
+| Constant count | 5,881 | 4.66e-13 | 2.21e-14 | 3.40e-16 | 3.54e-18 | 4.02e-14 |
+| Adaptive | 5,922 | 4.65e-13 | 2.23e-14 | 3.63e-16 | 4.55e-18 | 3.79e-14 |
+
+The [maximum absolute drifts](moving_digits.csv) are normalized as in A.
+The [mean absolute density difference](mesh_comparison.csv) between the
+two moving runs rose from zero to 0.03757. At the endpoint the adaptive
+and constant-count runs differ from the fine fixed grid by 0.07831
+and 0.07930 respectively. This small difference between the two errors
+does not establish an accuracy advantage. The clean moving growth
+failure and the visible variation of small eddies with resolution
+limit interpretation of the movie.
+
 ## Movies
 
 The local files are under the ignored `results/` directory. The main
@@ -139,6 +162,35 @@ is `d1a71f7b9c9eed0a71ac68a46db7fe85792f41a2dedfcde0a8b4b19834c88784`.
 After launch we added tests and addressed a Clippy warning in mask
 decoding by reading fixed four-byte chunks directly. Use the run source
 for binary provenance. All cases use one process with Rayon.
+
+## Compute and verification
+
+Slurm elapsed seconds below include idle startup and failed attempts.
+Counting one entire node per running job, including concurrent jobs
+sharing a node, gives **17,406 seconds or 4.835 node-hours**.
+CPU allocations sum to 161.26 core-hours. The longest job was 1 h 33 m
+16 s. Cancelled pending submissions used no compute.
+
+| Experiment | CPUs per job | Elapsed seconds in the same order |
+|---|---|---|
+| A · 128, boost, 256, 512 | 6, 6, 20, 48 | 10, 11, 20, 69 |
+| B · 1080, 2160 | 48, 48 | 729, 5596 |
+| C · unconstrained failures | 6, 12, 30 | 56, 56, 104 |
+| C · planar constraint | 6, 12, 30 | 48, 322, 2041 |
+| Adaptive timing sample | 48 | 139 |
+| Adaptive, constant count | 24, 24 | 4330, 3875 |
+
+The Mac handled builds, small trials, the [D pilot](CLOCKS.md),
+reductions and rendering. At 24 workers the matched adaptive opening
+took 22% less time than at 48. All 26 cell snapshots matched byte for
+byte. See [the timings](MOVING.md#matched-timing-before-the-two-runs-shared-a-node).
+
+Formatting and strict Clippy passed for the three benchmark packages.
+The three fixed driver tests and the targeted split/merge test passed.
+These checks do not cover the whole repository. FFprobe 8.1.2 verified
+both movies with one video stream each. We inspected decoded frames 0,
+285 and 569 of each and frame 352 of the moving movie, plus the posters.
+[File hashes](media.sha256) refer to the local delivery files.
 
 ## Replay A and B
 
