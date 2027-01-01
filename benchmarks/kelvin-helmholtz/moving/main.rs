@@ -75,7 +75,10 @@ fn main() {
     for i in 0..=75 {
         let target = i as f64 / 50.;
         while time < target {
-            let prep = g.prepare();
+            let mut prep = g.prepare();
+            for v in &mut prep.velocities {
+                v[2] = 0.;
+            }
             let dt = (0.3 * prep.courant).min(target - time);
             assert!(dt > 0.);
             g.step(&prep, dt).unwrap();
