@@ -58,3 +58,24 @@ The change at 200 kpc/h remains small even where the current step
 dominates the deferred work. The two grids use different step
 lengths. These measurements establish neither an order of convergence
 nor the cumulative effect on the enclosed gas excess. C2 stays open.
+
+## How much gas did the extremes affect?
+
+The [follow-up](TAIL.md) found **one cell on each grid** above
+0.1% of its opening heat. The largest relative changes occurred
+where the heat denominator was small. The two peak cells together
+with their respective box measurements are shown below.
+
+| Grid | Cells at or above 0.01% | Share of gas mass | Peak cell index | Nearest selected centre (physical Mpc/h) | Peak / closing heat |
+|---|---:|---:|---:|---:|---:|
+| [32³](evidence/tail-32.json) | 13 | 0.02587% | 19,685 | 6.125 | 0.9618% |
+| [64³](evidence/tail-64.json) | 8 | 0.001552% | 119,711 | 5.685 | 0.1543% |
+
+None of those 21 cells lay within 800 physical kpc/h of the eight
+centres in its own box. All cells retained positive thermal energy.
+Adding the signed deferred balance to that energy gave a nonpositive
+sum in 13,799 and 88,634 cells respectively. Substituting the
+alternative work changed no signs. The solver carries this balance
+separately. Treating the whole balance as heat immediately would
+violate positivity in those cells. The next fluxes and entropy
+decision are outside this measurement.

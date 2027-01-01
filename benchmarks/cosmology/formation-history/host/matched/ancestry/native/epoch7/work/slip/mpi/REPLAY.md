@@ -34,3 +34,10 @@ Keep all builds, executions and reductions on REANA.
 The repository keeps the small measurements and hashes. Repeating
 the jobs requires the original checkpoints and build artifacts or
 regeneration of their inputs.
+
+For the [tail measurement](TAIL.md), reuse each aperture job's
+four inputs and `apertures.py`. Include its checked result under
+`profile.json` and [tail.py](tail.py). Use a new job per grid
+with the same resource limits and run `python3 -Bu tail.py 32`
+or `python3 -Bu tail.py 64`. Verify inputs and output against
+[the tail receipts](evidence/tail-receipts.json).

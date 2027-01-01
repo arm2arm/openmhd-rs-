@@ -1,0 +1,142 @@
+{
+  "balance": {
+    "nonpositive": 88634,
+    "nonpositive_to_positive": 0,
+    "positive_to_nonpositive": 0
+  },
+  "checkpoint": "6bc2f7a7dd56b0a76343ad052c57d5c60a103fed1bf2914611761a41f44b6b16",
+  "closing": {
+    "peak": {
+      "closing": 0.00021318119979696348,
+      "delta": 3.289343637469244e-07,
+      "distance_kpc_h": 5685.030316506047,
+      "index": 119711,
+      "mass": 0.5778185477437231,
+      "opening": 0.00019388711120882363,
+      "ratio": 0.0015429801692654218
+    },
+    "thresholds": [
+      {
+        "count": 415,
+        "fractions": {
+          "change": 0.2500395851725905,
+          "heat": 0.0032103217550150296,
+          "mass": 0.0018002689331277086
+        },
+        "inside": 17,
+        "limit": 1e-06
+      },
+      {
+        "count": 56,
+        "fractions": {
+          "change": 0.01997074483458869,
+          "heat": 1.1671605379896937e-05,
+          "mass": 0.00011416289366367601
+        },
+        "inside": 2,
+        "limit": 1e-05
+      },
+      {
+        "count": 8,
+        "fractions": {
+          "change": 0.004457384976553095,
+          "heat": 6.996481899189375e-07,
+          "mass": 1.551808584325327e-05
+        },
+        "inside": 0,
+        "limit": 0.0001
+      },
+      {
+        "count": 1,
+        "fractions": {
+          "change": 2.7260197131919873e-08,
+          "heat": 4.5198103944227143e-13,
+          "mass": 3.456291782062167e-06
+        },
+        "inside": 0,
+        "limit": 0.001
+      },
+      {
+        "count": 0,
+        "fractions": {
+          "change": 0.0,
+          "heat": 0.0,
+          "mass": 0.0
+        },
+        "inside": 0,
+        "limit": 0.01
+      }
+    ]
+  },
+  "inside": 8779,
+  "opening": {
+    "peak": {
+      "closing": 0.00021318119979696348,
+      "delta": 3.289343637469244e-07,
+      "distance_kpc_h": 5685.030316506047,
+      "index": 119711,
+      "mass": 0.5778185477437231,
+      "opening": 0.00019388711120882363,
+      "ratio": 0.001696525167124956
+    },
+    "thresholds": [
+      {
+        "count": 428,
+        "fractions": {
+          "change": 0.2521416912987996,
+          "heat": 0.003201727285253799,
+          "mass": 0.0018889964703272695
+        },
+        "inside": 18,
+        "limit": 1e-06
+      },
+      {
+        "count": 58,
+        "fractions": {
+          "change": 0.020074314808108524,
+          "heat": 1.1962358108099916e-05,
+          "mass": 0.00011960919259695129
+        },
+        "inside": 2,
+        "limit": 1e-05
+      },
+      {
+        "count": 8,
+        "fractions": {
+          "change": 0.004457384976553095,
+          "heat": 6.996481899189375e-07,
+          "mass": 1.551808584325327e-05
+        },
+        "inside": 0,
+        "limit": 0.0001
+      },
+      {
+        "count": 1,
+        "fractions": {
+          "change": 2.7260197131919873e-08,
+          "heat": 4.5198103944227143e-13,
+          "mass": 3.456291782062167e-06
+        },
+        "inside": 0,
+        "limit": 0.001
+      },
+      {
+        "count": 0,
+        "fractions": {
+          "change": 0.0,
+          "heat": 0.0,
+          "mass": 0.0
+        },
+        "inside": 0,
+        "limit": 0.01
+      }
+    ]
+  },
+  "side": 64,
+  "whole": {
+    "change": 12.066470471769414,
+    "heat": 428971780.4270583,
+    "mass": 167178.75230978694
+  },
+  "work_digest": "6458282b3388173f5db77d3389bba22120f3e3e0363edc71ac34ba8c132050c4"
+}
