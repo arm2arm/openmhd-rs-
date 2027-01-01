@@ -97,3 +97,5 @@ The [audit](audit.txt) reproduced all five patched Rust files from the
 tested base, verified the static and incomplete records and replayed
 the archived decisions. [Replay instructions](REPLAY.md) and
 [Newton jobs, costs and revisions](JOBS.md) accompany the measurements.
+The notes name commits by their original ids. [Commit ids in this public
+copy](PUBLIC-COPY.md) lists the matching ones here.
