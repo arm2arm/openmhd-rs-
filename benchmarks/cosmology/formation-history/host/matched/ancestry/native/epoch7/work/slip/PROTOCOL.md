@@ -29,3 +29,15 @@ Use REANA for compilation and tests. Run no large evolution based
 on this test alone. This is a check of the discrete mass moment.
 It cannot establish accuracy for spatially varying self-gravity,
 periodic images, or the cosmological energy and gas profiles.
+
+## Periodic and partition controls
+
+Before a cosmological trial, use the same perturbed sites and time
+step with periodic boundaries and collapsing motion. Apply a uniform
+boost (8, −6, 4) so some sites wrap. Require the maximum per-cell lag
+difference and mass difference below 1e-12 in box units, and total
+mass drift below 1e-12. For the boosted case compare the serial
+state and lags with the same calculation distributed over three
+local test ranks. Require exact agreement on owned sites, conserved
+states and lag vectors. The rank test uses the in-process transport
+harness. A live MPI run is a separate check.
