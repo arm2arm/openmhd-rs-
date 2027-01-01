@@ -95,13 +95,14 @@ fn local_curl_and_affine_mean_update() {
         lattice(14),
         |[x, y, z]| Primitive {
             density: 1.0,
-            velocity: [-0.3*x + 0.4*z, -0.2*y, 0.0],
+            velocity: [-0.3 * x + 0.4 * z, -0.2 * y, 0.0],
             pressure: 1.0,
             tracers: [0.0; TRACERS],
         },
-    ).unwrap();
-    let wave = Carried::new(&gas, |[x, _, _]| [0.0, (TAU*x).sin()/TAU, 0.0]);
-    let exact = |[x, _, _]: Vec3| [0.0, 0.0, (TAU*x).cos()];
+    )
+    .unwrap();
+    let wave = Carried::new(&gas, |[x, _, _]| [0.0, (TAU * x).sin() / TAU, 0.0]);
+    let exact = |[x, _, _]: Vec3| [0.0, 0.0, (TAU * x).cos()];
     let wide = error(&wave, &gas, exact);
     let local = error(&wave.with_local_curl().unwrap(), &gas, exact);
     println!("periodic curl wide={wide} local={local}");
@@ -110,10 +111,10 @@ fn local_curl_and_affine_mean_update() {
     // At fixed centres the Heun departure map is M = I - dt K + dt² K²/2.
     // For upper triangular M the cofactor acting on z is (-M02 M11, 0, M00 M11).
     let dt = 0.1;
-    let m00 = 1.0 + 0.3*dt + 0.045*dt*dt;
-    let m11 = 1.0 + 0.2*dt + 0.02*dt*dt;
-    let m02 = -0.4*dt - 0.06*dt*dt;
-    let expected = [-m02*m11, 0.0, m00*m11];
+    let m00 = 1.0 + 0.3 * dt + 0.045 * dt * dt;
+    let m11 = 1.0 + 0.2 * dt + 0.02 * dt * dt;
+    let m02 = -0.4 * dt - 0.06 * dt * dt;
+    let expected = [-m02 * m11, 0.0, m00 * m11];
     for local in [false, true] {
         let mut field = Carried::uniform(&gas, [0.0, 0.0, 1.0]).unwrap();
         if local {

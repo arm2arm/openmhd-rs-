@@ -419,7 +419,12 @@ fn a_uniform_field_survives_in_a_file() {
         assert!(Carried::from_bytes(&bytes, b"state") == Ok(field));
         assert!(Carried::from_bytes(&bytes, b"other").is_err());
     }
-    let local = start().unwrap().with_local_curl().unwrap().damped(gas).unwrap();
+    let local = start()
+        .unwrap()
+        .with_local_curl()
+        .unwrap()
+        .damped(gas)
+        .unwrap();
     let bytes = local.to_bytes(b"state");
     assert_eq!(&bytes[..8], b"carryA07");
     assert!(Carried::from_bytes(&bytes, b"other").is_err());

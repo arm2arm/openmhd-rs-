@@ -1260,7 +1260,11 @@ pub fn run(args: &[String]) -> Result<()> {
             } else {
                 let mean = [0.0, 0.0, FIRST.sqrt() * seed * gauss()];
                 let field = Carried::uniform(&run.gas, mean)?;
-                let field = if local_curl { field.with_local_curl()? } else { field };
+                let field = if local_curl {
+                    field.with_local_curl()?
+                } else {
+                    field
+                };
                 field.damped(&run.gas)?
             };
             if field.local_curl() != local_curl {

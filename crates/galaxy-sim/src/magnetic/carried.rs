@@ -153,11 +153,7 @@ fn turn(gas: &Gas, i: usize) -> [Vec3; 3] {
 
 impl Fit {
     /// None if the field is zero in the cell and in its neighbours, or at a wall.
-    fn new(
-        gas: &Gas,
-        field: &Carried,
-        i: usize,
-    ) -> Result<Option<Box<Self>>, &'static str> {
+    fn new(gas: &Gas, field: &Carried, i: usize) -> Result<Option<Box<Self>>, &'static str> {
         let (a, mean) = (&field.potential, field.mean);
         let (mut low, mut high) = (a[i], a[i]);
         for &index in gas.mesh.faces_of(i) {
@@ -325,9 +321,7 @@ impl Carried {
 
     pub(crate) fn fits(&self, gas: &Gas) -> Result<Fits, &'static str> {
         let cells = (0..gas.len()).into_par_iter();
-        cells
-            .map(|i| Fit::new(gas, self, i))
-            .collect()
+        cells.map(|i| Fit::new(gas, self, i)).collect()
     }
 
     pub(crate) fn before_with(&self, gas: &Gas, fits: Fits) -> Before {
@@ -444,14 +438,11 @@ impl Carried {
                 if offset == [0.0; 3] {
                     return Ok((self.potential[cell], false));
                 }
-                Ok(Fit::new(gas, self, cell)?.map_or(
-                    ([0.0; 3], false),
-                    |fit| {
-                        let a = fit.at(offset);
-                        let faint = fit.value == [0.0; 3] && norm(a) < least;
-                        (if faint { [0.0; 3] } else { a }, fit.linear)
-                    },
-                ))
+                Ok(Fit::new(gas, self, cell)?.map_or(([0.0; 3], false), |fit| {
+                    let a = fit.at(offset);
+                    let faint = fit.value == [0.0; 3] && norm(a) < least;
+                    (if faint { [0.0; 3] } else { a }, fit.linear)
+                }))
             })
             .collect();
         let rows = rows?;
