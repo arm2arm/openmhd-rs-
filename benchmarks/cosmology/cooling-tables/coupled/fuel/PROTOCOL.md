@@ -1,7 +1,7 @@
 # What does hot carbon cooling change in a K08 fuel measurement?
 
 Registered for #547 on 1 January 2027. Use the existing
-[hot carbon model](../../MODEL.md) and [central sink](../../../../docs/galaxy/COSMIC_BLACK_HOLE.md).
+[hot carbon model](../../MODEL.md) and [central sink](../../../../../docs/galaxy/COSMIC_BLACK_HOLE.md).
 Use only generated public rates, zero ionizing UV, one evolving CMB
 term and optically thin hot gas. Carbon is fully stripped, with no
 line cooling or shielding. This is a uniform control in the supported
