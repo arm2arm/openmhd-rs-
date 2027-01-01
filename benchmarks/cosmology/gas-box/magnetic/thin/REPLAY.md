@@ -76,3 +76,13 @@ Keep divergence separate for each code. For this solver
 `magnetic::resolution::divergence` gives the velocity-style linear
 gradient trace and arithmetic field flux through faces, reported as
 Σ V h |div b| / Σ V |b|. AREPO supplies its own estimate.
+
+After observing large peaks in the candidate history during the
+evolution, add peak density and both weighted means as diagnostics,
+without introducing a new gate. If the run terminates before the last
+epoch, replace `candidate` in the trace command with `incomplete`.
+This only accepts a prefix of fewer than 13 epochs, marks admission
+false and does not compute endpoint checks. Never pass a partial
+history to the admission step. The initial [baseline](baseline.json)
+is at a8890a2e6 plus its reduction in 8bdf103b0, before the extra
+diagnostic columns.

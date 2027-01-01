@@ -84,15 +84,20 @@ def density(gas):
     return gas["mass"]/gas["volume"]/(gas["mass"].sum()/WIDTH**3)
 
 
-def trace(native, arepo, candidate=False):
+def trace(native, arepo, candidate=False, incomplete=False):
     first = arepo / "ics.hdf5"
     states = sorted(native.glob("a-*.bin"))
     snapshots = [first, *sorted(arepo.glob("snap_*.hdf5"))]
-    assert len(states) == len(snapshots) == 13
+    assert len(snapshots) == 13
+    if incomplete:
+        assert candidate and 1 <= len(states) < 13
+    else:
+        assert len(states) == 13
     if not candidate:
         assert digest(native/"history.tsv") == digest(ROWS/"magnetic-32-history.tsv")
     epochs = []
     for k, (path, other) in enumerate(zip(states, snapshots)):
+        assert path.with_suffix(".field").read_bytes()[:8] == (b"carryA07" if candidate else b"carryA06")
         state, b = field.ours(path, SEED)
         gas, a = state["gas"], state["a"]
         size = np.linalg.norm(b, axis=1)
@@ -109,6 +114,9 @@ def trace(native, arepo, candidate=False):
             ref, rb = state, b
         volume = gas["volume"]
         entry = dict(a=a, reference_a=ref["a"], step=state["steps"], mean=mean.tolist(),
+                     peak=float(size.max()), peak_density=float(density(gas)[size.argmax()]),
+                     volume_mean=float((volume @ size)/volume.sum()),
+                     mass_mean=float((gas["mass"] @ size)/gas["mass"].sum()),
                      energy_error=float(0.5*(volume*size**2).sum()/energy-1),
                      sha256={p.name: digest(p) for p in (path, path.with_suffix(".field"),
                              path.with_name(path.name.replace("a-", "b-")), other)}, bins=[])
@@ -134,6 +142,8 @@ def trace(native, arepo, candidate=False):
             entry["bins"].append(row)
         epochs.append(entry)
         print(k, a, entry["bins"], flush=True)
+    if incomplete:
+        return dict(complete=False, admission=False, epochs=epochs)
     for result, target in zip((field.measure(state, b), field.measure(ref, rb, div)),
                               json.loads((ROWS/"field-32.json").read_text()).values()):
         if candidate and "divergence" not in result:
@@ -148,5 +158,7 @@ def trace(native, arepo, candidate=False):
 
 if __name__ == "__main__":
     folder, other, output = map(Path, sys.argv[1:4])
-    result = trace(folder, other, sys.argv[4:] == ["candidate"])
+    mode = sys.argv[4:]
+    assert mode in ([], ["candidate"], ["incomplete"])
+    result = trace(folder, other, bool(mode), mode == ["incomplete"])
     output.write_text(json.dumps(result, indent=1, allow_nan=False) + "\n")
