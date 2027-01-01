@@ -13,6 +13,10 @@ changed with resolution. Each 64³ run sampled one stellar particle.
 The [128³ gas shock](../benchmarks/cosmology/gas-box/shock/STACKS.md#result-every-limit-holds)
 closed one C2 item. **Nine roadmap items remain open.**
 
+The [1 January workspace tests](../benchmarks/cosmology/formation-history/magnetic/OUTPUT.md#workspace-tests-on-1-january-2027)
+on REANA passed 2,102 root and four MPI tests. The harness skipped
+114 ignored tests. The scientific limits below remain separate.
+
 ### Where the parallel work stands
 
 On 1 January 2027 at 05:20 UTC GitHub listed 16 open issues and two open

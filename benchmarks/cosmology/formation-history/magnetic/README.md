@@ -222,9 +222,12 @@ physical convergence or close a cosmology milestone.
 
 The [build and test receipts](controls.json) include formatting, Clippy
 with all targets and features, workspace test compilation, and 58
-targeted tests. The main workspace compiled 124 test programs and the MPI workspace
-compiled two.
-Only selected tests ran. The [reduction receipts](receipts.json) bind
+targeted tests. The main workspace compiled 124 test programs and the
+MPI workspace compiled two. Only selected tests ran on the original
+executable. The [full workspace runs](OUTPUT.md#workspace-tests-on-1-january-2027)
+cover the subsequent output changes at `9182f95d8`.
+
+The [reduction receipts](receipts.json) bind
 the manifests, reports and archives. [Verification](verification.json)
 also binds the clock data, raw progress records and replay scripts.
 The [budget and figure receipt](budget-receipt.json) covers the

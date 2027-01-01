@@ -60,3 +60,38 @@ Run `python3 -B output.py` in this directory on REANA for the archive
 and transcript replay. The [receipt](output/receipt.json) binds the
 comparison to both versions. Preserve the original thermal results
 at their recorded executable revision.
+
+## Workspace tests on 1 January 2027
+
+Both default workspace suites passed in separate REANA workflows.
+The [receipts](output/workspace.json) bind the build inputs, Rust
+version, test settings, workflow IDs and log hashes to the source
+used for the output regression, `9182f95d8`. The Rust files, manifests
+and lockfiles were unchanged by the subsequent report and upstream
+merges. The earlier redshift-four integrations retain their original
+solver revision.
+
+| Workspace | Passed | Failed | Ignored | Filtered out |
+|---|---:|---:|---:|---:|
+| Repository root | 2,102 | 0 | 114 | 0 |
+| `apps/openmhd-mpi` | 4 | 0 | 0 | 0 |
+
+Neither Cargo invocation emitted warnings. Ignored studies were
+excluded by the default Rust harness. The four MPI workspace tests
+exercise local transport and peer logic. The separate MPICH
+experiments supply the evidence for changes of rank count.
+
+Use the same locked sources and vendored dependencies, Rust 1.101.0,
+four CPUs and 16 GiB on each Linux worker. Run the following in
+each workspace, with the MPICH development environment available in
+the MPI job.
+
+```sh
+export CARGO_BUILD_JOBS=4 CARGO_INCREMENTAL=0
+export CARGO_PROFILE_TEST_OPT_LEVEL=1 CARGO_PROFILE_TEST_INCREMENTAL=false
+export CARGO_PROFILE_TEST_DEBUG=line-tables-only
+export CARGO_PROFILE_TEST_DEBUG_ASSERTIONS=true CARGO_PROFILE_TEST_OVERFLOW_CHECKS=true
+export RUST_TEST_THREADS=4 RAYON_NUM_THREADS=1
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+cargo test --workspace --locked --offline --no-fail-fast
+```
