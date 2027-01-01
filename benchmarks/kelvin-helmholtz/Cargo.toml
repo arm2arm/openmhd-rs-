@@ -1,0 +1,19 @@
+[package]
+name = "kh2027"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[dependencies]
+mhd-core = { path = "../../crates/mhd-core" }
+rayon = "=1.10.0"
+
+[[bin]]
+name = "kh2027"
+path = "main.rs"
+
+[profile.release]
+lto = "fat"
+codegen-units = 1

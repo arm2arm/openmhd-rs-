@@ -1,0 +1,21 @@
+[package]
+name = "slab"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[dependencies]
+cosmology = { path = "../../../crates/cosmology" }
+galaxy-ism = { path = "../../../crates/galaxy-ism" }
+galaxy-types = { path = "../../../crates/galaxy-types" }
+libm = "=0.2.16"
+mhd-parallel = { path = "../../../crates/mhd-parallel" }
+rayon = "=1.10.0"
+rustfft = { version = "=6.4.1", default-features = false }
+sha2 = "=0.10.9"
+
+[[bin]]
+name = "slab"
+path = "main.rs"
