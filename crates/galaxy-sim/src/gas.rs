@@ -2123,6 +2123,57 @@ mod tests {
         }
     }
 
+    #[test]
+    fn work_survives_periodic_wraps_and_partitioning() {
+        let sites = scattered(Motion::Fixed, 0.6).sites;
+        let domain = Domain::cube(1.0, true);
+        let build = |boost| {
+            let state = |[x, y, z]: Vec3| Primitive {
+                density: 1.0 + x + 0.5 * y * z,
+                velocity: add(boost, [0.4 - x, 0.3 * z, y * x - 0.25]),
+                pressure: 1.0,
+                tracers: [0.0; TRACERS],
+            };
+            let motion = Motion::Collapsing;
+            Gas::new(domain, 5.0 / 3.0, motion, sites.clone(), state).unwrap()
+        };
+        let advance = |gas: &mut Gas| {
+            let ready = gas.prepare();
+            gas.step_with_transport_work(&ready, 0.01).unwrap().lags
+        };
+        let mut rest = build([0.0; 3]);
+        let start = build([8.0, -6.0, 4.0]);
+        let mut moving = start.clone();
+        let (a, b) = (advance(&mut rest), advance(&mut moving));
+        let mut crossed = 0;
+        let mut lag = 0.0_f64;
+        let mut mass = 0.0_f64;
+        for i in 0..start.len() {
+            if norm(sub(start.sites[i], moving.sites[i])) > 0.5 {
+                crossed += 1;
+            }
+            lag = lag.max(norm(sub(a[i], b[i])));
+            mass = mass.max((rest.cells[i].mass - moving.cells[i].mass).abs());
+        }
+        eprintln!("Periodic crossed={crossed} lag={lag:e} mass={mass:e}");
+        assert!(crossed > 0 && lag < 1e-12 && mass < 1e-12);
+        for gas in [&rest, &moving] {
+            assert!((gas.total().mass - start.total().mass).abs() < 1e-12);
+        }
+
+        let pieces = mhd_parallel::peers::local::run(3, |_| {
+            let mut gas = start.divide().unwrap();
+            let lags = advance(&mut gas);
+            for i in gas.own() {
+                let j = gas.name(i);
+                assert_eq!(gas.sites[i], moving.sites[j]);
+                assert_eq!(gas.cells[i], moving.cells[j]);
+            }
+            lags[gas.own()].to_vec()
+        });
+        assert_eq!(pieces.concat(), b);
+    }
+
     /// A site off the centre of its cell stays there as long as no face is seen under a
     /// large angle, and goes back at half the speed of sound otherwise.
     #[test]
