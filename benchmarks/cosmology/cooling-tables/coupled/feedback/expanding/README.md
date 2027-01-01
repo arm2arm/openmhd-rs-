@@ -69,3 +69,7 @@ one driver test, workspace formatting, all-target all-feature Clippy
 and the serial release build. The [earlier one-zone study](../README.md)
 checks timestep refinement separately. Neither study determines the
 temperature or density range of a physical enriched cooling table.
+
+The separate [MPI workspace](mpi.json) passed formatting, Clippy,
+four tests, release compilation and dynamic linkage at `21efdd01d`.
+The physical limits of the table model remain unchanged.
