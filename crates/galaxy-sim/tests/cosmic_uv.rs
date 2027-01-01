@@ -216,7 +216,8 @@ fn pressure_follows_the_accepted_epoch_and_restores() {
         assert!(receipt.starts_with("C3join01 "));
         assert!(!receipt.contains("ionized-zero-z0"));
         let mut run = lattice(0.205);
-        run.enable_stars_with_radiation(config, history.clone()).unwrap();
+        run.enable_stars_with_radiation(config, history.clone())
+            .unwrap();
         let initial = run.sources().unwrap().threshold();
         assert!((hydrogen_per_cm3(initial) - target).abs() < 1e-8);
         let before = run.stellar_checkpoint().unwrap();
@@ -227,7 +228,9 @@ fn pressure_follows_the_accepted_epoch_and_restores() {
         let rho = run.sources().unwrap().threshold();
         assert_ne!(rho, initial);
         let mut fresh = lattice(run.a);
-        fresh.enable_stars_with_radiation(config, history.clone()).unwrap();
+        fresh
+            .enable_stars_with_radiation(config, history.clone())
+            .unwrap();
         assert_eq!(rho, fresh.sources().unwrap().threshold());
         let bytes = run.stellar_checkpoint().unwrap();
         assert_eq!(bytes[..8], Universe::PRESSURE_MAGIC);
@@ -250,7 +253,10 @@ fn pressure_follows_the_accepted_epoch_and_restores() {
         for state in [&mut run, &mut resumed] {
             state.step(state.a + 1e-5).unwrap();
         }
-        assert_eq!(run.stellar_checkpoint().unwrap(), resumed.stellar_checkpoint().unwrap());
+        assert_eq!(
+            run.stellar_checkpoint().unwrap(),
+            resumed.stellar_checkpoint().unwrap()
+        );
     }
 }
 
@@ -263,7 +269,15 @@ fn matched_zero_uv_rejects_the_legacy_source_header() {
     let legacy = run.stellar_checkpoint().unwrap();
     let policy = ThermalHistory::pressure_matched(Background::zero(), PressureMatch::Atomic);
     assert!(policy.radiation_receipt().unwrap().contains("zero-uv"));
-    assert!(Universe::from_source_checkpoint_with_radiation(
-        &legacy, run.background, run.accuracy, CONFIG, None, policy
-    ).is_err());
+    assert!(
+        Universe::from_source_checkpoint_with_radiation(
+            &legacy,
+            run.background,
+            run.accuracy,
+            CONFIG,
+            None,
+            policy
+        )
+        .is_err()
+    );
 }

@@ -282,25 +282,33 @@ impl StellarSources {
         a: f64,
     ) -> Result<Closure, CosmicError> {
         if let Some(target) = thermal.pressure {
-            let rates = thermal.uv.rates_at(a).map_err(|_| CosmicError::Setup("invalid pressure epoch"))?;
+            let rates = thermal
+                .uv
+                .rates_at(a)
+                .map_err(|_| CosmicError::Setup("invalid pressure epoch"))?;
             let gas = Primordial::new(rates, a.recip() - 1.)
                 .map_err(|_| CosmicError::Setup("invalid pressure background"))?
                 .with_cold_gas();
             let failed = || CosmicError::Setup("unresolved G3 pressure match");
             let density = match target {
                 PressureMatch::Ionized => parameters.threshold(&gas).map_err(|_| failed())?,
-                PressureMatch::Atomic => pressure_roots(&parameters, &gas, Target::Atomic)
-                    .map_err(|_| failed())?
-                    .single()
-                    .ok_or_else(failed)?
-                    .value,
+                PressureMatch::Atomic => {
+                    pressure_roots(&parameters, &gas, Target::Atomic)
+                        .map_err(|_| failed())?
+                        .single()
+                        .ok_or_else(failed)?
+                        .value
+                }
             };
             let closure = Closure::new(parameters, density).map_err(|_| failed())?;
             let expected = match target {
                 PressureMatch::Ionized => parameters.threshold_energy(),
                 PressureMatch::Atomic => gas.energy(density, 1e4).map_err(|_| failed())?,
             };
-            let actual = closure.equilibrium(density, &gas).map_err(|_| failed())?.energy;
+            let actual = closure
+                .equilibrium(density, &gas)
+                .map_err(|_| failed())?
+                .energy;
             let jump = actual / expected - 1.;
             if !jump.is_finite() || jump.abs() > 1e-9 {
                 return Err(failed());

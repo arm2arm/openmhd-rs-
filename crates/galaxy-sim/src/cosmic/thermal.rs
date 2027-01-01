@@ -52,7 +52,10 @@ enum Selection {
 
 impl From<Background> for ThermalHistory {
     fn from(uv: Background) -> Self {
-        Self { uv, ..Self::default() }
+        Self {
+            uv,
+            ..Self::default()
+        }
     }
 }
 
@@ -82,7 +85,10 @@ impl ThermalHistory {
         let Some(target) = self.pressure else {
             return self.uv.receipt();
         };
-        let rates = self.uv.receipt().unwrap_or_else(|| "zero-uv cmb-once".into());
+        let rates = self
+            .uv
+            .receipt()
+            .unwrap_or_else(|| "zero-uv cmb-once".into());
         let hash = self.pressure_identity()?;
         Some(format!(
             "C3join01 {} {:x} {}",

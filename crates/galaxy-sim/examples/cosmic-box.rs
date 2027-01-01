@@ -618,7 +618,10 @@ fn select_thermal(uv: Background, flags: &mut Vec<String>) -> Result<ThermalHist
             _ => return Err("unsupported pressure match".into()),
         };
         flags.drain(i..i + 2);
-        if flags.iter().any(|f| matches!(f.as_str(), "--pressure-match" | "--cooling-grid")) {
+        if flags
+            .iter()
+            .any(|f| matches!(f.as_str(), "--pressure-match" | "--cooling-grid"))
+        {
             return Err("select one pressure match with direct cooling".into());
         }
         return Ok(ThermalHistory::pressure_matched(uv, target));
@@ -1134,7 +1137,12 @@ pub fn run(args: &[String]) -> Result<()> {
                 return Err("different UV histories across ranks".into());
             }
             thermal = collectively(select_thermal(radiation, &mut flags))?;
-            if !peers::alike(&thermal.pressure_identity().unwrap_or_default().map(f64::from)) {
+            if !peers::alike(
+                &thermal
+                    .pressure_identity()
+                    .unwrap_or_default()
+                    .map(f64::from),
+            ) {
                 return Err("different pressure matches across ranks".into());
             }
             if !peers::alike(&thermal.table_identity().unwrap_or_default().map(f64::from)) {

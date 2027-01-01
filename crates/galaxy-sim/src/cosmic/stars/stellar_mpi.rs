@@ -57,7 +57,12 @@ impl Universe {
         let mut profile = vec![self.a, config.h, config.target_mass];
         profile.extend(config.seed.map(f64::from));
         profile.extend(thermal.uv.identity().map(f64::from));
-        profile.extend(thermal.pressure_identity().unwrap_or_default().map(f64::from));
+        profile.extend(
+            thermal
+                .pressure_identity()
+                .unwrap_or_default()
+                .map(f64::from),
+        );
         profile.extend(thermal.table_identity().unwrap_or_default().map(f64::from));
         if let Some(model) = config.wind {
             profile.extend([model.fraction(), model.loading()]);

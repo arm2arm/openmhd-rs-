@@ -357,7 +357,8 @@ fn matched_threshold_requires_agreement_before_enabling_or_restoring() {
         let mut run = divided(rank, 2);
         let rejected = run.enable_divided_stars_with_radiation(STARS, policy(rank == 1));
         assert!(rejected.is_err() && run.sources().is_none());
-        run.enable_divided_stars_with_radiation(STARS, policy(false)).unwrap();
+        run.enable_divided_stars_with_radiation(STARS, policy(false))
+            .unwrap();
         step(&mut run, FIRST);
         run.write_divided_checkpoint(&path, None).unwrap();
         let before = run.sources().unwrap().threshold();
@@ -368,7 +369,13 @@ fn matched_threshold_requires_agreement_before_enabling_or_restoring() {
     let bytes = fs::read(&path).unwrap();
     let read = |different| {
         Universe::from_divided_checkpoint_with_radiation(
-            &path, background(), ACCURACY, STARS, None, GravityClock::Shared, policy(different),
+            &path,
+            background(),
+            ACCURACY,
+            STARS,
+            None,
+            GravityClock::Shared,
+            policy(different),
         )
     };
     assert_eq!(local::run(3, |rank| read(rank == 1).is_err()), [true; 3]);
