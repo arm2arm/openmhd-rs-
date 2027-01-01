@@ -41,3 +41,29 @@ state and lags with the same calculation distributed over three
 local test ranks. Require exact agreement on owned sites, conserved
 states and lag vectors. The rank test uses the in-process transport
 harness. A live MPI run is a separate check.
+
+## One shared step from z = 1.5
+
+If the controls above pass, measure the effect on both saved
+[nonradiative boxes](../../README.md). Use one independent REANA
+workflow per grid with 16 Rayon workers, 16 / 24 GiB for 32³ / 64³
+and one thread per numerical library. Build on REANA with four
+CPUs and 16 GiB. Keep the two original trajectories immutable.
+Use the same periodic volume, units and gas-collapsing settings.
+Check the z = 1.5 restart and ID digests, the initial files, and
+a zero-duration restore in a private copy. Request a = 0.5 with
+a zero wall-clock budget to stop after the first shared step.
+Require exactly one new step, no retries and valid IDs.
+
+Instrument only the temporary nonmagnetic flow routine. At each
+gas substep clone the incoming gas, evaluate both work methods with
+the same prepared states, step and accelerations, and require exactly
+equal gas states and sites before posting work. Post **only the
+default work** and discard the clone. Report the sum of absolute
+per-cell changes divided by the sum of absolute default work,
+summing over all substeps before division. Also report the signed
+change and absolute change relative to the opening gas heat. Use
+the stored scaled energy units throughout. Require finite values
+and positive denominators. These are measurements with no fitted
+cutoff. The single-step comparison cannot measure accumulation or
+feedback on subsequent trajectories.
