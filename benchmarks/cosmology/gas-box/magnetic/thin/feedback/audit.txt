@@ -1,0 +1,16 @@
+Fri Jan  1 13:32:37 CET 2027
+nnew001
+Archive copies, stop and final restart pair match
+Initial gas state matches 8168 True
+Verified epochs, references and printed field summaries 8
+Incomplete, no admission [3.68849000e-01 4.77000000e+02 8.70250121e-01]
+original internal 6/6, AREPO 10/13 [0, 1, 7]
+misaligned, missing, duplicate, underpopulated and nonfinite controls passed
+static replay rows and incomplete trial checked, no admission
+All historical verdicts match byte for byte
+Matched all 18 static readouts and all original wide controls.
+parallel maximum material RMS field change 1.35077745e-15
+transverse maximum material RMS field change 2.99797008e-15
+archive maximum material RMS field change 3.89374544e-15
+Historical hashes and matched steps verified
+Fri Jan  1 13:32:40 CET 2027
