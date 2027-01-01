@@ -175,3 +175,54 @@ fn sliding_cell_heating_and_pair_balance() {
         println!("SHEET_SLIDE {time} {total} {}", rate.exchange.seam[4]);
     }
 }
+
+#[test]
+fn local_density_bound_ignores_distant_extremes() {
+    let m = mesh(16, 0., 0.);
+    let mut q = vec![
+        Primitive {
+            density: 1.,
+            velocity: [0.; 3],
+            magnetic: [0.; 3],
+            pressure: 1.,
+        };
+        m.config.cells[0] * m.config.cells[1]
+    ];
+    q[0].density = 100.;
+    let last = q.len() - 1;
+    q[last].density = 0.01;
+    let slopes: Vec<_> = (0..q.len())
+        .map(|i| {
+            m.gradient(i, PRIMITIVE_ODD, |j| {
+                packed(q[j], m.auxiliary(m.position(j)[0]))
+            })
+        })
+        .collect();
+    let mut rate = Rate {
+        cells: vec![
+            CellState3 {
+                conserved: [0.; 5],
+                potential: [0.; 3],
+                phi: 0.,
+            };
+            q.len()
+        ]
+        .into(),
+        exchange: Exchange::default(),
+    };
+    let limit = Transport {
+        viscosity: 0.001,
+        ..Transport::default()
+    }
+    .add_rates(&m, &q, &slopes, &mut rate, None)
+    .unwrap();
+    let k2 = 2. * 16_f64.powi(2);
+    // Local ratio is 100 (dense patch or thin patch against unit gas), not
+    // the global high/low ratio 10000.
+    assert!(
+        (limit.rate - k2 * 0.002 * 100.).abs() < 1e-9,
+        "{}",
+        limit.rate
+    );
+    assert!(limit.rate < k2 * 0.002 * 1000.);
+}

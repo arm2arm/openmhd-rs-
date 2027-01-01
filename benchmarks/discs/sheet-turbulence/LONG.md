@@ -86,7 +86,7 @@ Whether finer cells do is the question of part B, and that has no answer yet.
 
 **Part B has no result.** `fine-512` stopped at Ωt = 137.82 with the message "step exceeds shearing transport bound", before the end of its averages at 200.
 Its densest cell had reached 185 times the mean, against 12 to 18 in the runs of A at Ωτ = 10. Of its 1197 repaired steps 858 came between Ωt = 137.25 and 137.75.
-`fine-1024` needs the end of `fine-512` and could not start. The cause of the stop has not been looked for. Both limits of B are unmet and none changes.
+`fine-1024` needs the end of `fine-512` and could not start. A local-density transport bound was registered and tested on 31 December ([LOCAL_BOUND.md](LOCAL_BOUND.md)); the fine-grid rerun has not been made. Both limits of B remain unmet and none changes.
 
 `10-256-1` was repeated with the newer program and ended at Ωt = 1500 after the same 190 927 steps, none of them repaired.
 Its history was compared up to Ωt = 1482. Every row is the same digit by digit, apart from the clock time.

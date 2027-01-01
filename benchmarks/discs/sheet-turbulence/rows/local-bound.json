@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-31",
+  "item": "M6a local shearing transport bound",
+  "solver_commit": "24c0f26a87a4840a4a49753f80c6d7025a354bcf",
+  "test_fix_commit": "4fe67f6bec2e6c30d5f3ac9f1583068678bcbe1c",
+  "full_build_workflow": "om26-m6a1e20efc-build.1",
+  "full_build_source": "1e20efcaa51265c05dc4c18f05193488e0ff4592",
+  "fmt_clippy": "passed",
+  "integration_binaries": {
+    "sheet_transport": "efa491e1c1c235e8910cb42d8ef5a2ae200b64691eb94d7036ddf8795d288ae8",
+    "sheet_turbulence": "a72309feee30b2cbb234f48caf2888dfba1b81458e9b640148f6bad9f8e48d67",
+    "sheet_split_heat": "2713405f74705573b911b628eff94d5471b2889f8116afd62149d33d26ff6007",
+    "sheet_magnetic": "f67d47b408c05bbb4154204f5ae2c79eae3b26a0bd8154392b0201b27b931e82"
+  },
+  "integration_workflows": {
+    "sheet_transport": "om26-m6a1e20efc-transport.1",
+    "sheet_turbulence": "om26-m6a1e20efc-turbulence.1",
+    "sheet_split_heat": "om26-m6a1e20efc-split.1",
+    "sheet_magnetic": "om26-m6a1e20efc-magnetic.1"
+  },
+  "integration_results": {
+    "sheet_transport": "4 passed",
+    "sheet_turbulence": "5 passed",
+    "sheet_split_heat": "4 passed",
+    "sheet_magnetic": "6 passed"
+  },
+  "lib_build_workflow": "om26-m6a4fe67f6-lib-build.1",
+  "lib_build_source": "4fe67f6bec2e6c30d5f3ac9f1583068678bcbe1c",
+  "lib_binary_sha256": "d4af8424259477410a98720bcca79d4397d4f007d69025917c326733818d713a",
+  "lib_workflow": "om26-m6a4fe67f6-lib.1",
+  "lib_result": "42 passed; 0 failed; 413 filtered out (shearing:: filter, includes new local_density_bound_ignores_distant_extremes)"
+}
