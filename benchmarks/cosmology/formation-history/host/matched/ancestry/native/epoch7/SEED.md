@@ -4,14 +4,14 @@ Follow-up registered on 1 January 2027 during the two native runs,
 before inspecting either new group map. Use the already scheduled
 z = 4 and z = 1.5 snapshots. No new evolution.
 
-Use the original [source position](../../../dense/evidence/z4.json)
+Use the original [source position](../../../../dense/evidence/z4.json)
 in comoving Mpc/h, independently at 32³ and 64³. At a = 0.2
 take the dark particle closest in periodic distance, with the smaller
 initial ID breaking an exact tie. Apply the same diagnostics to the
 [reference groups at 004](../../README.md#can-we-trace-the-group-near-the-source-experiment).
 Verify the complete native opening, the state's digest and its associated
 DXID0001 record. Compare the native snapshot hashes to the [historical
-C3 parents](../../../../../cooling-tables/coupled/parents/PROVENANCE.md).
+C3 parents](../../../../../../cooling-tables/coupled/parents/PROVENANCE.md).
 Do not transfer IDs or infer membership from a location or a row number.
 
 At each resolution and in each code follow every original member of
