@@ -122,9 +122,8 @@ fn main() {
         world.abort(2);
     }
     let (rank, size) = (world.rank(), world.size());
-    let result = openmhd_mpi::peers::run_here(&world, || {
-        std::panic::catch_unwind(|| replay(rank, size))
-    });
+    let result =
+        openmhd_mpi::peers::run_here(&world, || std::panic::catch_unwind(|| replay(rank, size)));
     if result.is_err() {
         world.abort(1);
     }
