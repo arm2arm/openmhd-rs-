@@ -21,17 +21,20 @@ memory limitation remain on record. The [scientific release](M5_RELEASE.md)
 replays offline. This checklist covers engineering decisions.
 It does not establish a general solution for magnetized galaxies or discs.
 
-**Across all milestones, 136 of 145 items are checked (93.8%).** The
+**Across all milestones, 136 of 150 items are checked (90.7%).** The
 [25 December graph](https://github.com/arm2arm/openmhd-rs-/blob/cb8a0cadc1d5cf2c44f0b51c21d5b8f0089839a4/docs/ROADMAP.md)
 recorded 101. Eight core and release decisions, eighteen disc items,
 six dark matter items and three gas items account for
 the increase. Adding UV reionization and cooling tables to C3 and listing
-the gas and the dust of the stratified disc separately brings the total to 145. Three disc items and six cosmology items remain open.
+the gas and the dust of the stratified disc separately brought the total to 145.
+The planned spiral study adds five items. Eight disc items and six cosmology
+items remain open.
 
-| Active milestone | Checked | Open | Next comparison |
+| Milestone | Checked | Open | Next comparison |
 | --- | ---: | ---: | --- |
 | M6a · magnetic sheet | 8/10 | 2 | Resolve [six failed mean Q checks](../benchmarks/discs/sheet-turbulence/README.md) with longer histories and finer grids, then compare the magnetised series. |
 | M6b · stratified disc | 10/11 | 1 | Resolve the [three failed dust checks](../benchmarks/discs/layer-dust/PROTOCOL.md#result-38-of-41-checks-hold-three-fail). The [turbulent gas](../benchmarks/discs/layer-turbulence/PROTOCOL.md#result-every-limit-holds) keeps every limit. |
+| [M6c · disc spirals](#m6c--spirals-in-a-self-gravitating-shearing-sheet) | 0/5 | 5 | Planned. Freeze the comparisons and seek approval for a 512² pilot after estimating costs. |
 | C1 · dark matter | 10/10 | 0 | Closed by the owner on 30 December 2026 with one failed halo count on record. |
 | C2 · expanding gas and MHD | 16/18 | 2 | Extend the [planar flux check](../benchmarks/cosmology/magnetic-expansion/growth/motion/flux/README.md) to general motion and compare a matched box. |
 | [C3 · galaxy formation](https://github.com/arm2arm/openmhd-rs-/milestone/2) | 0/4 | 4 | Validate the UV background and cooling tables, measure [MPI source scaling](galaxy/COSMIC_MPI.md) and test star formation and feedback in resolved haloes across mass resolutions. |
@@ -1033,9 +1036,10 @@ planes. The coarsest mesh gets the sign of its change wrong.
 
 The owner added this milestone on 10 December 2026 as future work with no
 schedule, dates or cost estimate. It applies the method to local models of
-self-gravitating protoplanetary discs in two stages. M6a works in a 2D
+self-gravitating protoplanetary discs. M6a works in a 2D
 shearing sheet. M6b adds dust and vertical structure in 3D and depends on
-M6a. As for earlier milestones, each gate is registered and frozen before any
+M6a. M6c plans a separate 2D study of spiral growth without a magnetic field.
+As for earlier milestones, each gate is registered and frozen before any
 run. [Target papers](REFERENCES.md#future-disc-physics)
 
 The [13 December source and code review](galaxy/M6_DISC_METHODS.md)
@@ -1238,6 +1242,61 @@ Validation outline. Its gates are frozen before runs:
   and the finer grid does not lift the largest grains, whose layer is thinner than a cell on the coarse one.
 
 **Gate (frozen before runs):** the drag, vertical-equilibrium and Poisson checks pass their registered tolerances, and then the 3D results are compared quantitatively with the target papers.
+
+### M6c — Spirals in a self-gravitating shearing sheet
+
+**Planned.** Reproduce the local spiral growth and transport measurements of
+Van den Bossche & Gressel (2026), *Formation of spirals in early stage
+protoplanetary discs*, [arXiv:2603.23317](https://arxiv.org/abs/2603.23317).
+Estimate the cost of each stage and obtain owner approval before any runs.
+
+The [paper](https://arxiv.org/html/2603.23317v1) uses a razor-thin,
+nonmagnetic gas sheet with self-gravity and no cooling (§3 and Appendix B).
+The box spans $32H$ on each side, with shear-periodic radial boundaries,
+periodic azimuthal boundaries and Keplerian shear $q=3/2$. In the paper's
+units $c_s=\Omega=1$, $H=c_s/\Omega$, $G=1/\pi$ and $\Sigma_0=1/Q$.
+The comparison concerns spirals within the box. It cannot establish the
+number of arms in a global disc.
+
+The [sheet solver](../crates/mhd-vector-pot/src/shearing.rs) accepts
+cellwise density, pressure and velocity perturbations and can use
+[sheet gravity without cooling](../crates/mhd-vector-pot/src/shearing/gravity.rs).
+The [turbulence example](../crates/mhd-vector-pot/examples/sheet-turbulence.rs)
+starts with random velocities at uniform density and pressure.
+The solver evolves energy and [IdealGas](../crates/mhd-core/src/lib.rs)
+requires $\Gamma>1$. The [stress diagnostic](../crates/mhd-vector-pot/src/shearing/stress.rs)
+requires cooling, integrates gravitational stress vertically and includes
+an extra factor $2/(3\Gamma)$ in α.
+
+- [ ] Before measurement, freeze the reference curves, mode definitions,
+  sampling cadence, fit windows, tolerances, collapse criteria and stopping
+  rules. Register the noise distribution and seeds as project choices.
+  Section 3.2 gives amplitudes only.
+- [ ] Prepare the uncooled sheet with 10% density noise and random velocity
+  perturbations of $0.1c_s$ about the shear. Set $P=c_0^2\Sigma^\Gamma/\Gamma$
+  from the perturbed density (Eq. 8). Add diagnostics for the shearing
+  waves, azimuthal modes and stresses.
+- [ ] Run the first pilot at 512² with $\Gamma=1.1$, $\Sigma_0=0.80$ through
+  $\Omega t=50$. Compare the $(\ell,m)=(2,1)$ density wave with the isothermal
+  linear solution (Eq. 7) and the amplification maps at $\Omega t=5$ and 15
+  with Eq. 12. Measure the departure from linear growth (Figs. 4–5).
+- [ ] Repeat at 1024² in the same box with matched initial modes. Compare
+  growth rates, spectra and stress histories at common times against 512².
+- [ ] Add the isothermal option $P=c_s^2\Sigma$ without an energy equation
+  and check the shearing wave with and without gravity (Appendix C).
+  Then reproduce all 15 cases in Table 1 at 2048² (64 cells per $H$).
+  Combine $\Sigma_0=2/3$, 0.80, 0.90, 0.95 and 0.99 with isothermal gas
+  and adiabatic gas at $\Gamma=1.1$ and $5/3$. Record runaway collapse
+  separately from numerical failure and report the last resolved time
+  for every early stop.
+
+**Gate (to freeze before runs).** Compare the azimuthal growth rates,
+especially $m=1$ for $\Omega t<15$, and the density spectra of surviving
+runs at $\Omega t=50$ (Figs. 6–8). Divide the mean Reynolds stress and
+the mean gravitational stress $\langle g_x g_y\rangle/(4\pi G)$ by
+the mean pressure. Fit the growth of their sum, total α, for
+$\Omega t<13$ (Eqs. 13–15, Figs. 9–12). Report the resolution dependence
+and which cases collapse alongside the quantitative comparisons.
 
 ## Cosmological large-scale structure and galaxy formation
 
