@@ -102,37 +102,26 @@ fn initial(side: usize, rank: usize, size: usize, mode: &str) -> (Universe, Opti
         })
         .collect();
     let (thermal, table) = history(mode, rho);
-    let run = if size == 1 {
-        let gas = Gas::new(domain, GAMMA, Motion::Flow, sites, |_| state).unwrap();
-        let mut run = Universe::new(model, settings, A, gas, dark).unwrap();
-        run.enable_stars_with_radiation(UNITS, thermal).unwrap();
-        run
-    } else {
-        let cells = vec![conserved(&state, volume, GAMMA); own.len()];
-        let gas = Gas::divided(
-            domain,
-            GAMMA,
-            Motion::Flow,
-            n,
-            (sites, cells),
-            &vec![volume; own.len()],
-        )
+    // Keep the exact transfer sum on one rank too. See PARTITION.md.
+    let cells = vec![conserved(&state, volume, GAMMA); own.len()];
+    let gas = Gas::divided(
+        domain,
+        GAMMA,
+        Motion::Flow,
+        n,
+        (sites, cells),
+        &vec![volume; own.len()],
+    )
+    .unwrap();
+    let mut run = Universe::divided(model, settings, A, gas, dark, n).unwrap();
+    run.enable_divided_stars_with_radiation(UNITS, thermal)
         .unwrap();
-        let mut run = Universe::divided(model, settings, A, gas, dark, n).unwrap();
-        run.enable_divided_stars_with_radiation(UNITS, thermal)
-            .unwrap();
-        run
-    };
     (run, table)
 }
 
 // Only diagnostics materialize the complete gas, after each distributed operation.
 fn snapshot(gas: &Gas) -> Gas {
-    if gas.part().is_some() {
-        gas.unite().unwrap()
-    } else {
-        gas.clone()
-    }
+    gas.unite().unwrap()
 }
 
 fn totals(gas: &Gas) -> [f64; 3] {
@@ -194,12 +183,8 @@ fn measure_sink(mut gas: Gas, rank: usize, active: bool) {
     };
     let mut sink = K08::for_box(config, A, WIDTH, gas.count(), gas.count()).unwrap();
     let advance = |sink: &mut K08, gas: &mut Gas, site| {
-        if gas.part().is_some() {
-            sink.advance_divided(gas, stars, UNITS, END, SECONDS, site)
-        } else {
-            sink.advance(gas, stars, UNITS, END, SECONDS, site)
-        }
-        .unwrap()
+        sink.advance_divided(gas, stars, UNITS, END, SECONDS, site)
+            .unwrap()
     };
     assert!(advance(&mut sink, &mut gas, Some(center)));
     assert_eq!(sink.last.seeded, K08::SEED_MASS);
