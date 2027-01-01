@@ -5098,6 +5098,10 @@ The question was: "Should I tell that session to mark it ready and merge it?", a
 
 ## 2026-12-31
 
+**15:51 UTC · Hermes in Orca (user)**
+
+> https://github.com/arm2arm/openmhd-rs-/issues/488
+
 **16:27 UTC · OpenCode in Orca (user)**
 
 > simulator: use openmhd-rs https://github.com/arm2arm/openmhd-rs- to simulate some physics,  and render it nicely fancy way , that we can post it on LinkedIn, as a new year eve
@@ -5129,3 +5133,9 @@ The question was: "Should I tell that session to mark it ready and merge it?", a
 **22:08 UTC · OpenCode in Orca (user)**
 
 > write a nice LinkedIn  message on video and dev with video
+
+## 2027-01-01
+
+**00:18 UTC · OpenCode in Orca (user)**
+
+> pr mr all to main
