@@ -61,7 +61,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         let line = line?;
         let mut fields = line.split_whitespace();
         let id = fields.next().ok_or("missing index")?.parse::<usize>()?;
-        let values = fields.map(str::parse::<f64>).collect::<Result<Vec<_>, _>>()?;
+        let values = fields
+            .map(str::parse::<f64>)
+            .collect::<Result<Vec<_>, _>>()?;
         let &[gas, cold, metals, thermal, volume] = values.as_slice() else {
             return Err("expected kg, kg, kg, J and cubic metres".into());
         };
@@ -129,7 +131,9 @@ mod tests {
 
     #[test]
     fn dilute_clouds_exit_without_forming_stars() {
-        let gas = Primordial::new(PhotoRates::ZERO, 0.).unwrap().with_cold_gas();
+        let gas = Primordial::new(PhotoRates::ZERO, 0.)
+            .unwrap()
+            .with_cold_gas();
         let p = wind().thermal(original()).unwrap();
         let density = density_from_hydrogen(0.001);
         let cell = Cell {
