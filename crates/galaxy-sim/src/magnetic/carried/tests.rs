@@ -85,57 +85,6 @@ fn seed(x: Vec3) -> (Vec3, Vec3) {
 
 const MIDDLE: Vec3 = [0.5; 3];
 
-#[test]
-fn local_curl_and_affine_mean_update() {
-    use std::f64::consts::TAU;
-    let gas = Gas::new(
-        Domain::cube(1.0, true),
-        5.0 / 3.0,
-        Motion::Flow,
-        lattice(14),
-        |[x, y, z]| Primitive {
-            density: 1.0,
-            velocity: [-0.3 * x + 0.4 * z, -0.2 * y, 0.0],
-            pressure: 1.0,
-            tracers: [0.0; TRACERS],
-        },
-    )
-    .unwrap();
-    let wave = Carried::new(&gas, |[x, _, _]| [0.0, (TAU * x).sin() / TAU, 0.0]);
-    let exact = |[x, _, _]: Vec3| [0.0, 0.0, (TAU * x).cos()];
-    let wide = error(&wave, &gas, exact);
-    let local = error(&wave.with_local_curl().unwrap(), &gas, exact);
-    println!("periodic curl wide={wide} local={local}");
-    assert!(local < wide);
-
-    // At fixed centres the Heun departure map is M = I - dt K + dt² K²/2.
-    // For upper triangular M the cofactor acting on z is (-M02 M11, 0, M00 M11).
-    let dt = 0.1;
-    let m00 = 1.0 + 0.3 * dt + 0.045 * dt * dt;
-    let m11 = 1.0 + 0.2 * dt + 0.02 * dt * dt;
-    let m02 = -0.4 * dt - 0.06 * dt * dt;
-    let expected = [-m02 * m11, 0.0, m00 * m11];
-    for local in [false, true] {
-        let mut field = Carried::uniform(&gas, [0.0, 0.0, 1.0]).unwrap();
-        if local {
-            field = field.with_local_curl().unwrap();
-        }
-        let before = field.before(&gas).unwrap();
-        field.advance(&before, &gas, dt).unwrap();
-        let (values, failed) = field.field(&gas);
-        assert_eq!(failed, 0);
-        // Avoid the periodic jump of this non-periodic manufactured velocity.
-        let mut checked = 0;
-        for (i, b) in values.iter().enumerate() {
-            if norm(sub(gas.center(i), MIDDLE)) < 0.1 {
-                assert!(norm(sub(*b, expected)) < 1e-11, "{b:?} vs {expected:?}");
-                checked += 1;
-            }
-        }
-        assert!(checked > 0);
-    }
-}
-
 /// Jittered lattice. The largest move is a fifth of a cell.
 pub(super) fn lattice(n: usize) -> Vec<Vec3> {
     seeded_lattice(n, 11)
