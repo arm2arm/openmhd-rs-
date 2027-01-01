@@ -1731,7 +1731,11 @@ zero-field subset of steps 1 and 2. Register each extension before running.
   have higher associated gas fractions in OpenMHD at both resolutions.
   [Enclosed profiles](../benchmarks/cosmology/formation-history/host/matched/ancestry/native/epoch7/PROFILES.md)
   at 64³ show a median gas mass excess of 60% inside 200 physical
-  kpc/h, falling to 2.8% inside 800 kpc/h. The result leaves C2 open.
+  kpc/h, falling to 2.8% inside 800 kpc/h. In a separate
+  [transport work experiment](../benchmarks/cosmology/formation-history/host/matched/ancestry/native/epoch7/work/README.md),
+  suppressing that term reduces the inner excess to 2.4% but fails
+  the energy limit on both grids. Retain the conservative solver.
+  C2 stays open.
   With a [magnetic field](../benchmarks/cosmology/gas-box/magnetic/README.md) the 64³ box keeps its own limits, but three of
   thirteen against AREPO fail. In the thinnest gas the field is 1.6 to 1.7 times too strong.
   The [serial dark gravity controls](../benchmarks/cosmology/gas-box/magnetic/clocks/README.md)

@@ -82,7 +82,9 @@ definitions at both resolutions is +0.123.
 The [fixed-radius comparison](PROFILES.md) removes this assignment
 rule. At 64³ within 200 physical kpc/h the median gas mass ratio
 is 1.60 and the dark mass ratio 1.01. Within 800 kpc/h the ratios
-are 1.028 and 1.001. The cause remains open.
+are 1.028 and 1.001. The [work experiment](work/README.md)
+isolates a strong response to the treatment of gravitational work
+on gas moving between cells. Omitting that work fails energy conservation.
 
 ## Large-scale power and particle trajectories
 

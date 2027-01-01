@@ -30,6 +30,13 @@ found 60% more enclosed gas in the median 64³ pair at 200 physical
 kpc/h and 2.8% more at 800 kpc/h. The corresponding dark mass
 differences were 1.04% and 0.05%. These runs used no magnetic field or stellar feedback.
 
+[Removing the work of gravity on transported mass](../benchmarks/cosmology/formation-history/host/matched/ancestry/native/epoch7/work/README.md)
+reduced the median enclosed gas excess at 200 physical kpc/h to 2.4%
+on the fine grid. All eight groups came closer to AREPO in gas
+fraction there. Both modified runs failed the 2% energy limit.
+The production and modified fine-grid residuals were −0.075% and
++2.614% respectively. The production solver retains this work.
+
 ### Where the parallel work stands
 
 On 1 January 2027 at 06:48 UTC GitHub listed 16 open issues and two open

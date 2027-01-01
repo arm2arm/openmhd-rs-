@@ -11,6 +11,11 @@ comparison. These are medians of individual ratios at redshift 1.5.
 [Protocol and reader correction](RADIAL.md) · [Measured differences](evidence/profiles.json) ·
 [Workflow records](evidence/receipts.json) · [Replay](REPLAY.md#common-physical-radii)
 
+The [controlled work experiment](work/README.md) subsequently
+reduced the gas-fraction gap in all eight 200 kpc/h spheres when
+gravitational work on transported gas was omitted. The modified
+runs failed energy conservation at both resolutions.
+
 ## What changes with radius
 
 The eight independently matched pairs come from the [64 / 512 dark
