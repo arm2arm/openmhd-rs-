@@ -1,0 +1,162 @@
+{
+  "build": {
+    "commands": [
+      {
+        "argv": [
+          "cargo",
+          "fmt",
+          "--all",
+          "--",
+          "--check"
+        ],
+        "name": "fmt",
+        "seconds": 2.8237020059896167,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": 0,
+        "warnings": 0
+      },
+      {
+        "argv": [
+          "cargo",
+          "clippy",
+          "--locked",
+          "--offline",
+          "--workspace",
+          "--all-targets",
+          "--all-features"
+        ],
+        "name": "clippy",
+        "seconds": 20.930170562991407,
+        "sha256": "96b002881bee7824b86da10e243cbb891e61c204d07471a6ed3e6f71b075a464",
+        "status": 0,
+        "warnings": 0
+      },
+      {
+        "argv": [
+          "cargo",
+          "test",
+          "--workspace",
+          "--locked",
+          "--offline",
+          "--no-fail-fast"
+        ],
+        "name": "workspace",
+        "seconds": 47.38535985199269,
+        "sha256": "006804453199dce6f05c739b4b7b870303b6005d542a9b0cd33ad0b4b244918b",
+        "status": 0,
+        "warnings": 0
+      },
+      {
+        "argv": [
+          "cargo",
+          "build",
+          "--release",
+          "--locked",
+          "--offline",
+          "--example",
+          "hot-fuel-mpi"
+        ],
+        "name": "solver",
+        "seconds": 103.42462627901114,
+        "sha256": "51ec732e9e6e907a9213ea287015e3881942509ce430f6275b4c368e3bc5ab36",
+        "status": 0,
+        "warnings": 0
+      },
+      {
+        "argv": [
+          "ldd",
+          "hot-fuel-mpi"
+        ],
+        "name": "linked",
+        "seconds": 0.01572336402023211,
+        "sha256": "b76db882701936a9df971c4aa8e7799beda7f0a856cc864093c2ee36f00f5151",
+        "status": 0,
+        "warnings": 0
+      }
+    ],
+    "counts": [
+      [
+        "4",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "0"
+      ]
+    ],
+    "cpu": 4,
+    "delta": "881957f4bc4ed53a171fbc119b1d3146d269db121dd6d5e7c971c959db5285ab",
+    "folder": "tracefuel-9d40d550ae",
+    "format_diff": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "image_digest": "sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "memory": "16Gi",
+    "mpich": [
+      "https://files.pythonhosted.org/packages/37/08/1db028ca5a84ce9413c7ff6d9cf7f55b9b2d9aa2fe7caaa40a8ef20edc15/mpich-5.0.3-py3-none-manylinux_2_28_x86_64.whl",
+      "6d92a4fc3783b23b661edb0237da274bf7818287c81cde6a24184113d6278b1c"
+    ],
+    "plan": "9d40d550aed75821c3f0a17e24be83dffb4b850044f48b4acccf832aa8a4af99",
+    "report": "0e513ff327f3b0e1f8f99fefc82f192910a4378488b924dba791d4af7332cd66",
+    "rust": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+    "solver": {
+      "gz": "28b5d25eb290ffab2a89891d9ddfdbc30afe8468f26154692ff60e3143c1fe51",
+      "raw": "3d2e99034063c19fbfc33e751ede90f1fd4e9fcc2ad251953f3a30ead77dfc03"
+    },
+    "source": "65f2ce733edccf5b44f11d20365f215a75bfc3c2",
+    "spec": "137e7d442791839f398d3d9fc332c0710acb7620413eab097231b6f5443e1bb1",
+    "workflow": {
+      "ended": "2027-01-01T08:48:03",
+      "name": "om26-uv-d46cb32fb5-mpi",
+      "run_number": "1.19",
+      "started": "2027-01-01T08:44:35",
+      "status": "finished"
+    }
+  },
+  "cases": {
+    "carbon-16-4-1": {
+      "cpu": 4,
+      "folder": "",
+      "image_digest": "sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "log": "ffb058f5f4f958fb9b29e8ddb0f3ac3d4c2b23914377c9bd1d8d58fc923dc940",
+      "memory": "6Gi",
+      "plan": "ecefbd8d9e699dad92f2d9ddbb448810d9a94f0d4a4c34eba254a6b54e5de4c3",
+      "report": "c61fed7150bc31ae3e5d7410f65adac1bf44bdc90ec963fe5b8ed809733dbcb9",
+      "spec": "9f6eff3b5663c78647a6ed21bb178545b1b7e6c9f9d47e69a4a22e2a3c710228",
+      "workflow": {
+        "ended": "2027-01-01T08:48:47",
+        "name": "om27-fuel-ecefbd8d9e-carbon-16-4-1",
+        "run_number": "1",
+        "started": "2027-01-01T08:48:34",
+        "status": "finished"
+      }
+    },
+    "carbon-16-4-3": {
+      "cpu": 4,
+      "folder": "",
+      "image_digest": "sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "log": "1afa7e787a2523a7b2c37011706263d4969a86e82797ee269948f0a30fb8d4bc",
+      "memory": "6Gi",
+      "plan": "7d4f34c4738e7d4ee9f63aa57f5d322b1c6357ca615ada836ab314c68a54905c",
+      "report": "e70250171d4b318e81f0d195d9ef20714314e18a3cc7adf5882e64bf676b8a86",
+      "spec": "46ad8edd4d30bf6b7af33ab1459df611457ae09166cd227656233ed291e453f8",
+      "workflow": {
+        "ended": "2027-01-01T08:48:58",
+        "name": "om27-fuel-7d4f34c473-carbon-16-4-3",
+        "run_number": "1",
+        "started": "2027-01-01T08:48:45",
+        "status": "finished"
+      }
+    }
+  },
+  "driver": "813430e314dec16190462a7526a4e3d828bffe592279675d0a71b1cc9262d3b7",
+  "passed": true,
+  "probe": "e908c05ecdcb1ad97f8e4ffad9e978bd80b226757840fb94bfc7b8c38ea7e0f0",
+  "same_predictions": true,
+  "same_records": true
+}

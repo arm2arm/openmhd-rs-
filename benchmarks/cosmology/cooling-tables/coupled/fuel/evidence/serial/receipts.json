@@ -1,0 +1,281 @@
+{
+  "build": {
+    "commands": [
+      {
+        "argv": [
+          "cargo",
+          "fmt",
+          "--all",
+          "--",
+          "--check"
+        ],
+        "name": "fmt",
+        "seconds": 2.832771779008908,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": 0,
+        "warnings": 0
+      },
+      {
+        "argv": [
+          "cargo",
+          "clippy",
+          "--locked",
+          "--offline",
+          "--workspace",
+          "--all-targets",
+          "--all-features"
+        ],
+        "name": "clippy",
+        "seconds": 20.458821299980627,
+        "sha256": "3f6d6dec6ff470e473eae37e356b644f9d26f47cc7817914a4d8a65ebf1aacf6",
+        "status": 0,
+        "warnings": 0
+      },
+      {
+        "argv": [
+          "cargo",
+          "test",
+          "--workspace",
+          "--locked",
+          "--offline",
+          "--no-fail-fast"
+        ],
+        "name": "workspace",
+        "seconds": 46.73062042199308,
+        "sha256": "dd54719b697706253d5d7502c64195a0db5aaef6ca81f1174c39dbd77188f570",
+        "status": 0,
+        "warnings": 0
+      },
+      {
+        "argv": [
+          "cargo",
+          "build",
+          "--release",
+          "--locked",
+          "--offline",
+          "--example",
+          "hot-fuel-mpi"
+        ],
+        "name": "solver",
+        "seconds": 104.19622651301324,
+        "sha256": "711d1ec67a330841b0ea24b899a67ee200c1be0593c82413cef4a43a98de570a",
+        "status": 0,
+        "warnings": 0
+      },
+      {
+        "argv": [
+          "ldd",
+          "hot-fuel-mpi"
+        ],
+        "name": "linked",
+        "seconds": 0.02357657899847254,
+        "sha256": "331b618edcc1153e15b46ad5858fadd16675dd794bf0540d0b9dcaf8f25c7512",
+        "status": 0,
+        "warnings": 0
+      }
+    ],
+    "counts": [
+      [
+        "4",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "0"
+      ]
+    ],
+    "cpu": 4,
+    "delta": "881957f4bc4ed53a171fbc119b1d3146d269db121dd6d5e7c971c959db5285ab",
+    "folder": "fuelmpi-b8a6cf71f1",
+    "format_diff": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "image_digest": "sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "memory": "16Gi",
+    "mpich": [
+      "https://files.pythonhosted.org/packages/37/08/1db028ca5a84ce9413c7ff6d9cf7f55b9b2d9aa2fe7caaa40a8ef20edc15/mpich-5.0.3-py3-none-manylinux_2_28_x86_64.whl",
+      "6d92a4fc3783b23b661edb0237da274bf7818287c81cde6a24184113d6278b1c"
+    ],
+    "plan": "b8a6cf71f1a2502062fd5e7a409b56e9db99ef1fe8510a23092fae00e9931281",
+    "report": "07bba29d6a591c205b31ec25b0da96044074f72fe8c0795a05792afef4c0f04c",
+    "rust": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+    "solver": {
+      "gz": "477ad44aa26bdd94c2592f3879f8ab380d19537261317cfba68d01452cc5470e",
+      "raw": "3ddd21aef9450e6788bcf75033d7795701ed22525c184a514e3e38716e07cd51"
+    },
+    "source": "65f2ce733edccf5b44f11d20365f215a75bfc3c2",
+    "spec": "2c1f53b35a6958ed79a6ebeb080c859e527a7237a6aa51331a7a600a2aee5f9c",
+    "workflow": {
+      "ended": "2027-01-01T08:36:09",
+      "name": "om26-uv-d46cb32fb5-mpi",
+      "run_number": "1.16",
+      "started": "2027-01-01T08:32:41",
+      "status": "finished"
+    }
+  },
+  "cases": {
+    "carbon-16-4-1": {
+      "cpu": 4,
+      "folder": "",
+      "image_digest": "sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "log": "1f1fc705d38a7a6de2608bcfdfe13ad5a3a3e788624c66b37748ed6daf4ad322",
+      "memory": "6Gi",
+      "plan": "2d0201eb1c32701e1acc63fe4badb8d271290f7e20ca906c3a9624267a57981f",
+      "report": "88dfb8db774ce048f03bff082a033453f72f9c49304dd3162a47da544ad13b8f",
+      "spec": "cc7b4b866a6ef98c2b43ab7f8a3ad0ee82e6104ae82f70afa4774b3f5871b2a0",
+      "workflow": {
+        "ended": "2027-01-01T08:37:09",
+        "name": "om27-fuel-2d0201eb1c-carbon-16-4-1",
+        "run_number": "1",
+        "started": "2027-01-01T08:36:57",
+        "status": "finished"
+      }
+    },
+    "carbon-16-4-3": {
+      "cpu": 4,
+      "folder": "",
+      "image_digest": "sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "log": "8059b28cdd7bb876d670ba07001662e39959c144fb01ecad1a945d651def8d11",
+      "memory": "6Gi",
+      "plan": "e222aebbc0a9d116e2e87305e4a5b2e8d406d4bd92e8d6b40558234fcd9bb1a7",
+      "report": "3ab79ec4071f1c60c4a2fe1caf9c0e8d1d7395eb7e737fffe7a0d10ce92468c6",
+      "spec": "54a23cce4291ff1bb12b0c0cd05fb1619480a35aafa37bdd3ceda10bbc4a6400",
+      "workflow": {
+        "ended": "2027-01-01T08:36:52",
+        "name": "om27-fuel-e222aebbc0-carbon-16-4-3",
+        "run_number": "1",
+        "started": "2027-01-01T08:36:40",
+        "status": "finished"
+      }
+    }
+  },
+  "differences": [
+    "CHANNELS[1]",
+    "CHANNELS[3]"
+  ],
+  "initial": {
+    "commands": [
+      {
+        "argv": [
+          "cargo",
+          "fmt",
+          "--all",
+          "--",
+          "--check"
+        ],
+        "name": "fmt",
+        "seconds": 2.7814669079962187,
+        "sha256": "47bc06f99e5b01f9c1e592c8097853913d7ad689c6e3865836a34481e1110787",
+        "status": 1,
+        "warnings": 0
+      },
+      {
+        "argv": [
+          "cargo",
+          "clippy",
+          "--locked",
+          "--offline",
+          "--workspace",
+          "--all-targets",
+          "--all-features"
+        ],
+        "name": "clippy",
+        "seconds": 20.28278056200361,
+        "sha256": "90a1235faac68a45c47006dc473ad3c41f2aa7de7fa45c6bfc8878d5a02f243f",
+        "status": 0,
+        "warnings": 0
+      },
+      {
+        "argv": [
+          "cargo",
+          "test",
+          "--workspace",
+          "--locked",
+          "--offline",
+          "--no-fail-fast"
+        ],
+        "name": "workspace",
+        "seconds": 48.70886787798372,
+        "sha256": "b350310789984022361fb499e62a75280dbf7ebd15a71f76103b71f739a805e9",
+        "status": 0,
+        "warnings": 0
+      },
+      {
+        "argv": [
+          "cargo",
+          "build",
+          "--release",
+          "--locked",
+          "--offline",
+          "--example",
+          "hot-fuel-mpi"
+        ],
+        "name": "solver",
+        "seconds": 104.80356542399386,
+        "sha256": "0f0268708089c2357b2f31356cdb2cafee2bc6a47a9bf23813a06e2b02ea32ad",
+        "status": 0,
+        "warnings": 0
+      },
+      {
+        "argv": [
+          "ldd",
+          "hot-fuel-mpi"
+        ],
+        "name": "linked",
+        "seconds": 0.02642724200268276,
+        "sha256": "fde4f79d7d1f8ba3b5e4476587ea37014ce46125320f0e6aaf82cd98f85ef19b",
+        "status": 0,
+        "warnings": 0
+      }
+    ],
+    "counts": [
+      [
+        "4",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "0"
+      ]
+    ],
+    "cpu": 4,
+    "delta": "eb04f7a36750270cdc5b02aff08e4f6a90d6a6e0ed4ee96b2de136096910c51c",
+    "folder": "fuelmpi-f7f7ae0998",
+    "format_diff": "00faf3795e97415d7c79f6c6117daccc061d5371f76e0c895bce08c6f3578857",
+    "image_digest": "sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "memory": "16Gi",
+    "mpich": [
+      "https://files.pythonhosted.org/packages/37/08/1db028ca5a84ce9413c7ff6d9cf7f55b9b2d9aa2fe7caaa40a8ef20edc15/mpich-5.0.3-py3-none-manylinux_2_28_x86_64.whl",
+      "6d92a4fc3783b23b661edb0237da274bf7818287c81cde6a24184113d6278b1c"
+    ],
+    "plan": "f7f7ae0998f3720bacd68fd751fa4340446ceafcecfe29ee33f56db96b0cf8e6",
+    "report": "b9961da4b1e11907d764df8d614091d5b4d0e8fd2bfa97e6995ee97df0239cf6",
+    "rust": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+    "solver": {
+      "gz": "4db118b9117e122f1b4479a0551f0e05793732da2267e1fbcba9f4b61f6f584a",
+      "raw": "0c2d3bcadf50d89d2af88cf60f78088fcad9a67e25a7fa2bc769915f8b418662"
+    },
+    "source": "b3375b7902c73c5f0133a8053b58c59db1e144ad",
+    "spec": "ca85d705667547f1c6813a82b1636b33816917d187296785ea62cc81d9705e46",
+    "workflow": {
+      "ended": "2027-01-01T08:32:00",
+      "name": "om26-uv-d46cb32fb5-mpi",
+      "run_number": "1.15",
+      "started": "2027-01-01T08:28:29",
+      "status": "finished"
+    }
+  },
+  "passed": false
+}

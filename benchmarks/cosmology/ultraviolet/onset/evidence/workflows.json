@@ -1,0 +1,90 @@
+{
+  "gaps": {
+    "synthetic-a200": {
+      "plan": "4f209972933d614fce5b7f7cc0085bd277c7f609abbbf09961368d4416769870",
+      "raw": "ef0c81682d96e0e790c91e5564356be91966b535502e365286de7ed859335497",
+      "result": "016541cdac689e3c06e2d6c1083c7c16e5b09dc8d7a179ca4f64ab511721b1ee",
+      "run": {
+        "ended": "2026-12-30T19:37:08",
+        "name": "om26-gaps-4f20997293-synthetic-a200",
+        "run_number": "1",
+        "started": "2026-12-30T19:36:49",
+        "status": "finished"
+      }
+    },
+    "synthetic-a205": {
+      "plan": "0d540488e5317b54a7695f38053accd3b6cccd5ecadab01c6e01cad52d39635f",
+      "raw": "63f8da80949de01d58ec64714f9d5ac57997cf9842a19ae82a837df99d371b58",
+      "result": "11c579b8a136ccfe380ef9d19e085f831138fc0c23cb8d743bee9f3447745c7f",
+      "run": {
+        "ended": "2026-12-30T19:37:06",
+        "name": "om26-gaps-0d540488e5-synthetic-a205",
+        "run_number": "1",
+        "started": "2026-12-30T19:36:47",
+        "status": "finished"
+      }
+    },
+    "synthetic-q4": {
+      "plan": "cc4fb221ee6f32d6c5b7623c7f16ec4d66f0ff9bca17ed661973a5d6a499de2f",
+      "raw": "1f0a5d991612f65894e6920ad4d4b3137f4b96ab5f2094d5acfaee2ef80c9d49",
+      "result": "67281915bab5650b85952a71e9fbcb294d40802f76a39dc08509723baabb2485",
+      "run": {
+        "ended": "2026-12-30T19:37:07",
+        "name": "om26-gaps-cc4fb221ee-synthetic-q4",
+        "run_number": "1",
+        "started": "2026-12-30T19:36:51",
+        "status": "finished"
+      }
+    },
+    "synthetic-q5": {
+      "plan": "d9f60a33384ed03c2e22964160804374cbd82a2affdde4406ace1134b5525287",
+      "raw": "1f9ee93f31a8f5c48016c67d1d07a338aae8250852d5a40f08c27027b6dffdf2",
+      "result": "3a9249f7c808a52a595c06dbb813d07a8f539abb79edbf3d830f7eafe2b06bcd",
+      "run": {
+        "ended": "2026-12-30T19:37:03",
+        "name": "om26-gaps-d9f60a3338-synthetic-q5",
+        "run_number": "1",
+        "started": "2026-12-30T19:36:45",
+        "status": "finished"
+      }
+    },
+    "synthetic-q6": {
+      "plan": "5f22be56e5c226fbc3eead9efaa5e911248e173168d4f2efe129d198b62c0649",
+      "raw": "0d8f4cfe683e8ba9b120eb867547a1b3bdb2d997b66edc74060a7ccbef544c03",
+      "result": "edcadd8407b3788edd6b4abee830e0e79ce9cbed43dffd7b3c0f9659aa4c09c8",
+      "run": {
+        "ended": "2026-12-30T19:37:17",
+        "name": "om26-gaps-5f22be56e5-synthetic-q6",
+        "run_number": "1",
+        "started": "2026-12-30T19:36:56",
+        "status": "finished"
+      }
+    },
+    "synthetic-q7": {
+      "plan": "05be306c4572387c39912828e5b12fc5965b72735c56bd4ed4a0ba62b79cadc7",
+      "raw": "5fe135e527d6d55969c7e2f9e3c9ca52a437e8732048a476b3d46f2eaff19e4e",
+      "result": "75a87121ecffd11426acfe582d66c1361713bb02584385e73e2c0bbc3b986bb7",
+      "run": {
+        "ended": "2026-12-30T19:37:18",
+        "name": "om26-gaps-05be306c45-synthetic-q7",
+        "run_number": "1",
+        "started": "2026-12-30T19:36:54",
+        "status": "finished"
+      }
+    }
+  },
+  "summary": {
+    "outputs": {
+      "comparison.csv": "d919e577057744f8846c3ef5c48ea15b475029faacd58a12ee4a5d3e3a723d03",
+      "overview.json": "f20f0b05a4fc7aadf676836a7bebb89a40d5f3a0abcf4727dda4e37fe45f06bd",
+      "receipts.json": "b0e35db536324c20794a36f3f4f31bdc948087bde3606cbcccf2fc3b62f378f1"
+    },
+    "run": {
+      "ended": "2026-12-30T19:35:23",
+      "name": "om26-onset-1080da3a02-summary",
+      "run_number": "1",
+      "started": "2026-12-30T19:35:17",
+      "status": "finished"
+    }
+  }
+}

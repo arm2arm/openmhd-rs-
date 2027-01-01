@@ -1,0 +1,19 @@
+{
+  "files": {
+    "clock-controls.json": "9c4e21f0d06ae7cb15c0c9bb2d48ec703da514af4f5a9fd91da6cc2ff2a51981",
+    "clock_guard.py": "43695ecdeb8e7ee19f9f3587fcfcc6fc2c0c30514c32091278e74d42a7d3a944",
+    "output/comparison.json": "85a1003055d96aa83591f0bd1cb7fc48bc0995c4fd0e074d87b4567be28a28c3",
+    "output/receipt.json": "29c3b8ef1fb5391fba597014f78b58f697a252150bac23a690515f04a4581758",
+    "radiation-cases.json": "b823c1a8ba6fa1b0683b10cdfbc073ba42dd2d09ad755949b62603b87e12b336",
+    "radiation.tar.xz": "9e1f03e71a904eef7ae2dd1a1039e70e9fa7512d1ea7d4d36fc0d2234bb23b10",
+    "verify.py": "0343fce2e3562f960391f01f127a90dba15768a120e8e7ab38e633068f290029"
+  },
+  "spec": "a27b8bea9f28693a3dc62fb2c954891e2ca0d332f5d42c79551f24ea92fb4fb8",
+  "workflow": {
+    "ended": "2026-12-31T12:17:00",
+    "name": "om26-g3b-c3d7f545b7-verify",
+    "run_number": "1",
+    "started": "2026-12-31T12:16:51",
+    "status": "finished"
+  }
+}

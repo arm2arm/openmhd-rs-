@@ -1,0 +1,3945 @@
+{
+  "advance": false,
+  "audit": {
+    "frames": 1158,
+    "pairs": 1152
+  },
+  "comparisons": {
+    "collision-128-16-minus-0": {
+      "corrected": {
+        "guarded": {
+          "0": 41
+        },
+        "limited": {
+          "0": 16
+        }
+      },
+      "entropy": {
+        "average_down": {
+          "losses": 0,
+          "maximum": 4.374303018209308e-06,
+          "minimum": 4.868007389146598e-07,
+          "total": 0.00021714116155858908
+        },
+        "mixed": {
+          "losses": 19,
+          "minimum": -0.008972461175030366
+        },
+        "persistent_down": {
+          "losses": 0,
+          "maximum": 0.0,
+          "minimum": 0.0,
+          "total": 0.0
+        },
+        "predicted": {
+          "losses": 0,
+          "maximum": 0.17967623876479333,
+          "minimum": 0.1778249036142604,
+          "total": 11.449173978805359
+        },
+        "swept": {
+          "losses": 0,
+          "maximum": 0.1795812033349559,
+          "minimum": 0.1779687930368252,
+          "total": 11.463870183818182
+        },
+        "up": {
+          "losses": 0,
+          "maximum": 1.9509967359171445e-07,
+          "minimum": 9.914002371661171e-08,
+          "total": 8.8057208491035e-06
+        }
+      },
+      "failures": [
+        "guarded heat",
+        "guarded pressure",
+        "face work",
+        "entropy mixed"
+      ],
+      "jump_difference": [
+        -0.00013282299009212406,
+        0.00041873243064857735
+      ],
+      "kinetic": [
+        0.011627251713572527,
+        0.011965159634421893
+      ],
+      "mismatch": {
+        "impulse": 7.56785518738084e-05,
+        "power_error": 8.453700066432667e-05,
+        "volume": 3.600740313536733e-05
+      },
+      "offset": {
+        "final": -0.005716746031247055,
+        "maximum": 0.007210020115898885,
+        "minimum": -0.005716746031247055
+      },
+      "outside": {
+        "evolved": -69.91280408353568,
+        "guarded": 0.0,
+        "limited": 0.0
+      },
+      "profiles": {
+        "evolved": {
+          "density": -76.05469792581572,
+          "heat": -27.680763652650175,
+          "pressure": -56.514101715066744,
+          "velocity": -84.6996680141213
+        },
+        "guarded": {
+          "density": 0.0,
+          "heat": 0.12421636034416483,
+          "pressure": 0.04192707355918923,
+          "velocity": 0.0
+        },
+        "limited": {
+          "density": 0.0,
+          "heat": -0.0328608406251929,
+          "pressure": -0.014704065377579845,
+          "velocity": 0.0
+        }
+      },
+      "quarters": [
+        {
+          "evolved": -84.38989262685685,
+          "guarded": -22.968977277498183,
+          "limited": 0.0
+        },
+        {
+          "evolved": -71.59814027453251,
+          "guarded": -31.425447550191986,
+          "limited": -1.734949295597621
+        },
+        {
+          "evolved": -72.2774557177133,
+          "guarded": -27.550309406665473,
+          "limited": -27.550309406665473
+        },
+        {
+          "evolved": -81.17138306940382,
+          "guarded": 0.0,
+          "limited": 0.0
+        }
+      ],
+      "residual": {
+        "boundary": 3.92955524890215e-17,
+        "closure": 6.765421556309548e-16,
+        "flux_residual": 1.3322676295501878e-15,
+        "measured": 1.1006007303443477e-16,
+        "original": 0.0,
+        "pressure_error": 5.4023761375879276e-17
+      },
+      "status": {
+        "bracket": 23,
+        "corrected": 41
+      },
+      "sweeps": {
+        "bracket": 23,
+        "corrected": 41
+      },
+      "target": {
+        "evolved": -90.37437263079954,
+        "guarded": -58.530397456554596,
+        "limited": -17.23496009741169
+      },
+      "total": {
+        "evolved": -77.48178865111579,
+        "guarded": -21.651110180516053,
+        "limited": -6.37542262211428
+      },
+      "transfer": {
+        "advected_energy": 0.01151439681696193,
+        "pressure_work": 0.002538172923865104,
+        "swept": 0.007709662537951301
+      },
+      "variance": {
+        "evolved": 0.9738962055569732,
+        "native": 0.1454155832927928
+      }
+    },
+    "collision-128-16-minus-1": {
+      "corrected": {
+        "guarded": {
+          "0": 41
+        },
+        "limited": {
+          "0": 15
+        }
+      },
+      "entropy": {
+        "average_down": {
+          "losses": 0,
+          "maximum": 5.470215468970524e-06,
+          "minimum": 3.5825598325071506e-06,
+          "total": 0.00027037212171264
+        },
+        "mixed": {
+          "losses": 20,
+          "minimum": -0.008521359537948303
+        },
+        "persistent_down": {
+          "losses": 0,
+          "maximum": 0.0,
+          "minimum": 0.0,
+          "total": 0.0
+        },
+        "predicted": {
+          "losses": 0,
+          "maximum": 0.18045881143056697,
+          "minimum": 0.17968363069060572,
+          "total": 11.5144615042253
+        },
+        "swept": {
+          "losses": 0,
+          "maximum": 0.1807288102521677,
+          "minimum": 0.1795051993429821,
+          "total": 11.514763424296513
+        },
+        "up": {
+          "losses": 0,
+          "maximum": 5.393465667332027e-07,
+          "minimum": 9.425752267454072e-08,
+          "total": 1.891743873228318e-05
+        }
+      },
+      "failures": [
+        "guarded heat",
+        "guarded pressure",
+        "face work",
+        "entropy mixed"
+      ],
+      "jump_difference": [
+        -0.00022594705053233244,
+        0.0002768393302397809
+      ],
+      "kinetic": [
+        0.010302518225850786,
+        0.011614047958316687
+      ],
+      "mismatch": {
+        "impulse": 7.668632035167126e-05,
+        "power_error": 8.45339746387385e-05,
+        "volume": 3.6351342428971034e-05
+      },
+      "offset": {
+        "final": -0.01600151694402996,
+        "maximum": -0.0058973537063771175,
+        "minimum": -0.01600151694402996
+      },
+      "outside": {
+        "evolved": -68.75238981023337,
+        "guarded": 0.0,
+        "limited": -1.1102230246251565e-14
+      },
+      "profiles": {
+        "evolved": {
+          "density": -75.43893192635662,
+          "heat": -24.121684294941602,
+          "pressure": -54.63285676670968,
+          "velocity": -87.602799401204
+        },
+        "guarded": {
+          "density": 0.0,
+          "heat": 0.12355442294755825,
+          "pressure": 0.04211308674388903,
+          "velocity": 0.0
+        },
+        "limited": {
+          "density": 0.0,
+          "heat": -0.03282488148984575,
+          "pressure": -0.014830390172548835,
+          "velocity": 0.0
+        }
+      },
+      "quarters": [
+        {
+          "evolved": -75.84071833413373,
+          "guarded": -18.628814682579165,
+          "limited": 0.0
+        },
+        {
+          "evolved": -78.86250946060989,
+          "guarded": -33.55372827921208,
+          "limited": 0.0
+        },
+        {
+          "evolved": -80.41148778491856,
+          "guarded": -32.27694734283604,
+          "limited": -32.27694734283604
+        },
+        {
+          "evolved": -70.51535103883315,
+          "guarded": 0.0,
+          "limited": 0.0
+        }
+      ],
+      "residual": {
+        "boundary": 3.268869550043796e-17,
+        "closure": 6.123573870198129e-16,
+        "flux_residual": 1.7763568394002505e-15,
+        "measured": 1.1073769939223821e-16,
+        "original": 5.551115123125783e-17,
+        "pressure_error": 6.292438358562746e-17
+      },
+      "status": {
+        "bracket": 23,
+        "corrected": 41
+      },
+      "sweeps": {
+        "bracket": 23,
+        "corrected": 41,
+        "reversible": 1
+      },
+      "target": {
+        "evolved": -89.99331856612778,
+        "guarded": -58.5829381186364,
+        "limited": -15.891060820026537
+      },
+      "total": {
+        "evolved": -76.11143623751757,
+        "guarded": -20.296408241665343,
+        "limited": -5.505552779603395
+      },
+      "transfer": {
+        "advected_energy": 0.011562898004514289,
+        "pressure_work": 0.0025453375115495748,
+        "swept": 0.007732150227243878
+      },
+      "variance": {
+        "evolved": 0.9836365322428531,
+        "native": 0.1468121393070155
+      }
+    },
+    "collision-128-16-plus-0": {
+      "corrected": {
+        "guarded": {
+          "0": 41
+        },
+        "limited": {
+          "0": 16
+        }
+      },
+      "entropy": {
+        "average_down": {
+          "losses": 0,
+          "maximum": 4.374303018653396e-06,
+          "minimum": 4.868007391367043e-07,
+          "total": 0.0002171411615577009
+        },
+        "mixed": {
+          "losses": 19,
+          "minimum": -0.008972461175078328
+        },
+        "persistent_down": {
+          "losses": 0,
+          "maximum": 0.0,
+          "minimum": 0.0,
+          "total": 0.0
+        },
+        "predicted": {
+          "losses": 0,
+          "maximum": 0.1796762387649195,
+          "minimum": 0.17782490361435968,
+          "total": 11.449173978812095
+        },
+        "swept": {
+          "losses": 0,
+          "maximum": 0.1795812033350175,
+          "minimum": 0.1779687930369919,
+          "total": 11.46387018382474
+        },
+        "up": {
+          "losses": 0,
+          "maximum": 1.95099673813759e-07,
+          "minimum": 9.914002438274546e-08,
+          "total": 8.805720850879857e-06
+        }
+      },
+      "failures": [
+        "guarded heat",
+        "guarded pressure",
+        "face work",
+        "entropy mixed"
+      ],
+      "jump_difference": [
+        -0.00013282299014760746,
+        0.0004187324306182405
+      ],
+      "kinetic": [
+        0.011627251713575561,
+        0.011965159634424398
+      ],
+      "mismatch": {
+        "impulse": 7.567855187385134e-05,
+        "power_error": 8.453700066448016e-05,
+        "volume": 3.600740313536169e-05
+      },
+      "offset": {
+        "final": -0.005716746030209663,
+        "maximum": 0.007210020117014437,
+        "minimum": -0.005716746030209663
+      },
+      "outside": {
+        "evolved": -69.91280408361136,
+        "guarded": 2.220446049250313e-14,
+        "limited": 0.0
+      },
+      "profiles": {
+        "evolved": {
+          "density": -76.05469792587488,
+          "heat": -27.680763652489027,
+          "pressure": -56.51410171507554,
+          "velocity": -84.69966801413334
+        },
+        "guarded": {
+          "density": 0.0,
+          "heat": 0.12421636034409822,
+          "pressure": 0.04192707355914482,
+          "velocity": 0.0
+        },
+        "limited": {
+          "density": 0.0,
+          "heat": -0.03286084062524841,
+          "pressure": -0.014704065377602049,
+          "velocity": 0.0
+        }
+      },
+      "quarters": [
+        {
+          "evolved": -84.38989262707972,
+          "guarded": -22.968977277584468,
+          "limited": 0.0
+        },
+        {
+          "evolved": -71.5981402745244,
+          "guarded": -31.425447550164918,
+          "limited": -1.7349492955979207
+        },
+        {
+          "evolved": -72.27745571786235,
+          "guarded": -27.550309406665484,
+          "limited": -27.550309406665484
+        },
+        {
+          "evolved": -81.17138306927063,
+          "guarded": 0.0,
+          "limited": 0.0
+        }
+      ],
+      "residual": {
+        "boundary": 3.824523163442617e-17,
+        "closure": 1.635844237846129e-15,
+        "flux_residual": 1.7763568394002505e-15,
+        "measured": 2.4706934631871236e-16,
+        "original": 0.0,
+        "pressure_error": 1.0222332420643798e-16
+      },
+      "status": {
+        "bracket": 23,
+        "corrected": 41
+      },
+      "sweeps": {
+        "bracket": 23,
+        "corrected": 41
+      },
+      "target": {
+        "evolved": -90.37437263081446,
+        "guarded": -58.53039745651822,
+        "limited": -17.23496009740878
+      },
+      "total": {
+        "evolved": -77.48178865117615,
+        "guarded": -21.651110180523013,
+        "limited": -6.375422622119209
+      },
+      "transfer": {
+        "advected_energy": 0.01151439681696067,
+        "pressure_work": 0.0025381729238645487,
+        "swept": 0.007709662537950674
+      },
+      "variance": {
+        "evolved": 0.9738962055571981,
+        "native": 0.14541558329285978
+      }
+    },
+    "collision-128-16-plus-1": {
+      "corrected": {
+        "guarded": {
+          "0": 41
+        },
+        "limited": {
+          "0": 15
+        }
+      },
+      "entropy": {
+        "average_down": {
+          "losses": 0,
+          "maximum": 5.470215468970524e-06,
+          "minimum": 3.5825598327291944e-06,
+          "total": 0.0002703721217188573
+        },
+        "mixed": {
+          "losses": 20,
+          "minimum": -0.008521359537987383
+        },
+        "persistent_down": {
+          "losses": 0,
+          "maximum": 0.0,
+          "minimum": 0.0,
+          "total": 0.0
+        },
+        "predicted": {
+          "losses": 0,
+          "maximum": 0.18045881143070314,
+          "minimum": 0.17968363069073193,
+          "total": 11.514461504233555
+        },
+        "swept": {
+          "losses": 0,
+          "maximum": 0.18072881025227666,
+          "minimum": 0.17950519934319364,
+          "total": 11.514763424304405
+        },
+        "up": {
+          "losses": 0,
+          "maximum": 5.393465669552472e-07,
+          "minimum": 9.42575228965853e-08,
+          "total": 1.8917438732061137e-05
+        }
+      },
+      "failures": [
+        "guarded heat",
+        "guarded pressure",
+        "face work",
+        "entropy mixed"
+      ],
+      "jump_difference": [
+        -0.00022594705044659547,
+        0.00027683933009725603
+      ],
+      "kinetic": [
+        0.010302518225852793,
+        0.011614047958319728
+      ],
+      "mismatch": {
+        "impulse": 7.668632035166996e-05,
+        "power_error": 8.453397463879637e-05,
+        "volume": 3.6351342429008764e-05
+      },
+      "offset": {
+        "final": -0.016001516943134675,
+        "maximum": -0.005897353705339725,
+        "minimum": -0.016001516943134675
+      },
+      "outside": {
+        "evolved": -68.75238981042966,
+        "guarded": 2.220446049250313e-14,
+        "limited": 0.0
+      },
+      "profiles": {
+        "evolved": {
+          "density": -75.43893192655801,
+          "heat": -24.121684294807,
+          "pressure": -54.63285676669904,
+          "velocity": -87.60279940135514
+        },
+        "guarded": {
+          "density": 0.0,
+          "heat": 0.1235544229498009,
+          "pressure": 0.042113086744666184,
+          "velocity": 0.0
+        },
+        "limited": {
+          "density": 0.0,
+          "heat": -0.03282488148985685,
+          "pressure": -0.014830390172548835,
+          "velocity": 0.0
+        }
+      },
+      "quarters": [
+        {
+          "evolved": -75.84071833466014,
+          "guarded": -18.628814682892035,
+          "limited": 0.0
+        },
+        {
+          "evolved": -78.8625094607328,
+          "guarded": -33.55372827923574,
+          "limited": 0.0
+        },
+        {
+          "evolved": -80.41148778509084,
+          "guarded": -32.2769473429564,
+          "limited": -32.2769473429564
+        },
+        {
+          "evolved": -70.51535103881939,
+          "guarded": 0.0,
+          "limited": 0.0
+        }
+      ],
+      "residual": {
+        "boundary": 3.2221133313553585e-17,
+        "closure": 3.552713678800501e-15,
+        "flux_residual": 1.7763568394002505e-15,
+        "measured": 2.35773314934129e-16,
+        "original": 0.0,
+        "pressure_error": 1.4040418133687282e-16
+      },
+      "status": {
+        "bracket": 23,
+        "corrected": 41
+      },
+      "sweeps": {
+        "bracket": 23,
+        "corrected": 41,
+        "reversible": 1
+      },
+      "target": {
+        "evolved": -89.99331856638196,
+        "guarded": -58.58293811890156,
+        "limited": -15.89106082002395
+      },
+      "total": {
+        "evolved": -76.1114362377511,
+        "guarded": -20.296408241804663,
+        "limited": -5.505552779615364
+      },
+      "transfer": {
+        "advected_energy": 0.01156289800451227,
+        "pressure_work": 0.0025453375115487846,
+        "swept": 0.007732150227242802
+      },
+      "variance": {
+        "evolved": 0.9836365322432935,
+        "native": 0.14681213930685755
+      }
+    },
+    "collision-128-32-minus-0": {
+      "corrected": {
+        "guarded": {
+          "0": 82
+        },
+        "limited": {
+          "0": 31
+        }
+      },
+      "entropy": {
+        "average_down": {
+          "losses": 0,
+          "maximum": 2.1864890397650384e-06,
+          "minimum": 2.2840422964675925e-07,
+          "total": 0.0002173889745003636
+        },
+        "mixed": {
+          "losses": 39,
+          "minimum": -0.0045535996116141675
+        },
+        "persistent_down": {
+          "losses": 0,
+          "maximum": 0.0,
+          "minimum": 0.0,
+          "total": 0.0
+        },
+        "predicted": {
+          "losses": 0,
+          "maximum": 0.17966649925955677,
+          "minimum": 0.17780599334796426,
+          "total": 22.89706398552813
+        },
+        "swept": {
+          "losses": 0,
+          "maximum": 0.17956898029045837,
+          "minimum": 0.17794738216521683,
+          "total": 22.926471889194048
+        },
+        "up": {
+          "losses": 0,
+          "maximum": 9.775653452971035e-08,
+          "minimum": 4.9406973735176795e-08,
+          "total": 8.809214046147314e-06
+        }
+      },
+      "failures": [
+        "guarded heat",
+        "guarded pressure",
+        "face work",
+        "entropy mixed"
+      ],
+      "jump_difference": [
+        -0.00013657612504661132,
+        0.00041974013829662593
+      ],
+      "kinetic": [
+        0.011626733433627216,
+        0.011964726335809008
+      ],
+      "mismatch": {
+        "impulse": 3.8007569971011635e-05,
+        "power_error": 4.2509617608181586e-05,
+        "volume": 1.8093826852544174e-05
+      },
+      "offset": {
+        "final": -0.005673537249613503,
+        "maximum": 0.007378796656421827,
+        "minimum": -0.005673537249613503
+      },
+      "outside": {
+        "evolved": -69.87650970624817,
+        "guarded": 0.0,
+        "limited": 0.0
+      },
+      "profiles": {
+        "evolved": {
+          "density": -76.01320795074446,
+          "heat": -27.683403511256653,
+          "pressure": -56.482335206229536,
+          "velocity": -84.66997667145596
+        },
+        "guarded": {
+          "density": 0.0,
+          "heat": 0.06414415224034187,
+          "pressure": 0.021715981933168038,
+          "velocity": 0.0
+        },
+        "limited": {
+          "density": 0.0,
+          "heat": -0.015877903898375845,
+          "pressure": -0.007093759619403173,
+          "velocity": 0.0
+        }
+      },
+      "quarters": [
+        {
+          "evolved": -84.29526692272536,
+          "guarded": -22.937627097908,
+          "limited": 0.0
+        },
+        {
+          "evolved": -71.57086441907539,
+          "guarded": -31.41046247230107,
+          "limited": -0.8632851348029713
+        },
+        {
+          "evolved": -72.33323305762336,
+          "guarded": -27.582585194051536,
+          "limited": -27.582585194051536
+        },
+        {
+          "evolved": -81.12657855406155,
+          "guarded": 0.0,
+          "limited": 0.0
+        }
+      ],
+      "residual": {
+        "boundary": 5.451504048528677e-17,
+        "closure": 9.818534874028728e-16,
+        "flux_residual": 1.7763568394002505e-15,
+        "measured": 1.2360582392692554e-16,
+        "original": 0.0,
+        "pressure_error": 6.0271476394827e-17
+      },
+      "status": {
+        "bracket": 46,
+        "corrected": 82
+      },
+      "sweeps": {
+        "bracket": 46,
+        "corrected": 82
+      },
+      "target": {
+        "evolved": -90.3666856846075,
+        "guarded": -58.52636393885451,
+        "limited": -16.558401034890636
+      },
+      "total": {
+        "evolved": -77.45280152775256,
+        "guarded": -21.640263749840038,
+        "limited": -6.1225085851057015
+      },
+      "transfer": {
+        "advected_energy": 0.011514200188576362,
+        "pressure_work": 0.002538154171524631,
+        "swept": 0.0077096035809490465
+      },
+      "variance": {
+        "evolved": 0.9738642378452421,
+        "native": 0.1454036029066852
+      }
+    },
+    "collision-128-32-minus-1": {
+      "corrected": {
+        "guarded": {
+          "-1": 1,
+          "0": 81
+        },
+        "limited": {
+          "-1": 1,
+          "0": 31
+        }
+      },
+      "entropy": {
+        "average_down": {
+          "losses": 0,
+          "maximum": 2.7424623496527025e-06,
+          "minimum": 1.7920405967029853e-06,
+          "total": 0.0002706459757499733
+        },
+        "mixed": {
+          "losses": 38,
+          "minimum": -0.004327702574471681
+        },
+        "persistent_down": {
+          "losses": 0,
+          "maximum": 0.0,
+          "minimum": 0.0,
+          "total": 0.0
+        },
+        "predicted": {
+          "losses": 0,
+          "maximum": 0.18045828300319144,
+          "minimum": 0.17967017203442132,
+          "total": 23.02761459954989
+        },
+        "swept": {
+          "losses": 0,
+          "maximum": 0.1807270842151742,
+          "minimum": 0.1794938094353943,
+          "total": 23.02833944570884
+        },
+        "up": {
+          "losses": 0,
+          "maximum": 2.701377085748216e-07,
+          "minimum": 4.7161655689964056e-08,
+          "total": 1.892361173618536e-05
+        }
+      },
+      "failures": [
+        "guarded heat",
+        "guarded pressure",
+        "face work",
+        "entropy mixed"
+      ],
+      "jump_difference": [
+        -0.00022537275040621085,
+        0.00027679301828215097
+      ],
+      "kinetic": [
+        0.010302098304328934,
+        0.011620161906418566
+      ],
+      "mismatch": {
+        "impulse": 3.851863656299109e-05,
+        "power_error": 4.3006878550722326e-05,
+        "volume": 1.8270311360006272e-05
+      },
+      "offset": {
+        "final": -0.015964638697006706,
+        "maximum": -0.005763973140915368,
+        "minimum": -0.015964638697006706
+      },
+      "outside": {
+        "evolved": -68.75310191175004,
+        "guarded": 0.10295315605244326,
+        "limited": 0.10295315605242106
+      },
+      "profiles": {
+        "evolved": {
+          "density": -75.43152528653509,
+          "heat": -24.145847970599654,
+          "pressure": -54.63384275228298,
+          "velocity": -87.5891928696795
+        },
+        "guarded": {
+          "density": 0.0,
+          "heat": 0.05372931641229872,
+          "pressure": 0.018094591474615562,
+          "velocity": 0.0
+        },
+        "limited": {
+          "density": 0.0,
+          "heat": -0.018958073575447987,
+          "pressure": -0.008502199441307035,
+          "velocity": 0.0
+        }
+      },
+      "quarters": [
+        {
+          "evolved": -75.84163310901317,
+          "guarded": -16.209681319482293,
+          "limited": 0.5114622569458271
+        },
+        {
+          "evolved": -78.92961012871557,
+          "guarded": -33.592162949977634,
+          "limited": 0.0
+        },
+        {
+          "evolved": -80.36268651334304,
+          "guarded": -33.182559364049894,
+          "limited": -31.820377662327527
+        },
+        {
+          "evolved": -70.48593235010011,
+          "guarded": 0.0,
+          "limited": 0.0
+        }
+      ],
+      "residual": {
+        "boundary": 5.2353412403893795e-17,
+        "closure": 6.626643678231403e-16,
+        "flux_residual": 1.7763568394002505e-15,
+        "measured": 1.2598429244281562e-16,
+        "original": 0.0,
+        "pressure_error": 6.522323100447563e-17
+      },
+      "status": {
+        "bracket": 47,
+        "corrected": 81
+      },
+      "sweeps": {
+        "bracket": 47,
+        "corrected": 82
+      },
+      "target": {
+        "evolved": -89.99885527184787,
+        "guarded": -56.9335128857676,
+        "limited": -15.383547986677904
+      },
+      "total": {
+        "evolved": -76.11168166956466,
+        "guarded": -19.65193043686738,
+        "limited": -5.260878942379854
+      },
+      "transfer": {
+        "advected_energy": 0.011562709066104813,
+        "pressure_work": 0.002545320540892843,
+        "swept": 0.007732100769942211
+      },
+      "variance": {
+        "evolved": 0.9836046143889583,
+        "native": 0.14682372046665532
+      }
+    },
+    "collision-128-32-plus-0": {
+      "corrected": {
+        "guarded": {
+          "0": 82
+        },
+        "limited": {
+          "0": 31
+        }
+      },
+      "entropy": {
+        "average_down": {
+          "losses": 0,
+          "maximum": 2.1864890397650384e-06,
+          "minimum": 2.284042294247147e-07,
+          "total": 0.00021738897449170388
+        },
+        "mixed": {
+          "losses": 39,
+          "minimum": -0.004553599611575976
+        },
+        "persistent_down": {
+          "losses": 0,
+          "maximum": 0.0,
+          "minimum": 0.0,
+          "total": 0.0
+        },
+        "predicted": {
+          "losses": 0,
+          "maximum": 0.17966649925957429,
+          "minimum": 0.17780599334802943,
+          "total": 22.89706398553162
+        },
+        "swept": {
+          "losses": 0,
+          "maximum": 0.1795689802909382,
+          "minimum": 0.17794738216542239,
+          "total": 22.926471889195494
+        },
+        "up": {
+          "losses": 0,
+          "maximum": 9.775653475175493e-08,
+          "minimum": 4.940697284699842e-08,
+          "total": 8.809214045259136e-06
+        }
+      },
+      "failures": [
+        "guarded heat",
+        "guarded pressure",
+        "face work",
+        "entropy mixed"
+      ],
+      "jump_difference": [
+        -0.00013657612509196393,
+        0.00041974013855033965
+      ],
+      "kinetic": [
+        0.011626733433630397,
+        0.01196472633581209
+      ],
+      "mismatch": {
+        "impulse": 3.80075699709867e-05,
+        "power_error": 4.2509617608415055e-05,
+        "volume": 1.809382685256369e-05
+      },
+      "offset": {
+        "final": -0.005673537251514205,
+        "maximum": 0.0073787966543577,
+        "minimum": -0.005673537251514205
+      },
+      "outside": {
+        "evolved": -69.87650970589002,
+        "guarded": 0.0,
+        "limited": 0.0
+      },
+      "profiles": {
+        "evolved": {
+          "density": -76.0132079507275,
+          "heat": -27.683403511399398,
+          "pressure": -56.48233520634322,
+          "velocity": -84.66997667149398
+        },
+        "guarded": {
+          "density": 0.0,
+          "heat": 0.06414415224031966,
+          "pressure": 0.021715981933101425,
+          "velocity": 0.0
+        },
+        "limited": {
+          "density": 0.0,
+          "heat": -0.015877903898431356,
+          "pressure": -0.0070937596193920704,
+          "velocity": 0.0
+        }
+      },
+      "quarters": [
+        {
+          "evolved": -84.2952669227455,
+          "guarded": -22.93762709791476,
+          "limited": 0.0
+        },
+        {
+          "evolved": -71.57086441885554,
+          "guarded": -31.410462472213652,
+          "limited": -0.8632851347926018
+        },
+        {
+          "evolved": -72.33323305665336,
+          "guarded": -27.58258519369129,
+          "limited": -27.58258519369129
+        },
+        {
+          "evolved": -81.12657855446581,
+          "guarded": 0.0,
+          "limited": 0.0
+        }
+      ],
+      "residual": {
+        "boundary": 3.349507086622405e-17,
+        "closure": 9.80118763926896e-16,
+        "flux_residual": 1.7763568394002505e-15,
+        "measured": 2.315008807481783e-16,
+        "original": 0.0,
+        "pressure_error": 1.1697016781813535e-16
+      },
+      "status": {
+        "bracket": 46,
+        "corrected": 82
+      },
+      "sweeps": {
+        "bracket": 46,
+        "corrected": 82
+      },
+      "target": {
+        "evolved": -90.36668568468157,
+        "guarded": -58.52636393890231,
+        "limited": -16.558401034921534
+      },
+      "total": {
+        "evolved": -77.45280152754205,
+        "guarded": -21.640263749822953,
+        "limited": -6.122508585107289
+      },
+      "transfer": {
+        "advected_energy": 0.011514200188579873,
+        "pressure_work": 0.002538154171525367,
+        "swept": 0.007709603580950398
+      },
+      "variance": {
+        "evolved": 0.9738642378453644,
+        "native": 0.14540360290664645
+      }
+    },
+    "collision-128-32-plus-1": {
+      "corrected": {
+        "guarded": {
+          "-1": 1,
+          "0": 81
+        },
+        "limited": {
+          "-1": 1,
+          "0": 31
+        }
+      },
+      "entropy": {
+        "average_down": {
+          "losses": 0,
+          "maximum": 2.7424623494306588e-06,
+          "minimum": 1.7920405967029853e-06,
+          "total": 0.00027064597574153566
+        },
+        "mixed": {
+          "losses": 38,
+          "minimum": -0.00432770257443682
+        },
+        "persistent_down": {
+          "losses": 0,
+          "maximum": 0.0,
+          "minimum": 0.0,
+          "total": 0.0
+        },
+        "predicted": {
+          "losses": 0,
+          "maximum": 0.1804582830031779,
+          "minimum": 0.1796701720344392,
+          "total": 23.02761459954947
+        },
+        "swept": {
+          "losses": 0,
+          "maximum": 0.18072708421516695,
+          "minimum": 0.17949380943511484,
+          "total": 23.02833944570757
+        },
+        "up": {
+          "losses": 0,
+          "maximum": 2.70137707908688e-07,
+          "minimum": 4.7161655912008654e-08,
+          "total": 1.8923611735075137e-05
+        }
+      },
+      "failures": [
+        "guarded heat",
+        "guarded pressure",
+        "face work",
+        "entropy mixed"
+      ],
+      "jump_difference": [
+        -0.00022537274998893353,
+        0.0002767930180526401
+      ],
+      "kinetic": [
+        0.010302098304331863,
+        0.011620161906421757
+      ],
+      "mismatch": {
+        "impulse": 3.851863656295553e-05,
+        "power_error": 4.300687855084324e-05,
+        "volume": 1.8270311359894383e-05
+      },
+      "offset": {
+        "final": -0.015964638698712008,
+        "maximum": -0.005763973142812517,
+        "minimum": -0.015964638698712008
+      },
+      "outside": {
+        "evolved": -68.75310191126027,
+        "guarded": 0.10295315630177715,
+        "limited": 0.10295315630177715
+      },
+      "profiles": {
+        "evolved": {
+          "density": -75.43152528635744,
+          "heat": -24.145847970539247,
+          "pressure": -54.63384275221366,
+          "velocity": -87.58919286927805
+        },
+        "guarded": {
+          "density": 0.0,
+          "heat": 0.05372931640801326,
+          "pressure": 0.018094591472772592,
+          "velocity": 0.0
+        },
+        "limited": {
+          "density": 0.0,
+          "heat": -0.018958073579611323,
+          "pressure": -0.008502199443116698,
+          "velocity": 0.0
+        }
+      },
+      "quarters": [
+        {
+          "evolved": -75.84163310771488,
+          "guarded": -16.20968131851238,
+          "limited": 0.5114622579350803
+        },
+        {
+          "evolved": -78.92961012841765,
+          "guarded": -33.59216294974683,
+          "limited": 0.0
+        },
+        {
+          "evolved": -80.36268651406584,
+          "guarded": -33.18255936434596,
+          "limited": -31.820377662607324
+        },
+        {
+          "evolved": -70.48593234971582,
+          "guarded": 0.0,
+          "limited": 0.0
+        }
+      ],
+      "residual": {
+        "boundary": 4.454038049842013e-17,
+        "closure": 1.7763568394002505e-15,
+        "flux_residual": 1.3322676295501878e-15,
+        "measured": 2.119174790076589e-16,
+        "original": 0.0,
+        "pressure_error": 1.0127803543730218e-16
+      },
+      "status": {
+        "bracket": 47,
+        "corrected": 81
+      },
+      "sweeps": {
+        "bracket": 47,
+        "corrected": 82
+      },
+      "target": {
+        "evolved": -89.99885527143344,
+        "guarded": -56.93351288539639,
+        "limited": -15.383547986237577
+      },
+      "total": {
+        "evolved": -76.11168166908362,
+        "guarded": -19.65193043652922,
+        "limited": -5.260878942051706
+      },
+      "transfer": {
+        "advected_energy": 0.011562709066108814,
+        "pressure_work": 0.002545320540893788,
+        "swept": 0.007732100769943787
+      },
+      "variance": {
+        "evolved": 0.983604614388804,
+        "native": 0.14682372046669095
+      }
+    },
+    "collision-256-16-minus-0": {
+      "corrected": {
+        "guarded": {
+          "0": 40
+        },
+        "limited": {
+          "0": 15
+        }
+      },
+      "entropy": {
+        "average_down": {
+          "losses": 0,
+          "maximum": 4.548275380850532e-06,
+          "minimum": 9.538507588760989e-07,
+          "total": 0.00023319050051000622
+        },
+        "mixed": {
+          "losses": 19,
+          "minimum": -0.008852653636818975
+        },
+        "persistent_down": {
+          "losses": 0,
+          "maximum": 0.0,
+          "minimum": 0.0,
+          "total": 0.0
+        },
+        "predicted": {
+          "losses": 0,
+          "maximum": 0.17969978315096807,
+          "minimum": 0.17773804964180803,
+          "total": 11.44774143644626
+        },
+        "swept": {
+          "losses": 0,
+          "maximum": 0.1796452099099848,
+          "minimum": 0.1780301666935313,
+          "total": 11.464266159526973
+        },
+        "up": {
+          "losses": 0,
+          "maximum": 1.9524282039150096e-07,
+          "minimum": 1.0168806390605757e-07,
+          "total": 8.803953698265619e-06
+        }
+      },
+      "failures": [
+        "guarded heat",
+        "guarded pressure",
+        "face work",
+        "entropy mixed"
+      ],
+      "jump_difference": [
+        -5.457324098326333e-05,
+        0.00041569728906629133
+      ],
+      "kinetic": [
+        0.005812651543886179,
+        0.005979558396768278
+      ],
+      "mismatch": {
+        "impulse": 3.787894427925351e-05,
+        "power_error": 4.25097067465365e-05,
+        "volume": 1.796746123327664e-05
+      },
+      "offset": {
+        "final": -0.008393446415382755,
+        "maximum": 0.00480243057734242,
+        "minimum": -0.008393446415382755
+      },
+      "outside": {
+        "evolved": -52.10127228135622,
+        "guarded": 2.220446049250313e-14,
+        "limited": 0.0
+      },
+      "profiles": {
+        "evolved": {
+          "density": -67.12597295900031,
+          "heat": -24.385260529075957,
+          "pressure": -48.99228808992069,
+          "velocity": -79.93279297699185
+        },
+        "guarded": {
+          "density": 0.0,
+          "heat": 0.10328609556442547,
+          "pressure": 0.03330072699527786,
+          "velocity": 0.0
+        },
+        "limited": {
+          "density": 0.0,
+          "heat": -0.03015699451238696,
+          "pressure": -0.012887644805614773,
+          "velocity": 0.0
+        }
+      },
+      "quarters": [
+        {
+          "evolved": -70.70170456657472,
+          "guarded": -16.996567383496274,
+          "limited": 0.0
+        },
+        {
+          "evolved": -56.289363173377296,
+          "guarded": -24.708663654839036,
+          "limited": 0.0
+        },
+        {
+          "evolved": -64.10965707175194,
+          "guarded": -25.29866947119398,
+          "limited": -25.29866947119398
+        },
+        {
+          "evolved": -64.04315037153177,
+          "guarded": 0.0,
+          "limited": 0.0
+        }
+      ],
+      "residual": {
+        "boundary": 2.1551906309938418e-17,
+        "closure": 6.548581121812447e-16,
+        "flux_residual": 1.7763568394002505e-15,
+        "measured": 1.4208130657243634e-16,
+        "original": 0.0,
+        "pressure_error": 5.74745736029933e-17
+      },
+      "status": {
+        "bracket": 24,
+        "corrected": 40
+      },
+      "sweeps": {
+        "bracket": 24,
+        "corrected": 40
+      },
+      "target": {
+        "evolved": -90.22293528581021,
+        "guarded": -56.64168792797626,
+        "limited": -15.824913959990761
+      },
+      "total": {
+        "evolved": -63.68935884161976,
+        "guarded": -17.21773739388376,
+        "limited": -4.8104006573813525
+      },
+      "transfer": {
+        "advected_energy": 0.005751883560514579,
+        "pressure_work": 0.0012679091505101456,
+        "swept": 0.0038537581377213795
+      },
+      "variance": {
+        "evolved": 0.9734384392605383,
+        "native": 0.14539677938531484
+      }
+    },
+    "collision-256-16-minus-1": {
+      "corrected": {
+        "guarded": {
+          "-1": 1,
+          "0": 41
+        },
+        "limited": {
+          "0": 15
+        }
+      },
+      "entropy": {
+        "average_down": {
+          "losses": 0,
+          "maximum": 6.308885957557898e-06,
+          "minimum": 4.257229153719535e-06,
+          "total": 0.0003238523901798529
+        },
+        "mixed": {
+          "losses": 19,
+          "minimum": -0.008430002841332884
+        },
+        "persistent_down": {
+          "losses": 0,
+          "maximum": 0.0,
+          "minimum": 0.0,
+          "total": 0.0
+        },
+        "predicted": {
+          "losses": 0,
+          "maximum": 0.18081506802890063,
+          "minimum": 0.17971303544527573,
+          "total": 11.52921178332566
+        },
+        "swept": {
+          "losses": 0,
+          "maximum": 0.18108214411467263,
+          "minimum": 0.17964698632440956,
+          "total": 11.534012589544705
+        },
+        "up": {
+          "losses": 0,
+          "maximum": 5.390866334652321e-07,
+          "minimum": 9.770634978936666e-08,
+          "total": 1.9015038573201535e-05
+        }
+      },
+      "failures": [
+        "guarded heat",
+        "guarded pressure",
+        "face work",
+        "entropy mixed"
+      ],
+      "jump_difference": [
+        -0.00014652523967173536,
+        0.0003049197315162788
+      ],
+      "kinetic": [
+        0.0051587192686495635,
+        0.005806196764487721
+      ],
+      "mismatch": {
+        "impulse": 3.815307049791542e-05,
+        "power_error": 4.232645837132195e-05,
+        "volume": 1.814530206006729e-05
+      },
+      "offset": {
+        "final": -0.018614387426879375,
+        "maximum": -0.008577379500415816,
+        "minimum": -0.018614387426879375
+      },
+      "outside": {
+        "evolved": -49.98919617577844,
+        "guarded": -0.1393442650784671,
+        "limited": 0.0
+      },
+      "profiles": {
+        "evolved": {
+          "density": -70.32693011272386,
+          "heat": -21.350139969328552,
+          "pressure": -48.812617712634385,
+          "velocity": -82.2647532779651
+        },
+        "guarded": {
+          "density": 0.0,
+          "heat": 0.10936503080161142,
+          "pressure": 0.0372026194676911,
+          "velocity": 0.0
+        },
+        "limited": {
+          "density": 0.0,
+          "heat": -0.03017294759570799,
+          "pressure": -0.013399036711680967,
+          "velocity": 0.0
+        }
+      },
+      "quarters": [
+        {
+          "evolved": -60.74012193571112,
+          "guarded": -14.936614688897642,
+          "limited": 0.0
+        },
+        {
+          "evolved": -71.07235638773443,
+          "guarded": -31.297273798628478,
+          "limited": 0.0
+        },
+        {
+          "evolved": -61.77027257231207,
+          "guarded": -24.3895376077629,
+          "limited": -24.3895376077629
+        },
+        {
+          "evolved": -52.96190742670671,
+          "guarded": 0.0,
+          "limited": 0.0
+        }
+      ],
+      "residual": {
+        "boundary": 2.444198272597009e-17,
+        "closure": 3.552713678800501e-15,
+        "flux_residual": 1.7763568394002505e-15,
+        "measured": 1.096907666694319e-16,
+        "original": 0.0,
+        "pressure_error": 5.1211611990995e-17
+      },
+      "status": {
+        "bracket": 23,
+        "corrected": 41
+      },
+      "sweeps": {
+        "bracket": 23,
+        "corrected": 42
+      },
+      "target": {
+        "evolved": -89.58290619634542,
+        "guarded": -57.75260980561734,
+        "limited": -15.944773995416671
+      },
+      "total": {
+        "evolved": -61.25747550783645,
+        "guarded": -16.535947892412107,
+        "limited": -4.537846217835106
+      },
+      "transfer": {
+        "advected_energy": 0.005778197137922692,
+        "pressure_work": 0.001271480762707142,
+        "swept": 0.003866324449173841
+      },
+      "variance": {
+        "evolved": 0.9839719904946064,
+        "native": 0.1468916630403753
+      }
+    },
+    "collision-256-16-plus-0": {
+      "corrected": {
+        "guarded": {
+          "0": 40
+        },
+        "limited": {
+          "0": 15
+        }
+      },
+      "entropy": {
+        "average_down": {
+          "losses": 0,
+          "maximum": 4.548275381072576e-06,
+          "minimum": 9.538507588760989e-07,
+          "total": 0.00023319050050045836
+        },
+        "mixed": {
+          "losses": 19,
+          "minimum": -0.008852653636777452
+        },
+        "persistent_down": {
+          "losses": 0,
+          "maximum": 0.0,
+          "minimum": 0.0,
+          "total": 0.0
+        },
+        "predicted": {
+          "losses": 0,
+          "maximum": 0.17969978315081417,
+          "minimum": 0.17773804964171816,
+          "total": 11.447741436437704
+        },
+        "swept": {
+          "losses": 0,
+          "maximum": 0.1796452099098119,
+          "minimum": 0.17803016669353428,
+          "total": 11.464266159518214
+        },
+        "up": {
+          "losses": 0,
+          "maximum": 1.9524282039150096e-07,
+          "minimum": 1.0168806390605757e-07,
+          "total": 8.803953698487663e-06
+        }
+      },
+      "failures": [
+        "guarded heat",
+        "guarded pressure",
+        "face work",
+        "entropy mixed"
+      ],
+      "jump_difference": [
+        -5.4573241002275896e-05,
+        0.00041569728922091764
+      ],
+      "kinetic": [
+        0.005812651543882974,
+        0.005979558396766891
+      ],
+      "mismatch": {
+        "impulse": 3.7878944279277796e-05,
+        "power_error": 4.250970674674371e-05,
+        "volume": 1.796746123324043e-05
+      },
+      "offset": {
+        "final": -0.008393446416356198,
+        "maximum": 0.004802430576262395,
+        "minimum": -0.008393446416356198
+      },
+      "outside": {
+        "evolved": -52.10127228077705,
+        "guarded": 0.0,
+        "limited": -1.1102230246251565e-14
+      },
+      "profiles": {
+        "evolved": {
+          "density": -67.12597295879237,
+          "heat": -24.385260529137298,
+          "pressure": -48.99228808956252,
+          "velocity": -79.93279297645881
+        },
+        "guarded": {
+          "density": 0.0,
+          "heat": 0.10328609556471413,
+          "pressure": 0.033300726995233454,
+          "velocity": 0.0
+        },
+        "limited": {
+          "density": 0.0,
+          "heat": -0.03015699451234255,
+          "pressure": -0.012887644805559262,
+          "velocity": 0.0
+        }
+      },
+      "quarters": [
+        {
+          "evolved": -70.70170456624048,
+          "guarded": -16.996567383371485,
+          "limited": 0.0
+        },
+        {
+          "evolved": -56.28936317284345,
+          "guarded": -24.70866365466591,
+          "limited": 0.0
+        },
+        {
+          "evolved": -64.10965707103473,
+          "guarded": -25.298669470919954,
+          "limited": -25.298669470919954
+        },
+        {
+          "evolved": -64.0431503709979,
+          "guarded": 0.0,
+          "limited": 0.0
+        }
+      ],
+      "residual": {
+        "boundary": 1.915310900331424e-17,
+        "closure": 5.169475958410885e-16,
+        "flux_residual": 1.7763568394002505e-15,
+        "measured": 2.2071645726373657e-16,
+        "original": 0.0,
+        "pressure_error": 1.0509137776584104e-16
+      },
+      "status": {
+        "bracket": 24,
+        "corrected": 40
+      },
+      "sweeps": {
+        "bracket": 24,
+        "corrected": 40
+      },
+      "target": {
+        "evolved": -90.22293528578804,
+        "guarded": -56.641687928019245,
+        "limited": -15.824913959962416
+      },
+      "total": {
+        "evolved": -63.68935884111193,
+        "guarded": -17.217737393751253,
+        "limited": -4.81040065733207
+      },
+      "transfer": {
+        "advected_energy": 0.005751883560515498,
+        "pressure_work": 0.0012679091505105452,
+        "swept": 0.0038537581377218132
+      },
+      "variance": {
+        "evolved": 0.9734384392601809,
+        "native": 0.145396779385455
+      }
+    },
+    "collision-256-16-plus-1": {
+      "corrected": {
+        "guarded": {
+          "-1": 1,
+          "0": 41
+        },
+        "limited": {
+          "0": 15
+        }
+      },
+      "entropy": {
+        "average_down": {
+          "losses": 0,
+          "maximum": 6.308885957557898e-06,
+          "minimum": 4.257229153275448e-06,
+          "total": 0.0003238523901731916
+        },
+        "mixed": {
+          "losses": 19,
+          "minimum": -0.008430002841299356
+        },
+        "persistent_down": {
+          "losses": 0,
+          "maximum": 0.0,
+          "minimum": 0.0,
+          "total": 0.0
+        },
+        "predicted": {
+          "losses": 0,
+          "maximum": 0.18081506802876748,
+          "minimum": 0.17971303544512146,
+          "total": 11.529211783315764
+        },
+        "swept": {
+          "losses": 0,
+          "maximum": 0.18108214411451293,
+          "minimum": 0.1796469863241179,
+          "total": 11.534012589535577
+        },
+        "up": {
+          "losses": 0,
+          "maximum": 5.390866336872766e-07,
+          "minimum": 9.770634978936666e-08,
+          "total": 1.9015038572091315e-05
+        }
+      },
+      "failures": [
+        "guarded heat",
+        "guarded pressure",
+        "face work",
+        "entropy mixed"
+      ],
+      "jump_difference": [
+        -0.00014652523968086695,
+        0.00030491973153737306
+      ],
+      "kinetic": [
+        0.005158719268647275,
+        0.005806196764484475
+      ],
+      "mismatch": {
+        "impulse": 3.815307049789482e-05,
+        "power_error": 4.2326458371283456e-05,
+        "volume": 1.8145302060110008e-05
+      },
+      "offset": {
+        "final": -0.018614387427732026,
+        "maximum": -0.00857737950138926,
+        "minimum": -0.018614387427732026
+      },
+      "outside": {
+        "evolved": -49.98919617488491,
+        "guarded": -0.139344264980501,
+        "limited": 0.0
+      },
+      "profiles": {
+        "evolved": {
+          "density": -70.32693011251439,
+          "heat": -21.35013996944727,
+          "pressure": -48.81261771256524,
+          "velocity": -82.26475327735653
+        },
+        "guarded": {
+          "density": 0.0,
+          "heat": 0.10936503079730375,
+          "pressure": 0.03720261946580372,
+          "velocity": 0.0
+        },
+        "limited": {
+          "density": 0.0,
+          "heat": -0.030172947595696886,
+          "pressure": -0.013399036711658763,
+          "velocity": 0.0
+        }
+      },
+      "quarters": [
+        {
+          "evolved": -60.7401219342856,
+          "guarded": -14.936614688239713,
+          "limited": 0.0
+        },
+        {
+          "evolved": -71.07235638719554,
+          "guarded": -31.297273798454594,
+          "limited": 0.0
+        },
+        {
+          "evolved": -61.7702725714574,
+          "guarded": -24.389537607330382,
+          "limited": -24.389537607330382
+        },
+        {
+          "evolved": -52.9619074264414,
+          "guarded": 0.0,
+          "limited": 0.0
+        }
+      ],
+      "residual": {
+        "boundary": 1.7472595635961707e-17,
+        "closure": 5.499073418846478e-16,
+        "flux_residual": 1.7763568394002505e-15,
+        "measured": 2.102064724542052e-16,
+        "original": 0.0,
+        "pressure_error": 1.0988727831319489e-16
+      },
+      "status": {
+        "bracket": 23,
+        "corrected": 41
+      },
+      "sweeps": {
+        "bracket": 23,
+        "corrected": 42
+      },
+      "target": {
+        "evolved": -89.58290619611145,
+        "guarded": -57.75260980528767,
+        "limited": -15.944773995423557
+      },
+      "total": {
+        "evolved": -61.25747550699599,
+        "guarded": -16.53594789205224,
+        "limited": -4.537846217782837
+      },
+      "transfer": {
+        "advected_energy": 0.005778197137923579,
+        "pressure_work": 0.001271480762707566,
+        "swept": 0.003866324449174296
+      },
+      "variance": {
+        "evolved": 0.98397199049381,
+        "native": 0.14689166304048584
+      }
+    },
+    "collision-256-32-minus-0": {
+      "corrected": {
+        "guarded": {
+          "0": 81
+        },
+        "limited": {
+          "0": 30
+        }
+      },
+      "entropy": {
+        "average_down": {
+          "losses": 0,
+          "maximum": 2.273345730433083e-06,
+          "minimum": 4.620361687227589e-07,
+          "total": 0.00023334129301690675
+        },
+        "mixed": {
+          "losses": 38,
+          "minimum": -0.004493468976558557
+        },
+        "persistent_down": {
+          "losses": 0,
+          "maximum": 0.0,
+          "minimum": 0.0,
+          "total": 0.0
+        },
+        "predicted": {
+          "losses": 0,
+          "maximum": 0.1796930610442053,
+          "minimum": 0.17771871949068713,
+          "total": 22.894328691360535
+        },
+        "swept": {
+          "losses": 0,
+          "maximum": 0.17963534312931184,
+          "minimum": 0.17801023795707802,
+          "total": 22.92739810746625
+        },
+        "up": {
+          "losses": 0,
+          "maximum": 9.783803865851246e-08,
+          "minimum": 5.0711656920190204e-08,
+          "total": 8.80792432291646e-06
+        }
+      },
+      "failures": [
+        "guarded heat",
+        "guarded pressure",
+        "face work",
+        "entropy mixed"
+      ],
+      "jump_difference": [
+        -5.771791489345146e-05,
+        0.00041656727189534615
+      ],
+      "kinetic": [
+        0.0058123865118325,
+        0.005979375820732088
+      ],
+      "mismatch": {
+        "impulse": 1.9026026413324223e-05,
+        "power_error": 2.1375946566397744e-05,
+        "volume": 9.029797752911064e-06
+      },
+      "offset": {
+        "final": -0.008352049161040043,
+        "maximum": 0.004971742764212195,
+        "minimum": -0.008352049161040043
+      },
+      "outside": {
+        "evolved": -52.04023814901032,
+        "guarded": -1.1102230246251565e-14,
+        "limited": -2.220446049250313e-14
+      },
+      "profiles": {
+        "evolved": {
+          "density": -67.09920819970789,
+          "heat": -24.391898647071187,
+          "pressure": -48.97024402828352,
+          "velocity": -79.91495443239768
+        },
+        "guarded": {
+          "density": 0.0,
+          "heat": 0.05656777594393869,
+          "pressure": 0.018315390683754096,
+          "velocity": 0.0
+        },
+        "limited": {
+          "density": 0.0,
+          "heat": -0.014563603566075667,
+          "pressure": -0.0062144460932778145,
+          "velocity": 0.0
+        }
+      },
+      "quarters": [
+        {
+          "evolved": -70.48478875204778,
+          "guarded": -17.93496455374466,
+          "limited": 0.0
+        },
+        {
+          "evolved": -56.318721181600964,
+          "guarded": -24.713929407703926,
+          "limited": 0.0
+        },
+        {
+          "evolved": -64.33626007256656,
+          "guarded": -25.396901698811714,
+          "limited": -25.396901698811714
+        },
+        {
+          "evolved": -63.78974010812533,
+          "guarded": 0.0,
+          "limited": 0.0
+        }
+      ],
+      "residual": {
+        "boundary": 2.0161078210546857e-17,
+        "closure": 4.440892098500626e-16,
+        "flux_residual": 1.3322676295501878e-15,
+        "measured": 1.1586563685491574e-16,
+        "original": 0.0,
+        "pressure_error": 4.8926317099302896e-17
+      },
+      "status": {
+        "bracket": 47,
+        "corrected": 81
+      },
+      "sweeps": {
+        "bracket": 47,
+        "corrected": 81
+      },
+      "target": {
+        "evolved": -90.21640205556467,
+        "guarded": -57.60796000040429,
+        "limited": -15.819918937588916
+      },
+      "total": {
+        "evolved": -63.6303268317566,
+        "guarded": -17.489482884427645,
+        "limited": -4.8028467158020005
+      },
+      "transfer": {
+        "advected_energy": 0.005751795414412741,
+        "pressure_work": 0.0012679010350271573,
+        "swept": 0.0038537304016249404
+      },
+      "variance": {
+        "evolved": 0.9734070830620005,
+        "native": 0.14539727433445823
+      }
+    },
+    "collision-256-32-minus-1": {
+      "corrected": {
+        "guarded": {
+          "0": 81
+        },
+        "limited": {
+          "0": 29
+        }
+      },
+      "entropy": {
+        "average_down": {
+          "losses": 0,
+          "maximum": 3.1597517526764347e-06,
+          "minimum": 2.1291089292381524e-06,
+          "total": 0.0003243450718933276
+        },
+        "mixed": {
+          "losses": 39,
+          "minimum": -0.004657714791773904
+        },
+        "persistent_down": {
+          "losses": 0,
+          "maximum": 0.0,
+          "minimum": 0.0,
+          "total": 0.0
+        },
+        "predicted": {
+          "losses": 0,
+          "maximum": 0.18081755415735756,
+          "minimum": 0.17969968580126114,
+          "total": 23.057466620437967
+        },
+        "swept": {
+          "losses": 0,
+          "maximum": 0.18108074400599192,
+          "minimum": 0.17963624330681835,
+          "total": 23.067231579921202
+        },
+        "up": {
+          "losses": 0,
+          "maximum": 2.699367378335304e-07,
+          "minimum": 4.872514029006536e-08,
+          "total": 1.9022771138270035e-05
+        }
+      },
+      "failures": [
+        "guarded heat",
+        "guarded pressure",
+        "face work",
+        "entropy mixed"
+      ],
+      "jump_difference": [
+        -0.00014601899434416032,
+        0.00030507266737686556
+      ],
+      "kinetic": [
+        0.005158535384927196,
+        0.0058091741521918245
+      ],
+      "mismatch": {
+        "impulse": 1.9194254227322943e-05,
+        "power_error": 2.128454388045336e-05,
+        "volume": 9.120591881662653e-06
+      },
+      "offset": {
+        "final": -0.018576428277704338,
+        "maximum": -0.008444153875707627,
+        "minimum": -0.018576428277704338
+      },
+      "outside": {
+        "evolved": -49.97568367938412,
+        "guarded": 2.220446049250313e-14,
+        "limited": 2.220446049250313e-14
+      },
+      "profiles": {
+        "evolved": {
+          "density": -70.34470602913206,
+          "heat": -21.372657551816644,
+          "pressure": -48.82287083147835,
+          "velocity": -82.2455277481552
+        },
+        "guarded": {
+          "density": 0.0,
+          "heat": 0.058272549513760374,
+          "pressure": 0.019567743595771958,
+          "velocity": 0.0
+        },
+        "limited": {
+          "density": 0.0,
+          "heat": -0.014529910789318201,
+          "pressure": -0.0064465144061109925,
+          "velocity": 0.0
+        }
+      },
+      "quarters": [
+        {
+          "evolved": -60.76705171145764,
+          "guarded": -15.335873611392925,
+          "limited": 0.0
+        },
+        {
+          "evolved": -71.29165358930538,
+          "guarded": -31.41993425180537,
+          "limited": 0.0
+        },
+        {
+          "evolved": -61.47926745360961,
+          "guarded": -24.257075608701616,
+          "limited": -23.23668461200533
+        },
+        {
+          "evolved": -52.954673505829895,
+          "guarded": 0.0,
+          "limited": 0.0
+        }
+      ],
+      "residual": {
+        "boundary": 1.8792272967783907e-17,
+        "closure": 5.329070518200751e-15,
+        "flux_residual": 1.7763568394002505e-15,
+        "measured": 1.15520047412436e-16,
+        "original": 0.0,
+        "pressure_error": 4.806573162489253e-17
+      },
+      "status": {
+        "bracket": 46,
+        "corrected": 81,
+        "outside": 1
+      },
+      "sweeps": {
+        "bracket": 48,
+        "corrected": 81
+      },
+      "target": {
+        "evolved": -89.59223417447211,
+        "guarded": -58.552922790794135,
+        "limited": -15.269928275967326
+      },
+      "total": {
+        "evolved": -61.250242136904355,
+        "guarded": -16.66370096874863,
+        "limited": -4.345701401006141
+      },
+      "transfer": {
+        "advected_energy": 0.005778127703892807,
+        "pressure_work": 0.0012714735834057607,
+        "swept": 0.0038663110190755427
+      },
+      "variance": {
+        "evolved": 0.9839501556071063,
+        "native": 0.14689690936426017
+      }
+    },
+    "collision-256-32-plus-0": {
+      "corrected": {
+        "guarded": {
+          "0": 81
+        },
+        "limited": {
+          "0": 30
+        }
+      },
+      "entropy": {
+        "average_down": {
+          "losses": 0,
+          "maximum": 2.273345730433083e-06,
+          "minimum": 4.620361685007144e-07,
+          "total": 0.00023334129303622457
+        },
+        "mixed": {
+          "losses": 38,
+          "minimum": -0.004493468976586312
+        },
+        "persistent_down": {
+          "losses": 0,
+          "maximum": 0.0,
+          "minimum": 0.0,
+          "total": 0.0
+        },
+        "predicted": {
+          "losses": 0,
+          "maximum": 0.17969306104411825,
+          "minimum": 0.17771871949042575,
+          "total": 22.894328691336995
+        },
+        "swept": {
+          "losses": 0,
+          "maximum": 0.1796353431290905,
+          "minimum": 0.17801023795681226,
+          "total": 22.92739810744801
+        },
+        "up": {
+          "losses": 0,
+          "maximum": 9.783803888055704e-08,
+          "minimum": 5.0711656920190204e-08,
+          "total": 8.807924318919658e-06
+        }
+      },
+      "failures": [
+        "guarded heat",
+        "guarded pressure",
+        "face work",
+        "entropy mixed"
+      ],
+      "jump_difference": [
+        -5.771791502776069e-05,
+        0.00041656727155719997
+      ],
+      "kinetic": [
+        0.0058123865118304115,
+        0.005979375820725811
+      ],
+      "mismatch": {
+        "impulse": 1.9026026413317284e-05,
+        "power_error": 2.1375946566341772e-05,
+        "volume": 9.029797752916919e-06
+      },
+      "offset": {
+        "final": -0.008352049159633168,
+        "maximum": 0.004971742765931708,
+        "minimum": -0.008352049159633168
+      },
+      "outside": {
+        "evolved": -52.04023814860738,
+        "guarded": 2.220446049250313e-14,
+        "limited": 0.0
+      },
+      "profiles": {
+        "evolved": {
+          "density": -67.09920819905358,
+          "heat": -24.391898647033084,
+          "pressure": -48.97024402762994,
+          "velocity": -79.91495443166198
+        },
+        "guarded": {
+          "density": 0.0,
+          "heat": 0.05656777594371665,
+          "pressure": 0.01831539068353205,
+          "velocity": 0.0
+        },
+        "limited": {
+          "density": 0.0,
+          "heat": -0.014563603566020156,
+          "pressure": -0.006214446093200099,
+          "velocity": 0.0
+        }
+      },
+      "quarters": [
+        {
+          "evolved": -70.48478875180557,
+          "guarded": -17.93496455373016,
+          "limited": 0.0
+        },
+        {
+          "evolved": -56.31872118112442,
+          "guarded": -24.713929407097567,
+          "limited": 0.0
+        },
+        {
+          "evolved": -64.33626007146313,
+          "guarded": -25.396901698049202,
+          "limited": -25.396901698049202
+        },
+        {
+          "evolved": -63.78974010792655,
+          "guarded": 0.0,
+          "limited": 0.0
+        }
+      ],
+      "residual": {
+        "boundary": 1.9193766584782446e-17,
+        "closure": 1.5300261058115439e-15,
+        "flux_residual": 1.7763568394002505e-15,
+        "measured": 1.9403661349112061e-16,
+        "original": 0.0,
+        "pressure_error": 1.5123773273225533e-16
+      },
+      "status": {
+        "bracket": 47,
+        "corrected": 81
+      },
+      "sweeps": {
+        "bracket": 47,
+        "corrected": 81
+      },
+      "target": {
+        "evolved": -90.21640205539931,
+        "guarded": -57.6079600004589,
+        "limited": -15.819918937630606
+      },
+      "total": {
+        "evolved": -63.630326831241454,
+        "guarded": -17.48948288416604,
+        "limited": -4.802846715738262
+      },
+      "transfer": {
+        "advected_energy": 0.0057517954144086616,
+        "pressure_work": 0.0012679010350264584,
+        "swept": 0.003853730401623709
+      },
+      "variance": {
+        "evolved": 0.9734070830613353,
+        "native": 0.1453972743342795
+      }
+    },
+    "collision-256-32-plus-1": {
+      "corrected": {
+        "guarded": {
+          "0": 81
+        },
+        "limited": {
+          "0": 29
+        }
+      },
+      "entropy": {
+        "average_down": {
+          "losses": 0,
+          "maximum": 3.1597517526764347e-06,
+          "minimum": 2.1291089294601966e-06,
+          "total": 0.0003243450719159761
+        },
+        "mixed": {
+          "losses": 39,
+          "minimum": -0.004657714791802325
+        },
+        "persistent_down": {
+          "losses": 0,
+          "maximum": 0.0,
+          "minimum": 0.0,
+          "total": 0.0
+        },
+        "predicted": {
+          "losses": 0,
+          "maximum": 0.18081755415731346,
+          "minimum": 0.17969968580117562,
+          "total": 23.057466620430283
+        },
+        "swept": {
+          "losses": 0,
+          "maximum": 0.18108074400620017,
+          "minimum": 0.17963624330659791,
+          "total": 23.06723157991262
+        },
+        "up": {
+          "losses": 0,
+          "maximum": 2.699367373894413e-07,
+          "minimum": 4.872514006802076e-08,
+          "total": 1.902277114137866e-05
+        }
+      },
+      "failures": [
+        "guarded heat",
+        "guarded pressure",
+        "face work",
+        "entropy mixed"
+      ],
+      "jump_difference": [
+        -0.00014601899446328725,
+        0.0003050726674378168
+      ],
+      "kinetic": [
+        0.005158535384925307,
+        0.005809174152189753
+      ],
+      "mismatch": {
+        "impulse": 1.9194254227311992e-05,
+        "power_error": 2.128454388042632e-05,
+        "volume": 9.120591881669375e-06
+      },
+      "offset": {
+        "final": -0.018576428276652734,
+        "maximum": -0.008444153874307858,
+        "minimum": -0.018576428276652734
+      },
+      "outside": {
+        "evolved": -49.97568367997841,
+        "guarded": 2.220446049250313e-14,
+        "limited": 2.220446049250313e-14
+      },
+      "profiles": {
+        "evolved": {
+          "density": -70.34470602955469,
+          "heat": -21.372657551513775,
+          "pressure": -48.82287083125358,
+          "velocity": -82.24552774768483
+        },
+        "guarded": {
+          "density": 0.0,
+          "heat": 0.058272549514715166,
+          "pressure": 0.01956774359617164,
+          "velocity": 0.0
+        },
+        "limited": {
+          "density": 0.0,
+          "heat": -0.014529910789140565,
+          "pressure": -0.006446514406055481,
+          "velocity": 0.0
+        }
+      },
+      "quarters": [
+        {
+          "evolved": -60.767051712188014,
+          "guarded": -15.335873611473117,
+          "limited": 0.0
+        },
+        {
+          "evolved": -71.2916535889445,
+          "guarded": -31.41993425130085,
+          "limited": 0.0
+        },
+        {
+          "evolved": -61.47926745570438,
+          "guarded": -24.257075609318377,
+          "limited": -23.236684612601554
+        },
+        {
+          "evolved": -52.95467350527676,
+          "guarded": 0.0,
+          "limited": 0.0
+        }
+      ],
+      "residual": {
+        "boundary": 1.8128199137136536e-17,
+        "closure": 8.881784197001252e-15,
+        "flux_residual": 2.220446049250313e-15,
+        "measured": 2.201709680457048e-16,
+        "original": 0.0,
+        "pressure_error": 1.4405658740543337e-16
+      },
+      "status": {
+        "bracket": 46,
+        "corrected": 81,
+        "outside": 1
+      },
+      "sweeps": {
+        "bracket": 48,
+        "corrected": 81
+      },
+      "target": {
+        "evolved": -89.59223417464169,
+        "guarded": -58.55292279100966,
+        "limited": -15.269928275909495
+      },
+      "total": {
+        "evolved": -61.25024213730943,
+        "guarded": -16.663700968708973,
+        "limited": -4.345701400963343
+      },
+      "transfer": {
+        "advected_energy": 0.005778127703888216,
+        "pressure_work": 0.0012714735834047357,
+        "swept": 0.003866311019074164
+      },
+      "variance": {
+        "evolved": 0.983950155607058,
+        "native": 0.14689690936442654
+      }
+    },
+    "collision-64-16-minus-0": {
+      "corrected": {
+        "guarded": {
+          "-1": 1,
+          "0": 42
+        },
+        "limited": {
+          "-1": 1,
+          "0": 16
+        }
+      },
+      "entropy": {
+        "average_down": {
+          "losses": 0,
+          "maximum": 3.2621804492644644e-06,
+          "minimum": 7.572615616160774e-07,
+          "total": 0.00013365221179793477
+        },
+        "mixed": {
+          "losses": 19,
+          "minimum": -0.008265117859921789
+        },
+        "persistent_down": {
+          "losses": 0,
+          "maximum": 0.0,
+          "minimum": 0.0,
+          "total": 0.0
+        },
+        "predicted": {
+          "losses": 0,
+          "maximum": 0.17870796217129428,
+          "minimum": 0.17745752962936423,
+          "total": 11.399362425710105
+        },
+        "swept": {
+          "losses": 0,
+          "maximum": 0.17882221787904198,
+          "minimum": 0.177686788386078,
+          "total": 11.407576993443586
+        },
+        "up": {
+          "losses": 0,
+          "maximum": 2.076161875613392e-07,
+          "minimum": 6.734169461804033e-08,
+          "total": 9.572257967819207e-06
+        }
+      },
+      "failures": [
+        "guarded heat",
+        "guarded pressure",
+        "face work",
+        "entropy mixed"
+      ],
+      "jump_difference": [
+        8.505298813890616e-05,
+        0.00022925875671375717
+      ],
+      "kinetic": [
+        0.023267342936456627,
+        0.02399872521849155
+      ],
+      "mismatch": {
+        "impulse": 0.00015299711953341375,
+        "power_error": 0.00017319264924569336,
+        "volume": 7.163143493023414e-05
+      },
+      "offset": {
+        "final": -0.02327021130459528,
+        "maximum": -0.011723053921400606,
+        "minimum": -0.02327021130459528
+      },
+      "outside": {
+        "evolved": -87.23700585099436,
+        "guarded": 0.19922109102603613,
+        "limited": 0.19922109102601393
+      },
+      "profiles": {
+        "evolved": {
+          "density": -79.1959880064124,
+          "heat": -37.73887863636944,
+          "pressure": -63.563375637895525,
+          "velocity": -85.63040814154641
+        },
+        "guarded": {
+          "density": 0.0,
+          "heat": 0.11221476758096482,
+          "pressure": 0.03771306189606083,
+          "velocity": 0.0
+        },
+        "limited": {
+          "density": 0.0,
+          "heat": -0.043540541701059254,
+          "pressure": -0.02068779466144477,
+          "velocity": 0.0
+        }
+      },
+      "quarters": [
+        {
+          "evolved": -84.83781623407911,
+          "guarded": -19.26750434206298,
+          "limited": 0.34796877944560656
+        },
+        {
+          "evolved": -90.9640176491242,
+          "guarded": -39.832506227408615,
+          "limited": 0.0
+        },
+        {
+          "evolved": -88.93764788497931,
+          "guarded": -34.855649514947004,
+          "limited": -32.041789689241384
+        },
+        {
+          "evolved": -86.89085865348564,
+          "guarded": -1.5662478263428259,
+          "limited": -1.5662478263428259
+        }
+      ],
+      "residual": {
+        "boundary": 9.568084172184577e-17,
+        "closure": 6.661338147750939e-16,
+        "flux_residual": 1.7763568394002505e-15,
+        "measured": 1.3522711596325454e-16,
+        "original": 0.0,
+        "pressure_error": 5.568733408428672e-17
+      },
+      "status": {
+        "bracket": 21,
+        "corrected": 42,
+        "reversible": 1
+      },
+      "sweeps": {
+        "bracket": 21,
+        "corrected": 43,
+        "reversible": 1
+      },
+      "target": {
+        "evolved": -88.06379669369716,
+        "guarded": -58.989317739040814,
+        "limited": -15.85331833745406
+      },
+      "total": {
+        "evolved": -87.56501248316891,
+        "guarded": -23.28221131274605,
+        "limited": -6.169184464328947
+      },
+      "transfer": {
+        "advected_energy": 0.023150676649613733,
+        "pressure_work": 0.005108103898895667,
+        "swept": 0.015441330687048435
+      },
+      "variance": {
+        "evolved": 0.9731862040745372,
+        "native": 0.1501250461846936
+      }
+    },
+    "collision-64-16-minus-1": {
+      "corrected": {
+        "guarded": {
+          "0": 42
+        },
+        "limited": {
+          "0": 14
+        }
+      },
+      "entropy": {
+        "average_down": {
+          "losses": 0,
+          "maximum": 3.89038891095032e-06,
+          "minimum": 3.2688177365150688e-06,
+          "total": 0.00023020281825462849
+        },
+        "mixed": {
+          "losses": 20,
+          "minimum": -0.008903954244094736
+        },
+        "persistent_down": {
+          "losses": 0,
+          "maximum": 0.0,
+          "minimum": 0.0,
+          "total": 0.0
+        },
+        "predicted": {
+          "losses": 0,
+          "maximum": 0.17946396543351867,
+          "minimum": 0.17872699442926593,
+          "total": 11.464702196575013
+        },
+        "swept": {
+          "losses": 0,
+          "maximum": 0.17952038921010882,
+          "minimum": 0.17883117487985953,
+          "total": 11.46733590216685
+        },
+        "up": {
+          "losses": 0,
+          "maximum": 6.169719688125616e-07,
+          "minimum": 4.228891081159187e-08,
+          "total": 1.7443054002647737e-05
+        }
+      },
+      "failures": [
+        "guarded heat",
+        "guarded pressure",
+        "face work",
+        "entropy mixed"
+      ],
+      "jump_difference": [
+        -4.1268893054363653e-05,
+        0.00010418045059359948
+      ],
+      "kinetic": [
+        0.020644189365956005,
+        0.023242424784713316
+      ],
+      "mismatch": {
+        "impulse": 0.00015571565799354882,
+        "power_error": 0.00016630420656128634,
+        "volume": 7.313035046791014e-05
+      },
+      "offset": {
+        "final": -0.03174392943900273,
+        "maximum": -0.023430028576468587,
+        "minimum": -0.03174392943900273
+      },
+      "outside": {
+        "evolved": -82.79104176950544,
+        "guarded": 0.0,
+        "limited": 0.0
+      },
+      "profiles": {
+        "evolved": {
+          "density": -80.0676523464688,
+          "heat": -35.8423179186794,
+          "pressure": -62.05583153352677,
+          "velocity": -88.95303572297163
+        },
+        "guarded": {
+          "density": 0.0,
+          "heat": 0.13346889772769543,
+          "pressure": 0.04580597106522699,
+          "velocity": 0.0
+        },
+        "limited": {
+          "density": 0.0,
+          "heat": -0.0345273215706432,
+          "pressure": -0.015749396773978575,
+          "velocity": 0.0
+        }
+      },
+      "quarters": [
+        {
+          "evolved": -76.82055279195565,
+          "guarded": -24.91466394508145,
+          "limited": 0.0
+        },
+        {
+          "evolved": -92.28067101740169,
+          "guarded": -39.73534575625158,
+          "limited": 0.0
+        },
+        {
+          "evolved": -83.38287646145658,
+          "guarded": -30.650324550511964,
+          "limited": -28.10959311206025
+        },
+        {
+          "evolved": -86.83420223223675,
+          "guarded": 0.0,
+          "limited": 0.0
+        }
+      ],
+      "residual": {
+        "boundary": 9.364796264843545e-17,
+        "closure": 1.2802259252708836e-15,
+        "flux_residual": 1.3322676295501878e-15,
+        "measured": 2.1755871843637253e-16,
+        "original": 0.0,
+        "pressure_error": 6.764066303593941e-17
+      },
+      "status": {
+        "bracket": 21,
+        "corrected": 42,
+        "outside": 1
+      },
+      "sweeps": {
+        "bracket": 22,
+        "corrected": 42,
+        "reversible": 1
+      },
+      "target": {
+        "evolved": -86.66815093176916,
+        "guarded": -60.10681331759075,
+        "limited": -14.93840176254545
+      },
+      "total": {
+        "evolved": -84.36837130830574,
+        "guarded": -24.453335761543315,
+        "limited": -6.077410095095626
+      },
+      "transfer": {
+        "advected_energy": 0.023253555364106712,
+        "pressure_work": 0.005123268256018388,
+        "swept": 0.015492598154149944
+      },
+      "variance": {
+        "evolved": 0.9816517938520742,
+        "native": 0.14798747233777573
+      }
+    },
+    "collision-64-16-plus-0": {
+      "corrected": {
+        "guarded": {
+          "-1": 1,
+          "0": 42
+        },
+        "limited": {
+          "-1": 1,
+          "0": 16
+        }
+      },
+      "entropy": {
+        "average_down": {
+          "losses": 0,
+          "maximum": 3.2621804492644644e-06,
+          "minimum": 7.572615622822108e-07,
+          "total": 0.00013365221179571432
+        },
+        "mixed": {
+          "losses": 19,
+          "minimum": -0.008265117859908022
+        },
+        "persistent_down": {
+          "losses": 0,
+          "maximum": 0.0,
+          "minimum": 0.0,
+          "total": 0.0
+        },
+        "predicted": {
+          "losses": 0,
+          "maximum": 0.1787079621713171,
+          "minimum": 0.177457529629401,
+          "total": 11.399362425711674
+        },
+        "swept": {
+          "losses": 0,
+          "maximum": 0.17882221787886612,
+          "minimum": 0.17768678838634383,
+          "total": 11.407576993445089
+        },
+        "up": {
+          "losses": 0,
+          "maximum": 2.0761618711725007e-07,
+          "minimum": 6.734169439599573e-08,
+          "total": 9.57225796892943e-06
+        }
+      },
+      "failures": [
+        "guarded heat",
+        "guarded pressure",
+        "face work",
+        "entropy mixed"
+      ],
+      "jump_difference": [
+        8.50529879444506e-05,
+        0.00022925875694282394
+      ],
+      "kinetic": [
+        0.023267342936460128,
+        0.02399872521849528
+      ],
+      "mismatch": {
+        "impulse": 0.0001529971195334042,
+        "power_error": 0.00017319264924565354,
+        "volume": 7.163143493029312e-05
+      },
+      "offset": {
+        "final": -0.023270211305089106,
+        "maximum": -0.011723053921958382,
+        "minimum": -0.023270211305089106
+      },
+      "outside": {
+        "evolved": -87.237005851169,
+        "guarded": 0.19922109112122666,
+        "limited": 0.19922109112122666
+      },
+      "profiles": {
+        "evolved": {
+          "density": -79.19598800639388,
+          "heat": -37.73887863632503,
+          "pressure": -63.56337563792498,
+          "velocity": -85.63040814153602
+        },
+        "guarded": {
+          "density": 0.0,
+          "heat": 0.11221476757958815,
+          "pressure": 0.03771306189530588,
+          "velocity": 0.0
+        },
+        "limited": {
+          "density": 0.0,
+          "heat": -0.04354054170242483,
+          "pressure": -0.020687794662233028,
+          "velocity": 0.0
+        }
+      },
+      "quarters": [
+        {
+          "evolved": -84.83781623388246,
+          "guarded": -19.26750434189032,
+          "limited": 0.3479687796116071
+        },
+        {
+          "evolved": -90.9640176493951,
+          "guarded": -39.83250622747334,
+          "limited": 0.0
+        },
+        {
+          "evolved": -88.93764788505655,
+          "guarded": -34.85564951497001,
+          "limited": -32.04178968926538
+        },
+        {
+          "evolved": -86.89085865370798,
+          "guarded": -1.5662478263493096,
+          "limited": -1.5662478263493096
+        }
+      ],
+      "residual": {
+        "boundary": 8.826760936747613e-17,
+        "closure": 1.0512424264419451e-15,
+        "flux_residual": 1.3322676295501878e-15,
+        "measured": 2.8988855586831175e-16,
+        "original": 0.0,
+        "pressure_error": 9.981436250444675e-17
+      },
+      "status": {
+        "bracket": 21,
+        "corrected": 42,
+        "reversible": 1
+      },
+      "sweeps": {
+        "bracket": 21,
+        "corrected": 43,
+        "reversible": 1
+      },
+      "target": {
+        "evolved": -88.0637966935881,
+        "guarded": -58.989317739073385,
+        "limited": -15.85331833747241
+      },
+      "total": {
+        "evolved": -87.56501248323119,
+        "guarded": -23.28221131271362,
+        "limited": -6.169184464282063
+      },
+      "transfer": {
+        "advected_energy": 0.023150676649616446,
+        "pressure_work": 0.005108103898896163,
+        "swept": 0.015441330687049419
+      },
+      "variance": {
+        "evolved": 0.9731862040745864,
+        "native": 0.1501250461846346
+      }
+    },
+    "collision-64-16-plus-1": {
+      "corrected": {
+        "guarded": {
+          "0": 42
+        },
+        "limited": {
+          "0": 14
+        }
+      },
+      "entropy": {
+        "average_down": {
+          "losses": 0,
+          "maximum": 3.890388910284189e-06,
+          "minimum": 3.2688177365150688e-06,
+          "total": 0.00023020281825085373
+        },
+        "mixed": {
+          "losses": 20,
+          "minimum": -0.008903954244074308
+        },
+        "persistent_down": {
+          "losses": 0,
+          "maximum": 0.0,
+          "minimum": 0.0,
+          "total": 0.0
+        },
+        "predicted": {
+          "losses": 0,
+          "maximum": 0.1794639654335368,
+          "minimum": 0.1787269944292893,
+          "total": 11.464702196576377
+        },
+        "swept": {
+          "losses": 0,
+          "maximum": 0.1795203892100823,
+          "minimum": 0.17883117487992026,
+          "total": 11.467335902168086
+        },
+        "up": {
+          "losses": 0,
+          "maximum": 6.16971969034606e-07,
+          "minimum": 4.228891081159187e-08,
+          "total": 1.7443054003091826e-05
+        }
+      },
+      "failures": [
+        "guarded heat",
+        "guarded pressure",
+        "face work",
+        "entropy mixed"
+      ],
+      "jump_difference": [
+        -4.1268893019530406e-05,
+        0.00010418045063095849
+      ],
+      "kinetic": [
+        0.020644189365958816,
+        0.023242424784716817
+      ],
+      "mismatch": {
+        "impulse": 0.0001557156579935397,
+        "power_error": 0.00016630420656113434,
+        "volume": 7.313035046790581e-05
+      },
+      "offset": {
+        "final": -0.031743929439437935,
+        "maximum": -0.023430028576960638,
+        "minimum": -0.031743929439437935
+      },
+      "outside": {
+        "evolved": -82.79104176957033,
+        "guarded": 0.0,
+        "limited": 0.0
+      },
+      "profiles": {
+        "evolved": {
+          "density": -80.06765234652944,
+          "heat": -35.842317918684294,
+          "pressure": -62.05583153364997,
+          "velocity": -88.95303572291814
+        },
+        "guarded": {
+          "density": 0.0,
+          "heat": 0.13346889772660742,
+          "pressure": 0.045805971064893924,
+          "velocity": 0.0
+        },
+        "limited": {
+          "density": 0.0,
+          "heat": -0.0345273215706432,
+          "pressure": -0.015749396773989677,
+          "velocity": 0.0
+        }
+      },
+      "quarters": [
+        {
+          "evolved": -76.82055279168941,
+          "guarded": -24.914663944943214,
+          "limited": 0.0
+        },
+        {
+          "evolved": -92.28067101752984,
+          "guarded": -39.73534575627501,
+          "limited": 0.0
+        },
+        {
+          "evolved": -83.38287646179,
+          "guarded": -30.65032455055331,
+          "limited": -28.109593112098295
+        },
+        {
+          "evolved": -86.83420223211893,
+          "guarded": 0.0,
+          "limited": 0.0
+        }
+      ],
+      "residual": {
+        "boundary": 7.377995783763858e-17,
+        "closure": 1.4606371667724716e-15,
+        "flux_residual": 1.3322676295501878e-15,
+        "measured": 2.7068462488816225e-16,
+        "original": 0.0,
+        "pressure_error": 9.431881274266085e-17
+      },
+      "status": {
+        "bracket": 21,
+        "corrected": 42,
+        "outside": 1
+      },
+      "sweeps": {
+        "bracket": 22,
+        "corrected": 42,
+        "reversible": 1
+      },
+      "target": {
+        "evolved": -86.66815093166984,
+        "guarded": -60.10681331749175,
+        "limited": -14.938401762554987
+      },
+      "total": {
+        "evolved": -84.3683713083039,
+        "guarded": -24.45333576150448,
+        "limited": -6.077410095099866
+      },
+      "transfer": {
+        "advected_energy": 0.023253555364109217,
+        "pressure_work": 0.0051232682560188635,
+        "swept": 0.015492598154150791
+      },
+      "variance": {
+        "evolved": 0.9816517938520489,
+        "native": 0.14798747233776782
+      }
+    },
+    "collision-64-32-minus-0": {
+      "corrected": {
+        "guarded": {
+          "0": 84
+        },
+        "limited": {
+          "0": 31
+        }
+      },
+      "entropy": {
+        "average_down": {
+          "losses": 0,
+          "maximum": 1.6311285339970575e-06,
+          "minimum": 3.7019663365907526e-07,
+          "total": 0.00013356226321603178
+        },
+        "mixed": {
+          "losses": 38,
+          "minimum": -0.004575968602235303
+        },
+        "persistent_down": {
+          "losses": 0,
+          "maximum": 0.0,
+          "minimum": 0.0,
+          "total": 0.0
+        },
+        "predicted": {
+          "losses": 0,
+          "maximum": 0.17871753490568754,
+          "minimum": 0.17745393415568167,
+          "total": 22.79925901947178
+        },
+        "swept": {
+          "losses": 0,
+          "maximum": 0.17882833802464598,
+          "minimum": 0.17768555433094899,
+          "total": 22.81566877497488
+        },
+        "up": {
+          "losses": 0,
+          "maximum": 1.0386569042783986e-07,
+          "minimum": 3.317294983640618e-08,
+          "total": 9.572059073589932e-06
+        }
+      },
+      "failures": [
+        "guarded heat",
+        "guarded pressure",
+        "face work",
+        "entropy mixed"
+      ],
+      "jump_difference": [
+        8.51619043370222e-05,
+        0.00023162017526731637
+      ],
+      "kinetic": [
+        0.023267706913626666,
+        0.02399901119261941
+      ],
+      "mismatch": {
+        "impulse": 7.684192160042251e-05,
+        "power_error": 8.710235809347391e-05,
+        "volume": 3.600693547860419e-05
+      },
+      "offset": {
+        "final": -0.02328395605034217,
+        "maximum": -0.01163549383890583,
+        "minimum": -0.02328395605034217
+      },
+      "outside": {
+        "evolved": -87.22414198245161,
+        "guarded": 0.0,
+        "limited": 0.0
+      },
+      "profiles": {
+        "evolved": {
+          "density": -79.19787746243986,
+          "heat": -37.74623295546631,
+          "pressure": -63.573392090445324,
+          "velocity": -85.62166134863752
+        },
+        "guarded": {
+          "density": 0.0,
+          "heat": 0.061543223461746344,
+          "pressure": 0.02129149357346094,
+          "velocity": 0.0
+        },
+        "limited": {
+          "density": 0.0,
+          "heat": -0.01869752449805695,
+          "pressure": -0.00873793973520387,
+          "velocity": 0.0
+        }
+      },
+      "quarters": [
+        {
+          "evolved": -84.83554882101966,
+          "guarded": -19.819731211790536,
+          "limited": 0.0
+        },
+        {
+          "evolved": -90.95487602457854,
+          "guarded": -39.852141727215084,
+          "limited": 0.0
+        },
+        {
+          "evolved": -88.92668732559012,
+          "guarded": -34.824688693988506,
+          "limited": -32.013128188301344
+        },
+        {
+          "evolved": -86.87805202998693,
+          "guarded": -0.7802495189131786,
+          "limited": -0.7802495189131786
+        }
+      ],
+      "residual": {
+        "boundary": 7.106945240642482e-17,
+        "closure": 6.765421556309548e-16,
+        "flux_residual": 1.7763568394002505e-15,
+        "measured": 1.387643255509885e-16,
+        "original": 0.0,
+        "pressure_error": 6.952446431063297e-17
+      },
+      "status": {
+        "bracket": 43,
+        "corrected": 84,
+        "outside": 1
+      },
+      "sweeps": {
+        "bracket": 44,
+        "corrected": 84,
+        "reversible": 1
+      },
+      "target": {
+        "evolved": -88.06285041433907,
+        "guarded": -58.719540854662434,
+        "limited": -15.40949946452006
+      },
+      "total": {
+        "evolved": -87.55689315858338,
+        "guarded": -23.296530162854477,
+        "limited": -6.1136014322424215
+      },
+      "transfer": {
+        "advected_energy": 0.02315080301465431,
+        "pressure_work": 0.005108110928355002,
+        "swept": 0.015441368621404114
+      },
+      "variance": {
+        "evolved": 0.9731904650998126,
+        "native": 0.15012757072157365
+      }
+    },
+    "collision-64-32-minus-1": {
+      "corrected": {
+        "guarded": {
+          "0": 83
+        },
+        "limited": {
+          "0": 27
+        }
+      },
+      "entropy": {
+        "average_down": {
+          "losses": 0,
+          "maximum": 1.9459018224483887e-06,
+          "minimum": 1.6327295833419344e-06,
+          "total": 0.0002301498917321158
+        },
+        "mixed": {
+          "losses": 39,
+          "minimum": -0.00468401306632571
+        },
+        "persistent_down": {
+          "losses": 0,
+          "maximum": 0.0,
+          "minimum": 0.0,
+          "total": 0.0
+        },
+        "predicted": {
+          "losses": 0,
+          "maximum": 0.17947178004029177,
+          "minimum": 0.17872704819271926,
+          "total": 22.92996677548447
+        },
+        "swept": {
+          "losses": 0,
+          "maximum": 0.17952713540288598,
+          "minimum": 0.17883277039755333,
+          "total": 22.93519244614925
+        },
+        "up": {
+          "losses": 0,
+          "maximum": 3.08696947874366e-07,
+          "minimum": 2.1152013916509436e-08,
+          "total": 1.7451082105824797e-05
+        }
+      },
+      "failures": [
+        "guarded heat",
+        "guarded pressure",
+        "face work",
+        "entropy mixed"
+      ],
+      "jump_difference": [
+        -4.1837699442881515e-05,
+        0.00010572220483406891
+      ],
+      "kinetic": [
+        0.020644460153306808,
+        0.023255302769669375
+      ],
+      "mismatch": {
+        "impulse": 7.886901205910552e-05,
+        "power_error": 8.36500011175346e-05,
+        "volume": 3.7123378118744665e-05
+      },
+      "offset": {
+        "final": -0.03175527833661462,
+        "maximum": -0.023363944414084514,
+        "minimum": -0.03175527833661462
+      },
+      "outside": {
+        "evolved": -82.78111065133635,
+        "guarded": 0.0,
+        "limited": 0.0
+      },
+      "profiles": {
+        "evolved": {
+          "density": -80.08221071633514,
+          "heat": -35.848288512692086,
+          "pressure": -62.07322696254971,
+          "velocity": -88.93925999031188
+        },
+        "guarded": {
+          "density": 0.0,
+          "heat": 0.07161828187673969,
+          "pressure": 0.024676024002578956,
+          "velocity": 0.0
+        },
+        "limited": {
+          "density": 0.0,
+          "heat": -0.01658809832596475,
+          "pressure": -0.007560991898025726,
+          "velocity": 0.0
+        }
+      },
+      "quarters": [
+        {
+          "evolved": -76.8166497503471,
+          "guarded": -25.92897635729384,
+          "limited": 0.0
+        },
+        {
+          "evolved": -92.26068102842355,
+          "guarded": -39.721992972956386,
+          "limited": 0.0
+        },
+        {
+          "evolved": -83.35161191480806,
+          "guarded": -30.65083751201322,
+          "limited": -26.855945487903742
+        },
+        {
+          "evolved": -86.86395111344848,
+          "guarded": 0.0,
+          "limited": 0.0
+        }
+      ],
+      "residual": {
+        "boundary": 9.219106597915805e-17,
+        "closure": 3.552713678800501e-15,
+        "flux_residual": 1.7763568394002505e-15,
+        "measured": 1.729573515657501e-16,
+        "original": 0.0,
+        "pressure_error": 7.041893110293351e-17
+      },
+      "status": {
+        "bracket": 42,
+        "corrected": 83,
+        "outside": 3
+      },
+      "sweeps": {
+        "bracket": 46,
+        "corrected": 83
+      },
+      "target": {
+        "evolved": -86.66887349059546,
+        "guarded": -60.877399930695574,
+        "limited": -14.273409960336325
+      },
+      "total": {
+        "evolved": -84.36281820126732,
+        "guarded": -24.76751979781211,
+        "limited": -5.807031249320294
+      },
+      "transfer": {
+        "advected_energy": 0.023253685961919946,
+        "pressure_work": 0.005123274941986125,
+        "swept": 0.015492635589276983
+      },
+      "variance": {
+        "evolved": 0.9816637421838623,
+        "native": 0.1479682321780886
+      }
+    },
+    "collision-64-32-plus-0": {
+      "corrected": {
+        "guarded": {
+          "0": 84
+        },
+        "limited": {
+          "0": 31
+        }
+      },
+      "entropy": {
+        "average_down": {
+          "losses": 0,
+          "maximum": 1.6311285337750131e-06,
+          "minimum": 3.7019663365907526e-07,
+          "total": 0.0001335622632195845
+        },
+        "mixed": {
+          "losses": 38,
+          "minimum": -0.004575968602234859
+        },
+        "persistent_down": {
+          "losses": 0,
+          "maximum": 0.0,
+          "minimum": 0.0,
+          "total": 0.0
+        },
+        "predicted": {
+          "losses": 0,
+          "maximum": 0.17871753490564593,
+          "minimum": 0.17745393415562075,
+          "total": 22.799259019465083
+        },
+        "swept": {
+          "losses": 0,
+          "maximum": 0.17882833802433457,
+          "minimum": 0.17768555433094435,
+          "total": 22.815668774969982
+        },
+        "up": {
+          "losses": 0,
+          "maximum": 1.0386569064988445e-07,
+          "minimum": 3.3172950280495377e-08,
+          "total": 9.572059071813575e-06
+        }
+      },
+      "failures": [
+        "guarded heat",
+        "guarded pressure",
+        "face work",
+        "entropy mixed"
+      ],
+      "jump_difference": [
+        8.516190436375082e-05,
+        0.00023162017532360468
+      ],
+      "kinetic": [
+        0.023267706913623707,
+        0.023999011192614505
+      ],
+      "mismatch": {
+        "impulse": 7.684192160041948e-05,
+        "power_error": 8.710235809344211e-05,
+        "volume": 3.60069354786198e-05
+      },
+      "offset": {
+        "final": -0.023283956050306642,
+        "maximum": -0.01163549383884277,
+        "minimum": -0.023283956050306642
+      },
+      "outside": {
+        "evolved": -87.22414198249992,
+        "guarded": 0.0,
+        "limited": 0.0
+      },
+      "profiles": {
+        "evolved": {
+          "density": -79.19787746232392,
+          "heat": -37.74623295548255,
+          "pressure": -63.57339209039916,
+          "velocity": -85.6216613486098
+        },
+        "guarded": {
+          "density": 0.0,
+          "heat": 0.06154322346187957,
+          "pressure": 0.021291493573483145,
+          "velocity": 0.0
+        },
+        "limited": {
+          "density": 0.0,
+          "heat": -0.018697524498068052,
+          "pressure": -0.008737939735214972,
+          "velocity": 0.0
+        }
+      },
+      "quarters": [
+        {
+          "evolved": -84.8355488210736,
+          "guarded": -19.819731211830238,
+          "limited": 0.0
+        },
+        {
+          "evolved": -90.95487602461272,
+          "guarded": -39.85214172715222,
+          "limited": 0.0
+        },
+        {
+          "evolved": -88.9266873254878,
+          "guarded": -34.82468869400292,
+          "limited": -32.01312818831503
+        },
+        {
+          "evolved": -86.87805203007451,
+          "guarded": -0.7802495189173086,
+          "limited": -0.7802495189173086
+        }
+      ],
+      "residual": {
+        "boundary": 8.440513912799652e-17,
+        "closure": 2.9698465908722937e-15,
+        "flux_residual": 1.3322676295501878e-15,
+        "measured": 2.4349825541308823e-16,
+        "original": 0.0,
+        "pressure_error": 1.1127980047848096e-16
+      },
+      "status": {
+        "bracket": 43,
+        "corrected": 84,
+        "outside": 1
+      },
+      "sweeps": {
+        "bracket": 44,
+        "corrected": 84,
+        "reversible": 1
+      },
+      "target": {
+        "evolved": -88.06285041433848,
+        "guarded": -58.719540854670996,
+        "limited": -15.409499464519227
+      },
+      "total": {
+        "evolved": -87.55689315861238,
+        "guarded": -23.296530162863927,
+        "limited": -6.1136014322436765
+      },
+      "transfer": {
+        "advected_energy": 0.023150803014652773,
+        "pressure_work": 0.005108110928354917,
+        "swept": 0.015441368621403734
+      },
+      "variance": {
+        "evolved": 0.9731904650996696,
+        "native": 0.15012757072153793
+      }
+    },
+    "collision-64-32-plus-1": {
+      "corrected": {
+        "guarded": {
+          "0": 83
+        },
+        "limited": {
+          "0": 27
+        }
+      },
+      "entropy": {
+        "average_down": {
+          "losses": 0,
+          "maximum": 1.9459018224483887e-06,
+          "minimum": 1.6327295833419344e-06,
+          "total": 0.00023014989173255989
+        },
+        "mixed": {
+          "losses": 39,
+          "minimum": -0.004684013066326598
+        },
+        "persistent_down": {
+          "losses": 0,
+          "maximum": 0.0,
+          "minimum": 0.0,
+          "total": 0.0
+        },
+        "predicted": {
+          "losses": 0,
+          "maximum": 0.1794717800402423,
+          "minimum": 0.17872704819267726,
+          "total": 22.92996677547892
+        },
+        "swept": {
+          "losses": 0,
+          "maximum": 0.17952713540281268,
+          "minimum": 0.17883277039724138,
+          "total": 22.93519244614382
+        },
+        "up": {
+          "losses": 0,
+          "maximum": 3.0869694809641056e-07,
+          "minimum": 2.1152014138554034e-08,
+          "total": 1.7451082104270485e-05
+        }
+      },
+      "failures": [
+        "guarded heat",
+        "guarded pressure",
+        "face work",
+        "entropy mixed"
+      ],
+      "jump_difference": [
+        -4.183769877982857e-05,
+        0.00010572220456411818
+      ],
+      "kinetic": [
+        0.02064446015330371,
+        0.023255302769666433
+      ],
+      "mismatch": {
+        "impulse": 7.886901205910336e-05,
+        "power_error": 8.365000111751827e-05,
+        "volume": 3.7123378118702165e-05
+      },
+      "offset": {
+        "final": -0.03175527833657732,
+        "maximum": -0.023363944414050763,
+        "minimum": -0.03175527833657732
+      },
+      "outside": {
+        "evolved": -82.78111065122769,
+        "guarded": 0.0,
+        "limited": 0.0
+      },
+      "profiles": {
+        "evolved": {
+          "density": -80.08221071634148,
+          "heat": -35.84828851276514,
+          "pressure": -62.073226962549825,
+          "velocity": -88.93925999030098
+        },
+        "guarded": {
+          "density": 0.0,
+          "heat": 0.07161828187671748,
+          "pressure": 0.024676024002623365,
+          "velocity": 0.0
+        },
+        "limited": {
+          "density": 0.0,
+          "heat": -0.016588098325931444,
+          "pressure": -0.0075609918979924196,
+          "velocity": 0.0
+        }
+      },
+      "quarters": [
+        {
+          "evolved": -76.81664975034195,
+          "guarded": -25.928976357300783,
+          "limited": 0.0
+        },
+        {
+          "evolved": -92.26068102851035,
+          "guarded": -39.7219929729522,
+          "limited": 0.0
+        },
+        {
+          "evolved": -83.35161191473752,
+          "guarded": -30.650837511966312,
+          "limited": -26.855945487857447
+        },
+        {
+          "evolved": -86.8639511130943,
+          "guarded": 0.0,
+          "limited": 0.0
+        }
+      ],
+      "residual": {
+        "boundary": 1.0182013652354494e-16,
+        "closure": 3.552713678800501e-15,
+        "flux_residual": 1.7763568394002505e-15,
+        "measured": 2.261035868082739e-16,
+        "original": 0.0,
+        "pressure_error": 1.2150518221773488e-16
+      },
+      "status": {
+        "bracket": 42,
+        "corrected": 83,
+        "outside": 3
+      },
+      "sweeps": {
+        "bracket": 46,
+        "corrected": 83
+      },
+      "target": {
+        "evolved": -86.66887349058707,
+        "guarded": -60.877399930688995,
+        "limited": -14.273409960312355
+      },
+      "total": {
+        "evolved": -84.36281820119834,
+        "guarded": -24.76751979779188,
+        "limited": -5.8070312493064264
+      },
+      "transfer": {
+        "advected_energy": 0.02325368596191902,
+        "pressure_work": 0.005123274941986101,
+        "swept": 0.015492635589277019
+      },
+      "variance": {
+        "evolved": 0.9816637421837546,
+        "native": 0.1479682321781011
+      }
+    }
+  },
+  "statistics": {
+    "corrected": {
+      "guarded": {
+        "-1": 6,
+        "0": 1478
+      },
+      "limited": {
+        "-1": 4,
+        "0": 540
+      }
+    },
+    "failures": {
+      "entropy mixed": 24,
+      "face work": 24,
+      "guarded heat": 24,
+      "guarded pressure": 24
+    },
+    "jump_difference": [
+      -0.00022594705053233244,
+      0.00041974013855033965
+    ],
+    "kinetic": [
+      0.005158535384925307,
+      0.02399901119261941
+    ],
+    "losses": {
+      "average_down": 0,
+      "mixed": 694,
+      "persistent_down": 0,
+      "predicted": 0,
+      "swept": 0,
+      "up": 0
+    },
+    "minimum": {
+      "average_down": 2.284042294247147e-07,
+      "mixed": -0.008972461175078328,
+      "persistent_down": 0.0,
+      "predicted": 0.17745393415562075,
+      "swept": 0.17768555433094435,
+      "up": 2.1152013916509436e-08
+    },
+    "mismatch": {
+      "impulse": [
+        1.9026026413317284e-05,
+        0.00015571565799354882
+      ],
+      "power_error": [
+        2.128454388042632e-05,
+        0.00017319264924569336
+      ],
+      "volume": [
+        9.029797752911064e-06,
+        7.313035046791014e-05
+      ]
+    },
+    "offset": [
+      -0.03175527833661462,
+      0.007378796656421827
+    ],
+    "outside": {
+      "evolved": [
+        -87.237005851169,
+        -49.97568367938412
+      ],
+      "guarded": [
+        -0.1393442650784671,
+        0.19922109112122666
+      ],
+      "limited": [
+        -2.220446049250313e-14,
+        0.19922109112122666
+      ]
+    },
+    "passed": 0,
+    "profiles": {
+      "evolved": {
+        "density": [
+          -80.08221071634148,
+          -67.09920819905358
+        ],
+        "heat": [
+          -37.74623295548255,
+          -21.350139969328552
+        ],
+        "pressure": [
+          -63.573392090445324,
+          -48.81261771256524
+        ],
+        "velocity": [
+          -88.95303572297163,
+          -79.91495443166198
+        ]
+      },
+      "guarded": {
+        "density": [
+          0.0,
+          0.0
+        ],
+        "heat": [
+          0.05372931640801326,
+          0.13346889772769543
+        ],
+        "pressure": [
+          0.018094591472772592,
+          0.04580597106522699
+        ],
+        "velocity": [
+          0.0,
+          0.0
+        ]
+      },
+      "limited": {
+        "density": [
+          0.0,
+          0.0
+        ],
+        "heat": [
+          -0.04354054170242483,
+          -0.014529910789140565
+        ],
+        "pressure": [
+          -0.020687794662233028,
+          -0.006214446093200099
+        ],
+        "velocity": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "quarters": [
+      {
+        "evolved": [
+          -84.83781623407911,
+          -60.7401219342856
+        ],
+        "guarded": [
+          -25.928976357300783,
+          -14.936614688239713
+        ],
+        "limited": [
+          0.0,
+          0.5114622579350803
+        ]
+      },
+      {
+        "evolved": [
+          -92.28067101752984,
+          -56.28936317284345
+        ],
+        "guarded": [
+          -39.852141727215084,
+          -24.70866365466591
+        ],
+        "limited": [
+          -1.7349492955979207,
+          0.0
+        ]
+      },
+      {
+        "evolved": [
+          -88.93764788505655,
+          -61.47926745360961
+        ],
+        "guarded": [
+          -34.85564951497001,
+          -24.257075608701616
+        ],
+        "limited": [
+          -32.2769473429564,
+          -23.23668461200533
+        ]
+      },
+      {
+        "evolved": [
+          -86.89085865370798,
+          -52.95467350527676
+        ],
+        "guarded": [
+          -1.5662478263493096,
+          0.0
+        ],
+        "limited": [
+          -1.5662478263493096,
+          0.0
+        ]
+      }
+    ],
+    "residual": {
+      "boundary": 1.0182013652354494e-16,
+      "closure": 8.881784197001252e-15,
+      "flux_residual": 2.220446049250313e-15,
+      "measured": 2.8988855586831175e-16,
+      "original": 5.551115123125783e-17,
+      "pressure_error": 1.5123773273225533e-16
+    },
+    "status": {
+      "bracket": 812,
+      "corrected": 1478,
+      "outside": 12,
+      "reversible": 2
+    },
+    "sweeps": {
+      "bracket": 828,
+      "corrected": 1484,
+      "reversible": 8
+    },
+    "target": {
+      "evolved": [
+        -90.37437263081446,
+        -86.66815093166984
+      ],
+      "guarded": [
+        -60.877399930695574,
+        -56.64168792797626
+      ],
+      "limited": [
+        -17.23496009741169,
+        -14.273409960312355
+      ]
+    },
+    "total": {
+      "evolved": [
+        -87.56501248323119,
+        -61.250242136904355
+      ],
+      "guarded": [
+        -24.76751979781211,
+        -16.53594789205224
+      ],
+      "limited": [
+        -6.375422622119209,
+        -4.345701400963343
+      ]
+    },
+    "transfer": {
+      "advected_energy": [
+        0.0057517954144086616,
+        0.023253685961919946
+      ],
+      "pressure_work": [
+        0.0012679010350264584,
+        0.005123274941986125
+      ],
+      "swept": [
+        0.003853730401623709,
+        0.015492635589277019
+      ]
+    },
+    "variance": {
+      "evolved": [
+        0.9731862040745372,
+        0.9839719904946064
+      ],
+      "native": [
+        0.14539677938531484,
+        0.15012757072157365
+      ]
+    }
+  }
+}

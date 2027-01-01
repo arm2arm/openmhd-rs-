@@ -1,0 +1,150 @@
+{
+  "cross_code": {
+    "end": [
+      {
+        "native": 104,
+        "reciprocal_majority": true,
+        "reference": 97,
+        "shared": 92
+      },
+      {
+        "native": 774,
+        "reciprocal_majority": true,
+        "reference": 749,
+        "shared": 688
+      }
+    ],
+    "start": [
+      {
+        "native": 23,
+        "reciprocal_majority": true,
+        "reference": 23,
+        "shared": 23
+      },
+      {
+        "native": 203,
+        "reciprocal_majority": true,
+        "reference": 180,
+        "shared": 175
+      }
+    ]
+  },
+  "cross_resolution": {
+    "native": {
+      "destinations": [
+        {
+          "contribution": 0.22115384615384615,
+          "final_count": 104,
+          "initial_count": 23,
+          "leader": 34269,
+          "retained": 23,
+          "retained_fraction": 1.0,
+          "second": 0,
+          "unique": true
+        },
+        {
+          "contribution": 0.26098191214470284,
+          "final_count": 774,
+          "initial_count": 203,
+          "leader": 274096,
+          "retained": 202,
+          "retained_fraction": 0.9950738916256158,
+          "second": 1,
+          "unique": true
+        }
+      ],
+      "end": {
+        "coarse_count": 104,
+        "coarse_id": 34269,
+        "deficit": 0.23677884615384615,
+        "fine_count": 774,
+        "fine_id": 274096,
+        "interloper_fraction": 0.17958656330749354,
+        "interlopers": 139,
+        "missing_children": 197,
+        "reciprocal_majority": true,
+        "shared_children": 635
+      },
+      "selected": {
+        "64": {
+          "nominal": true,
+          "strict": true
+        },
+        "100": {
+          "nominal": false,
+          "strict": false
+        }
+      },
+      "start": {
+        "coarse_count": 23,
+        "coarse_id": 34299,
+        "deficit": 0.19021739130434784,
+        "fine_count": 203,
+        "fine_id": 274392,
+        "interloper_fraction": 0.2660098522167488,
+        "interlopers": 54,
+        "missing_children": 35,
+        "reciprocal_majority": true,
+        "shared_children": 149
+      }
+    },
+    "ref": {
+      "destinations": [
+        {
+          "contribution": 0.23711340206185566,
+          "final_count": 97,
+          "initial_count": 23,
+          "leader": 34269,
+          "retained": 23,
+          "retained_fraction": 1.0,
+          "second": 0,
+          "unique": true
+        },
+        {
+          "contribution": 0.24032042723631508,
+          "final_count": 749,
+          "initial_count": 180,
+          "leader": 274096,
+          "retained": 180,
+          "retained_fraction": 1.0,
+          "second": 0,
+          "unique": true
+        }
+      ],
+      "end": {
+        "coarse_count": 97,
+        "coarse_id": 34269,
+        "deficit": 0.24355670103092783,
+        "fine_count": 749,
+        "fine_id": 274096,
+        "interloper_fraction": 0.2162883845126836,
+        "interlopers": 162,
+        "missing_children": 189,
+        "reciprocal_majority": true,
+        "shared_children": 587
+      },
+      "selected": {
+        "64": {
+          "nominal": true,
+          "strict": true
+        },
+        "100": {
+          "nominal": false,
+          "strict": false
+        }
+      },
+      "start": {
+        "coarse_count": 23,
+        "coarse_id": 34299,
+        "deficit": 0.21195652173913043,
+        "fine_count": 180,
+        "fine_id": 274392,
+        "interloper_fraction": 0.19444444444444445,
+        "interlopers": 35,
+        "missing_children": 39,
+        "reciprocal_majority": true,
+        "shared_children": 145
+      }
+    }
+  }
+}

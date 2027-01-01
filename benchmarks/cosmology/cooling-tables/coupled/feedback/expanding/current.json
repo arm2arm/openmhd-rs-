@@ -1,0 +1,129 @@
+{
+  "commands": [
+    {
+      "argv": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "name": "fmt",
+      "seconds": 2.919694742973661,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": 0,
+      "warnings": 0
+    },
+    {
+      "argv": [
+        "cargo",
+        "clippy",
+        "--locked",
+        "--offline",
+        "--workspace",
+        "--all-targets",
+        "--all-features"
+      ],
+      "name": "clippy",
+      "seconds": 41.936851649021264,
+      "sha256": "e59b3bb1148bb732d50963f6e590e9dbee52826c8371d82b8a5ebd42013e3e5e",
+      "status": 0,
+      "warnings": 0
+    },
+    {
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-p",
+        "galaxy-sim",
+        "--test",
+        "cosmic_stars",
+        "--test",
+        "cosmic_cooling",
+        "--test",
+        "cosmic_uv",
+        "--",
+        "--nocapture"
+      ],
+      "counts": {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 29
+      },
+      "name": "response",
+      "seconds": 57.27807669399772,
+      "sha256": "45dc468b75d5edb90e397c383e972644c1730045a43eadcf55b77fb5d09c067b",
+      "status": 0,
+      "warnings": 0
+    },
+    {
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-p",
+        "galaxy-sim",
+        "--example",
+        "cosmic-box"
+      ],
+      "counts": {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 1
+      },
+      "name": "galaxy",
+      "seconds": 0.9509974969842006,
+      "sha256": "267d262d9f5e914abdcf46d867db505499bf82f2656acba6299d018c6290f387",
+      "status": 0,
+      "warnings": 0
+    },
+    {
+      "argv": [
+        "cargo",
+        "build",
+        "--release",
+        "--locked",
+        "--offline",
+        "-p",
+        "galaxy-sim",
+        "--example",
+        "cosmic-box"
+      ],
+      "name": "solver",
+      "seconds": 73.94567896801163,
+      "sha256": "2af9f5d6cebda8731ce38afec067a028c332422694c1257d12c749a0cd27a537",
+      "status": 0,
+      "warnings": 0
+    }
+  ],
+  "cpu": 4,
+  "delta": "0657128021e0466d09e19def25dcc71c211aefad565f9d0af3c7f443fda91ff9",
+  "folder": "metals-e61eba9446",
+  "format_diff": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "image_digest": "sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+  "measurement": {
+    "cumulative_new_metals": 1.445348537916105e-08,
+    "passive_second_step_cooling": 22.768504023272783,
+    "second_step_cooling": 22.768507227619445
+  },
+  "memory": "16Gi",
+  "plan": "e61eba944672864fb875603b01d1281ab2dfc93b6ee5a0f31a09a2c8e98dec1e",
+  "report": "4b6f65d99d2cb5b8176990b138301b0be371b19f4c67b0a099dabb1cb52139ce",
+  "rust": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+  "solver": {
+    "gz": "769d070ce5d7d28dfa490c3a5e69274bcd1c4645b4533dfbc242a972d12f16e0",
+    "raw": "fdb1624eb0cbde3a15d8b78ba24cdc451d4004d24b0d4f75ccd14714cb25e1bc"
+  },
+  "source": "21efdd01d346c278a062a5e899eaa6b8a066ae31",
+  "spec": "44e88584378f07d9b8c3a06da37d3d197bc5bdf7b970e8a61f57ef7660d21211",
+  "workflow": {
+    "ended": "2027-01-01T09:41:30",
+    "name": "om26-uv-b01edc5da7-root",
+    "run_number": "1.2",
+    "started": "2027-01-01T09:37:50",
+    "status": "finished"
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "connected_pairs": {
+    "both": 4188343,
+    "native_only": 999372,
+    "reference_only": 776725,
+    "shared_over_union": 0.7022189845148916
+  },
+  "log_time_gap": 0.0015877611329604617,
+  "native": {
+    "a": 0.4,
+    "groups": 178820,
+    "index": 7,
+    "largest": [
+      921,
+      807,
+      774,
+      689,
+      642,
+      630,
+      609,
+      573,
+      568,
+      497
+    ],
+    "mapping": {
+      "count": 262144,
+      "sha256": "8bc037a962be43763ee7efc756ba6768e30dcf86a9923193e52b7693e4bb982a",
+      "stride": 1,
+      "values_sha256": "c48c2e29fed60d0ce5b6617c149e0f9562943f8e49b15f5525b1a7584dfa4bc5"
+    },
+    "particle_mass": 3.4374252770516995,
+    "phase_sha256": "6f57f17ef05390b115516182a5c04ee2641aef27601f25ef3ed329d2b64060c7",
+    "rows_moved": 262138,
+    "side": 64,
+    "singletons": 159100,
+    "uncompressed": "73da5260a31e11d0e7cc3043fed7486ed61f3162b877a435bafa0d80fbb373d5"
+  },
+  "phase": {
+    "canonical_km_s": {
+      "maximum": 771.8354625522634,
+      "rms": 62.848339072219694
+    },
+    "comoving_mpc_h": {
+      "maximum": 1.8371722721942962,
+      "rms": 0.11711544358935967
+    },
+    "shifted_mpc_h": {
+      "maximum": 34.235924184667425,
+      "rms": 1.8219441666523306
+    }
+  },
+  "reference": {
+    "a": 0.3993653994771566,
+    "groups": 180841,
+    "index": 7,
+    "largest": [
+      939,
+      788,
+      749,
+      649,
+      633,
+      625,
+      618,
+      582,
+      545,
+      484
+    ],
+    "mapping": {
+      "count": 262144,
+      "sha256": "ad0d609ddc0e4bed95951d01db5ca3846b5c8ad472a6f3b2c1bc83c70b5d8942",
+      "stride": 1,
+      "values_sha256": "347fca9494d8d8051274277f0ae90a633e52917f30ee868e11ad5c768f94329d"
+    },
+    "particle_mass": 3.4374252770516995,
+    "phase_sha256": "f15688611f9ec6cdd54be7a29f9eb4012c78b05d2dda52c8160f5bf7b39e0c9e",
+    "rows_moved": 262142,
+    "side": 64,
+    "singletons": 161163,
+    "uncompressed": "2a4e4974d458a08f3c51f1d7249dee64086b19f1417a42baf0d3486354e6df35"
+  },
+  "side": 64
+}

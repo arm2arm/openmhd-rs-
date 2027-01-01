@@ -1,0 +1,647 @@
+{
+  "audit": {
+    "balance": 7.549516567451064e-15,
+    "count": 129,
+    "digest": "a6dea556821c2ea4d620af04bdcd984ec59453904e5bda398dc95cec54c0b155",
+    "endpoint": 0.0,
+    "pairs": 128,
+    "repeat": 0.0,
+    "source": "om26-win-9a0443a2-collision-256-16.1"
+  },
+  "checks": {
+    "change": {
+      "closure": 5.195187899115723e-16,
+      "impulse": 1.8001176262346765e-05,
+      "velocity": 0.015721854718572015,
+      "velocity_term": 5.419561192096977e-07,
+      "work": 1.595819454719399e-05
+    },
+    "native": {
+      "minimum": {
+        "min_internal": 0.001376905286194956,
+        "min_pressure": 0.05759768896475054,
+        "min_ratio": 0.9999999999999998,
+        "min_width": 0.0016357293012354557
+      },
+      "peak": {
+        "delta": 4.71511718558304e-13,
+        "iterations": 10,
+        "reflection": 7.410960733977845e-12
+      },
+      "residual": {
+        "drift": 5.551115123125783e-17,
+        "edge": 5.827586677109586e-17,
+        "edge_work": 4.671906795813819e-17,
+        "energy": 2.220446049250313e-16,
+        "entropy": 3.4243847991596854e-17,
+        "entropy_loss": 2.2204460492503136e-16,
+        "force": 4.440892098500626e-16,
+        "heat_error": 6.776263578034403e-21,
+        "impulse": 5.827586677109586e-17,
+        "layer_momentum": 1.3552527156068805e-20,
+        "local_energy": 3.12124441283158e-16,
+        "momentum": 1.9954402171416807e-17,
+        "ratio_error": 3.64831086898777e-16,
+        "requested": 0.0,
+        "thermal": 2.220446049250313e-16,
+        "work": 4.340514459086255e-19
+      }
+    },
+    "status": {
+      "bracket": 2,
+      "coupled": 28,
+      "native": 98
+    },
+    "trial": {
+      "minimum": {
+        "min_internal": 0.001376905286194956,
+        "min_pressure": 0.05759768896475054,
+        "min_ratio": 0.9999999999999998,
+        "min_width": 0.0016357293012354557
+      },
+      "peak": {
+        "delta": 4.5091708145150733e-13,
+        "iterations": 10,
+        "reflection": 7.410960733977845e-12
+      },
+      "residual": {
+        "drift": 5.550752652581362e-17,
+        "edge": 2.2190907965347062e-16,
+        "edge_work": 1.696561008219823e-16,
+        "energy": 4.440892098500626e-16,
+        "entropy": 3.4243847991596854e-17,
+        "entropy_loss": 2.2204460492503136e-16,
+        "force": 4.440892098500626e-16,
+        "heat_error": 5.082197683525802e-21,
+        "impulse": 2.219102178539935e-16,
+        "layer_momentum": 1.3552527156068805e-20,
+        "local_energy": 3.12124441283158e-16,
+        "momentum": 1.9954402171416807e-17,
+        "ratio_error": 3.6477747070583255e-16,
+        "requested": 4.336808689942018e-19,
+        "thermal": 2.220446049250313e-16,
+        "work": 4.340514459086255e-19
+      }
+    },
+    "trial_status": {
+      "bracket": 2,
+      "coupled": 28,
+      "native": 98
+    }
+  },
+  "scores": {
+    "minus": [
+      {
+        "index": 32,
+        "predictor": {
+          "mixed_losses": 19,
+          "predicted": 0.15400100308613984,
+          "projection_work": 4.25097067465365e-05
+        },
+        "profile": {
+          "coupled": {
+            "density": 0.2703048653123541,
+            "heat": 0.18276362612729108,
+            "pressure": 0.4410248415801527,
+            "velocity": 0.1967042056664178
+          },
+          "native": {
+            "density": 0.27031660983340694,
+            "heat": 0.18282071755504192,
+            "pressure": 0.4411094669416768,
+            "velocity": 0.19615590401426744
+          }
+        },
+        "quarters": [
+          {
+            "corrected": {},
+            "crossing": {
+              "coupled": 0.0005024600218270247,
+              "native": 0.0005024600218270247
+            },
+            "outside": {
+              "coupled": 0.0009462368757946682,
+              "native": 0.0009462368757946682
+            },
+            "requested": {},
+            "status": {
+              "native": 16
+            },
+            "total": {
+              "coupled": 0.0014486968976216929,
+              "native": 0.0014486968976216929
+            }
+          },
+          {
+            "corrected": {},
+            "crossing": {
+              "coupled": 0.00040362486268023497,
+              "native": 0.00040362486268023497
+            },
+            "outside": {
+              "coupled": 0.0010732221102232372,
+              "native": 0.0010732221102232372
+            },
+            "requested": {},
+            "status": {
+              "native": 16
+            },
+            "total": {
+              "coupled": 0.0014768469729034722,
+              "native": 0.0014768469729034722
+            }
+          },
+          {
+            "corrected": {
+              "0": 14
+            },
+            "crossing": {
+              "coupled": 6.37577357767258e-05,
+              "native": 0.0002868804000330867
+            },
+            "outside": {
+              "coupled": 0.0006603868110902408,
+              "native": 0.000649698165688402
+            },
+            "requested": {
+              "0": 15
+            },
+            "status": {
+              "bracket": 1,
+              "coupled": 14,
+              "native": 1
+            },
+            "total": {
+              "coupled": 0.0007241445468669666,
+              "native": 0.0009365785657214887
+            }
+          },
+          {
+            "corrected": {},
+            "crossing": {
+              "coupled": 0.00030430614631214064,
+              "native": 0.00030430614631214064
+            },
+            "outside": {
+              "coupled": 0.000759188482546825,
+              "native": 0.000759188482546825
+            },
+            "requested": {},
+            "status": {
+              "native": 16
+            },
+            "total": {
+              "coupled": 0.0010634946288589657,
+              "native": 0.0010634946288589657
+            }
+          }
+        ],
+        "samples": 64,
+        "variance": {
+          "coupled": 0.023002224863692387,
+          "exact": 0.158203125,
+          "native": 0.023002224863692387
+        },
+        "work": {
+          "corrected": {
+            "0": 14
+          },
+          "crossing": {
+            "coupled": 0.0012741487665961261,
+            "native": 0.001497271430852487
+          },
+          "outside": {
+            "coupled": 0.0034390342796549716,
+            "native": 0.003428345634253132
+          },
+          "requested": {
+            "0": 15
+          },
+          "status": {
+            "bracket": 1,
+            "coupled": 14,
+            "native": 49
+          },
+          "total": {
+            "coupled": 0.004713183046251098,
+            "native": 0.004925617065105619
+          }
+        }
+      },
+      {
+        "index": 33,
+        "predictor": {
+          "mixed_losses": 19,
+          "predicted": 0.15566744380871703,
+          "projection_work": 4.232645837132195e-05
+        },
+        "profile": {
+          "coupled": {
+            "density": 0.2589650685615575,
+            "heat": 0.182611424275161,
+            "pressure": 0.4241037035941664,
+            "velocity": 0.20097424835971398
+          },
+          "native": {
+            "density": 0.25897390051257463,
+            "heat": 0.182665445843003,
+            "pressure": 0.4241801209271306,
+            "velocity": 0.20044990556957368
+          }
+        },
+        "quarters": [
+          {
+            "corrected": {},
+            "crossing": {
+              "coupled": 0.0005023000457886231,
+              "native": 0.0005023000457886231
+            },
+            "outside": {
+              "coupled": 0.0012237123698727662,
+              "native": 0.0012237123698727662
+            },
+            "requested": {},
+            "status": {
+              "native": 16
+            },
+            "total": {
+              "coupled": 0.0017260124156613893,
+              "native": 0.0017260124156613893
+            }
+          },
+          {
+            "corrected": {},
+            "crossing": {
+              "coupled": 0.0003994025241762125,
+              "native": 0.0003994025241762125
+            },
+            "outside": {
+              "coupled": 0.000777383678551112,
+              "native": 0.000777383678551112
+            },
+            "requested": {},
+            "status": {
+              "native": 16
+            },
+            "total": {
+              "coupled": 0.0011767862027273245,
+              "native": 0.0011767862027273245
+            }
+          },
+          {
+            "corrected": {
+              "0": 14
+            },
+            "crossing": {
+              "coupled": 5.714783025474344e-05,
+              "native": 0.0002800527687200284
+            },
+            "outside": {
+              "coupled": 0.0007027675817123493,
+              "native": 0.0006908688862163779
+            },
+            "requested": {
+              "0": 15
+            },
+            "status": {
+              "bracket": 1,
+              "coupled": 14,
+              "native": 1
+            },
+            "total": {
+              "coupled": 0.0007599154119670927,
+              "native": 0.0009709216549364063
+            }
+          },
+          {
+            "corrected": {},
+            "crossing": {
+              "coupled": 0.0003033914701736245,
+              "native": 0.0003033914701736245
+            },
+            "outside": {
+              "coupled": 0.00104129564196796,
+              "native": 0.00104129564196796
+            },
+            "requested": {},
+            "status": {
+              "native": 16
+            },
+            "total": {
+              "coupled": 0.0013446871121415844,
+              "native": 0.0013446871121415844
+            }
+          }
+        ],
+        "samples": 64,
+        "variance": {
+          "coupled": 0.02323872012943437,
+          "exact": 0.158203125,
+          "native": 0.02323872012943437
+        },
+        "work": {
+          "corrected": {
+            "0": 14
+          },
+          "crossing": {
+            "coupled": 0.0012622418703932036,
+            "native": 0.0014851468088584886
+          },
+          "outside": {
+            "coupled": 0.003745159272104187,
+            "native": 0.0037332605766082164
+          },
+          "requested": {
+            "0": 15
+          },
+          "status": {
+            "bracket": 1,
+            "coupled": 14,
+            "native": 49
+          },
+          "total": {
+            "coupled": 0.0050074011424973905,
+            "native": 0.005218407385466705
+          }
+        }
+      }
+    ],
+    "plus": [
+      {
+        "index": 32,
+        "predictor": {
+          "mixed_losses": 19,
+          "predicted": 0.1540010030860833,
+          "projection_work": 4.250970674674371e-05
+        },
+        "profile": {
+          "coupled": {
+            "density": 0.27030486531247744,
+            "heat": 0.1827636261272784,
+            "pressure": 0.4410248415818818,
+            "velocity": 0.19670420566723842
+          },
+          "native": {
+            "density": 0.27031660983353745,
+            "heat": 0.18282071755503257,
+            "pressure": 0.44110946694342057,
+            "velocity": 0.19615590401509714
+          }
+        },
+        "quarters": [
+          {
+            "corrected": {},
+            "crossing": {
+              "coupled": 0.000502460021827775,
+              "native": 0.000502460021827775
+            },
+            "outside": {
+              "coupled": 0.0009462368758072935,
+              "native": 0.0009462368758072935
+            },
+            "requested": {},
+            "status": {
+              "native": 16
+            },
+            "total": {
+              "coupled": 0.0014486968976350685,
+              "native": 0.0014486968976350685
+            }
+          },
+          {
+            "corrected": {},
+            "crossing": {
+              "coupled": 0.0004036248626807233,
+              "native": 0.0004036248626807233
+            },
+            "outside": {
+              "coupled": 0.0010732221102347536,
+              "native": 0.0010732221102347536
+            },
+            "requested": {},
+            "status": {
+              "native": 16
+            },
+            "total": {
+              "coupled": 0.0014768469729154769,
+              "native": 0.0014768469729154769
+            }
+          },
+          {
+            "corrected": {
+              "0": 14
+            },
+            "crossing": {
+              "coupled": 6.375773577684549e-05,
+              "native": 0.0002868804000326062
+            },
+            "outside": {
+              "coupled": 0.0006603868110988944,
+              "native": 0.0006496981656970544
+            },
+            "requested": {
+              "0": 15
+            },
+            "status": {
+              "bracket": 1,
+              "coupled": 14,
+              "native": 1
+            },
+            "total": {
+              "coupled": 0.0007241445468757399,
+              "native": 0.0009365785657296606
+            }
+          },
+          {
+            "corrected": {},
+            "crossing": {
+              "coupled": 0.00030430614631090985,
+              "native": 0.00030430614631090985
+            },
+            "outside": {
+              "coupled": 0.0007591884825545957,
+              "native": 0.0007591884825545957
+            },
+            "requested": {},
+            "status": {
+              "native": 16
+            },
+            "total": {
+              "coupled": 0.0010634946288655056,
+              "native": 0.0010634946288655056
+            }
+          }
+        ],
+        "samples": 64,
+        "variance": {
+          "coupled": 0.02300222486371456,
+          "exact": 0.158203125,
+          "native": 0.02300222486371456
+        },
+        "work": {
+          "corrected": {
+            "0": 14
+          },
+          "crossing": {
+            "coupled": 0.0012741487665962536,
+            "native": 0.0014972714308520143
+          },
+          "outside": {
+            "coupled": 0.0034390342796955372,
+            "native": 0.0034283456342936976
+          },
+          "requested": {
+            "0": 15
+          },
+          "status": {
+            "bracket": 1,
+            "coupled": 14,
+            "native": 49
+          },
+          "total": {
+            "coupled": 0.004713183046291791,
+            "native": 0.004925617065145712
+          }
+        }
+      },
+      {
+        "index": 33,
+        "predictor": {
+          "mixed_losses": 19,
+          "predicted": 0.15566744380859104,
+          "projection_work": 4.2326458371283456e-05
+        },
+        "profile": {
+          "coupled": {
+            "density": 0.2589650685616983,
+            "heat": 0.18261142427542223,
+            "pressure": 0.424103703595476,
+            "velocity": 0.2009742483605568
+          },
+          "native": {
+            "density": 0.2589739005127186,
+            "heat": 0.18266544584325828,
+            "pressure": 0.4241801209284147,
+            "velocity": 0.20044990557041897
+          }
+        },
+        "quarters": [
+          {
+            "corrected": {},
+            "crossing": {
+              "coupled": 0.0005023000457884713,
+              "native": 0.0005023000457884713
+            },
+            "outside": {
+              "coupled": 0.0012237123698989293,
+              "native": 0.0012237123698989293
+            },
+            "requested": {},
+            "status": {
+              "native": 16
+            },
+            "total": {
+              "coupled": 0.0017260124156874006,
+              "native": 0.0017260124156874006
+            }
+          },
+          {
+            "corrected": {},
+            "crossing": {
+              "coupled": 0.000399402524175333,
+              "native": 0.000399402524175333
+            },
+            "outside": {
+              "coupled": 0.0007773836785551118,
+              "native": 0.0007773836785551118
+            },
+            "requested": {},
+            "status": {
+              "native": 16
+            },
+            "total": {
+              "coupled": 0.0011767862027304448,
+              "native": 0.0011767862027304448
+            }
+          },
+          {
+            "corrected": {
+              "0": 14
+            },
+            "crossing": {
+              "coupled": 5.714783025504008e-05,
+              "native": 0.00028005276872030164
+            },
+            "outside": {
+              "coupled": 0.0007027675817237104,
+              "native": 0.0006908688862337863
+            },
+            "requested": {
+              "0": 15
+            },
+            "status": {
+              "bracket": 1,
+              "coupled": 14,
+              "native": 1
+            },
+            "total": {
+              "coupled": 0.0007599154119787505,
+              "native": 0.000970921654954088
+            }
+          },
+          {
+            "corrected": {},
+            "crossing": {
+              "coupled": 0.00030339147017444936,
+              "native": 0.00030339147017444936
+            },
+            "outside": {
+              "coupled": 0.001041295641982922,
+              "native": 0.001041295641982922
+            },
+            "requested": {},
+            "status": {
+              "native": 16
+            },
+            "total": {
+              "coupled": 0.0013446871121573713,
+              "native": 0.0013446871121573713
+            }
+          }
+        ],
+        "samples": 64,
+        "variance": {
+          "coupled": 0.02323872012945186,
+          "exact": 0.158203125,
+          "native": 0.02323872012945186
+        },
+        "work": {
+          "corrected": {
+            "0": 14
+          },
+          "crossing": {
+            "coupled": 0.0012622418703932938,
+            "native": 0.0014851468088585553
+          },
+          "outside": {
+            "coupled": 0.003745159272160673,
+            "native": 0.003733260576670749
+          },
+          "requested": {
+            "0": 15
+          },
+          "status": {
+            "bracket": 1,
+            "coupled": 14,
+            "native": 49
+          },
+          "total": {
+            "coupled": 0.005007401142553967,
+            "native": 0.005218407385529304
+          }
+        }
+      }
+    ]
+  },
+  "tag": "collision-256-16"
+}

@@ -22,8 +22,10 @@ impl Universe {
     /// identical arguments. The global report covers only the additional
     /// dark solver, including one starting mesh evaluation for bin choice.
     /// All clocks synchronize at return. With G3 the complete step is
-    /// transactional. In a source-free box, errors in the subsequent gas
-    /// flow or final solve require a restart, as in [Self::step].
+    /// transactional. A divided field requires the clock selected by
+    /// [Self::carry_divided_with_clock] and also rolls back the full step.
+    /// In other source-free boxes, errors in the subsequent gas flow or
+    /// final solve require a restart, as in [Self::step].
     pub fn step_dark_blocks(
         &mut self,
         end: f64,
@@ -63,7 +65,18 @@ impl Universe {
                 "invalid dark block interval, accuracy or depth",
             ));
         }
-        if self.sources.is_some() {
+        if self.field_ids.is_some() && self.sources.is_none() {
+            if end > 1. {
+                return Err(CosmicError::Setup("unsupported divided magnetic step"));
+            }
+            // A field trial can fail after the dark drift or a new ghost
+            // exchange. Commit both catalogues only at the common endpoint.
+            let mut trial = self.clone();
+            let (_, report) = trial.advance_blocks(end, eta, maximum_bin)?;
+            trial.gas.refresh();
+            *self = trial;
+            Ok(report)
+        } else if self.sources.is_some() {
             self.source_transaction(end, |trial, end| {
                 trial.advance_blocks(end, eta, maximum_bin)
             })

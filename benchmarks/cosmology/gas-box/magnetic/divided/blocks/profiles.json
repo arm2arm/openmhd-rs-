@@ -1,0 +1,1196 @@
+{
+  "binary": "ad6b4fa1acf66b565d452307d840af16ce33f0f19cc5a09b45a54abea34036bd",
+  "clocks": {
+    "coarse": [
+      {
+        "a": 0.01594064593791806,
+        "bins": [
+          4096
+        ],
+        "drifts": 1,
+        "kicks": [
+          0
+        ],
+        "step": 1
+      },
+      {
+        "a": 0.0162,
+        "bins": [
+          4096
+        ],
+        "drifts": 1,
+        "kicks": [
+          0
+        ],
+        "step": 2
+      }
+    ],
+    "from-2-to-3": [
+      {
+        "a": 0.01594064593791806,
+        "bins": [
+          0,
+          2048,
+          2048
+        ],
+        "drifts": 4,
+        "kicks": [
+          0,
+          929792,
+          4481024
+        ],
+        "step": 1
+      },
+      {
+        "a": 0.0162,
+        "bins": [
+          1024,
+          3072
+        ],
+        "drifts": 2,
+        "kicks": [
+          0,
+          2906112
+        ],
+        "step": 2
+      }
+    ],
+    "from-3-to-2": [
+      {
+        "a": 0.01594064593791806,
+        "bins": [
+          0,
+          2048,
+          2048
+        ],
+        "drifts": 4,
+        "kicks": [
+          0,
+          929792,
+          4481024
+        ],
+        "step": 1
+      },
+      {
+        "a": 0.0162,
+        "bins": [
+          1024,
+          3072
+        ],
+        "drifts": 2,
+        "kicks": [
+          0,
+          2906112
+        ],
+        "step": 2
+      }
+    ],
+    "seed-1": [
+      {
+        "a": 0.01594064593791806,
+        "bins": [
+          0,
+          2048,
+          2048
+        ],
+        "drifts": 4,
+        "kicks": [
+          0,
+          929792,
+          4481024
+        ],
+        "step": 1
+      },
+      {
+        "a": 0.0162,
+        "bins": [
+          1024,
+          3072
+        ],
+        "drifts": 2,
+        "kicks": [
+          0,
+          2906112
+        ],
+        "step": 2
+      }
+    ],
+    "seed-2": [
+      {
+        "a": 0.01594064593791806,
+        "bins": [
+          0,
+          2048,
+          2048
+        ],
+        "drifts": 4,
+        "kicks": [
+          0,
+          929792,
+          4481024
+        ],
+        "step": 1
+      },
+      {
+        "a": 0.0162,
+        "bins": [
+          1024,
+          3072
+        ],
+        "drifts": 2,
+        "kicks": [
+          0,
+          2906112
+        ],
+        "step": 2
+      }
+    ],
+    "seed-3": [
+      {
+        "a": 0.01594064593791806,
+        "bins": [
+          0,
+          2048,
+          2048
+        ],
+        "drifts": 4,
+        "kicks": [
+          0,
+          929792,
+          4481024
+        ],
+        "step": 1
+      },
+      {
+        "a": 0.0162,
+        "bins": [
+          1024,
+          3072
+        ],
+        "drifts": 2,
+        "kicks": [
+          0,
+          2906112
+        ],
+        "step": 2
+      }
+    ],
+    "seed-reference": [
+      {
+        "a": 0.01594064593791806,
+        "bins": [
+          0,
+          2048,
+          2048
+        ],
+        "drifts": 4,
+        "kicks": [
+          0,
+          929792,
+          4481024
+        ],
+        "step": 1
+      },
+      {
+        "a": 0.0162,
+        "bins": [
+          1024,
+          3072
+        ],
+        "drifts": 2,
+        "kicks": [
+          0,
+          2906112
+        ],
+        "step": 2
+      }
+    ],
+    "shared": [],
+    "zero-1": [
+      {
+        "a": 0.01594064593791806,
+        "bins": [
+          0,
+          2048,
+          2048
+        ],
+        "drifts": 4,
+        "kicks": [
+          0,
+          929792,
+          4481024
+        ],
+        "step": 1
+      },
+      {
+        "a": 0.0162,
+        "bins": [
+          1024,
+          3072
+        ],
+        "drifts": 2,
+        "kicks": [
+          0,
+          2906112
+        ],
+        "step": 2
+      }
+    ],
+    "zero-2": [
+      {
+        "a": 0.01594064593791806,
+        "bins": [
+          0,
+          2048,
+          2048
+        ],
+        "drifts": 4,
+        "kicks": [
+          0,
+          929792,
+          4481024
+        ],
+        "step": 1
+      },
+      {
+        "a": 0.0162,
+        "bins": [
+          1024,
+          3072
+        ],
+        "drifts": 2,
+        "kicks": [
+          0,
+          2906112
+        ],
+        "step": 2
+      }
+    ],
+    "zero-3": [
+      {
+        "a": 0.01594064593791806,
+        "bins": [
+          0,
+          2048,
+          2048
+        ],
+        "drifts": 4,
+        "kicks": [
+          0,
+          929792,
+          4481024
+        ],
+        "step": 1
+      },
+      {
+        "a": 0.0162,
+        "bins": [
+          1024,
+          3072
+        ],
+        "drifts": 2,
+        "kicks": [
+          0,
+          2906112
+        ],
+        "step": 2
+      }
+    ],
+    "zero-reference": [
+      {
+        "a": 0.01594064593791806,
+        "bins": [
+          0,
+          2048,
+          2048
+        ],
+        "drifts": 4,
+        "kicks": [
+          0,
+          929792,
+          4481024
+        ],
+        "step": 1
+      },
+      {
+        "a": 0.0162,
+        "bins": [
+          1024,
+          3072
+        ],
+        "drifts": 2,
+        "kicks": [
+          0,
+          2906112
+        ],
+        "step": 2
+      }
+    ]
+  },
+  "comparison": "bdd822afb4bf99d2b9036ecbdce1ab7b56b7265c11e150e2ba41c6aba4bb75f7",
+  "profiles": [
+    {
+      "calls": 657,
+      "case": "coarse",
+      "communication_ns": 84154807,
+      "elapsed_ns": 540639896,
+      "leg": 1,
+      "owned": 1024,
+      "peak_bytes": 106369024,
+      "peak_field_rows": 1584,
+      "peak_ring_rows": 2224,
+      "rank": 0,
+      "ranks": 3,
+      "received_words": 1145792,
+      "reduced_words": 75735,
+      "sent_words": 1296048,
+      "steps": 2
+    },
+    {
+      "calls": 657,
+      "case": "coarse",
+      "communication_ns": 88894166,
+      "elapsed_ns": 540622845,
+      "leg": 1,
+      "owned": 1024,
+      "peak_bytes": 103059456,
+      "peak_field_rows": 1600,
+      "peak_ring_rows": 2288,
+      "rank": 1,
+      "ranks": 3,
+      "received_words": 1316112,
+      "reduced_words": 75735,
+      "sent_words": 1271790,
+      "steps": 2
+    },
+    {
+      "calls": 657,
+      "case": "coarse",
+      "communication_ns": 10942844,
+      "elapsed_ns": 540643645,
+      "leg": 1,
+      "owned": 2048,
+      "peak_bytes": 107397120,
+      "peak_field_rows": 2560,
+      "peak_ring_rows": 3072,
+      "rank": 2,
+      "ranks": 3,
+      "received_words": 1295217,
+      "reduced_words": 75735,
+      "sent_words": 1189283,
+      "steps": 2
+    },
+    {
+      "calls": 376,
+      "case": "from-2-to-3",
+      "communication_ns": 2952772,
+      "elapsed_ns": 490412455,
+      "leg": 1,
+      "owned": 2048,
+      "peak_bytes": 151973888,
+      "peak_field_rows": 2560,
+      "peak_ring_rows": 3072,
+      "rank": 0,
+      "ranks": 2,
+      "received_words": 484642,
+      "reduced_words": 74102,
+      "sent_words": 600414,
+      "steps": 1
+    },
+    {
+      "calls": 376,
+      "case": "from-2-to-3",
+      "communication_ns": 7282945,
+      "elapsed_ns": 490408625,
+      "leg": 1,
+      "owned": 2048,
+      "peak_bytes": 149815296,
+      "peak_field_rows": 2560,
+      "peak_ring_rows": 3072,
+      "rank": 1,
+      "ranks": 2,
+      "received_words": 600414,
+      "reduced_words": 74102,
+      "sent_words": 484642,
+      "steps": 1
+    },
+    {
+      "calls": 379,
+      "case": "from-2-to-3",
+      "communication_ns": 50126002,
+      "elapsed_ns": 387008102,
+      "leg": 2,
+      "owned": 1024,
+      "peak_bytes": 31428608,
+      "peak_field_rows": 1568,
+      "peak_ring_rows": 2208,
+      "rank": 0,
+      "ranks": 3,
+      "received_words": 666630,
+      "reduced_words": 55658,
+      "sent_words": 746678,
+      "steps": 1
+    },
+    {
+      "calls": 379,
+      "case": "from-2-to-3",
+      "communication_ns": 45013201,
+      "elapsed_ns": 386990922,
+      "leg": 2,
+      "owned": 1024,
+      "peak_bytes": 31838208,
+      "peak_field_rows": 1568,
+      "peak_ring_rows": 2208,
+      "rank": 1,
+      "ranks": 3,
+      "received_words": 757653,
+      "reduced_words": 55658,
+      "sent_words": 734977,
+      "steps": 1
+    },
+    {
+      "calls": 379,
+      "case": "from-2-to-3",
+      "communication_ns": 7168617,
+      "elapsed_ns": 387017272,
+      "leg": 2,
+      "owned": 2048,
+      "peak_bytes": 36601856,
+      "peak_field_rows": 2560,
+      "peak_ring_rows": 3072,
+      "rank": 2,
+      "ranks": 3,
+      "received_words": 734693,
+      "reduced_words": 55658,
+      "sent_words": 677321,
+      "steps": 1
+    },
+    {
+      "calls": 382,
+      "case": "from-3-to-2",
+      "communication_ns": 46199468,
+      "elapsed_ns": 362757246,
+      "leg": 1,
+      "owned": 1024,
+      "peak_bytes": 107073536,
+      "peak_field_rows": 1584,
+      "peak_ring_rows": 2224,
+      "rank": 0,
+      "ranks": 3,
+      "received_words": 545887,
+      "reduced_words": 74103,
+      "sent_words": 619123,
+      "steps": 1
+    },
+    {
+      "calls": 382,
+      "case": "from-3-to-2",
+      "communication_ns": 42369748,
+      "elapsed_ns": 362757276,
+      "leg": 1,
+      "owned": 1024,
+      "peak_bytes": 102379520,
+      "peak_field_rows": 1600,
+      "peak_ring_rows": 2288,
+      "rank": 1,
+      "ranks": 3,
+      "received_words": 621895,
+      "reduced_words": 74103,
+      "sent_words": 607019,
+      "steps": 1
+    },
+    {
+      "calls": 382,
+      "case": "from-3-to-2",
+      "communication_ns": 4232356,
+      "elapsed_ns": 362767236,
+      "leg": 1,
+      "owned": 2048,
+      "peak_bytes": 105558016,
+      "peak_field_rows": 2560,
+      "peak_ring_rows": 3072,
+      "rank": 2,
+      "ranks": 3,
+      "received_words": 630335,
+      "reduced_words": 74103,
+      "sent_words": 571975,
+      "steps": 1
+    },
+    {
+      "calls": 371,
+      "case": "from-3-to-2",
+      "communication_ns": 8557639,
+      "elapsed_ns": 523635716,
+      "leg": 2,
+      "owned": 2048,
+      "peak_bytes": 37830656,
+      "peak_field_rows": 2560,
+      "peak_ring_rows": 3072,
+      "rank": 0,
+      "ranks": 2,
+      "received_words": 637010,
+      "reduced_words": 55655,
+      "sent_words": 745418,
+      "steps": 1
+    },
+    {
+      "calls": 371,
+      "case": "from-3-to-2",
+      "communication_ns": 3741913,
+      "elapsed_ns": 523624746,
+      "leg": 2,
+      "owned": 2048,
+      "peak_bytes": 38539264,
+      "peak_field_rows": 2560,
+      "peak_ring_rows": 3072,
+      "rank": 1,
+      "ranks": 2,
+      "received_words": 745418,
+      "reduced_words": 55655,
+      "sent_words": 637010,
+      "steps": 1
+    },
+    {
+      "calls": 681,
+      "case": "seed-1",
+      "communication_ns": 654302,
+      "elapsed_ns": 1838171557,
+      "leg": 1,
+      "owned": 4096,
+      "peak_bytes": 152059904,
+      "peak_field_rows": 4096,
+      "peak_ring_rows": 4096,
+      "rank": 0,
+      "ranks": 1,
+      "received_words": 0,
+      "reduced_words": 111001,
+      "sent_words": 0,
+      "steps": 2
+    },
+    {
+      "calls": 747,
+      "case": "seed-2",
+      "communication_ns": 9699477,
+      "elapsed_ns": 1018865409,
+      "leg": 1,
+      "owned": 2048,
+      "peak_bytes": 150020096,
+      "peak_field_rows": 2560,
+      "peak_ring_rows": 3072,
+      "rank": 0,
+      "ranks": 2,
+      "received_words": 1121652,
+      "reduced_words": 129757,
+      "sent_words": 1345832,
+      "steps": 2
+    },
+    {
+      "calls": 747,
+      "case": "seed-2",
+      "communication_ns": 15082758,
+      "elapsed_ns": 1018853399,
+      "leg": 1,
+      "owned": 2048,
+      "peak_bytes": 150409216,
+      "peak_field_rows": 2560,
+      "peak_ring_rows": 3072,
+      "rank": 1,
+      "ranks": 2,
+      "received_words": 1345832,
+      "reduced_words": 129757,
+      "sent_words": 1121652,
+      "steps": 2
+    },
+    {
+      "calls": 761,
+      "case": "seed-3",
+      "communication_ns": 90884776,
+      "elapsed_ns": 743578579,
+      "leg": 1,
+      "owned": 1024,
+      "peak_bytes": 106614784,
+      "peak_field_rows": 1584,
+      "peak_ring_rows": 2224,
+      "rank": 0,
+      "ranks": 3,
+      "received_words": 1215749,
+      "reduced_words": 129761,
+      "sent_words": 1365801,
+      "steps": 2
+    },
+    {
+      "calls": 761,
+      "case": "seed-3",
+      "communication_ns": 96340703,
+      "elapsed_ns": 743566559,
+      "leg": 1,
+      "owned": 1024,
+      "peak_bytes": 104140800,
+      "peak_field_rows": 1600,
+      "peak_ring_rows": 2288,
+      "rank": 1,
+      "ranks": 3,
+      "received_words": 1386012,
+      "reduced_words": 129761,
+      "sent_words": 1341996,
+      "steps": 2
+    },
+    {
+      "calls": 761,
+      "case": "seed-3",
+      "communication_ns": 7497484,
+      "elapsed_ns": 743596039,
+      "leg": 1,
+      "owned": 2048,
+      "peak_bytes": 105603072,
+      "peak_field_rows": 2560,
+      "peak_ring_rows": 3072,
+      "rank": 2,
+      "ranks": 3,
+      "received_words": 1365028,
+      "reduced_words": 129761,
+      "sent_words": 1258992,
+      "steps": 2
+    },
+    {
+      "calls": 415,
+      "case": "shared",
+      "communication_ns": 85257839,
+      "elapsed_ns": 437786894,
+      "leg": 1,
+      "owned": 1024,
+      "peak_bytes": 107806720,
+      "peak_field_rows": 1584,
+      "peak_ring_rows": 2224,
+      "rank": 0,
+      "ranks": 3,
+      "received_words": 899244,
+      "reduced_words": 19257,
+      "sent_words": 1050345,
+      "steps": 2
+    },
+    {
+      "calls": 415,
+      "case": "shared",
+      "communication_ns": 84003364,
+      "elapsed_ns": 437804456,
+      "leg": 1,
+      "owned": 1024,
+      "peak_bytes": 104321024,
+      "peak_field_rows": 1600,
+      "peak_ring_rows": 2288,
+      "rank": 1,
+      "ranks": 3,
+      "received_words": 1045598,
+      "reduced_words": 19257,
+      "sent_words": 1002508,
+      "steps": 2
+    },
+    {
+      "calls": 415,
+      "case": "shared",
+      "communication_ns": 4179942,
+      "elapsed_ns": 437817936,
+      "leg": 1,
+      "owned": 2048,
+      "peak_bytes": 107692032,
+      "peak_field_rows": 2560,
+      "peak_ring_rows": 3072,
+      "rank": 2,
+      "ranks": 3,
+      "received_words": 1057199,
+      "reduced_words": 19257,
+      "sent_words": 949188,
+      "steps": 2
+    },
+    {
+      "calls": 681,
+      "case": "zero-1",
+      "communication_ns": 438082,
+      "elapsed_ns": 1660256343,
+      "leg": 1,
+      "owned": 4096,
+      "peak_bytes": 150130688,
+      "peak_field_rows": 4096,
+      "peak_ring_rows": 4096,
+      "rank": 0,
+      "ranks": 1,
+      "received_words": 0,
+      "reduced_words": 111001,
+      "sent_words": 0,
+      "steps": 2
+    },
+    {
+      "calls": 747,
+      "case": "zero-2",
+      "communication_ns": 7244647,
+      "elapsed_ns": 928776852,
+      "leg": 1,
+      "owned": 2048,
+      "peak_bytes": 149962752,
+      "peak_field_rows": 2560,
+      "peak_ring_rows": 3072,
+      "rank": 0,
+      "ranks": 2,
+      "received_words": 1121460,
+      "reduced_words": 129757,
+      "sent_words": 1345728,
+      "steps": 2
+    },
+    {
+      "calls": 747,
+      "case": "zero-2",
+      "communication_ns": 9532221,
+      "elapsed_ns": 928768622,
+      "leg": 1,
+      "owned": 2048,
+      "peak_bytes": 149356544,
+      "peak_field_rows": 2560,
+      "peak_ring_rows": 3072,
+      "rank": 1,
+      "ranks": 2,
+      "received_words": 1345728,
+      "reduced_words": 129757,
+      "sent_words": 1121460,
+      "steps": 2
+    },
+    {
+      "calls": 761,
+      "case": "zero-3",
+      "communication_ns": 44736323,
+      "elapsed_ns": 652447003,
+      "leg": 1,
+      "owned": 1024,
+      "peak_bytes": 104599552,
+      "peak_field_rows": 1584,
+      "peak_ring_rows": 2224,
+      "rank": 0,
+      "ranks": 3,
+      "received_words": 1215621,
+      "reduced_words": 129761,
+      "sent_words": 1366138,
+      "steps": 2
+    },
+    {
+      "calls": 761,
+      "case": "zero-3",
+      "communication_ns": 47966916,
+      "elapsed_ns": 652431933,
+      "leg": 1,
+      "owned": 1024,
+      "peak_bytes": 106840064,
+      "peak_field_rows": 1600,
+      "peak_ring_rows": 2288,
+      "rank": 1,
+      "ranks": 3,
+      "received_words": 1384722,
+      "reduced_words": 129761,
+      "sent_words": 1340343,
+      "steps": 2
+    },
+    {
+      "calls": 761,
+      "case": "zero-3",
+      "communication_ns": 8755497,
+      "elapsed_ns": 652472423,
+      "leg": 1,
+      "owned": 2048,
+      "peak_bytes": 105627648,
+      "peak_field_rows": 2560,
+      "peak_ring_rows": 3072,
+      "rank": 2,
+      "ranks": 3,
+      "received_words": 1364924,
+      "reduced_words": 129761,
+      "sent_words": 1258786,
+      "steps": 2
+    }
+  ],
+  "source": "68a316cbf68b613ecceb0d7d261c3d0300686476",
+  "summaries": {
+    "coarse": {
+      "final": [
+        0.0162,
+        2.0,
+        0.0,
+        36.191408893,
+        -3.1513433259,
+        8060.4461573,
+        -9463173849.8,
+        -2316.7049855,
+        167178.7523098,
+        2.909e-16,
+        40.815,
+        40.815,
+        4.99999994e-29,
+        9.99999994e-15,
+        1.00000041e-14,
+        1.00002831e-14,
+        4.44819827e-08,
+        4.44880873e-08,
+        5.58752245e-08,
+        1.19050402e-06,
+        4.22555437e-08,
+        -3.59679589e-08,
+        3.59679723e-08,
+        0.0,
+        0.0
+      ],
+      "heat": 1.1905040235282347e-06,
+      "min_thermal": 0.008035272541882493,
+      "seed": 1e-14
+    },
+    "from-2-to-3": {
+      "final": [
+        0.0162,
+        2.0,
+        0.0,
+        36.191408893,
+        -3.1513433275,
+        8060.4450174,
+        -9463173847.5,
+        -2316.668154,
+        167178.7523098,
+        2.806e-16,
+        40.815,
+        40.815,
+        4.99999994e-29,
+        9.99999994e-15,
+        1.00000041e-14,
+        1.00002831e-14,
+        4.4481983e-08,
+        4.44880876e-08,
+        5.58752245e-08,
+        1.19050402e-06,
+        4.22555437e-08,
+        -3.59679598e-08,
+        3.59679732e-08,
+        0.0,
+        0.0
+      ],
+      "heat": 1.190504023528229e-06,
+      "min_thermal": 0.00803527254189168,
+      "seed": 1e-14
+    },
+    "from-3-to-2": {
+      "final": [
+        0.0162,
+        2.0,
+        0.0,
+        36.191408893,
+        -3.1513433275,
+        8060.4450174,
+        -9463173847.5,
+        -2316.668154,
+        167178.7523098,
+        2.806e-16,
+        40.815,
+        40.815,
+        4.99999994e-29,
+        9.99999994e-15,
+        1.00000041e-14,
+        1.00002831e-14,
+        4.4481983e-08,
+        4.44880876e-08,
+        5.58752245e-08,
+        1.19050402e-06,
+        4.22555437e-08,
+        -3.59679598e-08,
+        3.59679732e-08,
+        0.0,
+        0.0
+      ],
+      "heat": 1.190504023528229e-06,
+      "min_thermal": 0.00803527254189168,
+      "seed": 1e-14
+    },
+    "seed-1": {
+      "final": [
+        0.0162,
+        2.0,
+        0.0,
+        36.191408893,
+        -3.1513433275,
+        8060.4450174,
+        -9463173847.5,
+        -2316.668154,
+        167178.7523098,
+        2.806e-16,
+        40.815,
+        40.815,
+        4.99999994e-29,
+        9.99999994e-15,
+        1.00000041e-14,
+        1.00002831e-14,
+        4.4481983e-08,
+        4.44880876e-08,
+        5.58752245e-08,
+        1.19050402e-06,
+        4.22555437e-08,
+        -3.59679598e-08,
+        3.59679732e-08,
+        0.0,
+        0.0
+      ],
+      "heat": 1.190504023528229e-06,
+      "min_thermal": 0.00803527254189168,
+      "seed": 1e-14
+    },
+    "seed-2": {
+      "final": [
+        0.0162,
+        2.0,
+        0.0,
+        36.191408893,
+        -3.1513433275,
+        8060.4450174,
+        -9463173847.5,
+        -2316.668154,
+        167178.7523098,
+        2.806e-16,
+        40.815,
+        40.815,
+        4.99999994e-29,
+        9.99999994e-15,
+        1.00000041e-14,
+        1.00002831e-14,
+        4.4481983e-08,
+        4.44880876e-08,
+        5.58752245e-08,
+        1.19050402e-06,
+        4.22555437e-08,
+        -3.59679598e-08,
+        3.59679732e-08,
+        0.0,
+        0.0
+      ],
+      "heat": 1.190504023528229e-06,
+      "min_thermal": 0.00803527254189168,
+      "seed": 1e-14
+    },
+    "seed-3": {
+      "final": [
+        0.0162,
+        2.0,
+        0.0,
+        36.191408893,
+        -3.1513433275,
+        8060.4450174,
+        -9463173847.5,
+        -2316.668154,
+        167178.7523098,
+        2.806e-16,
+        40.815,
+        40.815,
+        4.99999994e-29,
+        9.99999994e-15,
+        1.00000041e-14,
+        1.00002831e-14,
+        4.4481983e-08,
+        4.44880876e-08,
+        5.58752245e-08,
+        1.19050402e-06,
+        4.22555437e-08,
+        -3.59679598e-08,
+        3.59679732e-08,
+        0.0,
+        0.0
+      ],
+      "heat": 1.190504023528229e-06,
+      "min_thermal": 0.00803527254189168,
+      "seed": 1e-14
+    },
+    "seed-reference": {
+      "final": [
+        0.0162,
+        2.0,
+        0.0,
+        36.191408893,
+        -3.1513433275,
+        8060.4450174,
+        -9463173847.5,
+        -2316.668154,
+        167178.7523098,
+        2.806e-16,
+        40.815,
+        40.815,
+        4.99999994e-29,
+        9.99999994e-15,
+        1.00000041e-14,
+        1.00002831e-14,
+        4.4481983e-08,
+        4.44880876e-08,
+        5.58752245e-08,
+        1.19050402e-06,
+        4.22555437e-08,
+        -3.59679598e-08,
+        3.59679732e-08,
+        0.0,
+        0.0
+      ],
+      "heat": 1.190504023528229e-06,
+      "min_thermal": 0.00803527254189168,
+      "seed": 1e-14
+    },
+    "shared": {
+      "final": [
+        0.0162,
+        2.0,
+        0.0,
+        36.191408893,
+        -3.1513433259,
+        8060.4461573,
+        -9463173849.8,
+        -2316.7049855,
+        167178.7523098,
+        2.909e-16,
+        40.815,
+        40.815,
+        4.99999994e-29,
+        9.99999994e-15,
+        1.00000041e-14,
+        1.00002831e-14,
+        4.44819827e-08,
+        4.44880873e-08,
+        5.58752245e-08,
+        1.19050402e-06,
+        4.22555437e-08,
+        -3.59679589e-08,
+        3.59679723e-08,
+        0.0,
+        0.0
+      ],
+      "heat": 1.1905040235282347e-06,
+      "min_thermal": 0.008035272541882493,
+      "seed": 1e-14
+    },
+    "zero-1": {
+      "final": [
+        0.0162,
+        2.0,
+        0.0,
+        36.191408857,
+        -3.1513433272,
+        8060.4450174,
+        -9463173847.5,
+        -2316.6681541,
+        167178.7523098,
+        1.941e-16,
+        40.815,
+        40.815,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "heat": 0.0,
+      "min_thermal": 0.008035272529284543,
+      "seed": 0.0
+    },
+    "zero-2": {
+      "final": [
+        0.0162,
+        2.0,
+        0.0,
+        36.191408857,
+        -3.1513433272,
+        8060.4450174,
+        -9463173847.5,
+        -2316.6681541,
+        167178.7523098,
+        1.941e-16,
+        40.815,
+        40.815,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "heat": 0.0,
+      "min_thermal": 0.008035272529284543,
+      "seed": 0.0
+    },
+    "zero-3": {
+      "final": [
+        0.0162,
+        2.0,
+        0.0,
+        36.191408857,
+        -3.1513433272,
+        8060.4450174,
+        -9463173847.5,
+        -2316.6681541,
+        167178.7523098,
+        1.941e-16,
+        40.815,
+        40.815,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "heat": 0.0,
+      "min_thermal": 0.008035272529284543,
+      "seed": 0.0
+    },
+    "zero-reference": {
+      "final": [
+        0.0162,
+        2.0,
+        0.0,
+        36.191408857,
+        -3.1513433272,
+        8060.4450174,
+        -9463173847.5,
+        -2316.6681541,
+        167178.7523098,
+        1.941e-16,
+        40.815,
+        40.815,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "heat": 0.0,
+      "min_thermal": 0.008035272529284543,
+      "seed": 0.0
+    }
+  }
+}

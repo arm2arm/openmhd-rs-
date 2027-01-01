@@ -1,0 +1,38 @@
+{
+  "args": [
+    "timeout",
+    "900",
+    "python3",
+    "-B",
+    "opening.py",
+    "reference",
+    "64",
+    "1"
+  ],
+  "command_sha256": "2a10514b76383fb02f4bdb69678bf12267ecd7409a0ba408c7d2d05381bf04a2",
+  "cpu": 1,
+  "end": "Wed Dec 30 08:59:59 PM UTC 2026",
+  "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+  "inputs": {
+    "cosmic_groups.py": "4e37746e80ac82c734930db1a19da6c2953e97c6e32b93bed76d8b4e70384704",
+    "fields.py": "3fb4e0fc3c4bf304e3251001cc4dfe2994c60ec9d5c48b563e219cde9240b1bf",
+    "frame.json": "d27485ba947fa44495ab5bee139d0be5cd42eca0ea4a10b6fc53f76b5aa01856",
+    "lineage.py": "306dd320b86eca5dc5d8c2b08e8e148bccea5ae3037fce0eba5c4d8cfea4ec37",
+    "measure.py": "1e8a01019bfecfc9fa071201ba26817d308d18c67ff5e315cfc9540c67040e7e",
+    "opening.py": "825f0bc63eea0bb43a0c156feb8e909f124e9abdd3871d8f5493acbfeee9370d",
+    "state.hdf5": "b4fdf4447171d71173bfa73239cbe8deb121901a40a9c7d69eccea46d2f7aad4"
+  },
+  "memory": "4Gi",
+  "name": "om26-c3n3086d0aff9dreference164-reference-1-64.1",
+  "output_sha256": "e181cae341d15f70ffbbf7dc997f37002fed4703e59b22e4ea728e17681116df",
+  "receipt": "Wed Dec 30 08:59:59 PM UTC 2026\nx86_64\n1\nmax 100000\n4294967296\n3fb4e0fc3c4bf304e3251001cc4dfe2994c60ec9d5c48b563e219cde9240b1bf  fields.py\n306dd320b86eca5dc5d8c2b08e8e148bccea5ae3037fce0eba5c4d8cfea4ec37  lineage.py\n1e8a01019bfecfc9fa071201ba26817d308d18c67ff5e315cfc9540c67040e7e  measure.py\n4e37746e80ac82c734930db1a19da6c2953e97c6e32b93bed76d8b4e70384704  cosmic_groups.py\n825f0bc63eea0bb43a0c156feb8e909f124e9abdd3871d8f5493acbfeee9370d  opening.py\nd27485ba947fa44495ab5bee139d0be5cd42eca0ea4a10b6fc53f76b5aa01856  frame.json\nb4fdf4447171d71173bfa73239cbe8deb121901a40a9c7d69eccea46d2f7aad4  state.hdf5\nWed Dec 30 08:59:59 PM UTC 2026\nstatus 0\ne181cae341d15f70ffbbf7dc997f37002fed4703e59b22e4ea728e17681116df  progress\n",
+  "resources": [
+    "x86_64",
+    "1",
+    "max 100000",
+    "4294967296"
+  ],
+  "source": "86d0aff92adf67c7fdfb7504036b83abb9215c26",
+  "start": "Wed Dec 30 08:59:59 PM UTC 2026",
+  "threads": 1
+}

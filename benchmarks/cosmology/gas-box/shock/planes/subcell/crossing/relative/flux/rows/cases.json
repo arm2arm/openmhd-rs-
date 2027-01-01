@@ -1,0 +1,117 @@
+{
+  "cpu": 1,
+  "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+  "launcher_revision": "aacb54b6f338e63802c99336539248544ff6ca3e",
+  "memory": "2Gi",
+  "runs": {
+    "collision-128-16": {
+      "args": [
+        "python3",
+        "-B",
+        "evaluate.py",
+        "collision-128-16"
+      ],
+      "command_sha256": "fa4413fb3e17ee087c93cdf7abedea7f5cfbd24a3c1a735672a70fe29b4ae336",
+      "ended": "2026-12-30T20:36:15",
+      "name": "om26-cfx-aacb54b6-collision-128-16.1",
+      "output_sha256": "9b44816fac2b90e8bcfa17c6afd1d7addd88f14a942c9f8e7cfbeee275d99056",
+      "outputs": {
+        "collision-128-16.json": "5d34f4eea0fee3494554731b2c19d17643cf5f40bbbeaa726b4aaec1aa86c210"
+      },
+      "progress": "MATCH collision-128-16 {'source': 'om26-win-9a0443a2-collision-128-16.1', 'digest': '16750379f88e3baa9cb6e912f7526a455a7c22c2aacf5b6e8a8dc44c4c9a5900', 'count': 129, 'pairs': 128, 'balance': 8.881784197001252e-15}\nplus 16 variance {'native': 0.02300519970062821, 'exact': 0.158203125, 'evolved': 0.1540734231447911} work {'native': 0.008082444209460707, 'evolved': 0.0018200218692371378, 'guarded': 0.006332505308391067, 'limited': 0.0075671542329105845} applied {'guarded': Counter({'0': 41}), 'limited': Counter({'0': 16})}\nplus 17 variance {'native': 0.0232261392262802, 'exact': 0.158203125, 'evolved': 0.15561437326505229} work {'native': 0.008544350217836005, 'evolved': 0.0020411225498576067, 'guarded': 0.006810154016014484, 'limited': 0.008073936506917864} applied {'guarded': Counter({'0': 41}), 'limited': Counter({'0': 15})}\nminus 16 variance {'native': 0.023005199700617613, 'exact': 0.158203125, 'evolved': 0.15407342314475553} work {'native': 0.008082444209471129, 'evolved': 0.001820021869244363, 'guarded': 0.006332505308399795, 'limited': 0.007567154232920741} applied {'guarded': Counter({'0': 41}), 'limited': Counter({'0': 16})}\nminus 17 variance {'native': 0.023226139226305186, 'exact': 0.158203125, 'evolved': 0.15561437326498262} work {'native': 0.008544350217851961, 'evolved': 0.0020411225498813733, 'guarded': 0.0068101540160391055, 'limited': 0.008073936506933964} applied {'guarded': Counter({'0': 41}), 'limited': Counter({'0': 15})}\n",
+      "receipt": "Wed Dec 30 08:36:07 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\nPython 3.11.6\nfa4413fb3e17ee087c93cdf7abedea7f5cfbd24a3c1a735672a70fe29b4ae336  execute.sh\n21e8ad4e4f4f17c4c25ff618542691e7e7a3aea427da587c27028f222459cb98  packet.tar\nWed Dec 30 08:36:08 PM UTC 2026\nstatus 0\n9b44816fac2b90e8bcfa17c6afd1d7addd88f14a942c9f8e7cfbeee275d99056  progress\n5d34f4eea0fee3494554731b2c19d17643cf5f40bbbeaa726b4aaec1aa86c210  summary.json\n5f16bb402e63d22afbe98b50c88ac7cfbb1bd0f8c3c52d28ea18e69b8a2cc222  trace.json.gz\n",
+      "started": "2026-12-30T20:36:06"
+    },
+    "collision-128-32": {
+      "args": [
+        "python3",
+        "-B",
+        "evaluate.py",
+        "collision-128-32"
+      ],
+      "command_sha256": "ca3aa1607b82abec289871356143bc0feebcf00f9ddf98859666ccdbfd92130d",
+      "ended": "2026-12-30T20:36:11",
+      "name": "om26-cfx-aacb54b6-collision-128-32.1",
+      "output_sha256": "0fb894849c72f8d095b33f7684cf64d56701fef6c885e45efb0df27880d0e50f",
+      "outputs": {
+        "collision-128-32.json": "67938ea98753571a74c3ebfee6b9c75bf3a9b4cc5b6746649f87fb08bcc92748"
+      },
+      "progress": "MATCH collision-128-32 {'source': 'om26-win-9a0443a2-collision-128-32.1', 'digest': '533ad638a48732c8f4a442f5ea788985617d72bcc1a23a1b9ec3367338f9f709', 'count': 257, 'pairs': 256, 'balance': 6.661338147750939e-16}\nplus 16 variance {'native': 0.02300330436609055, 'exact': 0.158203125, 'evolved': 0.1540683657528799} work {'native': 0.008086303594679156, 'evolved': 0.001823234920577811, 'guarded': 0.0063364061691791726, 'limited': 0.007591218962877086} applied {'guarded': Counter({'0': 82}), 'limited': Counter({'0': 31})}\nplus 17 variance {'native': 0.023227971401956968, 'exact': 0.158203125, 'evolved': 0.15560932376072875} work {'native': 0.008546238897635373, 'evolved': 0.0020415527531877364, 'guarded': 0.006866737974532468, 'limited': 0.008096631615132242} applied {'guarded': Counter({'0': 81, '-1': 1}), 'limited': Counter({'0': 31, '-1': 1})}\nminus 16 variance {'native': 0.02300330436609668, 'exact': 0.158203125, 'evolved': 0.15406836575286056} work {'native': 0.008086303594662933, 'evolved': 0.0018232349205571314, 'guarded': 0.006336406169165079, 'limited': 0.007591218962861984} applied {'guarded': Counter({'0': 82}), 'limited': Counter({'0': 31})}\nminus 17 variance {'native': 0.02322797140195133, 'exact': 0.158203125, 'evolved': 0.15560932376075318} work {'native': 0.008546238897612538, 'evolved': 0.0020415527531411713, 'guarded': 0.00686673797448522, 'limited': 0.008096631615082563} applied {'guarded': Counter({'0': 81, '-1': 1}), 'limited': Counter({'0': 31, '-1': 1})}\n",
+      "receipt": "Wed Dec 30 08:36:03 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\nPython 3.11.6\nca3aa1607b82abec289871356143bc0feebcf00f9ddf98859666ccdbfd92130d  execute.sh\n39235fb8823d19f5afd3da031aa57c3f824c0e863b8917a2e4d47bb7c1512c74  packet.tar\nWed Dec 30 08:36:04 PM UTC 2026\nstatus 0\n0fb894849c72f8d095b33f7684cf64d56701fef6c885e45efb0df27880d0e50f  progress\n67938ea98753571a74c3ebfee6b9c75bf3a9b4cc5b6746649f87fb08bcc92748  summary.json\ne9b6746af21828e57196c26db127919c1036a179e0a9c278155088ee7505258a  trace.json.gz\n",
+      "started": "2026-12-30T20:36:01"
+    },
+    "collision-256-16": {
+      "args": [
+        "python3",
+        "-B",
+        "evaluate.py",
+        "collision-256-16"
+      ],
+      "command_sha256": "0a187e09e83630c4530524b79d5f45f62196e4442618c4e978f21bc408cdfc12",
+      "ended": "2026-12-30T20:36:07",
+      "name": "om26-cfx-aacb54b6-collision-256-16.1",
+      "output_sha256": "baea0098eb2217e6d1bfda54bd82a0c327354540336bc2905044df7bc9f9bde5",
+      "outputs": {
+        "collision-256-16.json": "a47bd1ed10cd91e5ef82361437b5048dbae95350a577496d961f5fef5669f0d2"
+      },
+      "progress": "MATCH collision-256-16 {'source': 'om26-win-9a0443a2-collision-256-16.1', 'digest': 'a6dea556821c2ea4d620af04bdcd984ec59453904e5bda398dc95cec54c0b155', 'count': 129, 'pairs': 128, 'balance': 7.549516567451064e-15}\nplus 32 variance {'native': 0.02300222486371456, 'exact': 0.158203125, 'evolved': 0.1540010030860833} work {'native': 0.004925617065145712, 'evolved': 0.0017885231373860138, 'guarded': 0.004077537253847126, 'limited': 0.004688675149466282} applied {'guarded': Counter({'0': 40}), 'limited': Counter({'0': 15})}\nplus 33 variance {'native': 0.02323872012945186, 'exact': 0.158203125, 'evolved': 0.15566744380859104} work {'native': 0.005218407385529304, 'evolved': 0.0020217427594834214, 'guarded': 0.004355494259463173, 'limited': 0.004981604083356563} applied {'guarded': Counter({'0': 41, '-1': 1}), 'limited': Counter({'0': 15})}\nminus 32 variance {'native': 0.023002224863692387, 'exact': 0.158203125, 'evolved': 0.15400100308613984} work {'native': 0.004925617065105619, 'evolved': 0.0017885231373464417, 'guarded': 0.004077537253807409, 'limited': 0.00468867514942569} applied {'guarded': Counter({'0': 40}), 'limited': Counter({'0': 15})}\nminus 33 variance {'native': 0.02323872012943437, 'exact': 0.158203125, 'evolved': 0.15566744380871703} work {'native': 0.005218407385466705, 'evolved': 0.0020217427594153093, 'guarded': 0.0043554942593921455, 'limited': 0.004981604083294076} applied {'guarded': Counter({'0': 41, '-1': 1}), 'limited': Counter({'0': 15})}\n",
+      "receipt": "Wed Dec 30 08:35:58 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\nPython 3.11.6\n0a187e09e83630c4530524b79d5f45f62196e4442618c4e978f21bc408cdfc12  execute.sh\n22854dcdbad97bd195f112cbde89795ad1f023ef30c36344822ffde287dd2132  packet.tar\nWed Dec 30 08:35:59 PM UTC 2026\nstatus 0\nbaea0098eb2217e6d1bfda54bd82a0c327354540336bc2905044df7bc9f9bde5  progress\na47bd1ed10cd91e5ef82361437b5048dbae95350a577496d961f5fef5669f0d2  summary.json\ncd7f24d47f1302485d4d0eecb3c635291980986b6e80771be54c7a43fe1c3047  trace.json.gz\n",
+      "started": "2026-12-30T20:35:57"
+    },
+    "collision-256-32": {
+      "args": [
+        "python3",
+        "-B",
+        "evaluate.py",
+        "collision-256-32"
+      ],
+      "command_sha256": "c0f72e105df235e57281b9750cdf38a7e04367ad630498e0f041ac66df6c25ad",
+      "ended": "2026-12-30T20:36:17",
+      "name": "om26-cfx-aacb54b6-collision-256-32.1",
+      "output_sha256": "deb803a5cd7138d023567a33dd83507cea68148bfada9b48a6ce67bafb517025",
+      "outputs": {
+        "collision-256-32.json": "ba753461c704640b79f99a24a6c5ff6316cce63cf9c01b3d40a40d47fdfb42c4"
+      },
+      "progress": "MATCH collision-256-32 {'source': 'om26-win-9a0443a2-collision-256-32.1', 'digest': '7640d3bc10f3aa35a444b0747f22e841ed186f99ed03157b5d97b479a04d25c2', 'count': 257, 'pairs': 256, 'balance': 5.329070518200751e-15}\nplus 32 variance {'native': 0.023002303166165316, 'exact': 0.158203125, 'evolved': 0.1539960424374378} work {'native': 0.004931748186091817, 'evolved': 0.0017936606967877719, 'guarded': 0.0040692109311951195, 'limited': 0.004694883880307625} applied {'guarded': Counter({'0': 81}), 'limited': Counter({'0': 30})}\nplus 33 variance {'native': 0.02323955011429404, 'exact': 0.158203125, 'evolved': 0.15566398946127286} work {'native': 0.005218474410709697, 'evolved': 0.002022146198276476, 'guarded': 0.004348883439780436, 'limited': 0.004991695095134572} applied {'guarded': Counter({'0': 81}), 'limited': Counter({'0': 29})}\nminus 32 variance {'native': 0.02300230316619359, 'exact': 0.158203125, 'evolved': 0.15399604243754306} work {'native': 0.004931748186007872, 'evolved': 0.0017936606967318353, 'guarded': 0.004069210931112954, 'limited': 0.004694883880224568} applied {'guarded': Counter({'0': 81}), 'limited': Counter({'0': 30})}\nminus 33 variance {'native': 0.02323955011426772, 'exact': 0.158203125, 'evolved': 0.1556639894612805} work {'native': 0.005218474410687965, 'evolved': 0.0020221461982891944, 'guarded': 0.0043488834397602556, 'limited': 0.004991695095111551} applied {'guarded': Counter({'0': 81}), 'limited': Counter({'0': 29})}\n",
+      "receipt": "Wed Dec 30 08:36:09 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\nPython 3.11.6\nc0f72e105df235e57281b9750cdf38a7e04367ad630498e0f041ac66df6c25ad  execute.sh\nb156ca46938ee0cd19a411c259dd624b0cb75ef4833f62ca7ef7beca96e95068  packet.tar\nWed Dec 30 08:36:11 PM UTC 2026\nstatus 0\ndeb803a5cd7138d023567a33dd83507cea68148bfada9b48a6ce67bafb517025  progress\nba753461c704640b79f99a24a6c5ff6316cce63cf9c01b3d40a40d47fdfb42c4  summary.json\n39be3fc8937fa5b02a52be002d3421fdb2b0136159e8ab2983ac42d2527925ea  trace.json.gz\n",
+      "started": "2026-12-30T20:36:08"
+    },
+    "collision-64-16": {
+      "args": [
+        "python3",
+        "-B",
+        "evaluate.py",
+        "collision-64-16"
+      ],
+      "command_sha256": "c4e76647fcafb520dfee0a69dbeabd2714b9c2a8f6f63501e68a10cf354ba36b",
+      "ended": "2026-12-30T20:36:04",
+      "name": "om26-cfx-aacb54b6-collision-64-16.1",
+      "output_sha256": "6585ff128174c9b4601ee3baa674b892ed20882408a5a2297420d32eaffa0be2",
+      "outputs": {
+        "collision-64-16.json": "50964101b81f3c4229c8d2f8abde5fcb73c4b88189d88092af2827ef7d8d987b"
+      },
+      "progress": "MATCH collision-64-16 {'source': 'om26-win-9a0443a2-collision-64-16.1', 'digest': 'f1004e6dbd42a27c668d3aa4a78f73c7b0594bd9a408e2670edd942a34c4c47c', 'count': 129, 'pairs': 128, 'balance': 8.43769498715119e-15}\nplus 8 variance {'native': 0.02375025144717852, 'exact': 0.158203125, 'evolved': 0.1539610986914873} work {'native': 0.014654604560424797, 'evolved': 0.0018222982477206565, 'guarded': 0.011242688559624129, 'limited': 0.013750534972581099} applied {'guarded': Counter({'0': 42, '-1': 1}), 'limited': Counter({'0': 16, '-1': 1})}\nplus 9 variance {'native': 0.023412080584685926, 'exact': 0.158203125, 'evolved': 0.15530038144924993} work {'native': 0.014512440820407445, 'evolved': 0.002268530863148226, 'guarded': 0.010963664939403577, 'limited': 0.013630460276942608} applied {'guarded': Counter({'0': 42}), 'limited': Counter({'0': 14})}\nminus 8 variance {'native': 0.023750251447187856, 'exact': 0.158203125, 'evolved': 0.1539610986914795} work {'native': 0.014654604560428067, 'evolved': 0.0018222982477301888, 'guarded': 0.011242688559621884, 'limited': 0.013750534972577296} applied {'guarded': Counter({'0': 42, '-1': 1}), 'limited': Counter({'0': 16, '-1': 1})}\nminus 9 variance {'native': 0.023412080584687175, 'exact': 0.158203125, 'evolved': 0.15530038144925393} work {'native': 0.01451244082040716, 'evolved': 0.0022685308631479155, 'guarded': 0.010963664939397726, 'limited': 0.013630460276942957} applied {'guarded': Counter({'0': 42}), 'limited': Counter({'0': 14})}\n",
+      "receipt": "Wed Dec 30 08:35:56 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\nPython 3.11.6\nc4e76647fcafb520dfee0a69dbeabd2714b9c2a8f6f63501e68a10cf354ba36b  execute.sh\nc3968ddfd620ad1df03ea87567eed7be7c5b8369f943c11cfc95baf97a992438  packet.tar\nWed Dec 30 08:35:57 PM UTC 2026\nstatus 0\n6585ff128174c9b4601ee3baa674b892ed20882408a5a2297420d32eaffa0be2  progress\n50964101b81f3c4229c8d2f8abde5fcb73c4b88189d88092af2827ef7d8d987b  summary.json\n362bcba21843454043636d802ac935295e19c179c1da89560eb1afe33db645db  trace.json.gz\n",
+      "started": "2026-12-30T20:35:55"
+    },
+    "collision-64-32": {
+      "args": [
+        "python3",
+        "-B",
+        "evaluate.py",
+        "collision-64-32"
+      ],
+      "command_sha256": "8ecb8b663e6f336761c685f39fe9523e6c25608c2dfd86ef52cb6fb2858fd780",
+      "ended": "2026-12-30T20:36:13",
+      "name": "om26-cfx-aacb54b6-collision-64-32.1",
+      "output_sha256": "8b14a4992f2da7e7072edd5cddedd75b0b56c380c1538131e6cfc91a688e14c6",
+      "outputs": {
+        "collision-64-32.json": "7fa9c8f86e81e5b2c3d439435166a8dbd2825b7d7f8fd29d7ce9da0d0d3331c3"
+      },
+      "progress": "MATCH collision-64-32 {'source': 'om26-win-9a0443a2-collision-64-32.1', 'digest': 'd3423176d9b1e36b5665a09efd04049cd54494c9f4637966d6b6ac75818d0fb9', 'count': 257, 'pairs': 256, 'balance': 1.9984014443252818e-15}\nplus 8 variance {'native': 0.023750650836805803, 'exact': 0.158203125, 'evolved': 0.15396177279897116} work {'native': 0.014653786033114973, 'evolved': 0.0018233862524088332, 'guarded': 0.011239962349908802, 'limited': 0.013757911960316532} applied {'guarded': Counter({'0': 84}), 'limited': Counter({'0': 31})}\nplus 9 variance {'native': 0.02340903673130115, 'exact': 0.158203125, 'evolved': 0.1553022717126643} work {'native': 0.014513598587107665, 'evolved': 0.0022695177966143357, 'guarded': 0.010918940183673731, 'limited': 0.013670789381755427} applied {'guarded': Counter({'0': 83}), 'limited': Counter({'0': 27})}\nminus 8 variance {'native': 0.023750650836811455, 'exact': 0.158203125, 'evolved': 0.15396177279899378} work {'native': 0.014653786033115637, 'evolved': 0.0018233862524131648, 'guarded': 0.011239962349910697, 'limited': 0.013757911960317339} applied {'guarded': Counter({'0': 84}), 'limited': Counter({'0': 31})}\nminus 9 variance {'native': 0.02340903673129917, 'exact': 0.158203125, 'evolved': 0.15530227171268135} work {'native': 0.014513598587097366, 'evolved': 0.002269517796602713, 'guarded': 0.010918940183663047, 'limited': 0.013670789381743714} applied {'guarded': Counter({'0': 83}), 'limited': Counter({'0': 27})}\n",
+      "receipt": "Wed Dec 30 08:36:05 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\nPython 3.11.6\n8ecb8b663e6f336761c685f39fe9523e6c25608c2dfd86ef52cb6fb2858fd780  execute.sh\n605fa61e38507e3596eb7737a6c198db8ae18aa6ad19c90ac2a1330457ff93f2  packet.tar\nWed Dec 30 08:36:06 PM UTC 2026\nstatus 0\n8b14a4992f2da7e7072edd5cddedd75b0b56c380c1538131e6cfc91a688e14c6  progress\n7fa9c8f86e81e5b2c3d439435166a8dbd2825b7d7f8fd29d7ce9da0d0d3331c3  summary.json\na4bef803da2a48bc9fa1cc23e257f14a683b6b17c33e45fe41e3ab66bc2937ff  trace.json.gz\n",
+      "started": "2026-12-30T20:36:03"
+    }
+  },
+  "threads": 1
+}

@@ -46,6 +46,7 @@ impl Universe {
             && self.gas.count() > 0
             && self.gas.domain.shear == Default::default()
             && self.steps == 0
+            && self.carried.is_none()
             && self.sources.is_none()
             && self.adapts().is_ok_and(|adapts| !adapts);
         if !agree(ready) {
@@ -56,6 +57,12 @@ impl Universe {
         let mut profile = vec![self.a, config.h, config.target_mass];
         profile.extend(config.seed.map(f64::from));
         profile.extend(thermal.uv.identity().map(f64::from));
+        profile.extend(
+            thermal
+                .pressure_identity()
+                .unwrap_or_default()
+                .map(f64::from),
+        );
         profile.extend(thermal.table_identity().unwrap_or_default().map(f64::from));
         if let Some(model) = config.wind {
             profile.extend([model.fraction(), model.loading()]);
@@ -65,6 +72,7 @@ impl Universe {
         }
         let mut sources = StellarSources::local(config, self.a, self.gas.own().len(), thermal)?;
         sources.divided_stars = Some(0);
+        sources.check_enriched(&self.gas, self.a)?;
         self.sources = Some(Box::new(sources));
         Ok(())
     }
@@ -120,6 +128,8 @@ impl Universe {
         // Reserve room for the largest possible number of new IDs. All
         // ranks must reject bad inputs before any begins the trial flow.
         let ready = same_partition
+            && sources.magnetic_seed.is_some() == self.carried.is_some()
+            && sources.magnetic_seed.is_some() == self.field_ids.is_some()
             && self.gas.domain.shear == Default::default()
             && self.adapts().is_ok_and(|adapts| !adapts)
             && sources.wind.as_ref().map(|w| w.model) == sources.config.wind

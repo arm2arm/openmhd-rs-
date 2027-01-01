@@ -1,0 +1,6 @@
+test_union (test_fields.Checks.test_union) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.013s
+
+OK

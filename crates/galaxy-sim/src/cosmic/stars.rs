@@ -1,7 +1,7 @@
 //! First-order endpoint coupling to the finite two-phase source of G3.
 //! The fixed cell order is also the persistent order of the stochastic streams.
 
-use super::{Background, CosmicError, ThermalHistory, Universe};
+use super::{Background, CosmicError, PressureMatch, ThermalHistory, Universe};
 use crate::{
     gas::{ENTROPY, Gas, entropy},
     system::{LENGTH, MASS, wind},
@@ -9,14 +9,17 @@ use crate::{
 };
 use galaxy_ism::{
     IsmError,
-    closure::{Closure, Parameters, ThresholdGas},
-    cooling::Primordial,
+    closure::{
+        Closure, Parameters, ThresholdGas,
+        onset::{Target, pressure_roots},
+    },
+    cooling::{CoolingModel, Primordial},
     photo::PhotoRates,
     source::{Cell, Interstellar, Transfers},
     stars::{RandomStars, StarParticle},
 };
 use galaxy_types::{CellId, EntityId, ParticleId};
-use mhd_parallel::peers::{current, profile::phase};
+use mhd_parallel::peers::{agree, current, profile::phase};
 use rayon::prelude::*;
 
 mod checkpoint;
@@ -25,9 +28,9 @@ mod stellar_mpi;
 mod sum;
 mod wind_mpi;
 
-/// Explicit choices for the zero-UV, evolving-CMB profile. Box units are Mpc/h,
-/// 10^10 solar masses/h and km/s. The profile uses the ionized G3 threshold
-/// calibrated once at z = 0. No UV table is queried or extrapolated.
+/// Stellar settings in Mpc/h, 10^10 solar masses/h and km/s. The default
+/// threshold uses the ionized G3 calibration at z = 0 with zero UV.
+/// [ThermalHistory] selects radiation and any evolving pressure match.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct StarConfig {
     pub h: f64,
@@ -150,6 +153,7 @@ pub struct StellarSources {
     // Global pending joules for divided winds. Reading a budget, e.g.
     // for the root's history, must never start a collective.
     divided_pending: f64,
+    pub(super) magnetic_seed: Option<f64>,
     closure: Closure,
     draws: RandomStars,
 }
@@ -246,13 +250,7 @@ impl StellarSources {
             None => Self::original(),
         };
         thermal.check(a)?;
-        // Keep the original ionized G3 threshold fixed between matched runs.
-        let calibration = Primordial::new(PhotoRates::ZERO, 0.0)
-            .map_err(|_| CosmicError::Setup("invalid calibration background"))?;
-        let closure = parameters
-            .threshold(&calibration)
-            .and_then(|rho| Closure::new(parameters, rho))
-            .map_err(|_| CosmicError::Setup("failed G3 threshold calibration"))?;
+        let closure = Self::calibrate(&thermal, parameters, a)?;
         Ok(Self {
             config,
             thermal,
@@ -260,6 +258,7 @@ impl StellarSources {
             stars: Vec::new(),
             divided_stars: None,
             divided_pending: 0.,
+            magnetic_seed: None,
             last: SourceBudget::default(),
             total: SourceBudget::default(),
             expected_by_cell: vec![0.0; cells],
@@ -277,9 +276,141 @@ impl StellarSources {
         })
     }
 
+    fn calibrate(
+        thermal: &ThermalHistory,
+        parameters: Parameters,
+        a: f64,
+    ) -> Result<Closure, CosmicError> {
+        if let Some(target) = thermal.pressure {
+            let rates = thermal
+                .uv
+                .rates_at(a)
+                .map_err(|_| CosmicError::Setup("invalid pressure epoch"))?;
+            let gas = Primordial::new(rates, a.recip() - 1.)
+                .map_err(|_| CosmicError::Setup("invalid pressure background"))?
+                .with_cold_gas();
+            let failed = || CosmicError::Setup("unresolved G3 pressure match");
+            let density = match target {
+                PressureMatch::Ionized => parameters.threshold(&gas).map_err(|_| failed())?,
+                PressureMatch::Atomic => {
+                    pressure_roots(&parameters, &gas, Target::Atomic)
+                        .map_err(|_| failed())?
+                        .single()
+                        .ok_or_else(failed)?
+                        .value
+                }
+            };
+            let closure = Closure::new(parameters, density).map_err(|_| failed())?;
+            let expected = match target {
+                PressureMatch::Ionized => parameters.threshold_energy(),
+                PressureMatch::Atomic => gas.energy(density, 1e4).map_err(|_| failed())?,
+            };
+            let actual = closure
+                .equilibrium(density, &gas)
+                .map_err(|_| failed())?
+                .energy;
+            let jump = actual / expected - 1.;
+            if !jump.is_finite() || jump.abs() > 1e-9 {
+                return Err(failed());
+            }
+            return Ok(closure);
+        }
+        // Keep the original ionized G3 threshold fixed between matched runs.
+        let calibration = Primordial::new(PhotoRates::ZERO, 0.0)
+            .map_err(|_| CosmicError::Setup("invalid calibration background"))?;
+        parameters
+            .threshold(&calibration)
+            .and_then(|rho| Closure::new(parameters, rho))
+            .map_err(|_| CosmicError::Setup("failed G3 threshold calibration"))
+    }
+
+    fn set_epoch(&mut self, a: f64) -> Result<(), CosmicError> {
+        if self.thermal.pressure.is_some() {
+            self.closure = Self::calibrate(&self.thermal, *self.closure.parameters(), a)?;
+        }
+        Ok(())
+    }
+
     /// Physical density threshold, kg/m³.
     pub fn threshold(&self) -> f64 {
         self.closure.threshold()
+    }
+
+    // A valid opening composition can leave the table during stellar return.
+    // Check the final gas after all transfers, including any sink exchange.
+    fn check_returned_metals(&self, gas: &Gas) -> Result<(), CosmicError> {
+        let Some(limit) = self.thermal.opening_metal_limit() else {
+            return Ok(());
+        };
+        let unit = self.config.mass_kg();
+        let local = gas.own().try_for_each(|i| {
+            let q = gas.cells[i];
+            // Use the physical masses as in the next source lookup.
+            let fraction = (q.tracers[0] * unit) / (q.mass * unit);
+            if !(0.0..=limit).contains(&fraction) {
+                return Err(CosmicError::Source {
+                    cell: gas.name(i),
+                    error: IsmError::InvalidInput("post-source metallicity outside cooling table"),
+                });
+            }
+            Ok(())
+        });
+        if !agree(local.is_ok()) {
+            return local.and(Err(CosmicError::Setup(
+                "another owner rejected the post-source metallicity",
+            )));
+        }
+        local
+    }
+
+    // Validate owner cells on activation, restore and after a complete
+    // source step. A pristine cell can acquire metals through star formation
+    // and an ordinary cell can be heated by feedback after its rate solve.
+    pub(super) fn check_enriched(&self, gas: &Gas, a: f64) -> Result<(), CosmicError> {
+        if !self.thermal.requires_atomic_gas() {
+            return Ok(());
+        }
+        let epoch = self.thermal.epoch(a, self.k08.is_some())?;
+        let local = gas.own().try_for_each(|i| {
+            let q = gas.cells[i];
+            if q.tracers[0] == 0. {
+                return Ok(());
+            }
+            let cell = physical_cell(gas, i, self.config, a);
+            let error = |error| CosmicError::Source {
+                cell: gas.name(i),
+                error,
+            };
+            let fraction = cell.metals / cell.gas;
+            if !(fraction > 0. && q.tracers[1] == 0. && cell.density() < self.threshold()) {
+                return Err(error(IsmError::InvalidInput(
+                    "carbon requires ordinary gas below the G3 threshold",
+                )));
+            }
+            epoch
+                .bind(fraction)
+                .and_then(|model| model.exchange(cell.density(), cell.thermal / cell.gas))
+                .map_err(error)?;
+            Ok(())
+        });
+        if !agree(local.is_ok()) {
+            return local.and(Err(CosmicError::Setup(
+                "unsupported carbon state on a gas owner",
+            )));
+        }
+        local
+    }
+}
+
+fn physical_cell(gas: &Gas, i: usize, config: StarConfig, a: f64) -> Cell {
+    let q = gas.cells[i];
+    let mass = config.mass_kg();
+    Cell {
+        gas: q.mass * mass,
+        cold: q.tracers[1] * mass,
+        thermal: q.thermal() * config.joules() / (a * a),
+        metals: q.tracers[0] * mass,
+        volume: gas.mesh.shapes[i].volume * (a * config.length_m()).powi(3),
     }
 }
 
@@ -313,12 +444,9 @@ impl Universe {
                 "star formation needs an initial undivided, unsheared box",
             ));
         }
-        self.sources = Some(Box::new(StellarSources::new(
-            config,
-            self.a,
-            self.gas.len(),
-            thermal.into(),
-        )?));
+        let sources = StellarSources::new(config, self.a, self.gas.len(), thermal.into())?;
+        sources.check_enriched(&self.gas, self.a)?;
+        self.sources = Some(Box::new(sources));
         Ok(())
     }
 
@@ -375,9 +503,11 @@ impl Universe {
         let mut trial = Self {
             background: self.background,
             accuracy: self.accuracy,
+            carried: self.trial_field(&gas),
             gas,
             dark: self.dark.clone(),
-            carried: None,
+            field_ids: self.field_ids.clone(),
+            field_clock: self.field_clock,
             sources: self.sources.clone(),
             a: self.a,
             steps: self.steps,
@@ -399,7 +529,19 @@ impl Universe {
             None => end,
         };
         let (site, report) = phase("orbit and gas", || advance(&mut trial, end))?;
+        trial
+            .sources()
+            .expect("enabled stellar sources")
+            .check_enriched(&trial.gas, trial.a)?;
+        // Endpoint sources exchange mass and gas energy at fixed volume.
+        // Leave A, the mean field and magnetic energy on the gas mesh.
         phase("source step", || trial.form_stars(self.a, site))?;
+        if trial.carried.is_some() {
+            trial.gas.refresh();
+        }
+        let sources = trial.sources().expect("enabled stellar sources");
+        sources.check_enriched(&trial.gas, trial.a)?;
+        sources.check_returned_metals(&trial.gas)?;
         *self = trial;
         Ok(report)
     }
@@ -410,10 +552,13 @@ impl Universe {
         let first = self.gas.count() + self.particles();
         let sources = self.sources.as_mut().expect("enabled stellar sources");
         let config = sources.config;
-        let (mass, length, energy) = (config.mass_kg(), config.length_m(), config.joules());
+        let (mass, energy) = (config.mass_kg(), config.joules());
         let a = self.a;
         let seconds = physical_interval(self.background, start_a, a)? * config.seconds();
         let start = sources.total.seconds;
+        // Use the accepted endpoint, including any clock or stability cuts.
+        // Changes are confined to the transaction until every owner agrees.
+        sources.set_epoch(a)?;
         let epoch = sources.thermal.epoch(a, sources.k08.is_some())?;
         let closure = sources.closure;
         let parameters = closure.parameters();
@@ -444,15 +589,7 @@ impl Universe {
             let solve = |i: usize| {
                 let name = self.gas.name(i);
                 let fail = |error| CosmicError::Source { cell: name, error };
-                let q = self.gas.cells[i];
-                let volume = self.gas.mesh.shapes[i].volume;
-                let cell = Cell {
-                    gas: q.mass * mass,
-                    cold: q.tracers[1] * mass,
-                    thermal: q.thermal() * energy / (a * a),
-                    metals: q.tracers[0] * mass,
-                    volume: volume * (a * length).powi(3),
-                };
+                let cell = physical_cell(&self.gas, i, config, a);
                 let fraction = cell.metals / cell.gas;
                 if !(0.0..=parameters.largest_metal_fraction).contains(&fraction) {
                     return Err(fail(IsmError::TracerRange(fraction)));

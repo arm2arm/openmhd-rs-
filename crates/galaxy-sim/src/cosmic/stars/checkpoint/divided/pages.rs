@@ -18,6 +18,7 @@ mod transfers;
 #[derive(Clone, Copy)]
 enum Order {
     Gas { wind: bool },
+    Field,
     Dark,
     Births,
 }
@@ -37,6 +38,7 @@ impl Table {
     fn new(order: Order, count: usize, writers: usize, next: &mut u64) -> Self {
         let width = match order {
             Order::Dark => 7 * 8,
+            Order::Field => 4 * 8,
             Order::Gas { wind: true } => 15 * 8,
             _ => 14 * 8,
         };
@@ -54,7 +56,7 @@ impl Table {
     fn bound(&self, rank: usize) -> usize {
         let (n, p) = (self.count, self.writers);
         match self.order {
-            Order::Gas { .. } => (n.div_ceil(1024) * rank / p * 1024).min(n),
+            Order::Gas { .. } | Order::Field => (n.div_ceil(1024) * rank / p * 1024).min(n),
             Order::Dark => n * rank / p,
             Order::Births => n / p * rank + rank.min(n % p),
         }
@@ -62,7 +64,7 @@ impl Table {
 
     fn offset(&self, rank: usize) -> u64 {
         let end = self.bound(rank);
-        let pages = if matches!(self.order, Order::Gas { .. }) {
+        let pages = if matches!(self.order, Order::Gas { .. } | Order::Field) {
             end.div_ceil(ROWS)
         } else {
             // Each run has m or m+1 rows. One extra row needs another
@@ -201,10 +203,23 @@ pub(super) struct Layout {
     pub gas: Table,
     pub dark: Table,
     pub stars: Table,
+    pub field: Option<Table>,
     pub length: u64,
 }
 
 impl Layout {
+    pub(super) fn with_field(mut self, magnetic: bool) -> Self {
+        if magnetic {
+            self.field = Some(Table::new(
+                Order::Field,
+                self.gas.count,
+                self.gas.writers,
+                &mut self.length,
+            ));
+        }
+        self
+    }
+
     pub(super) fn new(writers: usize, counts: [usize; 3], wind: bool) -> Result<Self, Error> {
         let [cells, dark, stars] = counts;
         // Gas names in the distributed mesh are u32, and all gravity
@@ -225,6 +240,7 @@ impl Layout {
             gas: Table::new(Order::Gas { wind }, cells, writers, &mut length),
             dark: Table::new(Order::Dark, dark, writers, &mut length),
             stars: Table::new(Order::Births, stars, writers, &mut length),
+            field: None,
             length,
         })
     }
@@ -239,13 +255,20 @@ mod tests {
     fn page_prefixes_cover_empty_partial_and_split_runs() {
         let writers = 7;
         for count in [1, 255, 256, 257, 1024, 1025, 1791, 1792, 1793, 7183] {
-            let layout = Layout::new(writers, [count; 3], false).unwrap();
+            let layout = Layout::new(writers, [count; 3], false)
+                .unwrap()
+                .with_field(true);
             let gas = crate::gas::bounds(count, writers);
             let mut cursor = super::super::HEADER as u64;
-            for table in [&layout.gas, &layout.dark, &layout.stars] {
+            for table in [
+                &layout.gas,
+                &layout.dark,
+                &layout.stars,
+                layout.field.as_ref().unwrap(),
+            ] {
                 for rank in 0..writers {
                     let expected = match table.order {
-                        Order::Gas { .. } => gas[rank + 1] - gas[rank],
+                        Order::Gas { .. } | Order::Field => gas[rank + 1] - gas[rank],
                         Order::Dark => mhd_parallel::peers::range(rank, writers, count).len(),
                         Order::Births => (rank..count).step_by(writers).count(),
                     };

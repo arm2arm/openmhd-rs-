@@ -10,7 +10,13 @@ It does not measure cosmic reionization.
 
 [Interactive comparison](evidence/radiation.html) · [Registered limits](PROTOCOL.md) · [Time series](evidence/evolution.csv) ·
 [Summary](evidence/summary.json) · [Input and workflow records](evidence/cases.json) ·
-[Temperature diagnostics](evidence/measurements.json) · [Matched clocks at 32³](paired/LOWER.md) · [Replay](REPLAY.md)
+[Temperature diagnostics](evidence/measurements.json) · [Matched clocks at 32³ and 64³](paired/README.md) · [Replay](REPLAY.md)
+
+The [matched follow-up](paired/README.md) holds all accepted source
+times fixed within each pair. With three seeds at 64³, synthetic UV
+raised final thermal energy by 7.86% on the 27-step clock and 7.94%
+on the 54-step clock. The corresponding change in gross formation
+was under 0.5%. The birth count still depends on clock and seed.
 
 ## Volume results
 
@@ -82,7 +88,15 @@ first order. At a fixed density, the synthetic gas can be cooler
 while carrying more thermal energy per unit mass because it is much
 more ionized. The fixed eligibility threshold misses its nominal
 pressure target in **all nine** synthetic tests, by up to 8.31%.
-Keep the same threshold for these comparisons. Pressure continuity,
+These one-zone checks use the full supernova heat budget.
+The [wind-enabled pressure check](onset/volume/README.md) measures a
+14.69% excess over the ionized pressure target at a = 0.205 using
+the box calibration. Changing the density threshold strongly affects
+which measured cells can still form stars.
+The [pressure matching study](onset/README.md) found a join at
+10⁴ K in all 22 cases, but the thermal prescription missed full density
+coverage at six illuminated epochs. Keep the same threshold for these
+comparisons. Pressure continuity,
 private FG20 validation, shielding, unresolved metal-line cooling and
 spatially varying radiative transfer remain outside the result.
 

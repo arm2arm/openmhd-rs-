@@ -1,0 +1,133 @@
+{
+  "side": 32,
+  "index": 0,
+  "a": 0.04754603184090045,
+  "thermal": {
+    "mean_neutral": 951.0548457004434,
+    "mean_ionized": 458.3772535015251,
+    "neutral_min": 7.795318302064648,
+    "neutral_max": 27301.34386692093,
+    "mean_over_adiabatic": 107.63178537667092,
+    "low_entropy_mass": 0.0,
+    "max_relative_adiabatic": 2051.763025201739
+  },
+  "sums": {
+    "cells": 32768.0,
+    "mass": 167178.75230978712,
+    "volume": 124999.99999999999,
+    "heat": 3647.809373695678,
+    "negative": 0.0,
+    "positive": 0.0
+  },
+  "phase": [
+    {
+      "cells": 0.2806396484375,
+      "mass": 0.2801416015053658,
+      "volume": 0.3200108439073824,
+      "heat": 0.010528814083964604,
+      "negative": null,
+      "positive": null,
+      "negative_per_mass_over_mean": null
+    },
+    {
+      "cells": 0.21875,
+      "mass": 0.21780561681515315,
+      "volume": 0.2297357909640145,
+      "heat": 0.07601737292413073,
+      "negative": null,
+      "positive": null,
+      "negative_per_mass_over_mean": null
+    },
+    {
+      "cells": 0.0,
+      "mass": 0.0,
+      "volume": 0.0,
+      "heat": 0.0,
+      "negative": null,
+      "positive": null,
+      "negative_per_mass_over_mean": null
+    },
+    {
+      "cells": 0.00531005859375,
+      "mass": 0.0053116942681362385,
+      "volume": 0.005235050212847342,
+      "heat": 0.0004212355661205069,
+      "negative": null,
+      "positive": null,
+      "negative_per_mass_over_mean": null
+    },
+    {
+      "cells": 0.49072265625,
+      "mass": 0.492057021683265,
+      "volume": 0.4419144983619222,
+      "heat": 0.847172159894917,
+      "negative": null,
+      "positive": null,
+      "negative_per_mass_over_mean": null
+    },
+    {
+      "cells": 0.00457763671875,
+      "mass": 0.004684065728079011,
+      "volume": 0.0031038165538347057,
+      "heat": 0.06586041753086386,
+      "negative": null,
+      "positive": null,
+      "negative_per_mass_over_mean": null
+    },
+    {
+      "cells": 0.0,
+      "mass": 0.0,
+      "volume": 0.0,
+      "heat": 0.0,
+      "negative": null,
+      "positive": null,
+      "negative_per_mass_over_mean": null
+    },
+    {
+      "cells": 0.0,
+      "mass": 0.0,
+      "volume": 0.0,
+      "heat": 0.0,
+      "negative": null,
+      "positive": null,
+      "negative_per_mass_over_mean": null
+    },
+    {
+      "cells": 0.0,
+      "mass": 0.0,
+      "volume": 0.0,
+      "heat": 0.0,
+      "negative": null,
+      "positive": null,
+      "negative_per_mass_over_mean": null
+    },
+    {
+      "cells": 0.0,
+      "mass": 0.0,
+      "volume": 0.0,
+      "heat": 0.0,
+      "negative": null,
+      "positive": null,
+      "negative_per_mass_over_mean": null
+    },
+    {
+      "cells": 0.0,
+      "mass": 0.0,
+      "volume": 0.0,
+      "heat": 0.0,
+      "negative": null,
+      "positive": null,
+      "negative_per_mass_over_mean": null
+    },
+    {
+      "cells": 0.0,
+      "mass": 0.0,
+      "volume": 0.0,
+      "heat": 0.0,
+      "negative": null,
+      "positive": null,
+      "negative_per_mass_over_mean": null
+    }
+  ],
+  "partition_residual": 3.2412414991602157e-15
+}

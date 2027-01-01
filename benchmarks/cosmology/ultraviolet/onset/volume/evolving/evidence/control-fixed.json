@@ -1,0 +1,186 @@
+{
+  "commands": [
+    {
+      "argv": [
+        "mpiexec",
+        "-launcher",
+        "fork",
+        "-iface",
+        "lo",
+        "-n",
+        "8",
+        "./solver",
+        "stars-test-uv",
+        "--c2-collapsing",
+        "parent.bin",
+        "0.205",
+        "3",
+        "box",
+        "0.678",
+        "0.1",
+        "17",
+        "--k08-bh",
+        "0.202",
+        "13041",
+        "245",
+        "--wind-fraction",
+        "0.25",
+        "--wind-loading",
+        "2",
+        "--particle-blocks",
+        "0.001",
+        "8",
+        "--uv-dex",
+        "0.001",
+        "--source-stops",
+        "0.20019131699995496,0.20038281701088229,0.2005745002078475,0.20076636676608367,0.2009584168609914,0.2011506506681391,0.20134306836326318,0.2015356701222681,0.20172845612122664,0.20192142653637993,0.202,0.20219323016995452,0.20238664518099111,0.20258024520992599,0.2027740304337445,0.2029680010296013,0.2031621571748205,0.20335649904689582,0.2035510268234908,0.20374574068243892,0.20394064080174373,0.20413572735957913,0.20433100053428943,0.2045264605043895,0.20472210744856503,0.2049179415456726,0.205"
+      ],
+      "rejection": null,
+      "status": 0
+    }
+  ],
+  "inputs": {
+    "PROTOCOL.md": "c304b0b360cd7f586245ba447529367bd81f59e2a92af8cc71eafa5ab340a427",
+    "build.json": "84924e2c121825e5c04791fce676514daa4764a022c204e4f97508b7267de1be",
+    "compare.py": "e9cd7dabb35866c63aaa392299d2505014a1fa1dff3dc5b30c704534563d1cc4",
+    "cosmic_formation.py": "7989385d55e914bd1816f43d883b9b0de6abf588f3266ea538e413d5d2669496",
+    "measure.py": "c7b5c4a7d346eb0b5628564b90f0ceaf4df58d9a44f4aab73cec1babfefef159",
+    "mpi_runtime.py": "5f0df32083a16b12851275ae2e6c2d7715bbf8030edefca53e2f2daeea30c527",
+    "parent.json": "785a882eef9016f3ffd73661cfb9d2f5e8f836ace94f8ffb5c33c04ac3315d78",
+    "reference.py": "00592d15735b2eba97955288fb134418d3a81d952784970495b3675e27ea965f",
+    "response.py": "300b5576274979197a8ab730b2d98103f29429b29d3a8eca7e91b6b28148979c",
+    "solver.gz": "75aec17d6770ceda4fc33c170e51b8d48ea9fe87af6089b36283dfc54f0e2dff",
+    "volume.py": "a0d97a1a37d271d849b968d7c491ac18d8fd5f49bed7caf7372209d3ba26b34a"
+  },
+  "parent": {
+    "case": "low-fine",
+    "donor": {
+      "name": "om26-uv-e743c9ba8a-pair-low-fine-27-17",
+      "run_number": "1"
+    },
+    "fixed": {
+      "rows": {
+        "dark": "76f0e15f39dd4c3ac31bd79684e876fca7956d549f016e4288455c54dc9ebb57",
+        "gas": "a67000076292baddb169b42659c51971bf8cb7d9b60f926f593b8e20a3740a11",
+        "stars": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "source_table_sha256": "5f40c3353ac7db1a4041ee07fc05f30d199e40bbe1aae1786140769a388be4fe",
+      "threshold_kg_m3": 1.080066913079277e-22
+    },
+    "pair": {
+      "epochs": [
+        0.20019131699995496,
+        0.20038281701088229,
+        0.2005745002078475,
+        0.20076636676608367,
+        0.2009584168609914,
+        0.2011506506681391,
+        0.20134306836326318,
+        0.2015356701222681,
+        0.20172845612122664,
+        0.20192142653637993,
+        0.202,
+        0.20219323016995452,
+        0.20238664518099111,
+        0.20258024520992599,
+        0.2027740304337445,
+        0.2029680010296013,
+        0.2031621571748205,
+        0.20335649904689582,
+        0.2035510268234908,
+        0.20374574068243892,
+        0.20394064080174373,
+        0.20413572735957913,
+        0.20433100053428943,
+        0.2045264605043895,
+        0.20472210744856503,
+        0.2049179415456726,
+        0.205
+      ],
+      "seed": 17
+    },
+    "ranks": 8,
+    "reference": "pair-low-fine-27-17",
+    "resume": false,
+    "rule": "fixed",
+    "sha256": "af8461883330280c0d6a83cacc11d2906c5fdd6d6c19edf2608dab7f59af98bf"
+  },
+  "passed": true,
+  "pressure": [],
+  "progress": "24b23a80499d3f56510fb7e51a9715ba964c7ee4de3dec91cacb4efee2ef18bf",
+  "volume": {
+    "a": 0.205,
+    "adaptive_updates": 27,
+    "baryon_error": 0.0,
+    "bh": 0.002,
+    "checkpoint": "f411564210a4ba4bedcd376b8769e17258bc44e90043d50e20b97e95d4a728bc",
+    "cooling": null,
+    "dark_particles": 32768,
+    "dense_cells": 0,
+    "dense_gas_mass": 0.0,
+    "density_kg_m3": [
+      1.1771874831512375e-26,
+      2.680913285360938e-26,
+      4.9258755924460935e-26,
+      1.2841099063869894e-25,
+      6.660067547941709e-24
+    ],
+    "gas": 167178.7503097871,
+    "gas_cells": 32768,
+    "gas_fraction": 0.9999999880367572,
+    "gas_metals": 0.0,
+    "initial_baryons": 167178.75230978712,
+    "max_dex_step": 0.0009999999999999291,
+    "max_volume_change": null,
+    "min_cell_thermal": 4.112333788457363,
+    "radiation": "C3UV1 synthetic-v1 dark-through-onset 0.001 0.005 1042c6b845de89241ea9c2dab044ac63416c72413c60c0c243fc96077a5ddf66 987aad982079a58cfafa44e899234fb3b0c4c0912ca7cfd5ef7fc232cdf967d9 log10-rates right-endpoint unscaled cmb-once ionized-zero-z0",
+    "ranks": 8,
+    "rates": {
+      "duration_years": 57930398.86182278,
+      "h": 0.678,
+      "initial_inventory": "supplied",
+      "max_relative_baryon_error": 8.530316638189579e-15,
+      "mean_rates": {
+        "bh_accreted": 0.0,
+        "expected_locked": 0.0,
+        "formed": 0.0,
+        "returned": 0.0,
+        "sampled_stars": 0.0
+      },
+      "rate_units": "Msun yr^-1 cMpc^-3",
+      "reference_baryons_msun": 2465763308403939.5,
+      "volume_cmpc3": 401070.6957625552
+    },
+    "rows": {
+      "dark": "76f0e15f39dd4c3ac31bd79684e876fca7956d549f016e4288455c54dc9ebb57",
+      "gas": "a67000076292baddb169b42659c51971bf8cb7d9b60f926f593b8e20a3740a11",
+      "stars": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "source_energy_residual": 3.564882944521942e-16,
+    "source_table_sha256": "5f40c3353ac7db1a4041ee07fc05f30d199e40bbe1aae1786140769a388be4fe",
+    "sources": {
+      "cooled": 3780280.2252144464,
+      "drawn": 0.0,
+      "expected": 0.0,
+      "formed": 0.0,
+      "heated": 5795325.519081629,
+      "returned": 0.0,
+      "scaled_thermal": 81640.35372173096,
+      "stellar_thermal": 0.0,
+      "supernovae": 0.0
+    },
+    "specific_thermal_j_kg": [
+      22406117.109301038,
+      36035391.21641969,
+      66329180.5974932,
+      831591729.3534218,
+      81202057437.3416
+    ],
+    "stars": 0,
+    "stellar": 0.0,
+    "stellar_fraction": 0.0,
+    "steps": 27,
+    "thermal": 4044560.418704304,
+    "threshold_kg_m3": 1.080066913079277e-22
+  }
+}

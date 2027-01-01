@@ -1,0 +1,15 @@
+{
+  "cpu": 1,
+  "folder": "",
+  "image_digest": "sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+  "memory": "2Gi",
+  "report": "a2ed2f55e505a6c752599c2d30310a4e3a255f648efe903b15250810f0705f99",
+  "spec": "457fab937b0a638adf0446097eadad323469259623b7b27e00631205f36f793f",
+  "workflow": {
+    "ended": "2027-01-01T09:15:52",
+    "name": "om27-uv-dense-d0efdfc9df",
+    "run_number": "1",
+    "started": "2027-01-01T09:15:46",
+    "status": "finished"
+  }
+}

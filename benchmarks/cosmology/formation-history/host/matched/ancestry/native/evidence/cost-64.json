@@ -1,0 +1,44 @@
+{
+  "side": 64,
+  "steps": 138,
+  "seconds": 520.3374655389998,
+  "seconds_per_step": 3.770561344485506,
+  "source_costs": {
+    "binary": "2a2d7c8a7bda482e514f6743eb92220e77d88c6435c6e364ce2ebaef972c7bba",
+    "requested": 48,
+    "threads": 16,
+    "visible": 16
+  },
+  "projections": {
+    "20": {
+      "original_steps": 56,
+      "original_seconds": 207.2,
+      "estimated_seconds": 211.15143529118833,
+      "remaining_seconds": 0.0
+    },
+    "10": {
+      "original_steps": 138,
+      "original_seconds": 429.0,
+      "estimated_seconds": 520.3374655389998,
+      "remaining_seconds": 0.0
+    },
+    "4": {
+      "original_steps": 446,
+      "original_seconds": 1132.3,
+      "estimated_seconds": 1681.6703596405357,
+      "remaining_seconds": 1161.3328941015359
+    },
+    "2": {
+      "original_steps": 808,
+      "original_seconds": 1971.5,
+      "estimated_seconds": 3046.613566344289,
+      "remaining_seconds": 2526.276100805289
+    },
+    "0": {
+      "original_steps": 1906,
+      "original_seconds": 5076.9,
+      "estimated_seconds": 7186.689922589375,
+      "remaining_seconds": 6666.352457050375
+    }
+  }
+}

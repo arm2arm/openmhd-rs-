@@ -1,0 +1,231 @@
+{
+  "index": 7,
+  "a": [
+    0.3993653994771566,
+    0.3993653994771566
+  ],
+  "selections": {
+    "64": {
+      "nominal": {
+        "cuts": [
+          64,
+          512
+        ],
+        "eligible": [
+          9,
+          9
+        ],
+        "selection_matrix": [
+          [
+            253861,
+            1763
+          ],
+          [
+            2155,
+            4365
+          ]
+        ],
+        "pairs": [
+          {
+            "coarse_id": 32769,
+            "fine_id": 262145,
+            "coarse_count": 81,
+            "fine_count": 625,
+            "shared_children": 499,
+            "missing_children": 149,
+            "interlopers": 126,
+            "deficit": 0.22993827160493827,
+            "interloper_fraction": 0.2016,
+            "reciprocal_majority": true,
+            "interlopers_from_selected": 0,
+            "interlopers_from_below_cut": 126
+          },
+          {
+            "coarse_id": 33207,
+            "fine_id": 265623,
+            "coarse_count": 121,
+            "fine_count": 939,
+            "shared_children": 737,
+            "missing_children": 231,
+            "interlopers": 202,
+            "deficit": 0.23863636363636365,
+            "interloper_fraction": 0.21512247071352503,
+            "reciprocal_majority": true,
+            "interlopers_from_selected": 0,
+            "interlopers_from_below_cut": 202
+          },
+          {
+            "coarse_id": 33815,
+            "fine_id": 270516,
+            "coarse_count": 79,
+            "fine_count": 649,
+            "shared_children": 457,
+            "missing_children": 175,
+            "interlopers": 192,
+            "deficit": 0.27689873417721517,
+            "interloper_fraction": 0.29583975346687214,
+            "reciprocal_majority": true,
+            "interlopers_from_selected": 0,
+            "interlopers_from_below_cut": 192
+          },
+          {
+            "coarse_id": 34269,
+            "fine_id": 274096,
+            "coarse_count": 97,
+            "fine_count": 749,
+            "shared_children": 587,
+            "missing_children": 189,
+            "interlopers": 162,
+            "deficit": 0.24355670103092783,
+            "interloper_fraction": 0.2162883845126836,
+            "reciprocal_majority": true,
+            "interlopers_from_selected": 0,
+            "interlopers_from_below_cut": 162
+          },
+          {
+            "coarse_id": 35934,
+            "fine_id": 277808,
+            "coarse_count": 117,
+            "fine_count": 788,
+            "shared_children": 666,
+            "missing_children": 270,
+            "interlopers": 122,
+            "deficit": 0.28846153846153844,
+            "interloper_fraction": 0.1548223350253807,
+            "reciprocal_majority": true,
+            "interlopers_from_selected": 0,
+            "interlopers_from_below_cut": 122
+          },
+          {
+            "coarse_id": 48190,
+            "fine_id": 385616,
+            "coarse_count": 83,
+            "fine_count": 633,
+            "shared_children": 497,
+            "missing_children": 167,
+            "interlopers": 136,
+            "deficit": 0.25150602409638556,
+            "interloper_fraction": 0.21484992101105846,
+            "reciprocal_majority": true,
+            "interlopers_from_selected": 0,
+            "interlopers_from_below_cut": 136
+          },
+          {
+            "coarse_id": 49126,
+            "fine_id": 392317,
+            "coarse_count": 70,
+            "fine_count": 582,
+            "shared_children": 475,
+            "missing_children": 85,
+            "interlopers": 107,
+            "deficit": 0.15178571428571427,
+            "interloper_fraction": 0.18384879725085912,
+            "reciprocal_majority": true,
+            "interlopers_from_selected": 0,
+            "interlopers_from_below_cut": 107
+          },
+          {
+            "coarse_id": 58045,
+            "fine_id": 464244,
+            "coarse_count": 92,
+            "fine_count": 545,
+            "shared_children": 447,
+            "missing_children": 289,
+            "interlopers": 98,
+            "deficit": 0.39266304347826086,
+            "interloper_fraction": 0.1798165137614679,
+            "reciprocal_majority": true,
+            "interlopers_from_selected": 0,
+            "interlopers_from_below_cut": 98
+          }
+        ],
+        "matched_children": 4365,
+        "unmatched_coarse": [
+          [
+            51160,
+            75
+          ]
+        ],
+        "unmatched_fine": [
+          [
+            285628,
+            618
+          ]
+        ]
+      },
+      "strict_cuts": [
+        64,
+        513
+      ],
+      "same": true,
+      "strict_if_changed": null
+    },
+    "100": {
+      "nominal": {
+        "cuts": [
+          100,
+          800
+        ],
+        "eligible": [
+          2,
+          1
+        ],
+        "selection_matrix": [
+          [
+            260038,
+            202
+          ],
+          [
+            1167,
+            737
+          ]
+        ],
+        "pairs": [
+          {
+            "coarse_id": 33207,
+            "fine_id": 265623,
+            "coarse_count": 121,
+            "fine_count": 939,
+            "shared_children": 737,
+            "missing_children": 231,
+            "interlopers": 202,
+            "deficit": 0.23863636363636365,
+            "interloper_fraction": 0.21512247071352503,
+            "reciprocal_majority": true,
+            "interlopers_from_selected": 0,
+            "interlopers_from_below_cut": 202
+          }
+        ],
+        "matched_children": 737,
+        "unmatched_coarse": [
+          [
+            35934,
+            117
+          ]
+        ],
+        "unmatched_fine": []
+      },
+      "strict_cuts": [
+        100,
+        801
+      ],
+      "same": true,
+      "strict_if_changed": null
+    }
+  },
+  "qualifies": true,
+  "projections": {
+    "32": {
+      "original_steps": 519,
+      "original_seconds": 231.3,
+      "estimated_seconds": 316.7842950851457,
+      "remaining_seconds": 262.46097666014
+    },
+    "64": {
+      "original_steps": 965,
+      "original_seconds": 2354.0,
+      "estimated_seconds": 3638.5916974285133,
+      "remaining_seconds": 3118.2542318895134
+    }
+  }
+}

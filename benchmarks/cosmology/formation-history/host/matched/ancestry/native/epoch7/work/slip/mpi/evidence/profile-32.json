@@ -1,0 +1,956 @@
+{
+  "checkpoint": "a84e35ace8dd6c9d3eb7159cd4fe041529c829181d163beafde74812c4e1d5ae",
+  "groups": [
+    {
+      "id_sha256": "bdd9a3abf4fb4e6b73120ba89812ec8b187802f67429835b76b9e6d7e3b0339e",
+      "native": 32769,
+      "spheres": [
+        {
+          "absolute_change": 0.0,
+          "absolute_remainder": 0.0,
+          "absolute_work": 0.0,
+          "change_over_heat": null,
+          "change_over_work": null,
+          "count": 0,
+          "debt": 0.0,
+          "heat": 0.0,
+          "peak_over_heat": null,
+          "remainder": 0.0,
+          "signed_change": 0.0,
+          "signed_over_heat": null,
+          "work": 0.0,
+          "work_over_heat": null,
+          "work_share": null
+        },
+        {
+          "absolute_change": 0.2974490388915001,
+          "absolute_remainder": 0.0,
+          "absolute_work": 157143.3732220673,
+          "change_over_heat": 1.4620750733249126e-07,
+          "change_over_work": 1.8928513038291453e-06,
+          "count": 3,
+          "debt": -157143.3732220673,
+          "heat": 2034430.6822430785,
+          "peak_over_heat": 3.6035071421680525e-07,
+          "remainder": 0.0,
+          "signed_change": 0.20832459967277828,
+          "signed_over_heat": 1.0239945823225998e-07,
+          "work": -157143.3732220673,
+          "work_over_heat": 0.07724194026055858,
+          "work_share": 1.0
+        },
+        {
+          "absolute_change": 1.953797170585176,
+          "absolute_remainder": 0.0,
+          "absolute_work": 348658.86305783084,
+          "change_over_heat": 3.917947759592315e-07,
+          "change_over_work": 5.603750191375764e-06,
+          "count": 10,
+          "debt": -348658.86305783084,
+          "heat": 4986787.191844742,
+          "peak_over_heat": 1.2498933439885016e-06,
+          "remainder": 0.0,
+          "signed_change": -0.3310658054090254,
+          "signed_over_heat": -6.638859704108521e-08,
+          "work": -348658.86305783084,
+          "work_over_heat": 0.06991653135470031,
+          "work_share": 1.0
+        },
+        {
+          "absolute_change": 2.1088898849159214,
+          "absolute_remainder": 647291.9917845039,
+          "absolute_work": 408624.6801935972,
+          "change_over_heat": 3.075567558188982e-07,
+          "change_over_work": 5.160945941681195e-06,
+          "count": 38,
+          "debt": -1053147.8688067931,
+          "heat": 6856912.89499009,
+          "peak_over_heat": 1.2498933439885016e-06,
+          "remainder": -647291.9917845039,
+          "signed_change": -0.2907767255315967,
+          "signed_over_heat": -4.240636128600215e-08,
+          "work": -405855.8770222892,
+          "work_over_heat": 0.05959309771780144,
+          "work_share": 0.38698572627715055
+        },
+        {
+          "absolute_change": 2.1268980542674187,
+          "absolute_remainder": 864861.0625758986,
+          "absolute_work": 431256.695616159,
+          "change_over_heat": 2.730419374937445e-07,
+          "change_over_work": 4.931860944741062e-06,
+          "count": 99,
+          "debt": -1290689.449136198,
+          "heat": 7789638.74117743,
+          "peak_over_heat": 1.2498933439885016e-06,
+          "remainder": -864861.0625758986,
+          "signed_change": -0.2970075246554549,
+          "signed_over_heat": -3.8128536447450344e-08,
+          "work": -425828.38656029943,
+          "work_over_heat": 0.055362862123047966,
+          "work_share": 0.3327295632595258
+        }
+      ]
+    },
+    {
+      "id_sha256": "87cffac94d6561a360d0802b4b5f01a7d840f5c1f7f4b5eb5414aac503731310",
+      "native": 33207,
+      "spheres": [
+        {
+          "absolute_change": 0.0,
+          "absolute_remainder": 0.0,
+          "absolute_work": 0.0,
+          "change_over_heat": null,
+          "change_over_work": null,
+          "count": 0,
+          "debt": 0.0,
+          "heat": 0.0,
+          "peak_over_heat": null,
+          "remainder": 0.0,
+          "signed_change": 0.0,
+          "signed_over_heat": null,
+          "work": 0.0,
+          "work_over_heat": null,
+          "work_share": null
+        },
+        {
+          "absolute_change": 7.735109830066904,
+          "absolute_remainder": 0.0,
+          "absolute_work": 111400.7899116073,
+          "change_over_heat": 1.9441289644475533e-06,
+          "change_over_work": 6.943496393701021e-05,
+          "count": 5,
+          "debt": -111400.7899116073,
+          "heat": 3978702.0159256384,
+          "peak_over_heat": 4.740270033530735e-06,
+          "remainder": 0.0,
+          "signed_change": -4.066062908769709,
+          "signed_over_heat": -1.021957133882957e-06,
+          "work": -111400.7899116073,
+          "work_over_heat": 0.02799927953028422,
+          "work_share": 1.0
+        },
+        {
+          "absolute_change": 9.351904429911599,
+          "absolute_remainder": 1157309.5013425867,
+          "absolute_work": 194071.23805590265,
+          "change_over_heat": 1.196325126205194e-06,
+          "change_over_work": 4.818799799286983e-05,
+          "count": 13,
+          "debt": -1351380.7393984895,
+          "heat": 7817193.023084227,
+          "peak_over_heat": 4.740270033530735e-06,
+          "remainder": -1157309.5013425867,
+          "signed_change": -5.357944912715254,
+          "signed_over_heat": -6.854052211443679e-07,
+          "work": -194071.23805590265,
+          "work_over_heat": 0.02482620519703286,
+          "work_share": 0.1436095930613051
+        },
+        {
+          "absolute_change": 10.101438761620996,
+          "absolute_remainder": 1373293.114215926,
+          "absolute_work": 327541.4973766895,
+          "change_over_heat": 6.551119549873019e-07,
+          "change_over_work": 3.084018007649218e-05,
+          "count": 51,
+          "debt": -1687824.569038573,
+          "heat": 15419408.369393585,
+          "peak_over_heat": 4.740270033530735e-06,
+          "remainder": -1373293.114215926,
+          "signed_change": -5.813976106959997,
+          "signed_over_heat": -3.7705571884977897e-07,
+          "work": -314531.4548226469,
+          "work_over_heat": 0.021242157255970714,
+          "work_share": 0.19257692379036698
+        },
+        {
+          "absolute_change": 10.138579964843764,
+          "absolute_remainder": 1598203.2834125813,
+          "absolute_work": 359967.33536484,
+          "change_over_heat": 5.588606516795591e-07,
+          "change_over_work": 2.8165277703789274e-05,
+          "count": 124,
+          "debt": -1941119.7434408169,
+          "heat": 18141516.913695775,
+          "peak_over_heat": 4.740270033530735e-06,
+          "remainder": -1598203.2834125813,
+          "signed_change": -5.821750862267343,
+          "signed_over_heat": -3.2090761152791275e-07,
+          "work": -342916.4600282356,
+          "work_over_heat": 0.019842185032117456,
+          "work_share": 0.18382838140508137
+        }
+      ]
+    },
+    {
+      "id_sha256": "710be88abf48f22e489f5d1ec25e1d96800e3149f0123f3c20e58d29598996d6",
+      "native": 33815,
+      "spheres": [
+        {
+          "absolute_change": 0.23056587584869703,
+          "absolute_remainder": 0.0,
+          "absolute_work": 36503.15111553573,
+          "change_over_heat": 1.8842974001427143e-07,
+          "change_over_work": 6.316328010119879e-06,
+          "count": 1,
+          "debt": -36503.15111553573,
+          "heat": 1223617.2264061621,
+          "peak_over_heat": 1.8842974001427143e-07,
+          "remainder": 0.0,
+          "signed_change": -0.23056587584869703,
+          "signed_over_heat": -1.8842974001427143e-07,
+          "work": -36503.15111553573,
+          "work_over_heat": 0.029832165098515075,
+          "work_share": 1.0
+        },
+        {
+          "absolute_change": 0.4100682051030162,
+          "absolute_remainder": 0.0,
+          "absolute_work": 108028.57111638298,
+          "change_over_heat": 1.9783743694437892e-07,
+          "change_over_work": 3.7959236234017695e-06,
+          "count": 3,
+          "debt": -108028.57111638298,
+          "heat": 2072753.32432812,
+          "peak_over_heat": 2.237114876180478e-07,
+          "remainder": 0.0,
+          "signed_change": -0.4100682051030162,
+          "signed_over_heat": -1.9783743694437892e-07,
+          "work": -108028.57111638298,
+          "work_over_heat": 0.052118392405135945,
+          "work_share": 1.0
+        },
+        {
+          "absolute_change": 1.0602994054970623,
+          "absolute_remainder": 0.0,
+          "absolute_work": 228265.54635544002,
+          "change_over_heat": 1.9678848529302987e-07,
+          "change_over_work": 4.645026034047355e-06,
+          "count": 12,
+          "debt": -228265.54635544002,
+          "heat": 5388015.482299245,
+          "peak_over_heat": 4.4693239530863996e-07,
+          "remainder": 0.0,
+          "signed_change": -1.0261538461236341,
+          "signed_over_heat": -1.9045116880134507e-07,
+          "work": -228265.54635544002,
+          "work_over_heat": 0.042365421388513076,
+          "work_share": 1.0
+        },
+        {
+          "absolute_change": 1.1736414992639115,
+          "absolute_remainder": 527103.0235280743,
+          "absolute_work": 322429.85923744936,
+          "change_over_heat": 1.249444725346442e-07,
+          "change_over_work": 3.639990111460484e-06,
+          "count": 45,
+          "debt": -848344.811230647,
+          "heat": 9393304.685315214,
+          "peak_over_heat": 4.4693239530863996e-07,
+          "remainder": -527103.0235280743,
+          "signed_change": -0.9891040941383511,
+          "signed_over_heat": -1.0529884074607331e-07,
+          "work": -321241.7877025728,
+          "work_over_heat": 0.0343254977922213,
+          "work_share": 0.37953782105270434
+        },
+        {
+          "absolute_change": 1.2039748178120449,
+          "absolute_remainder": 598539.438334244,
+          "absolute_work": 339473.5416093087,
+          "change_over_heat": 1.1562842435969516e-07,
+          "change_over_work": 3.5465939763802515e-06,
+          "count": 99,
+          "debt": -934170.1548768274,
+          "heat": 10412446.805179479,
+          "peak_over_heat": 1.941025555252603e-06,
+          "remainder": -598539.438334244,
+          "signed_change": -1.0155152386293946,
+          "signed_over_heat": -9.752897254891572e-08,
+          "work": -335630.71654258337,
+          "work_over_heat": 0.0326026675536478,
+          "work_share": 0.3619070832364573
+        }
+      ]
+    },
+    {
+      "id_sha256": "5ee90f6a32f02e71d635f57f30826b72fba8282c2dc9698f5d983ebc8e522d06",
+      "native": 34269,
+      "spheres": [
+        {
+          "absolute_change": 0.29466899996623397,
+          "absolute_remainder": 0.0,
+          "absolute_work": 38269.7840073832,
+          "change_over_heat": 2.2985488832773423e-07,
+          "change_over_work": 7.699782154751252e-06,
+          "count": 1,
+          "debt": -38269.7840073832,
+          "heat": 1281978.3912800052,
+          "peak_over_heat": 2.2985488832773423e-07,
+          "remainder": 0.0,
+          "signed_change": -0.29466899996623397,
+          "signed_over_heat": -2.2985488832773423e-07,
+          "work": -38269.7840073832,
+          "work_over_heat": 0.02985212876261691,
+          "work_share": 1.0
+        },
+        {
+          "absolute_change": 0.5108042846476124,
+          "absolute_remainder": 0.0,
+          "absolute_work": 64901.52989847188,
+          "change_over_heat": 1.8822333225171e-07,
+          "change_over_work": 7.870450595643653e-06,
+          "count": 3,
+          "debt": -64901.52989847188,
+          "heat": 2713820.218444102,
+          "peak_over_heat": 2.2985488832773423e-07,
+          "remainder": 0.0,
+          "signed_change": -0.4927970209174859,
+          "signed_over_heat": -1.8158793923350537e-07,
+          "work": -64901.52989847188,
+          "work_over_heat": 0.02391519138127782,
+          "work_share": 1.0
+        },
+        {
+          "absolute_change": 2.402061439340038,
+          "absolute_remainder": 753912.3944007579,
+          "absolute_work": 369192.3957236639,
+          "change_over_heat": 2.1555697412913924e-07,
+          "change_over_work": 6.506259249006722e-06,
+          "count": 20,
+          "debt": -1120332.5523872117,
+          "heat": 11143510.661366833,
+          "peak_over_heat": 1.5319855732734133e-06,
+          "remainder": -753912.3944007579,
+          "signed_change": 0.5948533890668628,
+          "signed_over_heat": 5.33811477498869e-08,
+          "work": -366420.1579864539,
+          "work_over_heat": 0.033130707812180596,
+          "work_share": 0.32872479840706886
+        },
+        {
+          "absolute_change": 2.9158816463668202,
+          "absolute_remainder": 1040683.1831841156,
+          "absolute_work": 468683.1545676954,
+          "change_over_heat": 1.9542101422200454e-07,
+          "change_over_work": 6.221434711167239e-06,
+          "count": 59,
+          "debt": -1501922.3053557598,
+          "heat": 14921024.015637772,
+          "peak_over_heat": 1.6447975185230443e-06,
+          "remainder": -1040683.1831841156,
+          "signed_change": 0.15201576286310825,
+          "signed_over_heat": 1.0188024810079405e-08,
+          "work": -461239.1221716442,
+          "work_over_heat": 0.031410924215154304,
+          "work_share": 0.3105165014252241
+        },
+        {
+          "absolute_change": 2.9787814811197353,
+          "absolute_remainder": 1324334.9809828214,
+          "absolute_work": 498545.9758653933,
+          "change_over_heat": 1.828407997799164e-07,
+          "change_over_work": 5.974938371429162e-06,
+          "count": 133,
+          "debt": -1812921.6358420928,
+          "heat": 16291667.312247947,
+          "peak_over_heat": 7.938339376167708e-06,
+          "remainder": -1324334.9809828214,
+          "signed_change": 0.12627995542272386,
+          "signed_over_heat": 7.751199002682039e-09,
+          "work": -488586.6548592713,
+          "work_over_heat": 0.03060128630852843,
+          "work_share": 0.27349343575753066
+        }
+      ]
+    },
+    {
+      "id_sha256": "1c82bd7fde5634c0549f37a51f2c35f01d38730644d333ac0d93988d1b6eeb89",
+      "native": 35934,
+      "spheres": [
+        {
+          "absolute_change": 0.0,
+          "absolute_remainder": 0.0,
+          "absolute_work": 0.0,
+          "change_over_heat": null,
+          "change_over_work": null,
+          "count": 0,
+          "debt": 0.0,
+          "heat": 0.0,
+          "peak_over_heat": null,
+          "remainder": 0.0,
+          "signed_change": 0.0,
+          "signed_over_heat": null,
+          "work": 0.0,
+          "work_over_heat": null,
+          "work_share": null
+        },
+        {
+          "absolute_change": 0.06611203548800404,
+          "absolute_remainder": 0.0,
+          "absolute_work": 7149.589416317288,
+          "change_over_heat": 6.81367147455762e-08,
+          "change_over_work": 9.246969530462626e-06,
+          "count": 3,
+          "debt": -7149.589416317288,
+          "heat": 970285.0472739644,
+          "peak_over_heat": 1.0406388958145505e-07,
+          "remainder": 0.0,
+          "signed_change": 0.019804892885076697,
+          "signed_over_heat": 2.0411417181702375e-08,
+          "work": -7149.589416317288,
+          "work_over_heat": 0.007368545394370659,
+          "work_share": 1.0
+        },
+        {
+          "absolute_change": 0.21340264932573483,
+          "absolute_remainder": 0.0,
+          "absolute_work": 69365.34494928294,
+          "change_over_heat": 3.821047203770473e-08,
+          "change_over_work": 3.0765023872045326e-06,
+          "count": 16,
+          "debt": -69365.34494928294,
+          "heat": 5584925.753211232,
+          "peak_over_heat": 1.1897257589768948e-07,
+          "remainder": 0.0,
+          "signed_change": 0.023759526365802586,
+          "signed_over_heat": 4.254224212764384e-09,
+          "work": -69365.34494928294,
+          "work_over_heat": 0.012420101540185939,
+          "work_share": 1.0
+        },
+        {
+          "absolute_change": 0.5484736862650603,
+          "absolute_remainder": 754875.123107645,
+          "absolute_work": 196479.86821298843,
+          "change_over_heat": 5.024661991013725e-08,
+          "change_over_work": 2.791500682759533e-06,
+          "count": 56,
+          "debt": -941791.9078240851,
+          "heat": 10915633.4743704,
+          "peak_over_heat": 5.724215144535431e-07,
+          "remainder": -754875.123107645,
+          "signed_change": -0.19149867587865366,
+          "signed_over_heat": -1.7543523820975406e-08,
+          "work": -186916.78471644016,
+          "work_over_heat": 0.017999859437779552,
+          "work_share": 0.20652634400986625
+        },
+        {
+          "absolute_change": 0.6765078700121072,
+          "absolute_remainder": 1414628.1917786335,
+          "absolute_work": 242442.59696368795,
+          "change_over_heat": 5.033670991984007e-08,
+          "change_over_work": 2.7903836969434534e-06,
+          "count": 151,
+          "debt": -1642210.6427448522,
+          "heat": 13439652.116505604,
+          "peak_over_heat": 4.527298533534597e-05,
+          "remainder": -1414628.1917786335,
+          "signed_change": -0.2045382121091328,
+          "signed_over_heat": -1.5219010904153824e-08,
+          "work": -227582.4509662187,
+          "work_over_heat": 0.01803935063660893,
+          "work_share": 0.14630792999959663
+        }
+      ]
+    },
+    {
+      "id_sha256": "b44df18f3707ec678a78fa8e7ad10c63b287104b66988c3a2d2c2653547b0dba",
+      "native": 48190,
+      "spheres": [
+        {
+          "absolute_change": 0.0,
+          "absolute_remainder": 0.0,
+          "absolute_work": 0.0,
+          "change_over_heat": null,
+          "change_over_work": null,
+          "count": 0,
+          "debt": 0.0,
+          "heat": 0.0,
+          "peak_over_heat": null,
+          "remainder": 0.0,
+          "signed_change": 0.0,
+          "signed_over_heat": null,
+          "work": 0.0,
+          "work_over_heat": null,
+          "work_share": null
+        },
+        {
+          "absolute_change": 0.8824228456360288,
+          "absolute_remainder": 0.0,
+          "absolute_work": 244940.41191464342,
+          "change_over_heat": 3.7901601243829413e-07,
+          "change_over_work": 3.602602113462333e-06,
+          "count": 3,
+          "debt": -244940.41191464342,
+          "heat": 2328194.1044105412,
+          "peak_over_heat": 1.2197161852218285e-06,
+          "remainder": 0.0,
+          "signed_change": -0.13300923487986438,
+          "signed_over_heat": -5.71297876873286e-08,
+          "work": -244940.41191464342,
+          "work_over_heat": 0.10520618167129073,
+          "work_share": 1.0
+        },
+        {
+          "absolute_change": 1.2094541027777268,
+          "absolute_remainder": 0.0,
+          "absolute_work": 359143.3200940037,
+          "change_over_heat": 1.9034005159429597e-07,
+          "change_over_work": 3.367608514787799e-06,
+          "count": 12,
+          "debt": -326098.6194397022,
+          "heat": 6354175.553948265,
+          "peak_over_heat": 1.2197161852218285e-06,
+          "remainder": 0.0,
+          "signed_change": -0.05774119656189214,
+          "signed_over_heat": -9.087126421304769e-09,
+          "work": -326098.6194397022,
+          "work_over_heat": 0.05652083689611699,
+          "work_share": 1.0
+        },
+        {
+          "absolute_change": 1.2850130621588107,
+          "absolute_remainder": 0.0,
+          "absolute_work": 430073.6747592139,
+          "change_over_heat": 1.1015615075649256e-07,
+          "change_over_work": 2.987890534983926e-06,
+          "count": 45,
+          "debt": -392561.7846077912,
+          "heat": 11665377.315147992,
+          "peak_over_heat": 1.2197161852218285e-06,
+          "remainder": 0.0,
+          "signed_change": -0.11999838054512679,
+          "signed_over_heat": -1.0286712319995322e-08,
+          "work": -392561.7846077912,
+          "work_over_heat": 0.03686753228296738,
+          "work_share": 1.0
+        },
+        {
+          "absolute_change": 1.2962750571755892,
+          "absolute_remainder": 71756.15742259055,
+          "absolute_work": 446030.3261887,
+          "change_over_heat": 1.0180141412210474e-07,
+          "change_over_work": 2.906248703428251e-06,
+          "count": 105,
+          "debt": -477813.11167273216,
+          "heat": 12733369.849074831,
+          "peak_over_heat": 1.2197161852218285e-06,
+          "remainder": -71756.15742259055,
+          "signed_change": -0.12446745664550019,
+          "signed_over_heat": -9.77490311840299e-09,
+          "work": -406056.95425014157,
+          "work_over_heat": 0.03502845919622033,
+          "work_share": 0.8614174767133186
+        }
+      ]
+    },
+    {
+      "id_sha256": "fa64b81a3a4f22723bf07ab0932b61f537a321fab2ac50d91b11aefaa5ec769d",
+      "native": 49126,
+      "spheres": [
+        {
+          "absolute_change": 0.0,
+          "absolute_remainder": 0.0,
+          "absolute_work": 0.0,
+          "change_over_heat": null,
+          "change_over_work": null,
+          "count": 0,
+          "debt": 0.0,
+          "heat": 0.0,
+          "peak_over_heat": null,
+          "remainder": 0.0,
+          "signed_change": 0.0,
+          "signed_over_heat": null,
+          "work": 0.0,
+          "work_over_heat": null,
+          "work_share": null
+        },
+        {
+          "absolute_change": 0.6622902149715628,
+          "absolute_remainder": 229362.82164291144,
+          "absolute_work": 127848.28927829878,
+          "change_over_heat": 2.6334461150101043e-07,
+          "change_over_work": 5.180282182187801e-06,
+          "count": 4,
+          "debt": -357211.1109212102,
+          "heat": 2514918.42265784,
+          "peak_over_heat": 1.2535506528691925e-06,
+          "remainder": -229362.82164291144,
+          "signed_change": -0.6622902149715628,
+          "signed_over_heat": -2.6334461150101043e-07,
+          "work": -127848.28927829878,
+          "work_over_heat": 0.05083595878357952,
+          "work_share": 0.3579068102013719
+        },
+        {
+          "absolute_change": 1.2160333522697329,
+          "absolute_remainder": 939664.2368540466,
+          "absolute_work": 199988.4329262294,
+          "change_over_heat": 2.737116131980829e-07,
+          "change_over_work": 6.0805184303749025e-06,
+          "count": 11,
+          "debt": -1139652.669780276,
+          "heat": 4442753.9557472095,
+          "peak_over_heat": 2.194243655853686e-06,
+          "remainder": -939664.2368540466,
+          "signed_change": -0.9685950126804528,
+          "signed_over_heat": -2.1801680271478112e-07,
+          "work": -199988.4329262294,
+          "work_over_heat": 0.04501451912895638,
+          "work_share": 0.17548191499852933
+        },
+        {
+          "absolute_change": 1.7067112827876478,
+          "absolute_remainder": 1049042.295880071,
+          "absolute_work": 257970.90824781707,
+          "change_over_heat": 2.975015633474991e-07,
+          "change_over_work": 6.615906011960517e-06,
+          "count": 35,
+          "debt": -1306251.1727048424,
+          "heat": 5736814.501354771,
+          "peak_over_heat": 3.284664529971824e-06,
+          "remainder": -1049042.295880071,
+          "signed_change": -1.4504088206940757,
+          "signed_over_heat": -2.5282477241534584e-07,
+          "work": -257208.87682477137,
+          "work_over_heat": 0.044967622395128214,
+          "work_share": 0.197374370383618
+        },
+        {
+          "absolute_change": 1.7134090182720598,
+          "absolute_remainder": 1185794.178999198,
+          "absolute_work": 270281.11065197294,
+          "change_over_heat": 2.760961226278799e-07,
+          "change_over_work": 6.339359099638777e-06,
+          "count": 85,
+          "debt": -1451750.402206103,
+          "heat": 6205842.378240778,
+          "peak_over_heat": 3.284664529971824e-06,
+          "remainder": -1184169.058680967,
+          "signed_change": -1.4455580133593244,
+          "signed_over_heat": -2.3293501917286995e-07,
+          "work": -267581.343525136,
+          "work_over_heat": 0.04355268699695718,
+          "work_share": 0.1856230323891587
+        }
+      ]
+    },
+    {
+      "id_sha256": "6813f2ad007e312568f8e22b6a4fcdfa1acb702629fd6564123eb49be6b2f787",
+      "native": 58045,
+      "spheres": [
+        {
+          "absolute_change": 4.157483183003933,
+          "absolute_remainder": 0.0,
+          "absolute_work": 14883.374798692495,
+          "change_over_heat": 2.3350926862407554e-06,
+          "change_over_work": 0.0002793373975483818,
+          "count": 2,
+          "debt": -14883.374798692495,
+          "heat": 1780436.0432891543,
+          "peak_over_heat": 2.988684295137557e-06,
+          "remainder": 0.0,
+          "signed_change": -0.6304385700459534,
+          "signed_over_heat": -3.5409223062081433e-07,
+          "work": -14883.374798692495,
+          "work_over_heat": 0.008359398729761247,
+          "work_share": 1.0
+        },
+        {
+          "absolute_change": 7.620175324143929,
+          "absolute_remainder": 0.0,
+          "absolute_work": 137314.24948580412,
+          "change_over_heat": 2.3347872923091015e-06,
+          "change_over_work": 5.5494425033664996e-05,
+          "count": 4,
+          "debt": -137314.24948580412,
+          "heat": 3263755.695966456,
+          "peak_over_heat": 2.988684295137557e-06,
+          "remainder": 0.0,
+          "signed_change": 2.832253571094043,
+          "signed_over_heat": 8.67789698412265e-07,
+          "work": -137314.24948580412,
+          "work_over_heat": 0.042072465673673204,
+          "work_share": 1.0
+        },
+        {
+          "absolute_change": 9.68440599209157,
+          "absolute_remainder": 0.0,
+          "absolute_work": 252704.85062877642,
+          "change_over_heat": 1.115776799443783e-06,
+          "change_over_work": 3.832299209134679e-05,
+          "count": 15,
+          "debt": -252704.85062877642,
+          "heat": 8679519.055172384,
+          "peak_over_heat": 2.988684295137557e-06,
+          "remainder": 0.0,
+          "signed_change": 2.36483747492116,
+          "signed_over_heat": 2.7246181037091943e-07,
+          "work": -252704.85062877642,
+          "work_over_heat": 0.029115075273460234,
+          "work_share": 1.0
+        },
+        {
+          "absolute_change": 10.205246819299106,
+          "absolute_remainder": 40792.6470159349,
+          "absolute_work": 340541.8160868156,
+          "change_over_heat": 7.817997740803045e-07,
+          "change_over_work": 2.996767603041573e-05,
+          "count": 45,
+          "debt": -371834.60200324946,
+          "heat": 13053530.018353328,
+          "peak_over_heat": 2.988684295137557e-06,
+          "remainder": -40792.6470159349,
+          "signed_change": 2.015571879789121,
+          "signed_over_heat": 1.544081851388258e-07,
+          "work": -331041.9549873146,
+          "work_over_heat": 0.026088101502659597,
+          "work_share": 0.8930265922360568
+        },
+        {
+          "absolute_change": 10.28345468520929,
+          "absolute_remainder": 117963.5368677055,
+          "absolute_work": 369531.1697279146,
+          "change_over_heat": 7.325731235308334e-07,
+          "change_over_work": 2.7828382360224132e-05,
+          "count": 112,
+          "debt": -476297.9828056105,
+          "heat": 14037444.665790372,
+          "peak_over_heat": 5.125044839032713e-06,
+          "remainder": -117796.46228736873,
+          "signed_change": 1.9574138077642005,
+          "signed_over_heat": 1.3944231691502017e-07,
+          "work": -358501.5205182418,
+          "work_over_heat": 0.02632467507626028,
+          "work_share": 0.7580208866440944
+        }
+      ]
+    }
+  ],
+  "radii": [
+    50,
+    100,
+    200,
+    400,
+    800
+  ],
+  "side": 32,
+  "summary": [
+    {
+      "change_over_heat": {
+        "maximum": 2.3350926862407554e-06,
+        "median": 2.2985488832773423e-07,
+        "minimum": 1.8842974001427143e-07,
+        "n": 3
+      },
+      "change_over_work": {
+        "maximum": 0.0002793373975483818,
+        "median": 7.699782154751252e-06,
+        "minimum": 6.316328010119879e-06,
+        "n": 3
+      },
+      "peak_over_heat": {
+        "maximum": 2.988684295137557e-06,
+        "median": 2.2985488832773423e-07,
+        "minimum": 1.8842974001427143e-07,
+        "n": 3
+      },
+      "radius": 50,
+      "signed_over_heat": {
+        "maximum": -1.8842974001427143e-07,
+        "median": -2.2985488832773423e-07,
+        "minimum": -3.5409223062081433e-07,
+        "n": 3
+      },
+      "work_over_heat": {
+        "maximum": 0.02985212876261691,
+        "median": 0.029832165098515075,
+        "minimum": 0.008359398729761247,
+        "n": 3
+      },
+      "work_share": {
+        "maximum": 1.0,
+        "median": 1.0,
+        "minimum": 1.0,
+        "n": 3
+      }
+    },
+    {
+      "change_over_heat": {
+        "maximum": 2.3347872923091015e-06,
+        "median": 2.3059102422269466e-07,
+        "minimum": 6.81367147455762e-08,
+        "n": 8
+      },
+      "change_over_work": {
+        "maximum": 6.943496393701021e-05,
+        "median": 6.525366388915727e-06,
+        "minimum": 1.8928513038291453e-06,
+        "n": 8
+      },
+      "peak_over_heat": {
+        "maximum": 4.740270033530735e-06,
+        "median": 7.900334497193168e-07,
+        "minimum": 1.0406388958145505e-07,
+        "n": 8
+      },
+      "radius": 100,
+      "signed_over_heat": {
+        "maximum": 8.67789698412265e-07,
+        "median": -1.19358863460417e-07,
+        "minimum": -1.021957133882957e-06,
+        "n": 8
+      },
+      "work_over_heat": {
+        "maximum": 0.10520618167129073,
+        "median": 0.04645421222862636,
+        "minimum": 0.007368545394370659,
+        "n": 8
+      },
+      "work_share": {
+        "maximum": 1.0,
+        "median": 1.0,
+        "minimum": 0.3579068102013719,
+        "n": 8
+      }
+    },
+    {
+      "change_over_heat": {
+        "maximum": 1.196325126205194e-06,
+        "median": 2.446342936636111e-07,
+        "minimum": 3.821047203770473e-08,
+        "n": 8
+      },
+      "change_over_work": {
+        "maximum": 4.818799799286983e-05,
+        "median": 5.842134310875333e-06,
+        "minimum": 3.0765023872045326e-06,
+        "n": 8
+      },
+      "peak_over_heat": {
+        "maximum": 4.740270033530735e-06,
+        "median": 1.3909394586309575e-06,
+        "minimum": 1.1897257589768948e-07,
+        "n": 8
+      },
+      "radius": 200,
+      "signed_over_heat": {
+        "maximum": 2.7246181037091943e-07,
+        "median": -3.773786173119499e-08,
+        "minimum": -6.854052211443679e-07,
+        "n": 8
+      },
+      "work_over_heat": {
+        "maximum": 0.06991653135470031,
+        "median": 0.03774806460034684,
+        "minimum": 0.012420101540185939,
+        "n": 8
+      },
+      "work_share": {
+        "maximum": 1.0,
+        "median": 1.0,
+        "minimum": 0.1436095930613051,
+        "n": 8
+      }
+    },
+    {
+      "change_over_heat": {
+        "maximum": 7.817997740803045e-07,
+        "median": 2.4646128878475184e-07,
+        "minimum": 5.024661991013725e-08,
+        "n": 8
+      },
+      "change_over_work": {
+        "maximum": 3.084018007649218e-05,
+        "median": 5.691190326424217e-06,
+        "minimum": 2.791500682759533e-06,
+        "n": 8
+      },
+      "peak_over_heat": {
+        "maximum": 4.740270033530735e-06,
+        "median": 1.4473454312557729e-06,
+        "minimum": 4.4693239530863996e-07,
+        "n": 8
+      },
+      "radius": 400,
+      "signed_over_heat": {
+        "maximum": 1.544081851388258e-07,
+        "median": -2.997494255348878e-08,
+        "minimum": -3.7705571884977897e-07,
+        "n": 8
+      },
+      "work_over_heat": {
+        "maximum": 0.05959309771780144,
+        "median": 0.0328682110036878,
+        "minimum": 0.017999859437779552,
+        "n": 8
+      },
+      "work_share": {
+        "maximum": 1.0,
+        "median": 0.3450271612389642,
+        "minimum": 0.19257692379036698,
+        "n": 8
+      }
+    },
+    {
+      "change_over_heat": {
+        "maximum": 7.325731235308334e-07,
+        "median": 2.2794136863683045e-07,
+        "minimum": 5.033670991984007e-08,
+        "n": 8
+      },
+      "change_over_work": {
+        "maximum": 2.8165277703789274e-05,
+        "median": 5.453399658085112e-06,
+        "minimum": 2.7903836969434534e-06,
+        "n": 8
+      },
+      "peak_over_heat": {
+        "maximum": 4.527298533534597e-05,
+        "median": 4.01246728175128e-06,
+        "minimum": 1.2197161852218285e-06,
+        "n": 8
+      },
+      "radius": 800,
+      "signed_over_heat": {
+        "maximum": 1.3944231691502017e-07,
+        "median": -2.6673773675802082e-08,
+        "minimum": -3.2090761152791275e-07,
+        "n": 8
+      },
+      "work_over_heat": {
+        "maximum": 0.055362862123047966,
+        "median": 0.03160197693108811,
+        "minimum": 0.01803935063660893,
+        "n": 8
+      },
+      "work_share": {
+        "maximum": 0.8614174767133186,
+        "median": 0.3031114995085282,
+        "minimum": 0.14630792999959663,
+        "n": 8
+      }
+    }
+  ],
+  "whole": {
+    "absolute_change": 41.773374118891056,
+    "absolute_remainder": 60555518.00200103,
+    "absolute_work": 6773088.93739478,
+    "change_over_heat": 1.8974792188284486e-07,
+    "change_over_work": 6.167551394203142e-06,
+    "count": 32768,
+    "debt": -66371797.905810535,
+    "heat": 220151945.29868415,
+    "peak_over_heat": 0.01020405426742364,
+    "remainder": -60130011.09303131,
+    "signed_change": -14.2745614991776,
+    "signed_over_heat": -6.483958831165923e-08,
+    "work": -6241786.8127792245,
+    "work_over_heat": 0.03076551936984071,
+    "work_share": 0.10059749110049773
+  },
+  "work_digest": "10d7ab1bc9760840e3887592b96993dc67e635ad05a50439125d68adc2a05cf3"
+}

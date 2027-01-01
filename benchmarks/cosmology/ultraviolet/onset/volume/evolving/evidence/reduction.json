@@ -1,0 +1,15 @@
+{
+  "cpu": 1,
+  "folder": "",
+  "image_digest": "sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+  "memory": "2Gi",
+  "report": "bb5690810adcba14b41f2646d8fadc3738e945f6ba216351506d172071b7f1bc",
+  "spec": "d4473dadbd27037e617d871515bd749843545aff5671ce1ac07bfdbb89b3b97e",
+  "workflow": {
+    "ended": "2027-01-01T11:16:37",
+    "name": "om27-uv-join-64f25ba201",
+    "run_number": "1",
+    "started": "2027-01-01T11:16:31",
+    "status": "finished"
+  }
+}

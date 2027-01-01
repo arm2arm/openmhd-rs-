@@ -1,0 +1,21 @@
+{
+  "files": {
+    "cases.json": "401ada770cea670f75fe0df08d28a5b5edf4568c115998f87b276391dd606c20",
+    "compare.py": "e99e53ec129473935afe1b83c32a0b5df2acd72bf04123c3d0d0fde6152adc30",
+    "deadline.py": "e5286aab4dba82730fa9c36a3cb3715070562d1ec3923d38d4185ef16d466f49",
+    "output.py": "53c48a725ac40abe30910f44ed9ae606a33e85b0fb2430218e02ddaf27280741",
+    "output/cases.json": "41deb0b3a2a2ecfff86735fd9d9fb1ee8686720f9ee5394a3f2c18f0b30be01b",
+    "output/comparison.json": "85a1003055d96aa83591f0bd1cb7fc48bc0995c4fd0e074d87b4567be28a28c3",
+    "output/controls.json": "591626ef21616da26b57c3c3e08e7e58f5e83a6eed10720778b156f5013b6efc",
+    "output/records.tar.xz": "c2571d4dacd6c87213b4859924bf0f393d7e967cc1124387470f54de812217db",
+    "records.tar.xz": "f5d2665d4d00d0dbbc5d4299e1fad19d5a38a3846d806acdc958cbbd680ed0b3"
+  },
+  "spec": "b7f59441946be84a461bfafd2561ed8f2eac0c7b53faf6e0221766bef773ea10",
+  "workflow": {
+    "ended": "2026-12-31T12:15:21",
+    "name": "om26-g3b-904a914924-compare",
+    "run_number": "1",
+    "started": "2026-12-31T12:15:12",
+    "status": "finished"
+  }
+}

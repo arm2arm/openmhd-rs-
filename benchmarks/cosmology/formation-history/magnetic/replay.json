@@ -1,0 +1,18 @@
+{
+  "files": {
+    "budget-receipt.json": "41bca127b237c02d9c13efa449aa1c9c06874a92cb8f547731c6f56cde16a189",
+    "clock-controls.json": "9c4e21f0d06ae7cb15c0c9bb2d48ec703da514af4f5a9fd91da6cc2ff2a51981",
+    "clock_guard.py": "43695ecdeb8e7ee19f9f3587fcfcc6fc2c0c30514c32091278e74d42a7d3a944",
+    "output/receipt.json": "29c3b8ef1fb5391fba597014f78b58f697a252150bac23a690515f04a4581758",
+    "verification.json": "73395d648685c56a4a70b7f239e0761456cefe3c65cb7a4fa0eef3fe760d0839"
+  },
+  "spec": "7095bb65dcc614edcec10d7aee07bdc444085c4d7b16244903feeee96b18f67a",
+  "transcript": "BUNDLE c4a36006e458b3fff18c019888c7702ef9b6c7412e45bf4cb60a6fb92ad596b0\nRESULT b07d531266933fcb3d71c370f4b40ab8d83a3cf622a8b679125dff71c38f02a5\nBUNDLE c2571d4dacd6c87213b4859924bf0f393d7e967cc1124387470f54de812217db\nRESULT 85a1003055d96aa83591f0bd1cb7fc48bc0995c4fd0e074d87b4567be28a28c3\nRESULT 9c4e21f0d06ae7cb15c0c9bb2d48ec703da514af4f5a9fd91da6cc2ff2a51981\nBUDGET 576fe96d0b97f1fcaa48dbaa61f9d2f03aee92fda6395da3d59b42394f00c915\nFIGURE 36fe5052a85042f7d9ac5bbe88b86e29134d7b105a56bb2acf16a4ffd9f0b616\n",
+  "workflow": {
+    "ended": "2026-12-31T12:41:15",
+    "name": "om26-g3b-5b023a933a-verify",
+    "run_number": "1",
+    "started": "2026-12-31T12:41:06",
+    "status": "finished"
+  }
+}

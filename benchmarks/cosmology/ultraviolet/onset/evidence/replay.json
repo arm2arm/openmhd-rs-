@@ -1,0 +1,15 @@
+{
+  "manifest": "850d20653c5788ce6dabe1facfff46416de2d03964e1d3cbfa0095b280c259ed",
+  "package": "a2108ecd2a1b2608ac319f457617cbb5c27bf8090503136cbba5feb360428635",
+  "program": "8841d1ab607774165e4500d04782bc44f40589922eb3f723e5ed19a91828ee03",
+  "report": "VERIFIED 22 comparisons, 854 gap nodes, 6 thermal failures retained",
+  "result": "138ecd05e2853fb8283d6eeee7bf38803b1c58cdfdc5b25f442833594eea87bd",
+  "spec": "e511a147018aab9f818342ac4f258cb93087713a33ef40556e63f2d4ef66f5c9",
+  "workflow": {
+    "ended": "2026-12-30T21:21:32",
+    "name": "om26-onset-a2108ecd2a-replay",
+    "run_number": "1",
+    "started": "2026-12-30T21:21:23",
+    "status": "finished"
+  }
+}

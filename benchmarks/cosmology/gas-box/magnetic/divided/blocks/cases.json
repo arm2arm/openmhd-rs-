@@ -1,0 +1,193 @@
+{
+  "binary": "ad6b4fa1acf66b565d452307d840af16ce33f0f19cc5a09b45a54abea34036bd",
+  "cases": {
+    "coarse": {
+      "plan": "7eeb675752b03dfe381b061ac10b6cf79a8f6b109a728424a7c6c3cd0f4e7bdd",
+      "result": "6efc722a9a3e734644125e1e831ded81850ea0263730ed64c71e6b1034bbb8ab",
+      "workflow": {
+        "ended": "2026-12-31T11:05:25",
+        "name": "om26-mclock-7eeb675752-coarse",
+        "run_number": "1",
+        "started": "2026-12-31T11:05:07",
+        "status": "finished"
+      }
+    },
+    "from-2-to-3": {
+      "plan": "a2a0a5cd8fa335f52ff57af36c9b0c75495597c6cc99ac6022775b37017adf61",
+      "result": "088e1a59e3417596242e18318226494b1bda12ba7c004a302395e9c8b858c62d",
+      "workflow": {
+        "ended": "2026-12-31T11:05:19",
+        "name": "om26-mclock-a2a0a5cd8f-from-2-to-3",
+        "run_number": "1",
+        "started": "2026-12-31T11:05:01",
+        "status": "finished"
+      }
+    },
+    "from-3-to-2": {
+      "plan": "d814e5b1b779df5983fa11e94f970c4dee2cf4bcff1716f13d0a30c998496c25",
+      "result": "88ce15e4f68ce95035d05923e47eafd8942b2aaa954b842f43b596fb42ed629a",
+      "workflow": {
+        "ended": "2026-12-31T11:05:21",
+        "name": "om26-mclock-d814e5b1b7-from-3-to-2",
+        "run_number": "1",
+        "started": "2026-12-31T11:05:03",
+        "status": "finished"
+      }
+    },
+    "invalid-damage": {
+      "plan": "e8628565eaabbde4d35c8a1db2a851b0c41ae389cbb5b24ecebff846afc6aa2b",
+      "result": "39fa7d29038450215e985ba07ab36da9f1d41124896fb0dfcbecbc0f446ab307",
+      "workflow": {
+        "ended": "2026-12-31T11:05:30",
+        "name": "om26-mclock-e8628565ea-invalid-damage",
+        "run_number": "1",
+        "started": "2026-12-31T11:05:12",
+        "status": "finished"
+      }
+    },
+    "invalid-depth": {
+      "plan": "3665da3e6ea63491c4a62a3ff5696aef8c86356fed67a21dedc30f9708d2e07a",
+      "result": "c82a9bac950445e45cab9ec9200a82e847ea958eec148afb5d5ea2ec61a3eea2",
+      "workflow": {
+        "ended": "2026-12-31T11:05:37",
+        "name": "om26-mclock-3665da3e6e-invalid-depth",
+        "run_number": "1",
+        "started": "2026-12-31T11:05:19",
+        "status": "finished"
+      }
+    },
+    "invalid-eta": {
+      "plan": "e394acea5dc300f727ab20efd156c268d4f7259fe4ad66a2b5fc14e4f2ec2eae",
+      "result": "2942da9b89abf34a4feb3b6afff0e1105d28b8debeba484a9acb235e4f7abdfa",
+      "workflow": {
+        "ended": "2026-12-31T11:05:33",
+        "name": "om26-mclock-e394acea5d-invalid-eta",
+        "run_number": "1",
+        "started": "2026-12-31T11:05:15",
+        "status": "finished"
+      }
+    },
+    "invalid-forged": {
+      "plan": "37c1286791dab32389399670159299899c8dbc05fb18ed4872598b98a545216d",
+      "result": "20300e373b960937be52a66f38dc016bc04ed2af20e96ec888d6550d404631f3",
+      "workflow": {
+        "ended": "2026-12-31T11:05:35",
+        "name": "om26-mclock-37c1286791-invalid-forged",
+        "run_number": "1",
+        "started": "2026-12-31T11:05:16",
+        "status": "finished"
+      }
+    },
+    "invalid-shared-clock": {
+      "plan": "759e25f3bdd8811e8546a3c1d2f7cac163f8e432aa41f79ae9f527000375a31d",
+      "result": "863049f30586696c633fc1b8601cd571713122e6f27a20ff424df747b20b59cb",
+      "workflow": {
+        "ended": "2026-12-31T11:05:36",
+        "name": "om26-mclock-759e25f3bd-invalid-shared-clock",
+        "run_number": "1",
+        "started": "2026-12-31T11:05:21",
+        "status": "finished"
+      }
+    },
+    "seed-1": {
+      "plan": "96cfd8087628935cc6219fa394914caefae4151c8c9be1f760cd82e95d1e5c44",
+      "result": "29e1361291a42998721fcdf3be25c053b0cb13cb41b5d5f00a4320d1f6350bd0",
+      "workflow": {
+        "ended": "2026-12-31T11:04:59",
+        "name": "om26-mclock-96cfd80876-seed-1",
+        "run_number": "1",
+        "started": "2026-12-31T11:04:41",
+        "status": "finished"
+      }
+    },
+    "seed-2": {
+      "plan": "272986cb48e456d8c42764b1a1643dba41a9846d2f860b665b6124adffaca370",
+      "result": "01a28396789f9dacb922fad23feb267f8f9e3b062420333be8853f4e5c354138",
+      "workflow": {
+        "ended": "2026-12-31T11:05:04",
+        "name": "om26-mclock-272986cb48-seed-2",
+        "run_number": "1",
+        "started": "2026-12-31T11:04:45",
+        "status": "finished"
+      }
+    },
+    "seed-3": {
+      "plan": "f33141e2bb7605af1733ced5aa62633b30818e75adf9ab08bc21f41a57d130fc",
+      "result": "54e8f344af5062b3b1ee147f65447870052daa497c9aa8e906546e8df587082a",
+      "workflow": {
+        "ended": "2026-12-31T11:05:02",
+        "name": "om26-mclock-f33141e2bb-seed-3",
+        "run_number": "1",
+        "started": "2026-12-31T11:04:43",
+        "status": "finished"
+      }
+    },
+    "seed-reference": {
+      "plan": "d8c6820ae3f18c17121b0a3ac9769a315a273befde3d963801f5e8023a11d7ea",
+      "result": "07e45b909bf6ad8274e088acb3efdc16fd78f0b0fc94948d2cd37afb26182db1",
+      "workflow": {
+        "ended": "2026-12-31T11:04:57",
+        "name": "om26-mclock-d8c6820ae3-seed-reference",
+        "run_number": "1",
+        "started": "2026-12-31T11:04:39",
+        "status": "finished"
+      }
+    },
+    "shared": {
+      "plan": "fa4a369a5567de9935cdc01f476e19929bb2960bc697492d1c0425b5ad84ad15",
+      "result": "5425b823c708996998ddbe23f6118fffc316a57fe8c7ca073bf72530054892ca",
+      "workflow": {
+        "ended": "2026-12-31T11:05:27",
+        "name": "om26-mclock-fa4a369a55-shared",
+        "run_number": "1",
+        "started": "2026-12-31T11:05:09",
+        "status": "finished"
+      }
+    },
+    "zero-1": {
+      "plan": "e33d4e817fbbac805849546d97308dd2ade4ea030e9578e855a211b4b3a031ba",
+      "result": "4c84dc93f96b5de1aa7d4dda347d57c68f70ca50d71e6df3af3ff55b446d6da9",
+      "workflow": {
+        "ended": "2026-12-31T11:05:13",
+        "name": "om26-mclock-e33d4e817f-zero-1",
+        "run_number": "1",
+        "started": "2026-12-31T11:04:54",
+        "status": "finished"
+      }
+    },
+    "zero-2": {
+      "plan": "dbe2931f57cd46258164cb7e111f9bda6379dd97d589b0264d127a6b4fa3519b",
+      "result": "4980488c56e7dd4e3832b43a5db5e62d40e5d8d1a3a3dfcf61ad8a3b8a07493e",
+      "workflow": {
+        "ended": "2026-12-31T11:05:10",
+        "name": "om26-mclock-dbe2931f57-zero-2",
+        "run_number": "1",
+        "started": "2026-12-31T11:04:52",
+        "status": "finished"
+      }
+    },
+    "zero-3": {
+      "plan": "87c999c2357f2f979ad9a1e75be55042c051dd30dd039b51e1b083d156fe7422",
+      "result": "016dab43a39172a09b9186753b056052108a5a5093ca8b6ba122ba91503ff832",
+      "workflow": {
+        "ended": "2026-12-31T11:05:15",
+        "name": "om26-mclock-87c999c235-zero-3",
+        "run_number": "1",
+        "started": "2026-12-31T11:04:57",
+        "status": "finished"
+      }
+    },
+    "zero-reference": {
+      "plan": "f1df46d7d499047ef193d30032b967755b8fafc84ba9f6d68e9b81f0a4ad5e4e",
+      "result": "6caddec2ad763f3f37631ef3fb619623c0a62d36e08353679e0c3cec93c7c49b",
+      "workflow": {
+        "ended": "2026-12-31T11:05:11",
+        "name": "om26-mclock-f1df46d7d4-zero-reference",
+        "run_number": "1",
+        "started": "2026-12-31T11:04:50",
+        "status": "finished"
+      }
+    }
+  },
+  "revision": "68a316cbf68b613ecceb0d7d261c3d0300686476"
+}

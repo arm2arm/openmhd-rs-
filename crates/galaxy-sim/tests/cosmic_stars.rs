@@ -33,7 +33,15 @@ const CONFIG: StarConfig = StarConfig {
     wind: None,
 };
 
+#[path = "cosmic_stars/enrichment.rs"]
+mod enrichment;
+
 fn dense() -> Universe {
+    let (background, accuracy, gas, dark) = dense_inputs();
+    Universe::new(background, accuracy, START, gas, dark).unwrap()
+}
+
+fn dense_inputs() -> (FlatLambdaCdm, Accuracy, Gas, Vec<Dark>) {
     let background = FlatLambdaCdm::new(100.0, 1.0, 43.018_708_368_144_7).unwrap();
     let density = background.mean_density_today();
     let lattice =
@@ -72,7 +80,7 @@ fn dense() -> Universe {
         gas_steps: 4,
         cool: 100.0,
     };
-    Universe::new(background, accuracy, START, gas, dark).unwrap()
+    (background, accuracy, gas, dark)
 }
 
 fn close(got: f64, wanted: f64, tolerance: f64) {

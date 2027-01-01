@@ -1,8 +1,9 @@
 # Star formation in the expanding gas box
 
-Star formation is opt-in and nonmagnetic. The file-based driver supports
+Star formation is opt-in. The file-based driver supports
 a single process or [rank-owned sources](COSMIC_MPI.md), with
-a choice of gravity clocks and an optional central sink.
+a choice of gravity clocks and an optional central sink. The MPI driver
+also accepts an [initial magnetic field](COSMIC_MPI.md#magnetic-field-with-live-sources).
 Use the existing `gas` and `dark` modes for the source-free controls.
 The [G3 one-cell results](../../benchmarks/g3/one-zone/README.md) and
 [nonradiative boxes](../../benchmarks/cosmology/gas-box/README.md) have separate
@@ -39,7 +40,10 @@ The [thermal selection](../../crates/galaxy-sim/src/cosmic/thermal.rs)
 accepts either direct primordial rates, a generated primordial grid with
 passive metals, or `ThermalHistory::tabulated` for composition-dependent
 exchange. The latter binds the opening cell metal mass fraction for
-the entire implicit solve. Returned metals affect the next step. The
+the entire implicit solve. [Returned metals](../../benchmarks/cosmology/cooling-tables/coupled/feedback/expanding/README.md)
+affect the next step. If the final abundance exceeds the selected
+table after stellar or sink transfers, every owner rejects the trial.
+The passive grid still evaluates the zero-metal plane. The
 [lookup](../../benchmarks/cosmology/cooling-tables/MODEL.md)
 replaces the direct rates in the phase, cooling and heating calculations.
 It includes gross photoheating and adds signed CMB exchange exactly once.
@@ -110,8 +114,9 @@ in short-range gravity. Births, gas transfers and feedback always occur
 at synchronized outer boundaries. The [distributed restart](COSMIC_MPI.md#distributed-checkpoint)
 resumes at a common endpoint with a different number of ranks.
 [Paired winds](COSMIC_MPI.md#paired-stellar-winds) now run on cell
-owners. Sorting during evolution, splitting, merging and magnetic
-fields remain unsupported in this path.
+owners. With the [optional field](../../benchmarks/cosmology/formation-history/magnetic/README.md),
+gas and field updates share one Courant step. Gas reordering, splitting
+and merging remain unsupported in this path.
 
 ### Threaded cooling and births
 
@@ -172,7 +177,7 @@ stellar aperture. K08 can accompany winds in both the serial and MPI modes.
 
 The first-order split applies [G3's finite source and random star
 law](../../benchmarks/g3/one-zone/PROTOCOL.md#amendment-1-24-december-2026-star-particles-and-cold-gas)
-after the closing gravity kick. The fixed physical threshold uses G3's
+after the closing gravity kick. By default the physical threshold uses G3's
 ionized 10⁴ K convention calibrated at z = 0 with zero UV. It provides
 matched eligibility. [All nine synthetic epochs](../../benchmarks/cosmology/ultraviolet/reference/README.md)
 missed the pressure-continuity target at that fixed density. The H/He
@@ -180,7 +185,27 @@ rates use the accepted endpoint z = 1/a − 1. Direct rates include a cold
 extension to 0.01 K. Temperatures above 10⁸ K (10¹⁰ K with K08) or metal
 fractions outside 0–2% can reject the step. Tables impose their own
 density, temperature, abundance and epoch bounds. The source omits
-molecular cooling, delayed return and magnetic fields.
+molecular cooling and delayed return. The [MPI magnetic control](COSMIC_MPI.md#magnetic-field-with-live-sources)
+keeps the field on the gas mesh during source transfers.
+
+For the [pressure comparison](../../benchmarks/cosmology/ultraviolet/onset/volume/evolving/PROTOCOL.md),
+choose one experimental option with direct primordial rates. Both use
+the energy left after the wind reservation and include signed CMB exchange.
+
+| Option | Target pressure at the onset density |
+|---|---|
+| Omit the option | Retain the original fixed density calibrated at z = 0 without UV |
+| `--pressure-match ionized` | Fully ionized H/He at 10⁴ K |
+| `--pressure-match atomic` | H/He at 10⁴ K with ionization fractions from the current network |
+
+The moving choices recompute the density at activation and at the
+actual source endpoint after clock limits. Atomic matching requires
+a single resolved crossing. Both choices reject a relative mismatch
+above 10⁻⁹. Rejected trials leave the previous state intact. This
+matches the pressure at one density. It imposes neither thermal balance
+nor continuity of the pressure slope. Table cooling and pressure
+matching cannot be combined. Rank zero prints `PRESSURE` followed
+by the step, scale factor and threshold in kg/m³ for each such update.
 
 For Mpc/h, 10¹⁰ solar masses/h and km/s, the SI conversion factors are
 L = 1000 × `system::LENGTH` / h, M = `system::MASS` / h and V = 1000.
@@ -207,7 +232,11 @@ and after births make this a small-box implementation.
 The original direct zero-UV checkpoint has its historical layout.
 In the source header an enabled UV history adds `C3rad001` followed
 by 32 digest bytes. A table adds `C3tab001` and 32 more digest bytes
-before the UV or legacy header. These fields follow the common gravity
+before the UV or legacy header. A moving pressure rule instead prefixes
+the UV or legacy header with `C3join01` and the 32-byte digest of the
+rule and UV identity, including in the dark control. Restore recalculates
+the threshold at the saved scale factor and checks its exact value.
+These fields follow the common gravity
 clock on divided checkpoints. A resumed run must supply the original
 radiation, early-time policy, step bound, table bytes and composition
 policy. The driver also checks `radiation.txt` and `cooling.txt` when
@@ -242,6 +271,9 @@ for the registered tagged particle-block cases.
   changes above. It accumulates a² times each debit divided by MV² at the
   epoch of the kick, even if some energy was reserved at an earlier epoch.
   An event mass is independent of whether the gas ever leaves a galaxy.
+- Magnetic MPI stellar runs store the field and source state together
+  in `C3part04`. Repeat `--magnetic-seed` with the original value and
+  the same clock. The following formats apply with this flag omitted.
 - Distributed wind runs use `C3part03` for all clocks. The writer
   adds the local unspent joules to each gas record and the global
   wind budgets to the header. All readers must specify the original

@@ -1,0 +1,15 @@
+{
+  "passed": [
+    "keep zero heat",
+    "invalid heat",
+    "changed zero count",
+    "wrapping",
+    "ambiguous centre",
+    "boundary",
+    "physical radius",
+    "signed shells",
+    "empty sphere",
+    "zero gas",
+    "common IDs"
+  ]
+}

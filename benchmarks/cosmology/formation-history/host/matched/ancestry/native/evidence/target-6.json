@@ -1,0 +1,512 @@
+{
+  "index": 6,
+  "a": [
+    0.33265747906664017,
+    0.33265747906664017
+  ],
+  "selections": {
+    "64": {
+      "nominal": {
+        "cuts": [
+          64,
+          512
+        ],
+        "eligible": [
+          5,
+          5
+        ],
+        "selection_matrix": [
+          [
+            258499,
+            749
+          ],
+          [
+            501,
+            2395
+          ]
+        ],
+        "pairs": [
+          {
+            "coarse_id": 33925,
+            "fine_id": 270519,
+            "coarse_count": 68,
+            "fine_count": 637,
+            "shared_children": 500,
+            "missing_children": 44,
+            "interlopers": 137,
+            "deficit": 0.08088235294117647,
+            "interloper_fraction": 0.2150706436420722,
+            "reciprocal_majority": true,
+            "interlopers_from_selected": 0,
+            "interlopers_from_below_cut": 137,
+            "z0": {
+              "destinations": [
+                {
+                  "leader": 33815,
+                  "initial_count": 68,
+                  "final_count": 178,
+                  "retained": 66,
+                  "second": 1,
+                  "unique": true,
+                  "retained_fraction": 0.9705882352941176,
+                  "contribution": 0.3707865168539326
+                },
+                {
+                  "leader": 270472,
+                  "initial_count": 637,
+                  "final_count": 1481,
+                  "retained": 630,
+                  "second": 2,
+                  "unique": true,
+                  "retained_fraction": 0.989010989010989,
+                  "contribution": 0.42538825118163404
+                }
+              ],
+              "same_pair": true
+            }
+          },
+          {
+            "coarse_id": 34085,
+            "fine_id": 265651,
+            "coarse_count": 86,
+            "fine_count": 805,
+            "shared_children": 598,
+            "missing_children": 90,
+            "interlopers": 207,
+            "deficit": 0.1308139534883721,
+            "interloper_fraction": 0.2571428571428571,
+            "reciprocal_majority": true,
+            "interlopers_from_selected": 0,
+            "interlopers_from_below_cut": 207,
+            "z0": {
+              "destinations": [
+                {
+                  "leader": 33203,
+                  "initial_count": 86,
+                  "final_count": 255,
+                  "retained": 86,
+                  "second": 0,
+                  "unique": true,
+                  "retained_fraction": 1.0,
+                  "contribution": 0.33725490196078434
+                },
+                {
+                  "leader": 265399,
+                  "initial_count": 805,
+                  "final_count": 1951,
+                  "retained": 801,
+                  "second": 1,
+                  "unique": true,
+                  "retained_fraction": 0.9950310559006211,
+                  "contribution": 0.4105586878523834
+                }
+              ],
+              "same_pair": true
+            }
+          },
+          {
+            "coarse_id": 34290,
+            "fine_id": 274110,
+            "coarse_count": 68,
+            "fine_count": 531,
+            "shared_children": 393,
+            "missing_children": 151,
+            "interlopers": 138,
+            "deficit": 0.2775735294117647,
+            "interloper_fraction": 0.2598870056497175,
+            "reciprocal_majority": true,
+            "interlopers_from_selected": 0,
+            "interlopers_from_below_cut": 138,
+            "z0": {
+              "destinations": [
+                {
+                  "leader": 34164,
+                  "initial_count": 68,
+                  "final_count": 327,
+                  "retained": 66,
+                  "second": 2,
+                  "unique": true,
+                  "retained_fraction": 0.9705882352941176,
+                  "contribution": 0.2018348623853211
+                },
+                {
+                  "leader": 272892,
+                  "initial_count": 531,
+                  "final_count": 2367,
+                  "retained": 526,
+                  "second": 2,
+                  "unique": true,
+                  "retained_fraction": 0.9905838041431262,
+                  "contribution": 0.2222222222222222
+                }
+              ],
+              "same_pair": true
+            }
+          },
+          {
+            "coarse_id": 48216,
+            "fine_id": 385620,
+            "coarse_count": 66,
+            "fine_count": 549,
+            "shared_children": 409,
+            "missing_children": 119,
+            "interlopers": 140,
+            "deficit": 0.22537878787878787,
+            "interloper_fraction": 0.2550091074681239,
+            "reciprocal_majority": true,
+            "interlopers_from_selected": 0,
+            "interlopers_from_below_cut": 140,
+            "z0": {
+              "destinations": [
+                {
+                  "leader": 47348,
+                  "initial_count": 66,
+                  "final_count": 295,
+                  "retained": 66,
+                  "second": 0,
+                  "unique": true,
+                  "retained_fraction": 1.0,
+                  "contribution": 0.22372881355932203
+                },
+                {
+                  "leader": 378498,
+                  "initial_count": 549,
+                  "final_count": 2202,
+                  "retained": 535,
+                  "second": 2,
+                  "unique": true,
+                  "retained_fraction": 0.9744990892531876,
+                  "contribution": 0.242960944595822
+                }
+              ],
+              "same_pair": true
+            }
+          },
+          {
+            "coarse_id": 58046,
+            "fine_id": 464357,
+            "coarse_count": 74,
+            "fine_count": 622,
+            "shared_children": 495,
+            "missing_children": 97,
+            "interlopers": 127,
+            "deficit": 0.16385135135135134,
+            "interloper_fraction": 0.20418006430868169,
+            "reciprocal_majority": true,
+            "interlopers_from_selected": 0,
+            "interlopers_from_below_cut": 127,
+            "z0": {
+              "destinations": [
+                {
+                  "leader": 58023,
+                  "initial_count": 74,
+                  "final_count": 228,
+                  "retained": 73,
+                  "second": 1,
+                  "unique": true,
+                  "retained_fraction": 0.9864864864864865,
+                  "contribution": 0.3201754385964912
+                },
+                {
+                  "leader": 460814,
+                  "initial_count": 622,
+                  "final_count": 1691,
+                  "retained": 616,
+                  "second": 1,
+                  "unique": true,
+                  "retained_fraction": 0.9903536977491961,
+                  "contribution": 0.3642814902424601
+                }
+              ],
+              "same_pair": true
+            }
+          }
+        ],
+        "matched_children": 2395,
+        "unmatched_coarse": [],
+        "unmatched_fine": []
+      },
+      "strict": {
+        "cuts": [
+          64,
+          513
+        ],
+        "eligible": [
+          5,
+          5
+        ],
+        "selection_matrix": [
+          [
+            258499,
+            749
+          ],
+          [
+            501,
+            2395
+          ]
+        ],
+        "pairs": [
+          {
+            "coarse_id": 33925,
+            "fine_id": 270519,
+            "coarse_count": 68,
+            "fine_count": 637,
+            "shared_children": 500,
+            "missing_children": 44,
+            "interlopers": 137,
+            "deficit": 0.08088235294117647,
+            "interloper_fraction": 0.2150706436420722,
+            "reciprocal_majority": true,
+            "interlopers_from_selected": 0,
+            "interlopers_from_below_cut": 137,
+            "z0": {
+              "destinations": [
+                {
+                  "leader": 33815,
+                  "initial_count": 68,
+                  "final_count": 178,
+                  "retained": 66,
+                  "second": 1,
+                  "unique": true,
+                  "retained_fraction": 0.9705882352941176,
+                  "contribution": 0.3707865168539326
+                },
+                {
+                  "leader": 270472,
+                  "initial_count": 637,
+                  "final_count": 1481,
+                  "retained": 630,
+                  "second": 2,
+                  "unique": true,
+                  "retained_fraction": 0.989010989010989,
+                  "contribution": 0.42538825118163404
+                }
+              ],
+              "same_pair": true
+            }
+          },
+          {
+            "coarse_id": 34085,
+            "fine_id": 265651,
+            "coarse_count": 86,
+            "fine_count": 805,
+            "shared_children": 598,
+            "missing_children": 90,
+            "interlopers": 207,
+            "deficit": 0.1308139534883721,
+            "interloper_fraction": 0.2571428571428571,
+            "reciprocal_majority": true,
+            "interlopers_from_selected": 0,
+            "interlopers_from_below_cut": 207,
+            "z0": {
+              "destinations": [
+                {
+                  "leader": 33203,
+                  "initial_count": 86,
+                  "final_count": 255,
+                  "retained": 86,
+                  "second": 0,
+                  "unique": true,
+                  "retained_fraction": 1.0,
+                  "contribution": 0.33725490196078434
+                },
+                {
+                  "leader": 265399,
+                  "initial_count": 805,
+                  "final_count": 1951,
+                  "retained": 801,
+                  "second": 1,
+                  "unique": true,
+                  "retained_fraction": 0.9950310559006211,
+                  "contribution": 0.4105586878523834
+                }
+              ],
+              "same_pair": true
+            }
+          },
+          {
+            "coarse_id": 34290,
+            "fine_id": 274110,
+            "coarse_count": 68,
+            "fine_count": 531,
+            "shared_children": 393,
+            "missing_children": 151,
+            "interlopers": 138,
+            "deficit": 0.2775735294117647,
+            "interloper_fraction": 0.2598870056497175,
+            "reciprocal_majority": true,
+            "interlopers_from_selected": 0,
+            "interlopers_from_below_cut": 138,
+            "z0": {
+              "destinations": [
+                {
+                  "leader": 34164,
+                  "initial_count": 68,
+                  "final_count": 327,
+                  "retained": 66,
+                  "second": 2,
+                  "unique": true,
+                  "retained_fraction": 0.9705882352941176,
+                  "contribution": 0.2018348623853211
+                },
+                {
+                  "leader": 272892,
+                  "initial_count": 531,
+                  "final_count": 2367,
+                  "retained": 526,
+                  "second": 2,
+                  "unique": true,
+                  "retained_fraction": 0.9905838041431262,
+                  "contribution": 0.2222222222222222
+                }
+              ],
+              "same_pair": true
+            }
+          },
+          {
+            "coarse_id": 48216,
+            "fine_id": 385620,
+            "coarse_count": 66,
+            "fine_count": 549,
+            "shared_children": 409,
+            "missing_children": 119,
+            "interlopers": 140,
+            "deficit": 0.22537878787878787,
+            "interloper_fraction": 0.2550091074681239,
+            "reciprocal_majority": true,
+            "interlopers_from_selected": 0,
+            "interlopers_from_below_cut": 140,
+            "z0": {
+              "destinations": [
+                {
+                  "leader": 47348,
+                  "initial_count": 66,
+                  "final_count": 295,
+                  "retained": 66,
+                  "second": 0,
+                  "unique": true,
+                  "retained_fraction": 1.0,
+                  "contribution": 0.22372881355932203
+                },
+                {
+                  "leader": 378498,
+                  "initial_count": 549,
+                  "final_count": 2202,
+                  "retained": 535,
+                  "second": 2,
+                  "unique": true,
+                  "retained_fraction": 0.9744990892531876,
+                  "contribution": 0.242960944595822
+                }
+              ],
+              "same_pair": true
+            }
+          },
+          {
+            "coarse_id": 58046,
+            "fine_id": 464357,
+            "coarse_count": 74,
+            "fine_count": 622,
+            "shared_children": 495,
+            "missing_children": 97,
+            "interlopers": 127,
+            "deficit": 0.16385135135135134,
+            "interloper_fraction": 0.20418006430868169,
+            "reciprocal_majority": true,
+            "interlopers_from_selected": 0,
+            "interlopers_from_below_cut": 127,
+            "z0": {
+              "destinations": [
+                {
+                  "leader": 58023,
+                  "initial_count": 74,
+                  "final_count": 228,
+                  "retained": 73,
+                  "second": 1,
+                  "unique": true,
+                  "retained_fraction": 0.9864864864864865,
+                  "contribution": 0.3201754385964912
+                },
+                {
+                  "leader": 460814,
+                  "initial_count": 622,
+                  "final_count": 1691,
+                  "retained": 616,
+                  "second": 1,
+                  "unique": true,
+                  "retained_fraction": 0.9903536977491961,
+                  "contribution": 0.3642814902424601
+                }
+              ],
+              "same_pair": true
+            }
+          }
+        ],
+        "matched_children": 2395,
+        "unmatched_coarse": [],
+        "unmatched_fine": []
+      }
+    },
+    "100": {
+      "nominal": {
+        "cuts": [
+          100,
+          800
+        ],
+        "eligible": [
+          0,
+          1
+        ],
+        "selection_matrix": [
+          [
+            261339,
+            805
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "pairs": [],
+        "matched_children": 0,
+        "unmatched_coarse": [],
+        "unmatched_fine": [
+          [
+            265651,
+            805
+          ]
+        ]
+      },
+      "strict": {
+        "cuts": [
+          100,
+          801
+        ],
+        "eligible": [
+          0,
+          1
+        ],
+        "selection_matrix": [
+          [
+            261339,
+            805
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "pairs": [],
+        "matched_children": 0,
+        "unmatched_coarse": [],
+        "unmatched_fine": [
+          [
+            265651,
+            805
+          ]
+        ]
+      }
+    }
+  },
+  "qualifies": false
+}

@@ -1,0 +1,47 @@
+{
+  "end": {
+    "a": 0.3993653994771566,
+    "groups": 180841,
+    "index": 7,
+    "largest": [
+      939,
+      788,
+      749,
+      649,
+      633,
+      625,
+      618,
+      582,
+      545,
+      484
+    ],
+    "mapping": {
+      "count": 262144,
+      "sha256": "ad0d609ddc0e4bed95951d01db5ca3846b5c8ad472a6f3b2c1bc83c70b5d8942",
+      "stride": 1,
+      "values_sha256": "347fca9494d8d8051274277f0ae90a633e52917f30ee868e11ad5c768f94329d"
+    },
+    "particle_mass": 3.4374252770516995,
+    "phase_sha256": "f15688611f9ec6cdd54be7a29f9eb4012c78b05d2dda52c8160f5bf7b39e0c9e",
+    "rows_moved": 262142,
+    "side": 64,
+    "singletons": 161163,
+    "uncompressed": "2a4e4974d458a08f3c51f1d7249dee64086b19f1417a42baf0d3486354e6df35"
+  },
+  "plan": {
+    "inputs": {
+      "advance.py": "b7a4e6bda8d0f8c476b4db90609c873ee3283264179e2d9dcc1680f71c7f6026",
+      "cosmic_groups.py": "4e37746e80ac82c734930db1a19da6c2953e97c6e32b93bed76d8b4e70384704",
+      "lineage.py": "306dd320b86eca5dc5d8c2b08e8e148bccea5ae3037fce0eba5c4d8cfea4ec37",
+      "measure.py": "1e8a01019bfecfc9fa071201ba26817d308d18c67ff5e315cfc9540c67040e7e",
+      "opening.py": "762378d68e653ea9f73620723a8d87f07f799765da9b995cc2a54b8cafc8d2d9",
+      "previous.json": "b7f357c8ca35730e462c2f6695400fb7ac47418a0d1504b00e40a56c33b7d4e7",
+      "state.hdf5": "3eab4f0c27dfb9bcbd415d06de3760e24d8a4178d72c64fbd48e709bb8d2f3d0",
+      "trajectory.py": "e48488e4e3305af03d327084fe4c10558bf714c9d53d7629f733e1c0f71176c1"
+    },
+    "kind": "ref",
+    "parent": "om26-c3n30dad94254view764-view-7-64.1",
+    "side": 64
+  },
+  "plan_sha256": "b97b274f8823ef85410ed1ee76304d12fc72fd2f5cc5b86271443aa138d3201e"
+}

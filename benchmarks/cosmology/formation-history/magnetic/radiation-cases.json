@@ -1,0 +1,90 @@
+{
+  "direct": {
+    "plan": "6607effdabf5b26b3e4be80e512e864f966936d4c644ff8d15e4e312cf4b7972",
+    "result": "80f289b0d722d1ce940ddbe6b4586eac0cf984760cc844bc2a1028890ffe231c",
+    "workflow": {
+      "ended": "2026-12-31T11:41:27",
+      "name": "om26-uv-6607effdab-low-direct",
+      "run_number": "1",
+      "started": "2026-12-31T11:40:36",
+      "status": "finished"
+    }
+  },
+  "finetransfer": {
+    "plan": "37ba7c2026f026367b9f3953ee342938ff4be60cd8bcc5047ef5883eb255924d",
+    "result": "155e4a5ccb4d9ee2182206ae800dae14cb1e52438209fa025e9b5b5b7ac6d1c2",
+    "workflow": {
+      "ended": "2026-12-31T11:39:20",
+      "name": "om26-uv-37ba7c2026-low-finetransfer",
+      "run_number": "1",
+      "started": "2026-12-31T11:39:11",
+      "status": "finished"
+    }
+  },
+  "gridfine": {
+    "plan": "3c5884fa79d0c863684ba09da2c38d4b20d813bc52836700984361e7ed7f8113",
+    "result": "fe21b891cfd256577055c27fe52126a34c896aefdf420e0bebd9cd9da1a6e15d",
+    "workflow": {
+      "ended": "2026-12-31T11:41:28",
+      "name": "om26-uv-3c5884fa79-low-gridfine",
+      "run_number": "1",
+      "started": "2026-12-31T11:40:40",
+      "status": "finished"
+    }
+  },
+  "prefix": {
+    "plan": "321ab3d7cdf13366f08ad7b30c6a2f314f1025a2516d7176370805a25b07af04",
+    "result": "109f0a529998b8696a5134874ba66c3cafc8c6dd961512c776da26e18fc63710",
+    "workflow": {
+      "ended": "2026-12-31T11:41:04",
+      "name": "om26-uv-321ab3d7cd-low-prefix",
+      "run_number": "1",
+      "started": "2026-12-31T11:40:34",
+      "status": "finished"
+    }
+  },
+  "resume": {
+    "plan": "9fce2c445ec2c6e7b0d8f750a716b14187068b885ef18ddcd589aac8ccffb04d",
+    "result": "868d54117292bb84752359278a8022ccc0082cba8bb6d3e169458be6b5d75cfe",
+    "workflow": {
+      "ended": "2026-12-31T11:42:15",
+      "name": "om26-uv-9fce2c445e-low-resume",
+      "run_number": "1",
+      "started": "2026-12-31T11:41:51",
+      "status": "finished"
+    }
+  },
+  "transfer": {
+    "plan": "0c6d9483a8f97e4d0a0cc6e479335cd005467a81edaaaf5ccfaf78b274560da4",
+    "result": "6456f18ae471076f76c552a9efc3a71b37018dbef49d40c27bb7888e76f641a1",
+    "workflow": {
+      "ended": "2026-12-31T11:39:07",
+      "name": "om26-uv-0c6d9483a8-low-transfer",
+      "run_number": "1",
+      "started": "2026-12-31T11:38:55",
+      "status": "finished"
+    }
+  },
+  "zero": {
+    "plan": "ef1a35aa3d5da14876993a4af69e29531bc821c20eb9bd011006b99c9e2d90a4",
+    "result": "f58a6b5b1b3c808b07a9d0bb2ad8548459de39ad4d2872bd2eac7d59ebce4ef3",
+    "workflow": {
+      "ended": "2026-12-31T11:41:08",
+      "name": "om26-uv-ef1a35aa3d-low-zero",
+      "run_number": "1",
+      "started": "2026-12-31T11:40:38",
+      "status": "finished"
+    }
+  },
+  "zerotransfer": {
+    "plan": "f3e353a9eff82129ec473f5f670fdac8a9ca395456a8a8101b383797bf921ae5",
+    "result": "f5c016ef7fc1152a4bef142c5f93e9a39ba3671e7cc516f3053f9a26c41825c4",
+    "workflow": {
+      "ended": "2026-12-31T11:39:09",
+      "name": "om26-uv-f3e353a9ef-low-zerotransfer",
+      "run_number": "1",
+      "started": "2026-12-31T11:38:57",
+      "status": "finished"
+    }
+  }
+}

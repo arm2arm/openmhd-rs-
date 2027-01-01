@@ -1,0 +1,102 @@
+{
+  "mpi": {
+    "build_input": "3d3b446190be1e56fd510107121d0f4ea97ba0082b4fece1b0afe3cb60879e04",
+    "command": {
+      "argv": [
+        "cargo",
+        "test",
+        "--workspace",
+        "--locked",
+        "--offline",
+        "--no-fail-fast"
+      ],
+      "name": "full",
+      "seconds": 214.36729060098878,
+      "sha256": "a5517976e994506d2897bea90ad1665ac0de76a20ed2508f3b68ff3494236531",
+      "status": 0,
+      "warnings": 0
+    },
+    "cpu": 4,
+    "driver": "7befd4c6ece27a37435790cf26360106aa2e55aa3df5bc572ac187e601203ab3",
+    "failed": 0,
+    "filtered": 0,
+    "ignored": 0,
+    "measured": 0,
+    "memory": "16Gi",
+    "passed": 4,
+    "report": "f35bef3e0986b26122146c64c482190c22c076df5a2ccf971bb143c82215f203",
+    "rust": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+    "settings": {
+      "CARGO_PROFILE_TEST_DEBUG": "line-tables-only",
+      "CARGO_PROFILE_TEST_DEBUG_ASSERTIONS": "true",
+      "CARGO_PROFILE_TEST_INCREMENTAL": "false",
+      "CARGO_PROFILE_TEST_OPT_LEVEL": "1",
+      "CARGO_PROFILE_TEST_OVERFLOW_CHECKS": "true",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "RAYON_NUM_THREADS": "1",
+      "RUST_TEST_THREADS": "4"
+    },
+    "source": "9182f95d8adf5b3d4158c1ac189105e22e6c2820",
+    "spec": "b76eeabd9d6cb39dc0c1ec68d8f9d1157e5508663336ac91176265fe1135c676",
+    "summaries": 3,
+    "workflow": {
+      "ended": "2027-01-01T05:24:33",
+      "name": "om26-uv-d46cb32fb5-mpi",
+      "run_number": "1.12",
+      "started": "2027-01-01T05:20:26",
+      "status": "finished"
+    },
+    "workspace": "apps/openmhd-mpi"
+  },
+  "root": {
+    "build_input": "01901c97b4abab81aef5157614adaec0dc6a14ff70982866a90386d35664f8ba",
+    "command": {
+      "argv": [
+        "cargo",
+        "test",
+        "--workspace",
+        "--locked",
+        "--offline",
+        "--no-fail-fast"
+      ],
+      "name": "full",
+      "seconds": 2925.0093919939827,
+      "sha256": "25113b45230a70519acfab5b38b39b73000834c3095c2156d7c620d68d2a34c4",
+      "status": 0,
+      "warnings": 0
+    },
+    "cpu": 4,
+    "driver": "7befd4c6ece27a37435790cf26360106aa2e55aa3df5bc572ac187e601203ab3",
+    "failed": 0,
+    "filtered": 0,
+    "ignored": 114,
+    "measured": 0,
+    "memory": "16Gi",
+    "passed": 2102,
+    "report": "0ae8539752cb069e935ae8eb26dd894ea75da5be345e9518bbed050c99c05b6d",
+    "rust": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+    "settings": {
+      "CARGO_PROFILE_TEST_DEBUG": "line-tables-only",
+      "CARGO_PROFILE_TEST_DEBUG_ASSERTIONS": "true",
+      "CARGO_PROFILE_TEST_INCREMENTAL": "false",
+      "CARGO_PROFILE_TEST_OPT_LEVEL": "1",
+      "CARGO_PROFILE_TEST_OVERFLOW_CHECKS": "true",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "RAYON_NUM_THREADS": "1",
+      "RUST_TEST_THREADS": "4"
+    },
+    "source": "9182f95d8adf5b3d4158c1ac189105e22e6c2820",
+    "spec": "9f5285d4c383350a5b9d3bf7f0b3688b8020b7a907565196a1d424a55a807adb",
+    "summaries": 135,
+    "workflow": {
+      "ended": "2027-01-01T06:09:44",
+      "name": "om26-uv-9cfae10acd-root",
+      "run_number": "1.18",
+      "started": "2027-01-01T05:20:28",
+      "status": "finished"
+    },
+    "workspace": "."
+  }
+}

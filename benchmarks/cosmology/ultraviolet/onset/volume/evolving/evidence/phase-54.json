@@ -1,0 +1,45 @@
+{
+  "checkpoint": "6d27989974b8a5aa0225ca77f44e8a76de15a1c8609ab84083b0f4c5a5fa19ba",
+  "inputs": {
+    "PROTOCOL.md": "c304b0b360cd7f586245ba447529367bd81f59e2a92af8cc71eafa5ab340a427",
+    "build.json": "bd6d0faa1694b58bd025baa2afecae9c758159f47c88ac5c75c574f85a8605dc",
+    "compare.py": "e9cd7dabb35866c63aaa392299d2505014a1fa1dff3dc5b30c704534563d1cc4",
+    "cosmic_formation.py": "7989385d55e914bd1816f43d883b9b0de6abf588f3266ea538e413d5d2669496",
+    "parent.json": "f36fa3b19586bac29217e0f99ca90107531bc6016c8efcd9cfa315ce674da378",
+    "phase.py": "f3f7a1e513de9e4fdd201768ba6dafddbb0a7e91573fb449b5ca629a66b6d552",
+    "reference.py": "00592d15735b2eba97955288fb134418d3a81d952784970495b3675e27ea965f",
+    "response.py": "300b5576274979197a8ab730b2d98103f29429b29d3a8eca7e91b6b28148979c",
+    "solver.gz": "3f6bea514b2fa889526d9c70120634d963d8e04f7e71759b80aea15ed9dc549a",
+    "volume.py": "a0d97a1a37d271d849b968d7c491ac18d8fd5f49bed7caf7372209d3ba26b34a"
+  },
+  "parent": {
+    "donor": {
+      "ended": "2027-01-01T10:53:16",
+      "name": "om26-uv-1b70a2d70e-pair-fine-54-18",
+      "run_number": "1.2",
+      "started": "2027-01-01T09:30:38",
+      "status": "finished"
+    },
+    "report": "f9f6f711e160b2b3c5b9fd4b6f4d6c6f13e99b1b20ba6f00b1d0545c7e62ddc8",
+    "tag": "joinbox-b6c2827aed"
+  },
+  "passed": true,
+  "rows": {
+    "23997": {
+      "cold_fraction": 0.0,
+      "dense": true,
+      "energy_j_kg": 200723110.78982356,
+      "hot_limit_j_kg": 1714886255.7114813,
+      "nH": 0.09712850188974616,
+      "phase": "Ordinary"
+    },
+    "110448": {
+      "cold_fraction": 0.0,
+      "dense": false,
+      "energy_j_kg": 191515978.6975754,
+      "hot_limit_j_kg": 1554113876.8986387,
+      "nH": 0.08580570663483428,
+      "phase": "Ordinary"
+    }
+  }
+}

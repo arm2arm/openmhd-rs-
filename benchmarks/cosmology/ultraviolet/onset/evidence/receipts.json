@@ -1,0 +1,702 @@
+{
+  "build": {
+    "commands": [
+      {
+        "argv": [
+          "cargo",
+          "fmt",
+          "--all",
+          "--",
+          "--check"
+        ],
+        "name": "fmt",
+        "seconds": 2.489149938999617,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": 0,
+        "warnings": 0
+      },
+      {
+        "argv": [
+          "cargo",
+          "clippy",
+          "--locked",
+          "--offline",
+          "-p",
+          "galaxy-ism",
+          "--all-targets",
+          "--all-features"
+        ],
+        "name": "clippy",
+        "seconds": 1.8313116419958533,
+        "sha256": "27f4b0765083ea57548af59959af7c262bb2d7e65f486974d9c53d2501de8133",
+        "status": 0,
+        "warnings": 0
+      },
+      {
+        "argv": [
+          "cargo",
+          "build",
+          "--release",
+          "--locked",
+          "--offline",
+          "-p",
+          "galaxy-ism",
+          "--example",
+          "uv-onset"
+        ],
+        "name": "solver",
+        "seconds": 1.9240005380052025,
+        "sha256": "80ed20be90b7bc45ef7c9c413b769f7e5a1c7ea1e3244079a6fb3b9e04f53d05",
+        "status": 0,
+        "warnings": 0
+      },
+      {
+        "argv": [
+          "cargo",
+          "test",
+          "--release",
+          "--locked",
+          "--offline",
+          "-p",
+          "galaxy-ism",
+          "--test",
+          "onset",
+          "--no-run",
+          "--message-format=json"
+        ],
+        "name": "compile",
+        "seconds": 0.21280790800665272,
+        "sha256": "200ad81c812bf1a3e21583930523392d9d7d3aa8d881f06b560c960c904e36b8",
+        "status": 0,
+        "warnings": 0
+      }
+    ],
+    "cpu": 2,
+    "crates": 85,
+    "delta": {
+      "base": "516282f2b63edec3235d55cd97ea101a46df814e",
+      "base_plan": "a8b06f05128bb0d683f804da4943a35f5079fabfe53880fd0d3764de60b14a2d",
+      "files": [
+        "crates/galaxy-ism/examples/uv-onset.rs",
+        "crates/galaxy-ism/src/closure/onset.rs"
+      ],
+      "sha256": "f0941b4b00f03bf26f60e70435f69d2d513bd662e9018b6c16ec9f6a89fae5a9"
+    },
+    "format_diff": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "memory": "8Gi",
+    "methods": {
+      "tests": [
+        "density_outside_eos_refused",
+        "exact_node_once",
+        "failed_rate_propagates",
+        "marginal_and_endpoint_roots_are_unresolved",
+        "multiple_roots_are_not_selected",
+        "no_root_no_fallback"
+      ]
+    },
+    "mpi": false,
+    "plan": "04017a5234e016cb8379405f87ea94bb4d4823db03e0b7a4981b99609aa7734d",
+    "profile": {
+      "CARGO_PROFILE_RELEASE_CODEGEN_UNITS": "16",
+      "CARGO_PROFILE_RELEASE_LTO": "off"
+    },
+    "revision": "d4a6f64ef4598c6696855bbdbb226c58314ddf2d",
+    "rust": {
+      "cargo": {
+        "sha256": "3e345d27736d3fd84da125f6d9023c493bceaa3a8a6d5007cb3988a28fbca20e",
+        "url": "https://static.rust-lang.org/dist/2026-12-24/cargo-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+      },
+      "clippy-preview": {
+        "sha256": "f5c4516c2e69d95a10ee2103d723470654b9b8ab17c499827736df52299ea40f",
+        "url": "https://static.rust-lang.org/dist/2026-12-24/clippy-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+      },
+      "rust-std": {
+        "sha256": "6114df92459b012144a6cdefd7779549344a115cb145d55541a51cba7719b3b4",
+        "url": "https://static.rust-lang.org/dist/2026-12-24/rust-std-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+      },
+      "rustc": {
+        "sha256": "e4b015cbd2cc8abd44ab79e97f813e9f6053069ef1cb3093829d2f25e1a6baed",
+        "url": "https://static.rust-lang.org/dist/2026-12-24/rustc-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+      },
+      "rustfmt-preview": {
+        "sha256": "e7e9e6336f64abfb6931ebf86fe53f0f5a335d9f839b7e0f8e0a50ad2ea98e05",
+        "url": "https://static.rust-lang.org/dist/2026-12-24/rustfmt-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+      }
+    },
+    "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)\nbinary: rustc\ncommit-hash: 4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25\ncommit-date: 2026-12-22\nhost: x86_64-unknown-linux-gnu\nrelease: 1.101.0\nLLVM version: 23.1.8\n",
+    "solver": {
+      "gz": "8bc02196eb245b0ea5b47297cb8c35434ea6756ea32fda74b6b63cbd3900aa8f",
+      "raw": "04bb1689ee322ceeb4650ff10bc76e33e77b75f2f08c0a7765737fa52b66320f"
+    },
+    "status": "finished",
+    "tests": {
+      "gz": "2fa4640709d7eeaa05750fb976626afa0d3f7f67d522cefc7f293a0dfd5e7e77",
+      "raw": "66881339c13e05ad195e302bca454164d23d7d117a59f82df1e39f05562c7493"
+    }
+  },
+  "build_run": {
+    "ended": "2026-12-30T19:26:06",
+    "name": "om26-onset-a8b06f0512-build",
+    "run_number": "1.1",
+    "started": "2026-12-30T19:25:29",
+    "status": "finished"
+  },
+  "cases": {
+    "control-0": {
+      "inputs": {
+        "binary.000": "2fa4640709d7eeaa05750fb976626afa0d3f7f67d522cefc7f293a0dfd5e7e77",
+        "worker.py": "efa2c8e486cc83e485fdc8eed1cf2b20aa7aaec450fd412255c60f63b4069c12"
+      },
+      "log": "4f9137c08ad3160008fe683a69d67817a941b7477b5d57a1ab62bf011910af05",
+      "passed": true,
+      "plan": "fdd6c64b7bdf34c9ad541426a4fdc435a42a434428b005a3e513725d17e42dad",
+      "result": "7ebf0031e8cc002c006ef43c2fb453a5a6379bf5b4c53d40466e8510834b64b0",
+      "run": {
+        "ended": "2026-12-30T19:31:09",
+        "name": "om26-onset-fdd6c64b7b-control-0",
+        "run_number": "1",
+        "started": "2026-12-30T19:31:03",
+        "status": "finished"
+      },
+      "seconds": 0.021821103000547737
+    },
+    "control-1": {
+      "inputs": {
+        "binary.000": "2fa4640709d7eeaa05750fb976626afa0d3f7f67d522cefc7f293a0dfd5e7e77",
+        "worker.py": "efa2c8e486cc83e485fdc8eed1cf2b20aa7aaec450fd412255c60f63b4069c12"
+      },
+      "log": "c6e2f781ffedd8437ec04718732137a9f0b6a1127de0b8c3cfcd99b830d0962a",
+      "passed": true,
+      "plan": "05c5b6f852ac29ccdfd47de26623ef47cbb169f0a38eb806a5d417e537692c7b",
+      "result": "57d7eee033910f922dd4f3735fb1399a457d72ce962d0a5722226df8eb3be48b",
+      "run": {
+        "ended": "2026-12-30T19:29:01",
+        "name": "om26-onset-05c5b6f852-control-1",
+        "run_number": "1",
+        "started": "2026-12-30T19:28:55",
+        "status": "finished"
+      },
+      "seconds": 0.011762887996155769
+    },
+    "control-2": {
+      "inputs": {
+        "binary.000": "2fa4640709d7eeaa05750fb976626afa0d3f7f67d522cefc7f293a0dfd5e7e77",
+        "worker.py": "efa2c8e486cc83e485fdc8eed1cf2b20aa7aaec450fd412255c60f63b4069c12"
+      },
+      "log": "9b99e4583c50e777c46a563d5f4a3b424afebdc79dd80256451102ef12361d21",
+      "passed": true,
+      "plan": "4909657d6837c42b7726df754ac8ba2a68527beb9801e11dfb7afedf56e5406f",
+      "result": "3ed171d1c278cf760b42c2bc54231eb7d45c1293a9eec1bada21f2c5cf5df699",
+      "run": {
+        "ended": "2026-12-30T19:29:09",
+        "name": "om26-onset-4909657d68-control-2",
+        "run_number": "1",
+        "started": "2026-12-30T19:28:59",
+        "status": "finished"
+      },
+      "seconds": 0.012611653000931256
+    },
+    "control-3": {
+      "inputs": {
+        "binary.000": "2fa4640709d7eeaa05750fb976626afa0d3f7f67d522cefc7f293a0dfd5e7e77",
+        "worker.py": "efa2c8e486cc83e485fdc8eed1cf2b20aa7aaec450fd412255c60f63b4069c12"
+      },
+      "log": "9cf3f62eefdd4141cc06ebef2cc7212e1859f8c1613b22487bba151fbe686d8b",
+      "passed": true,
+      "plan": "9202578529b013ea70f2ac2c6e92cc43ee082af27e2d58e3c1706bd9f14c13ad",
+      "result": "3d8437ccea742ae01f4c902cf27cef896e2d30fcc79ccc6b03822eb894184fca",
+      "run": {
+        "ended": "2026-12-30T19:29:06",
+        "name": "om26-onset-9202578529-control-3",
+        "run_number": "1",
+        "started": "2026-12-30T19:28:57",
+        "status": "finished"
+      },
+      "seconds": 0.013147316996764857
+    },
+    "control-4": {
+      "inputs": {
+        "binary.000": "2fa4640709d7eeaa05750fb976626afa0d3f7f67d522cefc7f293a0dfd5e7e77",
+        "worker.py": "efa2c8e486cc83e485fdc8eed1cf2b20aa7aaec450fd412255c60f63b4069c12"
+      },
+      "log": "9e067ebb0b981d85e6aaf650c5305af976b35ef21ac2fbef69832e76dcab7e8d",
+      "passed": true,
+      "plan": "18ccda8f540b38b16d019ce68cefe71bbc629a5a6ea2d058dde8b552ecc4dea2",
+      "result": "189acc84eac1cdc2387d8edf61f1d32c18a19e6d559f3bb3319d3cbb3f91e8dc",
+      "run": {
+        "ended": "2026-12-30T19:29:53",
+        "name": "om26-onset-18ccda8f54-control-4",
+        "run_number": "1",
+        "started": "2026-12-30T19:29:44",
+        "status": "finished"
+      },
+      "seconds": 0.022457736005890183
+    },
+    "control-5": {
+      "inputs": {
+        "binary.000": "2fa4640709d7eeaa05750fb976626afa0d3f7f67d522cefc7f293a0dfd5e7e77",
+        "worker.py": "efa2c8e486cc83e485fdc8eed1cf2b20aa7aaec450fd412255c60f63b4069c12"
+      },
+      "log": "4fd70ff8ec2282d928a922b8261cdc3ec39f2c1e90bd98761aab7f63040d9db1",
+      "passed": true,
+      "plan": "1edcbf92281110ad2cf82157cada65dea281b7ff4632a0ae71d6394653c2a5ac",
+      "result": "1fe3998b5938f0b339ca00cdd0ee7bbabe5974d7fa033c2b3481a9276344873e",
+      "run": {
+        "ended": "2026-12-30T19:29:58",
+        "name": "om26-onset-1edcbf9228-control-5",
+        "run_number": "1",
+        "started": "2026-12-30T19:29:49",
+        "status": "finished"
+      },
+      "seconds": 0.01707529700070154
+    },
+    "synthetic-a200": {
+      "inputs": {
+        "binary.000": "8bc02196eb245b0ea5b47297cb8c35434ea6756ea32fda74b6b63cbd3900aa8f",
+        "compare.py": "e9cd7dabb35866c63aaa392299d2505014a1fa1dff3dc5b30c704534563d1cc4",
+        "reference.py": "00592d15735b2eba97955288fb134418d3a81d952784970495b3675e27ea965f",
+        "worker.py": "efa2c8e486cc83e485fdc8eed1cf2b20aa7aaec450fd412255c60f63b4069c12"
+      },
+      "log": "6eedb59ca37f45a196eb5a73d9ba6895a6a8df599549db85207e764df6c2f9ea",
+      "passed": false,
+      "plan": "55f0f07d16fa8502633a4f131c2ec455f4bf9b8f2bafa43ddaf13b33a82e05ec",
+      "result": "860f01734a4ef3d702f7ebe3633ce7b00d44d82505c3fabfe966fef73a584c8c",
+      "run": {
+        "ended": "2026-12-30T19:34:12",
+        "name": "om26-onset-55f0f07d16-synthetic-a200",
+        "run_number": "1",
+        "started": "2026-12-30T19:34:02",
+        "status": "finished"
+      },
+      "seconds": 1.934871222001675
+    },
+    "synthetic-a205": {
+      "inputs": {
+        "binary.000": "8bc02196eb245b0ea5b47297cb8c35434ea6756ea32fda74b6b63cbd3900aa8f",
+        "compare.py": "e9cd7dabb35866c63aaa392299d2505014a1fa1dff3dc5b30c704534563d1cc4",
+        "reference.py": "00592d15735b2eba97955288fb134418d3a81d952784970495b3675e27ea965f",
+        "worker.py": "efa2c8e486cc83e485fdc8eed1cf2b20aa7aaec450fd412255c60f63b4069c12"
+      },
+      "log": "691073f0eb67caf7685620d2eddde2fe211da86d48764a50f9fb59a5aa723859",
+      "passed": false,
+      "plan": "715e7ee1123cce2a30077fc2dcbfac73d3950f2bf1f3c1b2f84a0714b8cc92f5",
+      "result": "f642e14760f65135d6fd8be0fc23131e49ca4038296bb34ef6b81633036c8e4e",
+      "run": {
+        "ended": "2026-12-30T19:34:13",
+        "name": "om26-onset-715e7ee112-synthetic-a205",
+        "run_number": "1",
+        "started": "2026-12-30T19:34:04",
+        "status": "finished"
+      },
+      "seconds": 1.9416562429978512
+    },
+    "synthetic-q0": {
+      "inputs": {
+        "binary.000": "8bc02196eb245b0ea5b47297cb8c35434ea6756ea32fda74b6b63cbd3900aa8f",
+        "compare.py": "e9cd7dabb35866c63aaa392299d2505014a1fa1dff3dc5b30c704534563d1cc4",
+        "reference.py": "00592d15735b2eba97955288fb134418d3a81d952784970495b3675e27ea965f",
+        "worker.py": "efa2c8e486cc83e485fdc8eed1cf2b20aa7aaec450fd412255c60f63b4069c12"
+      },
+      "log": "d6f82f3b16e3fdda058aafacf898e5c3cb82d3755b2ac49bb0413201b5859951",
+      "passed": true,
+      "plan": "25c93338170c219d6fdaf8decb7a97f81d4b2ecf43fb451bbf63bb4658198e22",
+      "result": "1227927a1a453d46aff957cb4c98f6feb519911990c943553206697fae82c959",
+      "run": {
+        "ended": "2026-12-30T19:33:54",
+        "name": "om26-onset-25c9333817-synthetic-q0",
+        "run_number": "1",
+        "started": "2026-12-30T19:33:40",
+        "status": "finished"
+      },
+      "seconds": 3.2570117980067153
+    },
+    "synthetic-q1": {
+      "inputs": {
+        "binary.000": "8bc02196eb245b0ea5b47297cb8c35434ea6756ea32fda74b6b63cbd3900aa8f",
+        "compare.py": "e9cd7dabb35866c63aaa392299d2505014a1fa1dff3dc5b30c704534563d1cc4",
+        "reference.py": "00592d15735b2eba97955288fb134418d3a81d952784970495b3675e27ea965f",
+        "worker.py": "efa2c8e486cc83e485fdc8eed1cf2b20aa7aaec450fd412255c60f63b4069c12"
+      },
+      "log": "1cbe98a70e059d626c78b5fe6b10e7239bd0d38843df740feee547c27ea1f122",
+      "passed": true,
+      "plan": "b38bb301988f7c7a69bf5c3b80ea99820e7cac974020d8c726dd97049944c207",
+      "result": "2624edd8f70348d7f19a5ac8df822a6c2ea5c94eff6a9d6bc077f0f68a458bc1",
+      "run": {
+        "ended": "2026-12-30T19:33:55",
+        "name": "om26-onset-b38bb30198-synthetic-q1",
+        "run_number": "1",
+        "started": "2026-12-30T19:33:44",
+        "status": "finished"
+      },
+      "seconds": 3.046466273997794
+    },
+    "synthetic-q2": {
+      "inputs": {
+        "binary.000": "8bc02196eb245b0ea5b47297cb8c35434ea6756ea32fda74b6b63cbd3900aa8f",
+        "compare.py": "e9cd7dabb35866c63aaa392299d2505014a1fa1dff3dc5b30c704534563d1cc4",
+        "reference.py": "00592d15735b2eba97955288fb134418d3a81d952784970495b3675e27ea965f",
+        "worker.py": "efa2c8e486cc83e485fdc8eed1cf2b20aa7aaec450fd412255c60f63b4069c12"
+      },
+      "log": "df76a115c4f181bd2be49b42f0630a8cbcd2e7e3ac47bd50f50882c47b81ad77",
+      "passed": true,
+      "plan": "d7616bf4825252805cd3a758933b5bc1d4377e46e4b5b673a24e31e2acddcfcc",
+      "result": "67c33fddc99ece8d8ba753dff933755334ebdd5194fceef336f14477932caf0f",
+      "run": {
+        "ended": "2026-12-30T19:34:00",
+        "name": "om26-onset-d7616bf482-synthetic-q2",
+        "run_number": "1",
+        "started": "2026-12-30T19:33:47",
+        "status": "finished"
+      },
+      "seconds": 3.4647967499986407
+    },
+    "synthetic-q3": {
+      "inputs": {
+        "binary.000": "8bc02196eb245b0ea5b47297cb8c35434ea6756ea32fda74b6b63cbd3900aa8f",
+        "compare.py": "e9cd7dabb35866c63aaa392299d2505014a1fa1dff3dc5b30c704534563d1cc4",
+        "reference.py": "00592d15735b2eba97955288fb134418d3a81d952784970495b3675e27ea965f",
+        "worker.py": "efa2c8e486cc83e485fdc8eed1cf2b20aa7aaec450fd412255c60f63b4069c12"
+      },
+      "log": "7dcb71a334ca3c21c9ef1c9226b0eda8c68dc26fa0d34cedbefe14449d24d7fb",
+      "passed": true,
+      "plan": "8829ee873d98a30c85469c18727e61f36c8751b63b5e599e0baa6ed37f35bbae",
+      "result": "ac1dd1f7f4d16a8247248896734de0f498c035168171b3b1527a2457040fcf20",
+      "run": {
+        "ended": "2026-12-30T19:34:02",
+        "name": "om26-onset-8829ee873d-synthetic-q3",
+        "run_number": "1",
+        "started": "2026-12-30T19:33:52",
+        "status": "finished"
+      },
+      "seconds": 2.955217991999234
+    },
+    "synthetic-q4": {
+      "inputs": {
+        "binary.000": "8bc02196eb245b0ea5b47297cb8c35434ea6756ea32fda74b6b63cbd3900aa8f",
+        "compare.py": "e9cd7dabb35866c63aaa392299d2505014a1fa1dff3dc5b30c704534563d1cc4",
+        "reference.py": "00592d15735b2eba97955288fb134418d3a81d952784970495b3675e27ea965f",
+        "worker.py": "efa2c8e486cc83e485fdc8eed1cf2b20aa7aaec450fd412255c60f63b4069c12"
+      },
+      "log": "cec103afd44501a3b05ca4d849ff37fcaf3380978713f1028f755e3920b11908",
+      "passed": false,
+      "plan": "faf3a8cf6b2ba03c780cbb06d3e0a3cd6cf02bf31da5713e223ed6a068cce1cd",
+      "result": "2d5fbdfec6721af43cd34ef3ceda6c3df4e3f02de72501ee98fc4f046a579f16",
+      "run": {
+        "ended": "2026-12-30T19:33:56",
+        "name": "om26-onset-faf3a8cf6b-synthetic-q4",
+        "run_number": "1",
+        "started": "2026-12-30T19:33:47",
+        "status": "finished"
+      },
+      "seconds": 1.94962619200669
+    },
+    "synthetic-q5": {
+      "inputs": {
+        "binary.000": "8bc02196eb245b0ea5b47297cb8c35434ea6756ea32fda74b6b63cbd3900aa8f",
+        "compare.py": "e9cd7dabb35866c63aaa392299d2505014a1fa1dff3dc5b30c704534563d1cc4",
+        "reference.py": "00592d15735b2eba97955288fb134418d3a81d952784970495b3675e27ea965f",
+        "worker.py": "efa2c8e486cc83e485fdc8eed1cf2b20aa7aaec450fd412255c60f63b4069c12"
+      },
+      "log": "2c09c5e1e53b556b6e653517106637e758066ef0087078cf14baf3c4d23a0c3d",
+      "passed": false,
+      "plan": "85fe33a6e8ca2c59549f1af045bc5a54112e61dc48b07e14ffca10085327ceaa",
+      "result": "c34f2b8cc3cf89e23af2ee9b34e928f8d0de014758e96c4486234f29445393cb",
+      "run": {
+        "ended": "2026-12-30T19:34:05",
+        "name": "om26-onset-85fe33a6e8-synthetic-q5",
+        "run_number": "1",
+        "started": "2026-12-30T19:33:55",
+        "status": "finished"
+      },
+      "seconds": 2.000745552002627
+    },
+    "synthetic-q6": {
+      "inputs": {
+        "binary.000": "8bc02196eb245b0ea5b47297cb8c35434ea6756ea32fda74b6b63cbd3900aa8f",
+        "compare.py": "e9cd7dabb35866c63aaa392299d2505014a1fa1dff3dc5b30c704534563d1cc4",
+        "reference.py": "00592d15735b2eba97955288fb134418d3a81d952784970495b3675e27ea965f",
+        "worker.py": "efa2c8e486cc83e485fdc8eed1cf2b20aa7aaec450fd412255c60f63b4069c12"
+      },
+      "log": "73f897c7ec33cbb81c805878b867f63a8f6a950b3a475c5382cc3445641a4d7e",
+      "passed": false,
+      "plan": "efe3c082385b8549dfd189870b408013fba101b9a6d9ef630ee95d3343af203b",
+      "result": "a139cb7d6f91e072ca520d02403b19317e95e49a21257a2786925298e5bb920f",
+      "run": {
+        "ended": "2026-12-30T19:34:05",
+        "name": "om26-onset-efe3c08238-synthetic-q6",
+        "run_number": "1",
+        "started": "2026-12-30T19:33:56",
+        "status": "finished"
+      },
+      "seconds": 1.9362947730041924
+    },
+    "synthetic-q7": {
+      "inputs": {
+        "binary.000": "8bc02196eb245b0ea5b47297cb8c35434ea6756ea32fda74b6b63cbd3900aa8f",
+        "compare.py": "e9cd7dabb35866c63aaa392299d2505014a1fa1dff3dc5b30c704534563d1cc4",
+        "reference.py": "00592d15735b2eba97955288fb134418d3a81d952784970495b3675e27ea965f",
+        "worker.py": "efa2c8e486cc83e485fdc8eed1cf2b20aa7aaec450fd412255c60f63b4069c12"
+      },
+      "log": "87feccd067595884dabaafcd17b0cf65e55fc88b42c443fc5371a5552aad99f3",
+      "passed": false,
+      "plan": "d3dd6dac8b14cf24eea34e4f1350dcaf87ebe12b6c29728a1ad3af41e8bf98c5",
+      "result": "0c89f9a62bfdf073d2cad52c4e36a684a5949cf20e2830bad2c76d7349280c22",
+      "run": {
+        "ended": "2026-12-30T19:34:07",
+        "name": "om26-onset-d3dd6dac8b-synthetic-q7",
+        "run_number": "1",
+        "started": "2026-12-30T19:33:58",
+        "status": "finished"
+      },
+      "seconds": 2.0330303919981816
+    },
+    "synthetic-q8": {
+      "inputs": {
+        "binary.000": "8bc02196eb245b0ea5b47297cb8c35434ea6756ea32fda74b6b63cbd3900aa8f",
+        "compare.py": "e9cd7dabb35866c63aaa392299d2505014a1fa1dff3dc5b30c704534563d1cc4",
+        "reference.py": "00592d15735b2eba97955288fb134418d3a81d952784970495b3675e27ea965f",
+        "worker.py": "efa2c8e486cc83e485fdc8eed1cf2b20aa7aaec450fd412255c60f63b4069c12"
+      },
+      "log": "fbc28b7bcfdeed122730704acb3c4255d5a6136786ffa97c0ac8ddbf3a77aa62",
+      "passed": true,
+      "plan": "47208190079b1b2eff330c5fe5e97bc1db5e91bb63df75d6070c382daf938cd6",
+      "result": "b6e4e466475bf67b269e2b537aed92d47a09beba74ca611237e5211a16334fe3",
+      "run": {
+        "ended": "2026-12-30T19:34:12",
+        "name": "om26-onset-4720819007-synthetic-q8",
+        "run_number": "1",
+        "started": "2026-12-30T19:34:02",
+        "status": "finished"
+      },
+      "seconds": 1.4277878809953108
+    },
+    "zero-a200": {
+      "inputs": {
+        "binary.000": "8bc02196eb245b0ea5b47297cb8c35434ea6756ea32fda74b6b63cbd3900aa8f",
+        "compare.py": "e9cd7dabb35866c63aaa392299d2505014a1fa1dff3dc5b30c704534563d1cc4",
+        "reference.py": "00592d15735b2eba97955288fb134418d3a81d952784970495b3675e27ea965f",
+        "worker.py": "efa2c8e486cc83e485fdc8eed1cf2b20aa7aaec450fd412255c60f63b4069c12"
+      },
+      "log": "3bfc9e39244d83262c76f92c943866f3df11b40120f6a7d0336478299fcbb40e",
+      "passed": true,
+      "plan": "feb513d20f210a1bfe81226891eb7b79ddbe7d5682d8862ca11f9e636f7ee8be",
+      "result": "04f0678cf7119f7cabea2663b037b01b89fbdafeabec0c22afeb1068c0859b92",
+      "run": {
+        "ended": "2026-12-30T19:33:49",
+        "name": "om26-onset-feb513d20f-zero-a200",
+        "run_number": "1",
+        "started": "2026-12-30T19:33:37",
+        "status": "finished"
+      },
+      "seconds": 1.501046025994583
+    },
+    "zero-a205": {
+      "inputs": {
+        "binary.000": "8bc02196eb245b0ea5b47297cb8c35434ea6756ea32fda74b6b63cbd3900aa8f",
+        "compare.py": "e9cd7dabb35866c63aaa392299d2505014a1fa1dff3dc5b30c704534563d1cc4",
+        "reference.py": "00592d15735b2eba97955288fb134418d3a81d952784970495b3675e27ea965f",
+        "worker.py": "efa2c8e486cc83e485fdc8eed1cf2b20aa7aaec450fd412255c60f63b4069c12"
+      },
+      "log": "4309a4b136d9183332b810f6c40fdd304b0540f007f84339c92d34aebfce54e5",
+      "passed": true,
+      "plan": "2d98df4bd372ec6dc0e9c8a227625b94cfaee6efa4d4ed473141e8da1ffa7be7",
+      "result": "6d22e2e6c3ad94269b53b6c085c79ceccae46f6ee7136439f30da38f4bb7728f",
+      "run": {
+        "ended": "2026-12-30T19:33:50",
+        "name": "om26-onset-2d98df4bd3-zero-a205",
+        "run_number": "1",
+        "started": "2026-12-30T19:33:40",
+        "status": "finished"
+      },
+      "seconds": 1.4807367009998416
+    },
+    "zero-q0": {
+      "inputs": {
+        "binary.000": "8bc02196eb245b0ea5b47297cb8c35434ea6756ea32fda74b6b63cbd3900aa8f",
+        "compare.py": "e9cd7dabb35866c63aaa392299d2505014a1fa1dff3dc5b30c704534563d1cc4",
+        "reference.py": "00592d15735b2eba97955288fb134418d3a81d952784970495b3675e27ea965f",
+        "worker.py": "efa2c8e486cc83e485fdc8eed1cf2b20aa7aaec450fd412255c60f63b4069c12"
+      },
+      "log": "fe167dbb3bbec192e4589051b649e4396f4ceb3a8556cff339c934405933a4f7",
+      "passed": true,
+      "plan": "de2877da0a0c6646e3657eccae55d31ba407734272f86e044686f6100f4a5efb",
+      "result": "4d9c90f108890019613ac2ad6b260be15b57970349a97b675dc5dfc0369642d2",
+      "run": {
+        "ended": "2026-12-30T19:33:26",
+        "name": "om26-onset-de2877da0a-zero-q0",
+        "run_number": "1",
+        "started": "2026-12-30T19:33:16",
+        "status": "finished"
+      },
+      "seconds": 1.4451844669965794
+    },
+    "zero-q1": {
+      "inputs": {
+        "binary.000": "8bc02196eb245b0ea5b47297cb8c35434ea6756ea32fda74b6b63cbd3900aa8f",
+        "compare.py": "e9cd7dabb35866c63aaa392299d2505014a1fa1dff3dc5b30c704534563d1cc4",
+        "reference.py": "00592d15735b2eba97955288fb134418d3a81d952784970495b3675e27ea965f",
+        "worker.py": "efa2c8e486cc83e485fdc8eed1cf2b20aa7aaec450fd412255c60f63b4069c12"
+      },
+      "log": "c43dcc06e2728474b74b57b0ffda41f2026df98c40f44fa70cb79b30fd6b5004",
+      "passed": true,
+      "plan": "ee13d4b43661d4e4432f05b069bc5cb74fc9f4ec867429cc7105ee95d8a2cc71",
+      "result": "c19f2329b357b593ddd88cdce116b782263a20b939d032daddaf94604b85ecd4",
+      "run": {
+        "ended": "2026-12-30T19:33:30",
+        "name": "om26-onset-ee13d4b436-zero-q1",
+        "run_number": "1",
+        "started": "2026-12-30T19:33:21",
+        "status": "finished"
+      },
+      "seconds": 1.536642708000727
+    },
+    "zero-q2": {
+      "inputs": {
+        "binary.000": "8bc02196eb245b0ea5b47297cb8c35434ea6756ea32fda74b6b63cbd3900aa8f",
+        "compare.py": "e9cd7dabb35866c63aaa392299d2505014a1fa1dff3dc5b30c704534563d1cc4",
+        "reference.py": "00592d15735b2eba97955288fb134418d3a81d952784970495b3675e27ea965f",
+        "worker.py": "efa2c8e486cc83e485fdc8eed1cf2b20aa7aaec450fd412255c60f63b4069c12"
+      },
+      "log": "81eead0400a9bd5da8eef5e5fdda6657942d7ece7f44dd2a6d42e5ad0953bb8c",
+      "passed": true,
+      "plan": "2fa21fdc3627c2f0fdf001d5612a7eec02922eb9fce9a2d5b17aa8357bc90fc4",
+      "result": "8a059f070695ccc05d98139eb46f0ef103374fe90f72a8a1af109c706547df55",
+      "run": {
+        "ended": "2026-12-30T19:33:28",
+        "name": "om26-onset-2fa21fdc36-zero-q2",
+        "run_number": "1",
+        "started": "2026-12-30T19:33:19",
+        "status": "finished"
+      },
+      "seconds": 1.5152425460037193
+    },
+    "zero-q3": {
+      "inputs": {
+        "binary.000": "8bc02196eb245b0ea5b47297cb8c35434ea6756ea32fda74b6b63cbd3900aa8f",
+        "compare.py": "e9cd7dabb35866c63aaa392299d2505014a1fa1dff3dc5b30c704534563d1cc4",
+        "reference.py": "00592d15735b2eba97955288fb134418d3a81d952784970495b3675e27ea965f",
+        "worker.py": "efa2c8e486cc83e485fdc8eed1cf2b20aa7aaec450fd412255c60f63b4069c12"
+      },
+      "log": "01dc700d6c2283d8d6a5a789d37ee9d18aca1cc5bebd87fc16f8d91e74ab1487",
+      "passed": true,
+      "plan": "01f10af22fc6cca73d789ef01253d4ed5184aee336134654a3a9cf2e7a65aad3",
+      "result": "90bf5b19fa151ca6c8c7becf9cb0e69cfa9903d8fb8881658d6149723f5234f1",
+      "run": {
+        "ended": "2026-12-30T19:33:32",
+        "name": "om26-onset-01f10af22f-zero-q3",
+        "run_number": "1",
+        "started": "2026-12-30T19:33:23",
+        "status": "finished"
+      },
+      "seconds": 1.4420767230039928
+    },
+    "zero-q4": {
+      "inputs": {
+        "binary.000": "8bc02196eb245b0ea5b47297cb8c35434ea6756ea32fda74b6b63cbd3900aa8f",
+        "compare.py": "e9cd7dabb35866c63aaa392299d2505014a1fa1dff3dc5b30c704534563d1cc4",
+        "reference.py": "00592d15735b2eba97955288fb134418d3a81d952784970495b3675e27ea965f",
+        "worker.py": "efa2c8e486cc83e485fdc8eed1cf2b20aa7aaec450fd412255c60f63b4069c12"
+      },
+      "log": "5a396dc5f626bf9fdb65dfdc39d6da881593088a53dfd6a88fd407476694f44a",
+      "passed": true,
+      "plan": "d738d5d240f50052650d43b0bdbb5bb0f305fc6cd35bc71e5a38565421258e66",
+      "result": "2f2a7112f1fedabc9614106f6685672be131960323a040c342361224c65b4d4c",
+      "run": {
+        "ended": "2026-12-30T19:33:34",
+        "name": "om26-onset-d738d5d240-zero-q4",
+        "run_number": "1",
+        "started": "2026-12-30T19:33:25",
+        "status": "finished"
+      },
+      "seconds": 1.6009261379949749
+    },
+    "zero-q5": {
+      "inputs": {
+        "binary.000": "8bc02196eb245b0ea5b47297cb8c35434ea6756ea32fda74b6b63cbd3900aa8f",
+        "compare.py": "e9cd7dabb35866c63aaa392299d2505014a1fa1dff3dc5b30c704534563d1cc4",
+        "reference.py": "00592d15735b2eba97955288fb134418d3a81d952784970495b3675e27ea965f",
+        "worker.py": "efa2c8e486cc83e485fdc8eed1cf2b20aa7aaec450fd412255c60f63b4069c12"
+      },
+      "log": "1c40ee14177dfeb1e3aba252d70e8590cde91ff6ff5aa1227016f68ef983e5bb",
+      "passed": true,
+      "plan": "f653fd39b888f750b65c2796271053001addcdaea438ef856f39d2e35880b321",
+      "result": "9d698f0f83fe48ee3a09b82d6b3c61744b07a432d9ec4e503146346acffad20f",
+      "run": {
+        "ended": "2026-12-30T19:33:40",
+        "name": "om26-onset-f653fd39b8-zero-q5",
+        "run_number": "1",
+        "started": "2026-12-30T19:33:30",
+        "status": "finished"
+      },
+      "seconds": 1.4542667030036682
+    },
+    "zero-q6": {
+      "inputs": {
+        "binary.000": "8bc02196eb245b0ea5b47297cb8c35434ea6756ea32fda74b6b63cbd3900aa8f",
+        "compare.py": "e9cd7dabb35866c63aaa392299d2505014a1fa1dff3dc5b30c704534563d1cc4",
+        "reference.py": "00592d15735b2eba97955288fb134418d3a81d952784970495b3675e27ea965f",
+        "worker.py": "efa2c8e486cc83e485fdc8eed1cf2b20aa7aaec450fd412255c60f63b4069c12"
+      },
+      "log": "34062be003a70eeecad2029a1c50ede4ca7843e85fbffa6ad13839b2e522f5ce",
+      "passed": true,
+      "plan": "ea0835040d60278de12930fe82b2151bcb882d6033a11350dfb5ad3e491ed34d",
+      "result": "cbb42bbd395333778351e93168fa62c2ddee58ce44a9b34117f1ed2b4f32b8ae",
+      "run": {
+        "ended": "2026-12-30T19:33:41",
+        "name": "om26-onset-ea0835040d-zero-q6",
+        "run_number": "1",
+        "started": "2026-12-30T19:33:31",
+        "status": "finished"
+      },
+      "seconds": 1.539795298995159
+    },
+    "zero-q7": {
+      "inputs": {
+        "binary.000": "8bc02196eb245b0ea5b47297cb8c35434ea6756ea32fda74b6b63cbd3900aa8f",
+        "compare.py": "e9cd7dabb35866c63aaa392299d2505014a1fa1dff3dc5b30c704534563d1cc4",
+        "reference.py": "00592d15735b2eba97955288fb134418d3a81d952784970495b3675e27ea965f",
+        "worker.py": "efa2c8e486cc83e485fdc8eed1cf2b20aa7aaec450fd412255c60f63b4069c12"
+      },
+      "log": "9869d9238fe9cede30bfe24a9a51bb8d774d0d854f89e8a8cdc714813731e2a2",
+      "passed": true,
+      "plan": "b40706cf8c8b82b9c1fbbc263f25ced558a551ce8bbe6618b8d48a359b7c1ad2",
+      "result": "0fdb6f4ffbad97ccb4454d513d0f89ec765d8da702aeb45e36cb875dc9b3b087",
+      "run": {
+        "ended": "2026-12-30T19:33:43",
+        "name": "om26-onset-b40706cf8c-zero-q7",
+        "run_number": "1",
+        "started": "2026-12-30T19:33:33",
+        "status": "finished"
+      },
+      "seconds": 1.5209879640024155
+    },
+    "zero-q8": {
+      "inputs": {
+        "binary.000": "8bc02196eb245b0ea5b47297cb8c35434ea6756ea32fda74b6b63cbd3900aa8f",
+        "compare.py": "e9cd7dabb35866c63aaa392299d2505014a1fa1dff3dc5b30c704534563d1cc4",
+        "reference.py": "00592d15735b2eba97955288fb134418d3a81d952784970495b3675e27ea965f",
+        "worker.py": "efa2c8e486cc83e485fdc8eed1cf2b20aa7aaec450fd412255c60f63b4069c12"
+      },
+      "log": "fbc28b7bcfdeed122730704acb3c4255d5a6136786ffa97c0ac8ddbf3a77aa62",
+      "passed": true,
+      "plan": "0fdc72415fd55e415c772593b58f4e2ad272bc1a01462f748296b78ac9fd5c9c",
+      "result": "87f12b1681422a6e6e3f6064754d19b2f3a770e76205084f7dbcd6af63add1ea",
+      "run": {
+        "ended": "2026-12-30T19:33:46",
+        "name": "om26-onset-0fdc72415f-zero-q8",
+        "run_number": "1",
+        "started": "2026-12-30T19:33:36",
+        "status": "finished"
+      },
+      "seconds": 1.4931183630033047
+    }
+  },
+  "comparison.csv": "d919e577057744f8846c3ef5c48ea15b475029faacd58a12ee4a5d3e3a723d03",
+  "inputs": {
+    "records.json": "412d36072dec57c5051ba1fb3fe27c2c68351fa6b5eb514294f67bbca0240aa1",
+    "summary.py": "820c5ff22656bf190061b0766e2641dcb92a4426716722a565249e4b17800fe1"
+  },
+  "overview.json": "f20f0b05a4fc7aadf676836a7bebb89a40d5f3a0abcf4727dda4e37fe45f06bd",
+  "plan": "1080da3a02d938f07bd300d4a411d29ce05b300ccf539fb2ae90ffa0ddec679a",
+  "source": "d4a6f64ef4598c6696855bbdbb226c58314ddf2d"
+}

@@ -1,0 +1,98 @@
+{
+  "004": {
+    "100": {
+      "children_in_small_fine_groups": 0,
+      "coarse_children": 0,
+      "eligible": [
+        0,
+        0
+      ],
+      "fine": 0,
+      "fine_from_small_parents": 0,
+      "matched": 0,
+      "outside_pair_in_eligible": 0,
+      "shared": 0,
+      "shared_fraction": null
+    },
+    "64": {
+      "children_in_small_fine_groups": 0,
+      "coarse_children": 0,
+      "eligible": [
+        0,
+        0
+      ],
+      "fine": 0,
+      "fine_from_small_parents": 0,
+      "matched": 0,
+      "outside_pair_in_eligible": 0,
+      "shared": 0,
+      "shared_fraction": null
+    }
+  },
+  "011": {
+    "100": {
+      "children_in_small_fine_groups": 10262,
+      "coarse_children": 51032,
+      "deficit": {
+        "max": 0.4943502824858757,
+        "median": 0.22031772575250835,
+        "min": 0.11904761904761904
+      },
+      "eligible": [
+        29,
+        30
+      ],
+      "fine": 51176,
+      "fine_from_small_parents": 10406,
+      "from_below_cut": 9560,
+      "interloper_fraction": {
+        "max": 0.35366795366795367,
+        "median": 0.20189061444969614,
+        "min": 0.10955194485475135
+      },
+      "interlopers": 10072,
+      "matched": 29,
+      "outside_pair_in_eligible": 512,
+      "shared": 40258,
+      "shared_fraction": [
+        0.7888775670167738,
+        0.786657808347663
+      ]
+    },
+    "64": {
+      "children_in_small_fine_groups": 11529,
+      "coarse_children": 55032,
+      "deficit": {
+        "max": 0.4943502824858757,
+        "median": 0.21518463607213045,
+        "min": 0.11904761904761904
+      },
+      "eligible": [
+        35,
+        38
+      ],
+      "fine": 55983,
+      "fine_from_small_parents": 12480,
+      "from_below_cut": 10398,
+      "interloper_fraction": {
+        "max": 0.36894824707846413,
+        "median": 0.21704353205375204,
+        "min": 0.10955194485475135
+      },
+      "interlopers": 11034,
+      "matched": 34,
+      "outside_pair_in_eligible": 703,
+      "shared": 42800,
+      "shared_fraction": [
+        0.7777293211222561,
+        0.7645178000464427
+      ]
+    }
+  },
+  "matplotlib": "3.8.0",
+  "png": "6848344e848f533d150763e555326ec026b42fbce0c35b942546fb89cfbdc6db",
+  "source_shared_fraction": [
+    0.7880434782608696,
+    0.8055555555555556
+  ]
+}

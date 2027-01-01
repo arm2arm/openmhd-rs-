@@ -5,8 +5,9 @@ use super::{
     Gas, Input, K08Config, Motion, Output, Star, StarConfig, StellarSources, Universe, header,
 };
 use crate::{
-    cosmic::{GravityClock, ThermalHistory},
+    cosmic::{GravityClock, StellarField, ThermalHistory},
     gas::bounds,
+    magnetic::carried::{Carried, Heat},
 };
 use mhd_parallel::peers::{self, Peers, current, profile::phase, range};
 use pages::Layout;
@@ -15,6 +16,7 @@ use std::fs::{self, File, OpenOptions};
 use std::io::{Read, Write};
 use std::path::Path;
 
+mod field;
 mod pages;
 mod rows;
 
@@ -26,6 +28,8 @@ const MAGIC: &[u8; 8] = b"C3part01";
 const PARTICLES: &[u8; 8] = b"C3part02";
 // Adds a clock tag, wind budgets and one credit per gas row.
 const WIND: &[u8; 8] = b"C3part03";
+// Adds the seed, damped field ledgers and gas-ordered A and energy pages.
+const MAGNETIC: &[u8; 8] = b"C3part04";
 const MISMATCH: Error = Error::Setup("different distributed checkpoint settings or paths");
 
 // A rank with a local error stays in the same vote as all other ranks.
@@ -65,19 +69,27 @@ struct Settings<'a> {
     config: StarConfig,
     k08: Option<K08Config>,
     clock: GravityClock,
+    seed: Option<f64>,
 }
 
 impl Settings<'_> {
     fn key(self) -> Result<Output, Error> {
         let (mode, eta, depth) = self.clock.settings();
         let magic = match (self.config.wind, self.clock) {
+            _ if self.seed.is_some() => MAGNETIC,
             (Some(_), _) => WIND,
             (_, GravityClock::Particles(..)) => PARTICLES,
             _ => MAGIC,
         };
         let mut out = Output(magic.to_vec());
-        if self.config.wind.is_some() {
+        if self.config.wind.is_some() || self.seed.is_some() {
             out.number(mode as u64);
+        }
+        if let Some(seed) = self.seed {
+            if !seed.is_finite() || seed < 0. {
+                return Err(BAD);
+            }
+            out.put(&[seed]);
         }
         if self.clock != GravityClock::Shared && !(eta.is_finite() && eta > 0. && depth <= 16) {
             return Err(BAD);
@@ -98,6 +110,7 @@ impl Settings<'_> {
 }
 
 struct State {
+    field: Option<Carried>,
     sources: Box<StellarSources>,
     a: f64,
     width: f64,
@@ -155,6 +168,7 @@ impl State {
             accuracy: run.accuracy,
             config: s.config,
             k08: run.k08().map(|m| m.config),
+            seed: s.magnetic_seed,
             clock,
         };
         let mut out = settings.key()?;
@@ -200,6 +214,7 @@ impl State {
                 s.total.scaled_wind,
             ]);
         }
+        field::encode(run, settings, &mut out)?;
         if out.0.len() > END {
             return Err(BAD);
         }
@@ -256,6 +271,7 @@ impl State {
         sources.divided_stars = Some(stars);
         sources.last = input.budget()?;
         sources.total = input.budget()?;
+        sources.set_epoch(a)?;
         if !(start <= a
             && a <= 1.0
             && sources.threshold() == threshold
@@ -334,10 +350,12 @@ impl State {
             sources.last.scaled_wind = last;
             sources.total.scaled_wind = total;
         }
+        let field = field::decode(&mut input, settings, a)?;
         if input.0.iter().any(|&v| v != 0) {
             return Err(BAD);
         }
         Ok(Self {
+            field,
             sources,
             a,
             width,
@@ -378,6 +396,9 @@ impl Universe {
     /// Per-cell wind reserves, global budgets and an explicit clock tag.
     pub const DIVIDED_WIND_MAGIC: [u8; 8] = *WIND;
 
+    /// A damped magnetic field and its energy ledger in the same file.
+    pub const DIVIDED_MAGNETIC_MAGIC: [u8; 8] = *MAGNETIC;
+
     /// Collectively replace a file on a shared filesystem at a synchronized
     /// endpoint of a divided G3 run, with optional winds and one K08 sink.
     /// The caller records the *next* short-range dark clock as (eta, depth)
@@ -409,7 +430,8 @@ impl Universe {
             size,
             [self.gas.count(), self.particles(), s.star_count()],
             s.wind.is_some(),
-        )?;
+        )?
+        .with_field(s.magnetic_seed.is_some());
         let mut name = path.as_os_str().to_os_string();
         name.push(".part");
         let temp = Path::new(&name);
@@ -508,22 +530,54 @@ impl Universe {
         clock: GravityClock,
         thermal: impl Into<ThermalHistory>,
     ) -> Result<Self, Error> {
-        let thermal = thermal.into();
+        Self::read_source_checkpoint(
+            path,
+            Settings {
+                thermal: &thermal.into(),
+                background,
+                accuracy,
+                config,
+                k08,
+                clock,
+                seed: None,
+            },
+        )
+    }
+
+    /// Restore the coupled MPI box. Require the exact seed and clock as
+    /// well as the original source model and radiation history.
+    pub fn from_divided_magnetic_checkpoint(
+        path: &Path,
+        background: FlatLambdaCdm,
+        accuracy: Accuracy,
+        config: StarConfig,
+        k08: Option<K08Config>,
+        model: StellarField,
+        thermal: impl Into<ThermalHistory>,
+    ) -> Result<Self, Error> {
+        Self::read_source_checkpoint(
+            path,
+            Settings {
+                thermal: &thermal.into(),
+                background,
+                accuracy,
+                config,
+                k08,
+                clock: model.clock,
+                seed: Some(model.seed),
+            },
+        )
+    }
+
+    fn read_source_checkpoint(path: &Path, settings: Settings<'_>) -> Result<Self, Error> {
         let peers = team(path, false)?;
-        let settings = Settings {
-            thermal: &thermal,
-            background,
-            accuracy,
-            config,
-            k08,
-            clock,
-        };
         let mut bytes = [0; HEADER];
         let mut open = || -> Result<_, Error> {
             let mut file = File::open(path)?;
             file.read_exact(&mut bytes)?;
             let state = State::decode(&bytes, settings)?;
-            let layout = Layout::new(state.writers, state.counts, state.sources.wind.is_some())?;
+            let layout = Layout::new(state.writers, state.counts, state.sources.wind.is_some())?
+                .with_field(state.field.is_some());
             if file.metadata()?.len() != layout.length {
                 return Err(BAD);
             }
@@ -548,8 +602,8 @@ impl Universe {
         (gas.floor, gas.added, gas.faint, gas.cool) =
             (state.floor, state.added, state.faint, state.cool);
         let mut run = Self::with(
-            background,
-            accuracy,
+            settings.background,
+            settings.accuracy,
             state.a,
             gas,
             rows.dark,
@@ -558,6 +612,17 @@ impl Universe {
         )?;
         (run.steps, run.repeated, run.released, run.pace) =
             (state.steps, state.repeated, state.released, state.pace);
+        if let Some(mut field) = state.field {
+            let model = StellarField {
+                seed: settings.seed.ok_or(BAD)?,
+                clock: settings.clock,
+            };
+            let first = run.gas.own().start;
+            let values = run.gas.rows(|i| rows.field[i - first]);
+            field.potential = values.iter().map(|&[x, y, z, _]| [x, y, z]).collect();
+            field.heat.as_mut().ok_or(BAD)?.energy = values.iter().map(|r| r[3]).collect();
+            run.restore_stellar_field(model, field)?;
+        }
         Ok(run)
     }
 }

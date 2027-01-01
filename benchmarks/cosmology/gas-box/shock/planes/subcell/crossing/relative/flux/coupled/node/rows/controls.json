@@ -1,0 +1,25 @@
+{
+  "cpu": 1,
+  "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+  "launcher_revision": "ad41c35bd45063f3d61ddbfccbf33753b09b6db2",
+  "memory": "2Gi",
+  "runs": {
+    "limiter": {
+      "args": [
+        "python3",
+        "-B",
+        "check_flux.py",
+        "limiter"
+      ],
+      "command_sha256": "7c1f165f1f482faf83ee44eff5dfe039991ccf7698262426daaae33e5311c6f5",
+      "ended": "2026-12-30T20:53:07",
+      "name": "om26-nod-ad41c35b-limiter.1",
+      "output_sha256": "f7cffa0e61225b4e7d9f4f8e4cf1f96411316201019c5d3338ac1799224111c5",
+      "outputs": {},
+      "progress": "PASS limiter 6\n",
+      "receipt": "Wed Dec 30 08:53:02 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\nPython 3.11.6\n7c1f165f1f482faf83ee44eff5dfe039991ccf7698262426daaae33e5311c6f5  execute.sh\nfb7975c2c3e9513c2604bd018842658d7fb7056f2b49d4309543df5cbee62e16  packet.tar\nWed Dec 30 08:53:02 PM UTC 2026\nstatus 0\nf7cffa0e61225b4e7d9f4f8e4cf1f96411316201019c5d3338ac1799224111c5  progress\n",
+      "started": "2026-12-30T20:53:01"
+    }
+  },
+  "threads": 1
+}

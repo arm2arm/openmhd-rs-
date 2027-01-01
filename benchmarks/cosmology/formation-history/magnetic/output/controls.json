@@ -1,0 +1,1168 @@
+{
+  "builds": [
+    {
+      "commands": [
+        {
+          "argv": [
+            "cargo",
+            "fmt",
+            "--all",
+            "--",
+            "--check"
+          ],
+          "name": "fmt",
+          "seconds": 2.4950046879966976,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": 0,
+          "warnings": 0
+        },
+        {
+          "argv": [
+            "cargo",
+            "clippy",
+            "--locked",
+            "--offline",
+            "--workspace",
+            "--all-targets",
+            "--all-features"
+          ],
+          "name": "clippy",
+          "seconds": 19.88650479899661,
+          "sha256": "269cfab0495a070d3b6264139894916796bda6e8b593eed07569d1cd0a2f3df3",
+          "status": 0,
+          "warnings": 0
+        },
+        {
+          "argv": [
+            "cargo",
+            "test",
+            "--workspace",
+            "--locked",
+            "--offline",
+            "--no-run"
+          ],
+          "name": "workspace",
+          "seconds": 92.40158659400186,
+          "sha256": "3b5cede9aa1b27872a4c40c45f47c28e25ee0e49ec5578e7e39469aec28c6869",
+          "status": 0,
+          "warnings": 0
+        },
+        {
+          "argv": [
+            "cargo",
+            "build",
+            "--release",
+            "--locked",
+            "--offline",
+            "-p",
+            "galaxy-sim",
+            "--example",
+            "cosmic-box"
+          ],
+          "name": "solver",
+          "seconds": 35.74583726099809,
+          "sha256": "d41c04ba1346bf3ba44be53895cd8fddb367b2adf6389b8282ae6ff883d045b3",
+          "status": 0,
+          "warnings": 0
+        },
+        {
+          "argv": [
+            "cargo",
+            "test",
+            "--release",
+            "--locked",
+            "--offline",
+            "-p",
+            "galaxy-sim",
+            "--test",
+            "cosmic_ids",
+            "--test",
+            "cosmic_carbon",
+            "--test",
+            "cosmic_uv",
+            "--test",
+            "cosmic_cooling",
+            "--test",
+            "cosmic_magnetic_divided",
+            "--test",
+            "cosmic_blocks",
+            "--test",
+            "cosmic_magnetic",
+            "--test",
+            "system",
+            "--test",
+            "cosmic_source_restart",
+            "--lib",
+            "--no-run",
+            "--message-format=json"
+          ],
+          "name": "compile",
+          "seconds": 18.87683069999912,
+          "sha256": "4d200900f1fda0e5dedd1247683e8a1162c972722b531c84b0fb6920528e7499",
+          "status": 0,
+          "warnings": 0
+        }
+      ],
+      "log": "7b681749b031fa236fdadcb263196b3ab77a6e9f4f01eae60197bc6b85ac4ed6",
+      "plan": "01901c97b4abab81aef5157614adaec0dc6a14ff70982866a90386d35664f8ba",
+      "rust": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+      "source": "9182f95d8adf5b3d4158c1ac189105e22e6c2820",
+      "test_executables": 124,
+      "workflow": {
+        "ended": "2026-12-31T12:10:12",
+        "name": "om26-uv-9cfae10acd-root",
+        "run_number": "1.17",
+        "started": "2026-12-31T12:06:50",
+        "status": "finished"
+      }
+    },
+    {
+      "commands": [
+        {
+          "argv": [
+            "cargo",
+            "fmt",
+            "--all",
+            "--",
+            "--check"
+          ],
+          "name": "fmt",
+          "seconds": 2.841333417003625,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": 0,
+          "warnings": 0
+        },
+        {
+          "argv": [
+            "cargo",
+            "clippy",
+            "--locked",
+            "--offline",
+            "--workspace",
+            "--all-targets",
+            "--all-features"
+          ],
+          "name": "clippy",
+          "seconds": 20.965444258006755,
+          "sha256": "241667d56e10b0b9a96641687a06ea772449724e56a10f87b0b05d62a4c1c609",
+          "status": 0,
+          "warnings": 0
+        },
+        {
+          "argv": [
+            "cargo",
+            "test",
+            "--workspace",
+            "--locked",
+            "--offline",
+            "--no-run"
+          ],
+          "name": "workspace",
+          "seconds": 47.57001840400335,
+          "sha256": "acb1d67ff924cd76bc3c91f914bbf90aea32268a556a175350fe6de7bdd3bd9b",
+          "status": 0,
+          "warnings": 0
+        },
+        {
+          "argv": [
+            "cargo",
+            "build",
+            "--release",
+            "--locked",
+            "--offline",
+            "--example",
+            "cosmic-box-mpi"
+          ],
+          "name": "solver",
+          "seconds": 111.32367947899911,
+          "sha256": "ce6b594e0b5f5f585eb13220c9f35ad5f6c1b6f028ec46c2b657d1df90ef070c",
+          "status": 0,
+          "warnings": 0
+        },
+        {
+          "argv": [
+            "ldd",
+            "target/release/examples/cosmic-box-mpi"
+          ],
+          "name": "linked",
+          "seconds": 0.014298788999440148,
+          "sha256": "a362486e01749db00568074ddad521fadd94bb8d2eb56c98bd290fc06abbb908",
+          "status": 0,
+          "warnings": 0
+        },
+        {
+          "argv": [
+            "cargo",
+            "build",
+            "--release",
+            "--locked",
+            "--offline",
+            "--example",
+            "cosmic-carbon-mpi"
+          ],
+          "name": "cosmic-carbon-mpi",
+          "seconds": 0.3827045070065651,
+          "sha256": "3f08d17bf3c8e44094de6659f2d08cdf1ebec40e88d9eebb36633fdc07e8b8b7",
+          "status": 0,
+          "warnings": 0
+        },
+        {
+          "argv": [
+            "ldd",
+            "target/release/examples/cosmic-carbon-mpi"
+          ],
+          "name": "link-cosmic-carbon-mpi",
+          "seconds": 0.016493055009050295,
+          "sha256": "b06e7a821b17c810362def367fe812aa4bb55a4e6d8a46b35599c6b0d59a9b44",
+          "status": 0,
+          "warnings": 0
+        },
+        {
+          "argv": [
+            "cargo",
+            "build",
+            "--release",
+            "--locked",
+            "--offline",
+            "--example",
+            "galaxy-field-mpi"
+          ],
+          "name": "galaxy-field-mpi",
+          "seconds": 0.5453694110037759,
+          "sha256": "c5a00e1370c3d2ddd3cb6b3cd60d48369e7c2e31c4d7797cefb1233dbd893682",
+          "status": 0,
+          "warnings": 0
+        },
+        {
+          "argv": [
+            "ldd",
+            "target/release/examples/galaxy-field-mpi"
+          ],
+          "name": "link-galaxy-field-mpi",
+          "seconds": 0.01936418400146067,
+          "sha256": "1c6d6372c34c085eb9a49c60f1619d25b02f53e964270c73ac6b6d15699e020a",
+          "status": 0,
+          "warnings": 0
+        }
+      ],
+      "log": "30e8a61cf9d0e5746854e3d96814b319e4c5a83c5d1b0aa83d43b210f5eb3766",
+      "plan": "3d3b446190be1e56fd510107121d0f4ea97ba0082b4fece1b0afe3cb60879e04",
+      "rust": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+      "source": "9182f95d8adf5b3d4158c1ac189105e22e6c2820",
+      "test_executables": 2,
+      "workflow": {
+        "ended": "2026-12-31T12:10:22",
+        "name": "om26-uv-d46cb32fb5-mpi",
+        "run_number": "1.11",
+        "started": "2026-12-31T12:06:48",
+        "status": "finished"
+      }
+    }
+  ],
+  "deadline": {
+    "continuous": {
+      "history": "0.010000\t0\t0\t2.8164763358e3\t0.0000000000e0\t3.3116654088e3\t4.1155381740e10\t0.0000000000e0\t1.671787523098e5\t8.890e-1\t2.6122e3\t2.6122e3\t0.0\t5.00000000e-25\t1.00000000e-12\t1.00000000e-12\t1.00000000e-12\t0.00000000e0\t0.00000000e0\t3.91382146e-6\t7.34879036e-3\t0.00000000e0\t0.00000000e0\t0.00000000e0\t0.00000000e0\t0.00000000e0\n0.010000\t1\t0\t2.7620456743e3\t2.8675624901e-25\t3.3116654088e3\t4.1155378800e10\t-2.9396154020e1\t1.671787388531e5\t8.890e-1\t2.6122e3\t2.6122e3\t0.2\t5.00000000e-25\t1.00000000e-12\t1.00000000e-12\t1.00000000e-12\t3.73913747e-25\t1.24777881e-16\t3.99098967e-6\t7.34886384e-3\t7.34879036e-8\t0.00000000e0\t1.82959117e-18\t0.00000000e0\t0.00000000e0\n0.010000\t2\t0\t2.7076709830e3\t-1.9287135780e-23\t3.3116654088e3\t4.1155375861e10\t-5.8791976300e1\t1.671787253967e5\t8.890e-1\t2.6122e3\t2.6122e3\t0.2\t5.00000000e-25\t1.00000000e-12\t1.00000000e-12\t1.00000000e-12\t5.95579512e-25\t1.91648408e-16\t4.07117632e-6\t7.34893733e-3\t1.46975807e-7\t0.00000000e0\t4.07931067e-18\t0.00000000e0\t0.00000000e0\n",
+      "record": {
+        "calls": [
+          {
+            "command": [
+              "mpiexec",
+              "-launcher",
+              "fork",
+              "-iface",
+              "lo",
+              "-n",
+              "3",
+              "./fixture",
+              "--mpi-profile-counted",
+              "stars-zero-uv",
+              "--dense",
+              "4",
+              "0.0100002",
+              "1",
+              "box",
+              "0.678",
+              "1e-12",
+              "17",
+              "--magnetic-seed",
+              "1e-12",
+              "--source-stops",
+              "0.0100001,0.0100002"
+            ],
+            "log": "1259386d28daec73e3a78af048e148f42161fbe720d72a976ebf0ada6418dc93",
+            "message": "COMPLETE",
+            "ranks": [
+              0,
+              1,
+              2
+            ],
+            "status": 0
+          }
+        ],
+        "log": "1259386d28daec73e3a78af048e148f42161fbe720d72a976ebf0ada6418dc93",
+        "passed": true,
+        "physical": "6e8a59fe6eb9cf62bf522f1efd0c6a2771ff0e3962caf6458b5a6c161665caf0",
+        "plan": {
+          "args": [],
+          "binary": {
+            "gz": "98f4bf94f53d375ca4f79966567ddf0e6f0af170eb8b6e93d0f6af8d619186fb",
+            "raw": "3c788222e3aea1def82b4551c5de04d4d652342e645b0bab06b6c4854e44090d"
+          },
+          "build": "3d3b446190be1e56fd510107121d0f4ea97ba0082b4fece1b0afe3cb60879e04",
+          "case": "continuous",
+          "cpu": 4,
+          "inputs": {
+            "audit.py": "a59ba6564d9c8eebfcd0c19c71271195930272ffd8e911b7ee6492a2919ecac2",
+            "baseline.py": "81190c38f53038d4c213d4834a54b06eb00a486f327ebc8d99f60ad158f80533",
+            "checkpoint.py": "7b7cdefb361d02349e3edaf5f33a8514821b4f1620bac068b5fa1a8848685272",
+            "execute.py": "a95b268dd3201943c8d11b16d8e4417682fbf64a1ccf3a200b0e0361fdcba672",
+            "mpi_runtime.py": "5f0df32083a16b12851275ae2e6c2d7715bbf8030edefca53e2f2daeea30c527",
+            "part0": "37088fb85a710f4d4dcbd78fa5bb527008cf364a0466e256061f64671e249901",
+            "part1": "9f20438f6e395af3a7cbd284f825077f4436f578b6c76ffe08e0f5d85c87d061",
+            "run.py": "9ffcb894c1e7d6ba90c8afc38bb67d96a129217aa276f791d86f5d4bb839f718"
+          },
+          "memory": "6Gi",
+          "method": null,
+          "parts": [
+            "part0",
+            "part1"
+          ],
+          "ranks": 3,
+          "source": "9182f95d8adf5b3d4158c1ac189105e22e6c2820",
+          "wheels": {
+            "libclang": [
+              "https://files.pythonhosted.org/packages/1d/fc/716c1e62e512ef1c160e7984a73a5fc7df45166f2ff3f254e71c58076f7c/libclang-18.1.1-py2.py3-none-manylinux2010_x86_64.whl",
+              "c533091d8a3bbf7460a00cb6c1a71da93bffe148f172c7d03b1c31fbf8aa2a0b"
+            ],
+            "mpich": [
+              "https://files.pythonhosted.org/packages/37/08/1db028ca5a84ce9413c7ff6d9cf7f55b9b2d9aa2fe7caaa40a8ef20edc15/mpich-5.0.3-py3-none-manylinux_2_28_x86_64.whl",
+              "6d92a4fc3783b23b661edb0237da274bf7818287c81cde6a24184113d6278b1c"
+            ]
+          }
+        },
+        "plan_sha256": "1b7e6cd38de9f64f639f35a9b5d51efde0683c97a203c5457affc7950afc7888"
+      },
+      "result": "b36e997d3b4fcbae35ae40cd2399e27c1754ef6852fd287d708d50f2210b7443",
+      "state": {
+        "comoving": "8647231eb78c8c33f5a2b1ea9dd52570a6f01206d560dd17cd71e0ea0ed07d6d",
+        "gas": "588c816673211325e9733e0f2c71584c360cebea0e7cebbe38af268d1f7e70ae",
+        "history": [
+          [
+            "0.010000",
+            "0",
+            "2.8164763358e3",
+            "0.0000000000e0",
+            "3.3116654088e3",
+            "4.1155381740e10",
+            "0.0000000000e0",
+            "1.671787523098e5",
+            "8.890e-1",
+            "2.6122e3",
+            "2.6122e3",
+            "0.0",
+            "5.00000000e-25",
+            "1.00000000e-12",
+            "1.00000000e-12",
+            "1.00000000e-12",
+            "0.00000000e0",
+            "0.00000000e0",
+            "3.91382146e-6",
+            "7.34879036e-3",
+            "0.00000000e0",
+            "0.00000000e0",
+            "0.00000000e0",
+            "0.00000000e0",
+            "0.00000000e0"
+          ],
+          [
+            "0.010000",
+            "1",
+            "2.7620456743e3",
+            "2.8675624901e-25",
+            "3.3116654088e3",
+            "4.1155378800e10",
+            "-2.9396154020e1",
+            "1.671787388531e5",
+            "8.890e-1",
+            "2.6122e3",
+            "2.6122e3",
+            "0.2",
+            "5.00000000e-25",
+            "1.00000000e-12",
+            "1.00000000e-12",
+            "1.00000000e-12",
+            "3.73913747e-25",
+            "1.24777881e-16",
+            "3.99098967e-6",
+            "7.34886384e-3",
+            "7.34879036e-8",
+            "0.00000000e0",
+            "1.82959117e-18",
+            "0.00000000e0",
+            "0.00000000e0"
+          ],
+          [
+            "0.010000",
+            "2",
+            "2.7076709830e3",
+            "-1.9287135780e-23",
+            "3.3116654088e3",
+            "4.1155375861e10",
+            "-5.8791976300e1",
+            "1.671787253967e5",
+            "8.890e-1",
+            "2.6122e3",
+            "2.6122e3",
+            "0.2",
+            "5.00000000e-25",
+            "1.00000000e-12",
+            "1.00000000e-12",
+            "1.00000000e-12",
+            "5.95579512e-25",
+            "1.91648408e-16",
+            "4.07117632e-6",
+            "7.34893733e-3",
+            "1.46975807e-7",
+            "0.00000000e0",
+            "4.07931067e-18",
+            "0.00000000e0",
+            "0.00000000e0"
+          ]
+        ],
+        "sources": "88a4e23ee79e4c5a49d31a41c0e5c19fbb311f73f2b67b97d2ca5ee134dccf0d"
+      },
+      "workflow": {
+        "ended": "2026-12-31T12:11:29",
+        "name": "om26-g3b-1b7e6cd38d-continuous",
+        "run_number": "1",
+        "started": "2026-12-31T12:11:20",
+        "status": "finished"
+      }
+    },
+    "timed": {
+      "history": "0.010000\t0\t0\t2.8164763358e3\t0.0000000000e0\t3.3116654088e3\t4.1155381740e10\t0.0000000000e0\t1.671787523098e5\t8.890e-1\t2.6122e3\t2.6122e3\t0.1\t5.00000000e-25\t1.00000000e-12\t1.00000000e-12\t1.00000000e-12\t0.00000000e0\t0.00000000e0\t3.91382146e-6\t7.34879036e-3\t0.00000000e0\t0.00000000e0\t0.00000000e0\t0.00000000e0\t0.00000000e0\n0.010000\t1\t0\t2.7620456743e3\t2.8675624901e-25\t3.3116654088e3\t4.1155378800e10\t-2.9396154020e1\t1.671787388531e5\t8.890e-1\t2.6122e3\t2.6122e3\t0.1\t5.00000000e-25\t1.00000000e-12\t1.00000000e-12\t1.00000000e-12\t3.73913747e-25\t1.24777881e-16\t3.99098967e-6\t7.34886384e-3\t7.34879036e-8\t0.00000000e0\t1.82959117e-18\t0.00000000e0\t0.00000000e0\n0.010000\t2\t0\t2.7076709830e3\t-1.9287135780e-23\t3.3116654088e3\t4.1155375861e10\t-5.8791976300e1\t1.671787253967e5\t8.890e-1\t2.6122e3\t2.6122e3\t0.1\t5.00000000e-25\t1.00000000e-12\t1.00000000e-12\t1.00000000e-12\t5.95579512e-25\t1.91648408e-16\t4.07117632e-6\t7.34893733e-3\t1.46975807e-7\t0.00000000e0\t4.07931067e-18\t0.00000000e0\t0.00000000e0\n",
+      "record": {
+        "calls": [
+          {
+            "command": [
+              "mpiexec",
+              "-launcher",
+              "fork",
+              "-iface",
+              "lo",
+              "-n",
+              "2",
+              "./fixture",
+              "--mpi-profile-counted",
+              "stars-zero-uv",
+              "--dense",
+              "4",
+              "0.0100002",
+              "0",
+              "box",
+              "0.678",
+              "1e-12",
+              "17",
+              "--magnetic-seed",
+              "1e-12",
+              "--source-stops",
+              "0.0100001,0.0100002"
+            ],
+            "log": "c54665687fb96e8f41cd847228e4f94db4aa5d2793954e9cbd96783229bfe3a9",
+            "message": "STOPPED",
+            "prefix": "18addd94453e30344aaf7f1113b4320e9d694bd6be438e54e420f07e933fdde5",
+            "ranks": [
+              0,
+              1
+            ],
+            "status": 0
+          },
+          {
+            "command": [
+              "mpiexec",
+              "-launcher",
+              "fork",
+              "-iface",
+              "lo",
+              "-n",
+              "3",
+              "./fixture",
+              "--mpi-profile-counted",
+              "stars-zero-uv",
+              "--dense",
+              "4",
+              "0.0100002",
+              "0",
+              "box",
+              "0.678",
+              "1e-12",
+              "17",
+              "--magnetic-seed",
+              "1e-12",
+              "--source-stops",
+              "0.0100001,0.0100002"
+            ],
+            "log": "6a4314ba026e55486733f2c98ae06a6350be90347b09a3943fc9e1f8a6045f96",
+            "message": "COMPLETE",
+            "ranks": [
+              0,
+              1,
+              2
+            ],
+            "status": 0
+          }
+        ],
+        "log": "224b88825398ff0f65d3ec6a6e193ca05d54b84a834d97e52f1ecf2c54f72148",
+        "passed": true,
+        "physical": "c33f08026618476892872b3a0a0491a5f3a41c48db2fbfc021a61c12b86c9980",
+        "plan": {
+          "args": [],
+          "binary": {
+            "gz": "98f4bf94f53d375ca4f79966567ddf0e6f0af170eb8b6e93d0f6af8d619186fb",
+            "raw": "3c788222e3aea1def82b4551c5de04d4d652342e645b0bab06b6c4854e44090d"
+          },
+          "build": "3d3b446190be1e56fd510107121d0f4ea97ba0082b4fece1b0afe3cb60879e04",
+          "case": "timed",
+          "cpu": 4,
+          "inputs": {
+            "audit.py": "a59ba6564d9c8eebfcd0c19c71271195930272ffd8e911b7ee6492a2919ecac2",
+            "baseline.py": "81190c38f53038d4c213d4834a54b06eb00a486f327ebc8d99f60ad158f80533",
+            "checkpoint.py": "7b7cdefb361d02349e3edaf5f33a8514821b4f1620bac068b5fa1a8848685272",
+            "execute.py": "a95b268dd3201943c8d11b16d8e4417682fbf64a1ccf3a200b0e0361fdcba672",
+            "mpi_runtime.py": "5f0df32083a16b12851275ae2e6c2d7715bbf8030edefca53e2f2daeea30c527",
+            "part0": "37088fb85a710f4d4dcbd78fa5bb527008cf364a0466e256061f64671e249901",
+            "part1": "9f20438f6e395af3a7cbd284f825077f4436f578b6c76ffe08e0f5d85c87d061",
+            "run.py": "9ffcb894c1e7d6ba90c8afc38bb67d96a129217aa276f791d86f5d4bb839f718"
+          },
+          "memory": "6Gi",
+          "method": null,
+          "parts": [
+            "part0",
+            "part1"
+          ],
+          "ranks": 3,
+          "source": "9182f95d8adf5b3d4158c1ac189105e22e6c2820",
+          "wheels": {
+            "libclang": [
+              "https://files.pythonhosted.org/packages/1d/fc/716c1e62e512ef1c160e7984a73a5fc7df45166f2ff3f254e71c58076f7c/libclang-18.1.1-py2.py3-none-manylinux2010_x86_64.whl",
+              "c533091d8a3bbf7460a00cb6c1a71da93bffe148f172c7d03b1c31fbf8aa2a0b"
+            ],
+            "mpich": [
+              "https://files.pythonhosted.org/packages/37/08/1db028ca5a84ce9413c7ff6d9cf7f55b9b2d9aa2fe7caaa40a8ef20edc15/mpich-5.0.3-py3-none-manylinux_2_28_x86_64.whl",
+              "6d92a4fc3783b23b661edb0237da274bf7818287c81cde6a24184113d6278b1c"
+            ]
+          }
+        },
+        "plan_sha256": "14894b81af1715f027fa951f787a63a135127a7ab0aeca8fce63184a05340dfd"
+      },
+      "result": "218dac2cfa1d5e5c3fb59d1098395b8b24a16d2ea16bdb6fd90474cf2f247b3f",
+      "state": {
+        "comoving": "8647231eb78c8c33f5a2b1ea9dd52570a6f01206d560dd17cd71e0ea0ed07d6d",
+        "gas": "588c816673211325e9733e0f2c71584c360cebea0e7cebbe38af268d1f7e70ae",
+        "history": [
+          [
+            "0.010000",
+            "0",
+            "2.8164763358e3",
+            "0.0000000000e0",
+            "3.3116654088e3",
+            "4.1155381740e10",
+            "0.0000000000e0",
+            "1.671787523098e5",
+            "8.890e-1",
+            "2.6122e3",
+            "2.6122e3",
+            "0.1",
+            "5.00000000e-25",
+            "1.00000000e-12",
+            "1.00000000e-12",
+            "1.00000000e-12",
+            "0.00000000e0",
+            "0.00000000e0",
+            "3.91382146e-6",
+            "7.34879036e-3",
+            "0.00000000e0",
+            "0.00000000e0",
+            "0.00000000e0",
+            "0.00000000e0",
+            "0.00000000e0"
+          ],
+          [
+            "0.010000",
+            "1",
+            "2.7620456743e3",
+            "2.8675624901e-25",
+            "3.3116654088e3",
+            "4.1155378800e10",
+            "-2.9396154020e1",
+            "1.671787388531e5",
+            "8.890e-1",
+            "2.6122e3",
+            "2.6122e3",
+            "0.1",
+            "5.00000000e-25",
+            "1.00000000e-12",
+            "1.00000000e-12",
+            "1.00000000e-12",
+            "3.73913747e-25",
+            "1.24777881e-16",
+            "3.99098967e-6",
+            "7.34886384e-3",
+            "7.34879036e-8",
+            "0.00000000e0",
+            "1.82959117e-18",
+            "0.00000000e0",
+            "0.00000000e0"
+          ],
+          [
+            "0.010000",
+            "2",
+            "2.7076709830e3",
+            "-1.9287135780e-23",
+            "3.3116654088e3",
+            "4.1155375861e10",
+            "-5.8791976300e1",
+            "1.671787253967e5",
+            "8.890e-1",
+            "2.6122e3",
+            "2.6122e3",
+            "0.1",
+            "5.00000000e-25",
+            "1.00000000e-12",
+            "1.00000000e-12",
+            "1.00000000e-12",
+            "5.95579512e-25",
+            "1.91648408e-16",
+            "4.07117632e-6",
+            "7.34893733e-3",
+            "1.46975807e-7",
+            "0.00000000e0",
+            "4.07931067e-18",
+            "0.00000000e0",
+            "0.00000000e0"
+          ]
+        ],
+        "sources": "88a4e23ee79e4c5a49d31a41c0e5c19fbb311f73f2b67b97d2ca5ee134dccf0d"
+      },
+      "workflow": {
+        "ended": "2026-12-31T12:11:50",
+        "name": "om26-g3b-14894b81af-timed",
+        "run_number": "1",
+        "started": "2026-12-31T12:11:40",
+        "status": "finished"
+      }
+    }
+  },
+  "tests": [
+    {
+      "executable": "06106c37d3c4c5001bb022949f1677e89a3f9b5e54edd39ad6f538688d4503b9",
+      "log": "e42ea26793276ceb6f2f4c8167b6aaba6e6d0da722aa9c348ea3fe26e5d18c31",
+      "name": "driver::options::tests::wind_flags_are_required_together_and_preserve_positional_arguments",
+      "plan": "b5c3eefa74934ffe9380579d52a1554dcc7af61a09b2a5e02f778a1081b96288",
+      "result": "95917a8d62e88596751fa5ef7f8ab675282cfd0648209381767953d58316cb1a",
+      "transcript": "\nrunning 1 test\ntest driver::options::tests::wind_flags_are_required_together_and_preserve_positional_arguments ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 19 filtered out; finished in 0.00s\n\n",
+      "workflow": {
+        "ended": "2026-12-31T12:11:26",
+        "name": "om26-g3b-b5c3eefa74-stellar-0",
+        "run_number": "1",
+        "started": "2026-12-31T12:11:17",
+        "status": "finished"
+      }
+    },
+    {
+      "executable": "06106c37d3c4c5001bb022949f1677e89a3f9b5e54edd39ad6f538688d4503b9",
+      "log": "7ed0ac10c75f09be473f3091043db178903b5e378470ce623fc1714557212e5e",
+      "name": "failed_write_keeps_previous_checkpoint_and_refuses_private_settings",
+      "plan": "2a2762b1ff842c350ea6f1e3f4aa442645434b8b8b16b83b5ac517403956a076",
+      "result": "88f8db4a55388b44065cfe200ccb8e9458b9566f24e642191d2cfec526320c54",
+      "transcript": "\nrunning 1 test\ntest failed_write_keeps_previous_checkpoint_and_refuses_private_settings ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 19 filtered out; finished in 0.07s\n\n",
+      "workflow": {
+        "ended": "2026-12-31T12:11:13",
+        "name": "om26-g3b-2a2762b1ff-stellar-1",
+        "run_number": "1",
+        "started": "2026-12-31T12:11:04",
+        "status": "finished"
+      }
+    },
+    {
+      "executable": "06106c37d3c4c5001bb022949f1677e89a3f9b5e54edd39ad6f538688d4503b9",
+      "log": "2baa9b86dff36872fdb42d2f7475711241094f6bbb8b06d8c9e8c7e571638e31",
+      "name": "g3_direct_and_two_three_two_one_owners_match",
+      "plan": "fef8475c200b0aac5d9aeaf344eb45825402ef806959e142e522a372439b7376",
+      "result": "f29cf10ee694ce5c8ae324683bee271dbb0b606413b9722536401d7b5d6c9678",
+      "transcript": "\nrunning 1 test\ntest g3_direct_and_two_three_two_one_owners_match ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 19 filtered out; finished in 0.39s\n\n",
+      "workflow": {
+        "ended": "2026-12-31T12:11:10",
+        "name": "om26-g3b-fef8475c20-stellar-2",
+        "run_number": "1",
+        "started": "2026-12-31T12:11:01",
+        "status": "finished"
+      }
+    },
+    {
+      "executable": "06106c37d3c4c5001bb022949f1677e89a3f9b5e54edd39ad6f538688d4503b9",
+      "log": "3772f41a738ab442e4a0fb9ea01fd1db5b23c387c70e93eed1102e1369a48303",
+      "name": "k08_activation_force_and_heat_survive_new_owners",
+      "plan": "292b72f5c399c3c4e5217bc1605af0c1084d490109d404689932f3706110c029",
+      "result": "80f34a485ac777aed32d12d7902852b130f83020c2ea37a1fdb06ba574e8eded",
+      "transcript": "\nrunning 1 test\ntest k08_activation_force_and_heat_survive_new_owners ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 19 filtered out; finished in 0.47s\n\n",
+      "workflow": {
+        "ended": "2026-12-31T12:11:17",
+        "name": "om26-g3b-292b72f5c3-stellar-3",
+        "run_number": "1",
+        "started": "2026-12-31T12:11:08",
+        "status": "finished"
+      }
+    },
+    {
+      "executable": "06106c37d3c4c5001bb022949f1677e89a3f9b5e54edd39ad6f538688d4503b9",
+      "log": "8ff9ba749b0e04125249c4ff480a14deb2eb22cfbf2420998ad0b256d6681c68",
+      "name": "one_reader_mismatch_and_damaged_records_are_collective",
+      "plan": "91a4138e677c01bb1ac2878e8976c237cb51a833e629307328ecd7ac6e7c400e",
+      "result": "e3189e067b4ca3aeda4f8db43e0b5171a05cceda5d65c9e40108f92228e6ef7a",
+      "transcript": "\nrunning 1 test\ntest one_reader_mismatch_and_damaged_records_are_collective ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 19 filtered out; finished in 0.18s\n\n",
+      "workflow": {
+        "ended": "2026-12-31T12:11:57",
+        "name": "om26-g3b-91a4138e67-stellar-4",
+        "run_number": "1",
+        "started": "2026-12-31T12:11:47",
+        "status": "finished"
+      }
+    },
+    {
+      "executable": "06106c37d3c4c5001bb022949f1677e89a3f9b5e54edd39ad6f538688d4503b9",
+      "log": "b7d8f2021e7b11a71af0d6dbeb94e92d8286144238aa33d6f957dc44557637be",
+      "name": "particles::joint_checkpoint_rejects_dark_clock_and_changes_owners",
+      "plan": "ab09ce3ab78ea11eade93e4d88e75f4eb17f59d3651827d635863a2bb95a2807",
+      "result": "be051a8f52fe8aba2429917776da6e57c1682f604c5b6de3557be48eaee11635",
+      "transcript": "\nrunning 1 test\ntest particles::joint_checkpoint_rejects_dark_clock_and_changes_owners ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 19 filtered out; finished in 0.24s\n\n",
+      "workflow": {
+        "ended": "2026-12-31T12:12:04",
+        "name": "om26-g3b-ab09ce3ab7-stellar-5",
+        "run_number": "1",
+        "started": "2026-12-31T12:11:57",
+        "status": "finished"
+      }
+    },
+    {
+      "executable": "06106c37d3c4c5001bb022949f1677e89a3f9b5e54edd39ad6f538688d4503b9",
+      "log": "320172d364bc0606c681f86df145e41a5fd5c9a71448e35688ee58ddcd41f167",
+      "name": "particles::reject_clock_disagreement_and_exhaustion_then_retry",
+      "plan": "ebc30f6caa82918c7655bb132728ff1ed87d09c0cf633e106461e4588a335b13",
+      "result": "d59133a09f43244b0d4bded1a5f958460180014a3d8d3e463ee9995b6b38dbd4",
+      "transcript": "\nrunning 1 test\ntest particles::reject_clock_disagreement_and_exhaustion_then_retry ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 19 filtered out; finished in 0.34s\n\n",
+      "workflow": {
+        "ended": "2026-12-31T12:11:52",
+        "name": "om26-g3b-ebc30f6caa-stellar-6",
+        "run_number": "1",
+        "started": "2026-12-31T12:11:43",
+        "status": "finished"
+      }
+    },
+    {
+      "executable": "06106c37d3c4c5001bb022949f1677e89a3f9b5e54edd39ad6f538688d4503b9",
+      "log": "fbf53cb3bb7c8a4225c49436ca2fa24d9e5504118e95a296815fe2533dd3a25b",
+      "name": "particles::shared_limit_includes_only_opening_particles",
+      "plan": "309a3e87722e3aadf0c5f3d858badd6d9b0f88b057e083e29023eabcaa967b7c",
+      "result": "f3fb8a4c35407ead4e50629cb4fc8eb1cacb2e6c6f6a33942527d1b92d17b9bf",
+      "transcript": "\nrunning 1 test\ntest particles::shared_limit_includes_only_opening_particles ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 19 filtered out; finished in 0.57s\n\n",
+      "workflow": {
+        "ended": "2026-12-31T12:12:01",
+        "name": "om26-g3b-309a3e8772-stellar-7",
+        "run_number": "1",
+        "started": "2026-12-31T12:11:52",
+        "status": "finished"
+      }
+    },
+    {
+      "executable": "06106c37d3c4c5001bb022949f1677e89a3f9b5e54edd39ad6f538688d4503b9",
+      "log": "67fe625d8edc9599c39250ac641ed11f8aa114e3402f035cd7400a816d6aaec2",
+      "name": "rejected_owner_keeps_the_collective_source_step_atomic",
+      "plan": "578c0859cfba7b5c626d6b27990193d703208b6898e2a59b9fba1a04c1fc77e0",
+      "result": "c42a7adeddf2ae1adcbba1249902f58580d0e7c84eeb7de1c966417bb9a42397",
+      "transcript": "\nrunning 1 test\ntest rejected_owner_keeps_the_collective_source_step_atomic ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 19 filtered out; finished in 0.03s\n\nrejected source rank=1 step=1 a=1.00001e-2 m=2.6121680048404214e3 volume=1.9531249999999998e3 thermal=4.400744274761918e1 metals=7.836504014521265e1 cold=1.5673008029042528e3: source in cell 63: metal fraction 0.030000000000000002 out of range\n",
+      "workflow": {
+        "ended": "2026-12-31T12:12:24",
+        "name": "om26-g3b-578c0859cf-stellar-8",
+        "run_number": "1",
+        "started": "2026-12-31T12:12:17",
+        "status": "finished"
+      }
+    },
+    {
+      "executable": "06106c37d3c4c5001bb022949f1677e89a3f9b5e54edd39ad6f538688d4503b9",
+      "log": "6dd7ec32ec002c68f0f54e1aee935385645d8513a9be87e1dfc8352e651ed37f",
+      "name": "stellar_samples_refuse_placeholder_fields",
+      "plan": "43cca861efeae89c89f35787bfaeac900425c31fbb43593f22af23fcbc9a105d",
+      "result": "a29f734fbd4e0e1b61b76332cbdf3850510f90bb286dc7915b04fc1eafcf7a25",
+      "transcript": "\nrunning 1 test\ntest stellar_samples_refuse_placeholder_fields ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 19 filtered out; finished in 0.02s\n\n",
+      "workflow": {
+        "ended": "2026-12-31T12:12:26",
+        "name": "om26-g3b-43cca861ef-stellar-9",
+        "run_number": "1",
+        "started": "2026-12-31T12:12:20",
+        "status": "finished"
+      }
+    },
+    {
+      "executable": "06106c37d3c4c5001bb022949f1677e89a3f9b5e54edd39ad6f538688d4503b9",
+      "log": "439ea4524e0799111a5aa641b579cfcd69999488c88ad55ac4e59bc0e9cbe2f1",
+      "name": "timed_endpoint_saves_gas_and_field",
+      "plan": "e6ed83f27d4eea7f6938b4ab403d86ffd7385de4c9461a6ae1918bd4223ee4fb",
+      "result": "8877fe72f7c340fafb58c21f16b50147db2a1f993f1c5cd110707362b3f2dc5e",
+      "transcript": "\nrunning 1 test\ntest timed_endpoint_saves_gas_and_field ... STOPPED at a = 0.0100 after 1 steps\nSTOPPED at a = 0.0100 after 1 steps\nCOMPLETE a = 0.0100 in 2 steps, 0.04 s for each of the last 1\nCOMPLETE a = 0.0100 in 2 steps, 0.04 s for each of the last 1\nCOMPLETE a = 0.0100 in 2 steps, 0.04 s for each of the last 1\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 19 filtered out; finished in 0.14s\n\n",
+      "workflow": {
+        "ended": "2026-12-31T12:12:40",
+        "name": "om26-g3b-e6ed83f27d-stellar-10",
+        "run_number": "1",
+        "started": "2026-12-31T12:12:31",
+        "status": "finished"
+      }
+    },
+    {
+      "executable": "06106c37d3c4c5001bb022949f1677e89a3f9b5e54edd39ad6f538688d4503b9",
+      "log": "93bb4e1dc67b417ac290e50fdbd08c15266526d65a895b31ad6c21e18b8dd03a",
+      "name": "winds::damaged_or_inconsistent_wind_page_cannot_be_restored",
+      "plan": "42952835f4d5b6bc98b9b42c1f0202c34c77abc491da60488dc29d0a00965eab",
+      "result": "87ddd27571f442e45cb6cf780980ec6d02a9c69981cdbdd0eb6ca2d0f24cf5e9",
+      "transcript": "\nrunning 1 test\ntest winds::damaged_or_inconsistent_wind_page_cannot_be_restored ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 19 filtered out; finished in 0.15s\n\n",
+      "workflow": {
+        "ended": "2026-12-31T12:12:36",
+        "name": "om26-g3b-42952835f4-stellar-11",
+        "run_number": "1",
+        "started": "2026-12-31T12:12:27",
+        "status": "finished"
+      }
+    },
+    {
+      "executable": "06106c37d3c4c5001bb022949f1677e89a3f9b5e54edd39ad6f538688d4503b9",
+      "log": "40e0601e6c2be9e8ea7b3e9c30703b92c411c181eae2e64ed1f97a002ff68875",
+      "name": "winds::field::all_clocks_apply_sources_and_bend_the_seed",
+      "plan": "576770da897cd29980ada048305f3943378bb97f93e488f82745814820214458",
+      "result": "9cc3ca84aab83f22d5e925f884e7d6aa44b988c851b7ea2fdf3d337d09fd1b5f",
+      "transcript": "\nrunning 1 test\ntest winds::field::all_clocks_apply_sources_and_bend_the_seed ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 19 filtered out; finished in 0.32s\n\n",
+      "workflow": {
+        "ended": "2026-12-31T12:12:55",
+        "name": "om26-g3b-576770da89-stellar-12",
+        "run_number": "1",
+        "started": "2026-12-31T12:12:45",
+        "status": "finished"
+      }
+    },
+    {
+      "executable": "06106c37d3c4c5001bb022949f1677e89a3f9b5e54edd39ad6f538688d4503b9",
+      "log": "b44d501ab247306114e3fd88853ab58421c5508cce4d498b27b9d09e19e42de7",
+      "name": "winds::field::late_source_rejection_preserves_the_field_and_all_ledgers",
+      "plan": "51a4cb30cc934978f810d4da4786630dcced1f1a788aadb733205038ef6c5033",
+      "result": "0a6633fcace995531fc101bd47d60655a2b36c0266f6f73aaa5059d1348e17fd",
+      "transcript": "\nrunning 1 test\ntest winds::field::late_source_rejection_preserves_the_field_and_all_ledgers ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 19 filtered out; finished in 0.06s\n\nrejected source rank=1 step=1 a=1.00001e-2 m=2.6121680048404214e3 volume=1.9531249999999998e3 thermal=4.400744274761918e1 metals=7.836504014521265e1 cold=1.5673008029042528e3: source in cell 63: metal fraction 0.030000000000000002 out of range\n",
+      "workflow": {
+        "ended": "2026-12-31T12:12:56",
+        "name": "om26-g3b-51a4cb30cc-stellar-13",
+        "run_number": "1",
+        "started": "2026-12-31T12:12:50",
+        "status": "finished"
+      }
+    },
+    {
+      "executable": "06106c37d3c4c5001bb022949f1677e89a3f9b5e54edd39ad6f538688d4503b9",
+      "log": "057a1653597e77ae81d9022f3815f45f12f462899438942cffedd21d384d992b",
+      "name": "winds::field::live_field_winds_and_sink_restart_on_new_owners",
+      "plan": "c1d3d1bfa1106413086b7dee2ba7473ef7dcf0aed8b68dfad78ce9c6a7d121ac",
+      "result": "2baa93550589f72db1d080d509fbb7bc378b3b43d3b62ececcf2376e049867c8",
+      "transcript": "\nrunning 1 test\ntest winds::field::live_field_winds_and_sink_restart_on_new_owners ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 19 filtered out; finished in 0.40s\n\n",
+      "workflow": {
+        "ended": "2026-12-31T12:13:03",
+        "name": "om26-g3b-c1d3d1bfa1-stellar-14",
+        "run_number": "1",
+        "started": "2026-12-31T12:12:54",
+        "status": "finished"
+      }
+    },
+    {
+      "executable": "06106c37d3c4c5001bb022949f1677e89a3f9b5e54edd39ad6f538688d4503b9",
+      "log": "b395477a8b2a244a3d51ff830138fa4868b226e697a7d8e6935b0343a0e72bb4",
+      "name": "winds::field::seed_clock_and_page_corruption_are_rejected",
+      "plan": "4ca7d28f9006beffb7fb1db189a9b1c430dba99e11954bf02e3ad9cd027bd3ec",
+      "result": "a91f692036740a01d9fa275936f8b1bd723157f26376e9fefe13bdde34df68c9",
+      "transcript": "\nrunning 1 test\ntest winds::field::seed_clock_and_page_corruption_are_rejected ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 19 filtered out; finished in 0.03s\n\n",
+      "workflow": {
+        "ended": "2026-12-31T12:13:51",
+        "name": "om26-g3b-4ca7d28f90-stellar-15",
+        "run_number": "1",
+        "started": "2026-12-31T12:13:45",
+        "status": "finished"
+      }
+    },
+    {
+      "executable": "06106c37d3c4c5001bb022949f1677e89a3f9b5e54edd39ad6f538688d4503b9",
+      "log": "645b76bd300c879f31cee20dfe86e8c8f71e15ecee7a26c927c0788bec6e9459",
+      "name": "winds::inconsistent_setup_clock_and_reservoir_reject_collectively",
+      "plan": "b4cebf38030aff7c729cd58c0a3040b5f1dadfa4b5482981fbe647e08a9a4d4f",
+      "result": "1bb2967346e9de0feee4694b1c716db1370b3b96388ac2ba69ddb8b43f5095b2",
+      "transcript": "\nrunning 1 test\ntest winds::inconsistent_setup_clock_and_reservoir_reject_collectively ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 19 filtered out; finished in 0.05s\n\n",
+      "workflow": {
+        "ended": "2026-12-31T12:13:57",
+        "name": "om26-g3b-b4cebf3803-stellar-16",
+        "run_number": "1",
+        "started": "2026-12-31T12:13:48",
+        "status": "finished"
+      }
+    },
+    {
+      "executable": "06106c37d3c4c5001bb022949f1677e89a3f9b5e54edd39ad6f538688d4503b9",
+      "log": "d9334645a20d386941ca2dd4d252442374c1786a22b279c5b017698efc7d476c",
+      "name": "winds::ledger::rehashed_inconsistent_energy_headers_are_rejected",
+      "plan": "e4cd33bb00650523f35996df18d680c8d01c0669fc42d90b4e98ba4b7101f4ae",
+      "result": "294f86af7903c49bac74840316b8eafa32066b86ec8369caf2c0397f909e16e1",
+      "transcript": "\nrunning 1 test\ntest winds::ledger::rehashed_inconsistent_energy_headers_are_rejected ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 19 filtered out; finished in 0.35s\n\n",
+      "workflow": {
+        "ended": "2026-12-31T12:13:13",
+        "name": "om26-g3b-e4cd33bb00-stellar-17",
+        "run_number": "1",
+        "started": "2026-12-31T12:13:04",
+        "status": "finished"
+      }
+    },
+    {
+      "executable": "06106c37d3c4c5001bb022949f1677e89a3f9b5e54edd39ad6f538688d4503b9",
+      "log": "ecdbe9f979fa5288663daaec3849864e80d386883874edf35e5891cebf174ac4",
+      "name": "winds::rejected_step_preserves_credits_and_dark_block_retry",
+      "plan": "b5d6128a5692a67b63100026550269acc97fbba596c50f746d20047f6f37d924",
+      "result": "c725b3b4d08e18d73ed9a65ecf20a4a0068dffeca2455a78caadeb9e112cb445",
+      "transcript": "\nrunning 1 test\ntest winds::rejected_step_preserves_credits_and_dark_block_retry ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 19 filtered out; finished in 0.24s\n\n",
+      "workflow": {
+        "ended": "2026-12-31T12:13:16",
+        "name": "om26-g3b-b5d6128a56-stellar-18",
+        "run_number": "1",
+        "started": "2026-12-31T12:13:07",
+        "status": "finished"
+      }
+    },
+    {
+      "executable": "06106c37d3c4c5001bb022949f1677e89a3f9b5e54edd39ad6f538688d4503b9",
+      "log": "09a3c0ba4dfe8de2a766901731f637c446cadf3d1df06851665d091eecf990b5",
+      "name": "winds::stored_reserves_and_active_sink_survive_rank_changes",
+      "plan": "6b38c255e81d43fab1bf12ac102e35e6ec09f42b39d899baedbd95e64f7c2e6c",
+      "result": "0f7c9523633596ca877dc0a9b16e516a3c2f91308cffa8b9e901791c02e57ffb",
+      "transcript": "\nrunning 1 test\ntest winds::stored_reserves_and_active_sink_survive_rank_changes ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 19 filtered out; finished in 0.37s\n\n",
+      "workflow": {
+        "ended": "2026-12-31T12:13:18",
+        "name": "om26-g3b-6b38c255e8-stellar-19",
+        "run_number": "1",
+        "started": "2026-12-31T12:13:09",
+        "status": "finished"
+      }
+    },
+    {
+      "executable": "b28071822767df3fdf25b1bfdad4fe59d668363cbf4607484b3cc074c9852b1f",
+      "log": "4f3709cd9696a4ae36cecad7a3cad68605f83f983c70da38b42654251c1feb96",
+      "name": "bin_zero_matches_shared_field",
+      "plan": "9489c9ea17b68d6e2b238225ae307bdc7f58ccdb914c586e75902567649c67d9",
+      "result": "0238409a75f47a7c25cdaa5fe78c410bfd814f9ed0390b28472272e5e279f38a",
+      "transcript": "\nrunning 1 test\ntest bin_zero_matches_shared_field ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 13 filtered out; finished in 2.42s\n\n",
+      "workflow": {
+        "ended": "2026-12-31T12:13:26",
+        "name": "om26-g3b-9489c9ea17-divided-0",
+        "run_number": "1",
+        "started": "2026-12-31T12:13:14",
+        "status": "finished"
+      }
+    },
+    {
+      "executable": "b28071822767df3fdf25b1bfdad4fe59d668363cbf4607484b3cc074c9852b1f",
+      "log": "f6d2775a0a88d5cd8f27e072b25c1c17e3dcd249ff7bd1822cba7cbd963f4892",
+      "name": "blocks_empty_owner",
+      "plan": "8154e7614c26048fe1b2c1c6ee591dfded6a0aa4a2876d01918ba2f47f16431d",
+      "result": "7da2d5db3e8c7bedbf72e1ffe2295cdeb4e5a8d360f4edc25d4affc8d06ec6e6",
+      "transcript": "\nrunning 1 test\ntest blocks_empty_owner ... CLOCK side=8 ranks=3 reports=[BlockStepReport { particles_per_bin: [500, 10, 0, 0, 2], pair_kicks_per_bin: [0, 1984, 0, 0, 2720], finest_intervals: 16, mesh_evaluations: 1 }, BlockStepReport { particles_per_bin: [500, 10, 0, 0, 2], pair_kicks_per_bin: [0, 1984, 0, 0, 2720], finest_intervals: 16, mesh_evaluations: 1 }]\nPARITY side=8 ranks=3 amplitude=0.001 sample=0 crossed=0 worst=0.00000000000000000e0\nPARITY side=8 ranks=3 amplitude=0.001 sample=1 crossed=0 worst=0.00000000000000000e0\nPARITY side=8 ranks=3 amplitude=0.001 sample=2 crossed=0 worst=0.00000000000000000e0\nPARITY side=8 ranks=3 amplitude=0.001 sample=3 crossed=0 worst=0.00000000000000000e0\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 13 filtered out; finished in 0.62s\n\n",
+      "workflow": {
+        "ended": "2026-12-31T12:13:27",
+        "name": "om26-g3b-8154e7614c-divided-1",
+        "run_number": "1",
+        "started": "2026-12-31T12:13:18",
+        "status": "finished"
+      }
+    },
+    {
+      "executable": "b28071822767df3fdf25b1bfdad4fe59d668363cbf4607484b3cc074c9852b1f",
+      "log": "de673bddf277814593be7f2ef7eea9ba05785267141757a1f912ee1695bad182",
+      "name": "blocks_one_owner",
+      "plan": "d2ab0da793e0ad1bf9d11e1768d1ba9d4d5d977ea898b037801c8e0c65b92ed4",
+      "result": "4ac3f33dbb751a354c8f9f3ca13caa7194c5e147f56eb0a54189922bd1f54c83",
+      "transcript": "\nrunning 1 test\ntest blocks_one_owner ... CLOCK side=16 ranks=1 reports=[BlockStepReport { particles_per_bin: [4084, 10, 0, 0, 2], pair_kicks_per_bin: [0, 15260, 0, 0, 24544], finest_intervals: 16, mesh_evaluations: 1 }, BlockStepReport { particles_per_bin: [4084, 10, 0, 0, 2], pair_kicks_per_bin: [0, 15260, 0, 0, 24544], finest_intervals: 16, mesh_evaluations: 1 }]\nPARITY side=16 ranks=1 amplitude=0.001 sample=0 crossed=0 worst=0.00000000000000000e0\nPARITY side=16 ranks=1 amplitude=0.001 sample=1 crossed=0 worst=0.00000000000000000e0\nPARITY side=16 ranks=1 amplitude=0.001 sample=2 crossed=0 worst=0.00000000000000000e0\nPARITY side=16 ranks=1 amplitude=0.001 sample=3 crossed=0 worst=0.00000000000000000e0\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 13 filtered out; finished in 5.71s\n\n",
+      "workflow": {
+        "ended": "2026-12-31T12:13:35",
+        "name": "om26-g3b-d2ab0da793-divided-2",
+        "run_number": "1",
+        "started": "2026-12-31T12:13:20",
+        "status": "finished"
+      }
+    },
+    {
+      "executable": "b28071822767df3fdf25b1bfdad4fe59d668363cbf4607484b3cc074c9852b1f",
+      "log": "7d9a59a7a4148a5091a37533553f4522364202e26f35b78527914f300d312ca5",
+      "name": "blocks_two_owners",
+      "plan": "6e42a6602776682aff52c8c0b18e1015ef06a856e3532408953ca4a980e469b6",
+      "result": "9c83458094b79f2d562e6a6c3c36f93dcedd977d1d9c84ded2fe46486393fb52",
+      "transcript": "\nrunning 1 test\ntest blocks_two_owners ... CLOCK side=16 ranks=2 reports=[BlockStepReport { particles_per_bin: [4084, 10, 0, 0, 2], pair_kicks_per_bin: [0, 15260, 0, 0, 24544], finest_intervals: 16, mesh_evaluations: 1 }, BlockStepReport { particles_per_bin: [4084, 10, 0, 0, 2], pair_kicks_per_bin: [0, 15260, 0, 0, 24544], finest_intervals: 16, mesh_evaluations: 1 }]\nPARITY side=16 ranks=2 amplitude=0.001 sample=0 crossed=0 worst=0.00000000000000000e0\nPARITY side=16 ranks=2 amplitude=0.001 sample=1 crossed=0 worst=0.00000000000000000e0\nPARITY side=16 ranks=2 amplitude=0.001 sample=2 crossed=2048 worst=0.00000000000000000e0\nPARITY side=16 ranks=2 amplitude=0.001 sample=3 crossed=2048 worst=0.00000000000000000e0\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 13 filtered out; finished in 6.19s\n\n",
+      "workflow": {
+        "ended": "2026-12-31T12:13:37",
+        "name": "om26-g3b-6e42a66027-divided-3",
+        "run_number": "1",
+        "started": "2026-12-31T12:13:22",
+        "status": "finished"
+      }
+    },
+    {
+      "executable": "b28071822767df3fdf25b1bfdad4fe59d668363cbf4607484b3cc074c9852b1f",
+      "log": "ae1d5069c8b14c35cfcea73d96eeb78b2c7e03a574f50f1c88bdea3669a2fc82",
+      "name": "blocks_uneven_owners",
+      "plan": "44f42a0e26b0c29007bd654f570f5db71cf6eefab67ad27b3ff9e84454489b0b",
+      "result": "936be1ba0cfc828319c4e38fee460983e9b7223c30eca4d3390fb35db4b58d30",
+      "transcript": "\nrunning 1 test\ntest blocks_uneven_owners ... CLOCK side=16 ranks=3 reports=[BlockStepReport { particles_per_bin: [4084, 10, 0, 0, 2], pair_kicks_per_bin: [0, 15260, 0, 0, 24544], finest_intervals: 16, mesh_evaluations: 1 }, BlockStepReport { particles_per_bin: [4084, 10, 0, 0, 2], pair_kicks_per_bin: [0, 15260, 0, 0, 24544], finest_intervals: 16, mesh_evaluations: 1 }]\nPARITY side=16 ranks=3 amplitude=0.001 sample=0 crossed=0 worst=0.00000000000000000e0\nPARITY side=16 ranks=3 amplitude=0.001 sample=1 crossed=0 worst=0.00000000000000000e0\nPARITY side=16 ranks=3 amplitude=0.001 sample=2 crossed=2560 worst=0.00000000000000000e0\nPARITY side=16 ranks=3 amplitude=0.001 sample=3 crossed=2560 worst=0.00000000000000000e0\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 13 filtered out; finished in 6.25s\n\n",
+      "workflow": {
+        "ended": "2026-12-31T12:13:36",
+        "name": "om26-g3b-44f42a0e26-divided-4",
+        "run_number": "1",
+        "started": "2026-12-31T12:13:24",
+        "status": "finished"
+      }
+    },
+    {
+      "executable": "b28071822767df3fdf25b1bfdad4fe59d668363cbf4607484b3cc074c9852b1f",
+      "log": "b6d7786a929b9d3dd6e3f3d5a31f0b7fd336288546e64d2970439ff402675f98",
+      "name": "empty_owner",
+      "plan": "850d9c7d73d0f42674e5ce4f37c607b5378e13cde8b750ed195bdc285816549d",
+      "result": "95196ed221d1cccfdce86f75f3ff1e826dd7886986496a2eb455452e3584f513",
+      "transcript": "\nrunning 1 test\ntest empty_owner ... MPI_FIELD 2 512 512 512 512\nMPI_FIELD 0 512 0 0 0\nMPI_FIELD 1 512 0 0 0\nMPI_FIELD 2 512 512 512 512\nMPI_FIELD 0 512 0 0 0\nMPI_FIELD 1 512 0 0 0\nFIELD step=1 rank=0 owned=0 held=0 seconds=0.062989524 sent=120206 received=123765 reduced=1583\nFIELD step=1 rank=1 owned=0 held=0 seconds=0.062991504 sent=125561 received=128506 reduced=1583\nFIELD step=1 rank=2 owned=512 held=512 seconds=0.062905463 sent=117909 received=111405 reduced=1583\nMPI_FIELD 1 512 0 0 0\nMPI_FIELD 0 512 0 0 0\nMPI_FIELD 2 512 512 512 512\nMPI_FIELD 0 512 0 0 0\nMPI_FIELD 1 512 0 0 0\nMPI_FIELD 2 512 512 512 512\nFIELD step=2 rank=1 owned=0 held=0 seconds=0.069609283 sent=120212 received=123155 reduced=1583\nFIELD step=2 rank=0 owned=0 held=0 seconds=0.069601973 sent=120517 received=124072 reduced=1583\nFIELD step=2 rank=2 owned=512 held=512 seconds=0.069516002 sent=119744 received=113246 reduced=1583\nPARITY side=8 ranks=3 amplitude=0.001 sample=0 crossed=0 worst=0.00000000000000000e0\nPARITY side=8 ranks=3 amplitude=0.001 sample=1 crossed=0 worst=0.00000000000000000e0\nPARITY side=8 ranks=3 amplitude=0.001 sample=2 crossed=0 worst=0.00000000000000000e0\nPARITY side=8 ranks=3 amplitude=0.001 sample=3 crossed=0 worst=0.00000000000000000e0\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 13 filtered out; finished in 0.49s\n\n",
+      "workflow": {
+        "ended": "2026-12-31T12:13:36",
+        "name": "om26-g3b-850d9c7d73-divided-5",
+        "run_number": "1",
+        "started": "2026-12-31T12:13:26",
+        "status": "finished"
+      }
+    },
+    {
+      "executable": "b28071822767df3fdf25b1bfdad4fe59d668363cbf4607484b3cc074c9852b1f",
+      "log": "f49a1f33b38001ff018c27a58870b9308d5bfaed3194ff110fa1015336c80b02",
+      "name": "one_owner",
+      "plan": "836d6ef1b408e4e739dea9b6941639f1a9ba47de9bbe68ce53b65cb0a74459ad",
+      "result": "80ad8358b53a0fd3ef5f1def0d112dad7344297a374e153779f85e7892fd36d6",
+      "transcript": "\nrunning 1 test\ntest one_owner ... MPI_FIELD 0 4096 4096 4096 4096\nMPI_FIELD 0 4096 4096 4096 4096\nFIELD step=1 rank=0 owned=4096 held=4096 seconds=0.635987482 sent=0 received=0 reduced=9763\nMPI_FIELD 0 4096 4096 4096 4096\nMPI_FIELD 0 4096 4096 4096 4096\nFIELD step=2 rank=0 owned=4096 held=4096 seconds=0.689325506 sent=0 received=0 reduced=9763\nPARITY side=16 ranks=1 amplitude=0.001 sample=0 crossed=0 worst=0.00000000000000000e0\nPARITY side=16 ranks=1 amplitude=0.001 sample=1 crossed=0 worst=0.00000000000000000e0\nPARITY side=16 ranks=1 amplitude=0.001 sample=2 crossed=0 worst=0.00000000000000000e0\nPARITY side=16 ranks=1 amplitude=0.001 sample=3 crossed=0 worst=0.00000000000000000e0\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 13 filtered out; finished in 5.07s\n\n",
+      "workflow": {
+        "ended": "2026-12-31T12:13:41",
+        "name": "om26-g3b-836d6ef1b4-divided-6",
+        "run_number": "1",
+        "started": "2026-12-31T12:13:28",
+        "status": "finished"
+      }
+    },
+    {
+      "executable": "b28071822767df3fdf25b1bfdad4fe59d668363cbf4607484b3cc074c9852b1f",
+      "log": "d3fee925294f580a6430cff76194b711cc1c0d14d14c2c13744eb7e7546d9a55",
+      "name": "reject_and_retry",
+      "plan": "dc7099bc55cc05a472e4746e58057c8466a4d479c6f963524c751eb511abaa82",
+      "result": "0729adfbe9528112e6e692712efe6b0b3f79c3ab260199103abbccb4ed53fc5e",
+      "transcript": "\nrunning 1 test\ntest reject_and_retry ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 13 filtered out; finished in 1.07s\n\n",
+      "workflow": {
+        "ended": "2026-12-31T12:13:40",
+        "name": "om26-g3b-dc7099bc55-divided-7",
+        "run_number": "1",
+        "started": "2026-12-31T12:13:30",
+        "status": "finished"
+      }
+    },
+    {
+      "executable": "b28071822767df3fdf25b1bfdad4fe59d668363cbf4607484b3cc074c9852b1f",
+      "log": "81e90d8de22177cd629abbcb292aa7072162442cc25aa5da6314a253d2baf059",
+      "name": "reject_clock_changes_and_failed_trials_collectively",
+      "plan": "5cd02b3ffa302da201a5e328d550fece5adb43ef1b7a7104474c17e6af9935f7",
+      "result": "aa8660e0f566b0464777e1af762c42ddf1b2635b2f1c4bdbee154d30a06b6fdb",
+      "transcript": "\nrunning 1 test\ntest reject_clock_changes_and_failed_trials_collectively ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 13 filtered out; finished in 2.74s\n\n",
+      "workflow": {
+        "ended": "2026-12-31T12:13:45",
+        "name": "om26-g3b-5cd02b3ffa-divided-8",
+        "run_number": "1",
+        "started": "2026-12-31T12:13:32",
+        "status": "finished"
+      }
+    },
+    {
+      "executable": "b28071822767df3fdf25b1bfdad4fe59d668363cbf4607484b3cc074c9852b1f",
+      "log": "bb95245ec76ceca916da2a2bdd60fe0833ee2fd12556e45f15772a274f9db49f",
+      "name": "two_owners",
+      "plan": "23363830fb196398cb88d4098930bacd6ab533c83988e3d0e677fb295b95c668",
+      "result": "5d864484cbac8a125e940c341cafbbe52ccea57c6f32eccd89d132a90de1dd3e",
+      "transcript": "\nrunning 1 test\ntest two_owners ... MPI_FIELD 1 4096 2048 2560 3072\nMPI_FIELD 0 4096 2048 2560 3072\nMPI_FIELD 1 4096 2048 2560 3072\nMPI_FIELD 0 4096 2048 2560 3072\nFIELD step=1 rank=0 owned=2048 held=2560 seconds=0.612100947 sent=605997 received=532696 reduced=9772\nFIELD step=1 rank=1 owned=2048 held=2560 seconds=0.612214617 sent=532696 received=605997 reduced=9772\nMPI_FIELD 1 4096 2048 2560 3072\nMPI_FIELD 0 4096 2048 2560 3072\nMPI_FIELD 1 4096 2048 2560 3072\nMPI_FIELD 0 4096 2048 2560 3072\nFIELD step=2 rank=0 owned=2048 held=2560 seconds=0.677842146 sent=632493 received=524747 reduced=9772\nFIELD step=2 rank=1 owned=2048 held=2560 seconds=0.677910226 sent=524747 received=632493 reduced=9772\nPARITY side=16 ranks=2 amplitude=0.001 sample=0 crossed=0 worst=0.00000000000000000e0\nPARITY side=16 ranks=2 amplitude=0.001 sample=1 crossed=0 worst=0.00000000000000000e0\nPARITY side=16 ranks=2 amplitude=0.001 sample=2 crossed=2048 worst=0.00000000000000000e0\nPARITY side=16 ranks=2 amplitude=0.001 sample=3 crossed=2048 worst=0.00000000000000000e0\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 13 filtered out; finished in 5.34s\n\n",
+      "workflow": {
+        "ended": "2026-12-31T12:13:47",
+        "name": "om26-g3b-23363830fb-divided-9",
+        "run_number": "1",
+        "started": "2026-12-31T12:13:35",
+        "status": "finished"
+      }
+    },
+    {
+      "executable": "b28071822767df3fdf25b1bfdad4fe59d668363cbf4607484b3cc074c9852b1f",
+      "log": "112223d921f00d682c9d3b0136a80161f452d63a71b40d2bfc528f7dc64bd931",
+      "name": "uneven_owners",
+      "plan": "010dda68dd608504a91a46b94ee7b250908091beeb15e95f7e8970c1b69da0f7",
+      "result": "121ebe4d222ca279f5d35bdb4b4511e7f50305c808bc4eaf65e372f84f053b17",
+      "transcript": "\nrunning 1 test\ntest uneven_owners ... MPI_FIELD 2 4096 2048 2560 3072\nMPI_FIELD 0 4096 1024 1536 2048\nMPI_FIELD 1 4096 1024 1536 2048\nMPI_FIELD 0 4096 1024 1536 2048\nMPI_FIELD 2 4096 2048 2560 3072\nMPI_FIELD 1 4096 1024 1536 2048\nFIELD step=1 rank=1 owned=1024 held=1536 seconds=0.617557934 sent=581822 received=597854 reduced=9775\nFIELD step=1 rank=2 owned=2048 held=2560 seconds=0.617202242 sent=520313 received=570247 reduced=9775\nFIELD step=1 rank=0 owned=1024 held=1536 seconds=0.617483014 sent=559333 received=493367 reduced=9775\nMPI_FIELD 2 4096 2048 2560 3072\nMPI_FIELD 0 4096 1024 1568 2208\nMPI_FIELD 1 4096 1024 1568 2208\nMPI_FIELD 2 4096 2048 2560 3072\nMPI_FIELD 1 4096 1024 1568 2208\nMPI_FIELD 0 4096 1024 1568 2208\nFIELD step=2 rank=1 owned=1024 held=1568 seconds=0.666170665 sent=559283 received=581177 reduced=9775\nFIELD step=2 rank=2 owned=2048 held=2560 seconds=0.666050785 sent=537705 received=591675 reduced=9775\nFIELD step=2 rank=0 owned=1024 held=1568 seconds=0.666445427 sent=592607 received=516743 reduced=9775\nPARITY side=16 ranks=3 amplitude=0.001 sample=0 crossed=0 worst=0.00000000000000000e0\nPARITY side=16 ranks=3 amplitude=0.001 sample=1 crossed=0 worst=0.00000000000000000e0\nPARITY side=16 ranks=3 amplitude=0.001 sample=2 crossed=2560 worst=0.00000000000000000e0\nPARITY side=16 ranks=3 amplitude=0.001 sample=3 crossed=2560 worst=0.00000000000000000e0\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 13 filtered out; finished in 5.34s\n\n",
+      "workflow": {
+        "ended": "2026-12-31T12:13:52",
+        "name": "om26-g3b-010dda68dd-divided-10",
+        "run_number": "1",
+        "started": "2026-12-31T12:13:37",
+        "status": "finished"
+      }
+    },
+    {
+      "executable": "b28071822767df3fdf25b1bfdad4fe59d668363cbf4607484b3cc074c9852b1f",
+      "log": "4ce51fb650c215320a0eaedf4af30924825de26cc3c0ad42a126221cb523cf3d",
+      "name": "zero_one",
+      "plan": "d4d30988a106fda214621e8014b409a0ca84616b5cdc0e32204cbd7269b353d1",
+      "result": "6bedd719bb10dbed29ab082034aaf478d959aa8c97204291d90a8ea4371719dd",
+      "transcript": "\nrunning 1 test\ntest zero_one ... MPI_FIELD 0 4096 4096 4096 4096\nMPI_FIELD 0 4096 4096 4096 4096\nFIELD step=1 rank=0 owned=4096 held=4096 seconds=0.572015806 sent=0 received=0 reduced=9763\nMPI_FIELD 0 4096 4096 4096 4096\nMPI_FIELD 0 4096 4096 4096 4096\nFIELD step=2 rank=0 owned=4096 held=4096 seconds=0.592256297 sent=0 received=0 reduced=9763\nPARITY side=16 ranks=1 amplitude=0 sample=0 crossed=0 worst=0.00000000000000000e0\nPARITY side=16 ranks=1 amplitude=0 sample=1 crossed=0 worst=0.00000000000000000e0\nPARITY side=16 ranks=1 amplitude=0 sample=2 crossed=0 worst=0.00000000000000000e0\nPARITY side=16 ranks=1 amplitude=0 sample=3 crossed=0 worst=0.00000000000000000e0\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 13 filtered out; finished in 4.18s\n\n",
+      "workflow": {
+        "ended": "2026-12-31T12:13:51",
+        "name": "om26-g3b-d4d30988a1-divided-11",
+        "run_number": "1",
+        "started": "2026-12-31T12:13:39",
+        "status": "finished"
+      }
+    },
+    {
+      "executable": "b28071822767df3fdf25b1bfdad4fe59d668363cbf4607484b3cc074c9852b1f",
+      "log": "91e829259e0f9e4c8ef5f653511b70f0e28580e9f79f6be746652e8acd4fdabe",
+      "name": "zero_three",
+      "plan": "a975f3a533fe2d9d7122d30f7bcc34b7feec874c01cc02cf3dd028ac5ddef446",
+      "result": "23f4000df9ea791210cab17a2d9173a105bc626ab999cb0836e130dd090a6bb3",
+      "transcript": "\nrunning 1 test\ntest zero_three ... MPI_FIELD 1 4096 1024 1536 2048\nMPI_FIELD 0 4096 1024 1536 2048\nMPI_FIELD 2 4096 2048 2560 3072\nMPI_FIELD 2 4096 2048 2560 3072\nMPI_FIELD 1 4096 1024 1536 2048\nMPI_FIELD 0 4096 1024 1536 2048\nFIELD step=1 rank=2 owned=2048 held=2560 seconds=0.558213639 sent=497975 received=558428 reduced=9775\nFIELD step=1 rank=1 owned=1024 held=1536 seconds=0.558807154 sent=602905 received=612736 reduced=9775\nFIELD step=1 rank=0 owned=1024 held=1536 seconds=0.558556941 sent=586405 received=516121 reduced=9775\nMPI_FIELD 0 4096 1024 1568 2208\nMPI_FIELD 2 4096 2048 2560 3072\nMPI_FIELD 1 4096 1024 1568 2208\nMPI_FIELD 2 4096 2048 2560 3072\nMPI_FIELD 0 4096 1024 1568 2208\nMPI_FIELD 1 4096 1024 1568 2208\nFIELD step=2 rank=2 owned=2048 held=2560 seconds=0.582966563 sent=548280 received=594957 reduced=9775\nFIELD step=2 rank=1 owned=1024 held=1568 seconds=0.583478157 sent=555181 received=584181 reduced=9775\nFIELD step=2 rank=0 owned=1024 held=1568 seconds=0.583367116 sent=581746 received=506069 reduced=9775\nPARITY side=16 ranks=3 amplitude=0 sample=0 crossed=0 worst=0.00000000000000000e0\nPARITY side=16 ranks=3 amplitude=0 sample=1 crossed=0 worst=0.00000000000000000e0\nPARITY side=16 ranks=3 amplitude=0 sample=2 crossed=2560 worst=0.00000000000000000e0\nPARITY side=16 ranks=3 amplitude=0 sample=3 crossed=2560 worst=0.00000000000000000e0\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 13 filtered out; finished in 4.49s\n\n",
+      "workflow": {
+        "ended": "2026-12-31T12:13:53",
+        "name": "om26-g3b-a975f3a533-divided-12",
+        "run_number": "1",
+        "started": "2026-12-31T12:13:41",
+        "status": "finished"
+      }
+    },
+    {
+      "executable": "b28071822767df3fdf25b1bfdad4fe59d668363cbf4607484b3cc074c9852b1f",
+      "log": "11f05720b520253c1d38169b8f8af2a1672b7999c4121570101df5891d7c8431",
+      "name": "zero_two",
+      "plan": "a811494e86b33508b6c3215b44d94d877905560016758074928568399e75dd92",
+      "result": "f8295c79240e5d3855269585457998f6900223cc56b2207cfdeae083ebe80ff8",
+      "transcript": "\nrunning 1 test\ntest zero_two ... MPI_FIELD 0 4096 2048 2560 3072\nMPI_FIELD 1 4096 2048 2560 3072\nMPI_FIELD 1 4096 2048 2560 3072\nMPI_FIELD 0 4096 2048 2560 3072\nFIELD step=1 rank=0 owned=2048 held=2560 seconds=0.565431489 sent=631941 received=555611 reduced=9772\nFIELD step=1 rank=1 owned=2048 held=2560 seconds=0.565813282 sent=555611 received=631941 reduced=9772\nMPI_FIELD 1 4096 2048 2560 3072\nMPI_FIELD 0 4096 2048 2560 3072\nMPI_FIELD 1 4096 2048 2560 3072\nMPI_FIELD 0 4096 2048 2560 3072\nFIELD step=2 rank=1 owned=2048 held=2560 seconds=0.578317429 sent=513544 received=619611 reduced=9772\nFIELD step=2 rank=0 owned=2048 held=2560 seconds=0.578134009 sent=619611 received=513544 reduced=9772\nPARITY side=16 ranks=2 amplitude=0 sample=0 crossed=0 worst=0.00000000000000000e0\nPARITY side=16 ranks=2 amplitude=0 sample=1 crossed=0 worst=0.00000000000000000e0\nPARITY side=16 ranks=2 amplitude=0 sample=2 crossed=2048 worst=0.00000000000000000e0\nPARITY side=16 ranks=2 amplitude=0 sample=3 crossed=2048 worst=0.00000000000000000e0\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 13 filtered out; finished in 4.49s\n\n",
+      "workflow": {
+        "ended": "2026-12-31T12:13:55",
+        "name": "om26-g3b-a811494e86-divided-13",
+        "run_number": "1",
+        "started": "2026-12-31T12:13:43",
+        "status": "finished"
+      }
+    }
+  ]
+}

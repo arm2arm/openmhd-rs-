@@ -1,0 +1,15 @@
+{
+  "cpu": 1,
+  "folder": "",
+  "image_digest": "sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+  "memory": "2Gi",
+  "report": "027c7894400e2cc6ea84d1a47c16558b54d40f4e7977787d89e46a39cd35d8b6",
+  "spec": "e64dec95d1bb6c402853c13c5d6677084470c2d7967376ffb65e413cd5d1502a",
+  "workflow": {
+    "ended": "2027-01-01T08:51:10",
+    "name": "om27-fuel-kernel-ba15f712ec",
+    "run_number": "1",
+    "started": "2027-01-01T08:51:04",
+    "status": "finished"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "archives": {
+    "registry.tar": "9b21bee423e6281df2542723b59db4c638d85c2611d228e31174b87363a95d3c",
+    "source.tar": "5ecc9fd326865af1c7d8a126565de8d296027be53e383bb244a0308a15cfbc7e"
+  },
+  "base": "a71f282ea06f0a2dfa2e42c2b9db8020841053e241f7a69a97e3078f0c850ed5",
+  "drivers": {
+    "compile_linux.py": "945bfd3b728690b652d271ba14d909a6b3bad2be890b4bd7b37e6eff92e628d4",
+    "locked_dependencies.py": "3bec140df64ead7ff0bbb7ed6afe88283b5b7806390f3ecbd183ff179ee347ed",
+    "mpi_runtime.py": "5f0df32083a16b12851275ae2e6c2d7715bbf8030edefca53e2f2daeea30c527",
+    "remote.py": "b006b5899fdc22624796442d37006a41f21c0c5bc4dea0238a854a876a6e3456"
+  },
+  "revision": "05105456f4f9c60b78b13a613f04450a1a329e5f"
+}

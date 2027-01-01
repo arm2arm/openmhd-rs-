@@ -18,6 +18,12 @@
 //! satisfies the gas and total-gravity limits. The clock joins the motion in
 //! `motion.txt` and must match on restart. See [`Universe::step_dark_blocks`].
 //!
+//! With MPI, opt in via `gas-magnetic-mpi START.csv GROUP END HOURS FOLDER SEED`.
+//! This uses the common clock. For dark substeps instead, use
+//! `gas-magnetic-mpi-blocks START.csv GROUP END HOURS FOLDER SEED ETA MAX_BIN`.
+//! Keep each .field companion with its native snapshot. It binds the clock,
+//! ordered row labels and heat ledger, including across rank changes.
+//!
 //! `cosmic-box gas-magnetic START.csv GROUP END HOURS FOLDER SEED` is `gas` with a magnetic
 //! field, see `benchmarks/cosmology/gas-box/magnetic/PROTOCOL.md`. At the start it is the same
 //! everywhere, along z, and `SEED` is the comoving field a² B in units of h gauss. It needs a
@@ -26,7 +32,7 @@
 //! Keep the matching `.field` file with each snapshot or restart. The gas bytes alone
 //! cannot distinguish a magnetic box from a hydrodynamic one.
 //!
-//! `cosmic-box stars-zero-uv START.csv GROUP END HOURS FOLDER H TARGET SEED [--k08-bh SEED_A DARK_INDEX RADIUS_KPC_H] [--wind-fraction F --wind-loading ETA]`
+//! `cosmic-box stars-zero-uv START.csv GROUP END HOURS FOLDER H TARGET SEED [--magnetic-seed H_GAUSS] [--k08-bh SEED_A DARK_INDEX RADIUS_KPC_H] [--wind-fraction F --wind-loading ETA]`
 //!
 //! For the same source with an evolving uniform UV background, replace the
 //! mode with `stars-test-uv` (public synthetic), `stars-fg20` (table only)
@@ -35,6 +41,13 @@
 //! the registered private member via `OPENMHD_FG20_FILE` on every start.
 //! `--cooling-grid z4` or `--cooling-grid z4-fine` swaps direct rates for
 //! an H/He interpolation control limited to 3.875 ≤ z ≤ 4. Metals stay passive.
+//!
+//! For the experimental direct pressure match use `--pressure-match ionized`
+//! or `--pressure-match atomic`. The default keeps the fixed z = 0 calibration.
+//!
+//! With MPI, add `--magnetic-seed VALUE` to a stellar run to evolve
+//! a damped field with comoving a²B initially along +z in h gauss.
+//! The seed and gravity clock must match on every restart.
 //!
 //! For a small manufactured source fixture, replace `START.csv GROUP` with
 //! `--dense SIDE`. For an MPI source start on an evolved gas box use
@@ -79,7 +92,7 @@ use cosmology::FlatLambdaCdm;
 use galaxy_sim::{
     cosmic::{
         Accuracy, Background, Before, Dark, FAINT, GAMMA, GravityClock, K08Config, StarConfig,
-        ThermalHistory, Universe, WEIGHED,
+        StellarField, ThermalHistory, Universe, WEIGHED,
     },
     gas::{Conserved, Gas, Motion, Primitive, TRACERS, bounds, conserved},
     magnetic::carried::Carried,
@@ -189,7 +202,9 @@ type Vec3Index = [usize; 3];
 fn motion(kind: &str) -> Motion {
     match kind {
         "gas-collapsing" | "gas-refined" => Motion::Collapsing,
-        "gas-angled" | "gas-magnetic" => Motion::Angled,
+        "gas-angled" | "gas-magnetic" | "gas-magnetic-mpi" | "gas-magnetic-mpi-blocks" => {
+            Motion::Angled
+        }
         _ => Motion::Flow,
     }
 }
@@ -393,21 +408,24 @@ fn save_native(universe: &Universe, path: &Path, clock: GravityClock) -> Result<
     let released = universe.released_now()?;
     let (gas, dark) = (&universe.gas, &universe.dark);
     let (cells, particles) = (gas.count(), universe.particles());
-    if writes() {
-        let file = File::create(&part)?;
-        file.set_len(8 * (HEAD + CELL * cells + PARTICLE * particles) as u64)?;
-        let head = [
-            universe.a,
-            universe.steps as f64,
-            universe.repeated as f64,
-            released,
-            cells as f64,
-            particles as f64,
-        ];
-        write_at(&file, 0, head.into_iter())?;
-    }
+    in_step(if writes() {
+        (|| {
+            let file = File::create(&part)?;
+            file.set_len(8 * (HEAD + CELL * cells + PARTICLE * particles) as u64)?;
+            let head = [
+                universe.a,
+                universe.steps as f64,
+                universe.repeated as f64,
+                released,
+                cells as f64,
+                particles as f64,
+            ];
+            write_at(&file, 0, head.into_iter())
+        })()
+    } else {
+        Ok(())
+    })?;
     // No process opens the file before it exists, or moves it before all have written.
-    in_step(Ok(()))?;
     let written = (|| {
         let file = OpenOptions::new().write(true).open(&part)?;
         let own = gas.own();
@@ -435,10 +453,15 @@ fn save_native(universe: &Universe, path: &Path, clock: GravityClock) -> Result<
         file.sync_all()
     })();
     in_step(written)?;
-    if writes() {
-        fs::rename(part, path)?;
-    }
-    if let Some(field) = universe.carried() {
+    in_step(if writes() {
+        fs::rename(part, path)
+    } else {
+        Ok(())
+    })?;
+    if let Some(field) = universe
+        .carried()
+        .filter(|_| universe.field_ids().is_none())
+    {
         fs::write(magnetic(path), field.to_bytes(&fs::read(path)?))?;
     }
     in_step(Ok(()))
@@ -452,33 +475,59 @@ fn magnetic(path: &Path) -> PathBuf {
 /// Gauss in the units of the box, 10¹⁰ solar masses/h, Mpc/h and km/s, for B²/2 as the
 /// pressure. Numbers in h gauss do not depend on h, because this pressure goes with h².
 fn gauss() -> f64 {
-    let (mass, length, speed) = (1.988_41e43_f64, 3.085_677_6e24_f64, 1e5_f64);
-    let pressure = mass * speed.powi(2) / length.powi(3);
-    1.0 / (4.0 * std::f64::consts::PI * pressure).sqrt()
+    StellarField::gauss()
 }
 
 /// What `history.tsv` has of the magnetic field.
-struct Seen;
+pub(crate) struct Seen;
 
 impl Seen {
+    pub(crate) fn check_sample(universe: &Universe, failed: usize) -> Result<()> {
+        // A missing quadratic diagnostic is represented by a zero vector.
+        // Never publish that placeholder as an observed stellar field.
+        if failed != 0 && universe.sources().is_some() {
+            return Err(format!("unresolved stellar magnetic field in {failed} cells").into());
+        }
+        Ok(())
+    }
+
     /// Σ V b² / 2 / Σ V, Σ V |b| / Σ V, Σ m |b| / Σ m and the largest |b| for the comoving field
     /// b in h gauss, h |∇·b| over |b| with a linear fit and with the fluxes through the faces, the
     /// largest ratio of magnetic to thermal pressure, then in the units of the energies: the
     /// magnetic energy, what the expansion gave to it, the work on the gas, and the heat that
     /// went to and from the gas. At the end the number of linear fits.
-    fn row(universe: &Universe) -> Option<Vec<f64>> {
-        let (gas, field) = (&universe.gas, universe.carried()?);
+    fn row(universe: &Universe) -> Result<Option<Vec<f64>>> {
+        let Some(field) = universe.carried() else {
+            return Ok(None);
+        };
+        let gas = &universe.gas;
         let unit = 1.0 / (gauss() * universe.a.sqrt());
-        let sum = field.summary(gas, [0.0; 3]);
-        let (b, _) = field.field(gas);
+        let (sum, b) = field.summary_with_field(gas, [0.0; 3]);
+        Self::check_sample(universe, sum.failed)?;
         let size = |b: &Vec3| b.iter().map(|x| x * x).sum::<f64>().sqrt();
-        let masses = b.iter().zip(&gas.cells).map(|(b, q)| q.mass * size(b));
+        let accumulate = |mut sums: [f64; 2]| {
+            for i in gas.own() {
+                sums[0] += gas.cells[i].mass * size(&b[i]);
+                sums[1] += gas.cells[i].mass;
+            }
+            sums
+        };
+        let [weighted, mass] = if gas.part().is_some() {
+            peers::ordered(
+                &*peers::current().expect("divided box"),
+                [0.; 2],
+                accumulate,
+            )
+            .expect("lost field sums")
+        } else {
+            accumulate([0.; 2])
+        };
         let heat = field.heat.as_ref();
         let volume = BOX.volume();
-        Some(vec![
+        Ok(Some(vec![
             sum.energy / volume * unit * unit,
             sum.magnitude / volume * unit,
-            masses.sum::<f64>() / gas.total().mass * unit,
+            weighted / mass * unit,
             sum.peak * unit,
             sum.divergence[0],
             sum.divergence[1],
@@ -489,7 +538,7 @@ impl Seen {
             heat.map_or(0.0, |heat| heat.given),
             heat.map_or(0.0, |heat| heat.taken),
             field.linear as f64,
-        ])
+        ]))
     }
 
     /// The comoving field of every cell in h gauss, in the order of the state.
@@ -498,10 +547,27 @@ impl Seen {
             return Ok(());
         };
         let unit = 1.0 / (gauss() * universe.a.sqrt());
-        let (b, _) = field.field(&universe.gas);
-        let file = File::create(folder.join(format!("b-{:.4}.bin", universe.a)))?;
-        let numbers = b.iter().flat_map(|b| scale(unit, *b));
-        Ok(write_at(&file, 0, numbers)?)
+        let (b, failed) = field.field(&universe.gas);
+        Self::check_sample(universe, failed)?;
+        let path = if universe.sources().is_some() {
+            folder.join(format!("b-{}.bin", universe.a))
+        } else {
+            folder.join(format!("b-{:.4}.bin", universe.a))
+        };
+        let gas = &universe.gas;
+        in_step(if writes() {
+            File::create(&path).and_then(|file| file.set_len(24 * gas.count() as u64))
+        } else {
+            Ok(())
+        })?;
+        let own = gas.own();
+        let first = own.clone().next().map_or(0, |i| gas.name(i));
+        in_step((|| {
+            let file = OpenOptions::new().write(true).open(&path)?;
+            let numbers = b[own].iter().flat_map(|b| scale(unit, *b));
+            write_at(&file, 3 * first, numbers)?;
+            file.sync_all()
+        })())
     }
 }
 
@@ -544,6 +610,22 @@ fn select_uv(kind: &str, flags: &mut Vec<String>) -> Result<Background> {
 }
 
 fn select_thermal(uv: Background, flags: &mut Vec<String>) -> Result<ThermalHistory> {
+    if let Some(i) = flags.iter().position(|f| f == "--pressure-match") {
+        use galaxy_sim::cosmic::PressureMatch;
+        let target = match flags.get(i + 1).map(String::as_str) {
+            Some("ionized") => PressureMatch::Ionized,
+            Some("atomic") => PressureMatch::Atomic,
+            _ => return Err("unsupported pressure match".into()),
+        };
+        flags.drain(i..i + 2);
+        if flags
+            .iter()
+            .any(|f| matches!(f.as_str(), "--pressure-match" | "--cooling-grid"))
+        {
+            return Err("select one pressure match with direct cooling".into());
+        }
+        return Ok(ThermalHistory::pressure_matched(uv, target));
+    }
     let Some(i) = flags.iter().position(|f| f == "--cooling-grid") else {
         return Ok(uv.into());
     };
@@ -648,6 +730,7 @@ pub(crate) fn load(path: &Path, motion: Motion) -> Result<([f64; HEAD], Gas, Vec
             | Universe::DIVIDED_STELLAR_MAGIC
             | Universe::PARTICLE_BLOCK_MAGIC
             | Universe::DIVIDED_WIND_MAGIC
+            | Universe::DIVIDED_MAGNETIC_MAGIC
     ) {
         return Err(
             "stellar checkpoint requires its original radiation and source settings".into(),
@@ -780,6 +863,9 @@ impl SourceHistory {
             self.winds.as_mut().map(|w| w as &mut dyn Write),
         )?;
         let s = run.sources().ok_or("missing source history")?;
+        if writes() && s.thermal_history().pressure_identity().is_some() {
+            println!("PRESSURE {} {} {}", run.steps, run.a, s.threshold());
+        }
         let first = s.stars.partition_point(|p| p.step < run.steps);
         for p in &s.stars[first..] {
             let ([x, y, z], [u, v, w]) = (p.position, p.velocity);
@@ -963,6 +1049,7 @@ fn divided_sources(restart: &Path, resumed: bool) -> Result<bool> {
             Universe::DIVIDED_STELLAR_MAGIC
                 | Universe::PARTICLE_BLOCK_MAGIC
                 | Universe::DIVIDED_WIND_MAGIC
+                | Universe::DIVIDED_MAGNETIC_MAGIC
         ));
     }
     Ok(true)
@@ -975,7 +1062,7 @@ pub fn run(args: &[String]) -> Result<()> {
             return Err("different cosmic-box arguments across ranks".into());
         }
     }
-    const USAGE: &str = "expected {gas|gas-collapsing|gas-refined|gas-flow|dark} START.csv GROUP END HOURS FOLDER [--dark-blocks ETA MAX_BIN | --dark-ids], gas-magnetic START.csv GROUP END HOURS FOLDER SEED [--dark-blocks ETA MAX_BIN] or {stars-zero-uv|stars-test-uv|stars-fg20|stars-fg20-dark} {START.csv GROUP|--dense SIDE|--c2-{flow,collapsing,angled} SNAPSHOT} END HOURS FOLDER H TARGET SEED [--uv-dex D] [--source-stops A1,A2,...] [--cooling-grid z4|z4-fine] [--k08-bh SEED_A DARK_INDEX RADIUS_KPC_H] [--wind-fraction F --wind-loading ETA] [--dark-blocks ETA MAX_BIN | --particle-blocks ETA MAX_BIN]";
+    const USAGE: &str = "expected {gas|gas-collapsing|gas-refined|gas-flow|dark} START.csv GROUP END HOURS FOLDER [--dark-blocks ETA MAX_BIN | --dark-ids], gas-magnetic START.csv GROUP END HOURS FOLDER SEED [--dark-blocks ETA MAX_BIN], gas-magnetic-mpi START.csv GROUP END HOURS FOLDER SEED, gas-magnetic-mpi-blocks START.csv GROUP END HOURS FOLDER SEED ETA MAX_BIN or {stars-zero-uv|stars-test-uv|stars-fg20|stars-fg20-dark} {START.csv GROUP|--dense SIDE|--c2-{flow,collapsing,angled} SNAPSHOT} END HOURS FOLDER H TARGET SEED [--uv-dex D] [--source-stops A1,A2,...] [--cooling-grid z4|z4-fine | --pressure-match ionized|atomic] [--magnetic-seed H_GAUSS] [--k08-bh SEED_A DARK_INDEX RADIUS_KPC_H] [--wind-fraction F --wind-loading ETA] [--dark-blocks ETA MAX_BIN | --particle-blocks ETA MAX_BIN]";
     let [kind, input, group, end, hours, folder, extra @ ..] = args else {
         return Err(USAGE.into());
     };
@@ -987,10 +1074,20 @@ pub fn run(args: &[String]) -> Result<()> {
     let mut stops = Vec::new();
     let mut k08 = None;
     let mut gravity = GravityClock::Shared;
+    let mut stellar_seed = None;
     let mut seed = None;
+    let mpi_blocks = kind == "gas-magnetic-mpi-blocks";
+    let mpi_field = mpi_blocks || kind == "gas-magnetic-mpi";
     let stars = match (kind, extra) {
-        ("gas-magnetic", [value, flags @ ..]) => {
-            if peers::current().is_some_and(|p| p.size() > 1) {
+        ("gas-magnetic" | "gas-magnetic-mpi" | "gas-magnetic-mpi-blocks", [value, flags @ ..]) => {
+            if mpi_blocks {
+                if peers::current().is_none() {
+                    return Err("gas-magnetic-mpi-blocks requires MPI".into());
+                }
+            } else if mpi_field && (peers::current().is_none() || !flags.is_empty()) {
+                return Err("gas-magnetic-mpi requires MPI and the shared clock".into());
+            }
+            if !mpi_field && peers::current().is_some_and(|p| p.size() > 1) {
                 return Err("gas-magnetic requires a single process".into());
             }
             let field = value.parse::<f64>()?;
@@ -999,8 +1096,11 @@ pub fn run(args: &[String]) -> Result<()> {
             }
             seed = Some(field);
             match flags {
-                [] => {}
-                [flag, eta, maximum] if flag == "--dark-blocks" => {
+                [eta, maximum] if mpi_blocks => {
+                    gravity = Some(block_clock(eta, maximum)?).into();
+                }
+                [] if !mpi_blocks => {}
+                [flag, eta, maximum] if !mpi_blocks && flag == "--dark-blocks" => {
                     gravity = Some(block_clock(eta, maximum)?).into();
                 }
                 _ => return Err(USAGE.into()),
@@ -1019,12 +1119,32 @@ pub fn run(args: &[String]) -> Result<()> {
             [h, target, seed, flags @ ..],
         ) => {
             let mut flags = flags.to_vec();
+            if let Some(i) = flags.iter().position(|f| f == "--magnetic-seed") {
+                let value = flags.get(i + 1).ok_or(USAGE)?.parse::<f64>()?;
+                flags.drain(i..i + 2);
+                if peers::current().is_none()
+                    || !value.is_finite()
+                    || value < 0.
+                    || flags.iter().any(|f| f == "--magnetic-seed")
+                {
+                    return Err("select one finite nonnegative stellar seed with MPI".into());
+                }
+                stellar_seed = Some(value);
+            }
             stops = source_stops(&mut flags)?;
             let radiation = collectively(select_uv(kind, &mut flags))?;
             if !peers::alike(&radiation.identity().map(f64::from)) {
                 return Err("different UV histories across ranks".into());
             }
             thermal = collectively(select_thermal(radiation, &mut flags))?;
+            if !peers::alike(
+                &thermal
+                    .pressure_identity()
+                    .unwrap_or_default()
+                    .map(f64::from),
+            ) {
+                return Err("different pressure matches across ranks".into());
+            }
             if !peers::alike(&thermal.table_identity().unwrap_or_default().map(f64::from)) {
                 return Err("different cooling grids across ranks".into());
             }
@@ -1085,6 +1205,9 @@ pub fn run(args: &[String]) -> Result<()> {
     };
     let (end, hours): (f64, f64) = (end.parse()?, hours.parse()?);
     let group: usize = if parent.is_some() { 0 } else { group.parse()? };
+    if mpi_field && (!(FIRST..=1.0).contains(&end) || !(hours.is_finite() && hours >= 0.)) {
+        return Err("invalid divided magnetic time limit".into());
+    }
     let tracked = tracks_dark_ids(kind, extra);
     if tracked && end > FIRST && format!("{end:.4}") == "0.0156" {
         return Err("end would overwrite the dark ID origin snapshot".into());
@@ -1142,6 +1265,13 @@ pub fn run(args: &[String]) -> Result<()> {
         Some(_) => divided_sources(&restart, resumed)?,
         None => false,
     };
+    let stellar_field = stellar_seed.map(|seed| StellarField {
+        seed,
+        clock: gravity,
+    });
+    if stellar_field.is_some() && (!divided || !hours.is_finite() || hours < 0.) {
+        return Err("stellar fields require a divided source run and a finite time budget".into());
+    }
     if parent.is_some() && !divided {
         return Err("C2 starts need a divided source checkpoint".into());
     }
@@ -1173,9 +1303,15 @@ pub fn run(args: &[String]) -> Result<()> {
         if resumed {
             let run = if divided {
                 peers::profile::phase("load checkpoint", || {
-                    Universe::from_divided_checkpoint_with_radiation(
-                        &restart, background, accuracy, config, k08, gravity, thermal,
-                    )
+                    if let Some(model) = stellar_field {
+                        Universe::from_divided_magnetic_checkpoint(
+                            &restart, background, accuracy, config, k08, model, thermal,
+                        )
+                    } else {
+                        Universe::from_divided_checkpoint_with_radiation(
+                            &restart, background, accuracy, config, k08, gravity, thermal,
+                        )
+                    }
                 })?
             } else {
                 Universe::from_source_checkpoint_with_radiation(
@@ -1216,6 +1352,9 @@ pub fn run(args: &[String]) -> Result<()> {
                 if let Some(model) = k08 {
                     run.enable_divided_k08(model)?;
                 }
+                if let Some(model) = stellar_field {
+                    run.enable_divided_stellar_field(model)?;
+                }
                 run
             } else {
                 let mut run = Universe::new(background, accuracy, first, gas, dark)?;
@@ -1228,7 +1367,19 @@ pub fn run(args: &[String]) -> Result<()> {
         }
     } else {
         let (head, gas, dark) = if resumed {
-            load(&restart, motion(kind))?
+            let (head, mut gas, dark) = load(&restart, motion(kind))?;
+            if mpi_field && gas.part().is_none() {
+                gas = gas.divide()?;
+            }
+            if mpi_field && (gas.count() != side.pow(3) || head[5] != side.pow(3) as f64) {
+                return Err("different magnetic catalogue size".into());
+            }
+            (head, gas, dark)
+        } else if mpi_field {
+            let (mut gas, dark) = start(kind, Path::new(input), group, true)?;
+            gas.motion = motion(kind);
+            let count = gas.count() as f64;
+            ([FIRST, 0., 0., 0., count, count], gas, dark)
         } else {
             let (gas, dark) = start(kind, Path::new(input), group, false)?;
             let head = [FIRST, 0.0, 0.0, 0.0, gas.len() as f64, dark.len() as f64];
@@ -1251,13 +1402,21 @@ pub fn run(args: &[String]) -> Result<()> {
             (run.lightest, run.heaviest) = (0.5 * mean, 2.0 * mean);
         }
         if let Some(seed) = seed {
-            let field = if resumed {
-                Carried::from_bytes(&fs::read(magnetic(&restart))?, &fs::read(&restart)?)?
+            if mpi_field && resumed {
+                run.read_divided_field_with_clock(&restart, seed, gravity)?;
             } else {
-                let mean = [0.0, 0.0, FIRST.sqrt() * seed * gauss()];
-                Carried::uniform(&run.gas, mean)?.damped(&run.gas)?
-            };
-            run.carry(field)?;
+                let field = if resumed {
+                    Carried::from_bytes(&fs::read(magnetic(&restart))?, &fs::read(&restart)?)?
+                } else {
+                    let mean = [0.0, 0.0, FIRST.sqrt() * seed * gauss()];
+                    Carried::uniform(&run.gas, mean)?.damped(&run.gas)?
+                };
+                if mpi_field {
+                    run.carry_divided_with_clock(field, gravity)?;
+                } else {
+                    run.carry(field)?;
+                }
+            }
         }
         run
     };
@@ -1266,7 +1425,7 @@ pub fn run(args: &[String]) -> Result<()> {
         parent::bind(folder, parent.as_ref(), resumed)?;
     }
     if let Some(s) = universe.sources() {
-        let receipt = s.radiation().receipt();
+        let receipt = s.thermal_history().radiation_receipt();
         collectively(bind_receipt(
             folder,
             "radiation.txt",
@@ -1312,6 +1471,9 @@ pub fn run(args: &[String]) -> Result<()> {
         let (e, (sum, size)) = (u.energy(), u.momentum());
         let [least, most, mass] = u.cell_masses();
         let drift = momentum_drift(sum, size)?;
+        // Finish the field reductions before a rank-local write can fail.
+        // All ranks must reach the same error vote in collectively().
+        let field = Seen::row(u)?.unwrap_or_default();
         write!(
             history,
             "{:.6}\t{}\t{}\t{:.10e}\t{:.10e}\t{:.10e}\t{:.10e}\t{:.10e}\t{:.12e}\t{drift:.3e}\t{least:.4e}\t{most:.4e}\t{:.1}",
@@ -1329,7 +1491,7 @@ pub fn run(args: &[String]) -> Result<()> {
         if u.lightest > 0.0 {
             write!(history, "\t{}", u.gas.len())?;
         }
-        for value in Seen::row(u).unwrap_or_default() {
+        for value in field {
             write!(history, "\t{value:.8e}")?;
         }
         writeln!(history)?;
@@ -1343,9 +1505,16 @@ pub fn run(args: &[String]) -> Result<()> {
             folder.join(format!("a-{a:.4}.bin"))
         }
     };
+    let checkpoint = |run: &Universe, path: &Path, labels: &mut Option<DarkIds>| -> Result<()> {
+        save(run, path, gravity, labels)?;
+        if mpi_field {
+            run.write_divided_field(path, seed.expect("magnetic seed"))?;
+        }
+        Ok(())
+    };
     if !resumed {
         collectively(write(&mut universe))?;
-        save(&universe, &snapshot(first), gravity, &mut ids)?;
+        checkpoint(&universe, &snapshot(first), &mut ids)?;
         Seen::cells(&universe, folder)?;
     }
     let mut row = universe.a * WEIGHED;
@@ -1358,6 +1527,9 @@ pub fn run(args: &[String]) -> Result<()> {
             let next = stops.partition_point(|&a| a <= universe.a);
             let boundary = stops.get(next).copied().unwrap_or(epoch).min(epoch);
             match gravity {
+                GravityClock::Shared if mpi_field => {
+                    peers::profile::phase("magnetic step", || universe.step(boundary))?
+                }
                 GravityClock::Shared => universe.step(boundary)?,
                 GravityClock::Particles(eta, maximum) => {
                     let p = universe.step_particle_blocks(boundary, eta, maximum)?;
@@ -1375,7 +1547,13 @@ pub fn run(args: &[String]) -> Result<()> {
                     }
                 }
                 GravityClock::Dark(eta, maximum) => {
-                    let report = universe.step_dark_blocks(boundary, eta, maximum)?;
+                    let report = if mpi_field {
+                        peers::profile::phase("magnetic step", || {
+                            universe.step_dark_blocks(boundary, eta, maximum)
+                        })?
+                    } else {
+                        universe.step_dark_blocks(boundary, eta, maximum)?
+                    };
                     if writes() {
                         println!(
                             "dark-blocks step={} a={} bins={:?} kicks={:?} drifts={}",
@@ -1406,21 +1584,22 @@ pub fn run(args: &[String]) -> Result<()> {
             }
             // The clocks of the processes differ.
             let stop = !peers::agree(clock.elapsed().as_secs_f64() <= 3600.0 * hours);
-            if stop || !peers::agree(saved.elapsed().as_secs() <= 900) {
-                save(&universe, &restart, gravity, &mut ids)?;
+            // A restart at this epoch skips the step loop. Publish both
+            // samples now even when this step used up the time budget.
+            if universe.a == epoch {
+                checkpoint(&universe, &snapshot(epoch), &mut ids)?;
+                Seen::cells(&universe, folder)?;
+            }
+            if universe.a == epoch || stop || !peers::agree(saved.elapsed().as_secs() <= 900) {
+                checkpoint(&universe, &restart, &mut ids)?;
                 saved = Instant::now();
-                if stop {
+                if stop && universe.a < end {
                     println!(
                         "STOPPED at a = {:.4} after {} steps",
                         universe.a, universe.steps
                     );
                     return Ok(());
                 }
-            }
-            if universe.a == epoch {
-                save(&universe, &snapshot(epoch), gravity, &mut ids)?;
-                Seen::cells(&universe, folder)?;
-                save(&universe, &restart, gravity, &mut ids)?;
             }
         }
     }

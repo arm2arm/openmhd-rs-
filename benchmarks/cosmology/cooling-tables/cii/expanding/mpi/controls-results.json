@@ -1,0 +1,107 @@
+{
+  "cases": 10,
+  "costs": {
+    "marker": {
+      "advance_s": 0.0,
+      "launcher_s": 0.6243045160008478,
+      "model_s": 0.121356855,
+      "peak_bytes": 40939520,
+      "ranks": 2,
+      "setup_s": 0.427877597,
+      "write_s": 0.008463013
+    },
+    "pristine-direct": {
+      "advance_s": 0.8204823669999999,
+      "launcher_s": 1.1260982289968524,
+      "model_s": 5.4e-07,
+      "peak_bytes": 30560256,
+      "ranks": 4,
+      "setup_s": 0.221889801,
+      "write_s": 0.009279122
+    },
+    "pristine-line": {
+      "advance_s": 0.819676907,
+      "launcher_s": 1.3008104109976557,
+      "model_s": 0.121952242,
+      "peak_bytes": 41713664,
+      "ranks": 4,
+      "setup_s": 0.223157785,
+      "write_s": 0.066015856
+    },
+    "read-damage": {
+      "advance_s": 0.0,
+      "launcher_s": 0.4220488229984767,
+      "model_s": 0.122839131,
+      "peak_bytes": 40144896,
+      "ranks": 4,
+      "setup_s": 0.223493609,
+      "write_s": 0.00722566
+    },
+    "read-direct": {
+      "advance_s": 0.0,
+      "launcher_s": 0.41972544800228206,
+      "model_s": 0.122344205,
+      "peak_bytes": 37634048,
+      "ranks": 4,
+      "setup_s": 0.220665688,
+      "write_s": 0.008448514
+    },
+    "read-policy": {
+      "advance_s": 0.0,
+      "launcher_s": 0.5427252699955716,
+      "model_s": 0.121723259,
+      "peak_bytes": 37453824,
+      "ranks": 4,
+      "setup_s": 0.345548752,
+      "write_s": 0.007169069
+    },
+    "read-table": {
+      "advance_s": 0.0,
+      "launcher_s": 0.5464943019978818,
+      "model_s": 0.121116593,
+      "peak_bytes": 37588992,
+      "ranks": 4,
+      "setup_s": 0.343800282,
+      "write_s": 0.011955171
+    },
+    "start-owner": {
+      "advance_s": 0.0,
+      "launcher_s": 0.4248362829966936,
+      "model_s": 0.12273499,
+      "peak_bytes": 37773312,
+      "ranks": 4,
+      "setup_s": 0.226519242,
+      "write_s": 0.006456611
+    },
+    "start-policy": {
+      "advance_s": 0.0,
+      "launcher_s": 0.539904530000058,
+      "model_s": 0.122539707,
+      "peak_bytes": 45027328,
+      "ranks": 4,
+      "setup_s": 0.343973493,
+      "write_s": 0.007358642
+    },
+    "start-table": {
+      "advance_s": 0.0,
+      "launcher_s": 0.539910380000947,
+      "model_s": 0.121604227,
+      "peak_bytes": 43298816,
+      "ranks": 4,
+      "setup_s": 0.34081563,
+      "write_s": 0.007449182
+    }
+  },
+  "launcher_rank_seconds": 24.69882373594737,
+  "max_peak_bytes_per_rank": 45027328,
+  "pristine": {
+    "cooled": 1.619991010757804e-06,
+    "dark_rows": "9a2d937f1d7a0feefd11009989bab261c190da24bed71bb5d7f882346f93b892",
+    "gas_rows": "e7966ddd467ab59da6d3794b8ecebd82150ac9f8b009f5e1037baeaa38639d95",
+    "mass_error": 0.0,
+    "thermal_error": 1.1824872230811275e-13
+  },
+  "runs": "f32fcb4a957216687195f613381c04f1e7e7194e3b83b77ea639c4975cc365ac",
+  "serial": "9179229e3b0084734f834be88268d9aa16ed6e708a623e5df58744f220858bf2",
+  "source": "90808c1e035ae0a856d76f43d9f4c1f26003e3b0"
+}

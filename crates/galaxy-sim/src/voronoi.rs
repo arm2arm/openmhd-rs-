@@ -166,7 +166,7 @@ pub struct Shape {
 }
 
 /// All cells and faces.
-#[cfg_attr(test, derive(Clone))]
+#[derive(Clone)]
 pub struct Mesh {
     pub shapes: Vec<Shape>,
     pub faces: Vec<Face>,

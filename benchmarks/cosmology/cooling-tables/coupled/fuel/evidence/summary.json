@@ -1,0 +1,234 @@
+{
+  "carbon_over_passive": {
+    "16-4": {
+      "bondi": 1.504194207169185e-05,
+      "density": 0.0,
+      "growth": 1.5041942071469805e-05,
+      "loss": 0.0034676798186092928,
+      "radius": 0.0,
+      "sound": -5.013930411190692e-06,
+      "temperature_max": 0.009940859847558103,
+      "temperature_min": 0.009940859847558103
+    },
+    "16-8": {
+      "bondi": 1.5077023599152639e-05,
+      "density": 0.0,
+      "growth": 1.5077023599374684e-05,
+      "loss": 0.0034682248584894104,
+      "radius": 0.0,
+      "sound": -5.025624018828445e-06,
+      "temperature_max": 0.009940836227733119,
+      "temperature_min": 0.009940836227733119
+    },
+    "8-4": {
+      "bondi": 1.5041942069027314e-05,
+      "density": 0.0,
+      "growth": 1.5041942069027314e-05,
+      "loss": 0.0034676798186092928,
+      "radius": 0.0,
+      "sound": -5.013930410191492e-06,
+      "temperature_max": 0.009940859847558103,
+      "temperature_min": 0.009940859847558103
+    },
+    "8-8": {
+      "bondi": 1.5077023598930595e-05,
+      "density": 0.0,
+      "growth": 1.5077023599152639e-05,
+      "loss": 0.0034682248584894104,
+      "radius": 0.0,
+      "sound": -5.025624018828445e-06,
+      "temperature_max": 0.009940836227733119,
+      "temperature_min": 0.009940836227733119
+    }
+  },
+  "eight_over_four": {
+    "carbon-16": {
+      "bondi": 9.441880905791677e-06,
+      "density": 0.0,
+      "growth": 9.441880905791677e-06,
+      "loss": 0.0031698203521099977,
+      "radius": 0.0,
+      "sound": -3.147273824444241e-06,
+      "temperature_max": -6.294537651885257e-06,
+      "temperature_min": -6.294537651885257e-06
+    },
+    "carbon-8": {
+      "bondi": 9.44188090734599e-06,
+      "density": 0.0,
+      "growth": 9.44188090734599e-06,
+      "loss": 0.0031698203521099977,
+      "radius": 0.0,
+      "sound": -3.1472738249993526e-06,
+      "temperature_max": -6.294537651885257e-06,
+      "temperature_min": -6.294537651885257e-06
+    },
+    "direct-16": {
+      "bondi": 9.40682691097372e-06,
+      "density": 0.0,
+      "growth": 9.40682691097372e-06,
+      "loss": 0.003169281880196051,
+      "radius": 0.0,
+      "sound": -3.1355893064244356e-06,
+      "temperature_max": -6.271168687010942e-06,
+      "temperature_min": -6.271168687010942e-06
+    },
+    "direct-8": {
+      "bondi": 9.406826912305988e-06,
+      "density": 0.0,
+      "growth": 9.406826912305988e-06,
+      "loss": 0.003169281880196051,
+      "radius": 0.0,
+      "sound": -3.1355893068685248e-06,
+      "temperature_max": -6.271168687010942e-06,
+      "temperature_min": -6.271168687010942e-06
+    },
+    "passive-16": {
+      "bondi": 9.406799575950586e-06,
+      "density": 0.0,
+      "growth": 9.406799575728542e-06,
+      "loss": 0.003169275474310229,
+      "radius": 0.0,
+      "sound": -3.1355801949350948e-06,
+      "temperature_max": -6.2711504638102156e-06,
+      "temperature_min": -6.2711504638102156e-06
+    },
+    "passive-8": {
+      "bondi": 9.406799575062408e-06,
+      "density": 0.0,
+      "growth": 9.406799574840363e-06,
+      "loss": 0.003169275474310229,
+      "radius": 0.0,
+      "sound": -3.1355801944910056e-06,
+      "temperature_max": -6.2711504638102156e-06,
+      "temperature_min": -6.2711504638102156e-06
+    }
+  },
+  "failures": [],
+  "fine_over_coarse": {
+    "carbon-4": {
+      "bondi": -0.008229065720543716,
+      "density": -0.008229065720544715,
+      "growth": -0.008229065720543827,
+      "loss": 0.0,
+      "radius": -0.5,
+      "sound": -3.3306690738754696e-16,
+      "temperature_max": 0.0,
+      "temperature_min": 0.0
+    },
+    "carbon-8": {
+      "bondi": -0.008229065720545381,
+      "density": -0.008229065720544715,
+      "growth": -0.008229065720545381,
+      "loss": 0.0,
+      "radius": -0.5,
+      "sound": 2.220446049250313e-16,
+      "temperature_max": 0.0,
+      "temperature_min": 0.0
+    },
+    "direct-4": {
+      "bondi": -0.008229065720544715,
+      "density": -0.008229065720544715,
+      "growth": -0.008229065720544715,
+      "loss": 0.0,
+      "radius": -0.5,
+      "sound": 0.0,
+      "temperature_max": 0.0,
+      "temperature_min": 0.0
+    },
+    "direct-8": {
+      "bondi": -0.008229065720546047,
+      "density": -0.008229065720544715,
+      "growth": -0.008229065720546047,
+      "loss": 0.0,
+      "radius": -0.5,
+      "sound": 4.440892098500626e-16,
+      "temperature_max": 0.0,
+      "temperature_min": 0.0
+    },
+    "passive-4": {
+      "bondi": -0.00822906572054638,
+      "density": -0.008229065720544715,
+      "growth": -0.00822906572054638,
+      "loss": 0.0,
+      "radius": -0.5,
+      "sound": 6.661338147750939e-16,
+      "temperature_max": 0.0,
+      "temperature_min": 0.0
+    },
+    "passive-8": {
+      "bondi": -0.008229065720545381,
+      "density": -0.008229065720544715,
+      "growth": -0.008229065720545381,
+      "loss": 0.0,
+      "radius": -0.5,
+      "sound": 2.220446049250313e-16,
+      "temperature_max": 0.0,
+      "temperature_min": 0.0
+    }
+  },
+  "inputs": {
+    "case.py": "9f70606d6dbdfabb94afb1704d50e484c1b356c84ca45342730054969cc6d917",
+    "cases.json": "d1092af8328aca89f2b54b0c8a77fb9f466cf6de6ebb2a7a37493271b2ff0abc",
+    "receipts.json": "355935fce8812e14d51206aacda9469867ea278fa5d74e2a9a9033d869f29196",
+    "reduce.py": "18c31041debb69825953395bb61893a93c4e3616400bf0286328f0894ac29ab9",
+    "reference.json": "3ab79ec4071f1c60c4a2fe1caf9c0e8d1d7395eb7e737fffe7a0d10ce92468c6"
+  },
+  "mpi": {
+    "carbon-16-4-1": true,
+    "carbon-16-8-1": true,
+    "direct-16-8-1": true,
+    "passive-16-8-1": true
+  },
+  "passed": true,
+  "passive_over_direct": {
+    "16-4": {
+      "bondi": 2.2377122377292835e-10,
+      "density": 0.0,
+      "growth": 2.2377122377292835e-10,
+      "loss": 5.158445737230011e-08,
+      "radius": 0.0,
+      "sound": -7.45904449317436e-11,
+      "temperature_max": -1.491032852740659e-10,
+      "temperature_min": -1.491032852740659e-10
+    },
+    "16-8": {
+      "bondi": 1.9643642268363237e-10,
+      "density": 0.0,
+      "growth": 1.9643642268363237e-10,
+      "loss": 4.519880936193488e-08,
+      "radius": 0.0,
+      "sound": -6.547884456864494e-11,
+      "temperature_max": -1.3087997352556613e-10,
+      "temperature_min": -1.3087997352556613e-10
+    },
+    "8-4": {
+      "bondi": 2.2377300012976775e-10,
+      "density": 0.0,
+      "growth": 2.2377300012976775e-10,
+      "loss": 5.158445737230011e-08,
+      "radius": 0.0,
+      "sound": -7.459100004325592e-11,
+      "temperature_max": -1.491032852740659e-10,
+      "temperature_min": -1.491032852740659e-10
+    },
+    "8-8": {
+      "bondi": 1.9643597859442252e-10,
+      "density": 0.0,
+      "growth": 1.964357565498176e-10,
+      "loss": 4.519880936193488e-08,
+      "radius": 0.0,
+      "sound": -6.547862252404002e-11,
+      "temperature_max": -1.3087997352556613e-10,
+      "temperature_min": -1.3087997352556613e-10
+    }
+  },
+  "tables": {
+    "carbon": "04ecc7715cc0c284ef0a0f77f5625a7877e38a0b971383b2447e6b51fb1b5c09",
+    "direct": "0000000000000000000000000000000000000000000000000000000000000000",
+    "passive": "6b60d42b3680458ddf5b6ce92a831a7103b26053c911532b76d2a16f4707f2f7"
+  },
+  "worst": {
+    "balances": 1.4965045583634836e-13,
+    "relative": 3.3306690738754696e-16
+  }
+}

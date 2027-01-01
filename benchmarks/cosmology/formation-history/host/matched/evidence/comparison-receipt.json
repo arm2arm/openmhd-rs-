@@ -1,0 +1,40 @@
+{
+  "jobs": {
+    "joined": {
+      "args": [
+        "timeout",
+        "900",
+        "python3",
+        "-B",
+        "compare.py"
+      ],
+      "command_sha256": "2eec925f1d44105336d1396f82f3332dc9568fbac1c01583e8c4e5907fab84b0",
+      "cpu": 1,
+      "end": "Wed Dec 30 07:32:49 PM UTC 2026",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "compare.py": "513163167358ffb91a12fda0898296e1df93e7aeb4a51bab072e0f4d35e378a2",
+        "cosmic_groups.py": "4e37746e80ac82c734930db1a19da6c2953e97c6e32b93bed76d8b4e70384704",
+        "end-32.json": "9c4c4dff59fea3fe707d0b46974daac942bb9333d2e1a12d3f356476859e9f4e",
+        "end-64.json": "6f203ce119560721a6c45f32c4cba813d5e205aafc03604b9e652f85aa0e8010",
+        "observe.py": "406bf87f4d83ab81238fe443be3d50cb8c39d9bff11d5b6cabd59bfcc2d70b1d",
+        "records.py": "afbc0a16aea1be75354bc083b55b784d7e9724c98f56bf6a74c32bca21d15c41",
+        "start-32.json": "b87eeadc3676454ede0d6e08139eae6b54a20bbd0423c30ca2373af729b92b7f",
+        "start-64.json": "30ea30cd3068777e018a5339c985131d9848931b50df7cd3dbea721f6e6ee5df"
+      },
+      "memory": "2Gi",
+      "name": "om26-c3m3078b00f5dj-joined.1",
+      "output_sha256": "050c53353fabd8c56df7cb17cfc9d616061257dd1d5e8b2c2142f0e2625f80cb",
+      "receipt": "Wed Dec 30 07:32:48 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\nafbc0a16aea1be75354bc083b55b784d7e9724c98f56bf6a74c32bca21d15c41  records.py\n406bf87f4d83ab81238fe443be3d50cb8c39d9bff11d5b6cabd59bfcc2d70b1d  observe.py\n513163167358ffb91a12fda0898296e1df93e7aeb4a51bab072e0f4d35e378a2  compare.py\n4e37746e80ac82c734930db1a19da6c2953e97c6e32b93bed76d8b4e70384704  cosmic_groups.py\n9c4c4dff59fea3fe707d0b46974daac942bb9333d2e1a12d3f356476859e9f4e  end-32.json\n6f203ce119560721a6c45f32c4cba813d5e205aafc03604b9e652f85aa0e8010  end-64.json\nb87eeadc3676454ede0d6e08139eae6b54a20bbd0423c30ca2373af729b92b7f  start-32.json\n30ea30cd3068777e018a5339c985131d9848931b50df7cd3dbea721f6e6ee5df  start-64.json\nWed Dec 30 07:32:49 PM UTC 2026\nstatus 0\n050c53353fabd8c56df7cb17cfc9d616061257dd1d5e8b2c2142f0e2625f80cb  progress\n",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "start": "Wed Dec 30 07:32:48 PM UTC 2026",
+      "threads": 1
+    }
+  },
+  "source": "78b00f5d4fbd1fc0fef6fc6ff22bb106f5498acc"
+}

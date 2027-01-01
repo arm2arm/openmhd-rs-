@@ -195,3 +195,104 @@ fn thermal_response_and_serial_restart() {
         next.stellar_checkpoint().unwrap()
     );
 }
+
+#[test]
+fn pressure_follows_the_accepted_epoch_and_restores() {
+    use galaxy_ism::{constants::hydrogen_per_cm3, wind::Wind};
+    use galaxy_sim::cosmic::{CosmicError, PressureMatch, ThermalHistory};
+    use sha2::{Digest, Sha256};
+
+    let config = StarConfig {
+        wind: Some(Wind::new(0.25, 2.).unwrap()),
+        ..CONFIG
+    };
+    let uv = Background::synthetic(0.05).unwrap();
+    let matched = |rule| ThermalHistory::pressure_matched(uv.clone(), rule);
+    for (rule, target) in [
+        (PressureMatch::Atomic, 0.08811468),
+        (PressureMatch::Ionized, 0.06485231),
+    ] {
+        let history = matched(rule);
+        let receipt = history.radiation_receipt().unwrap();
+        assert!(receipt.starts_with("C3join01 "));
+        assert!(!receipt.contains("ionized-zero-z0"));
+        let mut run = lattice(0.205);
+        run.enable_stars_with_radiation(config, history.clone())
+            .unwrap();
+        let initial = run.sources().unwrap().threshold();
+        assert!((hydrogen_per_cm3(initial) - target).abs() < 1e-8);
+        // A bad abundance fails in the source solve after the trial has
+        // advanced its clock and recomputed the pressure threshold.
+        let last = run.gas.cells.last_mut().unwrap();
+        last.tracers[0] = 0.03 * last.mass;
+        let before = run.stellar_checkpoint().unwrap();
+        let error = run.step(0.20501).unwrap_err();
+        assert!(matches!(error, CosmicError::Source { .. }));
+        assert_eq!(before, run.stellar_checkpoint().unwrap());
+        run.gas.cells.last_mut().unwrap().tracers[0] = 0.;
+        run.step(0.3).unwrap();
+        assert!(run.a > 0.205 && run.a < 0.3);
+        let rho = run.sources().unwrap().threshold();
+        assert_ne!(rho, initial);
+        let mut fresh = lattice(run.a);
+        fresh
+            .enable_stars_with_radiation(config, history.clone())
+            .unwrap();
+        assert_eq!(rho, fresh.sources().unwrap().threshold());
+        let bytes = run.stellar_checkpoint().unwrap();
+        assert_eq!(bytes[..8], Universe::PRESSURE_MAGIC);
+        let (bg, ac) = (run.background, run.accuracy);
+        let restore = |data: &[u8], policy: ThermalHistory| {
+            Universe::from_source_checkpoint_with_radiation(data, bg, ac, config, None, policy)
+        };
+        let other = if rule == PressureMatch::Atomic {
+            PressureMatch::Ionized
+        } else {
+            PressureMatch::Atomic
+        };
+        assert!(restore(&bytes, matched(other)).is_err());
+        assert!(restore(&bytes, uv.clone().into()).is_err());
+        // Keep a valid checksum and the correct rule, but supply a stale
+        // threshold from the opening epoch. The reader must recompute it.
+        let mut altered = bytes.clone();
+        let pos = altered
+            .windows(8)
+            .position(|value| value == rho.to_le_bytes())
+            .unwrap();
+        altered[pos..pos + 8].copy_from_slice(&initial.to_le_bytes());
+        let (payload, digest) = altered.split_at_mut(bytes.len() - 32);
+        digest.copy_from_slice(&Sha256::digest(payload));
+        assert!(restore(&altered, history.clone()).is_err());
+        let mut resumed = restore(&bytes, history).unwrap();
+        assert_eq!(resumed.stellar_checkpoint().unwrap(), bytes);
+        for state in [&mut run, &mut resumed] {
+            state.step(state.a + 1e-5).unwrap();
+        }
+        assert_eq!(
+            run.stellar_checkpoint().unwrap(),
+            resumed.stellar_checkpoint().unwrap()
+        );
+    }
+}
+
+#[test]
+fn matched_zero_uv_rejects_the_legacy_source_header() {
+    use galaxy_sim::cosmic::{PressureMatch, ThermalHistory};
+
+    let mut run = lattice(0.205);
+    run.enable_stars(CONFIG).unwrap();
+    let legacy = run.stellar_checkpoint().unwrap();
+    let policy = ThermalHistory::pressure_matched(Background::zero(), PressureMatch::Atomic);
+    assert!(policy.radiation_receipt().unwrap().contains("zero-uv"));
+    assert!(
+        Universe::from_source_checkpoint_with_radiation(
+            &legacy,
+            run.background,
+            run.accuracy,
+            CONFIG,
+            None,
+            policy
+        )
+        .is_err()
+    );
+}
