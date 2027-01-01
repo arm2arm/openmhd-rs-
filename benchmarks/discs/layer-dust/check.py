@@ -3,7 +3,8 @@
 
     check.py OUT.json MEASURES.json FOLDER...
 
-MEASURES.json comes from dust.py for the same folders, in the same order. Each folder also has the `history.tsv` of its run.
+MEASURES.json comes from dust.py for the same folders, in the same order. Each folder also has the `history.tsv` of its run
+with one row for each time.
 """
 import json
 import sys

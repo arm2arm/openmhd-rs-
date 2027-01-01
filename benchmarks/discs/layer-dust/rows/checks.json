@@ -1,0 +1,292 @@
+{
+ "complete": true,
+ "lines": [
+  {
+   "what": "128-96-1 Hd/Hg at St = 1/6",
+   "value": 0.20399748246457122,
+   "low": 0.147,
+   "high": 0.306,
+   "holds": true
+  },
+  {
+   "what": "128-96-1 Hd/Hg at St = 1/15",
+   "value": 0.29102831273611385,
+   "low": 0.232,
+   "high": 0.444,
+   "holds": true
+  },
+  {
+   "what": "128-96-1 Hd/Hg at St = 1/60",
+   "value": 0.47625012794349575,
+   "low": 0.386,
+   "high": 0.705,
+   "holds": true
+  },
+  {
+   "what": "128-96-1 Hd/Hg at St = 1/150",
+   "value": 0.6284688996201221,
+   "low": 0.491,
+   "high": 0.875,
+   "holds": true
+  },
+  {
+   "what": "128-96-1 Hd/Hg at St = 1/600",
+   "value": 0.8110811459145641,
+   "low": 0.599,
+   "high": 1.019,
+   "holds": true
+  },
+  {
+   "what": "128-96-1 Hd/Hg of size 2 over that of size 1",
+   "value": 1.426626981961199,
+   "low": 1.000000000001,
+   "high": null,
+   "holds": true
+  },
+  {
+   "what": "128-96-1 Hd/Hg of size 3 over that of size 2",
+   "value": 1.6364391610768447,
+   "low": 1.000000000001,
+   "high": null,
+   "holds": true
+  },
+  {
+   "what": "128-96-1 Hd/Hg of size 4 over that of size 3",
+   "value": 1.3196193822223732,
+   "low": 1.000000000001,
+   "high": null,
+   "holds": true
+  },
+  {
+   "what": "128-96-1 Hd/Hg of size 5 over that of size 4",
+   "value": 1.2905668783368947,
+   "low": 1.000000000001,
+   "high": null,
+   "holds": true
+  },
+  {
+   "what": "128-96-1 change of the mass of grains",
+   "value": 3.7917470163684186e-08,
+   "low": 0,
+   "high": 1e-06,
+   "holds": true
+  },
+  {
+   "what": "128-96-1 budgets of the gas",
+   "value": 5.138645065e-13,
+   "low": 0,
+   "high": 1e-10,
+   "holds": true
+  },
+  {
+   "what": "128-96-1 repeated steps",
+   "value": 8.838528915247346e-06,
+   "low": 0,
+   "high": 0.05,
+   "holds": true
+  },
+  {
+   "what": "64-64-2 Hd/Hg at St = 1/6",
+   "value": 0.20974297188365587,
+   "low": 0.097,
+   "high": 0.306,
+   "holds": true
+  },
+  {
+   "what": "64-64-2 Hd/Hg at St = 1/15",
+   "value": 0.24516338866061924,
+   "low": 0.135,
+   "high": 0.444,
+   "holds": true
+  },
+  {
+   "what": "64-64-2 Hd/Hg at St = 1/60",
+   "value": 0.316471730367278,
+   "low": 0.184,
+   "high": 0.705,
+   "holds": true
+  },
+  {
+   "what": "64-64-2 Hd/Hg at St = 1/150",
+   "value": 0.36855613159409356,
+   "low": 0.222,
+   "high": 0.875,
+   "holds": true
+  },
+  {
+   "what": "64-64-2 Hd/Hg of size 2 over that of size 1",
+   "value": 1.16887534518492,
+   "low": 1.000000000001,
+   "high": null,
+   "holds": true
+  },
+  {
+   "what": "64-64-2 Hd/Hg of size 3 over that of size 2",
+   "value": 1.2908604832729376,
+   "low": 1.000000000001,
+   "high": null,
+   "holds": true
+  },
+  {
+   "what": "64-64-2 Hd/Hg of size 4 over that of size 3",
+   "value": 1.16457836902642,
+   "low": 1.000000000001,
+   "high": null,
+   "holds": true
+  },
+  {
+   "what": "64-64-2 Hd/Hg of size 5 over that of size 4",
+   "value": 1.131752002791249,
+   "low": 1.000000000001,
+   "high": null,
+   "holds": true
+  },
+  {
+   "what": "64-64-2 change of the mass of grains",
+   "value": 5.363628685639554e-08,
+   "low": 0,
+   "high": 1e-06,
+   "holds": true
+  },
+  {
+   "what": "64-64-2 budgets of the gas",
+   "value": 4.229150363e-13,
+   "low": 0,
+   "high": 1e-10,
+   "holds": true
+  },
+  {
+   "what": "64-64-2 repeated steps",
+   "value": 0.0,
+   "low": 0,
+   "high": 0.05,
+   "holds": true
+  },
+  {
+   "what": "64-64-3 Hd/Hg at St = 1/6",
+   "value": 0.21770806312417598,
+   "low": 0.097,
+   "high": 0.306,
+   "holds": true
+  },
+  {
+   "what": "64-64-3 Hd/Hg at St = 1/15",
+   "value": 0.2555699043957967,
+   "low": 0.135,
+   "high": 0.444,
+   "holds": true
+  },
+  {
+   "what": "64-64-3 Hd/Hg at St = 1/60",
+   "value": 0.3245962198655575,
+   "low": 0.184,
+   "high": 0.705,
+   "holds": true
+  },
+  {
+   "what": "64-64-3 Hd/Hg at St = 1/150",
+   "value": 0.3708753144412154,
+   "low": 0.222,
+   "high": 0.875,
+   "holds": true
+  },
+  {
+   "what": "64-64-3 Hd/Hg of size 2 over that of size 1",
+   "value": 1.1739110657101621,
+   "low": 1.000000000001,
+   "high": null,
+   "holds": true
+  },
+  {
+   "what": "64-64-3 Hd/Hg of size 3 over that of size 2",
+   "value": 1.270087808785423,
+   "low": 1.000000000001,
+   "high": null,
+   "holds": true
+  },
+  {
+   "what": "64-64-3 Hd/Hg of size 4 over that of size 3",
+   "value": 1.1425743485085131,
+   "low": 1.000000000001,
+   "high": null,
+   "holds": true
+  },
+  {
+   "what": "64-64-3 Hd/Hg of size 5 over that of size 4",
+   "value": 1.119490842306442,
+   "low": 1.000000000001,
+   "high": null,
+   "holds": true
+  },
+  {
+   "what": "64-64-3 change of the mass of grains",
+   "value": 5.541416303600499e-08,
+   "low": 0,
+   "high": 1e-06,
+   "holds": true
+  },
+  {
+   "what": "64-64-3 budgets of the gas",
+   "value": 7.639755495e-13,
+   "low": 0,
+   "high": 1e-10,
+   "holds": true
+  },
+  {
+   "what": "64-64-3 repeated steps",
+   "value": 0.0,
+   "low": 0,
+   "high": 0.05,
+   "holds": true
+  },
+  {
+   "what": "Hd/Hg at St = 1/6, fine grid over coarse",
+   "value": 0.9544835115948825,
+   "low": 1.000000000001,
+   "high": null,
+   "holds": false
+  },
+  {
+   "what": "Hd/Hg at St = 1/15, fine grid over coarse",
+   "value": 1.1624084788119917,
+   "low": 1.000000000001,
+   "high": null,
+   "holds": true
+  },
+  {
+   "what": "Hd/Hg at St = 1/60, fine grid over coarse",
+   "value": 1.4858023327184646,
+   "low": 1.000000000001,
+   "high": null,
+   "holds": true
+  },
+  {
+   "what": "Hd/Hg at St = 1/150, fine grid over coarse",
+   "value": 1.6998706316585614,
+   "low": 1.000000000001,
+   "high": null,
+   "holds": true
+  },
+  {
+   "what": "slope of Hd/Hg from St = 1/15 to 1/6",
+   "value": -0.3877731071552245,
+   "low": -0.65,
+   "high": -0.2,
+   "holds": true
+  },
+  {
+   "what": "Hd/Hg over Eq. 24 at St = 1/60",
+   "value": 0.6612071884062585,
+   "low": 0.8,
+   "high": 1.2,
+   "holds": false
+  },
+  {
+   "what": "Hd/Hg over Eq. 24 at St = 1/150",
+   "value": 0.7065965366109671,
+   "low": 0.8,
+   "high": 1.2,
+   "holds": false
+  }
+ ]
+}
