@@ -43,3 +43,23 @@ then one comparison and plot. One CPU, one thread and 4 GiB per job,
 900 s each. The single epoch includes the measured clock mismatch.
 These are fixed-radius diagnostics, without a spherical overdensity
 selection or any new trajectory.
+
+## Reference reader correction on 1 January 2027
+
+Both OpenMHD profiles and the controls finished with source `ca93b9c44`.
+The original [reference jobs](evidence/rejected.json) failed the
+reader's strict positive-heat assumption before measuring the spheres.
+[32³](evidence/audit-ref-32.json) and [64³](evidence/audit-ref-64.json)
+audits found 28 and 56 exact zeros in the HDF5 internal energy,
+respectively. Both files have positive masses and no negative stored
+energies. Subtracting kinetic energy after reconstructing the total
+created 9 and 10 negative values. The maximum absolute error in
+specific energy is below 1.75 × 10⁻¹⁰ (km/s)².
+
+For these same reference snapshots use mass times the directly stored
+specific internal energy. Bind the state checksum and exact count
+of zeros to the audit. Reject any negative or nonfinite value, keep
+every cell, and apply no floor. Preserve the original native
+positive-heat rule and results. Add controls for these cases before
+retrying only the two reference extractions. No physical acceptance
+criterion or radial selection changes.
