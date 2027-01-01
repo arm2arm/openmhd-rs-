@@ -5095,3 +5095,37 @@ The question was: "Should I tell that session to mark it ready and merge it?", a
 **23:02 UTC · Orca coordinator (#556 owned wave integration)**
 
 > PR #565 merged at 5dc2c1fcc7b99dab1319ca14dd83827ad1a72611. Please incorporate origin/main into #567 now if needed, resolve conflicts, and verify compatibility with the merged wave path. Keep ownership through fresh checks and reviews, then finish with the exact tested head and validation limits so I can perform the approved merge. No cluster work or merge to main yourself. Use a merge commit and preserve both prompt.md histories in UTC order. No rebase or force-push.
+
+## 2026-12-31
+
+**16:27 UTC · OpenCode in Orca (user)**
+
+> simulator: use openmhd-rs https://github.com/arm2arm/openmhd-rs- to simulate some physics,  and render it nicely fancy way , that we can post it on LinkedIn, as a new year eve
+
+**16:38 UTC · OpenCode in Orca (user)**
+
+> why you chose this movie? use new animations collage to show what openMHD-RS in RUST what it can do
+
+**16:52 UTC · OpenCode in Orca (user)**
+
+> in collage all videos are playing in a loop
+
+**17:06 UTC · OpenCode in Orca (user)**
+
+> make video format full HD 2k, so we can post it to LinkedIn
+
+**17:16 UTC · OpenCode in Orca (user)**
+
+> the videos panels should be animated epic,  and zoom in zoo. out,  each in his 3d frame panels, coming going,  plan make action full animation fill movie to advertise most what openmhd-rs achieved in 2026 since November,  knowledge graph etc think  big
+
+**17:55 UTC · OpenCode in Orca (user)**
+
+> very good, can u add appropriate epic music?
+
+**18:20 UTC · OpenCode in Orca (user)**
+
+> can u update my blog post as well
+
+**22:08 UTC · OpenCode in Orca (user)**
+
+> write a nice LinkedIn  message on video and dev with video

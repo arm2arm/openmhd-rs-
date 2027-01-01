@@ -1,0 +1,196 @@
+{
+  "title": "OpenMHD-RS New Year 2027 \u2014 original cinematic score",
+  "sample_rate": 48000,
+  "channels": 2,
+  "seconds": 75.0,
+  "samples": 3600000,
+  "tempo_bpm": 120,
+  "key": "D minor with D-major finale",
+  "sections": [
+    [
+      0.0,
+      6.0,
+      "cold open / D-minor drone"
+    ],
+    [
+      6.0,
+      18.0,
+      "hero / Dm-Bb-C"
+    ],
+    [
+      18.0,
+      37.5,
+      "capabilities / driving hybrid action"
+    ],
+    [
+      37.5,
+      50.5,
+      "timeline / Bb-F-C-Dm-Bb-C"
+    ],
+    [
+      50.5,
+      62.5,
+      "knowledge graph / F-C-Dm-Bb-C arpeggio and rise"
+    ],
+    [
+      62.5,
+      75.0,
+      "finale / Bb-F-C-D major"
+    ]
+  ],
+  "sync_points": {
+    "hero_start": 6.0,
+    "wall_start": 18.0,
+    "focus_transitions": [
+      20.6,
+      23.15,
+      25.7,
+      28.25,
+      30.8,
+      33.35
+    ],
+    "timeline_start": 37.5,
+    "milestone_cards": [
+      38.1,
+      40.0,
+      41.9,
+      43.8,
+      45.7,
+      47.6
+    ],
+    "graph_start": 50.5,
+    "finale_start": 62.5,
+    "grand_finale": 68.0,
+    "fade_out_start": 73.55
+  },
+  "stats": {
+    "peak_before_norm": 2.3293445743671053,
+    "rms_before_norm": 0.28805269583916004,
+    "bus_rms": {
+      "drums": 0.11207410227756162,
+      "bass": 0.19550824745862477,
+      "pad": 0.26381687398929105,
+      "string": 0.007901496939610819,
+      "brass": 0.07328238243514226,
+      "arp": 0.038785405809716664,
+      "bell": 0.03821612507355242,
+      "fx": 0.04328093106391363
+    },
+    "bus_peak": {
+      "drums": 1.132936624205724,
+      "bass": 0.8430690007408894,
+      "pad": 1.3823461940217334,
+      "string": 0.14033453364316822,
+      "brass": 0.5336664785357021,
+      "arp": 0.33688106566055465,
+      "bell": 0.3548514143109065,
+      "fx": 0.37111255940256177
+    },
+    "gains": {
+      "drums": 1.25,
+      "bass": 0.52,
+      "pad": 0.43,
+      "string": 5.2,
+      "brass": 1.65,
+      "arp": 2.0,
+      "bell": 2.0,
+      "fx": 1.35
+    },
+    "reverb_sends": {
+      "drums": 0.14,
+      "bass": 0.0,
+      "pad": 0.3,
+      "string": 0.28,
+      "brass": 0.3,
+      "arp": 0.42,
+      "bell": 0.48,
+      "fx": 0.22
+    },
+    "automation": {
+      "times": [
+        0.0,
+        1.0,
+        5.0,
+        6.0,
+        10.0,
+        17.2,
+        18.0,
+        35.5,
+        37.5,
+        49.0,
+        50.5,
+        54.0,
+        58.0,
+        60.5,
+        62.5,
+        67.8,
+        68.0,
+        71.5,
+        73.5,
+        75.0
+      ],
+      "values": [
+        0.74,
+        0.82,
+        0.9,
+        1.0,
+        0.94,
+        0.98,
+        1.02,
+        1.02,
+        1.05,
+        1.05,
+        0.8,
+        0.84,
+        0.87,
+        0.92,
+        1.06,
+        1.06,
+        1.12,
+        1.08,
+        1.0,
+        0.95
+      ]
+    },
+    "limiter": {
+      "gain": 1.36,
+      "gain_db": 2.6707781674043507,
+      "ceiling": 0.86,
+      "lookahead_ms": 7.0,
+      "release_s": 0.2,
+      "block_samples": 48,
+      "min_gain": 0.7439446366782005,
+      "blocks_reduced": 3971,
+      "pre_limit_peak": 1.1560000000000001,
+      "post_limit_peak": 0.86
+    },
+    "post_peak": 0.86,
+    "post_rms": 0.14197712590216247
+  },
+  "section_levels": {
+    "cold_open": {
+      "rms": 0.06608152228224373,
+      "peak": 0.2989079004892306
+    },
+    "hero": {
+      "rms": 0.10140862162691418,
+      "peak": 0.5954294426992254
+    },
+    "capabilities": {
+      "rms": 0.1311866282626088,
+      "peak": 0.8599970389817111
+    },
+    "timeline": {
+      "rms": 0.15401952734333688,
+      "peak": 0.86
+    },
+    "knowledge_graph": {
+      "rms": 0.15952800797462283,
+      "peak": 0.8319539101532271
+    },
+    "finale": {
+      "rms": 0.1817333505091382,
+      "peak": 0.8599944336872933
+    }
+  }
+}
