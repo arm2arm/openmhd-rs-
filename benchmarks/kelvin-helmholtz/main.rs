@@ -199,10 +199,12 @@ fn main() {
         let ratio: f64 = args[3].parse().unwrap();
         let speed: f64 = args[4].parse().unwrap();
         let values: Vec<_> = mask
-            .chunks_exact(4)
+            .as_chunks::<4>()
+            .0
+            .iter()
             .enumerate()
             .map(|(i, b)| {
-                let f = f32::from_le_bytes(b.try_into().unwrap()) as f64;
+                let f = f32::from_le_bytes(*b) as f64;
                 assert!((0.0..=1.0).contains(&f));
                 let x = ((i % nx) as f64 + 0.5) / nx as f64;
                 [
@@ -260,6 +262,63 @@ fn main() {
         grid.report(&u, time, steps, start.elapsed().as_secs_f64());
         if digits {
             grid.frame(i);
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn profile_and_seed() {
+        for y in [0.25, 0.75] {
+            let [r, x, v, p] = layer(0.125, y, 0.);
+            assert_eq!([r, x, v, p], [1.5, 0., 0.01, 2.5]);
+        }
+        let outside = layer(0., 0., 0.);
+        let middle = layer(0., 0.5, 0.);
+        assert!((outside[0] - 1. - 0.5 * (-10_f64).exp()).abs() < 1e-15);
+        assert_eq!(outside[0] + middle[0], 3.);
+        assert_eq!(outside[1], -middle[1]);
+    }
+
+    #[test]
+    fn limited_reconstruction() {
+        assert_eq!(half(1., 2., 3.), 0.5);
+        assert_eq!(half(0., 4., 5.), 1.);
+        assert_eq!(half(5., 1., 0.), -1.);
+        assert_eq!(half(1., 2., 1.), 0.);
+    }
+
+    #[test]
+    fn periodic_exchange_and_uniform_flow() {
+        let mut g = Grid::new(32, 18);
+        for uniform in [true, false] {
+            let u: Vec<_> = (0..g.nx * g.ny)
+                .map(|i| {
+                    let q = if uniform {
+                        [1.2, 0.1, -0.6, 2.5]
+                    } else {
+                        layer((i % g.nx) as f64 / 32., (i / g.nx) as f64 / 18., 0.)
+                    };
+                    g.gas.conservative(primitive(q)).unwrap()
+                })
+                .collect();
+            let mut next = u.clone();
+            g.recover(&u);
+            for correct in [false, true] {
+                g.solve();
+                g.stage(&u, &mut next, 0.1, correct);
+                g.recover(&next);
+                if uniform {
+                    assert_eq!(u, next);
+                }
+                for k in 0..5 {
+                    let drift: f64 = u.iter().zip(&next).map(|(a, b)| a[k] - b[k]).sum();
+                    assert!(drift.abs() < 1e-12);
+                }
+            }
         }
     }
 }
