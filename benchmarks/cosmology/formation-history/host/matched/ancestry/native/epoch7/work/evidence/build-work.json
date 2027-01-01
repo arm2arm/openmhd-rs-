@@ -1,0 +1,178 @@
+{
+  "commands": [
+    {
+      "argv": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "name": "fmt",
+      "seconds": 2.3046509220148437,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": 0,
+      "warnings": 0
+    },
+    {
+      "argv": [
+        "cargo",
+        "clippy",
+        "--locked",
+        "--offline",
+        "--workspace",
+        "--all-targets",
+        "--all-features"
+      ],
+      "name": "clippy",
+      "seconds": 19.782390568987466,
+      "sha256": "d3aab98e8a64993a573d02f9d2b8752f1eb845c97d0060504712a56deca6677f",
+      "status": 0,
+      "warnings": 0
+    },
+    {
+      "argv": [
+        "cargo",
+        "test",
+        "--workspace",
+        "--locked",
+        "--offline",
+        "--no-run"
+      ],
+      "name": "workspace",
+      "seconds": 86.34474300697912,
+      "sha256": "c7ee6cee5e57f986850e2b5a740c0fe8d2e8fbc49497b5f72d7e1814479a9131",
+      "status": 0,
+      "warnings": 0
+    },
+    {
+      "argv": [
+        "cargo",
+        "build",
+        "--release",
+        "--locked",
+        "--offline",
+        "-p",
+        "galaxy-sim",
+        "--example",
+        "cosmic-box"
+      ],
+      "name": "solver",
+      "seconds": 32.46604031600873,
+      "sha256": "6b57df54f191ce7bb711e19193f9280714d8c8ff5279d4292e04aba6e1b5eb44",
+      "status": 0,
+      "warnings": 0
+    },
+    {
+      "argv": [
+        "cargo",
+        "test",
+        "--release",
+        "--locked",
+        "--offline",
+        "-p",
+        "galaxy-sim",
+        "--test",
+        "cosmic_ids",
+        "--no-run",
+        "--message-format=json"
+      ],
+      "name": "compile",
+      "seconds": 1.3606355040101334,
+      "sha256": "c7b01156734b8f229b4bf79ee6dccf2f90f2ce74a494b798b4db543ce533d3a5",
+      "status": 0,
+      "warnings": 0
+    }
+  ],
+  "cpu": 4,
+  "crates": 85,
+  "delta": {
+    "base": "acc862ae9f8e9dd3dbb0ad331ec7825741f3d18d",
+    "base_plan": "9cfae10acd8bbdee7547c360c58bf04b1d34ad077d3d4da99a11b2937961d288",
+    "files": [
+      "apps/openmhd-mpi/examples/cosmic-ids-mpi.rs",
+      "crates/cosmology/examples/sheet-force.rs",
+      "crates/cosmology/examples/sheet_force/material/mod.rs",
+      "crates/cosmology/examples/sheet_force/material/step.rs",
+      "crates/cosmology/examples/sheet_force/material/tests.rs",
+      "crates/cosmology/examples/volume-expansion.rs",
+      "crates/cosmology/examples/volume_expansion/power.rs",
+      "crates/cosmology/examples/volume_expansion/short.rs",
+      "crates/galaxy-ism/examples/source-transfer.rs",
+      "crates/galaxy-ism/examples/uv-onset.rs",
+      "crates/galaxy-ism/src/closure.rs",
+      "crates/galaxy-ism/src/closure/onset.rs",
+      "crates/galaxy-ism/src/cooling.rs",
+      "crates/galaxy-ism/src/cooling_table.rs",
+      "crates/galaxy-ism/src/cooling_table/carbon.rs",
+      "crates/galaxy-ism/src/cooling_table/generate.rs",
+      "crates/galaxy-ism/src/cooling_table/tests.rs",
+      "crates/galaxy-ism/src/cooling_table/tests/cold.rs",
+      "crates/galaxy-ism/tests/onset.rs",
+      "crates/galaxy-sim/examples/cosmic-box.rs",
+      "crates/galaxy-sim/examples/cosmic_box/dark_ids.rs",
+      "crates/galaxy-sim/src/cosmic/order.rs",
+      "crates/galaxy-sim/tests/cosmic_ids.rs"
+    ],
+    "sha256": "3fd104bc3259d0d3b4e095a43be11156f3363e12961c4f770d9c41372d2ebc7b"
+  },
+  "format_diff": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "gravity_test": {
+    "diagnostic": "82465be75e65727e6ca581fcdd4e5038edfecb118dd913d83c93d96c478dd71b",
+    "function": "Universe::flow",
+    "original": "66290ed69bbf54468634ecdf2f3ea2adddf41af733dc998503c818eeb1c84703"
+  },
+  "memory": "8Gi",
+  "methods": {
+    "tests": [
+      "clock_flags_do_not_request_labels",
+      "driver::options::tests::wind_flags_are_required_together_and_preserve_positional_arguments",
+      "invalid_label_count_preserves_carried_field",
+      "prepare_before_scheduled_sort",
+      "reject_bad_mapping",
+      "reject_incompatible_modes",
+      "three_ranks_match_serial",
+      "two_serial_permutations"
+    ]
+  },
+  "mpi": false,
+  "plan": "50ba5b746d245f55991a67635ed94c660b9c95f864790ff368a7c45e75d03ffa",
+  "profile": {
+    "CARGO_PROFILE_RELEASE_CODEGEN_UNITS": "16",
+    "CARGO_PROFILE_RELEASE_LTO": "off"
+  },
+  "revision": "8f1bc4620e021f018f9a124f27c72e29994acbc7",
+  "rust": {
+    "cargo": {
+      "sha256": "3e345d27736d3fd84da125f6d9023c493bceaa3a8a6d5007cb3988a28fbca20e",
+      "url": "https://static.rust-lang.org/dist/2026-12-24/cargo-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+    },
+    "clippy-preview": {
+      "sha256": "f5c4516c2e69d95a10ee2103d723470654b9b8ab17c499827736df52299ea40f",
+      "url": "https://static.rust-lang.org/dist/2026-12-24/clippy-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+    },
+    "rust-std": {
+      "sha256": "6114df92459b012144a6cdefd7779549344a115cb145d55541a51cba7719b3b4",
+      "url": "https://static.rust-lang.org/dist/2026-12-24/rust-std-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+    },
+    "rustc": {
+      "sha256": "e4b015cbd2cc8abd44ab79e97f813e9f6053069ef1cb3093829d2f25e1a6baed",
+      "url": "https://static.rust-lang.org/dist/2026-12-24/rustc-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+    },
+    "rustfmt-preview": {
+      "sha256": "e7e9e6336f64abfb6931ebf86fe53f0f5a335d9f839b7e0f8e0a50ad2ea98e05",
+      "url": "https://static.rust-lang.org/dist/2026-12-24/rustfmt-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+    }
+  },
+  "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)\nbinary: rustc\ncommit-hash: 4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25\ncommit-date: 2026-12-22\nhost: x86_64-unknown-linux-gnu\nrelease: 1.101.0\nLLVM version: 23.1.8\n",
+  "solver": {
+    "gz": "b7fee20ff7dc72715169d02a845e43b9f445e436c4f3c27dfd721db3b63d971d",
+    "raw": "8f49941a2e340d224129ea2d74fd55bd50c813f514dbd6bc076f06c829d93113"
+  },
+  "status": "finished",
+  "test_programs": 120,
+  "tests": {
+    "gz": "0705a50e0e3e711780155506602df1922fb01528058f818b9d8c1740e83640c0",
+    "raw": "84b99cf337613b06494e9e0ec4918c0da209dbcc14ee02bc98c8c0ca76e14ad2"
+  }
+}

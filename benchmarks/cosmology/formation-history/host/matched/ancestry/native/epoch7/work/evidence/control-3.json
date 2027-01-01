@@ -1,0 +1,33 @@
+{
+  "checked": {},
+  "log": "646e7637c0f18899830ef2c3cc069c4943a59a12b58377aa7bfb5cf786020b92",
+  "passed": true,
+  "plan": {
+    "binary": {
+      "gz": "0705a50e0e3e711780155506602df1922fb01528058f818b9d8c1740e83640c0",
+      "raw": "84b99cf337613b06494e9e0ec4918c0da209dbcc14ee02bc98c8c0ca76e14ad2"
+    },
+    "build": "50ba5b746d245f55991a67635ed94c660b9c95f864790ff368a7c45e75d03ffa",
+    "case": "ids-test-3",
+    "cpu": 1,
+    "inputs": {
+      "check.py": "a1907150108d294b0ad547a345ab213f890780a7bacdcd89ed0ebb44283b1005",
+      "part0": "0705a50e0e3e711780155506602df1922fb01528058f818b9d8c1740e83640c0"
+    },
+    "memory": "2Gi",
+    "method": "prepare_before_scheduled_sort",
+    "parts": [
+      "part0"
+    ],
+    "reference": {
+      "a-0.0156.bin": "775d480260b4ac18e07ec7739eb834a7e49cc332cd04d85cc7c838f88a04f15d",
+      "a-0.0156.bin.ids": "7c3ee353048cc588eb6e846e6f26691a5ca0e8853eb2ad96de9ece53935f41bb",
+      "restart.bin": "ec193b3b93b55b9d4809b863a4229d8eeeec7736d0460916125476dd355e03bb",
+      "restart.bin.ids": "0ab70d07c88607b331575c3d86ffc82b63aa48050b4875efaa2eec889beffdec",
+      "twice.bin": "779bc9742c152705067d93c2d72a05f11a8a3248a82c6cc225ec4c67a90465b6",
+      "twice.bin.ids": "872bff0bacf3af7d902bccb82fa65957675ea22bf38d062484bb7ffdec7b2ed1"
+    },
+    "source": "8f1bc4620e021f018f9a124f27c72e29994acbc7"
+  },
+  "plan_sha256": "500920b4b896d4032b94ed54c6319fe9666c88357c874a9ef5760fd31884b688"
+}
