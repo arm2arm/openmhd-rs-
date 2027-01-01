@@ -5096,12 +5096,128 @@ The question was: "Should I tell that session to mark it ready and merge it?", a
 
 > PR #565 merged at 5dc2c1fcc7b99dab1319ca14dd83827ad1a72611. Please incorporate origin/main into #567 now if needed, resolve conflicts, and verify compatibility with the merged wave path. Keep ownership through fresh checks and reviews, then finish with the exact tested head and validation limits so I can perform the approved merge. No cluster work or merge to main yourself. Use a merge commit and preserve both prompt.md histories in UTC order. No rebase or force-push.
 
+## 2026-12-31
+
+**13:38 UTC · Claude in Orca (user)**
+
+> so what is the final situation ?
+
+**13:53 UTC · Claude in Orca (user)**
+
+> the cluster is back are my jobs running?
+
+**13:57 UTC · Claude in Orca (user)**
+
+> looks oike some jobs are started
+
+**14:00 UTC · Claude in Orca (user)**
+
+> yes, cancel the dead jobs and run discs to t=600, also use nnewl2 cluster as well
+
+**14:51 UTC · Claude in Orca (user)**
+
+> ok
+
+The question was whether to move the dust run to a 96-core node of the first cluster (recommended) or to nnewl2.
+
+**14:59 UTC · Claude in Orca (user)**
+
+> show progress of the three runs
+
 **15:51 UTC · Hermes in Orca (user)**
 
 > https://github.com/arm2arm/openmhd-rs-/issues/488
+
+**15:56 UTC · Claude in Orca (user)**
+
+> show progress of the three runs
+
+**16:20 UTC · Claude in Orca (user)**
+
+> show progress of the three runs
+
+**16:29 UTC · Claude in Orca (user)**
+
+> show progress of the three runs
+
+**16:36 UTC · Claude in Orca (user)**
+
+> show progress of the three runs
+
+**16:37 UTC · Claude in Orca (user)**
+
+> show progress of the three runs
+
+**16:43 UTC · Claude in Orca (user)**
+
+> show progress of the three runs
+
+**16:49 UTC · Claude in Orca (user)**
+
+> show progress of the three runs
+
+**16:55 UTC · Claude in Orca (user)**
+
+> show progress of the three runs
+
+**17:03 UTC · Claude in Orca (user)**
+
+> show progress of the three runs
+
+**17:50 UTC · Claude in Orca (user)**
+
+> show progress of the three runs
+
+**19:01 UTC · Claude in Orca (user)**
+
+> show progress of the three runs
+
+**19:08 UTC · Claude in Orca (user)**
+
+> show progress of the three runs
+
+**19:17 UTC · Claude in Orca (user)**
+
+> show progress of the three runs
+
+**19:18 UTC · Claude in Orca (user)**
+
+> show progress of the three runs
+
+**19:33 UTC · Claude in Orca (user)**
+
+> show progress of the three runs
+
+**19:34 UTC · Claude in Orca (user)**
+
+> show progress of the three runs
+
+**20:39 UTC · Claude in Orca (user)**
+
+> show progress of the three runs
+
+**20:40 UTC · Claude in Orca (user)**
+
+> yes, analyse both discs and add results to main
+
+The question was: "Do you want me to analyse both discs once cooling time 10 is done, and add the results to main?"
 
 **21:05 UTC · OpenCode in Orca (user)**
 
 > M6a go ahead and fix it
 
 The owner asked to take over and fix the open M6a disc-turbulence items. This follows a check that no M5a item exists; M6a is at 8/10 with the hydro Q mean and magnetised comparisons open.
+
+**22:06 UTC · Claude in Orca (user)**
+
+> show progress of the two remaining runs
+
+**23:44 UTC · Claude in Orca (user)**
+
+> show progress of the two remaining runsl
+
+## 2027-01-01
+
+**08:52 UTC · Orca coordinator (owner request relayed for #571)**
+
+> Owner requests conflict resolution and merge after all tests pass for https://github.com/arm2arm/openmhd-rs-/pull/571. The last checked head was 685d4b239f241a981fa160f3e63603c345580208 on arm2arm/m6a-disc-turbulence. The OpenCode agent has been notified. It has a live disc run linked to the branch, so use only your new isolated workspace and a private local branch, never change the other workspace, its local branch, REANA jobs or validation evidence. Preserve the local density transport fix and main disc validation together. Check the focused regressions. Check live PR and fetch latest head and main. Integrate origin/main via a merge commit into that existing PR in your isolated worktree. Resolve conflicts semantically, retaining all prompt history in UTC order and respecting project rules. Verify the resulting diff and relevant tests. Push only a normal fast-forward update to this existing PR branch after rechecking its remote tip, no force push, no rebase, no branch deletion, no new PR. No cluster work. Own this PR until ready to merge, monitor fresh CI and review threads, fix in-scope failures and conflicts including any subsequent main changes, and report when all checks pass and it is mergeable with head, base, run links, tests, and conflict details. Do not weaken tests or skip checks. The other PR is being handled separately. Codi will perform the final GitHub merge, do not merge to main yourself.

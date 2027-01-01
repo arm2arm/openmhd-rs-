@@ -1,6 +1,8 @@
 # Turbulence of a self-gravitating disc with layers
 
-Registered on 30 December 2026. Before it, only the pilots of the last section had been seen.
+**Result: [every limit holds](#result-every-limit-holds).**
+
+Registered on 30 December 2026. Before it, only the pilots had been seen.
 It belongs to the open item "Stratified gravitoturbulence against Riols et al. (2017)" of the [roadmap](../../../docs/ROADMAP.md).
 
 ## Question
@@ -99,3 +101,47 @@ The two runs with 64 x 64 x 32 cells at Ωτ = 20 reached Ωt = 600 without a re
 | 3 | 0.930 | 1.09 | 0.75 | -1.1% | 0.0% | -5.9% |
 
 The gap is close to its limit of 10%. Numbers: [64.json](rows/64.json).
+
+## Result: every limit holds
+
+Written on 1 January 2027. Both runs with 128 x 128 x 64 cells reached Ωt = 600.
+No limit and no line of [judge.py](judge.py) has changed since the registration.
+
+| Measure, Ωt = 200 to 600 | Ωτ = 20 | Ωτ = 10 | Limit |
+|---|---:|---:|---|
+| α/α₀ | 0.997 | 0.994 | 10% |
+| Q | 1.15 | 1.18 | 1.12 to 1.36 at Ωτ = 20 |
+| Q at Ωτ = 10 over Q at 20 | | 1.02 | 15% |
+| Gravity share | 0.73 | 0.66 | 0.59 to 0.82 at Ωτ = 20 |
+| Gap | -1.2% | -1.6% | 10% |
+| Stored | +1.0% | +1.0% | 10% |
+| Floor | 0.002% | 0.006% | 1% |
+| Mass moved by the floor | 0.006% | 0.04% | 2% |
+| Budgets of mass, momentum and energy | 2.6e-12 | 2.8e-12 | 1e-10 |
+| Repeated steps | 1 of 221,385 | 1 of 263,328 | 5% |
+
+Q in the two halves of the time is 1.14 and 1.16 at Ωτ = 20, and 1.18 and 1.18 at Ωτ = 10.
+
+Next to the paper:
+
+| | Q | α | Gravity share |
+|---|---:|---:|---:|
+| Here, Ωτ = 20, 128² columns | 1.15 | 0.0199 | 0.73 |
+| PL20-128 | 1.24 | 0.02005 | 0.69 |
+| Here, Ωτ = 10, 128² columns | 1.18 | 0.0397 | 0.66 |
+| PL20-512-β10 | 1.27 | 0.039 | 0.63 |
+
+How to read it:
+
+- Half the cooling time doubles the stress and hardly changes Q, as in the paper.
+- Q is 7% below the paper at both cooling times. It lies inside the limit but near its lower end.
+- In the paper Q rises from 1.14 to 1.24 between 64² and 128² columns. Here it was 1.14 and 1.09 with 64² columns and is 1.15 with 128².
+- α follows from the balance of heating and cooling once the energy adds up. So α/α₀ tests the energy budget, while Q and the gravity share test the turbulence.
+- The gap has shrunk from 5.9% and 8.3% with 64² columns to 1.2%.
+- There is one seed for each cooling time with 128² columns. The spread between seeds is not known there.
+
+Both runs stopped and went on from checkpoints several times, also after jobs that hung on a disk server, and finished on nodes with 96 cores instead of 48.
+The jobs wrote 68 rows (Ωτ = 20) and 31 rows (Ωτ = 10) again. These agree with the first ones in every digit apart from the clock.
+The tables here keep one row for each time: [Ωτ = 20](rows/20-128-64-1/history.tsv), [Ωτ = 10](rows/10-128-64-1/history.tsv). Numbers: [128.json](rows/128.json).
+
+With this the gas part of the roadmap item is ticked. The dust of Riols et al. (2020) and paper II stay open.
