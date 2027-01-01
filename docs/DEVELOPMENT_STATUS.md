@@ -25,9 +25,10 @@ and the single pair at 100 / 800. Another OpenMHD pair straddled
 the fine-grid cutoff between codes. The largest gas power difference
 below 0.4 h/Mpc fell from 8.22% at 32³ to 2.67% at 64³. In every
 matched group the associated gas fraction stayed higher in OpenMHD
-under all four measurement choices. A comparison of enclosed gas
-profiles at common radii would help separate the role of the group
-definition. These runs used no magnetic field or stellar feedback.
+under all four measurement choices. The [fixed-radius comparison](../benchmarks/cosmology/formation-history/host/matched/ancestry/native/epoch7/PROFILES.md)
+found 60% more enclosed gas in the median 64³ pair at 200 physical
+kpc/h and 2.8% more at 800 kpc/h. The corresponding dark mass
+differences were 1.04% and 0.05%. These runs used no magnetic field or stellar feedback.
 
 ### Where the parallel work stands
 

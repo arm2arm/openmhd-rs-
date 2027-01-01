@@ -74,6 +74,13 @@ def shared(left, right, c, f):
     return ids
 
 
+def reference_heat(mass, specific, expected_zeros):
+    require(mass.shape == specific.shape and np.isfinite(specific).all() and
+            np.all(specific >= 0) and np.count_nonzero(specific == 0) == expected_zeros,
+            "reference thermal inventory")
+    return mass*specific
+
+
 def controls():
     origin = centre(np.array([[49.875, 0, 0], [.125, 0, 0]]))
     require(np.array_equal(origin, [0, 0, 0]), "wrapped centre")
@@ -99,7 +106,16 @@ def controls():
     ia = np.array([0, 0, 0, 3])
     ib = np.array([0, 0, 2, 2])
     require(shared(ia, ib, 0, 0).tolist() == [0, 1], "common rows")
-    return dict(passed=["wrapping", "ambiguous centre", "boundary", "physical radius",
+    require(reference_heat(np.array([2., 3.]), np.array([0., 4.]), 1).tolist() == [0., 12.],
+            "keep zero heat")
+    for bad in (-1.e-13, np.nan, np.inf, 1.e-13):
+        try:
+            reference_heat(np.ones(1), np.array([bad]), 1)
+        except ValueError as exc:
+            require(str(exc) == "reference thermal inventory", "wrong rejection")
+        else:
+            raise ValueError("invalid or changed heat accepted")
+    return dict(passed=["keep zero heat", "invalid heat", "changed zero count", "wrapping", "ambiguous centre", "boundary", "physical radius",
                         "signed shells", "empty sphere", "zero gas", "common IDs"])
 
 
@@ -127,12 +143,20 @@ def snapshot(code, side):
         data = arepo(path)
         with h5py.File(path) as f:
             sites = f["PartType0/Coordinates"][:]
+            specific = f["PartType0/InternalEnergy"][:]
     require(a == data["a"] == primary["a"] and len(sites) == n, "epoch")
     gas = data["gas"]
     mass = gas["mass"]
-    heat = (gas["energy"]-.5*(gas["momentum"]**2).sum(axis=1)/mass)/a**2
-    require((mass > 0).all() and (heat > 0).all() and
-            abs(fsum(mass)/primary["inventory"]["gas"]-1) < 1.e-12, "gas inventory")
+    require((mass > 0).all() and abs(fsum(mass)/primary["inventory"]["gas"]-1) < 1.e-12,
+            "gas inventory")
+    if code == "native":
+        heat = (gas["energy"]-.5*(gas["momentum"]**2).sum(axis=1)/mass)/a**2
+        require((heat > 0).all(), "native heat")
+    else:
+        audit = read("audit.json")
+        require(audit["state"] == primary["state"] and audit["side"] == side and
+                audit["direct_negative"] == 0, "thermal audit")
+        heat = reference_heat(mass, specific, audit["direct_zero"])
     columns = dict(gas=mass, thermal=heat)
     if code == "native":
         columns["debt"] = cells[:, 10]/a**2

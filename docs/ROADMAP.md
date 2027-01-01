@@ -1729,7 +1729,9 @@ zero-field subset of steps 1 and 2. Register each extension before running.
   the one higher-mass pair across both grids. The largest gas power
   difference below 0.4 h/Mpc falls from 8.22% to 2.67%. All eight groups
   have higher associated gas fractions in OpenMHD at both resolutions.
-  The result leaves C2 open.
+  [Enclosed profiles](../benchmarks/cosmology/formation-history/host/matched/ancestry/native/epoch7/PROFILES.md)
+  at 64³ show a median gas mass excess of 60% inside 200 physical
+  kpc/h, falling to 2.8% inside 800 kpc/h. The result leaves C2 open.
   With a [magnetic field](../benchmarks/cosmology/gas-box/magnetic/README.md) the 64³ box keeps its own limits, but three of
   thirteen against AREPO fail. In the thinnest gas the field is 1.6 to 1.7 times too strong.
   The [serial dark gravity controls](../benchmarks/cosmology/gas-box/magnetic/clocks/README.md)

@@ -20,11 +20,15 @@ def encoded(item):
 def inputs(key, phase):
     paths = [HERE/"match.py", NATIVE/"pair.py", ANCESTRY/"measure.py",
              ANCESTRY/"lineage.py", ROOT/"scripts/cosmic_groups.py"]
+    if key == "profiles":
+        paths.extend([HERE/"profiles.py", HERE/"evidence/gas-summary.json"])
+        for side in (32, 64):
+            paths.extend(HERE/"evidence"/f"radial-{code}-{side}.json" for code in ("native", "ref"))
     if key == "sensitivity":
         paths.extend([HERE/"sensitivity.py", HERE/"evidence/gas-summary.json"])
         for side in (32, 64):
             paths.extend(HERE/"evidence"/f"ap-{code}-{side}.json" for code in ("native", "ref"))
-    if key in ("gas-test", "radial-test"):
+    if key in ("gas-test", "radial-check"):
         box = ROOT/"benchmarks/cosmology/gas-box"
         script = "gas.py" if key == "gas-test" else "radial.py"
         paths.extend([HERE/script, box/"judge.py", box/"arepo/compare.py"])
@@ -64,7 +68,8 @@ def write(key, out, phase):
             archive.addfile(item, io.BytesIO(blob))
     payload = packet.getvalue()
     image = re.search("^IMAGE = '([^']+)'", (ROOT/"reana/remote.py").read_text(), re.M)[1]
-    special = {"radial-test": "radial.py test", "sensitivity": "sensitivity.py", "follow": "seed.py", "gas-test": "gas.py test", "gas-summary": "fractions.py"}
+    special = {"radial-check": "radial.py test", "profiles": "profiles.py", "follow": "seed.py",
+               "gas-test": "gas.py test", "gas-summary": "fractions.py", "sensitivity": "sensitivity.py"}
     command = special.get(key, "match.py "+key.replace("-", " "))
     digest = sha256(payload).hexdigest()
     cmd = (f"cat in-* > input.tar && echo '{digest}  input.tar' | sha256sum -c - && "
@@ -77,6 +82,8 @@ def write(key, out, phase):
     parts = {f"in-{i//size:03d}": payload[i:i+size] for i in range(0, len(payload), size)}
     spec = dict(version="0.9.0", inputs=dict(files=list(parts)), outputs=dict(files=["result.json"]),
                 workflow=dict(type="serial", specification=dict(steps=[step])))
+    if key == "profiles":
+        spec["outputs"]["files"].append("profiles.svg")
     receipts = HERE/"evidence/receipts.json"
     if receipts.exists():
         record = json.loads(receipts.read_bytes()).get(key)
@@ -93,7 +100,8 @@ def write(key, out, phase):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("key", choices=("test", "joint", "follow", "same-32", "same-64",
-                                        "gas-test", "gas-summary", "sensitivity", "radial-test"))
+                                        "gas-test", "gas-summary", "sensitivity",
+                                        "radial-check", "profiles"))
     parser.add_argument("out", type=Path)
     parser.add_argument("--phase", type=Path, default=Path("."))
     args = parser.parse_args()

@@ -1,0 +1,3673 @@
+{
+  "32": {
+    "identities": [
+      {
+        "native": 32769,
+        "ref": 32769,
+        "shared": 71,
+        "centre_gap_mpc_h": 0.037318575453121464,
+        "full_group_shift_mpc_h": [
+          0.008156017626381276,
+          0.06174737235116043
+        ]
+      },
+      {
+        "native": 33207,
+        "ref": 33207,
+        "shared": 107,
+        "centre_gap_mpc_h": 0.05287561231754522,
+        "full_group_shift_mpc_h": [
+          0.02528224540970757,
+          0.02628551069583042
+        ]
+      },
+      {
+        "native": 33815,
+        "ref": 33815,
+        "shared": 76,
+        "centre_gap_mpc_h": 0.041938361370381545,
+        "full_group_shift_mpc_h": [
+          0.04764078663999842,
+          0.017250390919405147
+        ]
+      },
+      {
+        "native": 34269,
+        "ref": 34269,
+        "shared": 92,
+        "centre_gap_mpc_h": 0.042400469974519316,
+        "full_group_shift_mpc_h": [
+          0.024391308544756546,
+          0.021943186393979335
+        ]
+      },
+      {
+        "native": 35934,
+        "ref": 35934,
+        "shared": 102,
+        "centre_gap_mpc_h": 0.023408623424628478,
+        "full_group_shift_mpc_h": [
+          0.0019768913192751716,
+          0.017548948507043787
+        ]
+      },
+      {
+        "native": 48190,
+        "ref": 48190,
+        "shared": 76,
+        "centre_gap_mpc_h": 0.03439631548747764,
+        "full_group_shift_mpc_h": [
+          0.02382248594532169,
+          0.05109022400028169
+        ]
+      },
+      {
+        "native": 49126,
+        "ref": 49126,
+        "shared": 70,
+        "centre_gap_mpc_h": 0.009724199794044383,
+        "full_group_shift_mpc_h": [
+          0.019668307673008072,
+          0.0
+        ]
+      },
+      {
+        "native": 58045,
+        "ref": 58045,
+        "shared": 91,
+        "centre_gap_mpc_h": 0.025161662280386268,
+        "full_group_shift_mpc_h": [
+          0.032522502144665615,
+          0.005303692612966014
+        ]
+      }
+    ],
+    "high_index": 1,
+    "profiles": {
+      "common-centre": [
+        {
+          "kpc_h": 50,
+          "difference": {
+            "n": 8,
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 1.0343170696788804,
+            "positive": 3
+          },
+          "gas": {
+            "n": 1,
+            "minimum": 12.359517210957122,
+            "median": 12.359517210957122,
+            "maximum": 12.359517210957122,
+            "positive": 1
+          },
+          "dark": {
+            "n": 8,
+            "minimum": 0.42857142857142855,
+            "median": 2.5,
+            "maximum": 7.000000000000001,
+            "positive": 8
+          },
+          "specific_heat_energy": {
+            "n": 1,
+            "minimum": 0.7801932214382878,
+            "median": 0.7801932214382878,
+            "maximum": 0.7801932214382878,
+            "positive": 1
+          },
+          "pairs": [
+            {
+              "difference": 0.0,
+              "gas": null,
+              "dark": 1.6666666666666665,
+              "specific_heat_energy": null
+            },
+            {
+              "difference": 0.0,
+              "gas": null,
+              "dark": 3.0,
+              "specific_heat_energy": null
+            },
+            {
+              "difference": 0.7734061720212158,
+              "gas": null,
+              "dark": 4.999999999999999,
+              "specific_heat_energy": null
+            },
+            {
+              "difference": 1.0008313120842982,
+              "gas": null,
+              "dark": 2.0,
+              "specific_heat_energy": null
+            },
+            {
+              "difference": 0.0,
+              "gas": null,
+              "dark": 0.42857142857142855,
+              "specific_heat_energy": null
+            },
+            {
+              "difference": 0.0,
+              "gas": null,
+              "dark": 5.0,
+              "specific_heat_energy": null
+            },
+            {
+              "difference": 0.0,
+              "gas": null,
+              "dark": 7.000000000000001,
+              "specific_heat_energy": null
+            },
+            {
+              "difference": 1.0343170696788804,
+              "gas": 12.359517210957122,
+              "dark": 1.0,
+              "specific_heat_energy": 0.7801932214382878
+            }
+          ],
+          "high": {
+            "difference": 0.0,
+            "gas": null,
+            "dark": 3.0,
+            "specific_heat_energy": null
+          }
+        },
+        {
+          "kpc_h": 100,
+          "difference": {
+            "n": 8,
+            "minimum": 0.158277892581013,
+            "median": 0.5652847091122462,
+            "maximum": 0.746178326086522,
+            "positive": 8
+          },
+          "gas": {
+            "n": 8,
+            "minimum": 1.2964337587741472,
+            "median": 7.56273154965366,
+            "maximum": 36.02009138046528,
+            "positive": 8
+          },
+          "dark": {
+            "n": 8,
+            "minimum": 0.7999999999999999,
+            "median": 1.101851851851852,
+            "maximum": 1.5,
+            "positive": 8
+          },
+          "specific_heat_energy": {
+            "n": 8,
+            "minimum": 0.34513229203178875,
+            "median": 0.4354324549921209,
+            "maximum": 1.0370957296464967,
+            "positive": 8
+          },
+          "pairs": [
+            {
+              "difference": 0.5069963919065984,
+              "gas": 6.753492033158995,
+              "dark": 0.962962962962963,
+              "specific_heat_energy": 0.4003293944146228
+            },
+            {
+              "difference": 0.7079374916000538,
+              "gas": 32.45709328025198,
+              "dark": 1.5,
+              "specific_heat_energy": 0.42898203655191536
+            },
+            {
+              "difference": 0.5236436809648595,
+              "gas": 7.294461595195202,
+              "dark": 1.1666666666666667,
+              "specific_heat_energy": 0.3627074244663178
+            },
+            {
+              "difference": 0.4001493307273827,
+              "gas": 5.674072988076833,
+              "dark": 1.0,
+              "specific_heat_energy": 0.5651891071495722
+            },
+            {
+              "difference": 0.158277892581013,
+              "gas": 1.2964337587741472,
+              "dark": 0.7999999999999999,
+              "specific_heat_energy": 1.0370957296464967
+            },
+            {
+              "difference": 0.6069257372596328,
+              "gas": 8.629277713817306,
+              "dark": 1.2857142857142856,
+              "specific_heat_energy": 0.34513229203178875
+            },
+            {
+              "difference": 0.746178326086522,
+              "gas": 7.831001504112118,
+              "dark": 1.0370370370370372,
+              "specific_heat_energy": 0.4418828734323265
+            },
+            {
+              "difference": 0.714140695163694,
+              "gas": 36.02009138046528,
+              "dark": 1.2608695652173914,
+              "specific_heat_energy": 0.490738503546537
+            }
+          ],
+          "high": {
+            "difference": 0.7079374916000538,
+            "gas": 32.45709328025198,
+            "dark": 1.5,
+            "specific_heat_energy": 0.42898203655191536
+          }
+        },
+        {
+          "kpc_h": 200,
+          "difference": {
+            "n": 8,
+            "minimum": 0.3634101192028741,
+            "median": 0.6269686842617104,
+            "maximum": 0.7312048112490092,
+            "positive": 8
+          },
+          "gas": {
+            "n": 8,
+            "minimum": 3.025763141148625,
+            "median": 4.664355094489446,
+            "maximum": 5.8966187323887285,
+            "positive": 8
+          },
+          "dark": {
+            "n": 8,
+            "minimum": 0.9344262295081968,
+            "median": 1.0482142857142858,
+            "maximum": 1.4042553191489362,
+            "positive": 8
+          },
+          "specific_heat_energy": {
+            "n": 8,
+            "minimum": 0.3760981569712262,
+            "median": 0.42329513039268873,
+            "maximum": 0.6415399955518161,
+            "positive": 8
+          },
+          "pairs": [
+            {
+              "difference": 0.6319214629997916,
+              "gas": 5.238992939800999,
+              "dark": 0.935483870967742,
+              "specific_heat_energy": 0.415626727408339
+            },
+            {
+              "difference": 0.6220159055236293,
+              "gas": 4.574578111104121,
+              "dark": 1.0677966101694916,
+              "specific_heat_energy": 0.4309635333770385
+            },
+            {
+              "difference": 0.4954749342502169,
+              "gas": 4.754132077874772,
+              "dark": 1.15,
+              "specific_heat_energy": 0.41530956063887203
+            },
+            {
+              "difference": 0.7126281821008641,
+              "gas": 5.8966187323887285,
+              "dark": 1.042857142857143,
+              "specific_heat_energy": 0.5189903645709127
+            },
+            {
+              "difference": 0.3634101192028741,
+              "gas": 3.3573500225978923,
+              "dark": 1.4042553191489362,
+              "specific_heat_energy": 0.6415399955518161
+            },
+            {
+              "difference": 0.7312048112490092,
+              "gas": 5.2709799859666004,
+              "dark": 1.0535714285714284,
+              "specific_heat_energy": 0.3760981569712262
+            },
+            {
+              "difference": 0.5291657506429202,
+              "gas": 3.025763141148625,
+              "dark": 0.9344262295081968,
+              "specific_heat_energy": 0.4109904081326703
+            },
+            {
+              "difference": 0.7132919973526259,
+              "gas": 4.567433918659061,
+              "dark": 1.0175438596491229,
+              "specific_heat_energy": 0.5482423405518907
+            }
+          ],
+          "high": {
+            "difference": 0.6220159055236293,
+            "gas": 4.574578111104121,
+            "dark": 1.0677966101694916,
+            "specific_heat_energy": 0.4309635333770385
+          }
+        },
+        {
+          "kpc_h": 400,
+          "difference": {
+            "n": 8,
+            "minimum": 0.322051684873051,
+            "median": 0.4886364828645874,
+            "maximum": 0.5059105124710976,
+            "positive": 8
+          },
+          "gas": {
+            "n": 8,
+            "minimum": 1.683575908561435,
+            "median": 2.351475561801817,
+            "maximum": 2.543707527259107,
+            "positive": 8
+          },
+          "dark": {
+            "n": 8,
+            "minimum": 0.9780219780219781,
+            "median": 1.0211420541645377,
+            "maximum": 1.0721649484536082,
+            "positive": 8
+          },
+          "specific_heat_energy": {
+            "n": 8,
+            "minimum": 0.43644436201161974,
+            "median": 0.5506255209345498,
+            "maximum": 0.6511369258819646,
+            "positive": 8
+          },
+          "pairs": [
+            {
+              "difference": 0.5024611499282516,
+              "gas": 2.3677142562820186,
+              "dark": 1.0,
+              "specific_heat_energy": 0.4746990808411184
+            },
+            {
+              "difference": 0.48560099451446054,
+              "gas": 2.543707527259107,
+              "dark": 1.0655737704918034,
+              "specific_heat_energy": 0.5651924610121803
+            },
+            {
+              "difference": 0.5059105124710976,
+              "gas": 2.1819405779438403,
+              "dark": 0.9780219780219781,
+              "specific_heat_energy": 0.5050153938093714
+            },
+            {
+              "difference": 0.4970984114291714,
+              "gas": 2.357670831585531,
+              "dark": 1.0,
+              "specific_heat_energy": 0.6112269449161795
+            },
+            {
+              "difference": 0.48925564114695497,
+              "gas": 2.345280292018103,
+              "dark": 1.0357142857142856,
+              "specific_heat_energy": 0.5429584536881009
+            },
+            {
+              "difference": 0.48801732458221975,
+              "gas": 2.5118350068657556,
+              "dark": 1.0721649484536082,
+              "specific_heat_energy": 0.5582925881809986
+            },
+            {
+              "difference": 0.322051684873051,
+              "gas": 1.683575908561435,
+              "dark": 1.0131578947368423,
+              "specific_heat_energy": 0.43644436201161974
+            },
+            {
+              "difference": 0.43830915214459587,
+              "gas": 2.142915401234499,
+              "dark": 1.0291262135922332,
+              "specific_heat_energy": 0.6511369258819646
+            }
+          ],
+          "high": {
+            "difference": 0.48560099451446054,
+            "gas": 2.543707527259107,
+            "dark": 1.0655737704918034,
+            "specific_heat_energy": 0.5651924610121803
+          }
+        },
+        {
+          "kpc_h": 800,
+          "difference": {
+            "n": 8,
+            "minimum": 0.03634782987785967,
+            "median": 0.10885339401237382,
+            "maximum": 0.15468013342685016,
+            "positive": 8
+          },
+          "gas": {
+            "n": 8,
+            "minimum": 1.0803525898101605,
+            "median": 1.1652801516300144,
+            "maximum": 1.2152866694723923,
+            "positive": 8
+          },
+          "dark": {
+            "n": 8,
+            "minimum": 0.980132450331126,
+            "median": 1.007636469221835,
+            "maximum": 1.0310077519379846,
+            "positive": 8
+          },
+          "specific_heat_energy": {
+            "n": 8,
+            "minimum": 0.4828451006824818,
+            "median": 0.6552473718645289,
+            "maximum": 0.7487987801696524,
+            "positive": 8
+          },
+          "pairs": [
+            {
+              "difference": 0.11603020009659104,
+              "gas": 1.2022032030665988,
+              "dark": 1.0310077519379846,
+              "specific_heat_energy": 0.5316817066007195
+            },
+            {
+              "difference": 0.14099015917698432,
+              "gas": 1.2152866694723923,
+              "dark": 1.0119047619047616,
+              "specific_heat_energy": 0.6753671166756956
+            },
+            {
+              "difference": 0.03634782987785967,
+              "gas": 1.0803525898101605,
+              "dark": 1.0305343511450382,
+              "specific_heat_energy": 0.635127627053362
+            },
+            {
+              "difference": 0.15468013342685016,
+              "gas": 1.1902734776650463,
+              "dark": 0.980132450331126,
+              "specific_heat_energy": 0.7358118888395585
+            },
+            {
+              "difference": 0.14850901318956056,
+              "gas": 1.195739540590009,
+              "dark": 1.0,
+              "specific_heat_energy": 0.5481855949034905
+            },
+            {
+              "difference": 0.08519006947442109,
+              "gas": 1.118995071251836,
+              "dark": 1.008130081300813,
+              "specific_heat_energy": 0.7487987801696524
+            },
+            {
+              "difference": 0.10167658792815659,
+              "gas": 1.1402868255949825,
+              "dark": 1.0,
+              "specific_heat_energy": 0.4828451006824818
+            },
+            {
+              "difference": 0.08635095964309425,
+              "gas": 1.123671487534621,
+              "dark": 1.0071428571428571,
+              "specific_heat_energy": 0.738851302985948
+            }
+          ],
+          "high": {
+            "difference": 0.14099015917698432,
+            "gas": 1.2152866694723923,
+            "dark": 1.0119047619047616,
+            "specific_heat_energy": 0.6753671166756956
+          }
+        }
+      ],
+      "common-site": [
+        {
+          "kpc_h": 50,
+          "difference": {
+            "n": 8,
+            "minimum": -0.801352810128905,
+            "median": 0.8442617198279092,
+            "maximum": 1.0353878002140549,
+            "positive": 6
+          },
+          "gas": {
+            "n": 6,
+            "minimum": 0.0,
+            "median": 5.5242734492099315,
+            "maximum": 21.73309454455246,
+            "positive": 4
+          },
+          "dark": {
+            "n": 8,
+            "minimum": 0.42857142857142855,
+            "median": 2.5,
+            "maximum": 7.000000000000001,
+            "positive": 8
+          },
+          "specific_heat_energy": {
+            "n": 4,
+            "minimum": 0.22362838475745164,
+            "median": 0.38076416330319074,
+            "maximum": 0.7801932214382878,
+            "positive": 4
+          },
+          "pairs": [
+            {
+              "difference": 0.8118364552894201,
+              "gas": 5.233154004093213,
+              "dark": 1.6666666666666665,
+              "specific_heat_energy": 0.22362838475745164
+            },
+            {
+              "difference": 1.0353878002140549,
+              "gas": null,
+              "dark": 3.0,
+              "specific_heat_energy": null
+            },
+            {
+              "difference": 0.09696197289584318,
+              "gas": 5.81539289432665,
+              "dark": 4.999999999999999,
+              "specific_heat_energy": 0.43310982253310226
+            },
+            {
+              "difference": 1.0008313120842982,
+              "gas": null,
+              "dark": 2.0,
+              "specific_heat_energy": null
+            },
+            {
+              "difference": -0.2665745597631967,
+              "gas": 0.0,
+              "dark": 0.42857142857142855,
+              "specific_heat_energy": null
+            },
+            {
+              "difference": 0.8766869843663982,
+              "gas": 21.73309454455246,
+              "dark": 5.0,
+              "specific_heat_energy": 0.3284185040732792
+            },
+            {
+              "difference": -0.801352810128905,
+              "gas": 0.0,
+              "dark": 7.000000000000001,
+              "specific_heat_energy": null
+            },
+            {
+              "difference": 1.0343170696788804,
+              "gas": 12.359517210957122,
+              "dark": 1.0,
+              "specific_heat_energy": 0.7801932214382878
+            }
+          ],
+          "high": {
+            "difference": 1.0353878002140549,
+            "gas": null,
+            "dark": 3.0,
+            "specific_heat_energy": null
+          }
+        },
+        {
+          "kpc_h": 100,
+          "difference": {
+            "n": 8,
+            "minimum": -0.03144427922883741,
+            "median": 0.6971320274451496,
+            "maximum": 0.9323684955818101,
+            "positive": 7
+          },
+          "gas": {
+            "n": 8,
+            "minimum": 0.7417651280814634,
+            "median": 8.623552692928385,
+            "maximum": 14.931388686718917,
+            "positive": 8
+          },
+          "dark": {
+            "n": 8,
+            "minimum": 0.7999999999999999,
+            "median": 1.101851851851852,
+            "maximum": 1.5,
+            "positive": 8
+          },
+          "specific_heat_energy": {
+            "n": 8,
+            "minimum": 0.26547291094402126,
+            "median": 0.39394412820464886,
+            "maximum": 1.0088626507220273,
+            "positive": 8
+          },
+          "pairs": [
+            {
+              "difference": 0.6895329290091862,
+              "gas": 9.094647358606588,
+              "dark": 0.962962962962963,
+              "specific_heat_energy": 0.347800348366559
+            },
+            {
+              "difference": 0.6629450776795607,
+              "gas": 14.931388686718917,
+              "dark": 1.5,
+              "specific_heat_energy": 0.44366937573804693
+            },
+            {
+              "difference": 0.7682348586374326,
+              "gas": 8.152458027250184,
+              "dark": 1.1666666666666667,
+              "specific_heat_energy": 0.3590485153624492
+            },
+            {
+              "difference": 0.7047311258811131,
+              "gas": 7.5669139240623196,
+              "dark": 1.0,
+              "specific_heat_energy": 0.4125509779069613
+            },
+            {
+              "difference": -0.03144427922883741,
+              "gas": 0.7417651280814634,
+              "dark": 0.7999999999999999,
+              "specific_heat_energy": 1.0088626507220273
+            },
+            {
+              "difference": 0.9057359808254202,
+              "gas": 10.326003000607525,
+              "dark": 1.2857142857142856,
+              "specific_heat_energy": 0.26547291094402126
+            },
+            {
+              "difference": 0.9323684955818101,
+              "gas": 5.380681139954597,
+              "dark": 1.0370370370370372,
+              "specific_heat_energy": 0.37533727850233634
+            },
+            {
+              "difference": 0.6507402065923967,
+              "gas": 11.275607424953222,
+              "dark": 1.2608695652173914,
+              "specific_heat_energy": 0.48120307372721677
+            }
+          ],
+          "high": {
+            "difference": 0.6629450776795607,
+            "gas": 14.931388686718917,
+            "dark": 1.5,
+            "specific_heat_energy": 0.44366937573804693
+          }
+        },
+        {
+          "kpc_h": 200,
+          "difference": {
+            "n": 8,
+            "minimum": 0.3980730786190499,
+            "median": 0.6514839633681078,
+            "maximum": 0.907419866055429,
+            "positive": 8
+          },
+          "gas": {
+            "n": 8,
+            "minimum": 2.8050723528000057,
+            "median": 3.9605270884739774,
+            "maximum": 6.460960494686044,
+            "positive": 8
+          },
+          "dark": {
+            "n": 8,
+            "minimum": 0.9344262295081968,
+            "median": 1.0482142857142858,
+            "maximum": 1.4042553191489362,
+            "positive": 8
+          },
+          "specific_heat_energy": {
+            "n": 8,
+            "minimum": 0.3522864758740666,
+            "median": 0.43220744251286103,
+            "maximum": 0.6330863719206529,
+            "positive": 8
+          },
+          "pairs": [
+            {
+              "difference": 0.6361771532003017,
+              "gas": 3.498384775911295,
+              "dark": 0.935483870967742,
+              "specific_heat_energy": 0.44654626972827444
+            },
+            {
+              "difference": 0.907419866055429,
+              "gas": 6.460960494686044,
+              "dark": 1.0677966101694916,
+              "specific_heat_energy": 0.37610888614289606
+            },
+            {
+              "difference": 0.5805075269690694,
+              "gas": 3.8046484622305705,
+              "dark": 1.15,
+              "specific_heat_energy": 0.3522864758740666
+            },
+            {
+              "difference": 0.6667907735359139,
+              "gas": 4.264145801694766,
+              "dark": 1.042857142857143,
+              "specific_heat_energy": 0.5580663815225732
+            },
+            {
+              "difference": 0.3980730786190499,
+              "gas": 3.179512916203676,
+              "dark": 1.4042553191489362,
+              "specific_heat_energy": 0.6330863719206529
+            },
+            {
+              "difference": 0.7496003480624314,
+              "gas": 4.116405714717384,
+              "dark": 1.0535714285714284,
+              "specific_heat_energy": 0.4178686152974477
+            },
+            {
+              "difference": 0.5517872867385789,
+              "gas": 2.8050723528000057,
+              "dark": 0.9344262295081968,
+              "specific_heat_energy": 0.3982072298046395
+            },
+            {
+              "difference": 0.7595726073643518,
+              "gas": 4.2136696353631535,
+              "dark": 1.0175438596491229,
+              "specific_heat_energy": 0.542054692503928
+            }
+          ],
+          "high": {
+            "difference": 0.907419866055429,
+            "gas": 6.460960494686044,
+            "dark": 1.0677966101694916,
+            "specific_heat_energy": 0.37610888614289606
+          }
+        },
+        {
+          "kpc_h": 400,
+          "difference": {
+            "n": 8,
+            "minimum": 0.17380456792213572,
+            "median": 0.445277403900606,
+            "maximum": 0.4769913376393413,
+            "positive": 8
+          },
+          "gas": {
+            "n": 8,
+            "minimum": 1.2772655290733788,
+            "median": 2.0633111508285724,
+            "maximum": 2.1312271337844653,
+            "positive": 8
+          },
+          "dark": {
+            "n": 8,
+            "minimum": 0.9780219780219781,
+            "median": 1.0211420541645377,
+            "maximum": 1.0721649484536082,
+            "positive": 8
+          },
+          "specific_heat_energy": {
+            "n": 8,
+            "minimum": 0.4793530694539032,
+            "median": 0.5668257681156121,
+            "maximum": 0.6347486730504444,
+            "positive": 8
+          },
+          "pairs": [
+            {
+              "difference": 0.4584461914957745,
+              "gas": 2.058948170555627,
+              "dark": 1.0,
+              "specific_heat_energy": 0.484952022125287
+            },
+            {
+              "difference": 0.4234703712523614,
+              "gas": 2.1153381728049427,
+              "dark": 1.0655737704918034,
+              "specific_heat_energy": 0.5902741537741598
+            },
+            {
+              "difference": 0.4436848071548807,
+              "gas": 1.8508569464311337,
+              "dark": 0.9780219780219781,
+              "specific_heat_energy": 0.5367663102625618
+            },
+            {
+              "difference": 0.4769913376393413,
+              "gas": 2.1312271337844653,
+              "dark": 1.0,
+              "specific_heat_energy": 0.6255275055538104
+            },
+            {
+              "difference": 0.45752853303245533,
+              "gas": 2.0676741311015174,
+              "dark": 1.0357142857142856,
+              "specific_heat_energy": 0.5433773824570646
+            },
+            {
+              "difference": 0.43073216290784166,
+              "gas": 2.0974711008597846,
+              "dark": 1.0721649484536082,
+              "specific_heat_energy": 0.5938217079589456
+            },
+            {
+              "difference": 0.17380456792213572,
+              "gas": 1.2772655290733788,
+              "dark": 1.0131578947368423,
+              "specific_heat_energy": 0.4793530694539032
+            },
+            {
+              "difference": 0.4468700006463313,
+              "gas": 2.026246226764556,
+              "dark": 1.0291262135922332,
+              "specific_heat_energy": 0.6347486730504444
+            }
+          ],
+          "high": {
+            "difference": 0.4234703712523614,
+            "gas": 2.1153381728049427,
+            "dark": 1.0655737704918034,
+            "specific_heat_energy": 0.5902741537741598
+          }
+        },
+        {
+          "kpc_h": 800,
+          "difference": {
+            "n": 8,
+            "minimum": 0.018826418815535595,
+            "median": 0.08589349686762004,
+            "maximum": 0.13516391637555436,
+            "positive": 8
+          },
+          "gas": {
+            "n": 8,
+            "minimum": 1.0547829426748763,
+            "median": 1.116128074810792,
+            "maximum": 1.1720772700349131,
+            "positive": 8
+          },
+          "dark": {
+            "n": 8,
+            "minimum": 0.980132450331126,
+            "median": 1.007636469221835,
+            "maximum": 1.0310077519379846,
+            "positive": 8
+          },
+          "specific_heat_energy": {
+            "n": 8,
+            "minimum": 0.4837295364788505,
+            "median": 0.6650279149014366,
+            "maximum": 0.7536208219233631,
+            "positive": 8
+          },
+          "pairs": [
+            {
+              "difference": 0.07469100998602185,
+              "gas": 1.1339251251587912,
+              "dark": 1.0310077519379846,
+              "specific_heat_energy": 0.5453459692426769
+            },
+            {
+              "difference": 0.09574752913174212,
+              "gas": 1.1404654918055006,
+              "dark": 1.0119047619047616,
+              "specific_heat_energy": 0.6909226652568611
+            },
+            {
+              "difference": 0.018826418815535595,
+              "gas": 1.0547829426748763,
+              "dark": 1.0305343511450382,
+              "specific_heat_energy": 0.6391331645460122
+            },
+            {
+              "difference": 0.10088260859679621,
+              "gas": 1.1046526584376914,
+              "dark": 0.980132450331126,
+              "specific_heat_energy": 0.7536208219233631
+            },
+            {
+              "difference": 0.13516391637555436,
+              "gas": 1.1720772700349131,
+              "dark": 1.0,
+              "specific_heat_energy": 0.5419310334785065
+            },
+            {
+              "difference": 0.07603946460349797,
+              "gas": 1.1037435684649006,
+              "dark": 1.008130081300813,
+              "specific_heat_energy": 0.7458793177240639
+            },
+            {
+              "difference": 0.0963934824153676,
+              "gas": 1.1276034911838928,
+              "dark": 1.0,
+              "specific_heat_energy": 0.4837295364788505
+            },
+            {
+              "difference": 0.06648261369661179,
+              "gas": 1.0923137334484323,
+              "dark": 1.0071428571428571,
+              "specific_heat_energy": 0.7465244981324021
+            }
+          ],
+          "high": {
+            "difference": 0.09574752913174212,
+            "gas": 1.1404654918055006,
+            "dark": 1.0119047619047616,
+            "specific_heat_energy": 0.6909226652568611
+          }
+        }
+      ],
+      "full-centre": [
+        {
+          "kpc_h": 50,
+          "difference": {
+            "n": 8,
+            "minimum": -0.207942065411003,
+            "median": 0.3139575824926335,
+            "maximum": 1.4656608566973,
+            "positive": 4
+          },
+          "gas": {
+            "n": 2,
+            "minimum": 0.0,
+            "median": 6.179758605478561,
+            "maximum": 12.359517210957122,
+            "positive": 1
+          },
+          "dark": {
+            "n": 8,
+            "minimum": 0.42857142857142855,
+            "median": 2.0,
+            "maximum": 9.0,
+            "positive": 8
+          },
+          "specific_heat_energy": {
+            "n": 1,
+            "minimum": 0.7801932214382878,
+            "median": 0.7801932214382878,
+            "maximum": 0.7801932214382878,
+            "positive": 1
+          },
+          "pairs": [
+            {
+              "difference": 0.0,
+              "gas": null,
+              "dark": 1.0,
+              "specific_heat_energy": null
+            },
+            {
+              "difference": -0.207942065411003,
+              "gas": 0.0,
+              "dark": 2.0,
+              "specific_heat_energy": null
+            },
+            {
+              "difference": 0.8479370355385952,
+              "gas": null,
+              "dark": 9.0,
+              "specific_heat_energy": null
+            },
+            {
+              "difference": 1.0008313120842982,
+              "gas": null,
+              "dark": 2.0,
+              "specific_heat_energy": null
+            },
+            {
+              "difference": 0.0,
+              "gas": null,
+              "dark": 0.42857142857142855,
+              "specific_heat_energy": null
+            },
+            {
+              "difference": 0.627915164985267,
+              "gas": null,
+              "dark": 3.0,
+              "specific_heat_energy": null
+            },
+            {
+              "difference": 0.0,
+              "gas": null,
+              "dark": 7.000000000000001,
+              "specific_heat_energy": null
+            },
+            {
+              "difference": 1.4656608566973,
+              "gas": 12.359517210957122,
+              "dark": 0.6666666666666666,
+              "specific_heat_energy": 0.7801932214382878
+            }
+          ],
+          "high": {
+            "difference": -0.207942065411003,
+            "gas": 0.0,
+            "dark": 2.0,
+            "specific_heat_energy": null
+          }
+        },
+        {
+          "kpc_h": 100,
+          "difference": {
+            "n": 8,
+            "minimum": 0.158277892581013,
+            "median": 0.528835788275112,
+            "maximum": 0.7740926693628774,
+            "positive": 8
+          },
+          "gas": {
+            "n": 8,
+            "minimum": 1.2964337587741472,
+            "median": 6.978488567562553,
+            "maximum": 32.45709328025198,
+            "positive": 8
+          },
+          "dark": {
+            "n": 8,
+            "minimum": 0.7999999999999999,
+            "median": 1.2136363636363634,
+            "maximum": 1.409090909090909,
+            "positive": 8
+          },
+          "specific_heat_energy": {
+            "n": 8,
+            "minimum": 0.32821323734753516,
+            "median": 0.4354324549921209,
+            "maximum": 1.0370957296464967,
+            "positive": 8
+          },
+          "pairs": [
+            {
+              "difference": 0.25100283106400056,
+              "gas": 3.443557146607577,
+              "dark": 1.238095238095238,
+              "specific_heat_energy": 0.32821323734753516
+            },
+            {
+              "difference": 0.7501678663007836,
+              "gas": 32.45709328025198,
+              "dark": 1.409090909090909,
+              "specific_heat_energy": 0.42898203655191536
+            },
+            {
+              "difference": 0.48965300996377414,
+              "gas": 7.294461595195202,
+              "dark": 1.2,
+              "specific_heat_energy": 0.3627074244663178
+            },
+            {
+              "difference": 0.4378149590060185,
+              "gas": 5.674072988076833,
+              "dark": 0.9230769230769231,
+              "specific_heat_energy": 0.5651891071495722
+            },
+            {
+              "difference": 0.158277892581013,
+              "gas": 1.2964337587741472,
+              "dark": 0.7999999999999999,
+              "specific_heat_energy": 1.0370957296464967
+            },
+            {
+              "difference": 0.5970545406330159,
+              "gas": 6.662515539929904,
+              "dark": 1.238095238095238,
+              "specific_heat_energy": 0.35936839248099806
+            },
+            {
+              "difference": 0.7740926693628774,
+              "gas": 7.831001504112118,
+              "dark": 1.0,
+              "specific_heat_energy": 0.4418828734323265
+            },
+            {
+              "difference": 0.5680185665864499,
+              "gas": 15.67147870366099,
+              "dark": 1.227272727272727,
+              "specific_heat_energy": 0.45939613933495144
+            }
+          ],
+          "high": {
+            "difference": 0.7501678663007836,
+            "gas": 32.45709328025198,
+            "dark": 1.409090909090909,
+            "specific_heat_energy": 0.42898203655191536
+          }
+        },
+        {
+          "kpc_h": 200,
+          "difference": {
+            "n": 8,
+            "minimum": 0.34607807624432885,
+            "median": 0.6679202974317182,
+            "maximum": 0.7775984345436296,
+            "positive": 8
+          },
+          "gas": {
+            "n": 8,
+            "minimum": 2.9836036251466687,
+            "median": 4.937675224131029,
+            "maximum": 5.8966187323887285,
+            "positive": 8
+          },
+          "dark": {
+            "n": 8,
+            "minimum": 0.9193548387096774,
+            "median": 1.0142857142857142,
+            "maximum": 1.4042553191489362,
+            "positive": 8
+          },
+          "specific_heat_energy": {
+            "n": 8,
+            "minimum": 0.3722924832241416,
+            "median": 0.4181969563806399,
+            "maximum": 0.632041986656242,
+            "positive": 8
+          },
+          "pairs": [
+            {
+              "difference": 0.6355841781041727,
+              "gas": 4.964541714416689,
+              "dark": 0.9193548387096774,
+              "specific_heat_energy": 0.4235217252383517
+            },
+            {
+              "difference": 0.7238225525637036,
+              "gas": 5.701617025718462,
+              "dark": 1.0833333333333333,
+              "specific_heat_energy": 0.3722924832241416
+            },
+            {
+              "difference": 0.5342623400683584,
+              "gas": 5.32105402042023,
+              "dark": 1.098360655737705,
+              "specific_heat_energy": 0.40954533723263936
+            },
+            {
+              "difference": 0.72325242932964,
+              "gas": 5.8966187323887285,
+              "dark": 1.0285714285714285,
+              "specific_heat_energy": 0.5189903645709127
+            },
+            {
+              "difference": 0.34607807624432885,
+              "gas": 3.1596854125672125,
+              "dark": 1.4042553191489362,
+              "specific_heat_energy": 0.632041986656242
+            },
+            {
+              "difference": 0.7002564167592638,
+              "gas": 4.349956087871855,
+              "dark": 1.0,
+              "specific_heat_energy": 0.37734353211649946
+            },
+            {
+              "difference": 0.5194036144041809,
+              "gas": 2.9836036251466687,
+              "dark": 0.9344262295081968,
+              "specific_heat_energy": 0.4128721875229282
+            },
+            {
+              "difference": 0.7775984345436296,
+              "gas": 4.91080873384537,
+              "dark": 1.0,
+              "specific_heat_energy": 0.5302768692228611
+            }
+          ],
+          "high": {
+            "difference": 0.7238225525637036,
+            "gas": 5.701617025718462,
+            "dark": 1.0833333333333333,
+            "specific_heat_energy": 0.3722924832241416
+          }
+        },
+        {
+          "kpc_h": 400,
+          "difference": {
+            "n": 8,
+            "minimum": 0.322051684873051,
+            "median": 0.4928012785523245,
+            "maximum": 0.5121624225690118,
+            "positive": 8
+          },
+          "gas": {
+            "n": 8,
+            "minimum": 1.683575908561435,
+            "median": 2.3420078283951087,
+            "maximum": 2.5943825347510527,
+            "positive": 8
+          },
+          "dark": {
+            "n": 8,
+            "minimum": 0.9670329670329672,
+            "median": 1.019853283651607,
+            "maximum": 1.0743801652892562,
+            "positive": 8
+          },
+          "specific_heat_energy": {
+            "n": 8,
+            "minimum": 0.43644436201161974,
+            "median": 0.5506950123136233,
+            "maximum": 0.6511369258819646,
+            "positive": 8
+          },
+          "pairs": [
+            {
+              "difference": 0.4926127003961008,
+              "gas": 2.338735364772115,
+              "dark": 1.0120481927710845,
+              "specific_heat_energy": 0.47854565994542925
+            },
+            {
+              "difference": 0.4977082914033218,
+              "gas": 2.5943825347510527,
+              "dark": 1.0743801652892562,
+              "specific_heat_energy": 0.5584315709391456
+            },
+            {
+              "difference": 0.5121624225690118,
+              "gas": 2.1735324031499945,
+              "dark": 0.9670329670329672,
+              "specific_heat_energy": 0.5078253459307029
+            },
+            {
+              "difference": 0.500635429168752,
+              "gas": 2.357670831585531,
+              "dark": 0.9911504424778762,
+              "specific_heat_energy": 0.6112269449161795
+            },
+            {
+              "difference": 0.4929898567085481,
+              "gas": 2.345280292018103,
+              "dark": 1.0265486725663717,
+              "specific_heat_energy": 0.5429584536881009
+            },
+            {
+              "difference": 0.4842257477551187,
+              "gas": 2.355327778911232,
+              "dark": 1.0303030303030305,
+              "specific_heat_energy": 0.5699343478554486
+            },
+            {
+              "difference": 0.322051684873051,
+              "gas": 1.683575908561435,
+              "dark": 1.0131578947368423,
+              "specific_heat_energy": 0.43644436201161974
+            },
+            {
+              "difference": 0.4340241423249357,
+              "gas": 2.142915401234499,
+              "dark": 1.0392156862745099,
+              "specific_heat_energy": 0.6511369258819646
+            }
+          ],
+          "high": {
+            "difference": 0.4977082914033218,
+            "gas": 2.5943825347510527,
+            "dark": 1.0743801652892562,
+            "specific_heat_energy": 0.5584315709391456
+          }
+        },
+        {
+          "kpc_h": 800,
+          "difference": {
+            "n": 8,
+            "minimum": 0.03786566113722967,
+            "median": 0.11981146091868061,
+            "maximum": 0.18310864101641833,
+            "positive": 8
+          },
+          "gas": {
+            "n": 8,
+            "minimum": 1.0824473135100048,
+            "median": 1.1686462139607747,
+            "maximum": 1.215054334767659,
+            "positive": 8
+          },
+          "dark": {
+            "n": 8,
+            "minimum": 0.9671052631578948,
+            "median": 1.0035714285714286,
+            "maximum": 1.0305343511450382,
+            "positive": 8
+          },
+          "specific_heat_energy": {
+            "n": 8,
+            "minimum": 0.4828451006824818,
+            "median": 0.6571419795165817,
+            "maximum": 0.7379996807926621,
+            "positive": 8
+          },
+          "pairs": [
+            {
+              "difference": 0.13229669754097073,
+              "gas": 1.2022032030665988,
+              "dark": 1.0075757575757576,
+              "specific_heat_energy": 0.5316817066007195
+            },
+            {
+              "difference": 0.13404952899497513,
+              "gas": 1.2036646277418042,
+              "dark": 1.0119047619047616,
+              "specific_heat_energy": 0.6803292916317277
+            },
+            {
+              "difference": 0.03786566113722967,
+              "gas": 1.0824473135100048,
+              "dark": 1.0305343511450382,
+              "specific_heat_energy": 0.6339546674014357
+            },
+            {
+              "difference": 0.18310864101641833,
+              "gas": 1.215054334767659,
+              "dark": 0.9671052631578948,
+              "specific_heat_energy": 0.7220879557789518
+            },
+            {
+              "difference": 0.14850901318956056,
+              "gas": 1.195739540590009,
+              "dark": 1.0,
+              "specific_heat_energy": 0.5481855949034905
+            },
+            {
+              "difference": 0.1073262242963905,
+              "gas": 1.1415528873315401,
+              "dark": 1.0,
+              "specific_heat_energy": 0.7353533637204609
+            },
+            {
+              "difference": 0.10167658792815659,
+              "gas": 1.1402868255949825,
+              "dark": 1.0,
+              "specific_heat_energy": 0.4828451006824818
+            },
+            {
+              "difference": 0.08759687455657761,
+              "gas": 1.1253799778855147,
+              "dark": 1.0071428571428571,
+              "specific_heat_energy": 0.7379996807926621
+            }
+          ],
+          "high": {
+            "difference": 0.13404952899497513,
+            "gas": 1.2036646277418042,
+            "dark": 1.0119047619047616,
+            "specific_heat_energy": 0.6803292916317277
+          }
+        }
+      ],
+      "full-site": [
+        {
+          "kpc_h": 50,
+          "difference": {
+            "n": 8,
+            "minimum": -0.801352810128905,
+            "median": 0.6656228399677022,
+            "maximum": 1.4656608566973,
+            "positive": 5
+          },
+          "gas": {
+            "n": 7,
+            "minimum": 0.0,
+            "median": 5.81539289432665,
+            "maximum": 14.499900607132929,
+            "positive": 5
+          },
+          "dark": {
+            "n": 8,
+            "minimum": 0.42857142857142855,
+            "median": 2.0,
+            "maximum": 9.0,
+            "positive": 8
+          },
+          "specific_heat_energy": {
+            "n": 5,
+            "minimum": 0.21888707679797131,
+            "median": 0.43310982253310226,
+            "maximum": 0.7801932214382878,
+            "positive": 5
+          },
+          "pairs": [
+            {
+              "difference": 0.9653459161367237,
+              "gas": 4.759315513667482,
+              "dark": 1.0,
+              "specific_heat_energy": 0.21888707679797131
+            },
+            {
+              "difference": 0.5439591407117752,
+              "gas": 7.929549813784918,
+              "dark": 2.0,
+              "specific_heat_energy": 0.5032151570501501
+            },
+            {
+              "difference": -0.37544519106871765,
+              "gas": 5.81539289432665,
+              "dark": 9.0,
+              "specific_heat_energy": 0.43310982253310226
+            },
+            {
+              "difference": 1.0008313120842982,
+              "gas": null,
+              "dark": 2.0,
+              "specific_heat_energy": null
+            },
+            {
+              "difference": -0.2665745597631967,
+              "gas": 0.0,
+              "dark": 0.42857142857142855,
+              "specific_heat_energy": null
+            },
+            {
+              "difference": 0.7872865392236292,
+              "gas": 14.499900607132929,
+              "dark": 3.0,
+              "specific_heat_energy": 0.23513088434450422
+            },
+            {
+              "difference": -0.801352810128905,
+              "gas": 0.0,
+              "dark": 7.000000000000001,
+              "specific_heat_energy": null
+            },
+            {
+              "difference": 1.4656608566973,
+              "gas": 12.359517210957122,
+              "dark": 0.6666666666666666,
+              "specific_heat_energy": 0.7801932214382878
+            }
+          ],
+          "high": {
+            "difference": 0.5439591407117752,
+            "gas": 7.929549813784918,
+            "dark": 2.0,
+            "specific_heat_energy": 0.5032151570501501
+          }
+        },
+        {
+          "kpc_h": 100,
+          "difference": {
+            "n": 8,
+            "minimum": -0.03144427922883741,
+            "median": 0.7225026717666156,
+            "maximum": 0.9683717182608538,
+            "positive": 7
+          },
+          "gas": {
+            "n": 8,
+            "minimum": 0.7417651280814634,
+            "median": 7.112453003745499,
+            "maximum": 32.45709328025198,
+            "positive": 8
+          },
+          "dark": {
+            "n": 8,
+            "minimum": 0.7999999999999999,
+            "median": 1.2136363636363634,
+            "maximum": 1.409090909090909,
+            "positive": 8
+          },
+          "specific_heat_energy": {
+            "n": 8,
+            "minimum": 0.26547291094402126,
+            "median": 0.39778778935444353,
+            "maximum": 1.0088626507220273,
+            "positive": 8
+          },
+          "pairs": [
+            {
+              "difference": 0.6022197945002231,
+              "gas": 5.948912041021094,
+              "dark": 1.238095238095238,
+              "specific_heat_energy": 0.3716696385030176
+            },
+            {
+              "difference": 0.7501678663007836,
+              "gas": 32.45709328025198,
+              "dark": 1.409090909090909,
+              "specific_heat_energy": 0.42898203655191536
+            },
+            {
+              "difference": 0.45201583598527445,
+              "gas": 5.355207530459784,
+              "dark": 1.2,
+              "specific_heat_energy": 0.37504259524391764
+            },
+            {
+              "difference": 0.8348412661882653,
+              "gas": 8.275993966469905,
+              "dark": 0.9230769230769231,
+              "specific_heat_energy": 0.42023830020655073
+            },
+            {
+              "difference": -0.03144427922883741,
+              "gas": 0.7417651280814634,
+              "dark": 0.7999999999999999,
+              "specific_heat_energy": 1.0088626507220273
+            },
+            {
+              "difference": 0.9395310746512116,
+              "gas": 10.326003000607525,
+              "dark": 1.238095238095238,
+              "specific_heat_energy": 0.26547291094402126
+            },
+            {
+              "difference": 0.9683717182608538,
+              "gas": 5.380681139954597,
+              "dark": 1.0,
+              "specific_heat_energy": 0.37533727850233634
+            },
+            {
+              "difference": 0.6948374772324478,
+              "gas": 11.275607424953222,
+              "dark": 1.227272727272727,
+              "specific_heat_energy": 0.48120307372721677
+            }
+          ],
+          "high": {
+            "difference": 0.7501678663007836,
+            "gas": 32.45709328025198,
+            "dark": 1.409090909090909,
+            "specific_heat_energy": 0.42898203655191536
+          }
+        },
+        {
+          "kpc_h": 200,
+          "difference": {
+            "n": 8,
+            "minimum": 0.38111346311226196,
+            "median": 0.6591896122849001,
+            "maximum": 0.8678042648875252,
+            "positive": 8
+          },
+          "gas": {
+            "n": 8,
+            "minimum": 2.9322640877293225,
+            "median": 3.9791083891015187,
+            "maximum": 6.039347803517056,
+            "positive": 8
+          },
+          "dark": {
+            "n": 8,
+            "minimum": 0.9193548387096774,
+            "median": 1.0142857142857142,
+            "maximum": 1.4042553191489362,
+            "positive": 8
+          },
+          "specific_heat_energy": {
+            "n": 8,
+            "minimum": 0.35228252896618417,
+            "median": 0.43290808558900473,
+            "maximum": 0.6257750331569647,
+            "positive": 8
+          },
+          "pairs": [
+            {
+              "difference": 0.6468331907342445,
+              "gas": 3.4588443229022774,
+              "dark": 0.9193548387096774,
+              "specific_heat_energy": 0.45463693279792555
+            },
+            {
+              "difference": 0.8678042648875252,
+              "gas": 6.039347803517056,
+              "dark": 1.0833333333333333,
+              "specific_heat_energy": 0.37811597723412105
+            },
+            {
+              "difference": 0.6324696583531989,
+              "gas": 3.929014126300337,
+              "dark": 1.098360655737705,
+              "specific_heat_energy": 0.35228252896618417
+            },
+            {
+              "difference": 0.6715460338355557,
+              "gas": 4.384392152564625,
+              "dark": 1.0285714285714285,
+              "specific_heat_energy": 0.553833505110828
+            },
+            {
+              "difference": 0.38111346311226196,
+              "gas": 3.0268154620545653,
+              "dark": 1.4042553191489362,
+              "specific_heat_energy": 0.6257750331569647
+            },
+            {
+              "difference": 0.7458145580588922,
+              "gas": 4.0292026519027,
+              "dark": 1.0,
+              "specific_heat_energy": 0.4111792383800839
+            },
+            {
+              "difference": 0.5856857182402574,
+              "gas": 2.9322640877293225,
+              "dark": 0.9344262295081968,
+              "specific_heat_energy": 0.3893148838921654
+            },
+            {
+              "difference": 0.764338630677156,
+              "gas": 4.2136696353631535,
+              "dark": 1.0,
+              "specific_heat_energy": 0.542054692503928
+            }
+          ],
+          "high": {
+            "difference": 0.8678042648875252,
+            "gas": 6.039347803517056,
+            "dark": 1.0833333333333333,
+            "specific_heat_energy": 0.37811597723412105
+          }
+        },
+        {
+          "kpc_h": 400,
+          "difference": {
+            "n": 8,
+            "minimum": 0.17380456792213572,
+            "median": 0.44022338710665787,
+            "maximum": 0.47810661013989214,
+            "positive": 8
+          },
+          "gas": {
+            "n": 8,
+            "minimum": 1.2772655290733788,
+            "median": 1.9983435591935246,
+            "maximum": 2.1638061933280976,
+            "positive": 8
+          },
+          "dark": {
+            "n": 8,
+            "minimum": 0.9670329670329672,
+            "median": 1.019853283651607,
+            "maximum": 1.0743801652892562,
+            "positive": 8
+          },
+          "specific_heat_energy": {
+            "n": 8,
+            "minimum": 0.4793530694539032,
+            "median": 0.5657905157297124,
+            "maximum": 0.6452572801378729,
+            "positive": 8
+          },
+          "pairs": [
+            {
+              "difference": 0.4356913212536946,
+              "gas": 1.9870817406304735,
+              "dark": 1.0120481927710845,
+              "specific_heat_energy": 0.4904937256337186
+            },
+            {
+              "difference": 0.42885867743414374,
+              "gas": 2.157901781999545,
+              "dark": 1.0743801652892562,
+              "specific_heat_energy": 0.5860029566249287
+            },
+            {
+              "difference": 0.45213886517353674,
+              "gas": 1.8366306170058888,
+              "dark": 0.9670329670329672,
+              "specific_heat_energy": 0.540008629777987
+            },
+            {
+              "difference": 0.47810661013989214,
+              "gas": 2.12362485437082,
+              "dark": 0.9911504424778762,
+              "specific_heat_energy": 0.6265978286882832
+            },
+            {
+              "difference": 0.44475545295962116,
+              "gas": 2.009605377756576,
+              "dark": 1.0265486725663717,
+              "specific_heat_energy": 0.5466532480422425
+            },
+            {
+              "difference": 0.4700760775924503,
+              "gas": 2.1638061933280976,
+              "dark": 1.0303030303030305,
+              "specific_heat_energy": 0.5849277834171823
+            },
+            {
+              "difference": 0.17380456792213572,
+              "gas": 1.2772655290733788,
+              "dark": 1.0131578947368423,
+              "specific_heat_energy": 0.4793530694539032
+            },
+            {
+              "difference": 0.4246017485606719,
+              "gas": 1.9843982992137492,
+              "dark": 1.0392156862745099,
+              "specific_heat_energy": 0.6452572801378729
+            }
+          ],
+          "high": {
+            "difference": 0.42885867743414374,
+            "gas": 2.157901781999545,
+            "dark": 1.0743801652892562,
+            "specific_heat_energy": 0.5860029566249287
+          }
+        },
+        {
+          "kpc_h": 800,
+          "difference": {
+            "n": 8,
+            "minimum": 0.007822538445709792,
+            "median": 0.09607050577355486,
+            "maximum": 0.1272196227835366,
+            "positive": 8
+          },
+          "gas": {
+            "n": 8,
+            "minimum": 1.0405894706123533,
+            "median": 1.1199206365091685,
+            "maximum": 1.1606136317785247,
+            "positive": 8
+          },
+          "dark": {
+            "n": 8,
+            "minimum": 0.9671052631578948,
+            "median": 1.0035714285714286,
+            "maximum": 1.0305343511450382,
+            "positive": 8
+          },
+          "specific_heat_energy": {
+            "n": 8,
+            "minimum": 0.4837295364788505,
+            "median": 0.6692503639896903,
+            "maximum": 0.750512020535338,
+            "positive": 8
+          },
+          "pairs": [
+            {
+              "difference": 0.1007802805129332,
+              "gas": 1.1470745707454124,
+              "dark": 1.0075757575757576,
+              "specific_heat_energy": 0.543112222284285
+            },
+            {
+              "difference": 0.09574752913174212,
+              "gas": 1.1404654918055006,
+              "dark": 1.0119047619047616,
+              "specific_heat_energy": 0.6909226652568611
+            },
+            {
+              "difference": 0.007822538445709792,
+              "gas": 1.0405894706123533,
+              "dark": 1.0305343511450382,
+              "specific_heat_energy": 0.6475780627225194
+            },
+            {
+              "difference": 0.11591147788721534,
+              "gas": 1.1093284051978367,
+              "dark": 0.9671052631578948,
+              "specific_heat_energy": 0.750512020535338
+            },
+            {
+              "difference": 0.1272196227835366,
+              "gas": 1.1606136317785247,
+              "dark": 1.0,
+              "specific_heat_energy": 0.5429234947144153
+            },
+            {
+              "difference": 0.08878653684488447,
+              "gas": 1.1122377818344442,
+              "dark": 1.0,
+              "specific_heat_energy": 0.7390680662577027
+            },
+            {
+              "difference": 0.0963934824153676,
+              "gas": 1.1276034911838928,
+              "dark": 1.0,
+              "specific_heat_energy": 0.4837295364788505
+            },
+            {
+              "difference": 0.06346032040547833,
+              "gas": 1.088396328653516,
+              "dark": 1.0071428571428571,
+              "specific_heat_energy": 0.7490693406849178
+            }
+          ],
+          "high": {
+            "difference": 0.09574752913174212,
+            "gas": 1.1404654918055006,
+            "dark": 1.0119047619047616,
+            "specific_heat_energy": 0.6909226652568611
+          }
+        }
+      ]
+    }
+  },
+  "64": {
+    "identities": [
+      {
+        "native": 262145,
+        "ref": 262145,
+        "shared": 591,
+        "centre_gap_mpc_h": 0.017044529928715763,
+        "full_group_shift_mpc_h": [
+          0.009933349034623841,
+          0.01180286517544142
+        ]
+      },
+      {
+        "native": 265649,
+        "ref": 265623,
+        "shared": 848,
+        "centre_gap_mpc_h": 0.02268433106581466,
+        "full_group_shift_mpc_h": [
+          0.021236874989612863,
+          0.012297500382284346
+        ]
+      },
+      {
+        "native": 270517,
+        "ref": 270516,
+        "shared": 574,
+        "centre_gap_mpc_h": 0.012806103001207863,
+        "full_group_shift_mpc_h": [
+          0.011612692340518736,
+          0.03449879671866191
+        ]
+      },
+      {
+        "native": 274096,
+        "ref": 274096,
+        "shared": 688,
+        "centre_gap_mpc_h": 0.00576297135830285,
+        "full_group_shift_mpc_h": [
+          0.040110850132904934,
+          0.017160157348588615
+        ]
+      },
+      {
+        "native": 277808,
+        "ref": 277808,
+        "shared": 736,
+        "centre_gap_mpc_h": 0.009682051864714556,
+        "full_group_shift_mpc_h": [
+          0.011910171751939874,
+          0.006127685344615349
+        ]
+      },
+      {
+        "native": 385616,
+        "ref": 385616,
+        "shared": 604,
+        "centre_gap_mpc_h": 0.019523926888188048,
+        "full_group_shift_mpc_h": [
+          0.025047343718186746,
+          0.010683890791154517
+        ]
+      },
+      {
+        "native": 392318,
+        "ref": 392317,
+        "shared": 548,
+        "centre_gap_mpc_h": 0.017727502831617812,
+        "full_group_shift_mpc_h": [
+          0.008277650464179895,
+          0.002402564629095302
+        ]
+      },
+      {
+        "native": 464244,
+        "ref": 464244,
+        "shared": 512,
+        "centre_gap_mpc_h": 0.008925932631097247,
+        "full_group_shift_mpc_h": [
+          0.006773187236604549,
+          0.004523344110839874
+        ]
+      }
+    ],
+    "high_index": 1,
+    "profiles": {
+      "common-centre": [
+        {
+          "kpc_h": 50,
+          "difference": {
+            "n": 8,
+            "minimum": -0.04315203228905995,
+            "median": 0.41449769415175786,
+            "maximum": 0.5439095045787009,
+            "positive": 7
+          },
+          "gas": {
+            "n": 8,
+            "minimum": 1.5314129240164536,
+            "median": 3.610244887577037,
+            "maximum": 4.599515930074353,
+            "positive": 8
+          },
+          "dark": {
+            "n": 8,
+            "minimum": 0.8,
+            "median": 1.159708249496982,
+            "maximum": 1.5999999999999999,
+            "positive": 8
+          },
+          "specific_heat_energy": {
+            "n": 8,
+            "minimum": 0.48787096876134023,
+            "median": 0.6470242371451951,
+            "maximum": 0.9972455624510305,
+            "positive": 8
+          },
+          "pairs": [
+            {
+              "difference": 0.5003211002025928,
+              "gas": 4.204868166863574,
+              "dark": 1.1408450704225352,
+              "specific_heat_energy": 0.48787096876134023
+            },
+            {
+              "difference": 0.3272544462596478,
+              "gas": 3.6585033195814107,
+              "dark": 1.4358974358974361,
+              "specific_heat_energy": 0.8017859501888998
+            },
+            {
+              "difference": 0.4138951491733437,
+              "gas": 3.4916911897073857,
+              "dark": 1.1785714285714284,
+              "specific_heat_energy": 0.7573716808015292
+            },
+            {
+              "difference": 0.5145272893934346,
+              "gas": 4.599515930074353,
+              "dark": 1.1851851851851851,
+              "specific_heat_energy": 0.578807801621077
+            },
+            {
+              "difference": -0.04315203228905995,
+              "gas": 1.5314129240164536,
+              "dark": 1.5999999999999999,
+              "specific_heat_energy": 0.9972455624510305
+            },
+            {
+              "difference": 0.5439095045787009,
+              "gas": 4.23871209789849,
+              "dark": 0.9405940594059407,
+              "specific_heat_energy": 0.5060711362256785
+            },
+            {
+              "difference": 0.324882173566808,
+              "gas": 1.7731360106792071,
+              "dark": 0.8,
+              "specific_heat_energy": 0.60216078721512
+            },
+            {
+              "difference": 0.415100239130172,
+              "gas": 3.5619864555726632,
+              "dark": 1.136986301369863,
+              "specific_heat_energy": 0.69188768707527
+            }
+          ],
+          "high": {
+            "difference": 0.3272544462596478,
+            "gas": 3.6585033195814107,
+            "dark": 1.4358974358974361,
+            "specific_heat_energy": 0.8017859501888998
+          }
+        },
+        {
+          "kpc_h": 100,
+          "difference": {
+            "n": 8,
+            "minimum": 0.20461622370976618,
+            "median": 0.4389419153784797,
+            "maximum": 0.5537437164177819,
+            "positive": 8
+          },
+          "gas": {
+            "n": 8,
+            "minimum": 1.5565489526027878,
+            "median": 2.543881204152629,
+            "maximum": 3.035639809159495,
+            "positive": 8
+          },
+          "dark": {
+            "n": 8,
+            "minimum": 0.9206349206349205,
+            "median": 1.1061356754998373,
+            "maximum": 1.1746031746031746,
+            "positive": 8
+          },
+          "specific_heat_energy": {
+            "n": 8,
+            "minimum": 0.5526278387438683,
+            "median": 0.715593427789226,
+            "maximum": 0.8714940124491601,
+            "positive": 8
+          },
+          "pairs": [
+            {
+              "difference": 0.41696016285453474,
+              "gas": 2.502588962256629,
+              "dark": 1.1746031746031746,
+              "specific_heat_energy": 0.5526278387438683
+            },
+            {
+              "difference": 0.42723891189132646,
+              "gas": 2.506736507881377,
+              "dark": 1.1349206349206349,
+              "specific_heat_energy": 0.7659535369278249
+            },
+            {
+              "difference": 0.5144994695555438,
+              "gas": 2.8171768836304913,
+              "dark": 1.0375939849624058,
+              "specific_heat_energy": 0.7339859454645966
+            },
+            {
+              "difference": 0.5537437164177819,
+              "gas": 3.035639809159495,
+              "dark": 1.1352459016393441,
+              "specific_heat_energy": 0.7100408647158681
+            },
+            {
+              "difference": 0.3844825567880913,
+              "gas": 1.5565489526027878,
+              "dark": 0.9206349206349205,
+              "specific_heat_energy": 0.8714940124491601
+            },
+            {
+              "difference": 0.5113350368333904,
+              "gas": 2.727755367822001,
+              "dark": 1.072289156626506,
+              "specific_heat_energy": 0.6234917046101881
+            },
+            {
+              "difference": 0.20461622370976618,
+              "gas": 1.5967724600630009,
+              "dark": 1.1040462427745663,
+              "specific_heat_energy": 0.5902529926485564
+            },
+            {
+              "difference": 0.4506449188656329,
+              "gas": 2.5810259004238802,
+              "dark": 1.1082251082251082,
+              "specific_heat_energy": 0.7211459908625838
+            }
+          ],
+          "high": {
+            "difference": 0.42723891189132646,
+            "gas": 2.506736507881377,
+            "dark": 1.1349206349206349,
+            "specific_heat_energy": 0.7659535369278249
+          }
+        },
+        {
+          "kpc_h": 200,
+          "difference": {
+            "n": 8,
+            "minimum": 0.217320565099008,
+            "median": 0.3159494505839765,
+            "maximum": 0.3826207165974437,
+            "positive": 8
+          },
+          "gas": {
+            "n": 8,
+            "minimum": 1.3398710460081595,
+            "median": 1.599173623807927,
+            "maximum": 1.702007586342222,
+            "positive": 8
+          },
+          "dark": {
+            "n": 8,
+            "minimum": 0.9843749999999999,
+            "median": 1.0103670008504937,
+            "maximum": 1.054968287526427,
+            "positive": 8
+          },
+          "specific_heat_energy": {
+            "n": 8,
+            "minimum": 0.6087885274269454,
+            "median": 0.8382261296836422,
+            "maximum": 0.9152658620723191,
+            "positive": 8
+          },
+          "pairs": [
+            {
+              "difference": 0.2884469149932052,
+              "gas": 1.5817822376508852,
+              "dark": 1.0384615384615385,
+              "specific_heat_energy": 0.6468043356904489
+            },
+            {
+              "difference": 0.3120899245137966,
+              "gas": 1.5971384426716586,
+              "dark": 1.0419580419580419,
+              "specific_heat_energy": 0.875380227737196
+            },
+            {
+              "difference": 0.3598410637057129,
+              "gas": 1.702007586342222,
+              "dark": 1.0062111801242237,
+              "specific_heat_energy": 0.8385846861310563
+            },
+            {
+              "difference": 0.3442912611609561,
+              "gas": 1.6012088049441957,
+              "dark": 0.9888268156424582,
+              "specific_heat_energy": 0.9152658620723191
+            },
+            {
+              "difference": 0.3826207165974437,
+              "gas": 1.6810379490010636,
+              "dark": 0.9850000000000001,
+              "specific_heat_energy": 0.8338753534107066
+            },
+            {
+              "difference": 0.3198089766541564,
+              "gas": 1.584567462949945,
+              "dark": 1.0145228215767637,
+              "specific_heat_energy": 0.8378675732362281
+            },
+            {
+              "difference": 0.217320565099008,
+              "gas": 1.3398710460081595,
+              "dark": 0.9843749999999999,
+              "specific_heat_energy": 0.6087885274269454
+            },
+            {
+              "difference": 0.30984185272337395,
+              "gas": 1.642235589154423,
+              "dark": 1.054968287526427,
+              "specific_heat_energy": 0.8535059738454689
+            }
+          ],
+          "high": {
+            "difference": 0.3120899245137966,
+            "gas": 1.5971384426716586,
+            "dark": 1.0419580419580419,
+            "specific_heat_energy": 0.875380227737196
+          }
+        },
+        {
+          "kpc_h": 400,
+          "difference": {
+            "n": 8,
+            "minimum": 0.043847469169516984,
+            "median": 0.11913061300646216,
+            "maximum": 0.15176571911122927,
+            "positive": 8
+          },
+          "gas": {
+            "n": 8,
+            "minimum": 1.063426525169984,
+            "median": 1.1532434440511392,
+            "maximum": 1.2294345264365776,
+            "positive": 8
+          },
+          "dark": {
+            "n": 8,
+            "minimum": 0.9811320754716982,
+            "median": 1.000340942968963,
+            "maximum": 1.0378096479791394,
+            "positive": 8
+          },
+          "specific_heat_energy": {
+            "n": 8,
+            "minimum": 0.7827295551508371,
+            "median": 0.9427960274926042,
+            "maximum": 1.0090130783254208,
+            "positive": 8
+          },
+          "pairs": [
+            {
+              "difference": 0.13072631645579003,
+              "gas": 1.181568959184444,
+              "dark": 0.9972375690607734,
+              "specific_heat_energy": 0.8232323938151861
+            },
+            {
+              "difference": 0.12045577999611667,
+              "gas": 1.144831390413356,
+              "dark": 0.9843137254901961,
+              "specific_heat_energy": 0.9548073870037136
+            },
+            {
+              "difference": 0.11799329797760538,
+              "gas": 1.1399055181365678,
+              "dark": 0.9811320754716982,
+              "specific_heat_energy": 0.938006886625529
+            },
+            {
+              "difference": 0.10926665428535054,
+              "gas": 1.151768392733905,
+              "dark": 1.0034443168771525,
+              "specific_heat_energy": 1.0090130783254208
+            },
+            {
+              "difference": 0.15176571911122927,
+              "gas": 1.2294345264365776,
+              "dark": 1.008611410118407,
+              "specific_heat_energy": 0.8811382601972416
+            },
+            {
+              "difference": 0.10182358566518901,
+              "gas": 1.1792789009347266,
+              "dark": 1.0378096479791394,
+              "specific_heat_energy": 0.9475851683596792
+            },
+            {
+              "difference": 0.043847469169516984,
+              "gas": 1.063426525169984,
+              "dark": 1.0074404761904763,
+              "specific_heat_energy": 0.7827295551508371
+            },
+            {
+              "difference": 0.12026792803531894,
+              "gas": 1.1547184953683736,
+              "dark": 0.9935897435897436,
+              "specific_heat_energy": 0.960428885495289
+            }
+          ],
+          "high": {
+            "difference": 0.12045577999611667,
+            "gas": 1.144831390413356,
+            "dark": 0.9843137254901961,
+            "specific_heat_energy": 0.9548073870037136
+          }
+        },
+        {
+          "kpc_h": 800,
+          "difference": {
+            "n": 8,
+            "minimum": -0.005208443493939119,
+            "median": 0.02273952763441367,
+            "maximum": 0.08854747530718599,
+            "positive": 6
+          },
+          "gas": {
+            "n": 8,
+            "minimum": 0.9963021207431394,
+            "median": 1.0283977936128124,
+            "maximum": 1.110413993693144,
+            "positive": 8
+          },
+          "dark": {
+            "n": 8,
+            "minimum": 0.9925742574257427,
+            "median": 1.0004906771344455,
+            "maximum": 1.0087548638132295,
+            "positive": 8
+          },
+          "specific_heat_energy": {
+            "n": 8,
+            "minimum": 0.7671650747306256,
+            "median": 0.9592115939062025,
+            "maximum": 1.0112198551611422,
+            "positive": 8
+          },
+          "pairs": [
+            {
+              "difference": 0.08854747530718599,
+              "gas": 1.110413993693144,
+              "dark": 0.9964912280701754,
+              "specific_heat_energy": 0.8240024998941454
+            },
+            {
+              "difference": 0.013086129278641057,
+              "gas": 1.0218809157609536,
+              "dark": 1.005818181818182,
+              "specific_heat_energy": 0.9699034591494097
+            },
+            {
+              "difference": 0.023917482232005294,
+              "gas": 1.0349146714646709,
+              "dark": 1.0057251908396947,
+              "specific_heat_energy": 0.9485197286629952
+            },
+            {
+              "difference": 0.021561573036822046,
+              "gas": 1.018630732042881,
+              "dark": 0.9925742574257427,
+              "specific_heat_energy": 1.0112198551611422
+            },
+            {
+              "difference": 0.03350026318262578,
+              "gas": 1.0355033100618964,
+              "dark": 0.9955914768552535,
+              "specific_heat_energy": 0.9099054621276094
+            },
+            {
+              "difference": -0.005208443493939119,
+              "gas": 1.0025535367251752,
+              "dark": 1.0087548638132295,
+              "specific_heat_energy": 0.998258718069416
+            },
+            {
+              "difference": 0.04171195226432889,
+              "gas": 1.0531250937835972,
+              "dark": 1.000981354268891,
+              "specific_heat_energy": 0.7671650747306256
+            },
+            {
+              "difference": -0.0030957108807752043,
+              "gas": 0.9963021207431394,
+              "dark": 1.0,
+              "specific_heat_energy": 0.9812331568467776
+            }
+          ],
+          "high": {
+            "difference": 0.013086129278641057,
+            "gas": 1.0218809157609536,
+            "dark": 1.005818181818182,
+            "specific_heat_energy": 0.9699034591494097
+          }
+        }
+      ],
+      "common-site": [
+        {
+          "kpc_h": 50,
+          "difference": {
+            "n": 8,
+            "minimum": -0.5391274515630878,
+            "median": 0.5046877269075329,
+            "maximum": 0.6875946708608863,
+            "positive": 7
+          },
+          "gas": {
+            "n": 8,
+            "minimum": 0.8177760854115161,
+            "median": 3.960547451333671,
+            "maximum": 4.7017459725597455,
+            "positive": 8
+          },
+          "dark": {
+            "n": 8,
+            "minimum": 0.8,
+            "median": 1.159708249496982,
+            "maximum": 1.5999999999999999,
+            "positive": 8
+          },
+          "specific_heat_energy": {
+            "n": 8,
+            "minimum": 0.4973590080120143,
+            "median": 0.6395874044378888,
+            "maximum": 1.1920360871380529,
+            "positive": 8
+          },
+          "pairs": [
+            {
+              "difference": 0.5172678826343338,
+              "gas": 4.037223039600904,
+              "dark": 1.1408450704225352,
+              "specific_heat_energy": 0.4973590080120143
+            },
+            {
+              "difference": 0.384001940502656,
+              "gas": 3.9122431843585077,
+              "dark": 1.4358974358974361,
+              "specific_heat_energy": 0.7929773227912837
+            },
+            {
+              "difference": 0.49893181655457297,
+              "gas": 4.008851718308835,
+              "dark": 1.1785714285714284,
+              "specific_heat_energy": 0.7385603027217386
+            },
+            {
+              "difference": 0.5398994756831315,
+              "gas": 4.68833660765882,
+              "dark": 1.1851851851851851,
+              "specific_heat_energy": 0.5705737253056988
+            },
+            {
+              "difference": -0.5391274515630878,
+              "gas": 0.8177760854115161,
+              "dark": 1.5999999999999999,
+              "specific_heat_energy": 1.1920360871380529
+            },
+            {
+              "difference": 0.6875946708608863,
+              "gas": 4.7017459725597455,
+              "dark": 0.9405940594059407,
+              "specific_heat_energy": 0.49824584169358815
+            },
+            {
+              "difference": 0.5104436372604928,
+              "gas": 2.279329203959702,
+              "dark": 0.8,
+              "specific_heat_energy": 0.5821788116174212
+            },
+            {
+              "difference": 0.4211133925603902,
+              "gas": 3.0300146290219265,
+              "dark": 1.136986301369863,
+              "specific_heat_energy": 0.6969959972583563
+            }
+          ],
+          "high": {
+            "difference": 0.384001940502656,
+            "gas": 3.9122431843585077,
+            "dark": 1.4358974358974361,
+            "specific_heat_energy": 0.7929773227912837
+          }
+        },
+        {
+          "kpc_h": 100,
+          "difference": {
+            "n": 8,
+            "minimum": 0.22738776348531697,
+            "median": 0.4808103807703565,
+            "maximum": 0.5437580800729838,
+            "positive": 8
+          },
+          "gas": {
+            "n": 8,
+            "minimum": 1.3884514656201736,
+            "median": 2.6066264994114166,
+            "maximum": 2.9038344865614496,
+            "positive": 8
+          },
+          "dark": {
+            "n": 8,
+            "minimum": 0.9206349206349205,
+            "median": 1.1061356754998373,
+            "maximum": 1.1746031746031746,
+            "positive": 8
+          },
+          "specific_heat_energy": {
+            "n": 8,
+            "minimum": 0.5543698881966757,
+            "median": 0.7157371563864917,
+            "maximum": 0.8818865982849999,
+            "positive": 8
+          },
+          "pairs": [
+            {
+              "difference": 0.4501494128473386,
+              "gas": 2.555153678102725,
+              "dark": 1.1746031746031746,
+              "specific_heat_energy": 0.5543698881966757
+            },
+            {
+              "difference": 0.4624750145783103,
+              "gas": 2.538138989271537,
+              "dark": 1.1349206349206349,
+              "specific_heat_energy": 0.7631526953717983
+            },
+            {
+              "difference": 0.5340354112267552,
+              "gas": 2.733917153565258,
+              "dark": 1.0375939849624058,
+              "specific_heat_energy": 0.734359166742175
+            },
+            {
+              "difference": 0.5437580800729838,
+              "gas": 2.9038344865614496,
+              "dark": 1.1352459016393441,
+              "specific_heat_energy": 0.7151176978651885
+            },
+            {
+              "difference": 0.3105990637237904,
+              "gas": 1.3884514656201736,
+              "dark": 0.9206349206349205,
+              "specific_heat_energy": 0.8818865982849999
+            },
+            {
+              "difference": 0.5275049056771703,
+              "gas": 2.6580993207201087,
+              "dark": 1.072289156626506,
+              "specific_heat_energy": 0.6349548083391718
+            },
+            {
+              "difference": 0.22738776348531697,
+              "gas": 1.6273126603452674,
+              "dark": 1.1040462427745663,
+              "specific_heat_energy": 0.5877882620991375
+            },
+            {
+              "difference": 0.49914574696240266,
+              "gas": 2.6755273314445853,
+              "dark": 1.1082251082251082,
+              "specific_heat_energy": 0.7163566149077949
+            }
+          ],
+          "high": {
+            "difference": 0.4624750145783103,
+            "gas": 2.538138989271537,
+            "dark": 1.1349206349206349,
+            "specific_heat_energy": 0.7631526953717983
+          }
+        },
+        {
+          "kpc_h": 200,
+          "difference": {
+            "n": 8,
+            "minimum": 0.1865193817373012,
+            "median": 0.30804270161821534,
+            "maximum": 0.3714888683519555,
+            "positive": 8
+          },
+          "gas": {
+            "n": 8,
+            "minimum": 1.2706243978434286,
+            "median": 1.5622087905456699,
+            "maximum": 1.6964820096601043,
+            "positive": 8
+          },
+          "dark": {
+            "n": 8,
+            "minimum": 0.9843749999999999,
+            "median": 1.0103670008504937,
+            "maximum": 1.054968287526427,
+            "positive": 8
+          },
+          "specific_heat_energy": {
+            "n": 8,
+            "minimum": 0.6197258426284813,
+            "median": 0.8427562778361166,
+            "maximum": 0.9179702909718745,
+            "positive": 8
+          },
+          "pairs": [
+            {
+              "difference": 0.2643084309251218,
+              "gas": 1.5084224128386272,
+              "dark": 1.0384615384615385,
+              "specific_heat_energy": 0.6553378567441187
+            },
+            {
+              "difference": 0.2997917106076434,
+              "gas": 1.5517004873898395,
+              "dark": 1.0419580419580419,
+              "specific_heat_energy": 0.8777754432188316
+            },
+            {
+              "difference": 0.36373336705078485,
+              "gas": 1.6964820096601043,
+              "dark": 1.0062111801242237,
+              "specific_heat_energy": 0.8374980574105577
+            },
+            {
+              "difference": 0.3394182346947605,
+              "gas": 1.5727170937015,
+              "dark": 0.9888268156424582,
+              "specific_heat_energy": 0.9179702909718745
+            },
+            {
+              "difference": 0.3714888683519555,
+              "gas": 1.6468346215107479,
+              "dark": 0.9850000000000001,
+              "specific_heat_energy": 0.8395704473493995
+            },
+            {
+              "difference": 0.3054207037628608,
+              "gas": 1.5419419732906163,
+              "dark": 1.0145228215767637,
+              "specific_heat_energy": 0.8459421083228339
+            },
+            {
+              "difference": 0.1865193817373012,
+              "gas": 1.2706243978434286,
+              "dark": 0.9843749999999999,
+              "specific_heat_energy": 0.6197258426284813
+            },
+            {
+              "difference": 0.3106646994735699,
+              "gas": 1.6274422607835577,
+              "dark": 1.054968287526427,
+              "specific_heat_energy": 0.8563209813910728
+            }
+          ],
+          "high": {
+            "difference": 0.2997917106076434,
+            "gas": 1.5517004873898395,
+            "dark": 1.0419580419580419,
+            "specific_heat_energy": 0.8777754432188316
+          }
+        },
+        {
+          "kpc_h": 400,
+          "difference": {
+            "n": 8,
+            "minimum": 0.03374056267441217,
+            "median": 0.10298457325179478,
+            "maximum": 0.12914187271253663,
+            "positive": 8
+          },
+          "gas": {
+            "n": 8,
+            "minimum": 1.049371180599179,
+            "median": 1.133895229751325,
+            "maximum": 1.1874698547441689,
+            "positive": 8
+          },
+          "dark": {
+            "n": 8,
+            "minimum": 0.9811320754716982,
+            "median": 1.000340942968963,
+            "maximum": 1.0378096479791394,
+            "positive": 8
+          },
+          "specific_heat_energy": {
+            "n": 8,
+            "minimum": 0.7879093967765504,
+            "median": 0.949389136132801,
+            "maximum": 1.0143701435781498,
+            "positive": 8
+          },
+          "pairs": [
+            {
+              "difference": 0.12914187271253663,
+              "gas": 1.176344851940641,
+              "dark": 0.9972375690607734,
+              "specific_heat_energy": 0.8254974920098817
+            },
+            {
+              "difference": 0.11032558471044196,
+              "gas": 1.1277534912976055,
+              "dark": 0.9843137254901961,
+              "specific_heat_energy": 0.9594471803821146
+            },
+            {
+              "difference": 0.0937692275757428,
+              "gas": 1.1024964947496105,
+              "dark": 0.9811320754716982,
+              "specific_heat_energy": 0.9486077775901629
+            },
+            {
+              "difference": 0.10044089349014462,
+              "gas": 1.1369984556399433,
+              "dark": 1.0034443168771525,
+              "specific_heat_energy": 1.0143701435781498
+            },
+            {
+              "difference": 0.12814087693211829,
+              "gas": 1.1874698547441689,
+              "dark": 1.008611410118407,
+              "specific_heat_energy": 0.889185865468069
+            },
+            {
+              "difference": 0.08863251176669973,
+              "gas": 1.1567710863344929,
+              "dark": 1.0378096479791394,
+              "specific_heat_energy": 0.950170494675439
+            },
+            {
+              "difference": 0.03374056267441217,
+              "gas": 1.049371180599179,
+              "dark": 1.0074404761904763,
+              "specific_heat_energy": 0.7879093967765504
+            },
+            {
+              "difference": 0.10552825301344493,
+              "gas": 1.1307920038627068,
+              "dark": 0.9935897435897436,
+              "specific_heat_energy": 0.9661801475160795
+            }
+          ],
+          "high": {
+            "difference": 0.11032558471044196,
+            "gas": 1.1277534912976055,
+            "dark": 0.9843137254901961,
+            "specific_heat_energy": 0.9594471803821146
+          }
+        },
+        {
+          "kpc_h": 800,
+          "difference": {
+            "n": 8,
+            "minimum": -0.011965272145184391,
+            "median": 0.023337563709282916,
+            "maximum": 0.09255332193728394,
+            "positive": 6
+          },
+          "gas": {
+            "n": 8,
+            "minimum": 0.9929765377776681,
+            "median": 1.0264934214440453,
+            "maximum": 1.1148656218677897,
+            "positive": 8
+          },
+          "dark": {
+            "n": 8,
+            "minimum": 0.9925742574257427,
+            "median": 1.0004906771344455,
+            "maximum": 1.0087548638132295,
+            "positive": 8
+          },
+          "specific_heat_energy": {
+            "n": 8,
+            "minimum": 0.7658529228820574,
+            "median": 0.9613107970300911,
+            "maximum": 1.008686611017227,
+            "positive": 8
+          },
+          "pairs": [
+            {
+              "difference": 0.09255332193728394,
+              "gas": 1.1148656218677897,
+              "dark": 0.9964912280701754,
+              "specific_heat_energy": 0.8259527008097728
+            },
+            {
+              "difference": 0.00825820383158793,
+              "gas": 1.015865648600056,
+              "dark": 1.005818181818182,
+              "specific_heat_energy": 0.9738548315646214
+            },
+            {
+              "difference": 0.024292928426298932,
+              "gas": 1.0352582993239694,
+              "dark": 1.0057251908396947,
+              "specific_heat_energy": 0.9487667624955608
+            },
+            {
+              "difference": 0.0223821989922669,
+              "gas": 1.0195184978470544,
+              "dark": 0.9925742574257427,
+              "specific_heat_energy": 1.008686611017227
+            },
+            {
+              "difference": 0.031999298515523744,
+              "gas": 1.0334683450410362,
+              "dark": 0.9955914768552535,
+              "specific_heat_energy": 0.9076586433175874
+            },
+            {
+              "difference": -0.011965272145184391,
+              "gas": 0.9946579131647202,
+              "dark": 1.0087548638132295,
+              "specific_heat_energy": 1.0049834035698562
+            },
+            {
+              "difference": 0.043553438593059934,
+              "gas": 1.0553176416152923,
+              "dark": 1.000981354268891,
+              "specific_heat_energy": 0.7658529228820574
+            },
+            {
+              "difference": -0.005927432893034212,
+              "gas": 0.9929765377776681,
+              "dark": 1.0,
+              "specific_heat_energy": 0.9817756499762955
+            }
+          ],
+          "high": {
+            "difference": 0.00825820383158793,
+            "gas": 1.015865648600056,
+            "dark": 1.005818181818182,
+            "specific_heat_energy": 0.9738548315646214
+          }
+        }
+      ],
+      "full-centre": [
+        {
+          "kpc_h": 50,
+          "difference": {
+            "n": 8,
+            "minimum": 0.26169982950736737,
+            "median": 0.43989761266680905,
+            "maximum": 0.6021161737200925,
+            "positive": 8
+          },
+          "gas": {
+            "n": 8,
+            "minimum": 1.5314129240164536,
+            "median": 3.954413241572749,
+            "maximum": 5.36289818921262,
+            "positive": 8
+          },
+          "dark": {
+            "n": 8,
+            "minimum": 0.8148148148148149,
+            "median": 1.175,
+            "maximum": 1.5396825396825395,
+            "positive": 8
+          },
+          "specific_heat_energy": {
+            "n": 8,
+            "minimum": 0.46943687418225855,
+            "median": 0.6473525360248293,
+            "maximum": 0.9972455624510305,
+            "positive": 8
+          },
+          "pairs": [
+            {
+              "difference": 0.5250698771774456,
+              "gas": 4.346840027572835,
+              "dark": 1.0555555555555556,
+              "specific_heat_energy": 0.46943687418225855
+            },
+            {
+              "difference": 0.3183226792957786,
+              "gas": 3.3460060304833363,
+              "dark": 1.3086419753086418,
+              "specific_heat_energy": 0.7737508911599363
+            },
+            {
+              "difference": 0.487037364207331,
+              "gas": 5.36289818921262,
+              "dark": 1.5396825396825395,
+              "specific_heat_energy": 0.7550055485441581
+            },
+            {
+              "difference": 0.6021161737200925,
+              "gas": 5.127847829277985,
+              "dark": 1.1500000000000001,
+              "specific_heat_energy": 0.543333350485078
+            },
+            {
+              "difference": 0.26169982950736737,
+              "gas": 1.5314129240164536,
+              "dark": 1.2,
+              "specific_heat_energy": 0.9972455624510305
+            },
+            {
+              "difference": 0.5305744140344743,
+              "gas": 4.913475765362695,
+              "dark": 0.9693877551020409,
+              "specific_heat_energy": 0.5042512694133308
+            },
+            {
+              "difference": 0.3694462430271234,
+              "gas": 1.932024998290908,
+              "dark": 0.8148148148148149,
+              "specific_heat_energy": 0.6028173849743886
+            },
+            {
+              "difference": 0.3927578611262871,
+              "gas": 3.5619864555726632,
+              "dark": 1.2142857142857142,
+              "specific_heat_energy": 0.69188768707527
+            }
+          ],
+          "high": {
+            "difference": 0.3183226792957786,
+            "gas": 3.3460060304833363,
+            "dark": 1.3086419753086418,
+            "specific_heat_energy": 0.7737508911599363
+          }
+        },
+        {
+          "kpc_h": 100,
+          "difference": {
+            "n": 8,
+            "minimum": 0.21135364032571058,
+            "median": 0.4541741429773038,
+            "maximum": 0.5479068515367623,
+            "positive": 8
+          },
+          "gas": {
+            "n": 8,
+            "minimum": 1.4762867608435295,
+            "median": 2.6108644970215176,
+            "maximum": 3.010629333860626,
+            "positive": 8
+          },
+          "dark": {
+            "n": 8,
+            "minimum": 0.8833333333333333,
+            "median": 1.112988960065422,
+            "maximum": 1.1631799163179917,
+            "positive": 8
+          },
+          "specific_heat_energy": {
+            "n": 8,
+            "minimum": 0.54717249662184,
+            "median": 0.7151739542829032,
+            "maximum": 0.8802130653917882,
+            "positive": 8
+          },
+          "pairs": [
+            {
+              "difference": 0.4481738818381204,
+              "gas": 2.6227702458432085,
+              "dark": 1.157894736842105,
+              "specific_heat_energy": 0.54717249662184
+            },
+            {
+              "difference": 0.4601744041164872,
+              "gas": 2.598958748199826,
+              "dark": 1.1225296442687747,
+              "specific_heat_energy": 0.7570116778046779
+            },
+            {
+              "difference": 0.5357106241313574,
+              "gas": 2.9638568074063185,
+              "dark": 1.0416666666666665,
+              "specific_heat_energy": 0.7464916581377294
+            },
+            {
+              "difference": 0.5246254815186719,
+              "gas": 3.010629333860626,
+              "dark": 1.1631799163179917,
+              "specific_heat_energy": 0.7061079532737852
+            },
+            {
+              "difference": 0.38869831406752253,
+              "gas": 1.4762867608435295,
+              "dark": 0.8833333333333333,
+              "specific_heat_energy": 0.8802130653917882
+            },
+            {
+              "difference": 0.5479068515367623,
+              "gas": 2.8644465528031833,
+              "dark": 1.064516129032258,
+              "specific_heat_energy": 0.624030438359818
+            },
+            {
+              "difference": 0.21135364032571058,
+              "gas": 1.6222424707316785,
+              "dark": 1.103448275862069,
+              "specific_heat_energy": 0.594448731198595
+            },
+            {
+              "difference": 0.44051608311250084,
+              "gas": 2.583528937652296,
+              "dark": 1.131578947368421,
+              "specific_heat_energy": 0.7242399552920212
+            }
+          ],
+          "high": {
+            "difference": 0.4601744041164872,
+            "gas": 2.598958748199826,
+            "dark": 1.1225296442687747,
+            "specific_heat_energy": 0.7570116778046779
+          }
+        },
+        {
+          "kpc_h": 200,
+          "difference": {
+            "n": 8,
+            "minimum": 0.22219623877664074,
+            "median": 0.3214367331424833,
+            "maximum": 0.3869514914334684,
+            "positive": 8
+          },
+          "gas": {
+            "n": 8,
+            "minimum": 1.3483110614906446,
+            "median": 1.6307265890570437,
+            "maximum": 1.7662850064272178,
+            "positive": 8
+          },
+          "dark": {
+            "n": 8,
+            "minimum": 0.974025974025974,
+            "median": 1.0094554862483265,
+            "maximum": 1.0593220338983051,
+            "positive": 8
+          },
+          "specific_heat_energy": {
+            "n": 8,
+            "minimum": 0.6074924953050583,
+            "median": 0.8372037501329406,
+            "maximum": 0.9102833624380938,
+            "positive": 8
+          },
+          "pairs": [
+            {
+              "difference": 0.28642045757099754,
+              "gas": 1.5872561110404004,
+              "dark": 1.0404255319148936,
+              "specific_heat_energy": 0.6448688942152122
+            },
+            {
+              "difference": 0.3288567843922229,
+              "gas": 1.6277839731951835,
+              "dark": 1.03859649122807,
+              "specific_heat_energy": 0.8653544205633655
+            },
+            {
+              "difference": 0.3869514914334684,
+              "gas": 1.7662850064272178,
+              "dark": 0.997946611909651,
+              "specific_heat_energy": 0.835874627080516
+            },
+            {
+              "difference": 0.37010176472612966,
+              "gas": 1.6339206705391303,
+              "dark": 0.974025974025974,
+              "specific_heat_energy": 0.9102833624380938
+            },
+            {
+              "difference": 0.35606281848428345,
+              "gas": 1.633669204918904,
+              "dark": 0.9874999999999999,
+              "specific_heat_energy": 0.8382433459981453
+            },
+            {
+              "difference": 0.3119729923474067,
+              "gas": 1.570404207512153,
+              "dark": 1.020964360587002,
+              "specific_heat_energy": 0.8361641542677357
+            },
+            {
+              "difference": 0.22219623877664074,
+              "gas": 1.3483110614906446,
+              "dark": 0.9843749999999999,
+              "specific_heat_energy": 0.6074924953050583
+            },
+            {
+              "difference": 0.3140166818927437,
+              "gas": 1.6577781732135022,
+              "dark": 1.0593220338983051,
+              "specific_heat_energy": 0.8515000699349472
+            }
+          ],
+          "high": {
+            "difference": 0.3288567843922229,
+            "gas": 1.6277839731951835,
+            "dark": 1.03859649122807,
+            "specific_heat_energy": 0.8653544205633655
+          }
+        },
+        {
+          "kpc_h": 400,
+          "difference": {
+            "n": 8,
+            "minimum": 0.046695482274514255,
+            "median": 0.11475102085443573,
+            "maximum": 0.1534980923295557,
+            "positive": 8
+          },
+          "gas": {
+            "n": 8,
+            "minimum": 1.06557146775026,
+            "median": 1.1504107750117107,
+            "maximum": 1.2321062296618024,
+            "positive": 8
+          },
+          "dark": {
+            "n": 8,
+            "minimum": 0.9836272040302267,
+            "median": 1.0021810424427675,
+            "maximum": 1.0457516339869282,
+            "positive": 8
+          },
+          "specific_heat_energy": {
+            "n": 8,
+            "minimum": 0.7815990476158835,
+            "median": 0.9433956959713816,
+            "maximum": 1.0125333781829802,
+            "positive": 8
+          },
+          "pairs": [
+            {
+              "difference": 0.1295347611633576,
+              "gas": 1.1811064344924196,
+              "dark": 0.9986149584487535,
+              "specific_heat_energy": 0.8231887135931545
+            },
+            {
+              "difference": 0.12052031907584493,
+              "gas": 1.1463838277076828,
+              "dark": 0.9852941176470589,
+              "specific_heat_energy": 0.9552745261971861
+            },
+            {
+              "difference": 0.11160972708758987,
+              "gas": 1.1333676125829324,
+              "dark": 0.9836272040302267,
+              "specific_heat_energy": 0.9390542106839148
+            },
+            {
+              "difference": 0.10280462157318038,
+              "gas": 1.1451765699170464,
+              "dark": 1.0057471264367814,
+              "specific_heat_energy": 1.0125333781829802
+            },
+            {
+              "difference": 0.1534980923295557,
+              "gas": 1.2321062296618024,
+              "dark": 1.00859291084855,
+              "specific_heat_energy": 0.8786530809269895
+            },
+            {
+              "difference": 0.09410066925872362,
+              "gas": 1.1769918832939128,
+              "dark": 1.0457516339869282,
+              "specific_heat_energy": 0.9477371812588483
+            },
+            {
+              "difference": 0.046695482274514255,
+              "gas": 1.06557146775026,
+              "dark": 1.0059435364041605,
+              "specific_heat_energy": 0.7815990476158835
+            },
+            {
+              "difference": 0.11789231462128158,
+              "gas": 1.154437722315739,
+              "dark": 0.9961538461538462,
+              "specific_heat_energy": 0.9602441960587105
+            }
+          ],
+          "high": {
+            "difference": 0.12052031907584493,
+            "gas": 1.1463838277076828,
+            "dark": 0.9852941176470589,
+            "specific_heat_energy": 0.9552745261971861
+          }
+        },
+        {
+          "kpc_h": 800,
+          "difference": {
+            "n": 8,
+            "minimum": -0.006239969008616342,
+            "median": 0.022673641059799965,
+            "maximum": 0.08300054376074562,
+            "positive": 6
+          },
+          "gas": {
+            "n": 8,
+            "minimum": 0.9956186744962279,
+            "median": 1.0274320779103474,
+            "maximum": 1.1032001732299876,
+            "positive": 8
+          },
+          "dark": {
+            "n": 8,
+            "minimum": 0.9933884297520661,
+            "median": 0.9995535714285715,
+            "maximum": 1.0077896786757548,
+            "positive": 8
+          },
+          "specific_heat_energy": {
+            "n": 8,
+            "minimum": 0.7681121537465845,
+            "median": 0.959950801079849,
+            "maximum": 1.0093090440917116,
+            "positive": 8
+          },
+          "pairs": [
+            {
+              "difference": 0.08300054376074562,
+              "gas": 1.1032001732299876,
+              "dark": 0.9964973730297723,
+              "specific_heat_energy": 0.8290722834581793
+            },
+            {
+              "difference": 0.014049178377622873,
+              "gas": 1.0216061966772583,
+              "dark": 1.0043572984749456,
+              "specific_heat_energy": 0.9701504651116499
+            },
+            {
+              "difference": 0.022582936857436287,
+              "gas": 1.0332579591434365,
+              "dark": 1.005736137667304,
+              "specific_heat_energy": 0.9497511370480479
+            },
+            {
+              "difference": 0.022764345262163643,
+              "gas": 1.0208899348139473,
+              "dark": 0.9933884297520661,
+              "specific_heat_energy": 1.0093090440917116
+            },
+            {
+              "difference": 0.030343901603422707,
+              "gas": 1.0340455651671385,
+              "dark": 0.9977989728539984,
+              "specific_heat_energy": 0.9104812797747482
+            },
+            {
+              "difference": -0.006239969008616342,
+              "gas": 1.0003812540113677,
+              "dark": 1.0077896786757548,
+              "specific_heat_energy": 1.0004863928234382
+            },
+            {
+              "difference": 0.04151618403341051,
+              "gas": 1.0518004501168265,
+              "dark": 1.0,
+              "specific_heat_energy": 0.7681121537465845
+            },
+            {
+              "difference": -0.0029220503018574373,
+              "gas": 0.9956186744962279,
+              "dark": 0.9991071428571429,
+              "specific_heat_energy": 0.9817275483462681
+            }
+          ],
+          "high": {
+            "difference": 0.014049178377622873,
+            "gas": 1.0216061966772583,
+            "dark": 1.0043572984749456,
+            "specific_heat_energy": 0.9701504651116499
+          }
+        }
+      ],
+      "full-site": [
+        {
+          "kpc_h": 50,
+          "difference": {
+            "n": 8,
+            "minimum": -0.17115181217013364,
+            "median": 0.49424119311911135,
+            "maximum": 0.6973483785504513,
+            "positive": 7
+          },
+          "gas": {
+            "n": 8,
+            "minimum": 1.0008809374888918,
+            "median": 3.9929219857827487,
+            "maximum": 5.452057931135147,
+            "positive": 8
+          },
+          "dark": {
+            "n": 8,
+            "minimum": 0.8148148148148149,
+            "median": 1.175,
+            "maximum": 1.5396825396825395,
+            "positive": 8
+          },
+          "specific_heat_energy": {
+            "n": 8,
+            "minimum": 0.4967642911216517,
+            "median": 0.6470584272278809,
+            "maximum": 1.1660616856923485,
+            "positive": 8
+          },
+          "pairs": [
+            {
+              "difference": 0.5643595386907565,
+              "gas": 4.27412176562702,
+              "dark": 1.0555555555555556,
+              "specific_heat_energy": 0.4967642911216517
+            },
+            {
+              "difference": 0.39420301164218796,
+              "gas": 3.7117222059384782,
+              "dark": 1.3086419753086418,
+              "specific_heat_energy": 0.7650779794286904
+            },
+            {
+              "difference": 0.4836145793952641,
+              "gas": 5.278016662618477,
+              "dark": 1.5396825396825395,
+              "specific_heat_energy": 0.7607204048827296
+            },
+            {
+              "difference": 0.6765848397145249,
+              "gas": 5.452057931135147,
+              "dark": 1.1500000000000001,
+              "specific_heat_energy": 0.5384368989312337
+            },
+            {
+              "difference": -0.17115181217013364,
+              "gas": 1.0008809374888918,
+              "dark": 1.2,
+              "specific_heat_energy": 1.1660616856923485
+            },
+            {
+              "difference": 0.6973483785504513,
+              "gas": 4.951943947105489,
+              "dark": 0.9693877551020409,
+              "specific_heat_energy": 0.5020352997935629
+            },
+            {
+              "difference": 0.5048678068429586,
+              "gas": 2.279329203959702,
+              "dark": 0.8148148148148149,
+              "specific_heat_energy": 0.5821788116174212
+            },
+            {
+              "difference": 0.355591658347181,
+              "gas": 2.8390084540002603,
+              "dark": 1.2142857142857142,
+              "specific_heat_energy": 0.7119380428383405
+            }
+          ],
+          "high": {
+            "difference": 0.39420301164218796,
+            "gas": 3.7117222059384782,
+            "dark": 1.3086419753086418,
+            "specific_heat_energy": 0.7650779794286904
+          }
+        },
+        {
+          "kpc_h": 100,
+          "difference": {
+            "n": 8,
+            "minimum": 0.21687552925026365,
+            "median": 0.4813447847560357,
+            "maximum": 0.5396929760810674,
+            "positive": 8
+          },
+          "gas": {
+            "n": 8,
+            "minimum": 1.2990668473616247,
+            "median": 2.6032890840359295,
+            "maximum": 2.9820226316082237,
+            "positive": 8
+          },
+          "dark": {
+            "n": 8,
+            "minimum": 0.8833333333333333,
+            "median": 1.112988960065422,
+            "maximum": 1.1631799163179917,
+            "positive": 8
+          },
+          "specific_heat_energy": {
+            "n": 8,
+            "minimum": 0.5509759534217766,
+            "median": 0.7142280131474139,
+            "maximum": 0.8892845283991981,
+            "positive": 8
+          },
+          "pairs": [
+            {
+              "difference": 0.4495392956681764,
+              "gas": 2.5252354827344776,
+              "dark": 1.157894736842105,
+              "specific_heat_energy": 0.5509759534217766
+            },
+            {
+              "difference": 0.47814181226821173,
+              "gas": 2.5680601625300894,
+              "dark": 1.1225296442687747,
+              "specific_heat_energy": 0.7515708777236573
+            },
+            {
+              "difference": 0.5396929760810674,
+              "gas": 2.740931223043856,
+              "dark": 1.0416666666666665,
+              "specific_heat_energy": 0.748161749545196
+            },
+            {
+              "difference": 0.5337689534252423,
+              "gas": 2.9820226316082237,
+              "dark": 1.1631799163179917,
+              "specific_heat_energy": 0.7090937665741448
+            },
+            {
+              "difference": 0.3024660582211486,
+              "gas": 1.2990668473616247,
+              "dark": 0.8833333333333333,
+              "specific_heat_energy": 0.8892845283991981
+            },
+            {
+              "difference": 0.5353462186239906,
+              "gas": 2.63851800554177,
+              "dark": 1.064516129032258,
+              "specific_heat_energy": 0.6325056412595808
+            },
+            {
+              "difference": 0.21687552925026365,
+              "gas": 1.6036986607116697,
+              "dark": 1.103448275862069,
+              "specific_heat_energy": 0.58742426295935
+            },
+            {
+              "difference": 0.4845477572438597,
+              "gas": 2.6518563517390707,
+              "dark": 1.131578947368421,
+              "specific_heat_energy": 0.7193622597206831
+            }
+          ],
+          "high": {
+            "difference": 0.47814181226821173,
+            "gas": 2.5680601625300894,
+            "dark": 1.1225296442687747,
+            "specific_heat_energy": 0.7515708777236573
+          }
+        },
+        {
+          "kpc_h": 200,
+          "difference": {
+            "n": 8,
+            "minimum": 0.1804495315389817,
+            "median": 0.3094018311999694,
+            "maximum": 0.3695215477765247,
+            "positive": 8
+          },
+          "gas": {
+            "n": 8,
+            "minimum": 1.2603866412081037,
+            "median": 1.5575417196147705,
+            "maximum": 1.6978014039055553,
+            "positive": 8
+          },
+          "dark": {
+            "n": 8,
+            "minimum": 0.974025974025974,
+            "median": 1.0094554862483265,
+            "maximum": 1.0593220338983051,
+            "positive": 8
+          },
+          "specific_heat_energy": {
+            "n": 8,
+            "minimum": 0.6176920144492463,
+            "median": 0.8417103945654366,
+            "maximum": 0.9211180876368396,
+            "positive": 8
+          },
+          "pairs": [
+            {
+              "difference": 0.26108462047730385,
+              "gas": 1.5057056693577213,
+              "dark": 1.0404255319148936,
+              "specific_heat_energy": 0.6602924246163009
+            },
+            {
+              "difference": 0.30291738917065736,
+              "gas": 1.5470017622210586,
+              "dark": 1.03859649122807,
+              "specific_heat_energy": 0.8751524108275515
+            },
+            {
+              "difference": 0.3695215477765247,
+              "gas": 1.6978014039055553,
+              "dark": 0.997946611909651,
+              "specific_heat_energy": 0.8412286741736809
+            },
+            {
+              "difference": 0.3502544339028223,
+              "gas": 1.5635123618125517,
+              "dark": 0.974025974025974,
+              "specific_heat_energy": 0.9211180876368396
+            },
+            {
+              "difference": 0.3684841131201785,
+              "gas": 1.6432930292098187,
+              "dark": 0.9874999999999999,
+              "specific_heat_energy": 0.8366518133477299
+            },
+            {
+              "difference": 0.30760244574454576,
+              "gas": 1.551571077416989,
+              "dark": 1.020964360587002,
+              "specific_heat_energy": 0.8421921149571924
+            },
+            {
+              "difference": 0.1804495315389817,
+              "gas": 1.2603866412081037,
+              "dark": 0.9843749999999999,
+              "specific_heat_energy": 0.6176920144492463
+            },
+            {
+              "difference": 0.311201216655393,
+              "gas": 1.6333971396994618,
+              "dark": 1.0593220338983051,
+              "specific_heat_energy": 0.8545946463903539
+            }
+          ],
+          "high": {
+            "difference": 0.30291738917065736,
+            "gas": 1.5470017622210586,
+            "dark": 1.03859649122807,
+            "specific_heat_energy": 0.8751524108275515
+          }
+        },
+        {
+          "kpc_h": 400,
+          "difference": {
+            "n": 8,
+            "minimum": 0.0381933049543548,
+            "median": 0.0995476194876872,
+            "maximum": 0.12541585173628278,
+            "positive": 8
+          },
+          "gas": {
+            "n": 8,
+            "minimum": 1.0535352497799242,
+            "median": 1.1318442422049393,
+            "maximum": 1.1819514324582505,
+            "positive": 8
+          },
+          "dark": {
+            "n": 8,
+            "minimum": 0.9836272040302267,
+            "median": 1.0021810424427675,
+            "maximum": 1.0457516339869282,
+            "positive": 8
+          },
+          "specific_heat_energy": {
+            "n": 8,
+            "minimum": 0.7855748767483486,
+            "median": 0.951529388435069,
+            "maximum": 1.0131699878792078,
+            "positive": 8
+          },
+          "pairs": [
+            {
+              "difference": 0.12541585173628278,
+              "gas": 1.1718858518152133,
+              "dark": 0.9986149584487535,
+              "specific_heat_energy": 0.8259198692761446
+            },
+            {
+              "difference": 0.10698384842362552,
+              "gas": 1.1242547452088845,
+              "dark": 0.9852941176470589,
+              "specific_heat_energy": 0.9602592197720242
+            },
+            {
+              "difference": 0.0910990289525151,
+              "gas": 1.10206443474699,
+              "dark": 0.9836272040302267,
+              "specific_heat_energy": 0.9509997885811892
+            },
+            {
+              "difference": 0.09823144889405278,
+              "gas": 1.1365090875916612,
+              "dark": 1.0057471264367814,
+              "specific_heat_energy": 1.0131699878792078
+            },
+            {
+              "difference": 0.1241006272645866,
+              "gas": 1.1819514324582505,
+              "dark": 1.00859291084855,
+              "specific_heat_energy": 0.8909368362810182
+            },
+            {
+              "difference": 0.07707377560578565,
+              "gas": 1.1494262656466099,
+              "dark": 1.0457516339869282,
+              "specific_heat_energy": 0.9520589882889487
+            },
+            {
+              "difference": 0.0381933049543548,
+              "gas": 1.0535352497799242,
+              "dark": 1.0059435364041605,
+              "specific_heat_energy": 0.7855748767483486
+            },
+            {
+              "difference": 0.10086379008132162,
+              "gas": 1.127179396818217,
+              "dark": 0.9961538461538462,
+              "specific_heat_energy": 0.9663333687403253
+            }
+          ],
+          "high": {
+            "difference": 0.10698384842362552,
+            "gas": 1.1242547452088845,
+            "dark": 0.9852941176470589,
+            "specific_heat_energy": 0.9602592197720242
+          }
+        },
+        {
+          "kpc_h": 800,
+          "difference": {
+            "n": 8,
+            "minimum": -0.01011854903115017,
+            "median": 0.02194431934977581,
+            "maximum": 0.09187724139373021,
+            "positive": 6
+          },
+          "gas": {
+            "n": 8,
+            "minimum": 0.9926029291924298,
+            "median": 1.0260661020309194,
+            "maximum": 1.1139544292685715,
+            "positive": 8
+          },
+          "dark": {
+            "n": 8,
+            "minimum": 0.9933884297520661,
+            "median": 0.9995535714285715,
+            "maximum": 1.0077896786757548,
+            "positive": 8
+          },
+          "specific_heat_energy": {
+            "n": 8,
+            "minimum": 0.7647806173887924,
+            "median": 0.9624105104623557,
+            "maximum": 1.0098444118288954,
+            "positive": 8
+          },
+          "pairs": [
+            {
+              "difference": 0.09187724139373021,
+              "gas": 1.1139544292685715,
+              "dark": 0.9964973730297723,
+              "specific_heat_energy": 0.8264434479430341
+            },
+            {
+              "difference": 0.00874120220846164,
+              "gas": 1.0149851691217802,
+              "dark": 1.0043572984749456,
+              "specific_heat_energy": 0.974712553791796
+            },
+            {
+              "difference": 0.023067049760798986,
+              "gas": 1.0336931190244656,
+              "dark": 1.005736137667304,
+              "specific_heat_energy": 0.9501084671329154
+            },
+            {
+              "difference": 0.020821588938752633,
+              "gas": 1.0184390850373735,
+              "dark": 0.9933884297520661,
+              "specific_heat_energy": 1.0098444118288954
+            },
+            {
+              "difference": 0.03098789522432077,
+              "gas": 1.0346061674268028,
+              "dark": 0.9977989728539984,
+              "specific_heat_energy": 0.9074094622912678
+            },
+            {
+              "difference": -0.01011854903115017,
+              "gas": 0.9958786980723727,
+              "dark": 1.0077896786757548,
+              "specific_heat_energy": 1.0038430603261717
+            },
+            {
+              "difference": 0.04557811249846677,
+              "gas": 1.0568277986970296,
+              "dark": 1.0,
+              "specific_heat_energy": 0.7647806173887924
+            },
+            {
+              "difference": -0.005490302088536403,
+              "gas": 0.9926029291924298,
+              "dark": 0.9991071428571429,
+              "specific_heat_energy": 0.982135289368135
+            }
+          ],
+          "high": {
+            "difference": 0.00874120220846164,
+            "gas": 1.0149851691217802,
+            "dark": 1.0043572984749456,
+            "specific_heat_energy": 0.974712553791796
+          }
+        }
+      ]
+    }
+  },
+  "figure_sha256": "11ee8b6cd6d1c0d96c2b134a22523c47f25a59150381e124098c6b860d38b777"
+}

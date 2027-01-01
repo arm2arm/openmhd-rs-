@@ -100,3 +100,26 @@ each input receipt. Require a finished workflow, output hash and
 exact primary inventory. The four saved extractions can also be used
 directly with `stage_epoch7 sensitivity`. This last reduction uses the
 archived gas summary to hold the eight selected pairs fixed.
+
+## Common physical radii
+
+Run `stage_epoch7 radial-check` for the eleven controls. To reproduce
+the original eight controls use `radial-test` and the scripts at
+`ca93b9c44`. That revision also produced both native extractions and
+the two rejected AREPO inventories. The [audits](thermal_audit.py)
+read the same HDF5 donors and the same primary gas reports. Run
+`python3 -Bu thermal_audit.py ref SIDE` with the corresponding
+receipt inputs. Require no negative stored energies and verify the
+recorded exact zero counts. The current [reader](radial.py) adds
+the direct HDF5 energy treatment for the two reference extractions.
+
+Use `python3 -Bu radial.py CODE SIDE` on each worker. Supply the
+same donor link and primary report as for the sensitivity analysis,
+`gas-summary.json`, the saved native and reference endpoint JSON
+and compressed group maps for that resolution, and the modules
+identified by each input receipt. On reference workers also supply
+`audit-ref-SIDE.json` as `audit.json`. The current native reader
+retains the original positive-heat calculation. Use the same one-CPU,
+4 GiB, 900 s single-thread settings. The four saved profile extractions
+suffice for `stage_epoch7 profiles`. Check the hash of `profiles.svg`
+against `figure_sha256` in the resulting comparison as well.

@@ -79,9 +79,10 @@ definitions at both resolutions is +0.123.
 | Site, two links | +0.425 | +0.195 |
 | Cell centre, two links | +0.474 | +0.199 |
 
-The cause remains open. A useful next test would compare enclosed
-gas profiles at common physical radii for these same pairs. The
-current search radius scales with resolution.
+The [fixed-radius comparison](PROFILES.md) removes this assignment
+rule. At 64³ within 200 physical kpc/h the median gas mass ratio
+is 1.60 and the dark mass ratio 1.01. Within 800 kpc/h the ratios
+are 1.028 and 1.001. The cause remains open.
 
 ## Large-scale power and particle trajectories
 
@@ -138,7 +139,7 @@ Heat and signed energy debt below are separate native sums in units of
 | [32³](evidence/native-32.json) | 89 → 519 | 278.28 | 2.20152 × 10⁸ | −6.50817 × 10⁷ |
 | [64³](evidence/native-64.json) | 138 → 964 | 2,389.05 | 4.28972 × 10⁸ | −3.29167 × 10⁷ |
 
-All 22 REANA workflows finished, including [matching controls](evidence/test.json)
+All 22 original REANA workflows finished, including [matching controls](evidence/test.json)
 and [gas assignment controls](evidence/gas-test.json). No solver code,
 defaults or acceptance thresholds changed. This single box and one
 common high-mass pair cannot establish population convergence, qualify
