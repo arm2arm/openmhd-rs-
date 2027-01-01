@@ -5,7 +5,12 @@ now includes a carried magnetic field alongside live stellar sources,
 winds and one black hole. Gravity subcycles for collisionless particles.
 Gas and field share the outer step. Eleven small physical comparisons
 matched exactly. A 32³ redshift-four continuation on four ranks after
-an eight-rank start matched all nine particle schedules. The separate
+an eight-rank start matched all nine particle schedules. Across three
+[64³ cases on eight and sixteen ranks](../benchmarks/cosmology/formation-history/magnetic/README.md#eight-versus-sixteen-ranks),
+the physical rows, temperatures and gravity schedules agreed exactly.
+[The thermal response](../benchmarks/cosmology/formation-history/magnetic/evolution.svg)
+changed with resolution. Each 64³ run sampled one stellar particle.
+The separate
 [128³ gas shock](../benchmarks/cosmology/gas-box/shock/STACKS.md#result-every-limit-holds)
 closed one C2 item. **Nine roadmap items remain open.**
 

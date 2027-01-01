@@ -1769,9 +1769,14 @@ The [31 December MPI controls](../benchmarks/cosmology/formation-history/magneti
 couple the field to stellar births, winds, a single black hole and
 individual short gravity steps. All eleven small comparisons matched
 exactly. Changing from eight to four ranks on the 32³ redshift-four
-parent preserved physical rows, fields and source history. A resolved
-halo population and validation of physical radiation and cooling
-inputs remain requirements for C3.
+parent preserved physical rows, fields and source history. All three
+[64³ comparisons](../benchmarks/cosmology/formation-history/magnetic/README.md#eight-versus-sixteen-ranks)
+on eight and sixteen ranks matched exactly, including the adaptive
+particle schedules. Synthetic UV raised final thermal energy by 17.84%
+at 32³ and 7.81% at 64³. The coarse runs produced no stellar particles
+and the finer runs each produced one. A resolved halo population and
+validation of physical radiation and cooling inputs remain requirements
+for C3.
 
 The [matched synthetic UV experiment](../benchmarks/cosmology/ultraviolet/README.md)
 now runs on both source paths. The 8-to-16 rank continuation reproduces
