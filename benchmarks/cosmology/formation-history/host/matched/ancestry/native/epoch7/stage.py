@@ -20,6 +20,12 @@ def encoded(item):
 def inputs(key, phase):
     paths = [HERE/"match.py", NATIVE/"pair.py", ANCESTRY/"measure.py",
              ANCESTRY/"lineage.py", ROOT/"scripts/cosmic_groups.py"]
+    if key.startswith("response-"):
+        side = key.split("-")[1]
+        paths.extend([HERE/"work/response.py", HERE/"profiles.py", HERE/"evidence/profiles.json"])
+        paths.extend(HERE/"work/evidence"/name for name in
+                     ("build-work.json", f"budget-{side}.json", f"suppressed-{side}.json"))
+        paths.extend(HERE/"evidence"/f"radial-{code}-{side}.json" for code in ("native", "ref"))
     if key == "profiles":
         paths.extend([HERE/"profiles.py", HERE/"evidence/gas-summary.json"])
         for side in (32, 64):
@@ -71,6 +77,8 @@ def write(key, out, phase):
     special = {"radial-check": "radial.py test", "profiles": "profiles.py", "follow": "seed.py",
                "gas-test": "gas.py test", "gas-summary": "fractions.py", "sensitivity": "sensitivity.py"}
     command = special.get(key, "match.py "+key.replace("-", " "))
+    if key.startswith("response-"):
+        command = "response.py "+key.split("-")[1]
     digest = sha256(payload).hexdigest()
     cmd = (f"cat in-* > input.tar && echo '{digest}  input.tar' | sha256sum -c - && "
            "python3 -m tarfile -e input.tar . && OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 "
@@ -85,6 +93,8 @@ def write(key, out, phase):
     if key == "profiles":
         spec["outputs"]["files"].append("profiles.svg")
     receipts = HERE/"evidence/receipts.json"
+    if key.startswith("response-"):
+        receipts = HERE/"work/evidence/receipts.json"
     if receipts.exists():
         record = json.loads(receipts.read_bytes()).get(key)
         if record and (record["inputs"] != hashes or
@@ -101,7 +111,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("key", choices=("test", "joint", "follow", "same-32", "same-64",
                                         "gas-test", "gas-summary", "sensitivity",
-                                        "radial-check", "profiles"))
+                                        "radial-check", "profiles", "response-32", "response-64"))
     parser.add_argument("out", type=Path)
     parser.add_argument("--phase", type=Path, default=Path("."))
     args = parser.parse_args()
