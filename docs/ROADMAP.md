@@ -17,17 +17,17 @@ memory limitation remain on record. The [scientific release](M5_RELEASE.md)
 replays offline. This checklist covers engineering decisions.
 It does not establish a general solution for magnetized galaxies or discs.
 
-**Across all milestones, 135 of 144 items are checked (93.8%).** The
+**Across all milestones, 136 of 145 items are checked (93.8%).** The
 [25 December graph](https://github.com/arm2arm/openmhd-rs-/blob/cb8a0cadc1d5cf2c44f0b51c21d5b8f0089839a4/docs/ROADMAP.md)
-recorded 101. Eight core and release decisions, seventeen disc items,
+recorded 101. Eight core and release decisions, eighteen disc items,
 six dark matter items and three gas items account for
-the increase. Adding UV reionization and cooling tables to C3 brings
-the total to 144. Three disc items and six cosmology items remain open.
+the increase. Adding UV reionization and cooling tables to C3 and listing
+the gas and the dust of the stratified disc separately brings the total to 145. Three disc items and six cosmology items remain open.
 
 | Active milestone | Checked | Open | Next comparison |
 | --- | ---: | ---: | --- |
 | M6a · magnetic sheet | 8/10 | 2 | Resolve [six failed mean Q checks](../benchmarks/discs/sheet-turbulence/README.md) with longer histories and finer grids, then compare the magnetised series. |
-| M6b · stratified disc | 9/10 | 1 | Compare stratified turbulence and dust scale heights with the published results. |
+| M6b · stratified disc | 10/11 | 1 | Compare dust scale heights with the published results. The [turbulent gas](../benchmarks/discs/layer-turbulence/PROTOCOL.md#result-every-limit-holds) keeps every limit. |
 | C1 · dark matter | 10/10 | 0 | Closed by the owner on 30 December 2026 with one failed halo count on record. |
 | C2 · expanding gas and MHD | 16/18 | 2 | Extend the [planar flux check](../benchmarks/cosmology/magnetic-expansion/growth/motion/flux/README.md) to general motion and compare a matched box. |
 | [C3 · galaxy formation](https://github.com/arm2arm/openmhd-rs-/milestone/2) | 0/4 | 4 | Validate the UV background and cooling tables, measure [MPI source scaling](galaxy/COSMIC_MPI.md) and test star formation and feedback in resolved haloes across mass resolutions. |
@@ -1203,7 +1203,8 @@ Validation outline. Its gates are frozen before runs:
 - [x] Drag: relaxation of a uniform gas and dust velocity difference against the exponential solution, also with time steps far above the stopping time, and a dusty sound wave against its analytic dispersion relation. Total momentum is conserved to round-off. [Passed](../benchmarks/discs/dust/README.md).
 - [x] Vertical structure: hydrostatic gas and dust profiles against paper I's exact solutions, including the self-gravitating $\mathrm{sech}^2$ gas slab, and dust settling against the terminal-velocity solution. The [gas slab](../benchmarks/discs/stratified-magnetic/README.md) and [low-loading terminal drift](../benchmarks/discs/dust-support/RESULTS.md) pass. The [joint equilibrium tests](../benchmarks/discs/joint-vertical/RESULTS.md) pass in the tightly coupled and trace-dust limits, including short moving-cell holds with drag recoil. They use prescribed support and do not measure turbulent diffusion.
 - [x] Self-gravity: the 3D Poisson solve against analytic potentials with vacuum vertical boundaries. [Errors of 0.2% for a Gaussian layer and 1.4% for a wave on a 32³ grid](../benchmarks/discs/shearing-box/README.md).
-- [ ] Stratified gravitoturbulence against Riols et al. (2017), dust scale heights against Riols et al. (2020), then the paper II results.
+- [x] Stratified gravitoturbulence of the gas against Riols et al. (2017). In the paper's box, with its start, grids and least density, [every registered limit holds](../benchmarks/discs/layer-turbulence/PROTOCOL.md#result-every-limit-holds) for cooling times of 20 and 10. With 128² columns Q is 1.15 and 1.18, 7% below the paper. The stress balances the cooling within 1%. There is one seed for each cooling time on this grid.
+- [ ] Dust scale heights against Riols et al. (2020), then the paper II results.
   [Converting the archived gas histories to the published units](../benchmarks/discs/riols-comparison/README.md)
   gives mean Q near 1.19 for both long windows. Mean α changes
   from 0.02039 at β = 20 to 0.04214 at β = 10. The early resolution
@@ -1223,10 +1224,8 @@ Validation outline. Its gates are frozen before runs:
   found that 90.99% of the excess vertical second moment came
   from dust outside half a gas scale height. Both changes in
   width exceeded the registered 15% limit.
-  [Registered gas runs](../benchmarks/discs/layer-turbulence/PROTOCOL.md) in
-  the paper's box, with its start, grids and least density, are not finished.
-  The two with 64² columns keep all their limits. A [comparison of dust heights](../benchmarks/discs/layer-dust/PROTOCOL.md)
-  is registered and has not run.
+  A [comparison of dust heights](../benchmarks/discs/layer-dust/PROTOCOL.md) in the turbulent gas
+  is registered. Its two runs with 64² columns are complete and not yet judged. The one with 128² columns is not finished.
 
 **Gate (frozen before runs):** the drag, vertical-equilibrium and Poisson checks pass their registered tolerances, and then the 3D results are compared quantitatively with the target papers.
 
