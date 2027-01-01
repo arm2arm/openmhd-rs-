@@ -1,0 +1,12 @@
+{
+  "passed": [
+    "wrapping",
+    "ambiguous centre",
+    "boundary",
+    "physical radius",
+    "signed shells",
+    "empty sphere",
+    "zero gas",
+    "common IDs"
+  ]
+}
