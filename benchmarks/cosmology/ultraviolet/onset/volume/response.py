@@ -21,10 +21,10 @@ def sha(path):
     return sha256(Path(path).read_bytes()).hexdigest()
 
 
-def independent(mode, rule):
+def independent(mode, rule, epoch=A):
     # At exactly the join the evaporation factor is A0. Eliminate the
     # cloud fraction calorically and bisect the hot-phase loss residual.
-    reference = Reference("zero", 1.) if rule == "fixed" else Reference(mode, A)
+    reference = Reference("zero", 1.) if rule == "fixed" else Reference(mode, epoch)
     sn = .75*SN
     gain = (.1*sn-.9*COLD)/(2.1*GIGAYEAR)
 

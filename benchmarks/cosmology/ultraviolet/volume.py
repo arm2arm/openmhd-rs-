@@ -44,21 +44,29 @@ def restore(folder):
             (folder/name).write_bytes(z.read(name))
 
 
-def identity(case, folder):
+def identity(case, folder, pressure=None):
     path = folder/"radiation.txt"
+    if pressure is not None:
+        require(case in ("zero", "fine") and pressure in ("atomic", "ionized"),
+                "unregistered pressure control")
+        words = path.read_text().split()
+        label = pressure+"-1e4-endpoint"
+        require(words[:2] == ["C3join01", label] and not (folder/"cooling.txt").exists(),
+                "pressure receipt")
+        if case == "zero":
+            require(words[3:] == ["zero-uv", "cmb-once"], "dark pressure rates")
+            rates = b""
+        else:
+            rates = radiation_header(case, words[3:]+["ionized-zero-z0"])
+        key = sha256(b"C3join01/direct-primordial/wind-thermal/"+label.encode()
+                     +(rates[8:] if rates else bytes(32))).digest()
+        require(words[2] == key.hex(), "pressure binding")
+        return b"C3join01"+key+rates
     if case in ("zero", "zerotransfer"):
         require(not path.exists(), "unexpected UV receipt")
         return b""
-    words = path.read_text().split()
-    dex = 0.001 if case == "fine" else 0.05
-    require(words[:5] == ["C3UV1", "synthetic-v1", "dark-through-onset", str(dex), "0.005"]
-            and words[7:] == ["log10-rates", "right-endpoint", "unscaled", "cmb-once",
-                              "ionized-zero-z0"], "radiation receipt")
-    member = bytes.fromhex(words[5])
-    expected = sha256(b"C3UV1/log10-rates/right-endpoint/unscaled/cmb-once/ionized-zero-z0/"
-                      +b"synthetic-v1\x01"+member+pack("<dd", .005, dex)).digest()
-    require(len(member) == 32 and expected.hex() == words[6], "radiation identity")
-    header = b"C3rad001"+expected
+    header = radiation_header(case, path.read_text().split())
+    expected = header[8:]
     cooling = folder/"cooling.txt"
     if case not in GRIDS:
         require(not cooling.exists(), "unexpected cooling table")
@@ -72,6 +80,18 @@ def identity(case, folder):
                      +b"\x01"+table).digest()
     require(len(table) == 32 and binding.hex() == fields[4], "cooling identity")
     return b"C3tab001"+binding+header
+
+
+def radiation_header(case, words):
+    dex = 0.001 if case == "fine" else 0.05
+    require(words[:5] == ["C3UV1", "synthetic-v1", "dark-through-onset", str(dex), "0.005"]
+            and words[7:] == ["log10-rates", "right-endpoint", "unscaled", "cmb-once",
+                              "ionized-zero-z0"], "radiation receipt")
+    member = bytes.fromhex(words[5])
+    expected = sha256(b"C3UV1/log10-rates/right-endpoint/unscaled/cmb-once/ionized-zero-z0/"
+                      +b"synthetic-v1\x01"+member+pack("<dd", .005, dex)).digest()
+    require(len(member) == 32 and expected.hex() == words[6], "radiation identity")
+    return b"C3rad001"+expected
 
 
 def ledger(data, plan, tag, raw):
@@ -206,13 +226,13 @@ def ledger(data, plan, tag, raw):
                 checkpoint=sha256(data).hexdigest(), rows=hashes, **more)
 
 
-def inspect(plan, folder, log):
+def inspect(plan, folder, log, *, pressure=None):
     case = plan["case"].removeprefix("low-")
     raw = Path("parent.bin").read_bytes()
     receipt = (folder/"c2-origin.txt").read_text()
     require(receipt.startswith(f"sha256 {sha256(raw).hexdigest()}\nmotion Collapsing\na 0.2\n"),
             "parent provenance")
-    tag = identity(case, folder)
+    tag = identity(case, folder, pressure)
     name = "a-"+END[case]+".bin"
     data = (folder/name).read_bytes()
     out = ledger(data, plan, tag, raw)
