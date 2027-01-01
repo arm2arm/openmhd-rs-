@@ -101,7 +101,8 @@ def trace(native, arepo, candidate=False):
         over, frozen_size = sheet(first, other)
         if k:
             ref, rb, div = field.arepo(other, SEED)
-            assert abs(a - ref["a"]) < 1e-4
+            # AREPO places requested outputs on its time bins (MaxSizeTimestep=0.005).
+            assert abs(np.log(a / ref["a"])) <= 0.005, (a, ref["a"])
         else:
             assert np.max(np.abs(b - [0, 0, 1])) < 1e-12
             assert np.array_equal(values, np.zeros_like(values))
