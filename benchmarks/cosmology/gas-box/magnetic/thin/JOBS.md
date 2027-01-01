@@ -20,6 +20,7 @@ read from scontrol during the session.
 | 8162 | Release binary and test executables | 16 | 32 | 12 | 244 | 3904 |
 | 8163 | Original verdicts and malformed inputs | 1 | 2 | 2 | 2 | 2 |
 | 8164 | Package Clippy, warnings denied | 8 | 16 | 6 | 16 | 128 |
+| 8165 | [Five paired release controls](waves.txt) | 32 | 32 | 15 | 303 | 9696 |
 | 8166 | Affine and smooth curl | 4 | 4 | 2 | 1 | 4 |
 | 8167 | Static native replay including build | 8 | 12 | 5 | 16 | 128 |
 
@@ -45,3 +46,19 @@ lint, replay and affine jobs were expected to take under a minute each.
 The 32³ diagnostic and evolution estimates were recorded in
 [DIAGNOSTICS.md](DIAGNOSTICS.md), [REFIT.md](REFIT.md) and
 [CANDIDATE.md](CANDIDATE.md).
+
+## Coarse launch decision
+
+At 12:59 CET the five release controls passed, as did the
+[affine and smooth test](affine.txt). The controls were run directly
+from the executables printed by Cargo. The wave log lists historical
+then local results. Cumulative cost before the evolution is 13,976
+core seconds (3.882 allocated core hours). The shared-clock solver
+uses a single 48-thread team. Use 48 GiB and a 35-minute cap,
+estimated 12–20 minutes from launch. The fixed-A result in the third
+bin is a reason for caution in applying the admission rule.
+
+At 12:59 CET origin/main remained 25c466285035d64c9b2282d6bdf58d132b077ba0
+and PR 574 was unmerged with its workspace test still running.
+Freeze the above tested executable for the trial. A later branch
+integration cannot retroactively qualify that source.
