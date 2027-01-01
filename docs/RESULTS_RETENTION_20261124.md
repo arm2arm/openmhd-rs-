@@ -1,5 +1,15 @@
 # Results retention and first cleanup — 2026-11-24
 
+**Update, 1 January 2027.** The 19 compressed archives described below have
+been removed from the archive folder. Of their 1,755 files, 1,717 have an
+identical copy in the saved M1 campaign results, and the other 38 are in
+`only-here.tar.gz` in that folder. `where-the-files-are.tsv` beside it lists
+the place and SHA256 of every file. Every file matched the original inventory
+before removal, and checkpoints `0002` and `0020` were rebuilt as a test. To
+rebuild a checkpoint, run `python3 restore.py 0020 EMPTY_FOLDER` in the archive
+folder. The `shasum` and `tar` commands below no longer apply. All of this data
+is on one laptop and has no independent backup.
+
 Nineteen intermediate wave-checkpoint directories were compressed, verified
 and removed from the old worktree's expanded `results/` tree. All 1,755 regular
 data files remain in individually indexed local archives. Their original
