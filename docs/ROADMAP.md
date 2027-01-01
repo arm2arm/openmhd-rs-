@@ -27,7 +27,7 @@ the gas and the dust of the stratified disc separately brings the total to 145. 
 | Active milestone | Checked | Open | Next comparison |
 | --- | ---: | ---: | --- |
 | M6a · magnetic sheet | 8/10 | 2 | Resolve [six failed mean Q checks](../benchmarks/discs/sheet-turbulence/README.md) with longer histories and finer grids, then compare the magnetised series. |
-| M6b · stratified disc | 10/11 | 1 | Compare dust scale heights with the published results. The [turbulent gas](../benchmarks/discs/layer-turbulence/PROTOCOL.md#result-every-limit-holds) keeps every limit. |
+| M6b · stratified disc | 10/11 | 1 | Resolve the [three failed dust checks](../benchmarks/discs/layer-dust/PROTOCOL.md#result-38-of-41-checks-hold-three-fail). The [turbulent gas](../benchmarks/discs/layer-turbulence/PROTOCOL.md#result-every-limit-holds) keeps every limit. |
 | C1 · dark matter | 10/10 | 0 | Closed by the owner on 30 December 2026 with one failed halo count on record. |
 | C2 · expanding gas and MHD | 16/18 | 2 | Extend the [planar flux check](../benchmarks/cosmology/magnetic-expansion/growth/motion/flux/README.md) to general motion and compare a matched box. |
 | [C3 · galaxy formation](https://github.com/arm2arm/openmhd-rs-/milestone/2) | 0/4 | 4 | Validate the UV background and cooling tables, measure [MPI source scaling](galaxy/COSMIC_MPI.md) and test star formation and feedback in resolved haloes across mass resolutions. |
@@ -1224,8 +1224,10 @@ Validation outline. Its gates are frozen before runs:
   found that 90.99% of the excess vertical second moment came
   from dust outside half a gas scale height. Both changes in
   width exceeded the registered 15% limit.
-  A [comparison of dust heights](../benchmarks/discs/layer-dust/PROTOCOL.md) in the turbulent gas
-  is registered. Its two runs with 64² columns are complete and not yet judged. The one with 128² columns is not finished.
+  In the registered [comparison of dust heights](../benchmarks/discs/layer-dust/PROTOCOL.md#result-38-of-41-checks-hold-three-fail)
+  in the turbulent gas 38 of 41 checks hold. With 128² columns the five heights are 5–18% above the paper on the same grid.
+  The settling model with the measured diffusion misses its 20% limit at two sizes,
+  and the finer grid does not lift the largest grains, whose layer is thinner than a cell on the coarse one.
 
 **Gate (frozen before runs):** the drag, vertical-equilibrium and Poisson checks pass their registered tolerances, and then the 3D results are compared quantitatively with the target papers.
 

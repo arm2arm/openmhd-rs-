@@ -1,5 +1,7 @@
 # Dust in the turbulence of a self-gravitating disc with layers
 
+**Result: [38 of 41 checks hold, three fail](#result-38-of-41-checks-hold-three-fail). The comparison stays open.**
+
 Registered on 30 December 2026, before any height of the grains was known. The gas had been seen, see the last section.
 It belongs to the open item "Stratified gravitoturbulence against Riols et al. (2017)" of the [roadmap](../../../docs/ROADMAP.md), whose second part is the dust of Riols et al. (2020).
 
@@ -94,3 +96,49 @@ A second one was accurate only to first order in time. Both were replaced before
 ## State on 30 December 2026
 
 Written at 18:20 UTC. None of the three runs had started, and no height of the grains has been looked at.
+
+## Result: 38 of 41 checks hold, three fail
+
+Written on 1 January 2027. All three runs reached Ωt = 250. No limit and no line of [dust.py](dust.py) has changed since the registration.
+[check.py](check.py) compares its numbers with the limits. It was written before any height of the run with 128² columns was known.
+
+Hd/Hg, the height of the grains over that of the gas, for Ωt = 120 to 250:
+
+| Stokes number | 1/6 | 1/15 | 1/60 | 1/150 | 1/600 |
+|---|---:|---:|---:|---:|---:|
+| 128 x 128 x 96, here | 0.204 | 0.291 | 0.476 | 0.628 | 0.811 |
+| 128 x 128 x 96, paper | 0.173 | 0.273 | 0.455 | 0.577 | 0.705 |
+| 64 x 64 x 64, seed 2 | 0.210 | 0.245 | 0.316 | 0.369 | 0.417 |
+| 64 x 64 x 64, seed 3 | 0.218 | 0.256 | 0.325 | 0.371 | 0.415 |
+| 64 x 64 x 64, paper | 0.114 | 0.159 | 0.216 | 0.261 | - |
+
+What holds:
+
+- Every height lies inside its limits on both grids. With 128² columns they are 5 to 18% above those of the paper on the same grid.
+- Larger grains lie lower at every step in size, in all three runs.
+- The slope from St = 1/15 to 1/6 is -0.39. The limits are -0.65 and -0.20.
+- The finer grid lifts the grains with St = 1/15, 1/60 and 1/150, by factors of 1.16, 1.49 and 1.70.
+- The mass of the grains changes by less than 6e-8, the budgets of the gas by less than 1e-12. One step of 113,141 was repeated.
+
+What fails:
+
+| Check | Value | Limit |
+|---|---:|---|
+| The finer grid lifts the grains with St = 1/6 | 0.95 | above 1 |
+| Hd/Hg over Eq. 24 at St = 1/60 | 0.66 | 0.80 to 1.20 |
+| Hd/Hg over Eq. 24 at St = 1/150 | 0.71 | 0.80 to 1.20 |
+
+Seen afterwards, and no reason to change a verdict:
+
+- With 64² columns the layer of the largest grains is 0.7 cells high. The measure cannot give less than half a cell there, or Hd/Hg = 0.15, which is more than the 0.114 of the paper.
+  So the coarse value is an upper bound more than a height, and the check of the two grids says little at this size. With 128² columns the layer is 1.2 cells high and the least value 0.09.
+- The vertical diffusion measured from the flux of the same grains is 0.011 at St = 1/60 and 0.016 at St = 1/150. Eq. 24 would need 0.003 for the heights found. The paper has 0.013 with 512² columns.
+  Either the measured diffusion does not describe how these grains settle, or the model does not hold on this grid. These runs cannot tell which.
+- The heights with 128² columns still rise a little: by 13% at St = 1/6 and 6% at St = 1/150 from the first half of the time to the second.
+- There is one seed with 128² columns.
+
+Numbers: [heights.json](rows/heights.json), [checks.json](rows/checks.json). `check.py` gives the second from the first and the tables in [rows](rows/128-96-1/history.tsv).
+The records `dust.bin`, from which `dust.py` gives the heights, stay with the runs, with [these checksums](rows/SHA256).
+The run with 128² columns was started again before its first checkpoint and later went on from others. The 20 rows written twice agree in every digit apart from the clock.
+
+The roadmap item on the dust stays open.
