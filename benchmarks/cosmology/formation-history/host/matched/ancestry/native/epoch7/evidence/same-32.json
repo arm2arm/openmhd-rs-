@@ -1,0 +1,82 @@
+{
+  "connected_pairs": {
+    "both": 59968,
+    "native_only": 13801,
+    "reference_only": 11913,
+    "shared_over_union": 0.6998902920099904
+  },
+  "log_time_gap": 0.0015877611329604617,
+  "native": {
+    "a": 0.4,
+    "groups": 26520,
+    "index": 7,
+    "largest": [
+      115,
+      104,
+      103,
+      103,
+      88,
+      84,
+      75,
+      74,
+      74,
+      59
+    ],
+    "mapping": {
+      "count": 32768,
+      "sha256": "7824c6cda732316c7ad8d5170f9054e0b91cf3f8e7d10080ff794b708d394757",
+      "stride": 1,
+      "values_sha256": "a0513d6d3aa18e2f428ee152133f0af3d187bde7c0c4bcf98dde535873151053"
+    },
+    "particle_mass": 27.49940221641363,
+    "phase_sha256": "0e1654454d76930c716841294813c0f2bce3ae3388d937b11008dab6539d3cc4",
+    "rows_moved": 32759,
+    "side": 32,
+    "singletons": 24422,
+    "uncompressed": "cfee9376c00b40d710e5f85da2605e6f78421ac6d4ae2d5e1dfd14aac1d4ea24"
+  },
+  "phase": {
+    "canonical_km_s": {
+      "maximum": 660.7349471522881,
+      "rms": 44.65418138551775
+    },
+    "comoving_mpc_h": {
+      "maximum": 1.6120675623701468,
+      "rms": 0.10412999104528103
+    },
+    "shifted_mpc_h": {
+      "maximum": 33.87078680410437,
+      "rms": 3.209185791232754
+    }
+  },
+  "reference": {
+    "a": 0.3993653994771566,
+    "groups": 26718,
+    "index": 7,
+    "largest": [
+      121,
+      117,
+      97,
+      92,
+      83,
+      81,
+      79,
+      75,
+      70,
+      62
+    ],
+    "mapping": {
+      "count": 32768,
+      "sha256": "1fec04a546a603ae61bf26c828e8b9b33d7f107c3eb4533d000748c0c6262c40",
+      "stride": 1,
+      "values_sha256": "e38d3e03b81d0a284542c6e3f03e81753598bd22110f5a26c73fae685f335deb"
+    },
+    "particle_mass": 27.49940221641363,
+    "phase_sha256": "0b40ada488dad76e215a954c2f80f20924be45ef012149aa339c8ea0abe5828e",
+    "rows_moved": 32766,
+    "side": 32,
+    "singletons": 24641,
+    "uncompressed": "869808d52bd12e80cacf6992db6635ff943e4706e06abde5d2d243e7f6d505c0"
+  },
+  "side": 32
+}
