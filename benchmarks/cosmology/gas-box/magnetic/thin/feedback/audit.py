@@ -48,10 +48,11 @@ def audit(root):
     if len(epochs) < 13:
         assert not trace["complete"] and not trace["admission"] and not result.exists()
         assert history[-1, 0] < 1
+        assert "stronger than what its damping was tested with" in (root / "stop.txt").read_text()
         print("Incomplete, no admission", history[-1, [0, 1, 19]])
         return
     saved = read(result)
-    current = compare(32, saved["field"], history)
+    current = json.loads(json.dumps(compare(32, saved["field"], history), allow_nan=False))
     assert all(value == saved[key] for key, value in current.items())
     for name, value in saved["sha256"].items():
         if name == "history.tsv":

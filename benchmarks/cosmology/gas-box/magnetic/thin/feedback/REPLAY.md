@@ -68,3 +68,50 @@ $DATA/target and $DATA/material-target respectively. Each test with
 a local boolean runs the original first, followed by the material gauge.
 The gauge experiment is specific to the serial carried-field path.
 It makes no claim about the separate vector-potential roadmap item.
+
+## Recorded box invocation
+
+The following describes the single admitted run. Do not reuse the output
+directory. Verify both SHA-256 values against [the build](build-sha256.txt).
+Use 48 Rayon threads. The seed, GROUP 4, target scale factor and time
+budget arguments match 8168. Never resume after a failed gate.
+
+```sh
+cd "$DATA"
+test ! -e material32
+"$M/target/release/examples/cosmic-box" gas-magnetic particles.csv 4 1 0.53 material32 1e-14 --material-curl
+```
+
+In a disposable copy D of the thin/ analysis tree with the original
+relative paths to its dependencies, replace only carryA07 with carryA08
+in trace.py and decide.py. The independent tag applies to the material
+trial alone. Verification of the state hash, units and gate logic stays
+unchanged. Use four CPUs for the archive analysis.
+
+```sh
+cd "$DATA"
+mkdir reduction
+cp material32/history.tsv reduction/
+python3.12 "$D/initial.py" native32/a-0.0156.bin material32/a-0.0156.bin reduction/initial.json
+if test -f material32/a-1.0000.bin
+then
+    python3.12 "$D/trace.py" material32 arepo32 reduction/trace.json candidate
+    python3.12 "$D/decide.py" 32 material32 reduction/result.json
+else
+    cp thin-mat32-8180.log reduction/stop.txt
+    python3.12 "$D/trace.py" material32 arepo32 reduction/trace.json incomplete
+fi
+python3.12 "$F/audit.py" reduction
+python3.12 "$D/replay.py"
+```
+
+The last two commands can use the small records in Git by omitting the
+reduction argument and using the unmodified reader tree. The first
+checks the material history, references and decision. The second keeps
+the original failed limits and the rejected trial visible. The 64³
+numbers come only from the preserved rows. The reported divergence
+operators are the linear fit and arithmetic-face flux from the original
+history, each aggregated as Σ V h |div b| / Σ V |b| with h = V^(1/3).
+All density medians use the original logarithmic edges and mass weights.
+The frozen comparator uses the original positive-volume dark sheet
+and its own unweighted median.
