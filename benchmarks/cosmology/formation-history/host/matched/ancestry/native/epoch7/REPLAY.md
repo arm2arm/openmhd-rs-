@@ -6,7 +6,7 @@ command, input hashes, image digest, CPU and memory request, workflow
 digest and result hash. A run number may contain a dot. Keep the
 whole string. The identifier is the name, a dot and that string.
 All analysis runs on REANA with the pinned image in
-[remote.py](../../../../../../../reana/remote.py). The workstation
+[remote.py](../../../../../../../../reana/remote.py). The workstation
 only stages uncompressed bytes, submits jobs and checks receipts.
 
 ## From the saved maps and inventories
