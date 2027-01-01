@@ -67,7 +67,7 @@ def movie(mesh=False):
         "ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
         "-f", "rawvideo", "-pixel_format", "rgb24", "-video_size", "1920x1080",
         "-framerate", "30", "-i", "-", "-an", "-vf", "scale=out_color_matrix=bt709",
-        "-c:v", "libx264", "-threads", "6", "-preset", "medium", "-crf", "15",
+        "-c:v", "libx264", "-threads", "6", "-preset", "medium", "-crf", "18" if mesh else "15",
         "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709",
         "-color_trc", "bt709", "-movflags", "+faststart", str(RESULTS / f"{stem}.mp4"),
     ]

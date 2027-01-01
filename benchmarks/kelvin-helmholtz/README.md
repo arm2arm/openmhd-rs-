@@ -1,6 +1,6 @@
 # Kelvin–Helmholtz growth and the 2027 flow
 
-The main movie uses **moving Voronoi cells with split and merge**.
+The [main movie](#movies) uses **moving Voronoi cells with split and merge**.
 The high-resolution reference uses fixed square cells. The digits are
 the initial gas, with a single imposed sine and a complex density field.
 
@@ -121,18 +121,23 @@ limit interpretation of the movie.
 
 ## Movies
 
-The local files are under the ignored `results/` directory. The main
-pair is `2027-voronoi.mp4` and `2027-voronoi.png`. The fixed-grid
-reference is `2027.mp4` and `2027.png`. Each uses 541 real outputs
-from t = 0 to 0.8. Hold the initial state for 30 frames, then show
-one frame per remaining output. There is **no time interpolation**.
+| Moving Voronoi with split and merge | Fixed-grid reference |
+|---|---|
+| [![Moving Voronoi density at t = 0.249](../../docs/images/kelvin_helmholtz_20270101/2027-voronoi.png)](../../docs/images/kelvin_helmholtz_20270101/2027-voronoi.mp4?raw=true) | [![Fixed-grid density at t = 0.311](../../docs/images/kelvin_helmholtz_20270101/2027.png)](../../docs/images/kelvin_helmholtz_20270101/2027.mp4?raw=true) |
+| [Movie (MP4)](../../docs/images/kelvin_helmholtz_20270101/2027-voronoi.mp4?raw=true) · [Poster (PNG)](../../docs/images/kelvin_helmholtz_20270101/2027-voronoi.png) | [Movie (MP4)](../../docs/images/kelvin_helmholtz_20270101/2027.mp4?raw=true) · [Poster (PNG)](../../docs/images/kelvin_helmholtz_20270101/2027.png) |
+
+Each movie uses 541 real outputs from t = 0 to 0.8. The initial state
+stays on screen for 30 frames, followed by one frame per remaining
+output. There is **no time interpolation**.
 [render.py](render.py) uses the perceptually uniform Inferno palette
 with a fixed linear density range of 0.8–2.4, saturating outside it
 for display only. The reference uses the same block averages as above.
 The main movie zooms to 8× and outlines the true cells around the
 lower spiral of the second 2. The posters use outputs 168 (moving)
 and 210 (fixed). Both movies are silent, 570 frames, 19 seconds,
-H.264 yuv420p at 1920 × 1080 and 30 frames per second.
+H.264 yuv420p at 1920 × 1080 and 30 frames per second. The published
+Voronoi movie was encoded directly from the saved cells at x264 CRF 18
+to keep it under 50 MB. The fixed-grid movie uses CRF 15.
 
 ## Solver and execution
 
@@ -190,7 +195,9 @@ The three fixed driver tests and the targeted split/merge test passed.
 These checks do not cover the whole repository. FFprobe 8.1.2 verified
 both movies with one video stream each. We inspected decoded frames 0,
 285 and 569 of each and frame 352 of the moving movie, plus the posters.
-[File hashes](media.sha256) refer to the local delivery files.
+Run `shasum -a 256 -c media.sha256` here to check the four
+[published files](../../docs/images/kelvin_helmholtz_20270101/) against
+their [hashes](media.sha256). Rendering again writes to `results/`.
 
 ## Replay A and B
 

@@ -5754,3 +5754,15 @@ The question was whether to delete the two finished worktree folders for the thi
 **17:52 UTC · Claude in Orca (user)**
 
 > yes, save those files and clean up both folders
+
+**18:54 UTC · Codex in Orca (coordinator dispatch, private details redacted)**
+
+> The owner approved this on 1 January 2027: open a pull request with the 2027 test and both movies. This lifts the no-push rule for this branch only.
+>
+> 1. Merge the current origin/main into [owner account]/kelvin-helmholtz-2027 with a merge commit, no rebase. prompt.md conflicts: keep the entries of both sides in UTC order.
+> 2. Add both movies and both posters in the place the repository uses for such media (docs/images/...), and link them from the benchmark README. 2027-voronoi.mp4 is 53 MB and GitHub warns above 50 MB, so re-encode it from the saved frames to clearly below that, same size, frame rate and length. Look at the start, zoom and end again. Update media.sha256 and any text that says the movies are only local.
+> 3. Before pushing, check everything in the branch, including commit messages and prompt.md, for account names, email addresses, host names, cluster paths and tokens. If one sits in an older commit of this branch, tell me before you push.
+> 4. Push the branch and open the pull request against main. Say plainly in the description: the fixed-grid growth test passes; the moving Voronoi test fails on its coarse grid and that failure stays on record; split and merge showed no accuracy advantage; both movies use shared timesteps; the fixed-grid runs use a benchmark-local time loop around the mhd-core flux solver; no core code changed.
+> 5. Own the pull request until its checks are green, it has no conflict and no open review thread. Fix what is caused by this branch. Do not merge, do not touch issues or the roadmap, and do not loosen any limit.
+>
+> DONE MEANS: the pull request is ready to merge. Report its link, head commit, check results, movie sizes and anything that stays open.
