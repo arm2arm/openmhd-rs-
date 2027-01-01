@@ -13,9 +13,9 @@ changed with resolution. Each 64³ run sampled one stellar particle.
 The [128³ gas shock](../benchmarks/cosmology/gas-box/shock/STACKS.md#result-every-limit-holds)
 closed one C2 item. **Nine roadmap items remain open.**
 
-The [latest workspace tests](../benchmarks/cosmology/formation-history/host/matched/ancestry/native/epoch7/work/slip/mpi/REPLAY.md#workspace-regression-checks)
-on REANA passed 2,104 root and four MPI tests with zero failures.
-The harness skipped 114 ignored tests. The scientific limits below
+At `21efdd01d` REANA passed [2,109 root tests](../benchmarks/cosmology/cooling-tables/coupled/feedback/expanding/full.json)
+and [four MPI workspace tests](../benchmarks/cosmology/cooling-tables/coupled/feedback/expanding/mpi.json)
+with zero failures and 114 ignored tests. The scientific limits below
 remain separate.
 
 ### Nonradiative halo comparison on 1 January

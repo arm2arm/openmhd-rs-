@@ -73,3 +73,10 @@ temperature or density range of a physical enriched cooling table.
 The separate [MPI workspace](mpi.json) passed formatting, Clippy,
 four tests, release compilation and dynamic linkage at `21efdd01d`.
 The physical limits of the table model remain unchanged.
+
+At the same revision the [full root workspace](full.json) passed
+2,109 tests, with 114 ignored and zero failures. This job used
+`cargo test --workspace --locked --offline --no-fail-fast` on four
+CPUs and 16 GiB. It set four test threads and one Rayon thread.
+Optimization level 1 kept overflow checks and debug assertions enabled.
+The receipt records the remaining settings and log digest.
