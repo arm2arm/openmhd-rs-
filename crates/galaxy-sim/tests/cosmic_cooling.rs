@@ -338,3 +338,51 @@ fn divided_restart_requires_all_readers() {
         assert_eq!(after, restored[0].1);
     }
 }
+
+#[test]
+fn matched_threshold_requires_agreement_before_enabling_or_restoring() {
+    use galaxy_sim::cosmic::PressureMatch;
+    let policy = |different| {
+        let target = if different {
+            PressureMatch::Ionized
+        } else {
+            PressureMatch::Atomic
+        };
+        ThermalHistory::pressure_matched(Background::synthetic(0.05).unwrap(), target)
+    };
+    let dir = std::env::temp_dir().join(format!("openmhd-onset-{}", std::process::id()));
+    fs::create_dir(&dir).unwrap();
+    let path = dir.join("source.bin");
+    let written = local::run(2, |rank| {
+        let mut run = divided(rank, 2);
+        let rejected = run.enable_divided_stars_with_radiation(STARS, policy(rank == 1));
+        assert!(rejected.is_err() && run.sources().is_none());
+        run.enable_divided_stars_with_radiation(STARS, policy(false)).unwrap();
+        step(&mut run, FIRST);
+        run.write_divided_checkpoint(&path, None).unwrap();
+        let before = run.sources().unwrap().threshold();
+        step(&mut run, SECOND);
+        let s = run.sources().unwrap();
+        (before, s.threshold(), s.total)
+    });
+    let bytes = fs::read(&path).unwrap();
+    let read = |different| {
+        Universe::from_divided_checkpoint_with_radiation(
+            &path, background(), ACCURACY, STARS, None, GravityClock::Shared, policy(different),
+        )
+    };
+    assert_eq!(local::run(3, |rank| read(rank == 1).is_err()), [true; 3]);
+    assert_eq!(local::run(3, |_| read(true).is_err()), [true; 3]);
+    assert_eq!(bytes, fs::read(&path).unwrap());
+    let restored = local::run(3, |_| {
+        let mut run = read(false).unwrap();
+        let before = run.sources().unwrap().threshold();
+        step(&mut run, SECOND);
+        let s = run.sources().unwrap();
+        (before, s.threshold(), s.total)
+    });
+    fs::remove_dir_all(dir).unwrap();
+    assert_ne!(written[0].0, written[0].1);
+    assert_eq!(written, [written[0]; 2]);
+    assert_eq!(restored, [written[0]; 3]);
+}

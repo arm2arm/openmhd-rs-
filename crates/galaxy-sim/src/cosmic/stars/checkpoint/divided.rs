@@ -271,6 +271,7 @@ impl State {
         sources.divided_stars = Some(stars);
         sources.last = input.budget()?;
         sources.total = input.budget()?;
+        sources.set_epoch(a)?;
         if !(start <= a
             && a <= 1.0
             && sources.threshold() == threshold

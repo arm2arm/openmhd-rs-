@@ -42,6 +42,9 @@
 //! `--cooling-grid z4` or `--cooling-grid z4-fine` swaps direct rates for
 //! an H/He interpolation control limited to 3.875 ≤ z ≤ 4. Metals stay passive.
 //!
+//! For the experimental direct pressure match use `--pressure-match ionized`
+//! or `--pressure-match atomic`. The default keeps the fixed z = 0 calibration.
+//!
 //! With MPI, add `--magnetic-seed VALUE` to a stellar run to evolve
 //! a damped field with comoving a²B initially along +z in h gauss.
 //! The seed and gravity clock must match on every restart.
@@ -607,6 +610,19 @@ fn select_uv(kind: &str, flags: &mut Vec<String>) -> Result<Background> {
 }
 
 fn select_thermal(uv: Background, flags: &mut Vec<String>) -> Result<ThermalHistory> {
+    if let Some(i) = flags.iter().position(|f| f == "--pressure-match") {
+        use galaxy_sim::cosmic::PressureMatch;
+        let target = match flags.get(i + 1).map(String::as_str) {
+            Some("ionized") => PressureMatch::Ionized,
+            Some("atomic") => PressureMatch::Atomic,
+            _ => return Err("unsupported pressure match".into()),
+        };
+        flags.drain(i..i + 2);
+        if flags.iter().any(|f| matches!(f.as_str(), "--pressure-match" | "--cooling-grid")) {
+            return Err("select one pressure match with direct cooling".into());
+        }
+        return Ok(ThermalHistory::pressure_matched(uv, target));
+    }
     let Some(i) = flags.iter().position(|f| f == "--cooling-grid") else {
         return Ok(uv.into());
     };
@@ -844,6 +860,9 @@ impl SourceHistory {
             self.winds.as_mut().map(|w| w as &mut dyn Write),
         )?;
         let s = run.sources().ok_or("missing source history")?;
+        if writes() && s.thermal_history().pressure_identity().is_some() {
+            println!("PRESSURE {} {} {}", run.steps, run.a, s.threshold());
+        }
         let first = s.stars.partition_point(|p| p.step < run.steps);
         for p in &s.stars[first..] {
             let ([x, y, z], [u, v, w]) = (p.position, p.velocity);
@@ -1040,7 +1059,7 @@ pub fn run(args: &[String]) -> Result<()> {
             return Err("different cosmic-box arguments across ranks".into());
         }
     }
-    const USAGE: &str = "expected {gas|gas-collapsing|gas-refined|gas-flow|dark} START.csv GROUP END HOURS FOLDER [--dark-blocks ETA MAX_BIN | --dark-ids], gas-magnetic START.csv GROUP END HOURS FOLDER SEED [--dark-blocks ETA MAX_BIN], gas-magnetic-mpi START.csv GROUP END HOURS FOLDER SEED, gas-magnetic-mpi-blocks START.csv GROUP END HOURS FOLDER SEED ETA MAX_BIN or {stars-zero-uv|stars-test-uv|stars-fg20|stars-fg20-dark} {START.csv GROUP|--dense SIDE|--c2-{flow,collapsing,angled} SNAPSHOT} END HOURS FOLDER H TARGET SEED [--uv-dex D] [--source-stops A1,A2,...] [--cooling-grid z4|z4-fine] [--magnetic-seed H_GAUSS] [--k08-bh SEED_A DARK_INDEX RADIUS_KPC_H] [--wind-fraction F --wind-loading ETA] [--dark-blocks ETA MAX_BIN | --particle-blocks ETA MAX_BIN]";
+    const USAGE: &str = "expected {gas|gas-collapsing|gas-refined|gas-flow|dark} START.csv GROUP END HOURS FOLDER [--dark-blocks ETA MAX_BIN | --dark-ids], gas-magnetic START.csv GROUP END HOURS FOLDER SEED [--dark-blocks ETA MAX_BIN], gas-magnetic-mpi START.csv GROUP END HOURS FOLDER SEED, gas-magnetic-mpi-blocks START.csv GROUP END HOURS FOLDER SEED ETA MAX_BIN or {stars-zero-uv|stars-test-uv|stars-fg20|stars-fg20-dark} {START.csv GROUP|--dense SIDE|--c2-{flow,collapsing,angled} SNAPSHOT} END HOURS FOLDER H TARGET SEED [--uv-dex D] [--source-stops A1,A2,...] [--cooling-grid z4|z4-fine | --pressure-match ionized|atomic] [--magnetic-seed H_GAUSS] [--k08-bh SEED_A DARK_INDEX RADIUS_KPC_H] [--wind-fraction F --wind-loading ETA] [--dark-blocks ETA MAX_BIN | --particle-blocks ETA MAX_BIN]";
     let [kind, input, group, end, hours, folder, extra @ ..] = args else {
         return Err(USAGE.into());
     };
@@ -1115,6 +1134,9 @@ pub fn run(args: &[String]) -> Result<()> {
                 return Err("different UV histories across ranks".into());
             }
             thermal = collectively(select_thermal(radiation, &mut flags))?;
+            if !peers::alike(&thermal.pressure_identity().unwrap_or_default().map(f64::from)) {
+                return Err("different pressure matches across ranks".into());
+            }
             if !peers::alike(&thermal.table_identity().unwrap_or_default().map(f64::from)) {
                 return Err("different cooling grids across ranks".into());
             }
@@ -1395,7 +1417,7 @@ pub fn run(args: &[String]) -> Result<()> {
         parent::bind(folder, parent.as_ref(), resumed)?;
     }
     if let Some(s) = universe.sources() {
-        let receipt = s.radiation().receipt();
+        let receipt = s.thermal_history().radiation_receipt();
         collectively(bind_receipt(
             folder,
             "radiation.txt",

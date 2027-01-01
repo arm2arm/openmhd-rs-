@@ -10,11 +10,31 @@ use galaxy_ism::{
 use sha2::{Digest, Sha256};
 use std::sync::Arc;
 
+/// Experimental ordinary-gas target for a pressure match at each source epoch.
+/// These choices use the direct primordial network, including the signed CMB term.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum PressureMatch {
+    /// Fully ionized H/He at 10⁴ K.
+    Ionized,
+    /// H/He ionization from the local network at 10⁴ K.
+    Atomic,
+}
+
+impl PressureMatch {
+    fn label(self) -> &'static str {
+        match self {
+            Self::Ionized => "ionized-1e4-endpoint",
+            Self::Atomic => "atomic-1e4-endpoint",
+        }
+    }
+}
+
 /// Immutable source configuration. Direct primordial cooling is the default.
 #[derive(Clone, Default)]
 pub struct ThermalHistory {
     pub(super) uv: Background,
     lookup: Option<Arc<Lookup>>,
+    pub(super) pressure: Option<PressureMatch>,
 }
 
 struct Lookup {
@@ -32,11 +52,46 @@ enum Selection {
 
 impl From<Background> for ThermalHistory {
     fn from(uv: Background) -> Self {
-        Self { uv, lookup: None }
+        Self { uv, ..Self::default() }
     }
 }
 
 impl ThermalHistory {
+    /// Use a moving pressure threshold with direct primordial rates. Keep the
+    /// wind reservation in the thermal closure. No cooling table is selected.
+    pub fn pressure_matched(uv: Background, target: PressureMatch) -> Self {
+        Self {
+            uv,
+            lookup: None,
+            pressure: Some(target),
+        }
+    }
+
+    /// The legacy fixed calibration leaves both restart formats unchanged.
+    pub fn pressure_identity(&self) -> Option<[u8; 32]> {
+        let target = self.pressure?;
+        let mut hash = Sha256::new();
+        hash.update(b"C3join01/direct-primordial/wind-thermal/");
+        hash.update(target.label().as_bytes());
+        hash.update(self.uv.identity());
+        Some(hash.finalize().into())
+    }
+
+    /// Bind the heating rates and pressure rule together for the box driver.
+    pub fn radiation_receipt(&self) -> Option<String> {
+        let Some(target) = self.pressure else {
+            return self.uv.receipt();
+        };
+        let rates = self.uv.receipt().unwrap_or_else(|| "zero-uv cmb-once".into());
+        let hash = self.pressure_identity()?;
+        Some(format!(
+            "C3join01 {} {:x} {}",
+            target.label(),
+            <sha2::digest::Output<Sha256>>::from(hash),
+            rates.trim_end_matches(" ionized-zero-z0")
+        ))
+    }
+
     /// Resolve each cell's opening metal mass fraction with the supplied table.
     pub fn tabulated(uv: Background, table: CoolingTable) -> Result<Self, CosmicError> {
         Self::new(uv, table, Selection::Opening)
@@ -144,6 +199,7 @@ impl ThermalHistory {
         Ok(Self {
             uv,
             lookup: Some(Arc::new(lookup)),
+            pressure: None,
         })
     }
 

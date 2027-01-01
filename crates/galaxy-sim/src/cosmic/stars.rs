@@ -1,7 +1,7 @@
 //! First-order endpoint coupling to the finite two-phase source of G3.
 //! The fixed cell order is also the persistent order of the stochastic streams.
 
-use super::{Background, CosmicError, ThermalHistory, Universe};
+use super::{Background, CosmicError, PressureMatch, ThermalHistory, Universe};
 use crate::{
     gas::{ENTROPY, Gas, entropy},
     system::{LENGTH, MASS, wind},
@@ -9,7 +9,10 @@ use crate::{
 };
 use galaxy_ism::{
     IsmError,
-    closure::{Closure, Parameters, ThresholdGas},
+    closure::{
+        Closure, Parameters, ThresholdGas,
+        onset::{Target, pressure_roots},
+    },
     cooling::{CoolingModel, Primordial},
     photo::PhotoRates,
     source::{Cell, Interstellar, Transfers},
@@ -247,13 +250,7 @@ impl StellarSources {
             None => Self::original(),
         };
         thermal.check(a)?;
-        // Keep the original ionized G3 threshold fixed between matched runs.
-        let calibration = Primordial::new(PhotoRates::ZERO, 0.0)
-            .map_err(|_| CosmicError::Setup("invalid calibration background"))?;
-        let closure = parameters
-            .threshold(&calibration)
-            .and_then(|rho| Closure::new(parameters, rho))
-            .map_err(|_| CosmicError::Setup("failed G3 threshold calibration"))?;
+        let closure = Self::calibrate(&thermal, parameters, a)?;
         Ok(Self {
             config,
             thermal,
@@ -277,6 +274,53 @@ impl StellarSources {
             closure,
             draws,
         })
+    }
+
+    fn calibrate(
+        thermal: &ThermalHistory,
+        parameters: Parameters,
+        a: f64,
+    ) -> Result<Closure, CosmicError> {
+        if let Some(target) = thermal.pressure {
+            let rates = thermal.uv.rates_at(a).map_err(|_| CosmicError::Setup("invalid pressure epoch"))?;
+            let gas = Primordial::new(rates, a.recip() - 1.)
+                .map_err(|_| CosmicError::Setup("invalid pressure background"))?
+                .with_cold_gas();
+            let failed = || CosmicError::Setup("unresolved G3 pressure match");
+            let density = match target {
+                PressureMatch::Ionized => parameters.threshold(&gas).map_err(|_| failed())?,
+                PressureMatch::Atomic => pressure_roots(&parameters, &gas, Target::Atomic)
+                    .map_err(|_| failed())?
+                    .single()
+                    .ok_or_else(failed)?
+                    .value,
+            };
+            let closure = Closure::new(parameters, density).map_err(|_| failed())?;
+            let expected = match target {
+                PressureMatch::Ionized => parameters.threshold_energy(),
+                PressureMatch::Atomic => gas.energy(density, 1e4).map_err(|_| failed())?,
+            };
+            let actual = closure.equilibrium(density, &gas).map_err(|_| failed())?.energy;
+            let jump = actual / expected - 1.;
+            if !jump.is_finite() || jump.abs() > 1e-9 {
+                return Err(failed());
+            }
+            return Ok(closure);
+        }
+        // Keep the original ionized G3 threshold fixed between matched runs.
+        let calibration = Primordial::new(PhotoRates::ZERO, 0.0)
+            .map_err(|_| CosmicError::Setup("invalid calibration background"))?;
+        parameters
+            .threshold(&calibration)
+            .and_then(|rho| Closure::new(parameters, rho))
+            .map_err(|_| CosmicError::Setup("failed G3 threshold calibration"))
+    }
+
+    fn set_epoch(&mut self, a: f64) -> Result<(), CosmicError> {
+        if self.thermal.pressure.is_some() {
+            self.closure = Self::calibrate(&self.thermal, *self.closure.parameters(), a)?;
+        }
+        Ok(())
     }
 
     /// Physical density threshold, kg/m³.
@@ -478,6 +522,9 @@ impl Universe {
         let a = self.a;
         let seconds = physical_interval(self.background, start_a, a)? * config.seconds();
         let start = sources.total.seconds;
+        // Use the accepted endpoint, including any clock or stability cuts.
+        // Changes are confined to the transaction until every owner agrees.
+        sources.set_epoch(a)?;
         let epoch = sources.thermal.epoch(a, sources.k08.is_some())?;
         let closure = sources.closure;
         let parameters = closure.parameters();
