@@ -23,6 +23,8 @@
 //! everywhere, along z, and `SEED` is the comoving field a² B in units of h gauss. It needs a
 //! single process. `history.tsv` then has more columns, see [`Seen`], and next to every
 //! `a-N.NNNN.bin` the file `b-N.NNNN.bin` has the comoving field of the cells in h gauss.
+//! Append `--local-curl` for the experimental local quadratic fit on the serial
+//! shared clock. Supply the same switch on restart.
 //! Keep the matching `.field` file with each snapshot or restart. The gas bytes alone
 //! cannot distinguish a magnetic box from a hydrodynamic one.
 //!
@@ -988,6 +990,7 @@ pub fn run(args: &[String]) -> Result<()> {
     let mut k08 = None;
     let mut gravity = GravityClock::Shared;
     let mut seed = None;
+    let mut local_curl = false;
     let stars = match (kind, extra) {
         ("gas-magnetic", [value, flags @ ..]) => {
             if peers::current().is_some_and(|p| p.size() > 1) {
@@ -999,6 +1002,7 @@ pub fn run(args: &[String]) -> Result<()> {
             }
             seed = Some(field);
             match flags {
+                [flag] if flag == "--local-curl" => local_curl = true,
                 [] => {}
                 [flag, eta, maximum] if flag == "--dark-blocks" => {
                     gravity = Some(block_clock(eta, maximum)?).into();
@@ -1255,8 +1259,13 @@ pub fn run(args: &[String]) -> Result<()> {
                 Carried::from_bytes(&fs::read(magnetic(&restart))?, &fs::read(&restart)?)?
             } else {
                 let mean = [0.0, 0.0, FIRST.sqrt() * seed * gauss()];
-                Carried::uniform(&run.gas, mean)?.damped(&run.gas)?
+                let field = Carried::uniform(&run.gas, mean)?;
+                let field = if local_curl { field.with_local_curl()? } else { field };
+                field.damped(&run.gas)?
             };
+            if field.local_curl() != local_curl {
+                return Err("different magnetic curl on restart".into());
+            }
             run.carry(field)?;
         }
         run

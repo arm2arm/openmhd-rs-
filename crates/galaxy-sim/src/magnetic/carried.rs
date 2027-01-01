@@ -24,7 +24,7 @@
 //!
 //! This is a scheme of this project and not the one of Springel, Mayer & Pakmor (2026).
 
-use super::resolution::{quadratic, rings};
+use super::resolution::{rings, weighted_quadratic};
 use crate::{
     gas::{Gas, checked_gradients, sorted},
     vector::{Vec3, add, cross, dot, norm, scale, shift, sub},
@@ -51,18 +51,21 @@ const WALLED: f64 = 1e-4;
 /// follow the potential. The last kind is for a uniform field or an expanding box. It
 /// always has the work, the heat and the growth, then 0 or 1 for `careful`, `damped`,
 /// `force` and `heat`, the three components of the uniform field and `grown`.
-const KINDS: [(&[u8; 8], usize); 6] = [
+/// A07 uses the A06 layout with the local curl throughout the step.
+const KINDS: [(&[u8; 8], usize); 7] = [
     (b"carryA01", 0),
     (b"carryA02", 1),
     (b"carryA03", 3),
     (b"carryA04", 4),
     (b"carryA05", 6),
     (b"carryA06", 12),
+    (b"carryA07", 12),
 ];
 
 /// The potential at the centre of every cell.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Carried {
+    local_curl: bool,
     pub potential: Vec<Vec3>,
     /// How often a linear fit replaced a quadratic one.
     pub linear: u64,
@@ -152,9 +155,10 @@ impl Fit {
     /// None if the field is zero in the cell and in its neighbours, or at a wall.
     fn new(
         gas: &Gas,
-        (a, mean): (&[Vec3], Vec3),
+        field: &Carried,
         i: usize,
     ) -> Result<Option<Box<Self>>, &'static str> {
+        let (a, mean) = (&field.potential, field.mean);
         let (mut low, mut high) = (a[i], a[i]);
         for &index in gas.mesh.faces_of(i) {
             let face = &gas.mesh.faces[index as usize];
@@ -188,7 +192,7 @@ impl Fit {
             linear: false,
             mean,
         };
-        let solution = quadratic(&points, h);
+        let solution = weighted_quadratic(&points, h, field.local_curl);
         if let Ok(all) = solution
             && all.as_flattened().iter().all(|x| x.is_finite())
         {
@@ -252,6 +256,7 @@ impl Carried {
     pub fn new(gas: &Gas, potential: impl Fn(Vec3) -> Vec3 + Sync) -> Self {
         let cells = (0..gas.len()).into_par_iter();
         Self {
+            local_curl: false,
             potential: cells.map(|i| potential(gas.center(i))).collect(),
             linear: 0,
             force: false,
@@ -268,6 +273,21 @@ impl Carried {
     /// A field that is the same everywhere, in a periodic box.
     pub fn uniform(gas: &Gas, mean: Vec3) -> Result<Self, &'static str> {
         Self::new(gas, |_| [0.0; 3]).with_mean(gas, mean)
+    }
+
+    /// Select the C2 local quadratic fit before starting the energy account.
+    /// Use the same fit for the backtrace, force, heat and output.
+    pub fn with_local_curl(mut self) -> Result<Self, &'static str> {
+        if self.heat.is_some() {
+            return Err("select the curl before warming");
+        }
+        self.local_curl = true;
+        Ok(self)
+    }
+
+    /// Whether this field requires the experimental local quadratic fit.
+    pub fn local_curl(&self) -> bool {
+        self.local_curl
     }
 
     /// Adds a uniform field to that of the potential.
@@ -306,7 +326,7 @@ impl Carried {
     pub(crate) fn fits(&self, gas: &Gas) -> Result<Fits, &'static str> {
         let cells = (0..gas.len()).into_par_iter();
         cells
-            .map(|i| Fit::new(gas, (&self.potential, self.mean), i))
+            .map(|i| Fit::new(gas, self, i))
             .collect()
     }
 
@@ -424,7 +444,7 @@ impl Carried {
                 if offset == [0.0; 3] {
                     return Ok((self.potential[cell], false));
                 }
-                Ok(Fit::new(gas, (&self.potential, self.mean), cell)?.map_or(
+                Ok(Fit::new(gas, self, cell)?.map_or(
                     ([0.0; 3], false),
                     |fit| {
                         let a = fit.at(offset);
@@ -445,7 +465,7 @@ impl Carried {
     pub fn field(&self, gas: &Gas) -> (Vec<Vec3>, usize) {
         let all: Vec<_> = (0..gas.len())
             .into_par_iter()
-            .map(|i| match Fit::new(gas, (&self.potential, self.mean), i) {
+            .map(|i| match Fit::new(gas, self, i) {
                 Ok(None) => ([0.0; 3], false),
                 Ok(Some(fit)) if !fit.linear => (fit.field([0.0; 3]), false),
                 _ => ([0.0; 3], true),
@@ -493,6 +513,7 @@ impl Carried {
     /// The potential as bytes that belong to one restart file.
     pub fn to_bytes(&self, state: &[u8]) -> Vec<u8> {
         let kind = match (&self.heat, self.force) {
+            _ if self.local_curl => 6,
             _ if self.mean != [0.0; 3] || self.grown != 0.0 => 5,
             (Some(_), _) => 4,
             (None, true) => 3,
@@ -501,7 +522,7 @@ impl Carried {
         let mut out = KINDS[kind].0.to_vec();
         out.extend(Sha256::digest(state));
         out.extend(self.linear.to_le_bytes());
-        if kind == 5 {
+        if kind >= 5 {
             let [given, taken] = self.heat.as_ref().map_or([0.0; 2], |h| [h.given, h.taken]);
             let flags = [self.careful, self.damped, self.force, self.heat.is_some()];
             let [careful, damped, force, heat] = flags.map(f64::from);
@@ -514,11 +535,11 @@ impl Carried {
         } else if self.force {
             out.extend(self.work.to_le_bytes());
         }
-        if let Some(heat) = self.heat.as_ref().filter(|_| kind != 5) {
+        if let Some(heat) = self.heat.as_ref().filter(|_| kind < 5) {
             out.extend(heat.given.to_le_bytes());
             out.extend(heat.taken.to_le_bytes());
         }
-        if self.force && kind != 5 {
+        if self.force && kind < 5 {
             let flags = [self.careful, self.damped].map(f64::from);
             let numbers = [self.growth, flags[0], flags[1]];
             out.extend(numbers.iter().flat_map(|x| x.to_le_bytes()));
@@ -575,6 +596,7 @@ impl Carried {
             sums.len().saturating_sub(3)
         };
         Ok(Self {
+            local_curl: body.starts_with(b"carryA07"),
             potential: values.as_chunks().0.to_vec(),
             linear: u64::from_le_bytes(first),
             heat: heated.then(|| Heat {

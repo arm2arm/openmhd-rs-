@@ -17,6 +17,14 @@ const PART: f64 = 0.16;
 /// Then the mean density is 1 and H = 1 / a^1.5.
 const GRAVITY: f64 = 3.0 / (4.0 * TAU);
 
+fn select(field: Carried, local: bool) -> Carried {
+    if local {
+        field.with_local_curl().unwrap()
+    } else {
+        field
+    }
+}
+
 /// A wave along x: displacement, velocity along x and y as functions of q.
 struct Wave<'a> {
     cells: usize,
@@ -120,6 +128,12 @@ fn part(points: impl Iterator<Item = (f64, f64, f64)>, wave: fn(f64) -> f64) -> 
 /// of the gas falls as 1/a².
 #[test]
 fn a_field_in_uniform_gas_only_expands() {
+    for local in [false, true] {
+        expansion(local);
+    }
+}
+
+fn expansion(local: bool) {
     let mut universe = Wave {
         cells: 12,
         first: 0.1,
@@ -146,7 +160,7 @@ fn a_field_in_uniform_gas_only_expands() {
         let energies = [field.summary(&u.gas, [0.0; 3]).energy, u.energy().thermal];
         (all, energies.map(|e| e / u.a.powi(2)))
     };
-    universe.carry(start).unwrap();
+    universe.carry(select(start, local)).unwrap();
     let (before, old) = measure(&universe);
     while universe.a < 0.2 {
         universe.step(0.2).unwrap();
@@ -162,7 +176,7 @@ fn a_field_in_uniform_gas_only_expands() {
 
 /// Mean error of B along the layers over the compressed field, just before the first shells
 /// meet at a = 1.
-fn frozen(cells: usize, end: f64) -> f64 {
+fn frozen(cells: usize, end: f64, local: bool) -> f64 {
     let shift = |q: f64| -0.1 / TAU * (TAU * q).sin();
     let mut universe = Wave {
         cells,
@@ -184,9 +198,8 @@ fn frozen(cells: usize, end: f64) -> f64 {
         }
         [0.0, 0.0, mean[1] * (x - q)]
     });
-    universe
-        .carry(first.with_mean(&universe.gas, mean).unwrap())
-        .unwrap();
+    let first = first.with_mean(&universe.gas, mean).unwrap();
+    universe.carry(select(first, local)).unwrap();
     while universe.a < end {
         universe.step(end).unwrap();
     }
@@ -218,13 +231,21 @@ fn frozen(cells: usize, end: f64) -> f64 {
 #[test]
 #[cfg_attr(debug_assertions, ignore = "takes a minute: run with --release")]
 fn a_field_is_frozen_into_collapsing_gas() {
-    let [coarse, fine] = [16, 32].map(|cells| frozen(cells, 0.6));
-    assert!(fine < 0.02 && fine < 0.4 * coarse);
+    for local in [false, true] {
+        let [coarse, fine] = [16, 32].map(|cells| frozen(cells, 0.6, local));
+        assert!(fine < 0.02 && fine < 0.4 * coarse);
+    }
 }
 
 /// Sound and gravity act along x, and the field is along y.
 #[test]
 fn compression_works_against_the_field() {
+    for local in [false, true] {
+        compression(local);
+    }
+}
+
+fn compression(local: bool) {
     let (first, end, size) = (0.1_f64, 0.2_f64, 0.01);
     let sound = 0.5 * (1.5 * first).sqrt() / TAU;
     let shift = |q: f64| -size / TAU * (TAU * q).sin();
@@ -244,7 +265,7 @@ fn compression_works_against_the_field() {
             let mean = [0.0, (first * alfven * PART).sqrt(), 0.0];
             let start = Carried::new(&universe.gas, |[x, _, _]| [0.0, 0.0, mean[1] * shift(x)]);
             let start = start.with_mean(&universe.gas, mean).unwrap();
-            let mut start = start.damped(&universe.gas).unwrap();
+            let mut start = select(start, local).damped(&universe.gas).unwrap();
             start.careful = false;
             universe.carry(start).unwrap();
         }
@@ -297,7 +318,7 @@ fn compression_works_against_the_field() {
 }
 
 /// Errors of speed and field of a wave along the field, with motion along y.
-fn alfven(cells: usize) -> [f64; 2] {
+fn alfven(cells: usize, local: bool) -> [f64; 2] {
     let (first, end) = (0.1_f64, 0.2_f64);
     let sound = 0.2;
     // It should turn by about one radian: k b ∫ √a ds with da/ds = a^1.5 is k b ln(end/first).
@@ -316,7 +337,7 @@ fn alfven(cells: usize) -> [f64; 2] {
     let mean = [(first * PART).sqrt() * b, 0.0, 0.0];
     let field = Carried::uniform(&universe.gas, mean).unwrap();
     universe
-        .carry(field.damped(&universe.gas).unwrap())
+        .carry(select(field, local).damped(&universe.gas).unwrap())
         .unwrap();
     let before = balance(&universe);
     while universe.a < end {
@@ -358,10 +379,12 @@ fn alfven(cells: usize) -> [f64; 2] {
 #[test]
 #[cfg_attr(debug_assertions, ignore = "takes a minute: run with --release")]
 fn an_alfven_wave_feels_the_expansion() {
-    let [coarse, fine] = [16, 32].map(alfven);
-    println!("alfven: errors {coarse:.3?} {fine:.3?}");
-    for k in 0..2 {
-        assert!(fine[k] < 0.02 && fine[k] < 0.4 * coarse[k]);
+    for local in [false, true] {
+        let [coarse, fine] = [16, 32].map(|cells| alfven(cells, local));
+        println!("alfven: local={local} errors {coarse:.3?} {fine:.3?}");
+        for k in 0..2 {
+            assert!(fine[k] < 0.02 && fine[k] < 0.4 * coarse[k]);
+        }
     }
 }
 
@@ -396,6 +419,11 @@ fn a_uniform_field_survives_in_a_file() {
         assert!(Carried::from_bytes(&bytes, b"state") == Ok(field));
         assert!(Carried::from_bytes(&bytes, b"other").is_err());
     }
+    let local = start().unwrap().with_local_curl().unwrap().damped(gas).unwrap();
+    let bytes = local.to_bytes(b"state");
+    assert_eq!(&bytes[..8], b"carryA07");
+    assert!(Carried::from_bytes(&bytes, b"other").is_err());
+    assert_eq!(Carried::from_bytes(&bytes, b"state"), Ok(local));
     // Walls and a uniform field do not go together.
     let closed = Gas::restore(
         Domain::cube(1.0, false),

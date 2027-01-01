@@ -30,6 +30,15 @@ pub fn interior_curl(points: &[(Vec3, Vec3)], h: f64) -> Result<Vec3, &'static s
 /// The fit itself, in units of `h`: the value, the three slopes, the second
 /// derivatives xx, yy and zz, and the mixed ones xy, xz and yz.
 pub(super) fn quadratic(points: &[(Vec3, Vec3)], h: f64) -> Result<[[f64; 3]; 10], &'static str> {
+    weighted_quadratic(points, h, false)
+}
+
+/// The local variant downweights the outer part of the same stencil.
+pub(super) fn weighted_quadratic(
+    points: &[(Vec3, Vec3)],
+    h: f64,
+    local: bool,
+) -> Result<[[f64; 3]; 10], &'static str> {
     if points.len() < 12 || !h.is_finite() || h <= 0.0 {
         return Err("insufficient quadratic support");
     }
@@ -38,7 +47,12 @@ pub(super) fn quadratic(points: &[(Vec3, Vec3)], h: f64) -> Result<[[f64; 3]; 10
         .map(|&(offset, [a, b, c])| {
             let d = scale(1. / h, offset);
             let [x, y, z] = d;
-            let w = 1. / (1. + dot(d, d)).sqrt().sqrt();
+            let radius = 1. + dot(d, d);
+            let w = if local {
+                1. / radius.powi(3)
+            } else {
+                1. / radius.sqrt().sqrt()
+            };
             [
                 1.,
                 x,

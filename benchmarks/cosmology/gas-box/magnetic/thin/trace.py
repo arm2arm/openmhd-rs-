@@ -24,7 +24,7 @@ def digest(path):
 
 def potential(path, a, n):
     raw = path.with_suffix(".field").read_bytes()
-    assert raw[:8] == b"carryA06" and raw[8:40].hex() == digest(path)
+    assert raw[:8] in (b"carryA06", b"carryA07") and raw[8:40].hex() == digest(path)
     assert raw[-32:] == hashlib.sha256(raw[:-32]).digest()
     assert int.from_bytes(raw[144:152], "little") == n
     unit = np.sqrt(a) * SEED * GAUSS
