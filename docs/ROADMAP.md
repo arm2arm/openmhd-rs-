@@ -1824,6 +1824,11 @@ threshold choice under UV, physical enriched multiphase gas and converged
 galaxy population remain open.
 
 - [ ] [#546](https://github.com/arm2arm/openmhd-rs-/issues/546) Couple the evolving ultraviolet background to H I, He I and He II ionization and heating. Specify the treatment before the table begins, resolve the reionization transitions in time and check the thermal history, energy budget and star formation threshold. Verify that serial, MPI and restarted runs use the same rates. Use a matched zero-UV control.
+  - In [12 evolving 64³ histories](../benchmarks/cosmology/ultraviolet/onset/volume/evolving/README.md)
+    under synthetic UV or zero UV, all fixed controls matched the archived
+    histories. With UV the moving ionized target reduced gross formation
+    by 75.0–78.2%. The atomic target produced none. The default stays
+    fixed. Physical reionization and a resolved population remain open.
   - The [wind-enabled threshold check](../benchmarks/cosmology/ultraviolet/onset/volume/README.md)
     recovered the box calibration of 0.049076 H cm⁻³. The synthetic UV
     pressure exceeds its ionized target by 14.69% at a = 0.205.

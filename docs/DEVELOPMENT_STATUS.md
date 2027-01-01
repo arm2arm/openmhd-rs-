@@ -60,6 +60,12 @@ the returned metals. The abundance dependence is artificial.
 
 ### UV and the star formation threshold
 
+In [12 matched evolving runs](../benchmarks/cosmology/ultraviolet/onset/volume/evolving/README.md)
+the moving ionized pressure match reduced gross stellar formation by
+75.0% and 78.2% under synthetic UV. The atomic match produced no
+stars on either clock. Only one seed was tested. The fixed rule
+remains the default.
+
 The [wind-enabled source check](../benchmarks/cosmology/ultraviolet/onset/volume/README.md)
 passed on five saved snapshots. On the standard 64³ endpoint, switching
 the field at fixed threshold reduced smooth formation by 0.054%.

@@ -1,0 +1,352 @@
+{
+  "cases": {
+    "box-fine-27-atomic": {
+      "dense": 1,
+      "gas_fraction": 0.9999999880367572,
+      "gross_msun": 0.0,
+      "pressure": {
+        "first": 0.08809305461228531,
+        "last": 0.08811467738794118
+      },
+      "sink_mass": 0.002,
+      "stars": 0,
+      "thermal": 10435618.378356794,
+      "vs_27": {
+        "gross_msun": null,
+        "thermal": 0.0
+      },
+      "vs_fixed": {
+        "gross_msun": -1.0,
+        "thermal": -0.0005706384637687087
+      },
+      "vs_zero": {
+        "gross_msun": null,
+        "thermal": 0.07861779529750765
+      }
+    },
+    "box-fine-27-fixed": {
+      "dense": 14,
+      "gas_fraction": 0.9999987917124802,
+      "gross_msun": 1492463831.1987638,
+      "pressure": null,
+      "sink_mass": 0.002,
+      "stars": 2,
+      "thermal": 10441576.743669124,
+      "vs_27": {
+        "gross_msun": 0.0,
+        "thermal": 0.0
+      },
+      "vs_fixed": {
+        "gross_msun": 0.0,
+        "thermal": 0.0
+      },
+      "vs_zero": {
+        "gross_msun": -0.004636111210406233,
+        "thermal": 0.0785591541567608
+      }
+    },
+    "box-fine-27-ionized": {
+      "dense": 6,
+      "gas_fraction": 0.9999993898746186,
+      "gross_msun": 373731965.1413654,
+      "pressure": {
+        "first": 0.06418648726945791,
+        "last": 0.06485230631423589
+      },
+      "sink_mass": 0.002,
+      "stars": 1,
+      "thermal": 10437579.136338865,
+      "vs_27": {
+        "gross_msun": 0.0,
+        "thermal": 0.0
+      },
+      "vs_fixed": {
+        "gross_msun": -0.7495872547603517,
+        "thermal": -0.00038285475732223505
+      },
+      "vs_zero": {
+        "gross_msun": -0.7508439684734712,
+        "thermal": 0.07814616619286617
+      }
+    },
+    "box-fine-54-atomic": {
+      "dense": 1,
+      "gas_fraction": 0.9999999880367572,
+      "gross_msun": 0.0,
+      "pressure": {
+        "first": 0.08809316628386436,
+        "last": 0.08811467738794118
+      },
+      "sink_mass": 0.002,
+      "stars": 0,
+      "thermal": 10394846.64798493,
+      "vs_27": {
+        "gross_msun": null,
+        "thermal": -0.003906977899500814
+      },
+      "vs_fixed": {
+        "gross_msun": -1.0,
+        "thermal": -0.000704660979347574
+      },
+      "vs_zero": {
+        "gross_msun": null,
+        "thermal": 0.07949927742618458
+      }
+    },
+    "box-fine-54-fixed": {
+      "dense": 14,
+      "gas_fraction": 0.9999987917124802,
+      "gross_msun": 1581780561.6550994,
+      "pressure": null,
+      "sink_mass": 0.002,
+      "stars": 2,
+      "thermal": 10402176.655974675,
+      "vs_27": {
+        "gross_msun": 0.05984515576809345,
+        "thermal": -0.003773384869132737
+      },
+      "vs_fixed": {
+        "gross_msun": 0.0,
+        "thermal": 0.0
+      },
+      "vs_zero": {
+        "gross_msun": -0.004371674469642455,
+        "thermal": 0.07942788692037835
+      }
+    },
+    "box-fine-54-ionized": {
+      "dense": 6,
+      "gas_fraction": 0.9999999880367572,
+      "gross_msun": 344609418.7674609,
+      "pressure": {
+        "first": 0.06417330433704979,
+        "last": 0.06485230631423589
+      },
+      "sink_mass": 0.002,
+      "stars": 0,
+      "thermal": 10396849.304985844,
+      "vs_27": {
+        "gross_msun": -0.07792361662960465,
+        "thermal": -0.0039022297048957634
+      },
+      "vs_fixed": {
+        "gross_msun": -0.7821382895191998,
+        "thermal": -0.0005121381000361604
+      },
+      "vs_zero": {
+        "gross_msun": -0.7865866038548931,
+        "thermal": 0.07887632590401933
+      }
+    },
+    "box-zero-27-atomic": {
+      "dense": 0,
+      "gas_fraction": 0.9999999880367572,
+      "gross_msun": 0.0,
+      "pressure": {
+        "first": 0.2538126831733985,
+        "last": 0.25382074862675835
+      },
+      "sink_mass": 0.002,
+      "stars": 0,
+      "thermal": 9674991.849618437,
+      "vs_27": {
+        "gross_msun": null,
+        "thermal": 0.0
+      },
+      "vs_fixed": {
+        "gross_msun": -1.0,
+        "thermal": -0.0006249743722915309
+      },
+      "vs_zero": {
+        "gross_msun": null,
+        "thermal": 0.0
+      }
+    },
+    "box-zero-27-fixed": {
+      "dense": 14,
+      "gas_fraction": 0.9999987917124802,
+      "gross_msun": 1499415287.2209032,
+      "pressure": null,
+      "sink_mass": 0.002,
+      "stars": 2,
+      "thermal": 9681042.252923585,
+      "vs_27": {
+        "gross_msun": 0.0,
+        "thermal": 0.0
+      },
+      "vs_fixed": {
+        "gross_msun": 0.0,
+        "thermal": 0.0
+      },
+      "vs_zero": {
+        "gross_msun": 0.0,
+        "thermal": 0.0
+      }
+    },
+    "box-zero-27-ionized": {
+      "dense": 14,
+      "gas_fraction": 0.9999987917124802,
+      "gross_msun": 1499991643.1947677,
+      "pressure": {
+        "first": 0.0490350939390911,
+        "last": 0.0490387773653513
+      },
+      "sink_mass": 0.002,
+      "stars": 2,
+      "thermal": 9681042.759903224,
+      "vs_27": {
+        "gross_msun": 0.0,
+        "thermal": 0.0
+      },
+      "vs_fixed": {
+        "gross_msun": 0.0003843871532968058,
+        "thermal": 5.236829108534413e-08
+      },
+      "vs_zero": {
+        "gross_msun": 0.0,
+        "thermal": 0.0
+      }
+    },
+    "box-zero-54-atomic": {
+      "dense": 0,
+      "gas_fraction": 0.9999999880367572,
+      "gross_msun": 0.0,
+      "pressure": {
+        "first": 0.25381251277610223,
+        "last": 0.25382074862675835
+      },
+      "sink_mass": 0.002,
+      "stars": 0,
+      "thermal": 9629322.469551835,
+      "vs_27": {
+        "gross_msun": null,
+        "thermal": -0.004720353337393527
+      },
+      "vs_fixed": {
+        "gross_msun": -1.0,
+        "thermal": -0.0007707473595743359
+      },
+      "vs_zero": {
+        "gross_msun": null,
+        "thermal": 0.0
+      }
+    },
+    "box-zero-54-fixed": {
+      "dense": 14,
+      "gas_fraction": 0.9999987917124802,
+      "gross_msun": 1588725954.3489852,
+      "pressure": null,
+      "sink_mass": 0.002,
+      "stars": 2,
+      "thermal": 9636749.969145432,
+      "vs_27": {
+        "gross_msun": 0.05956366317540701,
+        "thermal": -0.0045751565400695875
+      },
+      "vs_fixed": {
+        "gross_msun": 0.0,
+        "thermal": 0.0
+      },
+      "vs_zero": {
+        "gross_msun": 0.0,
+        "thermal": 0.0
+      }
+    },
+    "box-zero-54-ionized": {
+      "dense": 14,
+      "gas_fraction": 0.9999987917124802,
+      "gross_msun": 1614750643.5498047,
+      "pressure": {
+        "first": 0.049035016120046244,
+        "last": 0.0490387773653513
+      },
+      "sink_mass": 0.002,
+      "stars": 2,
+      "thermal": 9636738.758053705,
+      "vs_27": {
+        "gross_msun": 0.07650642646956134,
+        "thermal": -0.004576366714649442
+      },
+      "vs_fixed": {
+        "gross_msun": 0.016380854816137044,
+        "thermal": -1.1633685384505762e-06
+      },
+      "vs_zero": {
+        "gross_msun": 0.0,
+        "thermal": 0.0
+      }
+    },
+    "control-atomic": {
+      "dense": 0,
+      "gas_fraction": 0.9999999880367572,
+      "gross_msun": 0.0,
+      "pressure": {
+        "first": 0.08809305461228531,
+        "last": 0.08811467738794118
+      },
+      "sink_mass": 0.002,
+      "stars": 0,
+      "thermal": 4044560.418704304
+    },
+    "control-fixed": {
+      "dense": 0,
+      "gas_fraction": 0.9999999880367572,
+      "gross_msun": 0.0,
+      "pressure": null,
+      "sink_mass": 0.002,
+      "stars": 0,
+      "thermal": 4044560.418704304
+    },
+    "control-ionized": {
+      "dense": 0,
+      "gas_fraction": 0.9999999880367572,
+      "gross_msun": 0.0,
+      "pressure": {
+        "first": 0.0490350939390911,
+        "last": 0.0490387773653513
+      },
+      "sink_mass": 0.002,
+      "stars": 0,
+      "thermal": 3427159.419173177
+    },
+    "control-resume": {
+      "dense": 0,
+      "gas_fraction": 0.9999999880367572,
+      "gross_msun": 0.0,
+      "pressure": {
+        "first": 0.08809305461228531,
+        "last": 0.08811467738794118
+      },
+      "sink_mass": 0.002,
+      "stars": 0,
+      "thermal": 4044560.418704304
+    }
+  },
+  "inputs": {
+    "box-fine-27-atomic.json": "31b6c15e91db0da0e70c67de18d7cce78a4f19b7afb6a799edec0330b5e1e870",
+    "box-fine-27-fixed.json": "45bb1e332be568f47fc20c3b3ddd96b23836291d0ffc7566931261bab2f56913",
+    "box-fine-27-ionized.json": "9eb8de5c883cf39e0a346367e0e4251180086b8d5d06f1e1e9f79b66e8f34106",
+    "box-fine-54-atomic.json": "f9f6f711e160b2b3c5b9fd4b6f4d6c6f13e99b1b20ba6f00b1d0545c7e62ddc8",
+    "box-fine-54-fixed.json": "7fddd9d4a7536815bbe078cdcd2fd60de9a9ea8d165288ce51443c675926d6c9",
+    "box-fine-54-ionized.json": "4cb0dca3f6b0a0dfbc431236dc12e71bc0ede4bf08bad871d086cc9946acb9ea",
+    "box-zero-27-atomic.json": "b7029390b16c73315e6d61eb6ce6ca2e3ae4b2e583bcdebc68496091483d6860",
+    "box-zero-27-fixed.json": "99d2b678d361f12257e74426672682f0adfa036c8e2f128cf2d57208570f3870",
+    "box-zero-27-ionized.json": "68bfb34c8c53bd84a189c75ca88f93f6932828a3f6355937d6f577cad17e0725",
+    "box-zero-54-atomic.json": "05e9e7feed7f26db7995fe0fd66267f3404c8a63577eaa308025a02c33bc4bb7",
+    "box-zero-54-fixed.json": "44d1cd0e76280633ec070575b7e0f97da5c72b89af85377b6b84c10bde507640",
+    "box-zero-54-ionized.json": "7fc76df99f940d2776a82191611b58340252bde72345be8c9bd0bdb8b56f139d",
+    "control-atomic.json": "69f2540c7c5c143dcab567ce2052546f37d0b5692087a67a55638c6679d1671f",
+    "control-fixed.json": "058d7cca5882aae4e708d92823979e8368ed246576e69f71438d5183a09f09f2",
+    "control-ionized.json": "791ad1d69114cdb2270921872301d4daa57ff317efd2bbffae9557144af3103b",
+    "control-resume.json": "625d9efcf3f547c1efb41ac7ef5010a4d1afc24c330dcfbc647a3ddb944bcc1e",
+    "receipts.json": "abe06f8084c47a35a310493ec61148b422f4dda22e0a8904f82f8fd9770b7e3c",
+    "reduce.py": "3668a32ad38dc42bd52acfacc77767cc8c206e9df6f2e6f84ef93a6a70918887",
+    "reference.json": "2b356893e6cc1957a52ecc640ec039fec0d5de78a665d28563ae013c68907383"
+  },
+  "matched_restart": true,
+  "passed": true,
+  "peak_baryon_error": 4.369611175888952e-14,
+  "peak_pressure_error": 2.886579864025407e-15,
+  "peak_source_error": 4.334847750838361e-16,
+  "pressure_epochs": 405
+}
