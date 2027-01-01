@@ -10,6 +10,9 @@ ended with 14 cells above threshold.
 [Matched initial phases and location](parents/PROVENANCE.md) ·
 [Lookups and units](../MODEL.md) · [Replay](../../ultraviolet/REPLAY.md)
 
+The [hot carbon experiment](fuel/README.md) measures the effect of
+composition on a conditional black hole fuel rate in uniform gas.
+
 ## What changes in the solver
 
 The [thermal history](../../../../crates/galaxy-sim/src/cosmic/thermal.rs)

@@ -1825,6 +1825,12 @@ galaxy population remain open.
 
 - [ ] [#546](https://github.com/arm2arm/openmhd-rs-/issues/546) Couple the evolving ultraviolet background to H I, He I and He II ionization and heating. Specify the treatment before the table begins, resolve the reionization transitions in time and check the thermal history, energy budget and star formation threshold. Verify that serial, MPI and restarted runs use the same rates. Use a matched zero-UV control.
 - [ ] [#547](https://github.com/arm2arm/openmhd-rs-/issues/547) Add cooling and heating tables that depend on physical density, temperature, redshift and metallicity. Record composition, radiation, units, provenance and input hashes. Test interpolation and bounds, recover the matched primordial limit and measure enriched gas cooling times, equilibrium, energy conservation and convergence in a matched expanding volume. Count each UV and microwave term once.
+  - In [uniform hot gas](../benchmarks/cosmology/cooling-tables/coupled/fuel/README.md)
+    carbon increased the integrated cooling loss by 0.347% and the
+    conditional Bondi rate by 0.00151%. The initial serial comparison
+    failed exact budget agreement. Four pairs using the divided solver
+    at both rank counts agreed exactly. A prescribed host and zero
+    ionizing radiation leave the forming-galaxy comparison open.
 
 - [ ] Combine the validated C2 solver with the cooling, multiphase interstellar medium, star formation and feedback model after its one-zone and isolated-galaxy tests pass. [Galaxy physics stages G3 and G4](GALAXY_MERGER_PLAN.md#dependency-order-and-acceptance)
   - The one-cell part exists since 24 December: primordial cooling, the two-phase gas of Springel & Hernquist (2003), star formation, supernova heating and metals. It passes its [registered checks](../benchmarks/g3/one-zone/README.md). A separate gas solver without a magnetic field now uses it in three-dimensional galaxies with gravity and star particles. One galaxy [keeps its disk for 1 Gyr](../benchmarks/galaxy/merger-3d/README.md) at two resolutions. Two of them [merge within 2.5 Gyr](../benchmarks/galaxy/merger-3d/README.md#two-galaxies-merge) at both resolutions. The starburst peak increases from 13.8 to 16.8 solar masses per year. In isolated galaxies, black holes that grow, heat the gas and merge exist since 25 December ([plan](galaxy/BLACK_HOLES.md), [results](../benchmarks/galaxy/black-holes/README.md)). The heated bubble failed on 32³ and passed on 64³ under its registered amendment.

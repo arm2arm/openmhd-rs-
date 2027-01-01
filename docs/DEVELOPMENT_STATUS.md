@@ -49,6 +49,18 @@ Inside 200 physical kpc/h the median changes across eight haloes
 were 5.84 and 4.01 parts per million of absolute work. The effect on halo
 profiles over an entire evolution remains unmeasured.
 
+### Cooling and black hole fuel
+
+The [hot carbon experiment](../benchmarks/cosmology/cooling-tables/coupled/fuel/README.md)
+found a 0.347% increase in radiation loss and a 0.00151% increase in
+the conditional Bondi rate. Doubling the grid resolution reduced the
+rate by 0.823% as the 40-neighbour radius halved. The initial serial
+and MPI comparison failed exact agreement in two radiation totals.
+All 16 cases using divided ownership passed, including four exact
+rank comparisons. The gas formed no stars. A prescribed stellar host
+activated the sink after expansion. Physical UV, multiphase gas and
+growth in a live halo remain open.
+
 ### Where the parallel work stands
 
 On 1 January 2027 at 08:04 UTC GitHub listed 16 open issues and two open

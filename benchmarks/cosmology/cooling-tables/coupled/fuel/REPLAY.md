@@ -62,3 +62,14 @@ eligibility for the K08 experiment.
 | SAMPLE | Host mass, kernel radius in physical kpc/h, density in kg/m³, sound speed in m/s, Bondi and Eddington rates in kg/s |
 | TRANSFER | Seed mass, accreted mass, heat, swallowed energy, scaled net transfer |
 | SINK | Final mass, stored carbon mass, scaled kinetic energy |
+
+## Repeating the divided comparison from the saved cases
+
+Stage [cases.json](evidence/cases.json), [receipts.json](evidence/receipts.json),
+[the three-rank reference](evidence/serial/carbon-16-4-3.json) as
+`reference.json`, [case.py](case.py) and [reduce.py](reduce.py) in a
+fresh directory. Run `timeout 900 python3 -Bu reduce.py` on REANA with
+one CPU, 2 GiB and one thread per library. Compare the output digest
+with [the reduction receipt](evidence/reduction.json). Ratios in
+[the summary](evidence/summary.json) are numerator divided by denominator
+minus one. Each table key names the numerator first.
