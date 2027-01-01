@@ -1724,6 +1724,12 @@ zero-field subset of steps 1 and 2. Register each extension before running.
   cells in the guide case lost log entropy. General cosmological gauge
   cleaning and energy convergence remain open. The separate gas solver without a magnetic field has run the
   [matched box against AREPO](../benchmarks/cosmology/gas-box/arepo/README.md). Two of its seven limits failed.
+  In the [nonradiative z = 1.5 comparison](../benchmarks/cosmology/formation-history/host/matched/ancestry/native/epoch7/README.md),
+  original dark IDs identify all eight lower-mass reference pairs and
+  the one higher-mass pair across both grids. The largest gas power
+  difference below 0.4 h/Mpc falls from 8.22% to 2.67%. All eight groups
+  have higher associated gas fractions in OpenMHD at both resolutions.
+  The result leaves C2 open.
   With a [magnetic field](../benchmarks/cosmology/gas-box/magnetic/README.md) the 64³ box keeps its own limits, but three of
   thirteen against AREPO fail. In the thinnest gas the field is 1.6 to 1.7 times too strong.
   The [serial dark gravity controls](../benchmarks/cosmology/gas-box/magnetic/clocks/README.md)

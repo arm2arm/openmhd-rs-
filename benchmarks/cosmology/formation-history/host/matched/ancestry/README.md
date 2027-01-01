@@ -9,7 +9,9 @@ OpenMHD snapshots lack IDs after sorting.
 The [new native OpenMHD pair](native/README.md) preserves ID
 companions through z = 10 and a four-rank C3 import. Its comparison
 with the first two AREPO outputs is separate from the late-time
-reference results below.
+reference results below. The [continuation to z = 1.5](native/epoch7/README.md)
+matches the same haloes in both codes and measures the remaining
+gas-fraction discrepancy.
 
 [![Mass in matched groups and membership discrepancies for 34 reference pairs](evidence/membership.png)](evidence/membership.png)
 

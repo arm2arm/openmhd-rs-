@@ -169,9 +169,17 @@ The other eligible coarse group contains 117 members. Its partner
 at the lower cut has only 788. A single high-mass pair is a first
 comparison target, too small for a population convergence result.
 
+## Continuation to the first shared high-mass target
+
+On 1 January 2027 the [two continuations to a = 0.4](epoch7/README.md)
+recovered all eight lower-cut reference pairs and the one higher-cut
+pair. The associated gas fractions remain higher in OpenMHD for all
+eight at both resolutions. The estimates below describe the earlier
+planning stage.
+
 ## Cost to reach the next target
 
-Prefer the native a = 0.4 output for the next comparison with 007.
+The original plan chose the native a = 0.4 output for comparison with 007.
 Use the checked z = 10 restart pairs, original opening files and
 motion marker with the same executable and `--dark-ids`. Preserve
 all intervening outputs. The two unrefined C2 jobs requested 24 and
@@ -192,7 +200,7 @@ The [32³](evidence/cost-32.json), [64³](evidence/cost-64.json)
 and [007](evidence/target-7.json) reports give the historical times
 and the arithmetic used for each estimate. The a = 0.4 comparison
 looks feasible in two independent jobs with a larger time allocation
-than this experiment. No extension was launched. These estimates
+than this experiment. The extension ran separately on 1 January. These estimates
 apply only to the nonradiative C2 runs. They do not predict the cost
 of C3 source physics or a distributed evolution.
 

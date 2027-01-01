@@ -17,9 +17,21 @@ The [1 January workspace tests](../benchmarks/cosmology/formation-history/magnet
 on REANA passed 2,102 root and four MPI tests. The harness skipped
 114 ignored tests. The scientific limits below remain separate.
 
+### Nonradiative halo comparison on 1 January
+
+[Both ID-tracked boxes reached redshift 1.5](../benchmarks/cosmology/formation-history/host/matched/ancestry/native/epoch7/README.md).
+OpenMHD recovered all eight AREPO pairs at 64 / 512 dark members
+and the single pair at 100 / 800. Another OpenMHD pair straddled
+the fine-grid cutoff between codes. The largest gas power difference
+below 0.4 h/Mpc fell from 8.22% at 32³ to 2.67% at 64³. In every
+matched group the associated gas fraction stayed higher in OpenMHD
+under all four measurement choices. A comparison of enclosed gas
+profiles at common radii would help separate the role of the group
+definition. These runs used no magnetic field or stellar feedback.
+
 ### Where the parallel work stands
 
-On 1 January 2027 at 05:20 UTC GitHub listed 16 open issues and two open
+On 1 January 2027 at 06:48 UTC GitHub listed 16 open issues and two open
 pull requests. Ten issues cover parallel magnetic work. The roadmap
 has 136 of 145 checked items. Issues and roadmap items have different
 scopes.
