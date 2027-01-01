@@ -1,0 +1,459 @@
+diff --git a/crates/galaxy-sim/examples/cosmic-box.rs b/crates/galaxy-sim/examples/cosmic-box.rs
+index 06bc4f1887f0ecb6bcc5b85a61ee2600b628e028..003859033f43e345a6a6082ba837b4ee7ad7dc75 100644
+--- a/crates/galaxy-sim/examples/cosmic-box.rs
++++ b/crates/galaxy-sim/examples/cosmic-box.rs
+@@ -23,6 +23,8 @@
+ //! everywhere, along z, and `SEED` is the comoving field a² B in units of h gauss. It needs a
+ //! single process. `history.tsv` then has more columns, see [`Seen`], and next to every
+ //! `a-N.NNNN.bin` the file `b-N.NNNN.bin` has the comoving field of the cells in h gauss.
++//! Append `--local-curl` for the experimental local quadratic fit on the serial
++//! shared clock. Supply the same switch on restart.
+ //! Keep the matching `.field` file with each snapshot or restart. The gas bytes alone
+ //! cannot distinguish a magnetic box from a hydrodynamic one.
+ //!
+@@ -988,6 +990,7 @@ pub fn run(args: &[String]) -> Result<()> {
+     let mut k08 = None;
+     let mut gravity = GravityClock::Shared;
+     let mut seed = None;
++    let mut local_curl = false;
+     let stars = match (kind, extra) {
+         ("gas-magnetic", [value, flags @ ..]) => {
+             if peers::current().is_some_and(|p| p.size() > 1) {
+@@ -999,6 +1002,7 @@ pub fn run(args: &[String]) -> Result<()> {
+             }
+             seed = Some(field);
+             match flags {
++                [flag] if flag == "--local-curl" => local_curl = true,
+                 [] => {}
+                 [flag, eta, maximum] if flag == "--dark-blocks" => {
+                     gravity = Some(block_clock(eta, maximum)?).into();
+@@ -1255,8 +1259,17 @@ pub fn run(args: &[String]) -> Result<()> {
+                 Carried::from_bytes(&fs::read(magnetic(&restart))?, &fs::read(&restart)?)?
+             } else {
+                 let mean = [0.0, 0.0, FIRST.sqrt() * seed * gauss()];
+-                Carried::uniform(&run.gas, mean)?.damped(&run.gas)?
++                let field = Carried::uniform(&run.gas, mean)?;
++                let field = if local_curl {
++                    field.with_local_curl()?
++                } else {
++                    field
++                };
++                field.damped(&run.gas)?
+             };
++            if field.local_curl() != local_curl {
++                return Err("different magnetic curl on restart".into());
++            }
+             run.carry(field)?;
+         }
+         run
+diff --git a/crates/galaxy-sim/src/magnetic/carried.rs b/crates/galaxy-sim/src/magnetic/carried.rs
+index 08d7767d0e2298cd87628a004dfa1a8b3cdf8a68..6f006042eb9ef73d389bddddfd2d99612a815bdb 100644
+--- a/crates/galaxy-sim/src/magnetic/carried.rs
++++ b/crates/galaxy-sim/src/magnetic/carried.rs
+@@ -24,7 +24,7 @@
+ //!
+ //! This is a scheme of this project and not the one of Springel, Mayer & Pakmor (2026).
+
+-use super::resolution::{quadratic, rings};
++use super::resolution::{rings, weighted_quadratic};
+ use crate::{
+     gas::{Gas, checked_gradients, sorted},
+     vector::{Vec3, add, cross, dot, norm, scale, shift, sub},
+@@ -51,18 +51,21 @@ const WALLED: f64 = 1e-4;
+ /// follow the potential. The last kind is for a uniform field or an expanding box. It
+ /// always has the work, the heat and the growth, then 0 or 1 for `careful`, `damped`,
+ /// `force` and `heat`, the three components of the uniform field and `grown`.
+-const KINDS: [(&[u8; 8], usize); 6] = [
++/// A07 uses the A06 layout with the local curl throughout the step.
++const KINDS: [(&[u8; 8], usize); 7] = [
+     (b"carryA01", 0),
+     (b"carryA02", 1),
+     (b"carryA03", 3),
+     (b"carryA04", 4),
+     (b"carryA05", 6),
+     (b"carryA06", 12),
++    (b"carryA07", 12),
+ ];
+
+ /// The potential at the centre of every cell.
+ #[derive(Clone, Debug, PartialEq)]
+ pub struct Carried {
++    local_curl: bool,
+     pub potential: Vec<Vec3>,
+     /// How often a linear fit replaced a quadratic one.
+     pub linear: u64,
+@@ -150,11 +153,8 @@ fn turn(gas: &Gas, i: usize) -> [Vec3; 3] {
+
+ impl Fit {
+     /// None if the field is zero in the cell and in its neighbours, or at a wall.
+-    fn new(
+-        gas: &Gas,
+-        (a, mean): (&[Vec3], Vec3),
+-        i: usize,
+-    ) -> Result<Option<Box<Self>>, &'static str> {
++    fn new(gas: &Gas, field: &Carried, i: usize) -> Result<Option<Box<Self>>, &'static str> {
++        let (a, mean) = (&field.potential, field.mean);
+         let (mut low, mut high) = (a[i], a[i]);
+         for &index in gas.mesh.faces_of(i) {
+             let face = &gas.mesh.faces[index as usize];
+@@ -188,7 +188,7 @@ impl Fit {
+             linear: false,
+             mean,
+         };
+-        let solution = quadratic(&points, h);
++        let solution = weighted_quadratic(&points, h, field.local_curl);
+         if let Ok(all) = solution
+             && all.as_flattened().iter().all(|x| x.is_finite())
+         {
+@@ -252,6 +252,7 @@ impl Carried {
+     pub fn new(gas: &Gas, potential: impl Fn(Vec3) -> Vec3 + Sync) -> Self {
+         let cells = (0..gas.len()).into_par_iter();
+         Self {
++            local_curl: false,
+             potential: cells.map(|i| potential(gas.center(i))).collect(),
+             linear: 0,
+             force: false,
+@@ -270,6 +271,21 @@ impl Carried {
+         Self::new(gas, |_| [0.0; 3]).with_mean(gas, mean)
+     }
+
++    /// Select the C2 local quadratic fit before starting the energy account.
++    /// Use the same fit for the backtrace, force, heat and output.
++    pub fn with_local_curl(mut self) -> Result<Self, &'static str> {
++        if self.heat.is_some() {
++            return Err("select the curl before warming");
++        }
++        self.local_curl = true;
++        Ok(self)
++    }
++
++    /// Whether this field requires the experimental local quadratic fit.
++    pub fn local_curl(&self) -> bool {
++        self.local_curl
++    }
++
+     /// Adds a uniform field to that of the potential.
+     pub fn with_mean(mut self, gas: &Gas, mean: Vec3) -> Result<Self, &'static str> {
+         if gas.domain.periodic != [true; 3] {
+@@ -305,9 +321,7 @@ impl Carried {
+
+     pub(crate) fn fits(&self, gas: &Gas) -> Result<Fits, &'static str> {
+         let cells = (0..gas.len()).into_par_iter();
+-        cells
+-            .map(|i| Fit::new(gas, (&self.potential, self.mean), i))
+-            .collect()
++        cells.map(|i| Fit::new(gas, self, i)).collect()
+     }
+
+     pub(crate) fn before_with(&self, gas: &Gas, fits: Fits) -> Before {
+@@ -424,14 +438,11 @@ impl Carried {
+                 if offset == [0.0; 3] {
+                     return Ok((self.potential[cell], false));
+                 }
+-                Ok(Fit::new(gas, (&self.potential, self.mean), cell)?.map_or(
+-                    ([0.0; 3], false),
+-                    |fit| {
+-                        let a = fit.at(offset);
+-                        let faint = fit.value == [0.0; 3] && norm(a) < least;
+-                        (if faint { [0.0; 3] } else { a }, fit.linear)
+-                    },
+-                ))
++                Ok(Fit::new(gas, self, cell)?.map_or(([0.0; 3], false), |fit| {
++                    let a = fit.at(offset);
++                    let faint = fit.value == [0.0; 3] && norm(a) < least;
++                    (if faint { [0.0; 3] } else { a }, fit.linear)
++                }))
+             })
+             .collect();
+         let rows = rows?;
+@@ -445,7 +456,7 @@ impl Carried {
+     pub fn field(&self, gas: &Gas) -> (Vec<Vec3>, usize) {
+         let all: Vec<_> = (0..gas.len())
+             .into_par_iter()
+-            .map(|i| match Fit::new(gas, (&self.potential, self.mean), i) {
++            .map(|i| match Fit::new(gas, self, i) {
+                 Ok(None) => ([0.0; 3], false),
+                 Ok(Some(fit)) if !fit.linear => (fit.field([0.0; 3]), false),
+                 _ => ([0.0; 3], true),
+@@ -493,6 +504,7 @@ impl Carried {
+     /// The potential as bytes that belong to one restart file.
+     pub fn to_bytes(&self, state: &[u8]) -> Vec<u8> {
+         let kind = match (&self.heat, self.force) {
++            _ if self.local_curl => 6,
+             _ if self.mean != [0.0; 3] || self.grown != 0.0 => 5,
+             (Some(_), _) => 4,
+             (None, true) => 3,
+@@ -501,7 +513,7 @@ impl Carried {
+         let mut out = KINDS[kind].0.to_vec();
+         out.extend(Sha256::digest(state));
+         out.extend(self.linear.to_le_bytes());
+-        if kind == 5 {
++        if kind >= 5 {
+             let [given, taken] = self.heat.as_ref().map_or([0.0; 2], |h| [h.given, h.taken]);
+             let flags = [self.careful, self.damped, self.force, self.heat.is_some()];
+             let [careful, damped, force, heat] = flags.map(f64::from);
+@@ -514,11 +526,11 @@ impl Carried {
+         } else if self.force {
+             out.extend(self.work.to_le_bytes());
+         }
+-        if let Some(heat) = self.heat.as_ref().filter(|_| kind != 5) {
++        if let Some(heat) = self.heat.as_ref().filter(|_| kind < 5) {
+             out.extend(heat.given.to_le_bytes());
+             out.extend(heat.taken.to_le_bytes());
+         }
+-        if self.force && kind != 5 {
++        if self.force && kind < 5 {
+             let flags = [self.careful, self.damped].map(f64::from);
+             let numbers = [self.growth, flags[0], flags[1]];
+             out.extend(numbers.iter().flat_map(|x| x.to_le_bytes()));
+@@ -575,6 +587,7 @@ impl Carried {
+             sums.len().saturating_sub(3)
+         };
+         Ok(Self {
++            local_curl: body.starts_with(b"carryA07"),
+             potential: values.as_chunks().0.to_vec(),
+             linear: u64::from_le_bytes(first),
+             heat: heated.then(|| Heat {
+diff --git a/crates/galaxy-sim/src/magnetic/carried/tests.rs b/crates/galaxy-sim/src/magnetic/carried/tests.rs
+index b47cff7b9e585553dc73ccacbd310b1df2a35db7..dd26b98923c52a6e948a32c793245f3c2492a370 100644
+--- a/crates/galaxy-sim/src/magnetic/carried/tests.rs
++++ b/crates/galaxy-sim/src/magnetic/carried/tests.rs
+@@ -85,6 +85,57 @@ fn seed(x: Vec3) -> (Vec3, Vec3) {
+
+ const MIDDLE: Vec3 = [0.5; 3];
+
++#[test]
++fn local_curl_and_affine_mean_update() {
++    use std::f64::consts::TAU;
++    let gas = Gas::new(
++        Domain::cube(1.0, true),
++        5.0 / 3.0,
++        Motion::Flow,
++        lattice(14),
++        |[x, y, z]| Primitive {
++            density: 1.0,
++            velocity: [-0.3 * x + 0.4 * z, -0.2 * y, 0.0],
++            pressure: 1.0,
++            tracers: [0.0; TRACERS],
++        },
++    )
++    .unwrap();
++    let wave = Carried::new(&gas, |[x, _, _]| [0.0, (TAU * x).sin() / TAU, 0.0]);
++    let exact = |[x, _, _]: Vec3| [0.0, 0.0, (TAU * x).cos()];
++    let wide = error(&wave, &gas, exact);
++    let local = error(&wave.with_local_curl().unwrap(), &gas, exact);
++    println!("periodic curl wide={wide} local={local}");
++    assert!(local < wide);
++
++    // At fixed centres the Heun departure map is M = I - dt K + dt² K²/2.
++    // For upper triangular M the cofactor acting on z is (-M02 M11, 0, M00 M11).
++    let dt = 0.1;
++    let m00 = 1.0 + 0.3 * dt + 0.045 * dt * dt;
++    let m11 = 1.0 + 0.2 * dt + 0.02 * dt * dt;
++    let m02 = -0.4 * dt - 0.06 * dt * dt;
++    let expected = [-m02 * m11, 0.0, m00 * m11];
++    for local in [false, true] {
++        let mut field = Carried::uniform(&gas, [0.0, 0.0, 1.0]).unwrap();
++        if local {
++            field = field.with_local_curl().unwrap();
++        }
++        let before = field.before(&gas).unwrap();
++        field.advance(&before, &gas, dt).unwrap();
++        let (values, failed) = field.field(&gas);
++        assert_eq!(failed, 0);
++        // Avoid the periodic jump of this non-periodic manufactured velocity.
++        let mut checked = 0;
++        for (i, b) in values.iter().enumerate() {
++            if norm(sub(gas.center(i), MIDDLE)) < 0.1 {
++                assert!(norm(sub(*b, expected)) < 1e-11, "{b:?} vs {expected:?}");
++                checked += 1;
++            }
++        }
++        assert!(checked > 0);
++    }
++}
++
+ /// Jittered lattice. The largest move is a fifth of a cell.
+ pub(super) fn lattice(n: usize) -> Vec<Vec3> {
+     seeded_lattice(n, 11)
+diff --git a/crates/galaxy-sim/src/magnetic/resolution.rs b/crates/galaxy-sim/src/magnetic/resolution.rs
+index b9e53547fa20603cd8eb6a6f35f9fa9833f1d905..e06248cc0024166dcc57866ebe45d4484e73fe50 100644
+--- a/crates/galaxy-sim/src/magnetic/resolution.rs
++++ b/crates/galaxy-sim/src/magnetic/resolution.rs
+@@ -30,6 +30,15 @@ pub fn interior_curl(points: &[(Vec3, Vec3)], h: f64) -> Result<Vec3, &'static s
+ /// The fit itself, in units of `h`: the value, the three slopes, the second
+ /// derivatives xx, yy and zz, and the mixed ones xy, xz and yz.
+ pub(super) fn quadratic(points: &[(Vec3, Vec3)], h: f64) -> Result<[[f64; 3]; 10], &'static str> {
++    weighted_quadratic(points, h, false)
++}
++
++/// The local variant downweights the outer part of the same stencil.
++pub(super) fn weighted_quadratic(
++    points: &[(Vec3, Vec3)],
++    h: f64,
++    local: bool,
++) -> Result<[[f64; 3]; 10], &'static str> {
+     if points.len() < 12 || !h.is_finite() || h <= 0.0 {
+         return Err("insufficient quadratic support");
+     }
+@@ -38,7 +47,12 @@ pub(super) fn quadratic(points: &[(Vec3, Vec3)], h: f64) -> Result<[[f64; 3]; 10
+         .map(|&(offset, [a, b, c])| {
+             let d = scale(1. / h, offset);
+             let [x, y, z] = d;
+-            let w = 1. / (1. + dot(d, d)).sqrt().sqrt();
++            let radius = 1. + dot(d, d);
++            let w = if local {
++                1. / radius.powi(3)
++            } else {
++                1. / radius.sqrt().sqrt()
++            };
+             [
+                 1.,
+                 x,
+diff --git a/crates/galaxy-sim/tests/cosmic_magnetic.rs b/crates/galaxy-sim/tests/cosmic_magnetic.rs
+index 9f797186dbddcbd1b78961ab3183d606d87e83ac..ea66e776e93dc54efa6e17c208b77e54e28a2dbb 100644
+--- a/crates/galaxy-sim/tests/cosmic_magnetic.rs
++++ b/crates/galaxy-sim/tests/cosmic_magnetic.rs
+@@ -17,6 +17,14 @@ const PART: f64 = 0.16;
+ /// Then the mean density is 1 and H = 1 / a^1.5.
+ const GRAVITY: f64 = 3.0 / (4.0 * TAU);
+
++fn select(field: Carried, local: bool) -> Carried {
++    if local {
++        field.with_local_curl().unwrap()
++    } else {
++        field
++    }
++}
++
+ /// A wave along x: displacement, velocity along x and y as functions of q.
+ struct Wave<'a> {
+     cells: usize,
+@@ -120,6 +128,12 @@ fn part(points: impl Iterator<Item = (f64, f64, f64)>, wave: fn(f64) -> f64) ->
+ /// of the gas falls as 1/a².
+ #[test]
+ fn a_field_in_uniform_gas_only_expands() {
++    for local in [false, true] {
++        expansion(local);
++    }
++}
++
++fn expansion(local: bool) {
+     let mut universe = Wave {
+         cells: 12,
+         first: 0.1,
+@@ -146,7 +160,7 @@ fn a_field_in_uniform_gas_only_expands() {
+         let energies = [field.summary(&u.gas, [0.0; 3]).energy, u.energy().thermal];
+         (all, energies.map(|e| e / u.a.powi(2)))
+     };
+-    universe.carry(start).unwrap();
++    universe.carry(select(start, local)).unwrap();
+     let (before, old) = measure(&universe);
+     while universe.a < 0.2 {
+         universe.step(0.2).unwrap();
+@@ -162,7 +176,7 @@ fn a_field_in_uniform_gas_only_expands() {
+
+ /// Mean error of B along the layers over the compressed field, just before the first shells
+ /// meet at a = 1.
+-fn frozen(cells: usize, end: f64) -> f64 {
++fn frozen(cells: usize, end: f64, local: bool) -> f64 {
+     let shift = |q: f64| -0.1 / TAU * (TAU * q).sin();
+     let mut universe = Wave {
+         cells,
+@@ -184,9 +198,8 @@ fn frozen(cells: usize, end: f64) -> f64 {
+         }
+         [0.0, 0.0, mean[1] * (x - q)]
+     });
+-    universe
+-        .carry(first.with_mean(&universe.gas, mean).unwrap())
+-        .unwrap();
++    let first = first.with_mean(&universe.gas, mean).unwrap();
++    universe.carry(select(first, local)).unwrap();
+     while universe.a < end {
+         universe.step(end).unwrap();
+     }
+@@ -218,13 +231,21 @@ fn frozen(cells: usize, end: f64) -> f64 {
+ #[test]
+ #[cfg_attr(debug_assertions, ignore = "takes a minute: run with --release")]
+ fn a_field_is_frozen_into_collapsing_gas() {
+-    let [coarse, fine] = [16, 32].map(|cells| frozen(cells, 0.6));
+-    assert!(fine < 0.02 && fine < 0.4 * coarse);
++    for local in [false, true] {
++        let [coarse, fine] = [16, 32].map(|cells| frozen(cells, 0.6, local));
++        assert!(fine < 0.02 && fine < 0.4 * coarse);
++    }
+ }
+
+ /// Sound and gravity act along x, and the field is along y.
+ #[test]
+ fn compression_works_against_the_field() {
++    for local in [false, true] {
++        compression(local);
++    }
++}
++
++fn compression(local: bool) {
+     let (first, end, size) = (0.1_f64, 0.2_f64, 0.01);
+     let sound = 0.5 * (1.5 * first).sqrt() / TAU;
+     let shift = |q: f64| -size / TAU * (TAU * q).sin();
+@@ -244,7 +265,7 @@ fn compression_works_against_the_field() {
+             let mean = [0.0, (first * alfven * PART).sqrt(), 0.0];
+             let start = Carried::new(&universe.gas, |[x, _, _]| [0.0, 0.0, mean[1] * shift(x)]);
+             let start = start.with_mean(&universe.gas, mean).unwrap();
+-            let mut start = start.damped(&universe.gas).unwrap();
++            let mut start = select(start, local).damped(&universe.gas).unwrap();
+             start.careful = false;
+             universe.carry(start).unwrap();
+         }
+@@ -297,7 +318,7 @@ fn compression_works_against_the_field() {
+ }
+
+ /// Errors of speed and field of a wave along the field, with motion along y.
+-fn alfven(cells: usize) -> [f64; 2] {
++fn alfven(cells: usize, local: bool) -> [f64; 2] {
+     let (first, end) = (0.1_f64, 0.2_f64);
+     let sound = 0.2;
+     // It should turn by about one radian: k b ∫ √a ds with da/ds = a^1.5 is k b ln(end/first).
+@@ -316,7 +337,7 @@ fn alfven(cells: usize) -> [f64; 2] {
+     let mean = [(first * PART).sqrt() * b, 0.0, 0.0];
+     let field = Carried::uniform(&universe.gas, mean).unwrap();
+     universe
+-        .carry(field.damped(&universe.gas).unwrap())
++        .carry(select(field, local).damped(&universe.gas).unwrap())
+         .unwrap();
+     let before = balance(&universe);
+     while universe.a < end {
+@@ -358,10 +379,12 @@ fn alfven(cells: usize) -> [f64; 2] {
+ #[test]
+ #[cfg_attr(debug_assertions, ignore = "takes a minute: run with --release")]
+ fn an_alfven_wave_feels_the_expansion() {
+-    let [coarse, fine] = [16, 32].map(alfven);
+-    println!("alfven: errors {coarse:.3?} {fine:.3?}");
+-    for k in 0..2 {
+-        assert!(fine[k] < 0.02 && fine[k] < 0.4 * coarse[k]);
++    for local in [false, true] {
++        let [coarse, fine] = [16, 32].map(|cells| alfven(cells, local));
++        println!("alfven: local={local} errors {coarse:.3?} {fine:.3?}");
++        for k in 0..2 {
++            assert!(fine[k] < 0.02 && fine[k] < 0.4 * coarse[k]);
++        }
+     }
+ }
+
+@@ -396,6 +419,16 @@ fn a_uniform_field_survives_in_a_file() {
+         assert!(Carried::from_bytes(&bytes, b"state") == Ok(field));
+         assert!(Carried::from_bytes(&bytes, b"other").is_err());
+     }
++    let local = start()
++        .unwrap()
++        .with_local_curl()
++        .unwrap()
++        .damped(gas)
++        .unwrap();
++    let bytes = local.to_bytes(b"state");
++    assert_eq!(&bytes[..8], b"carryA07");
++    assert!(Carried::from_bytes(&bytes, b"other").is_err());
++    assert_eq!(Carried::from_bytes(&bytes, b"state"), Ok(local));
+     // Walls and a uniform field do not go together.
+     let closed = Gas::restore(
+         Domain::cube(1.0, false),

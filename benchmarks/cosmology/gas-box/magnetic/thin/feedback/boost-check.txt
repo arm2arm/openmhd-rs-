@@ -1,0 +1,7 @@
+Fri Jan  1 13:19:51 CET 2027
+nnew001
+Matched all 18 static readouts and all original wide controls.
+parallel maximum material RMS field change 1.35077745e-15
+transverse maximum material RMS field change 2.99797008e-15
+archive maximum material RMS field change 3.89374544e-15
+Fri Jan  1 13:20:04 CET 2027

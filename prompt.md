@@ -5387,3 +5387,81 @@ The question was whether to judge the dust runs, too, when the last one is done,
 **11:16 UTC · Claude in Orca (user decision relayed to Codex, approximate time)**
 
 > yes, ask that session to push cosmic-integration and open a PR
+
+**11:18 UTC · Claude in Orca (user)**
+
+> show progress of the cosmic-integration push
+
+**11:21 UTC · Claude in Orca (user)**
+
+> show progress of pull request 574
+
+**11:25 UTC · Claude in Orca (user)**
+
+> show progress of pull request 574
+
+**11:38 UTC · Codex in Orca (owner decision and task relayed by Codi)**
+
+> Owner approved starting the C2 carried-field stage. Work in this isolated workspace only. Investigate galaxy-sim cosmic-box gas-magnetic via benchmarks/cosmology/gas-box/magnetic/README.md, PROTOCOL.md and frozen.py. Opi owns the merge of PR #574. Start source tracing and archived baseline diagnostics now. Check its overlap and integrate current origin/main including #574 once merged where possible before freezing measurements. Never merge or edit #574 or touch other workspaces. Record exact revisions. Check for duplicate Newton jobs. At 32³ compare against the exact frozen field to locate the first departure and distinguish numerical transport, expansion, field update and comparison effects. Preserve every original failure. Register diagnostics and then the candidate correction, acceptance rules, comparison and regression checks in versioned records before measuring the candidate. Keep inputs, limits, bin definitions and reference fixed. Implement the supported fix and test it. Only proceed from 32³ to 64³ after documented improvement without disqualifying regressions. Evaluate all six internal checks and all 13 AREPO limits through z=0, including density 0.032–0.1 and 0.1–0.32 (1.72, 1.55 vs 1.25) and 100–320 (2.04 vs 2.0). Document reproducible evidence, costs, failures and limitations. Use authorized short 32³ and conditional 64³ Newton jobs as [account redacted] on pilot, using available cores efficiently without disrupting existing jobs. Estimate and bound each job and account cumulative cost. No runs of a day or more, multi-day campaigns, 128³ jobs, or additional resource commitments. Ask via escalation first if needed. Only propose the 128³ pair after 64³ passes. Keep the separate mhd-vector-pot roadmap question open. No merges to main, GitHub issue edits or comments, remote publication or unrelated changes. Keep reviewable local commits. Report diagnosis and decision points to Codi, then final evidence or a concrete blocker. Use Berlin local time for estimates.
+
+**11:48 UTC · Claude in Orca (user)**
+
+> show progress of pull request 574
+
+**11:52 UTC · Claude in Orca (user)**
+
+> show progress of pull request 574
+
+**11:56 UTC · Claude in Orca (user)**
+
+> show progress of pull request 574
+
+**12:11 UTC · Codex in Orca (follow-up relayed by Codi)**
+
+> Continue the approved carried-field investigation in the same workspace. Preserve the rejected local curl, original failures and evidence at 40f566f2d. Use saved histories and matched baseline controls first to locate the earliest divergence leading to job 8168 hitting the pressure guard. Distinguish reconstruction or stencil sensitivity from evolution feedback and quantify the mechanism with a minimal discriminating test. If evidence supports one physically justified alternative, register its rationale, acceptance rules, diagnostics, stop conditions and cost before measuring. Test it separately from the rejected patch and against the original baseline. Keep the pressure guard, all thresholds and controls unchanged. No bin-specific tuning, clipping to pass, changes to reference or defaults, or post hoc adjustments. Use only necessary short 32³ or smaller Newton work as [account redacted] on pilot within the approved stage, check for overlap and account cumulative costs including 8.965 core-hours so far. No 64³ or larger jobs this round, multi-day commitments, publication, merges, issue changes or changes in other workspaces. Report a verified full 32³ result to z=0 against the registered gates or the precise failure or blocker, with evidence, costs and next decision. Keep the vector-potential question separate.
+
+**12:28 UTC · Claude in Orca (user)**
+
+> yes, ask those sessions to push both branches as backup
+
+**12:29 UTC · Claude in Orca (user)**
+
+> show progress of the two branch pushes
+
+**12:33 UTC · Claude in Orca (user)**
+
+> show progress of the two branch pushes
+
+**12:34 UTC · Codex in Orca (follow-up relayed by Codi)**
+
+> Continue the C2 diagnosis locally using the saved 32³ data. Register the fixed-trajectory deforming replay and discrimination rules before measuring. Hold geometry and motion identical across the comparisons, isolate interpolation from the curl reconstruction and their interaction, and distinguish measured states from any interpolated trajectory. Identify when and where amplification starts, test controls and preserve all previous failures and thresholds. If saved trajectories are insufficient, report the precise gap, smallest diagnostic and cost rather than inferring a cause. No new cluster jobs, production runs, public pushes, merges or edits to other workspaces. Keep results local and free of private metadata. Report the evidence and smallest supported next step.
+
+**12:38 UTC · Codex in Orca (follow-up relayed by Codi)**
+
+> The existing owner approval for short C2 carried-field investigations covers the proposed ten-step diagnostic. The previous local-only phase is complete. Proceed with one registered 32³ shared-trajectory replay from the verified step 130 state through 140, using the four passive contrasts and the predeclared rules. Before measuring, verify the input, reference, stable cell identity, unchanged gas trajectory and guards, preserve existing evidence, and ensure the passive updates cannot feed back on the driver. Capture the intervening accepted gas substeps and compare to the historical control before attributing growth. Report uncertainty if the reference fails to reproduce. Use Newton as [account redacted] on pilot, check for overlap and bound all additional allocations including build at 2.8 core-hours total via resource and wall limits. If it cannot fit, report instead of exceeding that cap. No retries beyond this one replay, full runs, larger grids, changes to limits, merges, public pushes or other workspaces. Keep all evidence local and omit private details from tracked files. Report the first divergence, interpolation and curl contributions and interaction with uncertainty, costs including the prior 17.011 core-hours, and smallest justified next step.
+
+**12:40 UTC · Claude in Orca (user)**
+
+> yes, make the private backup of the thin-gas branch
+
+**12:44 UTC · Claude in Orca (user)**
+
+> yes
+
+The question was whether to make a cleaned copy of the thin-gas branch for GitHub, without the cluster account details.
+
+**12:46 UTC · Codex in Orca (follow-up relayed by Codi)**
+
+> Continue the C2 diagnosis locally, using only existing saved data and no new cluster jobs or evolution. Register the fixed-state comparison before measuring. Compare the local and wide curl derivative weights and their noise amplification at rows 15822 and 6761 on identical geometry and field inputs, checking cell identity across any reorderings. Use matched controls and distinguish inherited contrast at step 130 from subsequent growth where evidence allows. Check whether geometry, sensitivity to perturbations or resolved field variation explains the peak, quantify uncertainty and do not infer the later pressure stop from this segment alone. Preserve original failures, guards, references and all existing work. No changes to defaults, public pushes, merges or other workspaces. Record reproducible local evidence without private details, and report findings and the smallest justified next step or concrete data gap.
+
+**12:47 UTC · Claude in Orca (user)**
+
+> ?
+
+**12:48 UTC · Claude in Orca (user)**
+
+> show progress of the cleaned thin-gas copy
+
+**12:55 UTC · Claude in Orca (user)**
+
+> yes, open the pull request and merge once checks pass

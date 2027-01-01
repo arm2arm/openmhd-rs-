@@ -1,0 +1,11 @@
+Fri Jan  1 12:54:27 CET 2027
+nnew001
+b5937a4886405ec167ff330b9539c51c37e12872e8529e606a2000f23886a5fa  target/release/build/galaxy-sim/4b21d3ecd6dd7fd3/out/galaxy_sim-4b21d3ecd6dd7fd3
+
+running 1 test
+periodic curl wide=0.09242902553541736 local=0.03535790125953954
+test magnetic::carried::tests::local_curl_and_affine_mean_update ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 188 filtered out; finished in 0.10s
+
+Fri Jan  1 12:54:27 CET 2027

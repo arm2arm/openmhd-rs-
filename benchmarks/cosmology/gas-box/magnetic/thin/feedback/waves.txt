@@ -1,0 +1,32 @@
+Fri Jan  1 13:20:09 CET 2027
+nnew001
+6bdabed03b0c1155ea3422e64839bd91b61effccb157ca913ffa3a12bc6351a5  material-target/release/build/galaxy-sim/6f8544d87e918a8f/out/cosmic_magnetic-6f8544d87e918a8f
+
+running 5 tests
+test a_field_in_uniform_gas_only_expands ... uniform: potential changes by 3.4e-4, energies 0.997071529220465 0.9999999993764312
+uniform: potential changes by 3.6e-4, energies 0.9998209689961444 0.9999999993764312
+ok
+test a_field_is_frozen_into_collapsing_gas ... frozen: 16 cells to a = 0.6: error 4.91e-2, peak 2.23, divergence 2.0e-3 2.0e-3, 90 steps
+frozen: 32 cells to a = 0.6: error 1.48e-2, peak 2.41, divergence 3.0e-4 2.9e-4, 100 steps
+frozen: 16 cells to a = 0.6: error 2.43e-2, peak 2.32, divergence 2.0e-4 2.0e-4, 90 steps
+frozen: 32 cells to a = 0.6: error 6.22e-3, peak 2.45, divergence 5.1e-5 4.2e-5, 100 steps
+ok
+test a_uniform_field_survives_in_a_file ... ok
+test an_alfven_wave_feels_the_expansion ... alfven: 0.0059 2.5267, wanted -0.0418 2.6683 of the first speed, energy open 6.6e-9, 35 steps
+alfven: -0.0293 2.6349, wanted -0.0418 2.6683 of the first speed, energy open 4.7e-9, 35 steps
+alfven: local=false errors [0.048, 0.063] [0.012, 0.015]
+alfven: -0.0333 2.5989, wanted -0.0418 2.6683 of the first speed, energy open 6.3e-9, 35 steps
+alfven: -0.0392 2.6525, wanted -0.0418 2.6683 of the first speed, energy open 4.6e-9, 35 steps
+alfven: local=true errors [0.009, 0.031] [0.003, 0.007]
+ok
+test compression_works_against_the_field ... field false: gas 0.00962 -> 0.01865, wanted 0.01860, dark 0.02000, wanted 0.01997, 35 steps
+energy open -1.3e-6, grown 2.28e-4 of 1.37e-4
+field true: gas 0.00962 -> 0.01579, wanted 0.01575, dark 0.01998, wanted 0.01994, 35 steps
+field false: gas 0.00962 -> 0.01865, wanted 0.01860, dark 0.02000, wanted 0.01997, 35 steps
+energy open -1.3e-6, grown 2.28e-4 of 1.37e-4
+field true: gas 0.00962 -> 0.01569, wanted 0.01575, dark 0.01998, wanted 0.01994, 35 steps
+ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 315.95s
+
+Fri Jan  1 13:25:25 CET 2027

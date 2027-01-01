@@ -1,0 +1,11 @@
+Fri Jan  1 13:22:27 CET 2027
+nnew001
+c787025730ece014f7c1d70c84ba9f8c9139b80043a4f93d06d852785f75ca2d  material-target/release/build/galaxy-sim/4b21d3ecd6dd7fd3/out/galaxy_sim-4b21d3ecd6dd7fd3
+
+running 1 test
+periodic curl wide=0.09242902553541736 local=0.03535790125953954
+test magnetic::carried::tests::material_curl_and_affine_mean_update ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 188 filtered out; finished in 0.10s
+
+Fri Jan  1 13:22:27 CET 2027

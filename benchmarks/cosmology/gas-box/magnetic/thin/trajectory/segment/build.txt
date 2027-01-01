@@ -1,0 +1,8 @@
+Verified input, motion, binding, guards, 8168 reference and fresh copies.
+0d1a252a027beb6b0ab0405fc28f08a7fd7c6c7c5345d9c49b65a700d83e72eb src/cosmic.rs
+80696548dc40e4dab55da35964fa21124c6e3afe1ea579bc110a5b8a533a3449 src/magnetic/carried.rs
+97c999e5de7d46bbd99655f75fdbc3fceb5dcc91744bf9e951f2963175acde30 src/magnetic/carried/damp.rs
+b3843c06c48e7cf2b8ceff8bbdaacf7af1d1cbb64df0335e4f8d41b7d681188e src/magnetic/carried/observer.rs
+43f7369afda06db9bf4217e1b22a5fa5665590150c159f6230fbc4d0a7d7901e examples/cosmic-box.rs
+5221ccea2a7a7eb88a77482be808b9ef32367cb1fbfc8de73dd82fd5551a1bf2  crates/galaxy-sim/src/magnetic/carried/observer.rs
+3b491372cc5baab12b6dc028b1226ae9f285cc0e4a64bec774baed5156deace5  traj-target/release/examples/cosmic-box

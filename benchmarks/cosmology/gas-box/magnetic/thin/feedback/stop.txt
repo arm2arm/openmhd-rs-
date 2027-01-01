@@ -1,0 +1,6 @@
+Fri Jan  1 13:25:46 CET 2027
+nnew001
+particles.csv: OK
+material-target/release/examples/cosmic-box: OK
+Error: Field("it is stronger than what its damping was tested with")
+Fri Jan  1 13:30:59 CET 2027

@@ -1,0 +1,11 @@
+Fri Jan  1 13:09:31 CET 2027
+nnew001
+original internal 6/6, AREPO 10/13 [0, 1, 7]
+misaligned, missing, duplicate, underpopulated and nonfinite controls passed
+static replay rows and incomplete trial checked, no admission
+matched crates/galaxy-sim/tests/cosmic_magnetic.rs
+matched crates/galaxy-sim/examples/cosmic-box.rs
+matched crates/galaxy-sim/src/magnetic/carried.rs
+matched crates/galaxy-sim/src/magnetic/resolution.rs
+matched crates/galaxy-sim/src/magnetic/carried/tests.rs
+Fri Jan  1 13:09:32 CET 2027
