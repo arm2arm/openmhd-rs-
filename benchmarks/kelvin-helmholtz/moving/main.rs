@@ -1,5 +1,6 @@
 //! Exercise the unmodified galaxy-sim modules, including crate-private edits.
 include!(concat!(env!("OUT_DIR"), "/modules.rs"));
+mod digits;
 use gas::{Gas, Motion, Primitive, TRACERS};
 use std::{f64::consts::TAU, time::Instant};
 use voronoi::Domain;
@@ -55,25 +56,50 @@ fn main() {
     let start = Instant::now();
     let args: Vec<_> = std::env::args().skip(1).collect();
     let ny: usize = args[0].parse().unwrap();
-    let nx = ny;
+    let movie = args.len() > 1;
+    let adaptive = movie && args[2] == "adapt";
+    let nx = if movie {
+        assert!(ny.is_multiple_of(9));
+        ny / 9 * 16
+    } else {
+        ny
+    };
     let h = 1. / ny as f64;
-    let domain = Domain::cube(1., true).with_width([nx as f64 * h, 1., h]);
+    let depth = if movie {
+        2.0_f64.powf(-(ny as f64).log2().round())
+    } else {
+        h
+    };
+    let domain = Domain::cube(1., true).with_width([nx as f64 * h, 1., depth]);
     let sites = (0..nx * ny)
         .map(|i| {
             [
                 ((i % nx) as f64 + 0.5) * h,
                 ((i / nx) as f64 + 0.5) * h,
-                0.5 * h,
+                0.5 * depth,
             ]
         })
         .collect();
-    let mut g = Gas::new(domain, 5. / 3., Motion::Flow, sites, initial).unwrap();
+    let mut g = if movie {
+        Gas::new(
+            domain,
+            5. / 3.,
+            Motion::Flow,
+            sites,
+            digits::read(&args[1], nx, ny),
+        )
+    } else {
+        Gas::new(domain, 5. / 3., Motion::Flow, sites, initial)
+    }
+    .unwrap();
+    let mut edits = [0; 2];
     let (mut steps, mut time) = (0, 0.);
     println!(
         "time,steps,mass,px,py,pz,energy,min_rho,min_p,mode,peak_ky,vol_err,vz,dz,added,cells,splits,merges,seconds"
     );
-    for i in 0..=75 {
-        let target = i as f64 / 50.;
+    let outputs = if movie { 540 } else { 75 };
+    for i in 0..=outputs {
+        let target = i as f64 / if movie { 675. } else { 50. };
         while time < target {
             let mut prep = g.prepare();
             for v in &mut prep.velocities {
@@ -85,6 +111,15 @@ fn main() {
             steps += 1;
             time += dt;
         }
-        sample(&g, time, steps, [0; 2], start.elapsed().as_secs_f64());
+        if adaptive && i > 0 && i % 10 == 0 {
+            let changes = digits::edit(&mut g, h * h * depth, i / 10);
+            for k in 0..2 {
+                edits[k] += changes[k];
+            }
+        }
+        if movie && (adaptive || i % 135 == 0) {
+            digits::write(&g, i);
+        }
+        sample(&g, time, steps, edits, start.elapsed().as_secs_f64());
     }
 }

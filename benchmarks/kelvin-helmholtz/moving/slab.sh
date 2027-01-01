@@ -1,5 +1,5 @@
 #!/bin/bash
-# Submit from a fresh directory containing kh2027, run.sh and any mask.
+# Submit from a fresh directory with slab and the mask for digit runs.
 set -euo pipefail
 export RAYON_NUM_THREADS="${SLURM_CPUS_PER_TASK:?}"
 mkdir "$1"

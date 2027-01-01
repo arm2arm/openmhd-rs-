@@ -1,0 +1,16 @@
+[package]
+name = "timing"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[dependencies]
+mhd-vector-pot = { path = "../../../crates/mhd-vector-pot" }
+mhd-core = { path = "../../../crates/mhd-core" }
+moving-mesh = { path = "../../../crates/moving-mesh" }
+
+[[bin]]
+name = "timing"
+path = "main.rs"
