@@ -90,3 +90,13 @@ workflow version was rejected before a job started. REANA confirmed
 no new run existed. The same analysis then used the latest workspace
 version, checked the original donor and completed as run 1.3.
 No evolution was repeated.
+
+## Sensitivity to the choice of gas position and radius
+
+Run [aperture.py](aperture.py) with the same four donor directories
+and arguments as the gas measurements. Include the appropriate
+`gas-CODE-SIDE.json` as `primary.json` alongside the source files in
+each input receipt. Require a finished workflow, output hash and
+exact primary inventory. The four saved extractions can also be used
+directly with `stage_epoch7 sensitivity`. This last reduction uses the
+archived gas summary to hold the eight selected pairs fixed.
