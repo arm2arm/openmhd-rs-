@@ -1,0 +1,38 @@
+{
+  "file": "OpenMHD-RS-NewYear-2027-FullHD-1080p-music.mp4",
+  "bytes": 63262638,
+  "sha256": "271142832ae227c9e54546a976564261c4c389fddcfc2dab7cc223adac363992",
+  "faststart": true,
+  "full_decode_ok": true,
+  "duration_seconds": 75.0,
+  "video": {
+    "codec": "h264",
+    "profile": "High",
+    "width": 1920,
+    "height": 1080,
+    "pix_fmt": "yuv420p",
+    "r_frame_rate": "30/1",
+    "nb_frames": 2250,
+    "duration": 75.0
+  },
+  "audio": {
+    "codec": "aac",
+    "profile": "LC",
+    "sample_rate": 48000,
+    "channels": 2,
+    "channel_layout": "stereo",
+    "bit_rate": 258314,
+    "duration": 74.922
+  },
+  "loudness": {
+    "integrated_lufs": -14.5,
+    "loudness_range_lu": 7.6,
+    "true_peak_dbfs": -1.3
+  },
+  "soundtrack_wav": {
+    "file": "OpenMHD-RS-NewYear-2027-soundtrack.wav",
+    "bytes": 14400044,
+    "sha256": "c6c361353913525cc1f59521ac15db97ac0e9ba141b0141b4264d7020cf8d1c1"
+  },
+  "video_stream_copy_of_silent_master": true
+}
