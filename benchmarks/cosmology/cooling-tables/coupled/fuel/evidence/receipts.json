@@ -1,0 +1,396 @@
+{
+  "build": {
+    "commands": [
+      {
+        "argv": [
+          "cargo",
+          "fmt",
+          "--all",
+          "--",
+          "--check"
+        ],
+        "name": "fmt",
+        "seconds": 2.826911272975849,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": 0,
+        "warnings": 0
+      },
+      {
+        "argv": [
+          "cargo",
+          "clippy",
+          "--locked",
+          "--offline",
+          "--workspace",
+          "--all-targets",
+          "--all-features"
+        ],
+        "name": "clippy",
+        "seconds": 20.674814078985946,
+        "sha256": "e56215c4d83295361f97d63c3c17c4706c17de25ba5b94a18d8cef218a276eef",
+        "status": 0,
+        "warnings": 0
+      },
+      {
+        "argv": [
+          "cargo",
+          "test",
+          "--workspace",
+          "--locked",
+          "--offline",
+          "--no-fail-fast"
+        ],
+        "name": "workspace",
+        "seconds": 47.061125109990826,
+        "sha256": "8263362ce9c6fd6fde55ee54987030bf9c1828fcd3de62918d04c5e5fbbba2cd",
+        "status": 0,
+        "warnings": 0
+      },
+      {
+        "argv": [
+          "cargo",
+          "build",
+          "--release",
+          "--locked",
+          "--offline",
+          "--example",
+          "hot-fuel-mpi"
+        ],
+        "name": "solver",
+        "seconds": 103.1348691629828,
+        "sha256": "930202551c8026ee7ea149a5a799a6beee3676d635eb4810edb9f18ce89189cd",
+        "status": 0,
+        "warnings": 0
+      },
+      {
+        "argv": [
+          "ldd",
+          "hot-fuel-mpi"
+        ],
+        "name": "linked",
+        "seconds": 0.01883599700522609,
+        "sha256": "8e3dcf2baf69e6299639d035ab120beea8da94803961466e176d5f546bb4ed63",
+        "status": 0,
+        "warnings": 0
+      }
+    ],
+    "counts": [
+      [
+        "4",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "0"
+      ]
+    ],
+    "cpu": 4,
+    "delta": "1f31257ba1c8ae1c36a9846dcd6e9d1fbc942907192b99e7ef6e9bd51235de3e",
+    "folder": "fuelmpi-91e1162903",
+    "format_diff": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "image_digest": "sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "memory": "16Gi",
+    "mpich": [
+      "https://files.pythonhosted.org/packages/37/08/1db028ca5a84ce9413c7ff6d9cf7f55b9b2d9aa2fe7caaa40a8ef20edc15/mpich-5.0.3-py3-none-manylinux_2_28_x86_64.whl",
+      "6d92a4fc3783b23b661edb0237da274bf7818287c81cde6a24184113d6278b1c"
+    ],
+    "plan": "91e1162903c9d4c4a71fad24c399caf78f17acb8e0002d9fa6e2fe5c3756fa81",
+    "report": "439ffb2d4da068dbfed839bac27725dd57f4b769bdb3bfbdbd420017192c5a83",
+    "rust": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+    "solver": {
+      "gz": "47e9bbe7edbb4338c874d1884295345c029171948638b18b6928b336f0949430",
+      "raw": "45731820f3913fe74cdcf96d1372cc8955cb6739913745fad510e6e3b5e93d38"
+    },
+    "source": "741fa8416b7556947f6e7edca60170164845965f",
+    "spec": "3e7b4e871389e068abaa020237aa1f383263f7b5d83ef65c44c1288c18102009",
+    "workflow": {
+      "ended": "2027-01-01T08:42:20",
+      "name": "om26-uv-d46cb32fb5-mpi",
+      "run_number": "1.17",
+      "started": "2027-01-01T08:38:55",
+      "status": "finished"
+    }
+  },
+  "cases": {
+    "carbon-16-4-1": {
+      "cpu": 4,
+      "folder": "",
+      "image_digest": "sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "log": "c5114ede8b97dfe2da9a7279e5641706a47e9beb054c7e10c926c89602e2e26c",
+      "memory": "6Gi",
+      "plan": "23824b31f6824f62ee2351765959c5a1e4f33c5eab4496d4d9e936744811f613",
+      "report": "563b2df27ff45a956c786e74eb82f862ce8ea8efee9b2c62a0d33a4605c66263",
+      "spec": "5bfe6e49284f471f3520b08f0eb424e60ccdd3c3ba1e2475996acf2786ec1fad",
+      "workflow": {
+        "ended": "2027-01-01T08:43:11",
+        "name": "om27-fuel-23824b31f6-carbon-16-4-1",
+        "run_number": "1",
+        "started": "2027-01-01T08:42:59",
+        "status": "finished"
+      }
+    },
+    "carbon-16-4-3": {
+      "cpu": 4,
+      "folder": "",
+      "image_digest": "sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "log": "4ca338fec45e7f1bd78d4962eeafb83ab4b4be6b0685106e9e45cd8809d4555a",
+      "memory": "6Gi",
+      "plan": "231a8d5010ce715a8ec918d363ef5ea4ba41a5e39c0bce795701932b321ebcb4",
+      "report": "f61e4fbc3295d593a7c3a4480be93df99dc039c7b3aa9d4885c8925d28516ff7",
+      "spec": "1c8e19e4e921f2137cc2d263e708d66bd0cf13d33f1d532eb4c3b1064e8cd445",
+      "workflow": {
+        "ended": "2027-01-01T08:42:53",
+        "name": "om27-fuel-231a8d5010-carbon-16-4-3",
+        "run_number": "1",
+        "started": "2027-01-01T08:42:41",
+        "status": "finished"
+      }
+    },
+    "carbon-16-8-1": {
+      "cpu": 4,
+      "folder": "",
+      "image_digest": "sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "log": "abb174fc76a7652e0729fab60592128312983902c8fd13674aa9e77e59e54e6c",
+      "memory": "6Gi",
+      "plan": "01dcb01d098de1a85ea026d08664e6a2bf79218eeb69bc0fb42616bc8e17a0ef",
+      "report": "b5f32189053543935aadec4ff7d20686a295578461929f6717c555e761a3b43f",
+      "spec": "e98be7d09fe024ba5e12d5b9a5d7fb8a1af0e4cc9c8d5a20758bf37af5c4cb00",
+      "workflow": {
+        "ended": "2027-01-01T08:44:33",
+        "name": "om27-fuel-01dcb01d09-carbon-16-8-1",
+        "run_number": "1",
+        "started": "2027-01-01T08:44:18",
+        "status": "finished"
+      }
+    },
+    "carbon-16-8-3": {
+      "cpu": 4,
+      "folder": "",
+      "image_digest": "sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "log": "1f8a87633b4cee4ebb9763e3da198ecef90c77ddefb11734c0170b4fe17c041d",
+      "memory": "6Gi",
+      "plan": "1136009e332e8906cb51103ce05684fb70be51bb819a16ceb32081240193ccbe",
+      "report": "5f43095d826f9df09b936df52bd8809811c8042f1990d8aec228a4a7b26bbd1b",
+      "spec": "27f17625f6e97134c8831358ce0df36929a9e5e85db6aa0c504bbcc9e6f4b320",
+      "workflow": {
+        "ended": "2027-01-01T08:44:32",
+        "name": "om27-fuel-1136009e33-carbon-16-8-3",
+        "run_number": "1",
+        "started": "2027-01-01T08:44:20",
+        "status": "finished"
+      }
+    },
+    "carbon-8-4-1": {
+      "cpu": 4,
+      "folder": "",
+      "image_digest": "sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "log": "fb3e1688fcfb01f4edc1c3120b6a45b8e5b6e0e9d3e74c4a2a1fc9ff14ed5bc9",
+      "memory": "6Gi",
+      "plan": "41531693f8bf8fa3626df984ea3d8c3bbe3f556f8b5496027b56b60876ea071a",
+      "report": "863f41d63e2c7a28a3289f597163e50ed20b8fcd25f1d01ff57541cb470dc9fd",
+      "spec": "4a93e0f5cd68630ebb46b32b368eb5e4018bf35776b4aa23736a8b73770b6d1d",
+      "workflow": {
+        "ended": "2027-01-01T08:44:20",
+        "name": "om27-fuel-41531693f8-carbon-8-4-1",
+        "run_number": "1",
+        "started": "2027-01-01T08:44:11",
+        "status": "finished"
+      }
+    },
+    "carbon-8-8-1": {
+      "cpu": 4,
+      "folder": "",
+      "image_digest": "sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "log": "e7454ec3776349ca36aefc72b5d8b006e22a67a0a93411aa82ab99f209800b62",
+      "memory": "6Gi",
+      "plan": "53b0474456b88ec7ffade01c757a04c2cc5712c0b8f499bfd3bbc0ad02a5f7f9",
+      "report": "74a8ebcaf7cdc1b3b471a92f2659a7b35676186db6204547334abd3771eeee31",
+      "spec": "8fef0970b08ff883c8321f9c215453e6f8c04d4091144eff9b18e3f08dfa289b",
+      "workflow": {
+        "ended": "2027-01-01T08:44:22",
+        "name": "om27-fuel-53b0474456-carbon-8-8-1",
+        "run_number": "1",
+        "started": "2027-01-01T08:44:13",
+        "status": "finished"
+      }
+    },
+    "direct-16-4-1": {
+      "cpu": 4,
+      "folder": "",
+      "image_digest": "sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "log": "39b7f59b1e2d19a61c5ea31bac6a8c2df42715ae1e0167424f8c853eb67c793d",
+      "memory": "6Gi",
+      "plan": "297d4f13df4e0ebced6d02a8a2b8e0b729e81e66fb575412d8e899cca9ab8410",
+      "report": "6b617b9fb637db9f72bd6dbb0ddc32f1112fda2e9835f1302c143b1b6cb4b010",
+      "spec": "1734e78198f1f628021d9416a330b1b6523bba3c28bfbb24aed44148f31e55cc",
+      "workflow": {
+        "ended": "2027-01-01T08:44:02",
+        "name": "om27-fuel-297d4f13df-direct-16-4-1",
+        "run_number": "1",
+        "started": "2027-01-01T08:43:50",
+        "status": "finished"
+      }
+    },
+    "direct-16-8-1": {
+      "cpu": 4,
+      "folder": "",
+      "image_digest": "sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "log": "18e77f9d2b11697a88cb2b3b452c2d6281c67011b3c280ccf2f429c96e76e598",
+      "memory": "6Gi",
+      "plan": "2821fd3c3d6fbd0627c2a26f8d72c6cd750a375afd74ea409352bef03ba89f4f",
+      "report": "f8bb3b6ca1de3778e75dcec05c7f9ea73064b74ee5c900ebe539327caea69329",
+      "spec": "7275841f139affbe49a981108afaf964555617a23ca00acbd1316e48cab41587",
+      "workflow": {
+        "ended": "2027-01-01T08:44:07",
+        "name": "om27-fuel-2821fd3c3d-direct-16-8-1",
+        "run_number": "1",
+        "started": "2027-01-01T08:43:52",
+        "status": "finished"
+      }
+    },
+    "direct-16-8-3": {
+      "cpu": 4,
+      "folder": "",
+      "image_digest": "sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "log": "3e9c96432d812ca82f6ede32071cbcc059a4191528775cec7ce3bbc3ddab408f",
+      "memory": "6Gi",
+      "plan": "15dd758373996787be12e8bfa616cfacf230f823a7a43d2fd9103621aae94a44",
+      "report": "5f6c0b81e08603af913a25d42980ae246d9bdf90215e5e6bf1c50c3349a11463",
+      "spec": "70a9cdc42898899b54abf21149f943e520db04c0c4799376f02977796e8f76cf",
+      "workflow": {
+        "ended": "2027-01-01T08:44:14",
+        "name": "om27-fuel-15dd758373-direct-16-8-3",
+        "run_number": "1",
+        "started": "2027-01-01T08:44:01",
+        "status": "finished"
+      }
+    },
+    "direct-8-4-1": {
+      "cpu": 4,
+      "folder": "",
+      "image_digest": "sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "log": "94abac4d6c80869f743f45f265b93730ee637fd196dd9aa77254c6111b96baf3",
+      "memory": "6Gi",
+      "plan": "036b73cdc1af6dfd7bfeb7bd3af075dee55f0b0a289edac76b8eeee940a0a4f0",
+      "report": "168a4ef73144f4cb6309ec9d1d4264a7553c60e4d05e87da9fd2359a47ddf863",
+      "spec": "e0caee41989180c9de6fc39cf3db6c9720950dc34dde652d1b13b2d5602a3b4d",
+      "workflow": {
+        "ended": "2027-01-01T08:43:57",
+        "name": "om27-fuel-036b73cdc1-direct-8-4-1",
+        "run_number": "1",
+        "started": "2027-01-01T08:43:48",
+        "status": "finished"
+      }
+    },
+    "direct-8-8-1": {
+      "cpu": 4,
+      "folder": "",
+      "image_digest": "sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "log": "5e48b7da2edf2da8d626323aa9cfcec810c5bb27651fe058b42173fb8f635c47",
+      "memory": "6Gi",
+      "plan": "e54b550193ccd207e6ac5eea18056dca71b356ce58bae127a396f9487994b3a7",
+      "report": "a3227c0209c37b1548a6443e8558be138acc816b4ab1085bcfd35ce33314b428",
+      "spec": "178e70e370411adbde6ed79578f3c0d19d6d5739228b224cf76626a997a3d782",
+      "workflow": {
+        "ended": "2027-01-01T08:44:07",
+        "name": "om27-fuel-e54b550193-direct-8-8-1",
+        "run_number": "1",
+        "started": "2027-01-01T08:43:54",
+        "status": "finished"
+      }
+    },
+    "passive-16-4-1": {
+      "cpu": 4,
+      "folder": "",
+      "image_digest": "sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "log": "00de7b43d04c0c322882a462e16a4653bd209e2dc96169b76f0dc6251b88c1f8",
+      "memory": "6Gi",
+      "plan": "513d568aa532fbe2f2a98deb08c888e54e5cfabd3514188fb9d25e38147173aa",
+      "report": "ebd6c6384cba3d1609757f6dcf6db2a9011d7e90e2d007596cfc7994cc26af70",
+      "spec": "6e601f23df359e3f7621ad2d31a1c2d67e23ab9bd78b738675bb34d88f71f549",
+      "workflow": {
+        "ended": "2027-01-01T08:44:16",
+        "name": "om27-fuel-513d568aa5-passive-16-4-1",
+        "run_number": "1",
+        "started": "2027-01-01T08:44:04",
+        "status": "finished"
+      }
+    },
+    "passive-16-8-1": {
+      "cpu": 4,
+      "folder": "",
+      "image_digest": "sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "log": "b7a1819d6ff213b8a4a620a61cb762e6a976e71eaea5d6cb2aaaf6ec7087360a",
+      "memory": "6Gi",
+      "plan": "2f78739db35e7f1d8b179a2905dcb5be41453fd5c2c36518b9405c4d5bd88643",
+      "report": "11b8c0453d924f447082ab3505a64c5607e45a26eaa3105f39aa3c8f92f5ec35",
+      "spec": "dd2afe787d7ba2cf1c367be37b05c18e68687e95f88eacb4b94fe9fd932b37df",
+      "workflow": {
+        "ended": "2027-01-01T08:44:37",
+        "name": "om27-fuel-2f78739db3-passive-16-8-1",
+        "run_number": "1",
+        "started": "2027-01-01T08:44:22",
+        "status": "finished"
+      }
+    },
+    "passive-16-8-3": {
+      "cpu": 4,
+      "folder": "",
+      "image_digest": "sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "log": "fa83f85cfa069da8a4a6fcfb3957d7897e6b5a9c73339ef69957946f828ec22f",
+      "memory": "6Gi",
+      "plan": "fe251deed83ee656be6d72f3a317c8fdd58162b095bc375b3b5966d3d7b3153a",
+      "report": "230e27f85eda3d214fea4e6e463d168fd91765c5ff814b468b632f268b49383b",
+      "spec": "0517b70af693d66a9b9b24d5e4c8cb60b871678c7086204e91f8d6c96142f1ab",
+      "workflow": {
+        "ended": "2027-01-01T08:44:21",
+        "name": "om27-fuel-fe251deed8-passive-16-8-3",
+        "run_number": "1",
+        "started": "2027-01-01T08:44:09",
+        "status": "finished"
+      }
+    },
+    "passive-8-4-1": {
+      "cpu": 4,
+      "folder": "",
+      "image_digest": "sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "log": "74478884fb5d89e6ae88a547f1f4d53d5b617e5a3e1584dc5f9f32de8e48fe81",
+      "memory": "6Gi",
+      "plan": "bd049377cc8e8834ab71561b54ab6878274b86f5c689a84be2a667b9b3b18d6d",
+      "report": "b742fc57ea81e366da0b7e5092093ad7f92619e662a22ae60faafdd62a2ac5fa",
+      "spec": "59caf70821372eb681cdb02730cdef3c6314b06ead7fed7b8c0967be10bc2bfc",
+      "workflow": {
+        "ended": "2027-01-01T08:44:07",
+        "name": "om27-fuel-bd049377cc-passive-8-4-1",
+        "run_number": "1",
+        "started": "2027-01-01T08:43:58",
+        "status": "finished"
+      }
+    },
+    "passive-8-8-1": {
+      "cpu": 4,
+      "folder": "",
+      "image_digest": "sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "log": "0c930eca970de4f1a26310b89d6c36fdf7827fddf7c3c6f4f0d283cc1280b6dc",
+      "memory": "6Gi",
+      "plan": "e56931a08a2bd99665f93317b07f140766c0a01f62282f472f181aa097bc8270",
+      "report": "5926618306856cc48d9c8b238a5d2390bd105860672605832e81bf218f278ed0",
+      "spec": "ed786d8579b99d0ceb98a96818d40023680f301089361135f9bebf176e44153b",
+      "workflow": {
+        "ended": "2027-01-01T08:44:16",
+        "name": "om27-fuel-e56931a08a-passive-8-8-1",
+        "run_number": "1",
+        "started": "2027-01-01T08:44:07",
+        "status": "finished"
+      }
+    }
+  },
+  "reference": "3ab79ec4071f1c60c4a2fe1caf9c0e8d1d7395eb7e737fffe7a0d10ce92468c6"
+}

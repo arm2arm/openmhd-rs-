@@ -1,0 +1,42 @@
+{
+  "args": [
+    "timeout",
+    "900",
+    "python3",
+    "-B",
+    "pair.py",
+    "same",
+    "1",
+    "32"
+  ],
+  "command_sha256": "3400990fa7d10f84c66cddc8afad1d02f65404b1045749d00915429acc180209",
+  "cpu": 1,
+  "end": "Wed Dec 30 08:38:04 PM UTC 2026",
+  "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+  "inputs": {
+    "cosmic_groups.py": "4e37746e80ac82c734930db1a19da6c2953e97c6e32b93bed76d8b4e70384704",
+    "lineage.py": "306dd320b86eca5dc5d8c2b08e8e148bccea5ae3037fce0eba5c4d8cfea4ec37",
+    "measure.py": "1e8a01019bfecfc9fa071201ba26817d308d18c67ff5e315cfc9540c67040e7e",
+    "native-1-32.gz": "8ae0c136d2a2d064b954aa4481ee7d11be58d7fd4b1a2eb982a3afef6d098164",
+    "native-1-32.json": "ddd6af71339027716149123c247c14baf7eae264c135d0ee946d8a785c1dae2a",
+    "native-1-32.phase.gz": "56ee01198662b4c7b0883c40fd4bcd0a97068391366f6b0ef130933440b8a1a7",
+    "original.bin": "7cfd3a5ebde1cb52aae09e7fec9270bc5fa8c2e22d108441a24fbeca3e5d84b1",
+    "pair.py": "b4e79ab71dd1525ca3a765930708245d4fd935364c398177d32b701faae9cea1",
+    "ref-1-32.gz": "8ae0c136d2a2d064b954aa4481ee7d11be58d7fd4b1a2eb982a3afef6d098164",
+    "ref-1-32.json": "1eedd2de6039118d4ebfbb7d2bd1aae42772c3a7e66fa629ee1e608208c91f8f",
+    "ref-1-32.phase.gz": "99f5c9d5459fba59f79de6207e07260b55226c9b532052932684453f7bd7f5ea"
+  },
+  "memory": "4Gi",
+  "name": "om26-c3n3094883e9bsame132-same-1-32.1",
+  "output_sha256": "f2dd6527b53226d363a2afc3823d4b9652a5ce100b68fdad60bbbb65f4f12175",
+  "receipt": "Wed Dec 30 08:38:03 PM UTC 2026\nx86_64\n1\nmax 100000\n4294967296\nb4e79ab71dd1525ca3a765930708245d4fd935364c398177d32b701faae9cea1  pair.py\n306dd320b86eca5dc5d8c2b08e8e148bccea5ae3037fce0eba5c4d8cfea4ec37  lineage.py\n1e8a01019bfecfc9fa071201ba26817d308d18c67ff5e315cfc9540c67040e7e  measure.py\n4e37746e80ac82c734930db1a19da6c2953e97c6e32b93bed76d8b4e70384704  cosmic_groups.py\n7cfd3a5ebde1cb52aae09e7fec9270bc5fa8c2e22d108441a24fbeca3e5d84b1  original.bin\nddd6af71339027716149123c247c14baf7eae264c135d0ee946d8a785c1dae2a  native-1-32.json\n8ae0c136d2a2d064b954aa4481ee7d11be58d7fd4b1a2eb982a3afef6d098164  native-1-32.gz\n56ee01198662b4c7b0883c40fd4bcd0a97068391366f6b0ef130933440b8a1a7  native-1-32.phase.gz\n1eedd2de6039118d4ebfbb7d2bd1aae42772c3a7e66fa629ee1e608208c91f8f  ref-1-32.json\n8ae0c136d2a2d064b954aa4481ee7d11be58d7fd4b1a2eb982a3afef6d098164  ref-1-32.gz\n99f5c9d5459fba59f79de6207e07260b55226c9b532052932684453f7bd7f5ea  ref-1-32.phase.gz\nWed Dec 30 08:38:04 PM UTC 2026\nstatus 0\nf2dd6527b53226d363a2afc3823d4b9652a5ce100b68fdad60bbbb65f4f12175  progress\n",
+  "resources": [
+    "x86_64",
+    "1",
+    "max 100000",
+    "4294967296"
+  ],
+  "source": "94883e9b9a69bfa900358b67e391a39222fffadf",
+  "start": "Wed Dec 30 08:38:03 PM UTC 2026",
+  "threads": 1
+}

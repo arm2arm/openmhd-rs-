@@ -1,0 +1,15 @@
+{
+  "cpu": 1,
+  "folder": "",
+  "image_digest": "sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+  "memory": "2Gi",
+  "report": "3a631a1214e05fb943114fd8f6d16d9a4993b569a41cf37068987b272d8398b1",
+  "spec": "c5d2dec9442e78ea4b54dda21e71be641741b5aff8bca7147d8a5557216cf41d",
+  "workflow": {
+    "ended": "2027-01-01T08:45:28",
+    "name": "om27-fuel-summary-bc1f6ac272",
+    "run_number": "1",
+    "started": "2027-01-01T08:45:21",
+    "status": "finished"
+  }
+}

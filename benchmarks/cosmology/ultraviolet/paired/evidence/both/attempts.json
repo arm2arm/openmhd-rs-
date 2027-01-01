@@ -1,0 +1,338 @@
+{
+  "pair-fine-27-17": {
+    "completed": {
+      "ended": "2026-12-30T17:51:36",
+      "name": "om26-uv-18c3008f63-pair-fine-27-17",
+      "run_number": "1",
+      "started": "2026-12-30T16:59:43",
+      "status": "finished"
+    },
+    "execution": {
+      "case_sha256": "18c3008f6373b9b4357a2f919a4504cf215f67d0bce162b7e6950dd533baca46",
+      "log_sha256": "07f0dd046ee95c0a2f1b08be15bfc06f5c3e7bcbbeffccb4c23e770ab920339c",
+      "timeout_s": 3600
+    }
+  },
+  "pair-fine-27-18": {
+    "completed": {
+      "ended": "2026-12-30T17:50:38",
+      "name": "om26-uv-b864117e23-pair-fine-27-18",
+      "run_number": "1",
+      "started": "2026-12-30T16:59:55",
+      "status": "finished"
+    },
+    "execution": {
+      "case_sha256": "b864117e23a3a6982c958e85f7adc170404b5d4ed98ad6b5d87649cadcccb243",
+      "log_sha256": "1954ab5ce159b8acfbbc38b9ea6b4015946bf8c5e4ef0862b24350eb5ce02532",
+      "timeout_s": 3600
+    }
+  },
+  "pair-fine-27-19": {
+    "completed": {
+      "ended": "2026-12-30T17:51:55",
+      "name": "om26-uv-79b33eeacf-pair-fine-27-19",
+      "run_number": "1",
+      "started": "2026-12-30T17:00:38",
+      "status": "finished"
+    },
+    "execution": {
+      "case_sha256": "79b33eeacf0a53a87d3bcc66e45e1c8225de0b2ede713ed5fc57012d70b7e4a2",
+      "log_sha256": "ee3de993d04a73f8c14f2a542fa6888f5b1fed86a6e5544328bc6ff4c3f475fe",
+      "timeout_s": 3600
+    }
+  },
+  "pair-fine-54-17": {
+    "completed": {
+      "ended": "2026-12-30T19:28:43",
+      "name": "om26-uv-acd0871787-pair-fine-54-17",
+      "run_number": "1.1",
+      "started": "2026-12-30T18:01:12",
+      "status": "finished"
+    },
+    "execution": {
+      "case_sha256": "acd0871787289c6064bf433993154c7c7cf5bc814726467d52cc7ada16dd616f",
+      "log_sha256": "e2f4f1a9e2d3c334100dab0a0893b0514139e24b8d70a8766f7d368fbd5984d0",
+      "timeout_s": 14400
+    },
+    "first": {
+      "created": "2026-12-30T16:54:15",
+      "ended": "2026-12-30T18:00:00",
+      "name": "om26-uv-acd0871787-pair-fine-54-17",
+      "progress": "0/1",
+      "run_number": "1",
+      "started": "2026-12-30T16:59:52",
+      "status": "failed"
+    },
+    "original": {
+      "case_sha256": "acd0871787289c6064bf433993154c7c7cf5bc814726467d52cc7ada16dd616f",
+      "log_sha256": "b0adfaa44f8eedd5a032565cfc0eed22e0d28930bc4681ac21fdbb3bbb0a33e7",
+      "timeout_s": 3600
+    }
+  },
+  "pair-fine-54-18": {
+    "completed": {
+      "ended": "2026-12-30T19:30:39",
+      "name": "om26-uv-1b70a2d70e-pair-fine-54-18",
+      "run_number": "1.1",
+      "started": "2026-12-30T18:03:35",
+      "status": "finished"
+    },
+    "execution": {
+      "case_sha256": "1b70a2d70e70eb878ea50900b28c460119101e98ec3652d36978625ece0f5085",
+      "log_sha256": "a4ff5bd9211454d51a529f7f107cae41490c9c44d5a5f16458f584dc3b4cc1b7",
+      "timeout_s": 14400
+    },
+    "first": {
+      "created": "2026-12-30T16:54:15",
+      "ended": "2026-12-30T18:01:01",
+      "name": "om26-uv-1b70a2d70e-pair-fine-54-18",
+      "progress": "0/1",
+      "run_number": "1",
+      "started": "2026-12-30T17:00:52",
+      "status": "failed"
+    },
+    "original": {
+      "case_sha256": "1b70a2d70e70eb878ea50900b28c460119101e98ec3652d36978625ece0f5085",
+      "log_sha256": "5ea48427fe7a1134b8a215d72f375455eaa97a8f89303a9b8e7641aac5cd5f90",
+      "timeout_s": 3600
+    }
+  },
+  "pair-fine-54-19": {
+    "completed": {
+      "ended": "2026-12-30T19:33:57",
+      "name": "om26-uv-86f69d171b-pair-fine-54-19",
+      "run_number": "1.1",
+      "started": "2026-12-30T18:03:41",
+      "status": "finished"
+    },
+    "execution": {
+      "case_sha256": "86f69d171b94dc2ee49924145ef82bdbcfc9b86c87747c071e72028c6a4fa4d9",
+      "log_sha256": "e8621b556289f5f51802cd4ad3f91767aafc7d2e03fbc5e21661addc965748a7",
+      "timeout_s": 14400
+    },
+    "first": {
+      "created": "2026-12-30T16:54:15",
+      "ended": "2026-12-30T18:02:06",
+      "name": "om26-uv-86f69d171b-pair-fine-54-19",
+      "progress": "0/1",
+      "run_number": "1",
+      "started": "2026-12-30T17:01:57",
+      "status": "failed"
+    },
+    "original": {
+      "case_sha256": "86f69d171b94dc2ee49924145ef82bdbcfc9b86c87747c071e72028c6a4fa4d9",
+      "log_sha256": "d5bd63022a662f7827ed5d66857f415776851f510d328d7afb21864e5f218638",
+      "timeout_s": 3600
+    }
+  },
+  "pair-low-fine-27-17": {
+    "completed": {
+      "ended": "2026-12-30T16:58:33",
+      "name": "om26-uv-e743c9ba8a-pair-low-fine-27-17",
+      "run_number": "1",
+      "started": "2026-12-30T16:57:24",
+      "status": "finished"
+    },
+    "execution": {
+      "case_sha256": "e743c9ba8a91e5e1d8f9abfc47431f692d1296d2fcf723d1e0c09e2c5cd2f769",
+      "log_sha256": "798483e0cc6a0117b18ffbe53d38fb0794a1333015192ed516051a8c77dd6df5",
+      "timeout_s": 3600
+    }
+  },
+  "pair-low-fine-54-17": {
+    "completed": {
+      "ended": "2026-12-30T16:59:15",
+      "name": "om26-uv-9127e82efb-pair-low-fine-54-17",
+      "run_number": "1",
+      "started": "2026-12-30T16:57:21",
+      "status": "finished"
+    },
+    "execution": {
+      "case_sha256": "9127e82efbe373b3cfcda1c62566b7850835a195a51e30ca68463fc2efc59dc1",
+      "log_sha256": "aa9f25b268599ed64588317c18a4c5925ad5f1fdc327c484cff613c8fcd693c1",
+      "timeout_s": 3600
+    }
+  },
+  "pair-low-zero-27-17": {
+    "completed": {
+      "ended": "2026-12-30T16:58:09",
+      "name": "om26-uv-a8fe42101c-pair-low-zero-27-17",
+      "run_number": "1",
+      "started": "2026-12-30T16:57:09",
+      "status": "finished"
+    },
+    "execution": {
+      "case_sha256": "a8fe42101ce0ccc5c566677303e673da678803c52575df0fdeca1dcbba77c3f9",
+      "log_sha256": "1bc24eb065cc0ba2cff56851b823a33a51f287a03365d32ba8e8d9e8f20c4f6e",
+      "timeout_s": 3600
+    }
+  },
+  "pair-low-zero-54-17": {
+    "completed": {
+      "ended": "2026-12-30T17:23:29",
+      "name": "om26-uv-476893441b-pair-low-zero-54-17",
+      "run_number": "1",
+      "started": "2026-12-30T17:00:34",
+      "status": "finished"
+    },
+    "execution": {
+      "case_sha256": "476893441b53edb6fbeda645f3d51f7739ba8ea9a186ee9f80dee826192a3940",
+      "log_sha256": "f9fc7e2d1ad3351cf16ef870da25d5303e712c54803d668313ea786cef715d7a",
+      "timeout_s": 3600
+    }
+  },
+  "pair-zero-27-17": {
+    "completed": {
+      "ended": "2026-12-30T19:33:22",
+      "name": "om26-uv-c6801aaf9f-pair-zero-27-17",
+      "run_number": "1.1",
+      "started": "2026-12-30T18:26:29",
+      "status": "finished"
+    },
+    "execution": {
+      "case_sha256": "c6801aaf9fcf913e3f79a0a68ec1a4e65f4a2193d08b4944250555fbb4a81534",
+      "log_sha256": "e12a9ef377c09006080aabd547ebd0e341622e2bae1ec8606b726735281399fd",
+      "timeout_s": 14400
+    },
+    "first": {
+      "created": "2026-12-30T16:54:15",
+      "ended": "2026-12-30T18:23:32",
+      "name": "om26-uv-c6801aaf9f-pair-zero-27-17",
+      "progress": "0/1",
+      "run_number": "1",
+      "started": "2026-12-30T17:02:59",
+      "status": "failed"
+    },
+    "original": {
+      "case_sha256": "c6801aaf9fcf913e3f79a0a68ec1a4e65f4a2193d08b4944250555fbb4a81534",
+      "log_sha256": "998827d2980b4a54d778873ada3368ddfaad7aecbe2ba25cb7d3afa027a8c0a9",
+      "timeout_s": 3600
+    }
+  },
+  "pair-zero-27-18": {
+    "completed": {
+      "ended": "2026-12-30T18:40:26",
+      "name": "om26-uv-8ff9d3f793-pair-zero-27-18",
+      "run_number": "1",
+      "started": "2026-12-30T17:03:11",
+      "status": "finished"
+    },
+    "execution": {
+      "case_sha256": "8ff9d3f793a5e150708769988b7088079bc0e22c7f62b520e39928d88ba2ec0f",
+      "log_sha256": "1dd636422aa81a929d06e3e909efa0185e13e3bc348ca5768a18ca5dca25911f",
+      "timeout_s": 3600
+    }
+  },
+  "pair-zero-27-19": {
+    "completed": {
+      "ended": "2026-12-30T19:07:04",
+      "name": "om26-uv-29f9fb388b-pair-zero-27-19",
+      "run_number": "1.1",
+      "started": "2026-12-30T18:03:37",
+      "status": "finished"
+    },
+    "execution": {
+      "case_sha256": "29f9fb388be897fdd3fb0da0d99f4fd7752beb521ef70c7e0e3bad8a461d11d2",
+      "log_sha256": "4d34f7724b8849424f3a13a3c35aee8eaddc782cf5a89551e40be45b93700f01",
+      "timeout_s": 14400
+    },
+    "first": {
+      "created": "2026-12-30T16:54:15",
+      "ended": "2026-12-30T18:02:16",
+      "name": "om26-uv-29f9fb388b-pair-zero-27-19",
+      "progress": "0/1",
+      "run_number": "1",
+      "started": "2026-12-30T17:02:07",
+      "status": "failed"
+    },
+    "original": {
+      "case_sha256": "29f9fb388be897fdd3fb0da0d99f4fd7752beb521ef70c7e0e3bad8a461d11d2",
+      "log_sha256": "b30a34f7d1d70f6132043f5d2970e40f407ce73e69816e27601a7e75f3e7361e",
+      "timeout_s": 3600
+    }
+  },
+  "pair-zero-54-17": {
+    "completed": {
+      "ended": "2026-12-30T19:37:58",
+      "name": "om26-uv-7c86d88077-pair-zero-54-17",
+      "run_number": "1.1",
+      "started": "2026-12-30T19:01:32",
+      "status": "finished"
+    },
+    "execution": {
+      "case_sha256": "7c86d88077d8d2741f6e1584b9f80bc66c5161c82e0f7bc2b2e0411e53356f4c",
+      "log_sha256": "b90476635ad570c1f6065a7ba33ec017b35fa1dbe86b3b3b1526cc33f4d80634",
+      "timeout_s": 14400
+    },
+    "first": {
+      "created": "2026-12-30T16:54:15",
+      "ended": "2026-12-30T19:00:04",
+      "name": "om26-uv-7c86d88077-pair-zero-54-17",
+      "progress": "0/1",
+      "run_number": "1",
+      "started": "2026-12-30T17:02:49",
+      "status": "failed"
+    },
+    "original": {
+      "case_sha256": "7c86d88077d8d2741f6e1584b9f80bc66c5161c82e0f7bc2b2e0411e53356f4c",
+      "log_sha256": "e2356e07c14a574102b554a8105e5661404e2ac673e724eb39c98c7e54753ef3",
+      "timeout_s": 3600
+    }
+  },
+  "pair-zero-54-18": {
+    "completed": {
+      "ended": "2026-12-30T19:41:44",
+      "name": "om26-uv-5ac5c35085-pair-zero-54-18",
+      "run_number": "1.1",
+      "started": "2026-12-30T18:53:32",
+      "status": "finished"
+    },
+    "execution": {
+      "case_sha256": "5ac5c350851b09de8429270c803b5e80c8017d364cafc5775fedac92cf1c337b",
+      "log_sha256": "c9ec7e1848234f8e096ac26a8f8079d9a87b1eade7eebfcbeca7a0e8959ca3e1",
+      "timeout_s": 14400
+    },
+    "first": {
+      "created": "2026-12-30T16:54:15",
+      "ended": "2026-12-30T18:51:59",
+      "name": "om26-uv-5ac5c35085-pair-zero-54-18",
+      "progress": "0/1",
+      "run_number": "1",
+      "started": "2026-12-30T17:03:15",
+      "status": "failed"
+    },
+    "original": {
+      "case_sha256": "5ac5c350851b09de8429270c803b5e80c8017d364cafc5775fedac92cf1c337b",
+      "log_sha256": "4da4c663d590d6b1c8bfd8004dea4262c6f4d110c9593e6ca92b68e9fa9a0aa4",
+      "timeout_s": 3600
+    }
+  },
+  "pair-zero-54-19": {
+    "completed": {
+      "ended": "2026-12-30T19:42:37",
+      "name": "om26-uv-b174706d6e-pair-zero-54-19",
+      "run_number": "1.1",
+      "started": "2026-12-30T18:56:32",
+      "status": "finished"
+    },
+    "execution": {
+      "case_sha256": "b174706d6ed2a1b774f422e931b9870202b3134154486d2d21bbd1a2a93632e1",
+      "log_sha256": "1f9a21e24e8ba767dd49282151c8186265a489b6d0359d3df06b110c97147913",
+      "timeout_s": 14400
+    },
+    "first": {
+      "created": "2026-12-30T16:54:15",
+      "ended": "2026-12-30T18:54:47",
+      "name": "om26-uv-b174706d6e-pair-zero-54-19",
+      "progress": "0/1",
+      "run_number": "1",
+      "started": "2026-12-30T17:03:22",
+      "status": "failed"
+    },
+    "original": {
+      "case_sha256": "b174706d6ed2a1b774f422e931b9870202b3134154486d2d21bbd1a2a93632e1",
+      "log_sha256": "7e4fcf8b4795d535ee5ba9be5f6866d945bc0823654825de4b128cedf324bff9",
+      "timeout_s": 3600
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "passed": [
+    "identity",
+    "half",
+    "one sided",
+    "empty",
+    "below floor",
+    "partial",
+    "truncation",
+    "four edges"
+  ]
+}

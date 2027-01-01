@@ -1,0 +1,103 @@
+{
+  "commands": [
+    {
+      "argv": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "name": "fmt",
+      "seconds": 3.2035621510003693,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": 0,
+      "warnings": 0
+    },
+    {
+      "argv": [
+        "cargo",
+        "clippy",
+        "--locked",
+        "--offline",
+        "--workspace",
+        "--all-targets",
+        "--all-features"
+      ],
+      "name": "clippy",
+      "seconds": 38.8715360739734,
+      "sha256": "3a9f4127722b45e118c7f6c28d7511393a2087cbc3ff73d1384e089b8c7597cb",
+      "status": 0,
+      "warnings": 0
+    },
+    {
+      "argv": [
+        "cargo",
+        "test",
+        "--workspace",
+        "--locked",
+        "--offline",
+        "--no-fail-fast"
+      ],
+      "counts": {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 4
+      },
+      "name": "workspace",
+      "seconds": 95.71095274898107,
+      "sha256": "9a031fd4c34eb0a395bbc7096927c3adae2e51ce7807886537c9a3492651fd04",
+      "status": 0,
+      "warnings": 0
+    },
+    {
+      "argv": [
+        "cargo",
+        "build",
+        "--release",
+        "--locked",
+        "--offline",
+        "--example",
+        "cosmic-box-mpi"
+      ],
+      "name": "solver",
+      "seconds": 219.08462678300566,
+      "sha256": "51f51a15b6506f543dbc89a1514569e8786d236fa3a3634bfba4c0df812b011c",
+      "status": 0,
+      "warnings": 0
+    },
+    {
+      "argv": [
+        "ldd",
+        "cosmic-box-mpi"
+      ],
+      "name": "linked",
+      "seconds": 0.06085134399472736,
+      "sha256": "56bc2effe0efca35df27be9005618b0fadf91d553d3e92b5d5ac1927c1a03fcd",
+      "status": 0,
+      "warnings": 0
+    }
+  ],
+  "cpu": 4,
+  "delta": "9eae97102990e01960099704bf8f4036cea7ea6bbf6bd320e0ddac67254b1e7a",
+  "folder": "enrichmpi-0b74496319",
+  "format_diff": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "image_digest": "sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+  "memory": "16Gi",
+  "plan": "0b744963191a39a41cc0026d87092fa7d604714d11efbdda04438d4740b65a7d",
+  "report": "935dd195008d36da15520a67140b59090f5bea063d7d9a2541b9c67adde7dd7b",
+  "rust": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+  "solver": {
+    "gz": "0db5d2ec80471734be1c72e0c65440ca510a9d80b56360de2053c83affd84a76",
+    "raw": "157cbb335768cd43c33824ac4c6c00539587c00d8d609cbe56d2b17c136bddbe"
+  },
+  "source": "21efdd01d346c278a062a5e899eaa6b8a066ae31",
+  "spec": "001f31314b50d0e4187bb96dfb996813cc6038809309a2ebffc931e69b318218",
+  "workflow": {
+    "ended": "2027-01-01T09:48:04",
+    "name": "om26-uv-d46cb32fb5-mpi",
+    "run_number": "1.22",
+    "started": "2027-01-01T09:41:00",
+    "status": "finished"
+  }
+}

@@ -1,0 +1,394 @@
+{
+  "binary": "fba1cbfd707cdbaddfbf2d8c3c4d39fa78446913768fe70474c1a6c772e39469",
+  "code": "7625cb6e201a18ee53a63d0221c936d154cb459cc04ef3c52646b8d4cd606000",
+  "comparisons": {
+    "from-2-to-3": {
+      "clock": {
+        "bits": true,
+        "identical": true,
+        "maximum": 0.0
+      },
+      "continuation_bits": true,
+      "dark": {
+        "bits": true,
+        "identical": true,
+        "maximum": 0.0
+      },
+      "field": {
+        "bits": true,
+        "identical": true,
+        "maximum": 0.0
+      },
+      "gas": {
+        "bits": true,
+        "identical": true,
+        "maximum": 0.0
+      },
+      "heat": {
+        "bits": true,
+        "identical": true,
+        "maximum": 0.0
+      },
+      "history": {
+        "identical": true,
+        "maximum": 0.0
+      },
+      "ledger": {
+        "bits": true,
+        "identical": true,
+        "maximum": 0.0
+      },
+      "mass_momentum_energy_owed": {
+        "identical": true,
+        "maximum": 0.0
+      },
+      "pass": true,
+      "potential": {
+        "bits": true,
+        "identical": true,
+        "maximum": 0.0
+      },
+      "same_clock": true
+    },
+    "from-3-to-2": {
+      "clock": {
+        "bits": true,
+        "identical": true,
+        "maximum": 0.0
+      },
+      "continuation_bits": true,
+      "dark": {
+        "bits": true,
+        "identical": true,
+        "maximum": 0.0
+      },
+      "field": {
+        "bits": true,
+        "identical": true,
+        "maximum": 0.0
+      },
+      "gas": {
+        "bits": true,
+        "identical": true,
+        "maximum": 0.0
+      },
+      "heat": {
+        "bits": true,
+        "identical": true,
+        "maximum": 0.0
+      },
+      "history": {
+        "identical": true,
+        "maximum": 0.0
+      },
+      "ledger": {
+        "bits": true,
+        "identical": true,
+        "maximum": 0.0
+      },
+      "mass_momentum_energy_owed": {
+        "identical": true,
+        "maximum": 0.0
+      },
+      "pass": true,
+      "potential": {
+        "bits": true,
+        "identical": true,
+        "maximum": 0.0
+      },
+      "same_clock": true
+    },
+    "seed-1": {
+      "clock": {
+        "bits": true,
+        "identical": true,
+        "maximum": 0.0
+      },
+      "dark": {
+        "bits": true,
+        "identical": true,
+        "maximum": 0.0
+      },
+      "field": {
+        "bits": true,
+        "identical": true,
+        "maximum": 0.0
+      },
+      "gas": {
+        "bits": true,
+        "identical": true,
+        "maximum": 0.0
+      },
+      "heat": {
+        "bits": true,
+        "identical": true,
+        "maximum": 0.0
+      },
+      "history": {
+        "identical": true,
+        "maximum": 0.0
+      },
+      "ledger": {
+        "bits": true,
+        "identical": true,
+        "maximum": 0.0
+      },
+      "mass_momentum_energy_owed": {
+        "identical": true,
+        "maximum": 0.0
+      },
+      "pass": true,
+      "potential": {
+        "bits": true,
+        "identical": true,
+        "maximum": 0.0
+      },
+      "same_clock": true
+    },
+    "seed-2": {
+      "clock": {
+        "bits": true,
+        "identical": true,
+        "maximum": 0.0
+      },
+      "dark": {
+        "bits": true,
+        "identical": true,
+        "maximum": 0.0
+      },
+      "field": {
+        "bits": true,
+        "identical": true,
+        "maximum": 0.0
+      },
+      "gas": {
+        "bits": true,
+        "identical": true,
+        "maximum": 0.0
+      },
+      "heat": {
+        "bits": true,
+        "identical": true,
+        "maximum": 0.0
+      },
+      "history": {
+        "identical": true,
+        "maximum": 0.0
+      },
+      "ledger": {
+        "bits": true,
+        "identical": true,
+        "maximum": 0.0
+      },
+      "mass_momentum_energy_owed": {
+        "identical": true,
+        "maximum": 0.0
+      },
+      "pass": true,
+      "potential": {
+        "bits": true,
+        "identical": true,
+        "maximum": 0.0
+      },
+      "same_clock": true
+    },
+    "seed-3": {
+      "clock": {
+        "bits": true,
+        "identical": true,
+        "maximum": 0.0
+      },
+      "dark": {
+        "bits": true,
+        "identical": true,
+        "maximum": 0.0
+      },
+      "field": {
+        "bits": true,
+        "identical": true,
+        "maximum": 0.0
+      },
+      "gas": {
+        "bits": true,
+        "identical": true,
+        "maximum": 0.0
+      },
+      "heat": {
+        "bits": true,
+        "identical": true,
+        "maximum": 0.0
+      },
+      "history": {
+        "identical": true,
+        "maximum": 0.0
+      },
+      "ledger": {
+        "bits": true,
+        "identical": true,
+        "maximum": 0.0
+      },
+      "mass_momentum_energy_owed": {
+        "identical": true,
+        "maximum": 0.0
+      },
+      "pass": true,
+      "potential": {
+        "bits": true,
+        "identical": true,
+        "maximum": 0.0
+      },
+      "same_clock": true
+    },
+    "zero-1": {
+      "clock": {
+        "bits": true,
+        "identical": true,
+        "maximum": 0.0
+      },
+      "dark": {
+        "bits": true,
+        "identical": true,
+        "maximum": 0.0
+      },
+      "field": {
+        "bits": true,
+        "identical": true,
+        "maximum": 0.0
+      },
+      "gas": {
+        "bits": true,
+        "identical": true,
+        "maximum": 0.0
+      },
+      "heat": {
+        "bits": true,
+        "identical": true,
+        "maximum": 0.0
+      },
+      "history": {
+        "identical": true,
+        "maximum": 0.0
+      },
+      "ledger": {
+        "bits": true,
+        "identical": true,
+        "maximum": 0.0
+      },
+      "mass_momentum_energy_owed": {
+        "identical": true,
+        "maximum": 0.0
+      },
+      "pass": true,
+      "potential": {
+        "bits": true,
+        "identical": true,
+        "maximum": 0.0
+      },
+      "same_clock": true
+    },
+    "zero-2": {
+      "clock": {
+        "bits": true,
+        "identical": true,
+        "maximum": 0.0
+      },
+      "dark": {
+        "bits": true,
+        "identical": true,
+        "maximum": 0.0
+      },
+      "field": {
+        "bits": true,
+        "identical": true,
+        "maximum": 0.0
+      },
+      "gas": {
+        "bits": true,
+        "identical": true,
+        "maximum": 0.0
+      },
+      "heat": {
+        "bits": true,
+        "identical": true,
+        "maximum": 0.0
+      },
+      "history": {
+        "identical": true,
+        "maximum": 0.0
+      },
+      "ledger": {
+        "bits": true,
+        "identical": true,
+        "maximum": 0.0
+      },
+      "mass_momentum_energy_owed": {
+        "identical": true,
+        "maximum": 0.0
+      },
+      "pass": true,
+      "potential": {
+        "bits": true,
+        "identical": true,
+        "maximum": 0.0
+      },
+      "same_clock": true
+    },
+    "zero-3": {
+      "clock": {
+        "bits": true,
+        "identical": true,
+        "maximum": 0.0
+      },
+      "dark": {
+        "bits": true,
+        "identical": true,
+        "maximum": 0.0
+      },
+      "field": {
+        "bits": true,
+        "identical": true,
+        "maximum": 0.0
+      },
+      "gas": {
+        "bits": true,
+        "identical": true,
+        "maximum": 0.0
+      },
+      "heat": {
+        "bits": true,
+        "identical": true,
+        "maximum": 0.0
+      },
+      "history": {
+        "identical": true,
+        "maximum": 0.0
+      },
+      "ledger": {
+        "bits": true,
+        "identical": true,
+        "maximum": 0.0
+      },
+      "mass_momentum_energy_owed": {
+        "identical": true,
+        "maximum": 0.0
+      },
+      "pass": true,
+      "potential": {
+        "bits": true,
+        "identical": true,
+        "maximum": 0.0
+      },
+      "same_clock": true
+    }
+  },
+  "guards": [
+    "clock",
+    "damage",
+    "motion",
+    "seed",
+    "swap"
+  ],
+  "manifest": "03ccbfee679e86e0336296c32e8c4858b7cf40f8752bed07918059f97608f753",
+  "passed": true,
+  "revision": "5d3781dcca415a78708268aef731071ef7a913dd"
+}

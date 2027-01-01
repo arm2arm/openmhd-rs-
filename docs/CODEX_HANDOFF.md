@@ -2,6 +2,17 @@
 
 *Prepared November 3, 2026. This is a curated, faithful project-context summary of the ChatGPT discussion, **not** a verbatim export of the ChatGPT conversation or a transferable Codex chat session.*
 
+## MPI cosmology with a magnetic field and stellar sources, 31 December 2026 UTC
+
+The [coupling tests](../benchmarks/cosmology/formation-history/magnetic/README.md)
+extend the gas-only work below. The MPI stellar driver can now carry
+a field at fixed gas count. Its [C3part04 checkpoint](galaxy/COSMIC_MPI.md#magnetic-field-with-live-sources)
+stores the field in the same file. Repeat the seed, clock and source
+controls when restarting. Gas-only companions retain their earlier
+formats. Keep manufactured feedback, synthetic radiation and physical
+validation separate. The carried field is independent of the
+`mhd-vector-pot` solver. Use REANA for all builds, tests and analyses.
+
 ## Magnetic box and dark gravity clocks, 30 December 2026 UTC
 
 The [serial driver checks](../benchmarks/cosmology/gas-box/magnetic/clocks/README.md)
@@ -9,7 +20,7 @@ cover a shared step, a short multirate dark pair and a uniform-field
 restart. Preserve each magnetic gas file with its `.field` companion.
 The [29 controls](../benchmarks/cosmology/gas-box/magnetic/clocks/evidence/receipts.json)
 include regression tests for the separate serial and MPI source drivers.
-The MPI and stellar paths cannot yet carry this field. The three
+At that stage the MPI and stellar paths could not carry this field. The three
 [matched-box failures](../benchmarks/cosmology/gas-box/magnetic/README.md)
 remain open.
 

@@ -1,0 +1,36 @@
+{
+  "args": [
+    "timeout",
+    "900",
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "test_fields.Checks.test_entropy"
+  ],
+  "command_sha256": "5630eefc4523496b7f2e6cb2cdf050c2f12cc524d022551e99b8b494b2f9ea5a",
+  "cpu": 1,
+  "end": "Wed Dec 30 08:56:54 PM UTC 2026",
+  "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+  "inputs": {
+    "cosmic_groups.py": "4e37746e80ac82c734930db1a19da6c2953e97c6e32b93bed76d8b4e70384704",
+    "fields.py": "3fb4e0fc3c4bf304e3251001cc4dfe2994c60ec9d5c48b563e219cde9240b1bf",
+    "lineage.py": "306dd320b86eca5dc5d8c2b08e8e148bccea5ae3037fce0eba5c4d8cfea4ec37",
+    "measure.py": "1e8a01019bfecfc9fa071201ba26817d308d18c67ff5e315cfc9540c67040e7e",
+    "test_fields.py": "03f73779caa123fb4dc526f5ca8c6f27781ffa5de39598a352b8450f4bc4f3f5"
+  },
+  "memory": "4Gi",
+  "name": "om26-c3n30ac50fcc0tentropy-test-entropy.1",
+  "output_sha256": "41d542c5bc9e84ac7f54bff231772a3215d06dbcf8c3648bc1a2c0f3b8666a47",
+  "receipt": "Wed Dec 30 08:56:54 PM UTC 2026\nx86_64\n1\nmax 100000\n4294967296\n3fb4e0fc3c4bf304e3251001cc4dfe2994c60ec9d5c48b563e219cde9240b1bf  fields.py\n306dd320b86eca5dc5d8c2b08e8e148bccea5ae3037fce0eba5c4d8cfea4ec37  lineage.py\n1e8a01019bfecfc9fa071201ba26817d308d18c67ff5e315cfc9540c67040e7e  measure.py\n4e37746e80ac82c734930db1a19da6c2953e97c6e32b93bed76d8b4e70384704  cosmic_groups.py\n03f73779caa123fb4dc526f5ca8c6f27781ffa5de39598a352b8450f4bc4f3f5  test_fields.py\nWed Dec 30 08:56:54 PM UTC 2026\nstatus 0\n41d542c5bc9e84ac7f54bff231772a3215d06dbcf8c3648bc1a2c0f3b8666a47  progress\n",
+  "resources": [
+    "x86_64",
+    "1",
+    "max 100000",
+    "4294967296"
+  ],
+  "source": "ac50fcc0531ca6f58388ebc48ffceee65c8a8d72",
+  "start": "Wed Dec 30 08:56:54 PM UTC 2026",
+  "threads": 1
+}

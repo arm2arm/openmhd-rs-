@@ -123,7 +123,7 @@ fn inventory(folder: &Path, resumed: bool, hole: bool, wind: bool) -> Result<usi
     Ok(count)
 }
 
-fn tables(folder: &Path, run: &Universe, end: [Vec<u8>; 3]) -> Result<()> {
+fn tables(folder: &Path, run: &Universe, end: [Vec<u8>; 3], field: Option<Vec<f64>>) -> Result<()> {
     let state = run.sources().ok_or("missing sources")?;
     let specs = [
         ("sources.tsv", SOURCES, true),
@@ -172,7 +172,7 @@ fn tables(folder: &Path, run: &Universe, end: [Vec<u8>; 3]) -> Result<()> {
     let first = format!("{:.6}", state.start_a);
     let last = format!("{:.6}", run.a);
     while let Some(row) = rows.next()? {
-        let v = fields(&row, 13)?;
+        let v = fields(&row, if field.is_some() { 26 } else { 13 })?;
         let step = v[1].parse::<u64>()?;
         let a = finite(v[0])?;
         if step > run.steps
@@ -182,8 +182,26 @@ fn tables(folder: &Path, run: &Universe, end: [Vec<u8>; 3]) -> Result<()> {
         {
             return Err("box history outside checkpoint".into());
         }
-        for value in &v[2..] {
+        for value in &v[2..13] {
             finite(value)?;
+        }
+        if let Some(b) = &field {
+            let zero = run.carried().is_some_and(|f| f.mean == [0.; 3]);
+            for (i, (&value, expected)) in v[13..].iter().zip(b).enumerate() {
+                if zero && matches!(i, 4 | 5) {
+                    if value != "NaN" {
+                        return Err("zero-field normalized divergence must be undefined".into());
+                    }
+                } else {
+                    let parsed = finite(value)?;
+                    if zero && i < 4 && parsed != 0. {
+                        return Err("unexpected field for a zero seed".into());
+                    }
+                }
+                if step == run.steps && value != format!("{expected:.8e}") {
+                    return Err("magnetic history differs from checkpoint".into());
+                }
+            }
         }
         prior = Some((step, a));
     }
@@ -329,8 +347,11 @@ pub(super) fn check(folder: &Path, run: &Universe, resumed: bool) -> Result<()> 
             wind.then_some(&mut winds as &mut dyn std::io::Write),
         ))?;
     }
+    // Field diagnostics include reductions. Compute on every rank before
+    // rank zero validates the last sample, which may predate a timed save.
+    let field = agree(super::Seen::row(run))?;
     agree(if root {
-        tables(folder, run, [sources, holes, winds])
+        tables(folder, run, [sources, holes, winds], field)
     } else {
         Ok(())
     })?;

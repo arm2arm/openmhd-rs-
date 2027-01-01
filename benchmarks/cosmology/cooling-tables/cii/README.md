@@ -1,5 +1,10 @@
 # Cooling and heating by the 158 μm carbon line
 
+The [expanding volume study](expanding/README.md) applies this line
+model to moving, ordinary gas with live gravity. It retains direct
+primordial rates at exactly zero abundance and tests rejection of
+unsupported enrichment after stellar feedback.
+
 At 470 K and a proper density of 10⁻²³ kg/m³, increasing the imposed C⁺
 mass fraction from 0.0005 to 0.0025 shortened the measured cooling time
 from 2.14 × 10¹⁶ to 4.13 × 10¹⁵ s. These two off-grid samples use z = 3.25,

@@ -1,0 +1,206 @@
+{
+  "builds": [
+    {
+      "commands": [
+        {
+          "argv": [
+            "cargo",
+            "fmt",
+            "--all",
+            "--",
+            "--check"
+          ],
+          "name": "fmt",
+          "seconds": 2.4574936959979823,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": 0,
+          "warnings": 0
+        },
+        {
+          "argv": [
+            "cargo",
+            "clippy",
+            "--locked",
+            "--offline",
+            "--workspace",
+            "--all-targets",
+            "--all-features"
+          ],
+          "name": "clippy",
+          "seconds": 20.78195796899672,
+          "sha256": "1ded4569d704b811cf237d7626e98d4b2162f07199bbcabf59b55a180295a8b7",
+          "status": 0,
+          "warnings": 0
+        },
+        {
+          "argv": [
+            "cargo",
+            "test",
+            "--workspace",
+            "--locked",
+            "--offline",
+            "--no-run"
+          ],
+          "name": "workspace",
+          "seconds": 81.31583311599388,
+          "sha256": "bdd0e5708e8894642bf4c1f8b7217c3a0475ad12e5d0087bc29c2c06410fbf27",
+          "status": 0,
+          "warnings": 0
+        },
+        {
+          "argv": [
+            "cargo",
+            "test",
+            "--release",
+            "--locked",
+            "--offline",
+            "-p",
+            "galaxy-ism",
+            "--lib",
+            "--no-run",
+            "--message-format=json"
+          ],
+          "name": "compile",
+          "seconds": 1.7031648840056732,
+          "sha256": "e46de6f3c758483e654765b8d2472843072fd44928e6beb39c3227e830a18453",
+          "status": 0,
+          "warnings": 0
+        }
+      ],
+      "log": "e4d746f0f91786d62aab8d6072a92b929a1c99ccb2b4a70909301a7f0e37cb77",
+      "plan": "860a51af2ea796666b2bd378080225d28f5ffb02eb8bdbbae9ab503db1c55118",
+      "rust": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+      "source": "96e69b08e23874418658bcbee4cdceee001e9f4d",
+      "test_executables": 124,
+      "workflow": {
+        "ended": "2026-12-31T11:00:44",
+        "name": "om26-uv-9cfae10acd-root",
+        "run_number": "1.14",
+        "started": "2026-12-31T10:58:32",
+        "status": "finished"
+      }
+    }
+  ],
+  "checks": [
+    {
+      "executable": "9d9b33e246a7b8bd21a4c2a19cee6b7507672e922cf1397127532f74f850f6aa",
+      "log": "0e0bd2e64ca0928b9f0c6fd6bfd7cc9a94b307b77cfc34a8f6a9e7be1107bf4c",
+      "name": "cooling_table::tests::feedback::dense_z1_enriched",
+      "plan": "30ca53199147e3e83cd9bfbbaa70c5e92af43fa4d70c5a94315fcdc66072bbca",
+      "result": "2b2f927a3dc5acf9076f7a7944c3407bca54a7358b11eed9ea7d5442e1ae94a9",
+      "transcript": "\nrunning 1 test\ntest cooling_table::tests::feedback::dense_z1_enriched ... TABLE 708af66335b9cd9e5980c08bc72d6b3872bd6d4092e944efa814be9d6a26f550\nSTEP 1 4.460105362324394e0 2.7067082816889313e14 1.5000267608112084e-2 2.220446049250313e-16 1.440260221554451e-17\nSTEP 2 4.4539556809356124e0 2.7066984907820625e14 1.5000267239126267e-2 2.220446049250313e-16 1.3029854191875423e-16\nSTEP 4 4.4508747366689505e0 2.70669356925212e14 1.5000267054267139e-2 3.3306690738754696e-16 6.391154733147876e-17\nSTEP 8 4.449332731804599e0 2.7066911019158284e14 1.5000266961745614e-2 4.440892098500626e-16 9.485463802893766e-17\nCHANGE 3.465699144793444e-4 9.115692181094204e-7\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 51 filtered out; finished in 0.00s\n\n",
+      "workflow": {
+        "ended": "2026-12-31T11:01:32",
+        "name": "om26-mclock-30ca531991-tests-0",
+        "run_number": "1",
+        "started": "2026-12-31T11:01:25",
+        "status": "finished"
+      }
+    },
+    {
+      "executable": "9d9b33e246a7b8bd21a4c2a19cee6b7507672e922cf1397127532f74f850f6aa",
+      "log": "e8b2794a8c6503459e6e97cbe3782fecb5a4e897accef0e5c47ada6143992a82",
+      "name": "cooling_table::tests::feedback::dense_z1_pristine",
+      "plan": "9931bd521713dc1aa92c9c4a24e8ec75624af42de725ad33abc6190ddea06682",
+      "result": "b5a5e73f7014d195e6f771c16af6033300258d8391296cf58f0cc4ffb1fe932c",
+      "transcript": "\nrunning 1 test\ntest cooling_table::tests::feedback::dense_z1_pristine ... TABLE 708af66335b9cd9e5980c08bc72d6b3872bd6d4092e944efa814be9d6a26f550\nSTEP 1 4.423394896216581e0 2.7268440386891128e14 2.654054547665907e-7 0e0 5.581008358523497e-17\nSTEP 2 4.426390140058927e0 2.726862599514505e14 2.655851717828169e-7 2.220446049250313e-16 3.6006505538861276e-17\nSTEP 4 4.427889786542527e0 2.7268719056633166e14 2.656751517668949e-7 2.220446049250313e-16 7.640130394027127e-17\nSTEP 8 4.428640116821901e0 2.7268765651961722e14 2.6572017218174433e-7 6.661338147750939e-16 8.69219547774073e-17\nCHANGE 1.6942679007136974e-4 1.7087435915108529e-6\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 51 filtered out; finished in 0.00s\n\n",
+      "workflow": {
+        "ended": "2026-12-31T11:01:15",
+        "name": "om26-mclock-9931bd5217-tests-1",
+        "run_number": "1",
+        "started": "2026-12-31T11:01:08",
+        "status": "finished"
+      }
+    },
+    {
+      "executable": "9d9b33e246a7b8bd21a4c2a19cee6b7507672e922cf1397127532f74f850f6aa",
+      "log": "ece19de40e6427e4cfb1db7d516eb65c28c7fd4aac00c19aeaf2a9548ff40568",
+      "name": "cooling_table::tests::feedback::dense_z3_enriched",
+      "plan": "6bb19cc15209d5ca4f6c14241fbe4b4d6fa3de5563170fde7c18a3ede0ad3045",
+      "result": "57d4f7199255a35f1793299da23358e8c5a09613cce609f55d4c6b0d20b5d9a9",
+      "transcript": "\nrunning 1 test\ntest cooling_table::tests::feedback::dense_z3_enriched ... TABLE 708af66335b9cd9e5980c08bc72d6b3872bd6d4092e944efa814be9d6a26f550\nSTEP 1 4.484356096574093e0 2.6969408400536316e14 1.5000269063175661e-2 6.661338147750939e-16 2.5654635196438656e-17\nSTEP 2 4.472220554644428e0 2.6968983799709838e14 1.5000268335033361e-2 2.220446049250313e-16 3.96071560927474e-17\nSTEP 4 4.466127720156055e0 2.696876993462443e14 1.5000267969458391e-2 4.440892098500626e-16 1.5100228260359947e-16\nSTEP 8 4.4630749878353555e0 2.696866260663228e14 1.5000267786292001e-2 4.440892098500626e-16 9.907415039677298e-17\nCHANGE 6.839975418337918e-4 3.9797298707622275e-6\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 51 filtered out; finished in 0.00s\n\n",
+      "workflow": {
+        "ended": "2026-12-31T11:01:12",
+        "name": "om26-mclock-6bb19cc152-tests-2",
+        "run_number": "1",
+        "started": "2026-12-31T11:01:06",
+        "status": "finished"
+      }
+    },
+    {
+      "executable": "9d9b33e246a7b8bd21a4c2a19cee6b7507672e922cf1397127532f74f850f6aa",
+      "log": "e173b719e000c22a9488937f72426c17fffa90724d46658a2b9b9b21fb5d5b89",
+      "name": "cooling_table::tests::feedback::dense_z3_pristine",
+      "plan": "fef7d1e24afaff915592cabfeae2dcda51e2214c5b389dc82f48c1644ae1cd91",
+      "result": "864896436f3678ef84affea1aafd2bd3304310de7c735f436b7fdf5f969c3250",
+      "transcript": "\nrunning 1 test\ntest cooling_table::tests::feedback::dense_z3_pristine ... TABLE 708af66335b9cd9e5980c08bc72d6b3872bd6d4092e944efa814be9d6a26f550\nSTEP 1 4.423394896216581e0 2.7303755694367597e14 2.654054547665907e-7 0e0 2.5204553877202892e-17\nSTEP 2 4.426390140058927e0 2.7304109606799394e14 2.655851717828169e-7 2.220446049250313e-16 1.3952520896308743e-17\nSTEP 4 4.427889786542527e0 2.7304287381755894e14 2.656751517668949e-7 2.220446049250313e-16 5.974829512854792e-17\nSTEP 8 4.428640116821901e0 2.730437647523147e14 2.6572017218174433e-7 4.440892098500626e-16 8.11271577922468e-17\nCHANGE 1.6942679007136974e-4 3.2629741849588e-6\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 51 filtered out; finished in 0.00s\n\n",
+      "workflow": {
+        "ended": "2026-12-31T11:01:34",
+        "name": "om26-mclock-fef7d1e24a-tests-3",
+        "run_number": "1",
+        "started": "2026-12-31T11:01:27",
+        "status": "finished"
+      }
+    },
+    {
+      "executable": "9d9b33e246a7b8bd21a4c2a19cee6b7507672e922cf1397127532f74f850f6aa",
+      "log": "8e7404942ccabc55620fb97fb9343930fbaf541aa0b3c46270cd5ef3fb0047b7",
+      "name": "cooling_table::tests::feedback::ordinary_z1_enriched",
+      "plan": "e662711c2f19a6347b1d0084c0be6ba39f284edbaf14a0f62486f0c129af89f6",
+      "result": "0efda28ea218caab3197e6b236b2a4c6facd3adc6a60c31d8eba526d52c2a9a2",
+      "transcript": "\nrunning 1 test\ntest cooling_table::tests::feedback::ordinary_z1_enriched ... TABLE 708af66335b9cd9e5980c08bc72d6b3872bd6d4092e944efa814be9d6a26f550\nSTEP 1 0e0 2.237807881773399e14 1.5e-2 2.220446049250313e-16 1.0850694444444445e-18\nEXACT 1 1.4918115667816844e9 4.0457120674908253e-5\nSTEP 2 0e0 2.2377628394978113e14 1.5e-2 2.220446049250313e-16 5.425347222222223e-19\nEXACT 2 1.4918115667816844e9 2.0328450007767174e-5\nSTEP 4 0e0 2.2377401511838872e14 1.5e-2 4.440892098500626e-16 2.7126736111111113e-19\nEXACT 4 1.4918115667816844e9 1.0189406342453466e-5\nSTEP 8 0e0 2.2377287648244344e14 1.5e-2 2.220446049250313e-16 1.3563368055555557e-19\nEXACT 8 1.4918115667816844e9 5.101024893594541e-6\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 51 filtered out; finished in 0.00s\n\n",
+      "workflow": {
+        "ended": "2026-12-31T11:01:22",
+        "name": "om26-mclock-e662711c2f-tests-4",
+        "run_number": "1",
+        "started": "2026-12-31T11:01:12",
+        "status": "finished"
+      }
+    },
+    {
+      "executable": "9d9b33e246a7b8bd21a4c2a19cee6b7507672e922cf1397127532f74f850f6aa",
+      "log": "6f4c33bbef574e4883c43d019588338a93a9cd173d734d15c4af0d3ed8721417",
+      "name": "cooling_table::tests::feedback::ordinary_z1_pristine",
+      "plan": "b3def814412bd83565f25e8e5cf153b854aa491640afe106814a1f8520fd1a24",
+      "result": "46513b2d24447ca10f1c9a1d3e3025fccd4d383a844dfed4acfdc7c6cb400c26",
+      "transcript": "\nrunning 1 test\ntest cooling_table::tests::feedback::ordinary_z1_pristine ... TABLE 708af66335b9cd9e5980c08bc72d6b3872bd6d4092e944efa814be9d6a26f550\nSTEP 1 0e0 2.2544731610337972e14 0e0 2.220446049250313e-16 1.0850694444444445e-18\nEXACT 1 1.5029910179730325e9 5.9285897661132125e-6\nSTEP 2 0e0 2.2544798306973397e14 0e0 2.220446049250313e-16 5.425347222222223e-19\nEXACT 2 1.5029910179730325e9 2.9701939351367557e-6\nSTEP 4 0e0 2.2544831754924275e14 0e0 2.220446049250313e-16 2.7126736111111113e-19\nEXACT 4 1.5029910179730325e9 1.486576691078767e-6\nSTEP 8 0e0 2.2544848503905803e14 0e0 4.440892098500626e-16 1.3563368055555557e-19\nEXACT 8 1.5029910179730325e9 7.436588989051529e-7\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 51 filtered out; finished in 0.00s\n\n",
+      "workflow": {
+        "ended": "2026-12-31T11:01:17",
+        "name": "om26-mclock-b3def81441-tests-5",
+        "run_number": "1",
+        "started": "2026-12-31T11:01:10",
+        "status": "finished"
+      }
+    },
+    {
+      "executable": "9d9b33e246a7b8bd21a4c2a19cee6b7507672e922cf1397127532f74f850f6aa",
+      "log": "5b1b20587bd3198f7265be278fcf7fc4352773728923a3135997d03806945491",
+      "name": "cooling_table::tests::feedback::ordinary_z3_enriched",
+      "plan": "d42fb62a2ee23dc43a436023b745bcce90779025bb5f7341d7b36eb05c49a2f5",
+      "result": "b7a38996bbd43bfcaded01db077b4a8e908077e797bb9d9254f9283c0e506691",
+      "transcript": "\nrunning 1 test\ntest cooling_table::tests::feedback::ordinary_z3_enriched ... TABLE 708af66335b9cd9e5980c08bc72d6b3872bd6d4092e944efa814be9d6a26f550\nSTEP 1 0e0 2.2298780487804878e14 1.5e-2 0e0 0e0\nEXACT 1 1.486420451615583e9 1.1094723427418351e-4\nSTEP 2 0e0 2.2297553726566072e14 1.5e-2 2.220446049250313e-16 0e0\nEXACT 2 1.486420451615583e9 5.592640722751341e-5\nSTEP 4 0e0 2.2296932809279375e14 1.5e-2 2.220446049250313e-16 0e0\nEXACT 4 1.486420451615583e9 2.8077970579243328e-5\nSTEP 8 0e0 2.2296620435926303e14 1.5e-2 4.440892098500626e-16 0e0\nEXACT 8 1.486420451615583e9 1.4067876609846763e-5\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 51 filtered out; finished in 0.00s\n\n",
+      "workflow": {
+        "ended": "2026-12-31T11:01:24",
+        "name": "om26-mclock-d42fb62a2e-tests-6",
+        "run_number": "1",
+        "started": "2026-12-31T11:01:15",
+        "status": "finished"
+      }
+    },
+    {
+      "executable": "9d9b33e246a7b8bd21a4c2a19cee6b7507672e922cf1397127532f74f850f6aa",
+      "log": "473c89370bd3e48f0e46c3d7c9dcab5a7ce8fbd5623d00fb3544f8f7d45a341d",
+      "name": "cooling_table::tests::feedback::ordinary_z3_pristine",
+      "plan": "b324c411608356529453f786bce25712f05fbbef141ec122a97f4a7b85349ecc",
+      "result": "76a53ce05ce0510c8285a923505f89714b261e9ea0f450bd48d346d6a857f4aa",
+      "transcript": "\nrunning 1 test\ntest cooling_table::tests::feedback::ordinary_z3_pristine ... TABLE 708af66335b9cd9e5980c08bc72d6b3872bd6d4092e944efa814be9d6a26f550\nSTEP 1 0e0 2.2574257425742575e14 0e0 2.220446049250313e-16 2.170138888888889e-18\nEXACT 1 1.5049750831254158e9 1.633786245802682e-5\nSTEP 2 0e0 2.257444122670231e14 0e0 2.220446049250313e-16 1.0850694444444445e-18\nEXACT 2 1.5049750831254158e9 8.195935423338518e-6\nSTEP 4 0e0 2.2574533583536953e14 0e0 2.220446049250313e-16 5.425347222222223e-19\nEXACT 4 1.5049750831254158e9 4.1047565204621606e-6\nSTEP 8 0e0 2.2574579876788097e14 0e0 2.220446049250313e-16 2.7126736111111113e-19\nEXACT 8 1.5049750831254158e9 2.0540802152524407e-6\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 51 filtered out; finished in 0.00s\n\n",
+      "workflow": {
+        "ended": "2026-12-31T11:01:23",
+        "name": "om26-mclock-b324c41160-tests-7",
+        "run_number": "1",
+        "started": "2026-12-31T11:01:17",
+        "status": "finished"
+      }
+    }
+  ]
+}

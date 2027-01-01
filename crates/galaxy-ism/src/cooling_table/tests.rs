@@ -5,6 +5,7 @@ use super::*;
 use crate::{constants::CMB_TEMPERATURE, cooling::Primordial, photo::PhotoRates};
 
 mod cold;
+mod feedback;
 mod zones;
 
 const UV: [u8; 32] = [83; 32];

@@ -1,0 +1,18 @@
+{
+  "files": {
+    "budget.json": "576fe96d0b97f1fcaa48dbaa61f9d2f03aee92fda6395da3d59b42394f00c915",
+    "budget.py": "bf0344f0349b6f96112c910bfae858d9a0b617af4ff7b61814cf04bea8420b33",
+    "evolution.py": "274242d2c1a2b0ba6387c1e6fa7bc6c921e8c6f75de4f7fe74958ec4f46ccb9f",
+    "evolution.svg": "36fe5052a85042f7d9ac5bbe88b86e29134d7b105a56bb2acf16a4ffd9f0b616",
+    "radiation.py": "22d3145462371455df7db37409bd23f65f23465464fc675b1f41427f5e6ec1da",
+    "verify.py": "416c741862886dcb706cab028e68971d0e239a660f327d1f7f82912347d9c4e5"
+  },
+  "spec": "43afb4782dc20aebd9f1b4ad10c177f23f0b1a59aca3c85e77727ba3a05591d1",
+  "workflow": {
+    "ended": "2026-12-31T12:39:07",
+    "name": "om26-g3b-3d02ae612d-budget",
+    "run_number": "1",
+    "started": "2026-12-31T12:38:57",
+    "status": "finished"
+  }
+}

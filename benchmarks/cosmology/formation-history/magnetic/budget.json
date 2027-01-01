@@ -1,0 +1,817 @@
+{
+  "cases": {
+    "direct": {
+      "bh_msun": 29498525.073746312,
+      "births": [
+        {
+          "a": 0.20309501156084311,
+          "count": 1,
+          "step": 9
+        }
+      ],
+      "cell_median_K": 4987.312250310572,
+      "cells_above_threshold": 14,
+      "gas_fraction": 0.9999993898746186,
+      "gas_metals_msun": 24248972.425406884,
+      "integrated_msun": {
+        "expected_locked": 1222660338.403749,
+        "formed": 1358511487.1152768,
+        "returned": 135851148.71152768,
+        "sampled_stars": 1474926253.6873155
+      },
+      "mass_mean_K": 71102.63492554371,
+      "max_metal_residual_msun": 1.4816830021292038e-08,
+      "mean_msun_yr_cmpc3": {
+        "bh_accreted": 0.0,
+        "expected_locked": 5.262333576788895e-05,
+        "formed": 5.847037307543217e-05,
+        "returned": 5.8470373075432175e-06,
+        "sampled_stars": 6.348086794243572e-05
+      },
+      "metal_yield_msun": 24453206.76807498,
+      "peak_density_kg_m3": 1.9666976479377516e-22,
+      "receipt": "1ba2519829bb7bab8d67159cb4e4c6587aea67c1677efceb3860318efaeb50f3",
+      "residual_over_yield": 6.059258469378435e-16,
+      "revision": "854d6ffe27fcbd0396327680b526f232f0494408",
+      "stars": 1,
+      "stellar_fraction": 5.981621385395746e-07,
+      "stellar_metals_msun": 204234.34266808347,
+      "thermal": 10512128.515928535,
+      "time_years": 57930398.86182279
+    },
+    "gridfine": {
+      "bh_msun": 29498525.073746312,
+      "births": [
+        {
+          "a": 0.20309501057142276,
+          "count": 1,
+          "step": 9
+        }
+      ],
+      "cell_median_K": 4991.690808911245,
+      "cells_above_threshold": 14,
+      "gas_fraction": 0.9999993898746186,
+      "gas_metals_msun": 24379400.42572645,
+      "integrated_msun": {
+        "expected_locked": 1229184479.7072597,
+        "formed": 1365760533.0080664,
+        "returned": 136576053.30080664,
+        "sampled_stars": 1474926253.6873157
+      },
+      "mass_mean_K": 71090.20084572339,
+      "max_metal_residual_msun": 1.9364322540474416e-08,
+      "mean_msun_yr_cmpc3": {
+        "bh_accreted": 0.0,
+        "expected_locked": 5.2904134995301525e-05,
+        "formed": 5.878237221700171e-05,
+        "returned": 5.87823722170017e-06,
+        "sampled_stars": 6.348086794243572e-05
+      },
+      "metal_yield_msun": 24583689.594145194,
+      "peak_density_kg_m3": 1.9667235986781334e-22,
+      "receipt": "0ce06ce52943f808dbf0249f1d62777baa3a2d7476a472d316839f7a00cce9fe",
+      "residual_over_yield": 7.87689840709923e-16,
+      "revision": "854d6ffe27fcbd0396327680b526f232f0494408",
+      "stars": 1,
+      "stellar_fraction": 5.981621385395746e-07,
+      "stellar_metals_msun": 204289.1684187274,
+      "thermal": 10510289.725043284,
+      "time_years": 57930398.86182279
+    },
+    "hydro-direct": {
+      "bh_msun": 29498525.073746312,
+      "births": [
+        {
+          "a": 0.20309501156083784,
+          "count": 1,
+          "step": 9
+        }
+      ],
+      "cell_median_K": 4987.311765762603,
+      "cells_above_threshold": 14,
+      "gas_fraction": 0.9999993898746186,
+      "gas_metals_msun": 24248972.99769101,
+      "integrated_msun": {
+        "expected_locked": 1222660367.0346982,
+        "formed": 1358511518.9274426,
+        "returned": 135851151.89274427,
+        "sampled_stars": 1474926253.6873155
+      },
+      "mass_mean_K": 71102.6324297586,
+      "max_metal_residual_msun": 1.289289087856103e-08,
+      "mean_msun_yr_cmpc3": {
+        "bh_accreted": 0.0,
+        "expected_locked": 5.2623337000165804e-05,
+        "formed": 5.847037444462867e-05,
+        "returned": 5.847037444462867e-06,
+        "sampled_stars": 6.34808679424357e-05
+      },
+      "metal_yield_msun": 24453207.340693966,
+      "peak_density_kg_m3": 1.9666976472533207e-22,
+      "receipt": "32dc7d97e97069cfd00fbba03f9229a5bd0726bfb52f4b996e159bcf88871901",
+      "residual_over_yield": 5.272474362536992e-16,
+      "revision": "9f183e1c26bde9713de1dfcef21ff089ef6c7e16",
+      "stars": 1,
+      "stellar_fraction": 5.981621385395746e-07,
+      "stellar_metals_msun": 204234.34300294393,
+      "thermal": 10512128.146927591,
+      "time_years": 57930398.86182279
+    },
+    "hydro-gridfine": {
+      "bh_msun": 29498525.073746312,
+      "births": [
+        {
+          "a": 0.2030950105714174,
+          "count": 1,
+          "step": 9
+        }
+      ],
+      "cell_median_K": 4991.687918095993,
+      "cells_above_threshold": 14,
+      "gas_fraction": 0.9999993898746186,
+      "gas_metals_msun": 24379401.05852315,
+      "integrated_msun": {
+        "expected_locked": 1229184511.3631394,
+        "formed": 1365760568.1812658,
+        "returned": 136576056.81812662,
+        "sampled_stars": 1474926253.6873155
+      },
+      "mass_mean_K": 71090.19834193026,
+      "max_metal_residual_msun": 2.1613082577432736e-08,
+      "mean_msun_yr_cmpc3": {
+        "bh_accreted": 0.0,
+        "expected_locked": 5.290413635777148e-05,
+        "formed": 5.8782373730857196e-05,
+        "returned": 5.87823737308572e-06,
+        "sampled_stars": 6.34808679424357e-05
+      },
+      "metal_yield_msun": 24583690.227262784,
+      "peak_density_kg_m3": 1.9667235979886096e-22,
+      "receipt": "a2e5c9522c7f125a2241c0d1699d36fa12f76cd6d00db86f5d02e6e7a92413ce",
+      "residual_over_yield": 8.791634769894836e-16,
+      "revision": "9f183e1c26bde9713de1dfcef21ff089ef6c7e16",
+      "stars": 1,
+      "stellar_fraction": 5.981621385395746e-07,
+      "stellar_metals_msun": 204289.1687396135,
+      "thermal": 10510289.354858425,
+      "time_years": 57930398.8618228
+    },
+    "hydro-low-direct": {
+      "bh_msun": 29498525.073746312,
+      "births": [],
+      "cell_median_K": 3139.4931353411307,
+      "cells_above_threshold": 0,
+      "gas_fraction": 0.9999999880367572,
+      "gas_metals_msun": 0.0,
+      "integrated_msun": {
+        "expected_locked": 0.0,
+        "formed": 0.0,
+        "returned": 0.0,
+        "sampled_stars": 0.0
+      },
+      "mass_mean_K": 27532.997960580145,
+      "max_metal_residual_msun": 0.0,
+      "mean_msun_yr_cmpc3": {
+        "bh_accreted": 0.0,
+        "expected_locked": 0.0,
+        "formed": 0.0,
+        "returned": 0.0,
+        "sampled_stars": 0.0
+      },
+      "metal_yield_msun": 0.0,
+      "peak_density_kg_m3": 6.65281160092864e-24,
+      "receipt": "72bec071bc47893fd4af64a98a9d5580858645174bf4c857e91420dd02ce1442",
+      "residual_over_yield": null,
+      "revision": "9f183e1c26bde9713de1dfcef21ff089ef6c7e16",
+      "stars": 0,
+      "stellar_fraction": 0.0,
+      "stellar_metals_msun": 0.0,
+      "thermal": 4070149.2113344846,
+      "time_years": 57930398.8618228
+    },
+    "hydro-low-gridfine": {
+      "bh_msun": 29498525.073746312,
+      "births": [],
+      "cell_median_K": 3143.9214565864013,
+      "cells_above_threshold": 0,
+      "gas_fraction": 0.9999999880367572,
+      "gas_metals_msun": 0.0,
+      "integrated_msun": {
+        "expected_locked": 0.0,
+        "formed": 0.0,
+        "returned": 0.0,
+        "sampled_stars": 0.0
+      },
+      "mass_mean_K": 27533.797873212374,
+      "max_metal_residual_msun": 0.0,
+      "mean_msun_yr_cmpc3": {
+        "bh_accreted": 0.0,
+        "expected_locked": 0.0,
+        "formed": 0.0,
+        "returned": 0.0,
+        "sampled_stars": 0.0
+      },
+      "metal_yield_msun": 0.0,
+      "peak_density_kg_m3": 6.652835396246788e-24,
+      "receipt": "04707c92d06a3e4a866afd0dd81517e3673bb479610a5b423ec353a732075d67",
+      "residual_over_yield": null,
+      "revision": "9f183e1c26bde9713de1dfcef21ff089ef6c7e16",
+      "stars": 0,
+      "stellar_fraction": 0.0,
+      "stellar_metals_msun": 0.0,
+      "thermal": 4070267.075427588,
+      "time_years": 57930398.8618228
+    },
+    "low-direct": {
+      "bh_msun": 29498525.073746312,
+      "births": [],
+      "cell_median_K": 3139.4935468756503,
+      "cells_above_threshold": 0,
+      "gas_fraction": 0.9999999880367572,
+      "gas_metals_msun": 0.0,
+      "integrated_msun": {
+        "expected_locked": 0.0,
+        "formed": 0.0,
+        "returned": 0.0,
+        "sampled_stars": 0.0
+      },
+      "mass_mean_K": 27532.99948293394,
+      "max_metal_residual_msun": 0.0,
+      "mean_msun_yr_cmpc3": {
+        "bh_accreted": 0.0,
+        "expected_locked": 0.0,
+        "formed": 0.0,
+        "returned": 0.0,
+        "sampled_stars": 0.0
+      },
+      "metal_yield_msun": 0.0,
+      "peak_density_kg_m3": 6.652811601509193e-24,
+      "receipt": "80f289b0d722d1ce940ddbe6b4586eac0cf984760cc844bc2a1028890ffe231c",
+      "residual_over_yield": null,
+      "revision": "854d6ffe27fcbd0396327680b526f232f0494408",
+      "stars": 0,
+      "stellar_fraction": 0.0,
+      "stellar_metals_msun": 0.0,
+      "thermal": 4070149.4363917564,
+      "time_years": 57930398.86182279
+    },
+    "low-gridfine": {
+      "bh_msun": 29498525.073746312,
+      "births": [],
+      "cell_median_K": 3143.9216941927384,
+      "cells_above_threshold": 0,
+      "gas_fraction": 0.9999999880367572,
+      "gas_metals_msun": 0.0,
+      "integrated_msun": {
+        "expected_locked": 0.0,
+        "formed": 0.0,
+        "returned": 0.0,
+        "sampled_stars": 0.0
+      },
+      "mass_mean_K": 27533.799389631404,
+      "max_metal_residual_msun": 0.0,
+      "mean_msun_yr_cmpc3": {
+        "bh_accreted": 0.0,
+        "expected_locked": 0.0,
+        "formed": 0.0,
+        "returned": 0.0,
+        "sampled_stars": 0.0
+      },
+      "metal_yield_msun": 0.0,
+      "peak_density_kg_m3": 6.652835396846745e-24,
+      "receipt": "fe21b891cfd256577055c27fe52126a34c896aefdf420e0bebd9cd9da1a6e15d",
+      "residual_over_yield": null,
+      "revision": "854d6ffe27fcbd0396327680b526f232f0494408",
+      "stars": 0,
+      "stellar_fraction": 0.0,
+      "stellar_metals_msun": 0.0,
+      "thermal": 4070267.2996076066,
+      "time_years": 57930398.86182279
+    },
+    "low-zero": {
+      "bh_msun": 29498525.073746312,
+      "births": [],
+      "cell_median_K": 1098.494879051439,
+      "cells_above_threshold": 0,
+      "gas_fraction": 0.9999999880367572,
+      "gas_metals_msun": 0.0,
+      "integrated_msun": {
+        "expected_locked": 0.0,
+        "formed": 0.0,
+        "returned": 0.0,
+        "sampled_stars": 0.0
+      },
+      "mass_mean_K": 25193.458833529374,
+      "max_metal_residual_msun": 0.0,
+      "mean_msun_yr_cmpc3": {
+        "bh_accreted": 0.0,
+        "expected_locked": 0.0,
+        "formed": 0.0,
+        "returned": 0.0,
+        "sampled_stars": 0.0
+      },
+      "metal_yield_msun": 0.0,
+      "peak_density_kg_m3": 6.663151724169162e-24,
+      "receipt": "f58a6b5b1b3c808b07a9d0bb2ad8548459de39ad4d2872bd2eac7d59ebce4ef3",
+      "residual_over_yield": null,
+      "revision": "854d6ffe27fcbd0396327680b526f232f0494408",
+      "stars": 0,
+      "stellar_fraction": 0.0,
+      "stellar_metals_msun": 0.0,
+      "thermal": 3453927.621654845,
+      "time_years": 57930398.8618228
+    },
+    "zero": {
+      "bh_msun": 29498525.073746312,
+      "births": [
+        {
+          "a": 0.20309501161268712,
+          "count": 1,
+          "step": 9
+        }
+      ],
+      "cell_median_K": 7318.228320295251,
+      "cells_above_threshold": 14,
+      "gas_fraction": 0.9999993898746186,
+      "gas_metals_msun": 24383624.95055948,
+      "integrated_msun": {
+        "expected_locked": 1229458312.7925215,
+        "formed": 1366064791.9916906,
+        "returned": 136606479.19916907,
+        "sampled_stars": 1474926253.687316
+      },
+      "mass_mean_K": 68328.86086790032,
+      "max_metal_residual_msun": 1.0844020622665673e-08,
+      "mean_msun_yr_cmpc3": {
+        "bh_accreted": 0.0,
+        "expected_locked": 5.2915920779085835e-05,
+        "formed": 5.8795467532317604e-05,
+        "returned": 5.879546753231761e-06,
+        "sampled_stars": 6.34808679424357e-05
+      },
+      "metal_yield_msun": 24589166.255850434,
+      "peak_density_kg_m3": 1.9670469670472102e-22,
+      "receipt": "2c368512a048cced2af4835d1615c6f87279170f1acc3135159b3070abb54167",
+      "residual_over_yield": 4.4100806468318483e-16,
+      "revision": "854d6ffe27fcbd0396327680b526f232f0494408",
+      "stars": 1,
+      "stellar_fraction": 5.981621385395746e-07,
+      "stellar_metals_msun": 205541.30529095142,
+      "thermal": 9750304.699418848,
+      "time_years": 57930398.86182279
+    }
+  },
+  "fine_minus_coarse_gas": {
+    "direct": {
+      "bh_msun": {
+        "delta": 0.0,
+        "relative": 0.0
+      },
+      "cell_median_K": {
+        "delta": 1847.818703434922,
+        "relative": 0.5885722253749582
+      },
+      "gas_fraction": {
+        "delta": -5.981621385986458e-07,
+        "relative": -5.981621457546048e-07
+      },
+      "gas_metals_msun": {
+        "delta": 24248972.425406884,
+        "relative": null
+      },
+      "mass_mean_K": {
+        "delta": 43569.63544260977,
+        "relative": 1.5824514677238846
+      },
+      "peak_density_kg_m3": {
+        "delta": 1.9001695319226598e-22,
+        "relative": 28.5619020308888
+      },
+      "rates": {
+        "expected_locked": {
+          "delta": 5.262333576788895e-05,
+          "relative": null
+        },
+        "formed": {
+          "delta": 5.847037307543217e-05,
+          "relative": null
+        },
+        "returned": {
+          "delta": 5.8470373075432175e-06,
+          "relative": null
+        },
+        "sampled_stars": {
+          "delta": 6.348086794243572e-05,
+          "relative": null
+        }
+      },
+      "stars": {
+        "delta": 1,
+        "relative": null
+      },
+      "stellar_fraction": {
+        "delta": 5.981621385395746e-07,
+        "relative": null
+      },
+      "stellar_metals_msun": {
+        "delta": 204234.34266808347,
+        "relative": null
+      },
+      "thermal": {
+        "delta": 6441979.079536779,
+        "relative": 1.5827377299560976
+      }
+    },
+    "gridfine": {
+      "bh_msun": {
+        "delta": 0.0,
+        "relative": 0.0
+      },
+      "cell_median_K": {
+        "delta": 1847.7691147185064,
+        "relative": 0.587727460938863
+      },
+      "gas_fraction": {
+        "delta": -5.981621385986458e-07,
+        "relative": -5.981621457546048e-07
+      },
+      "gas_metals_msun": {
+        "delta": 24379400.42572645,
+        "relative": null
+      },
+      "mass_mean_K": {
+        "delta": 43556.40145609199,
+        "relative": 1.581924849517656
+      },
+      "peak_density_kg_m3": {
+        "delta": 1.900195244709666e-22,
+        "relative": 28.56218636658746
+      },
+      "rates": {
+        "expected_locked": {
+          "delta": 5.2904134995301525e-05,
+          "relative": null
+        },
+        "formed": {
+          "delta": 5.878237221700171e-05,
+          "relative": null
+        },
+        "returned": {
+          "delta": 5.87823722170017e-06,
+          "relative": null
+        },
+        "sampled_stars": {
+          "delta": 6.348086794243572e-05,
+          "relative": null
+        }
+      },
+      "stars": {
+        "delta": 1,
+        "relative": null
+      },
+      "stellar_fraction": {
+        "delta": 5.981621385395746e-07,
+        "relative": null
+      },
+      "stellar_metals_msun": {
+        "delta": 204289.1684187274,
+        "relative": null
+      },
+      "thermal": {
+        "delta": 6440022.425435677,
+        "relative": 1.5822111796088985
+      }
+    },
+    "zero": {
+      "bh_msun": {
+        "delta": 0.0,
+        "relative": 0.0
+      },
+      "cell_median_K": {
+        "delta": 6219.733441243812,
+        "relative": 5.662050465464721
+      },
+      "gas_fraction": {
+        "delta": -5.981621385986458e-07,
+        "relative": -5.981621457546048e-07
+      },
+      "gas_metals_msun": {
+        "delta": 24383624.95055948,
+        "relative": null
+      },
+      "mass_mean_K": {
+        "delta": 43135.40203437095,
+        "relative": 1.7121667302372579
+      },
+      "peak_density_kg_m3": {
+        "delta": 1.9004154498055185e-22,
+        "relative": 28.521269340335845
+      },
+      "rates": {
+        "expected_locked": {
+          "delta": 5.2915920779085835e-05,
+          "relative": null
+        },
+        "formed": {
+          "delta": 5.8795467532317604e-05,
+          "relative": null
+        },
+        "returned": {
+          "delta": 5.879546753231761e-06,
+          "relative": null
+        },
+        "sampled_stars": {
+          "delta": 6.34808679424357e-05,
+          "relative": null
+        }
+      },
+      "stars": {
+        "delta": 1,
+        "relative": null
+      },
+      "stellar_fraction": {
+        "delta": 5.981621385395746e-07,
+        "relative": null
+      },
+      "stellar_metals_msun": {
+        "delta": 205541.30529095142,
+        "relative": null
+      },
+      "thermal": {
+        "delta": 6296377.077764004,
+        "relative": 1.8229614999133321
+      }
+    }
+  },
+  "inputs": {
+    "cooling-tables/coupled/higher/cases.json": "438a72b4f1a813e6b233ddf4b11420ad7b5e94bdfe794401e19ed77ac73f7293",
+    "cooling-tables/coupled/higher/measurements.json": "491afc931f4bb96b97bd08ce7edb6785f4e179294bcc75dc1c31140876631a1a",
+    "cooling-tables/coupled/lower/cases.json": "6ecf90991c52928e3b560caaeb573befef77097c2a121689a5b780110a839b12",
+    "cooling-tables/coupled/lower/measurements.json": "90f2ee6947ea70e232ca662e7016f9d297f670bdc8c7854a7cf711eda12155a8",
+    "eight_rank_temperatures": "ba28a158646ecc838e31023840a1d0b650da93e66bb017940cf4f9ff11a680af",
+    "formation-history/magnetic/eight/resolution-cases.json": "4fbba964902e851f330d7dbcfc8df883f0b4e85062e205943b70675bb8c2c3e0",
+    "formation-history/magnetic/radiation-cases.json": "b823c1a8ba6fa1b0683b10cdfbc073ba42dd2d09ad755949b62603b87e12b336"
+  },
+  "magnetic_minus_hydro": {
+    "direct": {
+      "bh_msun": {
+        "delta": 0.0,
+        "relative": 0.0
+      },
+      "cell_median_K": {
+        "delta": 0.000484547969790583,
+        "relative": 9.715614193541227e-08
+      },
+      "gas_fraction": {
+        "delta": 0.0,
+        "relative": 0.0
+      },
+      "gas_metals_msun": {
+        "delta": -0.5722841247916222,
+        "relative": -2.360034484124813e-08
+      },
+      "interval_counts": [
+        15,
+        15
+      ],
+      "mass_mean_K": {
+        "delta": 0.002495785112841986,
+        "relative": 3.510116331216768e-08
+      },
+      "max_epoch_gap_by_step": 6.439293542825908e-15,
+      "peak_density_kg_m3": {
+        "delta": 6.844308804696664e-32,
+        "relative": 3.4801021978418436e-10
+      },
+      "rates": {
+        "expected_locked": {
+          "delta": -1.2322768537997505e-12,
+          "relative": -2.3416927242676912e-08
+        },
+        "formed": {
+          "delta": -1.369196504221945e-12,
+          "relative": -2.3416927242676912e-08
+        },
+        "returned": {
+          "delta": -1.3691964957516156e-13,
+          "relative": -2.3416927097811593e-08
+        },
+        "sampled_stars": {
+          "delta": 1.3552527156068805e-20,
+          "relative": 2.1348994737057162e-16
+        }
+      },
+      "stars": {
+        "delta": 0,
+        "relative": 0.0
+      },
+      "stellar_fraction": {
+        "delta": 0.0,
+        "relative": 0.0
+      },
+      "stellar_metals_msun": {
+        "delta": -0.0003348604659549892,
+        "relative": -1.639589410044335e-09
+      },
+      "thermal": {
+        "delta": 0.369000943377614,
+        "relative": 3.510240155181736e-08
+      }
+    },
+    "gridfine": {
+      "bh_msun": {
+        "delta": 0.0,
+        "relative": 0.0
+      },
+      "cell_median_K": {
+        "delta": 0.002890815251703316,
+        "relative": 5.791257985547252e-07
+      },
+      "gas_fraction": {
+        "delta": 0.0,
+        "relative": 0.0
+      },
+      "gas_metals_msun": {
+        "delta": -0.6327966973185539,
+        "relative": -2.595620359169264e-08
+      },
+      "interval_counts": [
+        15,
+        15
+      ],
+      "mass_mean_K": {
+        "delta": 0.002503793133655563,
+        "relative": 3.5219948629384844e-08
+      },
+      "max_epoch_gap_by_step": 6.522560269672795e-15,
+      "peak_density_kg_m3": {
+        "delta": 6.89523827294039e-32,
+        "relative": 3.505951868372469e-10
+      },
+      "rates": {
+        "expected_locked": {
+          "delta": -1.3624699580897827e-12,
+          "relative": -2.575356204429636e-08
+        },
+        "formed": {
+          "delta": -1.5138554879069385e-12,
+          "relative": -2.5753561685656388e-08
+        },
+        "returned": {
+          "delta": -1.5138555014594657e-13,
+          "relative": -2.5753561916210653e-08
+        },
+        "sampled_stars": {
+          "delta": 1.3552527156068805e-20,
+          "relative": 2.1348994737057162e-16
+        }
+      },
+      "stars": {
+        "delta": 0,
+        "relative": 0.0
+      },
+      "stellar_fraction": {
+        "delta": 0.0,
+        "relative": 0.0
+      },
+      "stellar_metals_msun": {
+        "delta": -0.00032088608713820577,
+        "relative": -1.570744494766663e-09
+      },
+      "thermal": {
+        "delta": 0.3701848592609167,
+        "relative": 3.52211862834963e-08
+      }
+    },
+    "low-direct": {
+      "bh_msun": {
+        "delta": 0.0,
+        "relative": 0.0
+      },
+      "cell_median_K": {
+        "delta": 0.0004115345195714326,
+        "relative": 1.3108310858807346e-07
+      },
+      "gas_fraction": {
+        "delta": 0.0,
+        "relative": 0.0
+      },
+      "gas_metals_msun": {
+        "delta": 0.0,
+        "relative": null
+      },
+      "interval_counts": [
+        9,
+        9
+      ],
+      "mass_mean_K": {
+        "delta": 0.0015223537957353983,
+        "relative": 5.5291973577123706e-08
+      },
+      "max_epoch_gap_by_step": 7.333023077649159e-14,
+      "peak_density_kg_m3": {
+        "delta": 5.8055314998411135e-34,
+        "relative": 8.726433045286811e-11
+      },
+      "rates": {
+        "expected_locked": {
+          "delta": 0.0,
+          "relative": null
+        },
+        "formed": {
+          "delta": 0.0,
+          "relative": null
+        },
+        "returned": {
+          "delta": 0.0,
+          "relative": null
+        },
+        "sampled_stars": {
+          "delta": 0.0,
+          "relative": null
+        }
+      },
+      "stars": {
+        "delta": 0,
+        "relative": null
+      },
+      "stellar_fraction": {
+        "delta": 0.0,
+        "relative": null
+      },
+      "stellar_metals_msun": {
+        "delta": 0.0,
+        "relative": null
+      },
+      "thermal": {
+        "delta": 0.22505727177485824,
+        "relative": 5.529459980192432e-08
+      }
+    },
+    "low-gridfine": {
+      "bh_msun": {
+        "delta": 0.0,
+        "relative": 0.0
+      },
+      "cell_median_K": {
+        "delta": 0.0002376063371229975,
+        "relative": 7.557642275866047e-08
+      },
+      "gas_fraction": {
+        "delta": 0.0,
+        "relative": 0.0
+      },
+      "gas_metals_msun": {
+        "delta": 0.0,
+        "relative": null
+      },
+      "interval_counts": [
+        9,
+        9
+      ],
+      "mass_mean_K": {
+        "delta": 0.0015164190299401525,
+        "relative": 5.507482247537948e-08
+      },
+      "max_epoch_gap_by_step": 7.269185253733212e-14,
+      "peak_density_kg_m3": {
+        "delta": 5.999576229803103e-34,
+        "relative": 9.018074057848744e-11
+      },
+      "rates": {
+        "expected_locked": {
+          "delta": 0.0,
+          "relative": null
+        },
+        "formed": {
+          "delta": 0.0,
+          "relative": null
+        },
+        "returned": {
+          "delta": 0.0,
+          "relative": null
+        },
+        "sampled_stars": {
+          "delta": 0.0,
+          "relative": null
+        }
+      },
+      "stars": {
+        "delta": 0,
+        "relative": null
+      },
+      "stellar_fraction": {
+        "delta": 0.0,
+        "relative": null
+      },
+      "stellar_metals_msun": {
+        "delta": 0.0,
+        "relative": null
+      },
+      "thermal": {
+        "delta": 0.22418001852929592,
+        "relative": 5.507747142262046e-08
+      }
+    }
+  }
+}

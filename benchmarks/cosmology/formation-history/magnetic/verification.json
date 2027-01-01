@@ -1,0 +1,23 @@
+{
+  "files": {
+    "clocks.json": "b07d531266933fcb3d71c370f4b40ab8d83a3cf622a8b679125dff71c38f02a5",
+    "compare.py": "e99e53ec129473935afe1b83c32a0b5df2acd72bf04123c3d0d0fde6152adc30",
+    "continue_box.py": "4d7723538805cd781c455b0356100f3ce2ef95ff13d0fbbb35e6ce51ca006a1f",
+    "progress.tar.xz": "c4a36006e458b3fff18c019888c7702ef9b6c7412e45bf4cb60a6fb92ad596b0",
+    "radiation.py": "22d3145462371455df7db37409bd23f65f23465464fc675b1f41427f5e6ec1da",
+    "receipts.json": "22ffa249e756aa5e1aa99599473a8270d264ca763b4899780045697a63a7b21a",
+    "resolution.py": "1cc1d59b62ee94bc18b84e368fab92ebb4fb3b6f80048610a68b0231e4414712",
+    "staging.json": "05334e86d39a47ee1f1828e8bc3964bc33bc401d7a7ce178e8bbcc79e3750ece",
+    "temperature/cases.json": "ad8e3586574eef30bf954765674f4879b84d50d6746764a1cd553e1a4c34fddc",
+    "temperature/diagnose.py": "575a921a4073435cc06174ea58fd3066fb0f84f8bb5f616e375054eceeb1a3dc",
+    "verify.py": "416c741862886dcb706cab028e68971d0e239a660f327d1f7f82912347d9c4e5"
+  },
+  "spec": "28529fa9edeb576ebc504f304392d98ceef84c635efeabb3eb15adcf7efdff07",
+  "workflow": {
+    "ended": "2026-12-31T12:40:33",
+    "name": "om26-g3b-f50de76ef0-verify",
+    "run_number": "1",
+    "started": "2026-12-31T12:40:23",
+    "status": "finished"
+  }
+}

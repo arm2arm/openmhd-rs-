@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="524" viewBox="0 0 1040 524">
+<title>Gas fraction differences for eight matched dark haloes</title>
+<rect width="1040" height="524" fill="#fafbfc"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#192d3c">
+<text x="35" y="38" font-size="24" text-anchor="start" font-weight="700">Enclosed gas fraction at matched physical radii</text>
+<text x="35" y="68" font-size="15" text-anchor="start" font-weight="400">OpenMHD minus AREPO, in units of the cosmic baryon fraction</text>
+<path d="M627 62.00 L658 62.00" stroke="#006c68" stroke-width="3"/>
+<text x="666" y="67" font-size="14" text-anchor="start" font-weight="400">median</text>
+<circle cx="756" cy="62.00" r="5" fill="#577092" stroke="#fafbfc" stroke-width="1"/>
+<text x="766" y="67" font-size="14" text-anchor="start" font-weight="400">pair</text>
+<circle cx="836" cy="62.00" r="6" fill="#c24913" stroke="#fafbfc" stroke-width="1"/>
+<text x="846" y="67" font-size="14" text-anchor="start" font-weight="400">higher-cut pair</text>
+<text x="280" y="111" font-size="17" text-anchor="middle" font-weight="600">32³ gas cells and 32³ dark particles</text>
+<path d="M78 420.00 L486 420.00" stroke="#d7dfe3" stroke-width="1"/>
+<text x="68" y="425.0" font-size="13" text-anchor="end" font-weight="400">-0.3</text>
+<path d="M78 362.80 L486 362.80" stroke="#85949c" stroke-width="1.5"/>
+<text x="68" y="367.8" font-size="13" text-anchor="end" font-weight="400">0.0</text>
+<path d="M78 305.60 L486 305.60" stroke="#d7dfe3" stroke-width="1"/>
+<text x="68" y="310.6" font-size="13" text-anchor="end" font-weight="400">0.3</text>
+<path d="M78 248.40 L486 248.40" stroke="#d7dfe3" stroke-width="1"/>
+<text x="68" y="253.4" font-size="13" text-anchor="end" font-weight="400">0.6</text>
+<path d="M78 191.20 L486 191.20" stroke="#d7dfe3" stroke-width="1"/>
+<text x="68" y="196.2" font-size="13" text-anchor="end" font-weight="400">0.9</text>
+<path d="M78 134.00 L486 134.00" stroke="#d7dfe3" stroke-width="1"/>
+<text x="68" y="139.0" font-size="13" text-anchor="end" font-weight="400">1.2</text>
+<text x="114" y="446" font-size="14" text-anchor="middle" font-weight="400">50</text>
+<path d="M103 362.80 L125 362.80" stroke="#006c68" stroke-width="4"/>
+<circle cx="89.5" cy="362.80" r="4" fill="#577092" stroke="#fafbfc" stroke-width="1"/>
+<circle cx="96.5" cy="362.80" r="5.5" fill="#c24913" stroke="#fafbfc" stroke-width="1"/>
+<circle cx="103.5" cy="215.34" r="4" fill="#577092" stroke="#fafbfc" stroke-width="1"/>
+<circle cx="110.5" cy="171.97" r="4" fill="#577092" stroke="#fafbfc" stroke-width="1"/>
+<circle cx="117.5" cy="362.80" r="4" fill="#577092" stroke="#fafbfc" stroke-width="1"/>
+<circle cx="124.5" cy="362.80" r="4" fill="#577092" stroke="#fafbfc" stroke-width="1"/>
+<circle cx="131.5" cy="362.80" r="4" fill="#577092" stroke="#fafbfc" stroke-width="1"/>
+<circle cx="138.5" cy="165.59" r="4" fill="#577092" stroke="#fafbfc" stroke-width="1"/>
+<text x="198" y="446" font-size="14" text-anchor="middle" font-weight="400">100</text>
+<path d="M114 362.80 L198 255.02" stroke="#006c68" stroke-width="2.5"/>
+<path d="M187 255.02 L209 255.02" stroke="#006c68" stroke-width="4"/>
+<circle cx="173.5" cy="266.13" r="4" fill="#577092" stroke="#fafbfc" stroke-width="1"/>
+<circle cx="180.5" cy="227.82" r="5.5" fill="#c24913" stroke="#fafbfc" stroke-width="1"/>
+<circle cx="187.5" cy="262.96" r="4" fill="#577092" stroke="#fafbfc" stroke-width="1"/>
+<circle cx="194.5" cy="286.50" r="4" fill="#577092" stroke="#fafbfc" stroke-width="1"/>
+<circle cx="201.5" cy="332.62" r="4" fill="#577092" stroke="#fafbfc" stroke-width="1"/>
+<circle cx="208.5" cy="247.08" r="4" fill="#577092" stroke="#fafbfc" stroke-width="1"/>
+<circle cx="215.5" cy="220.53" r="4" fill="#577092" stroke="#fafbfc" stroke-width="1"/>
+<circle cx="222.5" cy="226.64" r="4" fill="#577092" stroke="#fafbfc" stroke-width="1"/>
+<text x="282" y="446" font-size="14" text-anchor="middle" font-weight="400">200</text>
+<path d="M198 255.02 L282 243.26" stroke="#006c68" stroke-width="2.5"/>
+<path d="M271 243.26 L293 243.26" stroke="#006c68" stroke-width="4"/>
+<circle cx="257.5" cy="242.31" r="4" fill="#577092" stroke="#fafbfc" stroke-width="1"/>
+<circle cx="264.5" cy="244.20" r="5.5" fill="#c24913" stroke="#fafbfc" stroke-width="1"/>
+<circle cx="271.5" cy="268.33" r="4" fill="#577092" stroke="#fafbfc" stroke-width="1"/>
+<circle cx="278.5" cy="226.93" r="4" fill="#577092" stroke="#fafbfc" stroke-width="1"/>
+<circle cx="285.5" cy="293.51" r="4" fill="#577092" stroke="#fafbfc" stroke-width="1"/>
+<circle cx="292.5" cy="223.38" r="4" fill="#577092" stroke="#fafbfc" stroke-width="1"/>
+<circle cx="299.5" cy="261.91" r="4" fill="#577092" stroke="#fafbfc" stroke-width="1"/>
+<circle cx="306.5" cy="226.80" r="4" fill="#577092" stroke="#fafbfc" stroke-width="1"/>
+<text x="366" y="446" font-size="14" text-anchor="middle" font-weight="400">400</text>
+<path d="M282 243.26 L366 269.63" stroke="#006c68" stroke-width="2.5"/>
+<path d="M355 269.63 L377 269.63" stroke="#006c68" stroke-width="4"/>
+<circle cx="341.5" cy="267.00" r="4" fill="#577092" stroke="#fafbfc" stroke-width="1"/>
+<circle cx="348.5" cy="270.21" r="5.5" fill="#c24913" stroke="#fafbfc" stroke-width="1"/>
+<circle cx="355.5" cy="266.34" r="4" fill="#577092" stroke="#fafbfc" stroke-width="1"/>
+<circle cx="362.5" cy="268.02" r="4" fill="#577092" stroke="#fafbfc" stroke-width="1"/>
+<circle cx="369.5" cy="269.52" r="4" fill="#577092" stroke="#fafbfc" stroke-width="1"/>
+<circle cx="376.5" cy="269.75" r="4" fill="#577092" stroke="#fafbfc" stroke-width="1"/>
+<circle cx="383.5" cy="301.40" r="4" fill="#577092" stroke="#fafbfc" stroke-width="1"/>
+<circle cx="390.5" cy="279.23" r="4" fill="#577092" stroke="#fafbfc" stroke-width="1"/>
+<text x="450" y="446" font-size="14" text-anchor="middle" font-weight="400">800</text>
+<path d="M366 269.63 L450 342.05" stroke="#006c68" stroke-width="2.5"/>
+<path d="M439 342.05 L461 342.05" stroke="#006c68" stroke-width="4"/>
+<circle cx="425.5" cy="340.68" r="4" fill="#577092" stroke="#fafbfc" stroke-width="1"/>
+<circle cx="432.5" cy="335.92" r="5.5" fill="#c24913" stroke="#fafbfc" stroke-width="1"/>
+<circle cx="439.5" cy="355.87" r="4" fill="#577092" stroke="#fafbfc" stroke-width="1"/>
+<circle cx="446.5" cy="333.31" r="4" fill="#577092" stroke="#fafbfc" stroke-width="1"/>
+<circle cx="453.5" cy="334.48" r="4" fill="#577092" stroke="#fafbfc" stroke-width="1"/>
+<circle cx="460.5" cy="346.56" r="4" fill="#577092" stroke="#fafbfc" stroke-width="1"/>
+<circle cx="467.5" cy="343.41" r="4" fill="#577092" stroke="#fafbfc" stroke-width="1"/>
+<circle cx="474.5" cy="346.34" r="4" fill="#577092" stroke="#fafbfc" stroke-width="1"/>
+<text x="772" y="111" font-size="17" text-anchor="middle" font-weight="600">64³ gas cells and 64³ dark particles</text>
+<path d="M570 420.00 L978 420.00" stroke="#d7dfe3" stroke-width="1"/>
+<text x="560" y="425.0" font-size="13" text-anchor="end" font-weight="400">-0.3</text>
+<path d="M570 362.80 L978 362.80" stroke="#85949c" stroke-width="1.5"/>
+<text x="560" y="367.8" font-size="13" text-anchor="end" font-weight="400">0.0</text>
+<path d="M570 305.60 L978 305.60" stroke="#d7dfe3" stroke-width="1"/>
+<text x="560" y="310.6" font-size="13" text-anchor="end" font-weight="400">0.3</text>
+<path d="M570 248.40 L978 248.40" stroke="#d7dfe3" stroke-width="1"/>
+<text x="560" y="253.4" font-size="13" text-anchor="end" font-weight="400">0.6</text>
+<path d="M570 191.20 L978 191.20" stroke="#d7dfe3" stroke-width="1"/>
+<text x="560" y="196.2" font-size="13" text-anchor="end" font-weight="400">0.9</text>
+<path d="M570 134.00 L978 134.00" stroke="#d7dfe3" stroke-width="1"/>
+<text x="560" y="139.0" font-size="13" text-anchor="end" font-weight="400">1.2</text>
+<text x="606" y="446" font-size="14" text-anchor="middle" font-weight="400">50</text>
+<path d="M595 283.77 L617 283.77" stroke="#006c68" stroke-width="4"/>
+<circle cx="581.5" cy="267.41" r="4" fill="#577092" stroke="#fafbfc" stroke-width="1"/>
+<circle cx="588.5" cy="300.40" r="5.5" fill="#c24913" stroke="#fafbfc" stroke-width="1"/>
+<circle cx="595.5" cy="283.88" r="4" fill="#577092" stroke="#fafbfc" stroke-width="1"/>
+<circle cx="602.5" cy="264.70" r="4" fill="#577092" stroke="#fafbfc" stroke-width="1"/>
+<circle cx="609.5" cy="371.03" r="4" fill="#577092" stroke="#fafbfc" stroke-width="1"/>
+<circle cx="616.5" cy="259.09" r="4" fill="#577092" stroke="#fafbfc" stroke-width="1"/>
+<circle cx="623.5" cy="300.86" r="4" fill="#577092" stroke="#fafbfc" stroke-width="1"/>
+<circle cx="630.5" cy="283.65" r="4" fill="#577092" stroke="#fafbfc" stroke-width="1"/>
+<text x="690" y="446" font-size="14" text-anchor="middle" font-weight="400">100</text>
+<path d="M606 283.77 L690 279.11" stroke="#006c68" stroke-width="2.5"/>
+<path d="M679 279.11 L701 279.11" stroke="#006c68" stroke-width="4"/>
+<circle cx="665.5" cy="283.30" r="4" fill="#577092" stroke="#fafbfc" stroke-width="1"/>
+<circle cx="672.5" cy="281.34" r="5.5" fill="#c24913" stroke="#fafbfc" stroke-width="1"/>
+<circle cx="679.5" cy="264.70" r="4" fill="#577092" stroke="#fafbfc" stroke-width="1"/>
+<circle cx="686.5" cy="257.22" r="4" fill="#577092" stroke="#fafbfc" stroke-width="1"/>
+<circle cx="693.5" cy="289.49" r="4" fill="#577092" stroke="#fafbfc" stroke-width="1"/>
+<circle cx="700.5" cy="265.31" r="4" fill="#577092" stroke="#fafbfc" stroke-width="1"/>
+<circle cx="707.5" cy="323.79" r="4" fill="#577092" stroke="#fafbfc" stroke-width="1"/>
+<circle cx="714.5" cy="276.88" r="4" fill="#577092" stroke="#fafbfc" stroke-width="1"/>
+<text x="774" y="446" font-size="14" text-anchor="middle" font-weight="400">200</text>
+<path d="M690 279.11 L774 302.56" stroke="#006c68" stroke-width="2.5"/>
+<path d="M763 302.56 L785 302.56" stroke="#006c68" stroke-width="4"/>
+<circle cx="749.5" cy="307.80" r="4" fill="#577092" stroke="#fafbfc" stroke-width="1"/>
+<circle cx="756.5" cy="303.29" r="5.5" fill="#c24913" stroke="#fafbfc" stroke-width="1"/>
+<circle cx="763.5" cy="294.19" r="4" fill="#577092" stroke="#fafbfc" stroke-width="1"/>
+<circle cx="770.5" cy="297.16" r="4" fill="#577092" stroke="#fafbfc" stroke-width="1"/>
+<circle cx="777.5" cy="289.85" r="4" fill="#577092" stroke="#fafbfc" stroke-width="1"/>
+<circle cx="784.5" cy="301.82" r="4" fill="#577092" stroke="#fafbfc" stroke-width="1"/>
+<circle cx="791.5" cy="321.36" r="4" fill="#577092" stroke="#fafbfc" stroke-width="1"/>
+<circle cx="798.5" cy="303.72" r="4" fill="#577092" stroke="#fafbfc" stroke-width="1"/>
+<text x="858" y="446" font-size="14" text-anchor="middle" font-weight="400">400</text>
+<path d="M774 302.56 L858 340.09" stroke="#006c68" stroke-width="2.5"/>
+<path d="M847 340.09 L869 340.09" stroke="#006c68" stroke-width="4"/>
+<circle cx="833.5" cy="337.87" r="4" fill="#577092" stroke="#fafbfc" stroke-width="1"/>
+<circle cx="840.5" cy="339.83" r="5.5" fill="#c24913" stroke="#fafbfc" stroke-width="1"/>
+<circle cx="847.5" cy="340.30" r="4" fill="#577092" stroke="#fafbfc" stroke-width="1"/>
+<circle cx="854.5" cy="341.97" r="4" fill="#577092" stroke="#fafbfc" stroke-width="1"/>
+<circle cx="861.5" cy="333.86" r="4" fill="#577092" stroke="#fafbfc" stroke-width="1"/>
+<circle cx="868.5" cy="343.39" r="4" fill="#577092" stroke="#fafbfc" stroke-width="1"/>
+<circle cx="875.5" cy="354.44" r="4" fill="#577092" stroke="#fafbfc" stroke-width="1"/>
+<circle cx="882.5" cy="339.87" r="4" fill="#577092" stroke="#fafbfc" stroke-width="1"/>
+<text x="942" y="446" font-size="14" text-anchor="middle" font-weight="400">800</text>
+<path d="M858 340.09 L942 358.46" stroke="#006c68" stroke-width="2.5"/>
+<path d="M931 358.46 L953 358.46" stroke="#006c68" stroke-width="4"/>
+<circle cx="917.5" cy="345.92" r="4" fill="#577092" stroke="#fafbfc" stroke-width="1"/>
+<circle cx="924.5" cy="360.30" r="5.5" fill="#c24913" stroke="#fafbfc" stroke-width="1"/>
+<circle cx="931.5" cy="358.24" r="4" fill="#577092" stroke="#fafbfc" stroke-width="1"/>
+<circle cx="938.5" cy="358.69" r="4" fill="#577092" stroke="#fafbfc" stroke-width="1"/>
+<circle cx="945.5" cy="356.41" r="4" fill="#577092" stroke="#fafbfc" stroke-width="1"/>
+<circle cx="952.5" cy="363.79" r="4" fill="#577092" stroke="#fafbfc" stroke-width="1"/>
+<circle cx="959.5" cy="354.85" r="4" fill="#577092" stroke="#fafbfc" stroke-width="1"/>
+<circle cx="966.5" cy="363.39" r="4" fill="#577092" stroke="#fafbfc" stroke-width="1"/>
+<text x="520" y="476" font-size="16" text-anchor="middle" font-weight="600">Physical radius (kpc/h)</text>
+<text x="520" y="505" font-size="13" text-anchor="middle" font-weight="400">Centres follow shared dark IDs. Dots are offset horizontally to separate groups.</text>
+</g>
+</svg>

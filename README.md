@@ -4,12 +4,19 @@
 
 [Development status](docs/DEVELOPMENT_STATUS.md) · [Architecture](docs/architecture/README.md) · [Roadmap](docs/ROADMAP.md) · [Methods paper](paper/final/main.pdf)
 
+**31 December 2026.** The [MPI cosmology experiment](benchmarks/cosmology/formation-history/magnetic/README.md)
+now evolves a magnetic field with moving gas, dark matter, live stellar
+sources, winds and one black hole. Short-range particle gravity uses
+individual timesteps. The gas and field advance together. This experiment
+uses the carried field in `galaxy-sim`. The `mhd-vector-pot` tests below
+have separate validation criteria.
+
 **26 December 2026.** All twelve [full-period Alfvén wave families](benchmarks/m2/deforming-ladder/c4/README.md)
 meet their registered limits on fixed, rigidly moving and prescribed deforming 3D meshes.
 At 64³ the field errors are 0.170–1.958%. The paired divergence checks pass. The older
 raw rule fails in eight families. The [method limits](docs/CORE_SOLVER_LIMITS.md#changes-up-to-26-december-2026)
 include gauge convergence, stronger collapse and replicated magnetic state.
-The star-forming galaxies, expanding gas boxes and dust discs use a separate solver without magnetic fields.
+The galaxy, expanding gas and dust results in this December 26 report used a separate solver without magnetic fields.
 The [stellar source experiment](docs/galaxy/COSMIC_STARS.md) adds cooling and star formation to
 serial and MPI expanding boxes. [Kinetic feedback](docs/galaxy/KINETIC_WINDS.md)
 uses a share of the same supernova budget in isolated galaxies and in that box.

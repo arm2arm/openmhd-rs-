@@ -1,0 +1,215 @@
+{
+  "binary": "5bd5fbbae77882f4d9ba67c16cd2ca58eaa5c5fda1b52f8a314d698606b1015e",
+  "cases": {
+    "dark-1": {
+      "plan": "9c13912260d1753da37b72365ee7527de04838ad77837bc3d9b3b48615a22e15",
+      "result": "5e8ab7317a9f4b83c3a1e40046fba26dde32877d232506d746d614a290944bad",
+      "workflow": {
+        "ended": "2026-12-31T11:35:59",
+        "name": "om26-g3b-9c13912260-dark-1",
+        "run_number": "1",
+        "started": "2026-12-31T11:35:41",
+        "status": "finished"
+      }
+    },
+    "dark-3": {
+      "plan": "b842fbdb972209619921a65103a105bde73757e886b44b1f0ef8d8bf05ef39c9",
+      "result": "2833be6be3b10ca312699f65a8e6fc05370b52fe7e6f2750396d118f1e4b8550",
+      "workflow": {
+        "ended": "2026-12-31T11:36:55",
+        "name": "om26-g3b-b842fbdb97-dark-3",
+        "run_number": "1",
+        "started": "2026-12-31T11:36:40",
+        "status": "finished"
+      }
+    },
+    "hydro-1": {
+      "plan": "f8c971042b08813df08fff92d7d21ef96942e02db8544eb3732fe36e711e47f2",
+      "result": "7d89440552fd09a5eccc69ccb15f88b82d5e58a9ab1cc5e190ac556fba73eeff",
+      "workflow": {
+        "ended": "2026-12-31T11:37:12",
+        "name": "om26-g3b-f8c971042b-hydro-1",
+        "run_number": "1",
+        "started": "2026-12-31T11:36:53",
+        "status": "finished"
+      }
+    },
+    "hydro-3": {
+      "plan": "955a4a7a3ce5798e8be6851deb2f142cbd1c0c3793e510bdb0838306172852b3",
+      "result": "5558459e76682bb3c91d5118d565de51887368481266aeee920c9882f3008868",
+      "workflow": {
+        "ended": "2026-12-31T11:37:37",
+        "name": "om26-g3b-955a4a7a3c-hydro-3",
+        "run_number": "1",
+        "started": "2026-12-31T11:37:21",
+        "status": "finished"
+      }
+    },
+    "live-1": {
+      "plan": "386d83391e3158eecd27f390373c8974f6f6123538d54b64d02e10152b9791e9",
+      "result": "648407a112f673815dbb055ba13d8a1ac7c8430de0185ce3d45187342694d7ad",
+      "workflow": {
+        "ended": "2026-12-31T11:35:44",
+        "name": "om26-g3b-386d83391e-live-1",
+        "run_number": "1",
+        "started": "2026-12-31T11:35:25",
+        "status": "finished"
+      }
+    },
+    "live-2": {
+      "plan": "1b0f73fdf591492992ea9e5b92c5f04f464490e7695ada8a8acc74a749690114",
+      "result": "5e462d0cd265f41e7ffa8063faa9eb920bcbaf030d9a76116a63e028b458f92e",
+      "workflow": {
+        "ended": "2026-12-31T11:36:01",
+        "name": "om26-g3b-1b0f73fdf5-live-2",
+        "run_number": "1",
+        "started": "2026-12-31T11:35:46",
+        "status": "finished"
+      }
+    },
+    "live-3": {
+      "plan": "260f143144939d92bf555f5511d0b5f254cc4f63b40fdeda694566dc134c48b4",
+      "result": "f8d08b8c935e7a53caac14e60f2af3d554ca157626b387db747f2ebcd7c4a7dc",
+      "workflow": {
+        "ended": "2026-12-31T11:35:50",
+        "name": "om26-g3b-260f143144-live-3",
+        "run_number": "1",
+        "started": "2026-12-31T11:35:35",
+        "status": "finished"
+      }
+    },
+    "reject-clock": {
+      "plan": "262e061502aa0374a30c25a36168e03f3f74b4f0579e15ba372a9b7cc8f0cb3c",
+      "result": "963451b7db5f1ac21b43ce15d61c07495aa0a6b96da90bae3ba58572c58e64d8",
+      "workflow": {
+        "ended": "2026-12-31T11:38:15",
+        "name": "om26-g3b-262e061502-reject-clock",
+        "run_number": "1",
+        "started": "2026-12-31T11:37:59",
+        "status": "finished"
+      }
+    },
+    "reject-damage": {
+      "plan": "8a9d6195f78c1438cac1b74df295b732454bdb9adfe419d65ed29daf4ea1ff05",
+      "result": "8cffd71ddc1d8798f6dedbf0b056a3f9eca08601e6692b97ea8e75013a74390e",
+      "workflow": {
+        "ended": "2026-12-31T11:38:17",
+        "name": "om26-g3b-8a9d6195f7-reject-damage",
+        "run_number": "1",
+        "started": "2026-12-31T11:38:01",
+        "status": "finished"
+      }
+    },
+    "reject-history": {
+      "plan": "c96e068e48f63223e20071a0fd704379d5f5be1ea273195daf5f2561d5220ac6",
+      "result": "7fabb01a59e74196e299842dea6d8ce86aa44fbb2383b91218e76cf05f8e4e9f",
+      "workflow": {
+        "ended": "2026-12-31T11:38:21",
+        "name": "om26-g3b-c96e068e48-reject-history",
+        "run_number": "1",
+        "started": "2026-12-31T11:38:06",
+        "status": "finished"
+      }
+    },
+    "reject-omit": {
+      "plan": "8e843aac479975fc759b71d3a131895999a43ed9507eb897928409106818fc95",
+      "result": "3f5b5059dac83f815cdc85d3d10142c2fe88fd190f2297d11d2ba1e4c84f163e",
+      "workflow": {
+        "ended": "2026-12-31T11:37:59",
+        "name": "om26-g3b-8e843aac47-reject-omit",
+        "run_number": "1",
+        "started": "2026-12-31T11:37:44",
+        "status": "finished"
+      }
+    },
+    "reject-seed": {
+      "plan": "65de999201f33111198ff888376267fa99e1fcbe3d06b0b74ba1fc9e42a107cd",
+      "result": "53c7229e4c03e437dbbda8dc1c19cb1aba73a1955d12ea010c2b46f548609531",
+      "workflow": {
+        "ended": "2026-12-31T11:38:02",
+        "name": "om26-g3b-65de999201-reject-seed",
+        "run_number": "1",
+        "started": "2026-12-31T11:37:47",
+        "status": "finished"
+      }
+    },
+    "resume-1-1": {
+      "plan": "d836da784f71820c7cb6bb5d658cbd02d6cd99a0238086b288d8d9b41929d20f",
+      "result": "7ab822a3768b9a5655926cc22d61f04237b01eb04e53d3441ab33d8875c58d6a",
+      "workflow": {
+        "ended": "2026-12-31T11:37:41",
+        "name": "om26-g3b-d836da784f-resume-1-1",
+        "run_number": "1",
+        "started": "2026-12-31T11:37:20",
+        "status": "finished"
+      }
+    },
+    "resume-2-3": {
+      "plan": "1abb3b4e9a8961453568e965af5a05728b5ca154c4ab8b78026ed478586c6e85",
+      "result": "a9200290a2d6c56ba12f0fbcb677471d0eb7bfd9255560614c9362c770048fcf",
+      "workflow": {
+        "ended": "2026-12-31T11:37:55",
+        "name": "om26-g3b-1abb3b4e9a-resume-2-3",
+        "run_number": "1",
+        "started": "2026-12-31T11:37:40",
+        "status": "finished"
+      }
+    },
+    "resume-zero": {
+      "plan": "d0e29ca74be21a6446669d2c87292c4b9c767c404c29d71227d255a982266e69",
+      "result": "8bade92a8dab1b23a5a0581394b74276ccc54373a6e4f2d22f3f167dd59941cd",
+      "workflow": {
+        "ended": "2026-12-31T11:37:57",
+        "name": "om26-g3b-d0e29ca74b-resume-zero",
+        "run_number": "1",
+        "started": "2026-12-31T11:37:42",
+        "status": "finished"
+      }
+    },
+    "shared-1": {
+      "plan": "0830fb5dd3ad426458790c0841f7797c0c547a4ab6d30e24f29931cf16e0bbac",
+      "result": "bab9b1b9576d9d13ff2d7f04151f42cbbd7004779a375fb4f715c44f09892ce7",
+      "workflow": {
+        "ended": "2026-12-31T11:36:49",
+        "name": "om26-g3b-0830fb5dd3-shared-1",
+        "run_number": "1",
+        "started": "2026-12-31T11:36:30",
+        "status": "finished"
+      }
+    },
+    "shared-3": {
+      "plan": "482109d9c5093f00fc339991eaf914ea830a99f052d00c1192907bccc0e4758b",
+      "result": "c62471453797a4d7302c4403385303de5391c41718cb5b17d1f182b7113d9c30",
+      "workflow": {
+        "ended": "2026-12-31T11:37:32",
+        "name": "om26-g3b-482109d9c5-shared-3",
+        "run_number": "1",
+        "started": "2026-12-31T11:37:16",
+        "status": "finished"
+      }
+    },
+    "zero-1": {
+      "plan": "a9ee99a14981d781405350543b556c6e0c1093089ad2ebbec6bff6b490769adb",
+      "result": "bc19be68831b789128924af3955ce36621b97ffb98ca0124bbc43592211a876e",
+      "workflow": {
+        "ended": "2026-12-31T11:36:49",
+        "name": "om26-g3b-a9ee99a149-zero-1",
+        "run_number": "1",
+        "started": "2026-12-31T11:36:28",
+        "status": "finished"
+      }
+    },
+    "zero-3": {
+      "plan": "52e1ce56ccd1535e410836331ec3eda0e7e0fa2c3f56ecf482483c0005e6bed0",
+      "result": "9f3e9852eee8fc33022297ee2f2ecf5c6e7aa371df566bf17129ef6014baef2c",
+      "workflow": {
+        "ended": "2026-12-31T11:37:39",
+        "name": "om26-g3b-52e1ce56cc-zero-3",
+        "run_number": "1",
+        "started": "2026-12-31T11:37:23",
+        "status": "finished"
+      }
+    }
+  },
+  "revision": "854d6ffe27fcbd0396327680b526f232f0494408"
+}

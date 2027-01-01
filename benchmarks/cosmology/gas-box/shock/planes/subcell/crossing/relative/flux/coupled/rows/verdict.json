@@ -1,0 +1,2380 @@
+{
+  "audit": {
+    "checks": {
+      "change": {
+        "closure": 7.652027882859569e-16,
+        "impulse": 7.073325741537408e-05,
+        "velocity": 0.016014102282734144,
+        "velocity_term": 2.1390735924068895e-06,
+        "work": 6.227541773016591e-05
+      },
+      "native": {
+        "minimum": {
+          "min_internal": 0.0013769052759196976,
+          "min_pressure": 0.05759768789018327,
+          "min_ratio": 0.9999999999999998,
+          "min_width": 0.001635705652784536
+        },
+        "peak": {
+          "delta": 4.990452495690079e-13,
+          "iterations": 10,
+          "reflection": 1.0986767051690549e-11
+        },
+        "residual": {
+          "drift": 5.551115123125783e-17,
+          "edge": 2.5055912206140007e-16,
+          "edge_work": 2.0966020313215817e-16,
+          "energy": 4.440892098500626e-16,
+          "entropy": 1.1229624001518612e-16,
+          "entropy_loss": 2.2204460492503136e-16,
+          "force": 4.440892098500626e-16,
+          "heat_error": 2.710505431213761e-20,
+          "impulse": 2.5053201700708794e-16,
+          "layer_momentum": 5.421010862427522e-20,
+          "local_energy": 3.1897905540881344e-16,
+          "momentum": 3.36034910834726e-17,
+          "ratio_error": 4.098284211995207e-16,
+          "requested": 0.0,
+          "thermal": 4.440892098500626e-16,
+          "work": 1.734723475976807e-18
+        }
+      },
+      "status": {
+        "bracket": 15,
+        "coupled": 256,
+        "native": 881
+      },
+      "trial": {
+        "minimum": {
+          "min_internal": 0.0013769052759196976,
+          "min_pressure": 0.05759768789018327,
+          "min_ratio": 0.9999999999999998,
+          "min_width": 0.001635705652784536
+        },
+        "peak": {
+          "delta": 4.990452495690079e-13,
+          "iterations": 11,
+          "reflection": 1.0986767051690549e-11
+        },
+        "residual": {
+          "drift": 5.551115123125783e-17,
+          "edge": 7.30562528875045e-16,
+          "edge_work": 6.471087099175833e-16,
+          "energy": 6.661338147750939e-16,
+          "entropy": 9.619583775377638e-17,
+          "entropy_loss": 2.2204460492503136e-16,
+          "force": 4.440892098500626e-16,
+          "heat_error": 2.710505431213761e-20,
+          "impulse": 7.30562528875045e-16,
+          "layer_momentum": 5.421010862427522e-20,
+          "local_energy": 3.1897905540881344e-16,
+          "momentum": 3.36034910834726e-17,
+          "ratio_error": 3.7968760080442365e-16,
+          "requested": 1.7618285302889447e-18,
+          "thermal": 4.440892098500626e-16,
+          "work": 1.748276003132876e-18
+        }
+      },
+      "trial_status": {
+        "bracket": 15,
+        "coupled": 256,
+        "native": 881
+      }
+    },
+    "endpoint": 0.0,
+    "frames": 1158,
+    "pairs": 1152,
+    "repeat": 0.0
+  },
+  "comparisons": {
+    "collision-128-16-minus-0": {
+      "corrected": {
+        "0": 15
+      },
+      "failures": [
+        "velocity",
+        "variance"
+      ],
+      "predictor": {
+        "mixed_losses": 19,
+        "predicted": 0.15407342314475553,
+        "projection_work": 8.453700066432667e-05
+      },
+      "profiles": {
+        "density": -0.0052616668418159485,
+        "heat": -0.034403545986605444,
+        "pressure": -0.02234315757475569,
+        "velocity": 0.39027469572068263
+      },
+      "quarters": [
+        {
+          "crossing": 0.0,
+          "outside": 0.0,
+          "total": 0.0
+        },
+        {
+          "crossing": -4.998240576059631,
+          "outside": 0.12092022645262546,
+          "total": -1.656001931098161
+        },
+        {
+          "crossing": -77.90071515230132,
+          "outside": 1.9043962743010345,
+          "total": -24.65178487956823
+        },
+        {
+          "crossing": 0.0,
+          "outside": 0.0,
+          "total": 0.0
+        }
+      ],
+      "requested": {
+        "0": 16
+      },
+      "variance": {
+        "change": -0.012253784972109081,
+        "coupled": 0.13316179832068373,
+        "native": 0.1454155832927928,
+        "predictor": 0.9738962055569732
+      },
+      "variance_outcome": "worse",
+      "work": {
+        "crossing": -16.295961459478224,
+        "outside": 0.46619237747964615,
+        "total": -5.734333423769511
+      }
+    },
+    "collision-128-16-minus-1": {
+      "corrected": {
+        "0": 14
+      },
+      "failures": [
+        "velocity",
+        "variance"
+      ],
+      "predictor": {
+        "mixed_losses": 20,
+        "predicted": 0.15561437326498262,
+        "projection_work": 8.45339746387385e-05
+      },
+      "profiles": {
+        "density": -0.006185478509401765,
+        "heat": -0.034360013303080805,
+        "pressure": -0.023559749841628452,
+        "velocity": 0.28034177659830295
+      },
+      "quarters": [
+        {
+          "crossing": 0.0,
+          "outside": 0.0,
+          "total": 0.0
+        },
+        {
+          "crossing": 0.0,
+          "outside": 0.0,
+          "total": 0.0
+        },
+        {
+          "crossing": -79.45890121990213,
+          "outside": 2.521745909467188,
+          "total": -28.847887654248304
+        },
+        {
+          "crossing": 0.0,
+          "outside": 0.0,
+          "total": 0.0
+        }
+      ],
+      "requested": {
+        "0": 15
+      },
+      "variance": {
+        "change": 0.0,
+        "coupled": 0.1468121393070155,
+        "native": 0.1468121393070155,
+        "predictor": 0.9836365322428531
+      },
+      "variance_outcome": "unchanged",
+      "work": {
+        "crossing": -14.969286302647223,
+        "outside": 0.40632040987191864,
+        "total": -4.920650220529133
+      }
+    },
+    "collision-128-16-plus-0": {
+      "corrected": {
+        "0": 15
+      },
+      "failures": [
+        "velocity",
+        "variance"
+      ],
+      "predictor": {
+        "mixed_losses": 19,
+        "predicted": 0.1540734231447911,
+        "projection_work": 8.453700066448016e-05
+      },
+      "profiles": {
+        "density": -0.005261666840283841,
+        "heat": -0.03440354598743811,
+        "pressure": -0.02234315757285721,
+        "velocity": 0.3902746957201275
+      },
+      "quarters": [
+        {
+          "crossing": 0.0,
+          "outside": 0.0,
+          "total": 0.0
+        },
+        {
+          "crossing": -4.998240576064628,
+          "outside": 0.12092022644463185,
+          "total": -1.6560019311036345
+        },
+        {
+          "crossing": -77.90071515225428,
+          "outside": 1.904396274623421,
+          "total": -24.651784879346728
+        },
+        {
+          "crossing": 0.0,
+          "outside": 0.0,
+          "total": 0.0
+        }
+      ],
+      "requested": {
+        "0": 16
+      },
+      "variance": {
+        "change": -0.012253784972110222,
+        "coupled": 0.13316179832074956,
+        "native": 0.14541558329285978,
+        "predictor": 0.9738962055571981
+      },
+      "variance_outcome": "worse",
+      "work": {
+        "crossing": -16.295961459471677,
+        "outside": 0.4661923775507004,
+        "total": -5.734333423728177
+      }
+    },
+    "collision-128-16-plus-1": {
+      "corrected": {
+        "0": 14
+      },
+      "failures": [
+        "velocity",
+        "variance"
+      ],
+      "predictor": {
+        "mixed_losses": 20,
+        "predicted": 0.15561437326505229,
+        "projection_work": 8.453397463879637e-05
+      },
+      "profiles": {
+        "density": -0.006185478510700726,
+        "heat": -0.034360013303180725,
+        "pressure": -0.023559749843393707,
+        "velocity": 0.2803417765976368
+      },
+      "quarters": [
+        {
+          "crossing": 0.0,
+          "outside": 0.0,
+          "total": 0.0
+        },
+        {
+          "crossing": 0.0,
+          "outside": 0.0,
+          "total": 0.0
+        },
+        {
+          "crossing": -79.45890121991872,
+          "outside": 2.521745909165629,
+          "total": -28.847887654549687
+        },
+        {
+          "crossing": 0.0,
+          "outside": 0.0,
+          "total": 0.0
+        }
+      ],
+      "requested": {
+        "0": 15
+      },
+      "variance": {
+        "change": 0.0,
+        "coupled": 0.14681213930685755,
+        "native": 0.14681213930685755,
+        "predictor": 0.9836365322432935
+      },
+      "variance_outcome": "unchanged",
+      "work": {
+        "crossing": -14.969286302644036,
+        "outside": 0.4063204098223583,
+        "total": -4.920650220572876
+      }
+    },
+    "collision-128-32-minus-0": {
+      "corrected": {
+        "0": 29
+      },
+      "failures": [
+        "velocity",
+        "variance"
+      ],
+      "predictor": {
+        "mixed_losses": 39,
+        "predicted": 0.15406836575286056,
+        "projection_work": 4.2509617608181586e-05
+      },
+      "profiles": {
+        "density": -0.0012818844259965267,
+        "heat": -0.015253502718026724,
+        "pressure": -0.008399870081143845,
+        "velocity": 0.18188488953025939
+      },
+      "quarters": [
+        {
+          "crossing": 0.0,
+          "outside": 0.0,
+          "total": 0.0
+        },
+        {
+          "crossing": -2.4881028967516428,
+          "outside": 0.02915616185676928,
+          "total": -0.8442451466589618
+        },
+        {
+          "crossing": -77.89212229301974,
+          "outside": 0.924420379232882,
+          "total": -25.33620584189157
+        },
+        {
+          "crossing": 0.0,
+          "outside": 0.0,
+          "total": 0.0
+        }
+      ],
+      "requested": {
+        "0": 31
+      },
+      "variance": {
+        "change": -0.006008376463721987,
+        "coupled": 0.1393952264429632,
+        "native": 0.1454036029066852,
+        "predictor": 0.9738642378452421
+      },
+      "variance_outcome": "worse",
+      "work": {
+        "crossing": -15.619405290826426,
+        "outside": 0.21698376719585521,
+        "total": -5.638559153917832
+      }
+    },
+    "collision-128-32-minus-1": {
+      "corrected": {
+        "0": 28
+      },
+      "failures": [
+        "velocity",
+        "variance"
+      ],
+      "predictor": {
+        "mixed_losses": 38,
+        "predicted": 0.15560932376075318,
+        "projection_work": 4.3006878550722326e-05
+      },
+      "profiles": {
+        "density": -0.001523944828640822,
+        "heat": -0.016128379417035266,
+        "pressure": -0.009213087904269557,
+        "velocity": 0.1332833481900053
+      },
+      "quarters": [
+        {
+          "crossing": 0.0,
+          "outside": 0.0,
+          "total": 0.0
+        },
+        {
+          "crossing": 0.0,
+          "outside": 0.0,
+          "total": 0.0
+        },
+        {
+          "crossing": -78.3229514875494,
+          "outside": 1.2182682373245157,
+          "total": -29.187759843553295
+        },
+        {
+          "crossing": 0.0,
+          "outside": 0.0,
+          "total": 0.0
+        }
+      ],
+      "requested": {
+        "-1": 1,
+        "0": 31
+      },
+      "variance": {
+        "change": 0.0,
+        "coupled": 0.14682372046665532,
+        "native": 0.14682372046665532,
+        "predictor": 0.9836046143889583
+      },
+      "variance_outcome": "unchanged",
+      "work": {
+        "crossing": -14.751566608933464,
+        "outside": 0.19647401495375139,
+        "total": -4.980859416795191
+      }
+    },
+    "collision-128-32-plus-0": {
+      "corrected": {
+        "0": 29
+      },
+      "failures": [
+        "velocity",
+        "variance"
+      ],
+      "predictor": {
+        "mixed_losses": 39,
+        "predicted": 0.1540683657528799,
+        "projection_work": 4.2509617608415055e-05
+      },
+      "profiles": {
+        "density": -0.001281884425718971,
+        "heat": -0.015253502717305079,
+        "pressure": -0.008399870080311178,
+        "velocity": 0.18188488952994852
+      },
+      "quarters": [
+        {
+          "crossing": 0.0,
+          "outside": 0.0,
+          "total": 0.0
+        },
+        {
+          "crossing": -2.488102896730271,
+          "outside": 0.029156161954269066,
+          "total": -0.8442451465849432
+        },
+        {
+          "crossing": -77.89212229306614,
+          "outside": 0.9244203792325711,
+          "total": -25.33620584154319
+        },
+        {
+          "crossing": 0.0,
+          "outside": 0.0,
+          "total": 0.0
+        }
+      ],
+      "requested": {
+        "0": 31
+      },
+      "variance": {
+        "change": -0.0060083764637631504,
+        "coupled": 0.13939522644288327,
+        "native": 0.14540360290664645,
+        "predictor": 0.9738642378453644
+      },
+      "variance_outcome": "worse",
+      "work": {
+        "crossing": -15.619405290852084,
+        "outside": 0.21698376722882884,
+        "total": -5.638559153897127
+      }
+    },
+    "collision-128-32-plus-1": {
+      "corrected": {
+        "0": 28
+      },
+      "failures": [
+        "velocity",
+        "variance"
+      ],
+      "predictor": {
+        "mixed_losses": 38,
+        "predicted": 0.15560932376072875,
+        "projection_work": 4.300687855084324e-05
+      },
+      "profiles": {
+        "density": -0.001523944829318058,
+        "heat": -0.016128379416946448,
+        "pressure": -0.009213087905168837,
+        "velocity": 0.1332833481904938
+      },
+      "quarters": [
+        {
+          "crossing": 0.0,
+          "outside": 0.0,
+          "total": 0.0
+        },
+        {
+          "crossing": 0.0,
+          "outside": 0.0,
+          "total": 0.0
+        },
+        {
+          "crossing": -78.32295148761432,
+          "outside": 1.2182682374957787,
+          "total": -29.187759843715167
+        },
+        {
+          "crossing": 0.0,
+          "outside": 0.0,
+          "total": 0.0
+        }
+      ],
+      "requested": {
+        "-1": 1,
+        "0": 31
+      },
+      "variance": {
+        "change": 0.0,
+        "coupled": 0.14682372046669095,
+        "native": 0.14682372046669095,
+        "predictor": 0.983604614388804
+      },
+      "variance_outcome": "unchanged",
+      "work": {
+        "crossing": -14.75156660896536,
+        "outside": 0.19647401497837613,
+        "total": -4.980859416777927
+      }
+    },
+    "collision-256-16-minus-0": {
+      "corrected": {
+        "0": 14
+      },
+      "failures": [
+        "velocity",
+        "variance"
+      ],
+      "predictor": {
+        "mixed_losses": 19,
+        "predicted": 0.15400100308613984,
+        "projection_work": 4.25097067465365e-05
+      },
+      "profiles": {
+        "density": -0.004344727858229813,
+        "heat": -0.03122809521500791,
+        "pressure": -0.019184662281412912,
+        "velocity": 0.2795233999739688
+      },
+      "quarters": [
+        {
+          "crossing": 0.0,
+          "outside": 0.0,
+          "total": 0.0
+        },
+        {
+          "crossing": 0.0,
+          "outside": 0.0,
+          "total": 0.0
+        },
+        {
+          "crossing": -77.77549955682841,
+          "outside": 1.6451709372633738,
+          "total": -22.681921904851055
+        },
+        {
+          "crossing": 0.0,
+          "outside": 0.0,
+          "total": 0.0
+        }
+      ],
+      "requested": {
+        "0": 15
+      },
+      "variance": {
+        "change": 0.0,
+        "coupled": 0.14539677938531484,
+        "native": 0.14539677938531484,
+        "predictor": 0.9734384392605383
+      },
+      "variance_outcome": "unchanged",
+      "work": {
+        "crossing": -14.90195162071073,
+        "outside": 0.31177268986672946,
+        "total": -4.312840727296086
+      }
+    },
+    "collision-256-16-minus-1": {
+      "corrected": {
+        "0": 14
+      },
+      "failures": [
+        "velocity",
+        "variance"
+      ],
+      "predictor": {
+        "mixed_losses": 19,
+        "predicted": 0.15566744380871703,
+        "projection_work": 4.232645837132195e-05
+      },
+      "profiles": {
+        "density": -0.0034103633608117967,
+        "heat": -0.029574048661862307,
+        "pressure": -0.01801530274383456,
+        "velocity": 0.26158295692402245
+      },
+      "quarters": [
+        {
+          "crossing": 0.0,
+          "outside": 0.0,
+          "total": 0.0
+        },
+        {
+          "crossing": 0.0,
+          "outside": 0.0,
+          "total": 0.0
+        },
+        {
+          "crossing": -79.59390634988696,
+          "outside": 1.722279832449236,
+          "total": -21.732571510430898
+        },
+        {
+          "crossing": 0.0,
+          "outside": 0.0,
+          "total": 0.0
+        }
+      ],
+      "requested": {
+        "0": 15
+      },
+      "variance": {
+        "change": 0.0,
+        "coupled": 0.1468916630403753,
+        "native": 0.1468916630403753,
+        "predictor": 0.9839719904946064
+      },
+      "variance_outcome": "unchanged",
+      "work": {
+        "crossing": -15.008949764139068,
+        "outside": 0.3187212692980834,
+        "total": -4.043498856700378
+      }
+    },
+    "collision-256-16-plus-0": {
+      "corrected": {
+        "0": 14
+      },
+      "failures": [
+        "velocity",
+        "variance"
+      ],
+      "predictor": {
+        "mixed_losses": 19,
+        "predicted": 0.1540010030860833,
+        "projection_work": 4.250970674674371e-05
+      },
+      "profiles": {
+        "density": -0.004344727860872144,
+        "heat": -0.031228095216828677,
+        "pressure": -0.019184662284654763,
+        "velocity": 0.27952339996817344
+      },
+      "quarters": [
+        {
+          "crossing": 0.0,
+          "outside": 0.0,
+          "total": 0.0
+        },
+        {
+          "crossing": 0.0,
+          "outside": 0.0,
+          "total": 0.0
+        },
+        {
+          "crossing": -77.77549955674947,
+          "outside": 1.6451709372416579,
+          "total": -22.68192190458892
+        },
+        {
+          "crossing": 0.0,
+          "outside": 0.0,
+          "total": 0.0
+        }
+      ],
+      "requested": {
+        "0": 15
+      },
+      "variance": {
+        "change": 0.0,
+        "coupled": 0.145396779385455,
+        "native": 0.145396779385455,
+        "predictor": 0.9734384392601809
+      },
+      "variance_outcome": "unchanged",
+      "work": {
+        "crossing": -14.901951620675346,
+        "outside": 0.3117726898630435,
+        "total": -4.3128407272487905
+      }
+    },
+    "collision-256-16-plus-1": {
+      "corrected": {
+        "0": 14
+      },
+      "failures": [
+        "velocity",
+        "variance"
+      ],
+      "predictor": {
+        "mixed_losses": 19,
+        "predicted": 0.15566744380859104,
+        "projection_work": 4.2326458371283456e-05
+      },
+      "profiles": {
+        "density": -0.003410363362033042,
+        "heat": -0.029574048658553842,
+        "pressure": -0.01801530273776164,
+        "velocity": 0.261582956921691
+      },
+      "quarters": [
+        {
+          "crossing": 0.0,
+          "outside": 0.0,
+          "total": 0.0
+        },
+        {
+          "crossing": 0.0,
+          "outside": 0.0,
+          "total": 0.0
+        },
+        {
+          "crossing": -79.59390634980096,
+          "outside": 1.7222798315305266,
+          "total": -21.73257151065554
+        },
+        {
+          "crossing": 0.0,
+          "outside": 0.0,
+          "total": 0.0
+        }
+      ],
+      "requested": {
+        "0": 15
+      },
+      "variance": {
+        "change": 0.0,
+        "coupled": 0.14689166304048584,
+        "native": 0.14689166304048584,
+        "predictor": 0.98397199049381
+      },
+      "variance_outcome": "unchanged",
+      "work": {
+        "crossing": -15.008949764136814,
+        "outside": 0.3187212691307728,
+        "total": -4.043498856767291
+      }
+    },
+    "collision-256-32-minus-0": {
+      "corrected": {
+        "0": 29
+      },
+      "failures": [
+        "velocity",
+        "variance"
+      ],
+      "predictor": {
+        "mixed_losses": 38,
+        "predicted": 0.15399604243754306,
+        "projection_work": 2.1375946566397744e-05
+      },
+      "profiles": {
+        "density": -0.0011034212865634885,
+        "heat": -0.014836422392694448,
+        "pressure": -0.0077677071097626005,
+        "velocity": 0.13743233979055525
+      },
+      "quarters": [
+        {
+          "crossing": 0.0,
+          "outside": 0.0,
+          "total": 0.0
+        },
+        {
+          "crossing": 0.0,
+          "outside": 0.0,
+          "total": 0.0
+        },
+        {
+          "crossing": -80.1681668662146,
+          "outside": 0.831645016371696,
+          "total": -24.07882487045827
+        },
+        {
+          "crossing": 0.0,
+          "outside": 0.0,
+          "total": 0.0
+        }
+      ],
+      "requested": {
+        "0": 30
+      },
+      "variance": {
+        "change": 0.0,
+        "coupled": 0.14539727433445823,
+        "native": 0.14539727433445823,
+        "predictor": 0.9734070830620005
+      },
+      "variance_outcome": "unchanged",
+      "work": {
+        "crossing": -15.357600936842886,
+        "outside": 0.15638329874696488,
+        "total": -4.553583201641609
+      }
+    },
+    "collision-256-32-minus-1": {
+      "corrected": {
+        "0": 28
+      },
+      "failures": [
+        "velocity",
+        "variance"
+      ],
+      "predictor": {
+        "mixed_losses": 39,
+        "predicted": 0.1556639894612805,
+        "projection_work": 2.128454388045336e-05
+      },
+      "profiles": {
+        "density": -0.0008259022915901859,
+        "heat": -0.014342780150733425,
+        "pressure": -0.007536435676802622,
+        "velocity": 0.12546128889066033
+      },
+      "quarters": [
+        {
+          "crossing": 0.0,
+          "outside": 0.0,
+          "total": 0.0
+        },
+        {
+          "crossing": 0.0,
+          "outside": 0.0,
+          "total": 0.0
+        },
+        {
+          "crossing": -78.50260007455358,
+          "outside": 0.8276859981952711,
+          "total": -21.932371722679633
+        },
+        {
+          "crossing": 0.0,
+          "outside": 0.0,
+          "total": 0.0
+        }
+      ],
+      "requested": {
+        "0": 29
+      },
+      "variance": {
+        "change": 0.0,
+        "coupled": 0.14689690936426017,
+        "native": 0.14689690936426017,
+        "predictor": 0.9839501556071063
+      },
+      "variance_outcome": "unchanged",
+      "work": {
+        "crossing": -14.800664481505343,
+        "outside": 0.1542931070214415,
+        "total": -4.101770115405934
+      }
+    },
+    "collision-256-32-plus-0": {
+      "corrected": {
+        "0": 29
+      },
+      "failures": [
+        "velocity",
+        "variance"
+      ],
+      "predictor": {
+        "mixed_losses": 38,
+        "predicted": 0.1539960424374378,
+        "projection_work": 2.1375946566341772e-05
+      },
+      "profiles": {
+        "density": -0.001103421289916362,
+        "heat": -0.01483642239579197,
+        "pressure": -0.00776770711647945,
+        "velocity": 0.13743233979812697
+      },
+      "quarters": [
+        {
+          "crossing": 0.0,
+          "outside": 0.0,
+          "total": 0.0
+        },
+        {
+          "crossing": 0.0,
+          "outside": 0.0,
+          "total": 0.0
+        },
+        {
+          "crossing": -80.16816686617807,
+          "outside": 0.8316450145165133,
+          "total": -24.078824871008486
+        },
+        {
+          "crossing": 0.0,
+          "outside": 0.0,
+          "total": 0.0
+        }
+      ],
+      "requested": {
+        "0": 30
+      },
+      "variance": {
+        "change": 0.0,
+        "coupled": 0.1453972743342795,
+        "native": 0.1453972743342795,
+        "predictor": 0.9734070830613353
+      },
+      "variance_outcome": "unchanged",
+      "work": {
+        "crossing": -15.357600936891602,
+        "outside": 0.15638329840170773,
+        "total": -4.553583201821931
+      }
+    },
+    "collision-256-32-plus-1": {
+      "corrected": {
+        "0": 28
+      },
+      "failures": [
+        "velocity",
+        "variance"
+      ],
+      "predictor": {
+        "mixed_losses": 39,
+        "predicted": 0.15566398946127286,
+        "projection_work": 2.128454388042632e-05
+      },
+      "profiles": {
+        "density": -0.0008259022952983308,
+        "heat": -0.014342780153953072,
+        "pressure": -0.007536435682353737,
+        "velocity": 0.12546128888664132
+      },
+      "quarters": [
+        {
+          "crossing": 0.0,
+          "outside": 0.0,
+          "total": 0.0
+        },
+        {
+          "crossing": 0.0,
+          "outside": 0.0,
+          "total": 0.0
+        },
+        {
+          "crossing": -78.50260007426776,
+          "outside": 0.8276860003648245,
+          "total": -21.932371721704946
+        },
+        {
+          "crossing": 0.0,
+          "outside": 0.0,
+          "total": 0.0
+        }
+      ],
+      "requested": {
+        "0": 29
+      },
+      "variance": {
+        "change": 0.0,
+        "coupled": 0.14689690936442654,
+        "native": 0.14689690936442654,
+        "predictor": 0.983950155607058
+      },
+      "variance_outcome": "unchanged",
+      "work": {
+        "crossing": -14.800664481441196,
+        "outside": 0.1542931074182352,
+        "total": -4.101770115078008
+      }
+    },
+    "collision-64-16-minus-0": {
+      "corrected": {
+        "-1": 1,
+        "0": 15
+      },
+      "failures": [
+        "velocity",
+        "variance"
+      ],
+      "predictor": {
+        "mixed_losses": 19,
+        "predicted": 0.1539610986914795,
+        "projection_work": 0.00017319264924569336
+      },
+      "profiles": {
+        "density": -0.0023328884086626367,
+        "heat": -0.04364174296276335,
+        "pressure": -0.029950666852729402,
+        "velocity": 0.29308420323523876
+      },
+      "quarters": [
+        {
+          "crossing": -0.04160373140137397,
+          "outside": 0.6323975729237263,
+          "total": 0.36326006163578395
+        },
+        {
+          "crossing": 0.0,
+          "outside": 0.0,
+          "total": 0.0
+        },
+        {
+          "crossing": -80.68944169051495,
+          "outside": 3.0724138039533333,
+          "total": -30.189431878762264
+        },
+        {
+          "crossing": 0.0,
+          "outside": 0.0,
+          "total": 0.0
+        }
+      ],
+      "requested": {
+        "-1": 1,
+        "0": 16
+      },
+      "variance": {
+        "change": 0.0,
+        "coupled": 0.1501250461846936,
+        "native": 0.1501250461846936,
+        "predictor": 0.9731862040745372
+      },
+      "variance_outcome": "unchanged",
+      "work": {
+        "crossing": -14.98828883060057,
+        "outside": 0.7867472481711602,
+        "total": -5.4715664502669625
+      }
+    },
+    "collision-64-16-minus-1": {
+      "corrected": {
+        "0": 13
+      },
+      "failures": [
+        "velocity",
+        "variance"
+      ],
+      "predictor": {
+        "mixed_losses": 20,
+        "predicted": 0.15530038144925393,
+        "projection_work": 0.00016630420656128634
+      },
+      "profiles": {
+        "density": -0.0023984035798396697,
+        "heat": -0.03431738819781316,
+        "pressure": -0.019354513548042185,
+        "velocity": 0.29037622653000916
+      },
+      "quarters": [
+        {
+          "crossing": 0.0,
+          "outside": 0.0,
+          "total": 0.0
+        },
+        {
+          "crossing": 0.0,
+          "outside": 0.0,
+          "total": 0.0
+        },
+        {
+          "crossing": -73.48983044498884,
+          "outside": 1.9959702591314077,
+          "total": -25.00430663435571
+        },
+        {
+          "crossing": 0.0,
+          "outside": 0.0,
+          "total": 0.0
+        }
+      ],
+      "requested": {
+        "0": 14
+      },
+      "variance": {
+        "change": 0.0,
+        "coupled": 0.14798747233777573,
+        "native": 0.14798747233777573,
+        "predictor": 0.9816517938520742
+      },
+      "variance_outcome": "unchanged",
+      "work": {
+        "crossing": -13.96946498537368,
+        "outside": 0.46729021013041105,
+        "total": -5.406034336914745
+      }
+    },
+    "collision-64-16-plus-0": {
+      "corrected": {
+        "-1": 1,
+        "0": 15
+      },
+      "failures": [
+        "velocity",
+        "variance"
+      ],
+      "predictor": {
+        "mixed_losses": 19,
+        "predicted": 0.1539610986914873,
+        "projection_work": 0.00017319264924565354
+      },
+      "profiles": {
+        "density": -0.0023328884090845214,
+        "heat": -0.04364174296405121,
+        "pressure": -0.02995066685316239,
+        "velocity": 0.2930842032395464
+      },
+      "quarters": [
+        {
+          "crossing": -0.0416037314164841,
+          "outside": 0.6323975732486886,
+          "total": 0.3632600618250992
+        },
+        {
+          "crossing": 0.0,
+          "outside": 0.0,
+          "total": 0.0
+        },
+        {
+          "crossing": -80.68944169056206,
+          "outside": 3.0724138040049143,
+          "total": -30.189431878755325
+        },
+        {
+          "crossing": 0.0,
+          "outside": 0.0,
+          "total": 0.0
+        }
+      ],
+      "requested": {
+        "-1": 1,
+        "0": 16
+      },
+      "variance": {
+        "change": 0.0,
+        "coupled": 0.1501250461846346,
+        "native": 0.1501250461846346,
+        "predictor": 0.9731862040745864
+      },
+      "variance_outcome": "unchanged",
+      "work": {
+        "crossing": -14.988288830622054,
+        "outside": 0.7867472482933735,
+        "total": -5.471566450204978
+      }
+    },
+    "collision-64-16-plus-1": {
+      "corrected": {
+        "0": 13
+      },
+      "failures": [
+        "velocity",
+        "variance"
+      ],
+      "predictor": {
+        "mixed_losses": 20,
+        "predicted": 0.15530038144924993,
+        "projection_work": 0.00016630420656113434
+      },
+      "profiles": {
+        "density": -0.002398403578318664,
+        "heat": -0.0343173881980019,
+        "pressure": -0.019354513548086594,
+        "velocity": 0.29037622653385053
+      },
+      "quarters": [
+        {
+          "crossing": 0.0,
+          "outside": 0.0,
+          "total": 0.0
+        },
+        {
+          "crossing": 0.0,
+          "outside": 0.0,
+          "total": 0.0
+        },
+        {
+          "crossing": -73.48983044502637,
+          "outside": 1.9959702592917905,
+          "total": -25.00430663428814
+        },
+        {
+          "crossing": 0.0,
+          "outside": 0.0,
+          "total": 0.0
+        }
+      ],
+      "requested": {
+        "0": 14
+      },
+      "variance": {
+        "change": 0.0,
+        "coupled": 0.14798747233776782,
+        "native": 0.14798747233776782,
+        "predictor": 0.9816517938520489
+      },
+      "variance_outcome": "unchanged",
+      "work": {
+        "crossing": -13.969464985382219,
+        "outside": 0.4672902101674481,
+        "total": -5.406034336896592
+      }
+    },
+    "collision-64-32-minus-0": {
+      "corrected": {
+        "0": 30
+      },
+      "failures": [
+        "velocity",
+        "variance"
+      ],
+      "predictor": {
+        "mixed_losses": 38,
+        "predicted": 0.15396177279899378,
+        "projection_work": 8.710235809347391e-05
+      },
+      "profiles": {
+        "density": -0.0006090818769566297,
+        "heat": -0.018801224087039436,
+        "pressure": -0.01097128611649012,
+        "velocity": 0.13959753808883146
+      },
+      "quarters": [
+        {
+          "crossing": 0.0,
+          "outside": 0.0,
+          "total": 0.0
+        },
+        {
+          "crossing": 0.0,
+          "outside": 0.0,
+          "total": 0.0
+        },
+        {
+          "crossing": -80.69029681350358,
+          "outside": 1.4542887082053424,
+          "total": -31.135815060519832
+        },
+        {
+          "crossing": 0.0,
+          "outside": 0.0,
+          "total": 0.0
+        }
+      ],
+      "requested": {
+        "0": 31
+      },
+      "variance": {
+        "change": 0.0,
+        "coupled": 0.15012757072157365,
+        "native": 0.15012757072157365,
+        "predictor": 0.9731904650998126
+      },
+      "variance_outcome": "unchanged",
+      "work": {
+        "crossing": -14.971388747454451,
+        "outside": 0.26983257176138586,
+        "total": -5.777005789265399
+      }
+    },
+    "collision-64-32-minus-1": {
+      "corrected": {
+        "0": 26
+      },
+      "failures": [
+        "velocity",
+        "variance"
+      ],
+      "predictor": {
+        "mixed_losses": 39,
+        "predicted": 0.15530227171268135,
+        "projection_work": 8.36500011175346e-05
+      },
+      "profiles": {
+        "density": -0.0005660397625395497,
+        "heat": -0.01648796333961755,
+        "pressure": -0.008399034343276046,
+        "velocity": 0.13708003142276493
+      },
+      "quarters": [
+        {
+          "crossing": 0.0,
+          "outside": 0.0,
+          "total": 0.0
+        },
+        {
+          "crossing": 0.0,
+          "outside": 0.0,
+          "total": 0.0
+        },
+        {
+          "crossing": -72.52728000393829,
+          "outside": 0.9634344842037068,
+          "total": -25.32272078134512
+        },
+        {
+          "crossing": 0.0,
+          "outside": 0.0,
+          "total": 0.0
+        }
+      ],
+      "requested": {
+        "0": 27
+      },
+      "variance": {
+        "change": 0.0,
+        "coupled": 0.1479682321780886,
+        "native": 0.1479682321780886,
+        "predictor": 0.9816637421838623
+      },
+      "variance_outcome": "unchanged",
+      "work": {
+        "crossing": -13.787428796543711,
+        "outside": 0.22558874546962926,
+        "total": -5.475503774809076
+      }
+    },
+    "collision-64-32-plus-0": {
+      "corrected": {
+        "0": 30
+      },
+      "failures": [
+        "velocity",
+        "variance"
+      ],
+      "predictor": {
+        "mixed_losses": 38,
+        "predicted": 0.15396177279897116,
+        "projection_work": 8.710235809344211e-05
+      },
+      "profiles": {
+        "density": -0.0006090818771564699,
+        "heat": -0.018801224087372503,
+        "pressure": -0.010971286116434609,
+        "velocity": 0.13959753808878705
+      },
+      "quarters": [
+        {
+          "crossing": 0.0,
+          "outside": 0.0,
+          "total": 0.0
+        },
+        {
+          "crossing": 0.0,
+          "outside": 0.0,
+          "total": 0.0
+        },
+        {
+          "crossing": -80.69029681347234,
+          "outside": 1.4542887082440448,
+          "total": -31.13581506051072
+        },
+        {
+          "crossing": 0.0,
+          "outside": 0.0,
+          "total": 0.0
+        }
+      ],
+      "requested": {
+        "0": 31
+      },
+      "variance": {
+        "change": 0.0,
+        "coupled": 0.15012757072153793,
+        "native": 0.15012757072153793,
+        "predictor": 0.9731904650996696
+      },
+      "variance_outcome": "unchanged",
+      "work": {
+        "crossing": -14.971388747451664,
+        "outside": 0.26983257176838027,
+        "total": -5.777005789261647
+      }
+    },
+    "collision-64-32-plus-1": {
+      "corrected": {
+        "0": 26
+      },
+      "failures": [
+        "velocity",
+        "variance"
+      ],
+      "predictor": {
+        "mixed_losses": 39,
+        "predicted": 0.1553022717126643,
+        "projection_work": 8.365000111751827e-05
+      },
+      "profiles": {
+        "density": -0.0005660397627282876,
+        "heat": -0.016487963339795186,
+        "pressure": -0.008399034343309353,
+        "velocity": 0.13708003142087755
+      },
+      "quarters": [
+        {
+          "crossing": 0.0,
+          "outside": 0.0,
+          "total": 0.0
+        },
+        {
+          "crossing": 0.0,
+          "outside": 0.0,
+          "total": 0.0
+        },
+        {
+          "crossing": -72.52728000390205,
+          "outside": 0.9634344841175313,
+          "total": -25.32272078135843
+        },
+        {
+          "crossing": 0.0,
+          "outside": 0.0,
+          "total": 0.0
+        }
+      ],
+      "requested": {
+        "0": 27
+      },
+      "variance": {
+        "change": 0.0,
+        "coupled": 0.1479682321781011,
+        "native": 0.1479682321781011,
+        "predictor": 0.9816637421837546
+      },
+      "variance_outcome": "unchanged",
+      "work": {
+        "crossing": -13.787428796522184,
+        "outside": 0.22558874544933438,
+        "total": -5.475503774808321
+      }
+    }
+  },
+  "groups": {
+    "collision-128-16": {
+      "corrected": {
+        "0": 58
+      },
+      "failures": {
+        "variance": 4,
+        "velocity": 4
+      },
+      "passed": 0,
+      "prior_mixed": 78,
+      "prior_transfer": [
+        8.45339746387385e-05,
+        8.453700066448016e-05
+      ],
+      "profiles": {
+        "density": [
+          -0.006185478510700726,
+          -0.005261666840283841
+        ],
+        "heat": [
+          -0.03440354598743811,
+          -0.034360013303080805
+        ],
+        "pressure": [
+          -0.023559749843393707,
+          -0.02234315757285721
+        ],
+        "velocity": [
+          0.2803417765976368,
+          0.39027469572068263
+        ]
+      },
+      "quarters": [
+        {
+          "crossing": [
+            0.0,
+            0.0
+          ],
+          "outside": [
+            0.0,
+            0.0
+          ],
+          "total": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "crossing": [
+            -4.998240576064628,
+            0.0
+          ],
+          "outside": [
+            0.0,
+            0.12092022645262546
+          ],
+          "total": [
+            -1.6560019311036345,
+            0.0
+          ]
+        },
+        {
+          "crossing": [
+            -79.45890121991872,
+            -77.90071515225428
+          ],
+          "outside": [
+            1.9043962743010345,
+            2.521745909467188
+          ],
+          "total": [
+            -28.847887654549687,
+            -24.651784879346728
+          ]
+        },
+        {
+          "crossing": [
+            0.0,
+            0.0
+          ],
+          "outside": [
+            0.0,
+            0.0
+          ],
+          "total": [
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "requested": {
+        "0": 62
+      },
+      "variance": {
+        "change": [
+          -0.012253784972110222,
+          0.0
+        ],
+        "coupled": [
+          0.13316179832068373,
+          0.1468121393070155
+        ],
+        "native": [
+          0.1454155832927928,
+          0.1468121393070155
+        ],
+        "predictor": [
+          0.9738962055569732,
+          0.9836365322432935
+        ]
+      },
+      "variance_outcome": {
+        "unchanged": 2,
+        "worse": 2
+      },
+      "work": {
+        "crossing": [
+          -16.295961459478224,
+          -14.969286302644036
+        ],
+        "outside": [
+          0.4063204098223583,
+          0.4661923775507004
+        ],
+        "total": [
+          -5.734333423769511,
+          -4.920650220529133
+        ]
+      }
+    },
+    "collision-128-32": {
+      "corrected": {
+        "0": 114
+      },
+      "failures": {
+        "variance": 4,
+        "velocity": 4
+      },
+      "passed": 0,
+      "prior_mixed": 154,
+      "prior_transfer": [
+        4.2509617608181586e-05,
+        4.300687855084324e-05
+      ],
+      "profiles": {
+        "density": [
+          -0.001523944829318058,
+          -0.001281884425718971
+        ],
+        "heat": [
+          -0.016128379417035266,
+          -0.015253502717305079
+        ],
+        "pressure": [
+          -0.009213087905168837,
+          -0.008399870080311178
+        ],
+        "velocity": [
+          0.1332833481900053,
+          0.18188488953025939
+        ]
+      },
+      "quarters": [
+        {
+          "crossing": [
+            0.0,
+            0.0
+          ],
+          "outside": [
+            0.0,
+            0.0
+          ],
+          "total": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "crossing": [
+            -2.4881028967516428,
+            0.0
+          ],
+          "outside": [
+            0.0,
+            0.029156161954269066
+          ],
+          "total": [
+            -0.8442451466589618,
+            0.0
+          ]
+        },
+        {
+          "crossing": [
+            -78.32295148761432,
+            -77.89212229301974
+          ],
+          "outside": [
+            0.9244203792325711,
+            1.2182682374957787
+          ],
+          "total": [
+            -29.187759843715167,
+            -25.33620584154319
+          ]
+        },
+        {
+          "crossing": [
+            0.0,
+            0.0
+          ],
+          "outside": [
+            0.0,
+            0.0
+          ],
+          "total": [
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "requested": {
+        "-1": 2,
+        "0": 124
+      },
+      "variance": {
+        "change": [
+          -0.0060083764637631504,
+          0.0
+        ],
+        "coupled": [
+          0.13939522644288327,
+          0.14682372046669095
+        ],
+        "native": [
+          0.14540360290664645,
+          0.14682372046669095
+        ],
+        "predictor": [
+          0.9738642378452421,
+          0.9836046143889583
+        ]
+      },
+      "variance_outcome": {
+        "unchanged": 2,
+        "worse": 2
+      },
+      "work": {
+        "crossing": [
+          -15.619405290852084,
+          -14.751566608933464
+        ],
+        "outside": [
+          0.19647401495375139,
+          0.21698376722882884
+        ],
+        "total": [
+          -5.638559153917832,
+          -4.980859416777927
+        ]
+      }
+    },
+    "collision-256-16": {
+      "corrected": {
+        "0": 56
+      },
+      "failures": {
+        "variance": 4,
+        "velocity": 4
+      },
+      "passed": 0,
+      "prior_mixed": 76,
+      "prior_transfer": [
+        4.2326458371283456e-05,
+        4.250970674674371e-05
+      ],
+      "profiles": {
+        "density": [
+          -0.004344727860872144,
+          -0.0034103633608117967
+        ],
+        "heat": [
+          -0.031228095216828677,
+          -0.029574048658553842
+        ],
+        "pressure": [
+          -0.019184662284654763,
+          -0.01801530273776164
+        ],
+        "velocity": [
+          0.261582956921691,
+          0.2795233999739688
+        ]
+      },
+      "quarters": [
+        {
+          "crossing": [
+            0.0,
+            0.0
+          ],
+          "outside": [
+            0.0,
+            0.0
+          ],
+          "total": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "crossing": [
+            0.0,
+            0.0
+          ],
+          "outside": [
+            0.0,
+            0.0
+          ],
+          "total": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "crossing": [
+            -79.59390634988696,
+            -77.77549955674947
+          ],
+          "outside": [
+            1.6451709372416579,
+            1.722279832449236
+          ],
+          "total": [
+            -22.681921904851055,
+            -21.732571510430898
+          ]
+        },
+        {
+          "crossing": [
+            0.0,
+            0.0
+          ],
+          "outside": [
+            0.0,
+            0.0
+          ],
+          "total": [
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "requested": {
+        "0": 60
+      },
+      "variance": {
+        "change": [
+          0.0,
+          0.0
+        ],
+        "coupled": [
+          0.14539677938531484,
+          0.14689166304048584
+        ],
+        "native": [
+          0.14539677938531484,
+          0.14689166304048584
+        ],
+        "predictor": [
+          0.9734384392601809,
+          0.9839719904946064
+        ]
+      },
+      "variance_outcome": {
+        "unchanged": 4
+      },
+      "work": {
+        "crossing": [
+          -15.008949764139068,
+          -14.901951620675346
+        ],
+        "outside": [
+          0.3117726898630435,
+          0.3187212692980834
+        ],
+        "total": [
+          -4.312840727296086,
+          -4.043498856700378
+        ]
+      }
+    },
+    "collision-256-32": {
+      "corrected": {
+        "0": 114
+      },
+      "failures": {
+        "variance": 4,
+        "velocity": 4
+      },
+      "passed": 0,
+      "prior_mixed": 154,
+      "prior_transfer": [
+        2.128454388042632e-05,
+        2.1375946566397744e-05
+      ],
+      "profiles": {
+        "density": [
+          -0.001103421289916362,
+          -0.0008259022915901859
+        ],
+        "heat": [
+          -0.01483642239579197,
+          -0.014342780150733425
+        ],
+        "pressure": [
+          -0.00776770711647945,
+          -0.007536435676802622
+        ],
+        "velocity": [
+          0.12546128888664132,
+          0.13743233979812697
+        ]
+      },
+      "quarters": [
+        {
+          "crossing": [
+            0.0,
+            0.0
+          ],
+          "outside": [
+            0.0,
+            0.0
+          ],
+          "total": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "crossing": [
+            0.0,
+            0.0
+          ],
+          "outside": [
+            0.0,
+            0.0
+          ],
+          "total": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "crossing": [
+            -80.1681668662146,
+            -78.50260007426776
+          ],
+          "outside": [
+            0.8276859981952711,
+            0.831645016371696
+          ],
+          "total": [
+            -24.078824871008486,
+            -21.932371721704946
+          ]
+        },
+        {
+          "crossing": [
+            0.0,
+            0.0
+          ],
+          "outside": [
+            0.0,
+            0.0
+          ],
+          "total": [
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "requested": {
+        "0": 118
+      },
+      "variance": {
+        "change": [
+          0.0,
+          0.0
+        ],
+        "coupled": [
+          0.1453972743342795,
+          0.14689690936442654
+        ],
+        "native": [
+          0.1453972743342795,
+          0.14689690936442654
+        ],
+        "predictor": [
+          0.9734070830613353,
+          0.9839501556071063
+        ]
+      },
+      "variance_outcome": {
+        "unchanged": 4
+      },
+      "work": {
+        "crossing": [
+          -15.357600936891602,
+          -14.800664481441196
+        ],
+        "outside": [
+          0.1542931070214415,
+          0.15638329874696488
+        ],
+        "total": [
+          -4.553583201821931,
+          -4.101770115078008
+        ]
+      }
+    },
+    "collision-64-16": {
+      "corrected": {
+        "-1": 2,
+        "0": 56
+      },
+      "failures": {
+        "variance": 4,
+        "velocity": 4
+      },
+      "passed": 0,
+      "prior_mixed": 78,
+      "prior_transfer": [
+        0.00016630420656113434,
+        0.00017319264924569336
+      ],
+      "profiles": {
+        "density": [
+          -0.0023984035798396697,
+          -0.0023328884086626367
+        ],
+        "heat": [
+          -0.04364174296405121,
+          -0.03431738819781316
+        ],
+        "pressure": [
+          -0.02995066685316239,
+          -0.019354513548042185
+        ],
+        "velocity": [
+          0.29037622653000916,
+          0.2930842032395464
+        ]
+      },
+      "quarters": [
+        {
+          "crossing": [
+            -0.0416037314164841,
+            0.0
+          ],
+          "outside": [
+            0.0,
+            0.6323975732486886
+          ],
+          "total": [
+            0.0,
+            0.3632600618250992
+          ]
+        },
+        {
+          "crossing": [
+            0.0,
+            0.0
+          ],
+          "outside": [
+            0.0,
+            0.0
+          ],
+          "total": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "crossing": [
+            -80.68944169056206,
+            -73.48983044498884
+          ],
+          "outside": [
+            1.9959702591314077,
+            3.0724138040049143
+          ],
+          "total": [
+            -30.189431878762264,
+            -25.00430663428814
+          ]
+        },
+        {
+          "crossing": [
+            0.0,
+            0.0
+          ],
+          "outside": [
+            0.0,
+            0.0
+          ],
+          "total": [
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "requested": {
+        "-1": 2,
+        "0": 60
+      },
+      "variance": {
+        "change": [
+          0.0,
+          0.0
+        ],
+        "coupled": [
+          0.14798747233776782,
+          0.1501250461846936
+        ],
+        "native": [
+          0.14798747233776782,
+          0.1501250461846936
+        ],
+        "predictor": [
+          0.9731862040745372,
+          0.9816517938520742
+        ]
+      },
+      "variance_outcome": {
+        "unchanged": 4
+      },
+      "work": {
+        "crossing": [
+          -14.988288830622054,
+          -13.96946498537368
+        ],
+        "outside": [
+          0.46729021013041105,
+          0.7867472482933735
+        ],
+        "total": [
+          -5.4715664502669625,
+          -5.406034336896592
+        ]
+      }
+    },
+    "collision-64-32": {
+      "corrected": {
+        "0": 112
+      },
+      "failures": {
+        "variance": 4,
+        "velocity": 4
+      },
+      "passed": 0,
+      "prior_mixed": 154,
+      "prior_transfer": [
+        8.365000111751827e-05,
+        8.710235809347391e-05
+      ],
+      "profiles": {
+        "density": [
+          -0.0006090818771564699,
+          -0.0005660397625395497
+        ],
+        "heat": [
+          -0.018801224087372503,
+          -0.01648796333961755
+        ],
+        "pressure": [
+          -0.01097128611649012,
+          -0.008399034343276046
+        ],
+        "velocity": [
+          0.13708003142087755,
+          0.13959753808883146
+        ]
+      },
+      "quarters": [
+        {
+          "crossing": [
+            0.0,
+            0.0
+          ],
+          "outside": [
+            0.0,
+            0.0
+          ],
+          "total": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "crossing": [
+            0.0,
+            0.0
+          ],
+          "outside": [
+            0.0,
+            0.0
+          ],
+          "total": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "crossing": [
+            -80.69029681350358,
+            -72.52728000390205
+          ],
+          "outside": [
+            0.9634344841175313,
+            1.4542887082440448
+          ],
+          "total": [
+            -31.135815060519832,
+            -25.32272078134512
+          ]
+        },
+        {
+          "crossing": [
+            0.0,
+            0.0
+          ],
+          "outside": [
+            0.0,
+            0.0
+          ],
+          "total": [
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "requested": {
+        "0": 116
+      },
+      "variance": {
+        "change": [
+          0.0,
+          0.0
+        ],
+        "coupled": [
+          0.1479682321780886,
+          0.15012757072157365
+        ],
+        "native": [
+          0.1479682321780886,
+          0.15012757072157365
+        ],
+        "predictor": [
+          0.9731904650996696,
+          0.9816637421838623
+        ]
+      },
+      "variance_outcome": {
+        "unchanged": 4
+      },
+      "work": {
+        "crossing": [
+          -14.971388747454451,
+          -13.787428796522184
+        ],
+        "outside": [
+          0.22558874544933438,
+          0.26983257176838027
+        ],
+        "total": [
+          -5.777005789265399,
+          -5.475503774808321
+        ]
+      }
+    }
+  },
+  "live": false,
+  "qualified": false,
+  "statistics": {
+    "corrected": {
+      "-1": 2,
+      "0": 510
+    },
+    "failures": {
+      "variance": 24,
+      "velocity": 24
+    },
+    "passed": 0,
+    "prior_mixed": 694,
+    "prior_transfer": [
+      2.128454388042632e-05,
+      0.00017319264924569336
+    ],
+    "profiles": {
+      "density": [
+        -0.006185478510700726,
+        -0.0005660397625395497
+      ],
+      "heat": [
+        -0.04364174296405121,
+        -0.014342780150733425
+      ],
+      "pressure": [
+        -0.02995066685316239,
+        -0.007536435676802622
+      ],
+      "velocity": [
+        0.12546128888664132,
+        0.39027469572068263
+      ]
+    },
+    "quarters": [
+      {
+        "crossing": [
+          -0.0416037314164841,
+          0.0
+        ],
+        "outside": [
+          0.0,
+          0.6323975732486886
+        ],
+        "total": [
+          0.0,
+          0.3632600618250992
+        ]
+      },
+      {
+        "crossing": [
+          -4.998240576064628,
+          0.0
+        ],
+        "outside": [
+          0.0,
+          0.12092022645262546
+        ],
+        "total": [
+          -1.6560019311036345,
+          0.0
+        ]
+      },
+      {
+        "crossing": [
+          -80.69029681350358,
+          -72.52728000390205
+        ],
+        "outside": [
+          0.8276859981952711,
+          3.0724138040049143
+        ],
+        "total": [
+          -31.135815060519832,
+          -21.732571510430898
+        ]
+      },
+      {
+        "crossing": [
+          0.0,
+          0.0
+        ],
+        "outside": [
+          0.0,
+          0.0
+        ],
+        "total": [
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "requested": {
+      "-1": 4,
+      "0": 540
+    },
+    "variance": {
+      "change": [
+        -0.012253784972110222,
+        0.0
+      ],
+      "coupled": [
+        0.13316179832068373,
+        0.15012757072157365
+      ],
+      "native": [
+        0.14539677938531484,
+        0.15012757072157365
+      ],
+      "predictor": [
+        0.9731862040745372,
+        0.9839719904946064
+      ]
+    },
+    "variance_outcome": {
+      "unchanged": 20,
+      "worse": 4
+    },
+    "work": {
+      "crossing": [
+        -16.295961459478224,
+        -13.787428796522184
+      ],
+      "outside": [
+        0.1542931070214415,
+        0.7867472482933735
+      ],
+      "total": [
+        -5.777005789265399,
+        -4.043498856700378
+      ]
+    }
+  }
+}

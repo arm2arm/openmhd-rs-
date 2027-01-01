@@ -259,6 +259,12 @@ fn header(
         prefix.0.extend(out.0);
         out = prefix;
     }
+    if let Some(identity) = thermal.pressure_identity() {
+        let mut prefix = Output(Universe::PRESSURE_MAGIC.to_vec());
+        prefix.0.extend(identity);
+        prefix.0.extend(out.0);
+        out = prefix;
+    }
     out.put(&[
         background.hubble(1.0).map_err(|_| BAD)?,
         background.mean_density_today(),
@@ -289,6 +295,8 @@ impl Universe {
     pub const K08_MAGIC: [u8; 8] = *b"C3k08v01";
     /// A named radiation history precedes the original source header.
     pub const RADIATION_MAGIC: [u8; 8] = *b"C3rad001";
+    /// An evolving pressure match carries its own policy and UV fingerprint.
+    pub const PRESSURE_MAGIC: [u8; 8] = *b"C3join01";
     /// Tabulated exchange precedes both radiation and source identifiers.
     pub const COOLING_MAGIC: [u8; 8] = *b"C3tab001";
 
@@ -448,6 +456,7 @@ impl Universe {
         let total = input.budget()?;
         let count = input.size(13)?;
         let mut sources = StellarSources::new(config, start, count, thermal)?;
+        sources.set_epoch(a)?;
         if !(start <= a
             && a <= 1.0
             && sources.threshold() == threshold

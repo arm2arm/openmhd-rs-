@@ -1,0 +1,24 @@
+{
+  "analysis": {
+    "ended": "2026-12-30T19:44:42",
+    "name": "om26-uv-59bc31fd37-paired-analysis",
+    "run_number": "1",
+    "started": "2026-12-30T19:44:36",
+    "status": "finished"
+  },
+  "outputs": {
+    "cases.json": "2b356893e6cc1957a52ecc640ec039fec0d5de78a665d28563ae013c68907383",
+    "evolution.csv": "f8798d31a6e24d8f270a38df532bbcaaffd2b9ace07f44d89827624959e5342c",
+    "paired.html": "e8e02717d505c10b906ae7a4d76d79268014eb869404b0ef7d813b3b35065234",
+    "pairs.csv": "160a90496e2e67840019dbb95621547ba26a03fd05590186267ed3c42aab5c96",
+    "summary.json": "eab897b768efbffd23e256097889a019f530f7d33a98667118b638eefb0803e6"
+  },
+  "renderer": "afff71eed9760c54d7de035f5cae2de4506f72d1ff4cf2e6f1095d26c7b23309",
+  "report": {
+    "ended": "2026-12-30T19:45:18",
+    "name": "om26-uv-46666878b0-paired-report",
+    "run_number": "1",
+    "started": "2026-12-30T19:45:11",
+    "status": "finished"
+  }
+}

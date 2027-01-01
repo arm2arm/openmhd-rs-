@@ -1,5 +1,9 @@
 # Star formation and accretion per comoving volume
 
+The [magnetic source histories](magnetic/README.md) compare direct and
+tabulated primordial cooling with a common seed field at 32³ and 64³.
+A separate dense control exercises births, winds and black hole growth.
+
 The [two 64³ host studies](host/README.md) apply these measurements
 to sources started in an evolved gas box. They distinguish expected
 stellar mass, discrete births, seeding and accretion. Histories that

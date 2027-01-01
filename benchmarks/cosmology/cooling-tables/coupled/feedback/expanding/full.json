@@ -1,0 +1,54 @@
+{
+  "commands": [
+    {
+      "argv": [
+        "cargo",
+        "test",
+        "--workspace",
+        "--locked",
+        "--offline",
+        "--no-fail-fast"
+      ],
+      "counts": {
+        "failed": 0,
+        "ignored": 114,
+        "passed": 2109
+      },
+      "name": "full",
+      "seconds": 4079.970169201988,
+      "sha256": "8c8f5c246e027eb73a1c38927f3ad2f0928a574e00a79a6206c577ba0ee3a59c",
+      "status": 0,
+      "warnings": 0
+    }
+  ],
+  "cpu": 4,
+  "delta": "0657128021e0466d09e19def25dcc71c211aefad565f9d0af3c7f443fda91ff9",
+  "driver": "7befd4c6ece27a37435790cf26360106aa2e55aa3df5bc572ac187e601203ab3",
+  "folder": "whole-7d58ca963c",
+  "image_digest": "sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+  "memory": "16Gi",
+  "plan": "e61eba944672864fb875603b01d1281ab2dfc93b6ee5a0f31a09a2c8e98dec1e",
+  "report": "3d53c5943221a12d0db2f4b0344fa14b74b9d71c7488bc28d6c8370c53d180d6",
+  "rust": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+  "settings": {
+    "CARGO_PROFILE_TEST_DEBUG": "line-tables-only",
+    "CARGO_PROFILE_TEST_DEBUG_ASSERTIONS": "true",
+    "CARGO_PROFILE_TEST_INCREMENTAL": "false",
+    "CARGO_PROFILE_TEST_OPT_LEVEL": "1",
+    "CARGO_PROFILE_TEST_OVERFLOW_CHECKS": "true",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "RAYON_NUM_THREADS": "1",
+    "RUST_TEST_THREADS": "4"
+  },
+  "source": "21efdd01d346c278a062a5e899eaa6b8a066ae31",
+  "spec": "726b41db4ab7b51ce6c151469a3fe40e010b23ba9f90019d6dd15a707dac84af",
+  "suites": 135,
+  "workflow": {
+    "ended": "2027-01-01T10:56:40",
+    "name": "om26-uv-b01edc5da7-root",
+    "run_number": "1.3",
+    "started": "2027-01-01T09:41:55",
+    "status": "finished"
+  }
+}

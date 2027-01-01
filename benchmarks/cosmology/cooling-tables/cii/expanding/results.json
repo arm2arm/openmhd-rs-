@@ -1,0 +1,281 @@
+{
+  "cool": {
+    "levels": [
+      {
+        "density_spread": 2.1503479396583237e-15,
+        "errors": {
+          "density": 2.0085937772067156e-15,
+          "seconds": 3.751864046623497e-15,
+          "temperature": 1.736886270589825e-05,
+          "transfer": 0.008109071241967448,
+          "u": 1.736886270600987e-05
+        },
+        "expected_sfr": 0,
+        "final": {
+          "density": 8.578442999065532e-25,
+          "seconds": 356120183892688.6,
+          "temperature": 382.3875030272664,
+          "transfer": 21401.00873635244,
+          "u": 3876160.0450257217
+        },
+        "hole_enabled": false,
+        "max_carbon_drift": 0.0,
+        "max_density_error": 1.9086158242510904e-15,
+        "max_gas_drift": 0.0,
+        "max_thermal_imbalance": 8.565711375102452e-16,
+        "side": 4,
+        "stellar_mass": 0,
+        "steps": 4,
+        "tau_upper": 0.0009038855031563844,
+        "temperature_spread": 2.0921185804101852e-15
+      },
+      {
+        "density_spread": 2.4300407881212274e-15,
+        "errors": {
+          "density": 2.0085937772067156e-15,
+          "seconds": 3.751864046623497e-15,
+          "temperature": 8.720187454814642e-06,
+          "transfer": 0.004067257883576488,
+          "u": 8.720187454771862e-06
+        },
+        "expected_sfr": 0,
+        "final": {
+          "density": 8.578442999065532e-25,
+          "seconds": 356120183892688.6,
+          "temperature": 382.384195939373,
+          "transfer": 21488.214779361562,
+          "u": 3876126.521958528
+        },
+        "hole_enabled": false,
+        "max_carbon_drift": 0.0,
+        "max_density_error": 2.2508915061641243e-15,
+        "max_gas_drift": 0.0,
+        "max_thermal_imbalance": 1.343561939403147e-15,
+        "side": 4,
+        "stellar_mass": 0,
+        "steps": 8,
+        "tau_upper": 0.0009038894118199394,
+        "temperature_spread": 2.222895216450754e-15
+      },
+      {
+        "density_spread": 2.4300407881212274e-15,
+        "errors": {
+          "density": 2.0085937772067156e-15,
+          "seconds": 3.4710599683291485e-15,
+          "temperature": 4.390471011693172e-06,
+          "transfer": 0.002040730241964489,
+          "u": 4.3904710117078406e-06
+        },
+        "expected_sfr": 0,
+        "final": {
+          "density": 8.578442999065532e-25,
+          "seconds": 356120183892688.5,
+          "temperature": 382.3825403386694,
+          "transfer": 21531.93907858154,
+          "u": 3876109.739576136
+        },
+        "hole_enabled": false,
+        "max_carbon_drift": 0.0,
+        "max_density_error": 2.2508915061641243e-15,
+        "max_gas_drift": 0.0,
+        "max_thermal_imbalance": 1.353348814623307e-15,
+        "side": 4,
+        "stellar_mass": 0,
+        "steps": 16,
+        "tau_upper": 0.0009038913686016547,
+        "temperature_spread": 2.3340183340472772e-15
+      },
+      {
+        "density_spread": 9.589316464607202e-15,
+        "errors": {
+          "density": 8.715963116162112e-15,
+          "seconds": 3.4710599683291485e-15,
+          "temperature": 4.390471003664527e-06,
+          "transfer": 0.002040730241976076,
+          "u": 4.390471003710095e-06
+        },
+        "expected_sfr": 0,
+        "final": {
+          "density": 8.578442999065624e-25,
+          "seconds": 356120183892688.5,
+          "temperature": 382.38254033866633,
+          "transfer": 21531.93907858129,
+          "u": 3876109.739576105
+        },
+        "hole_enabled": false,
+        "max_carbon_drift": 0.0,
+        "max_density_error": 9.405765569226294e-15,
+        "max_gas_drift": 0.0,
+        "max_thermal_imbalance": 1.475983411333935e-14,
+        "side": 8,
+        "stellar_mass": 0,
+        "steps": 16,
+        "tau_upper": 0.0009038913686016546,
+        "temperature_spread": 2.0135881463123362e-14
+      }
+    ],
+    "order": 0.998206622193151,
+    "reference_change": {
+      "seconds": 1.7556562452280356e-19,
+      "transfer": 1.3041048226929104e-16,
+      "u": 4.421576696985455e-18
+    },
+    "resolution": {
+      "density": 1.0724556893368735e-14,
+      "temperature": 8.028609248949966e-15
+    }
+  },
+  "density_probe": 1.086222639222854e-22,
+  "direct_enrichment": {
+    "formed": 1.093305835003581e-13,
+    "metals": 1.9679505030064466e-15,
+    "stars": 64,
+    "supernovae": 2.301268768602943e-08
+  },
+  "heat": {
+    "levels": [
+      {
+        "density_spread": 2.3074867304638346e-15,
+        "errors": {
+          "density": 2.2429154173136926e-15,
+          "seconds": 3.694132138274172e-15,
+          "temperature": 4.387162868917268e-05,
+          "transfer": 0.0010508338463796354,
+          "u": 4.387162868923475e-05
+        },
+        "expected_sfr": 0,
+        "final": {
+          "density": 4.5937425598409674e-23,
+          "seconds": 48691210860307.08,
+          "temperature": 106.51163872937128,
+          "transfer": -8055.123965065297,
+          "u": 1079680.0499611625
+        },
+        "hole_enabled": false,
+        "max_carbon_drift": 0.0,
+        "max_density_error": 2.2282095349607515e-15,
+        "max_gas_drift": 0.0,
+        "max_thermal_imbalance": 1.7823990922745204e-15,
+        "side": 4,
+        "stellar_mass": 0,
+        "steps": 4,
+        "tau_upper": 0.024331685171608313,
+        "temperature_spread": 1.7838426135077975e-15
+      },
+      {
+        "density_spread": 2.6867628079783966e-15,
+        "errors": {
+          "density": 2.2429154173136926e-15,
+          "seconds": 3.694132138274172e-15,
+          "temperature": 2.2030560884476187e-05,
+          "transfer": 0.0005397382994536215,
+          "u": 2.2030560884601497e-05
+        },
+        "expected_sfr": 0,
+        "final": {
+          "density": 4.5937425598409674e-23,
+          "seconds": 48691210860307.08,
+          "temperature": 106.50931250350312,
+          "transfer": -8051.011348753233,
+          "u": 1079656.4696304915
+        },
+        "hole_enabled": false,
+        "max_carbon_drift": 0.0,
+        "max_density_error": 2.327238796748615e-15,
+        "max_gas_drift": 0.0,
+        "max_thermal_imbalance": 1.6297728284979894e-15,
+        "side": 4,
+        "stellar_mass": 0,
+        "steps": 8,
+        "tau_upper": 0.0243319508792966,
+        "temperature_spread": 1.7485261205796244e-15
+      },
+      {
+        "density_spread": 2.6867628079783966e-15,
+        "errors": {
+          "density": 2.2429154173136926e-15,
+          "seconds": 3.694132138274172e-15,
+          "temperature": 1.1032545183588906e-05,
+          "transfer": 0.00027257190921082473,
+          "u": 1.1032545183628569e-05
+        },
+        "expected_sfr": 0,
+        "final": {
+          "density": 4.5937425598409674e-23,
+          "seconds": 48691210860307.08,
+          "temperature": 106.50814113821775,
+          "transfer": -8048.861549442407,
+          "u": 1079644.5958132737
+        },
+        "hole_enabled": false,
+        "max_carbon_drift": 0.0,
+        "max_density_error": 2.3320683306189217e-15,
+        "max_gas_drift": 0.0,
+        "max_thermal_imbalance": 3.002566396443064e-15,
+        "side": 4,
+        "stellar_mass": 0,
+        "steps": 16,
+        "tau_upper": 0.024332084679041487,
+        "temperature_spread": 2.2444225577279006e-15
+      },
+      {
+        "density_spread": 9.67971189023286e-15,
+        "errors": {
+          "density": 8.641455952798711e-15,
+          "seconds": 3.694132138274172e-15,
+          "temperature": 1.1032545169693101e-05,
+          "transfer": 0.0002725719092021876,
+          "u": 1.1032545169827578e-05
+        },
+        "expected_sfr": 0,
+        "final": {
+          "density": 4.5937425598410174e-23,
+          "seconds": 48691210860307.08,
+          "temperature": 106.50814113821627,
+          "transfer": -8048.8615494423375,
+          "u": 1079644.5958132588
+        },
+        "hole_enabled": false,
+        "max_carbon_drift": 0.0,
+        "max_density_error": 9.500856751700501e-15,
+        "max_gas_drift": 0.0,
+        "max_thermal_imbalance": 7.616534826851597e-15,
+        "side": 8,
+        "stellar_mass": 0,
+        "steps": 16,
+        "tau_upper": 0.02433208467904148,
+        "temperature_spread": 1.6732687156849928e-14
+      }
+    ],
+    "order": 0.9898001396694399,
+    "reference_change": {
+      "seconds": 1.7486127974401733e-19,
+      "transfer": 2.0486726334731042e-15,
+      "u": 2.5897938560494645e-17
+    },
+    "resolution": {
+      "density": 1.0884371370112309e-14,
+      "temperature": 1.3895651395130396e-14
+    }
+  },
+  "identity": "e3214675018ad866c22f5386e3e46c5e976454b2ce8e4685113655599120153b",
+  "mixed": {
+    "cell_error": 5.335731856348502e-13,
+    "high": 0.00034444139174680195,
+    "ledger_error": 2.220446049250313e-16,
+    "low": 6.653089842869154e-05,
+    "pristine": 0.0
+  },
+  "previous": "6c0fecb4e2dbe19f128c4a81e678da38c1579e4acfaa78c8f2ab96f008af59ff",
+  "restart_cooled": [
+    1.840516888449171e-10,
+    3.6759535083199017e-10
+  ],
+  "revision": "c3775603b109a057dc1c946ef55e1d228e5d1d37",
+  "rk4": 4,
+  "runs": "9179229e3b0084734f834be88268d9aa16ed6e708a623e5df58744f220858bf2",
+  "table": "042cba67ab7251bfc25340e2e50f224fd92b9f18d0f3a924897d3558eced309f",
+  "tests": 23,
+  "threshold_kg_m3": 2.8673598055104375e-22,
+  "threshold_wind_kg_m3": 1.080066913079277e-22
+}

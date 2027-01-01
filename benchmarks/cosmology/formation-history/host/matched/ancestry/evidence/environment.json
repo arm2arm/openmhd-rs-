@@ -1,0 +1,30 @@
+{
+  "args": [
+    "timeout",
+    "900",
+    "python3",
+    "-B",
+    "probe.py"
+  ],
+  "command_sha256": "eacce14841f716185d0d310b0cee7337833f085491fa069a931d1faaaae9644b",
+  "cpu": 1,
+  "end": "Wed Dec 30 08:21:51 PM UTC 2026",
+  "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+  "inputs": {
+    "probe.py": "8a7b6dc0f3099dba05346654921100e40d3f0a52fc8827840e9fbb99086c0d4f"
+  },
+  "memory": "1Gi",
+  "name": "om26-c3p3038344f8cc-modules.1",
+  "output_sha256": "c39ae9eebffa33664d8535cfc96ba83f5c5412b430d3a8634e6df7a1bcb398a5",
+  "progress": "3.11.6\nnumpy 1.26.4\nscipy 1.11.3\nh5py 3.10.0\npip 23.3\n",
+  "receipt": "Wed Dec 30 08:21:51 PM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\n8a7b6dc0f3099dba05346654921100e40d3f0a52fc8827840e9fbb99086c0d4f  probe.py\nWed Dec 30 08:21:51 PM UTC 2026\nstatus 0\nc39ae9eebffa33664d8535cfc96ba83f5c5412b430d3a8634e6df7a1bcb398a5  progress\n",
+  "resources": [
+    "x86_64",
+    "1",
+    "max 100000",
+    "1073741824"
+  ],
+  "script": "import platform,importlib.util,importlib.metadata\nprint(platform.python_version())\nfor m in (\"numpy\",\"scipy\",\"h5py\",\"pip\"):\n print(m,importlib.metadata.version(m) if importlib.util.find_spec(m) else \"absent\")\n",
+  "start": "Wed Dec 30 08:21:51 PM UTC 2026",
+  "threads": 1
+}

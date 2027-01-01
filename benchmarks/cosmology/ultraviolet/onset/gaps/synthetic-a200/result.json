@@ -1,0 +1,36 @@
+{
+  "case": {
+    "a": 0.2,
+    "mode": "synthetic"
+  },
+  "plan": "4f209972933d614fce5b7f7cc0085bd277c7f609abbbf09961368d4416769870",
+  "log": "ef0c81682d96e0e790c91e5564356be91966b535502e365286de7ed859335497",
+  "gaps": 143,
+  "expected_gaps": 143,
+  "consecutive_low": true,
+  "positive_throughout": 143,
+  "cmb_sign_reversals": 143,
+  "last_gap": {
+    "i": 142,
+    "n": 1.2863969449369746e-07,
+    "atomic": 2.8870284661136706e-12,
+    "photo": 1.8392500717936576e-10,
+    "cmb": 1.8214869839197995e-10,
+    "min_loss": 1.1107196787278697e-12,
+    "cold_loss": 1.1107196787278697e-12,
+    "hot_loss": 1.8467456999557105e-05
+  },
+  "first_valid": {
+    "i": 143,
+    "n": 1.30974726430059e-07,
+    "cold_loss": -2.174292549805162e-12,
+    "atomic": 2.9394244531380076e-12,
+    "photo": 1.872622737484091e-10,
+    "cmb": 1.8214855674546593e-10
+  },
+  "crossings": [
+    0.2727495470271088
+  ],
+  "density_relative_error": 5.218048215738236e-15,
+  "agrees": true
+}

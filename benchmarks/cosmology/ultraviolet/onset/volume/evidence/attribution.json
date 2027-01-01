@@ -1,0 +1,1450 @@
+{
+  "cases": {
+    "fine": {
+      "cells": [
+        {
+          "cold_mass_million_msun": 36307.273978537756,
+          "index": 23997,
+          "nH": 0.08734288406151067,
+          "response": {
+            "atomic": {
+              "density_over_threshold": 0.991241035553787,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Exit"
+            },
+            "fixed": {
+              "density_over_threshold": 1.779758433042033,
+              "gross_million_msun": 22.948310394323965,
+              "initial_rate_msun_yr": 23.065075335049304,
+              "phase": "Condensing"
+            },
+            "ionized": {
+              "density_over_threshold": 1.346796883958124,
+              "gross_million_msun": 19.926184893860672,
+              "initial_rate_msun_yr": 20.06436405293646,
+              "phase": "Condensing"
+            }
+          }
+        },
+        {
+          "cold_mass_million_msun": 68694.8124285385,
+          "index": 110448,
+          "nH": 0.08429319795709571,
+          "response": {
+            "atomic": {
+              "density_over_threshold": 0.9566306142843752,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Exit"
+            },
+            "fixed": {
+              "density_over_threshold": 1.7176159400297666,
+              "gross_million_msun": 42.004140915518775,
+              "initial_rate_msun_yr": 42.87140120785657,
+              "phase": "Condensing"
+            },
+            "ionized": {
+              "density_over_threshold": 1.2997717852725355,
+              "gross_million_msun": 36.47171431403118,
+              "initial_rate_msun_yr": 37.29393417531171,
+              "phase": "Condensing"
+            }
+          }
+        },
+        {
+          "cold_mass_million_msun": 0.0,
+          "index": 126960,
+          "nH": 0.07565404261687914,
+          "response": {
+            "atomic": {
+              "density_over_threshold": 0.8585861613474246,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "fixed": {
+              "density_over_threshold": 1.5415785932405033,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "ionized": {
+              "density_over_threshold": 1.1665590156548082,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            }
+          }
+        },
+        {
+          "cold_mass_million_msun": 0.0,
+          "index": 38869,
+          "nH": 0.06772492786612261,
+          "response": {
+            "atomic": {
+              "density_over_threshold": 0.7685998504874628,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "fixed": {
+              "density_over_threshold": 1.3800095198597953,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "ionized": {
+              "density_over_threshold": 1.0442948248897688,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            }
+          }
+        },
+        {
+          "cold_mass_million_msun": 0.0,
+          "index": 82438,
+          "nH": 0.06666176907983198,
+          "response": {
+            "atomic": {
+              "density_over_threshold": 0.7565342239901895,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "fixed": {
+              "density_over_threshold": 1.358345868196645,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "ionized": {
+              "density_over_threshold": 1.0279012862985706,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            }
+          }
+        },
+        {
+          "cold_mass_million_msun": 0.0,
+          "index": 204460,
+          "nH": 0.06485965635717261,
+          "response": {
+            "atomic": {
+              "density_over_threshold": 0.7360823222630206,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "fixed": {
+              "density_over_threshold": 1.3216247849635039,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "ionized": {
+              "density_over_threshold": 1.000113335104863,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            }
+          }
+        },
+        {
+          "cold_mass_million_msun": 0.0,
+          "index": 81997,
+          "nH": 0.06446493865961377,
+          "response": {
+            "atomic": {
+              "density_over_threshold": 0.7316027314699791,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "fixed": {
+              "density_over_threshold": 1.313581746787588,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "ionized": {
+              "density_over_threshold": 0.9940269255383892,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            }
+          }
+        },
+        {
+          "cold_mass_million_msun": 0.0,
+          "index": 82813,
+          "nH": 0.05946191935474954,
+          "response": {
+            "atomic": {
+              "density_over_threshold": 0.6748242303941877,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "fixed": {
+              "density_over_threshold": 1.2116367985049838,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "ionized": {
+              "density_over_threshold": 0.9168821085040872,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            }
+          }
+        },
+        {
+          "cold_mass_million_msun": 0.0,
+          "index": 82822,
+          "nH": 0.056926257055153986,
+          "response": {
+            "atomic": {
+              "density_over_threshold": 0.6460473866859389,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "fixed": {
+              "density_over_threshold": 1.1599684066314826,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "ionized": {
+              "density_over_threshold": 0.8777830780500394,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            }
+          }
+        },
+        {
+          "cold_mass_million_msun": 0.0,
+          "index": 126961,
+          "nH": 0.05500073983799139,
+          "response": {
+            "atomic": {
+              "density_over_threshold": 0.6241949862205187,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "fixed": {
+              "density_over_threshold": 1.1207327488897558,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "ionized": {
+              "density_over_threshold": 0.8480922724858906,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            }
+          }
+        },
+        {
+          "cold_mass_million_msun": 0.0,
+          "index": 245214,
+          "nH": 0.0540435030761035,
+          "response": {
+            "atomic": {
+              "density_over_threshold": 0.6133314525815826,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "fixed": {
+              "density_over_threshold": 1.101227436949426,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "ionized": {
+              "density_over_threshold": 0.8333320146586718,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            }
+          }
+        },
+        {
+          "cold_mass_million_msun": 0.0,
+          "index": 126958,
+          "nH": 0.052294075929803896,
+          "response": {
+            "atomic": {
+              "density_over_threshold": 0.5934774714043332,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "fixed": {
+              "density_over_threshold": 1.0655799111083206,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "ionized": {
+              "density_over_threshold": 0.8063564567221058,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            }
+          }
+        },
+        {
+          "cold_mass_million_msun": 0.0,
+          "index": 38870,
+          "nH": 0.05074327618805788,
+          "response": {
+            "atomic": {
+              "density_over_threshold": 0.5758776822691095,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "fixed": {
+              "density_over_threshold": 1.033979753316552,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "ionized": {
+              "density_over_threshold": 0.782443664257459,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            }
+          }
+        },
+        {
+          "cold_mass_million_msun": 0.0,
+          "index": 126962,
+          "nH": 0.050033374604696215,
+          "response": {
+            "atomic": {
+              "density_over_threshold": 0.567821117751076,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "fixed": {
+              "density_over_threshold": 1.019514312391473,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "ionized": {
+              "density_over_threshold": 0.7714972288304459,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            }
+          }
+        }
+      ],
+      "fraction_from_exits": 1.0,
+      "loss_million_msun": {
+        "exiting": 64.95245130984274,
+        "retained": 0.0
+      }
+    },
+    "low-direct": {
+      "cells": [],
+      "fraction_from_exits": null,
+      "loss_million_msun": {}
+    },
+    "public": {
+      "cells": [
+        {
+          "cold_mass_million_msun": 37287.61869879582,
+          "index": 23997,
+          "nH": 0.0893621080008014,
+          "response": {
+            "atomic": {
+              "density_over_threshold": 1.0141568992798804,
+              "gross_million_msun": 17.72877752431429,
+              "initial_rate_msun_yr": 17.88125221260173,
+              "phase": "Condensing"
+            },
+            "fixed": {
+              "density_over_threshold": 1.8209035231402966,
+              "gross_million_msun": 23.85144098157777,
+              "initial_rate_msun_yr": 23.960110810308752,
+              "phase": "Condensing"
+            },
+            "ionized": {
+              "density_over_threshold": 1.3779326145751165,
+              "gross_million_msun": 20.71068836531585,
+              "initial_rate_msun_yr": 20.842957547864675,
+              "phase": "Condensing"
+            }
+          }
+        },
+        {
+          "cold_mass_million_msun": 76911.80945019014,
+          "index": 110448,
+          "nH": 0.08233563922787623,
+          "response": {
+            "atomic": {
+              "density_over_threshold": 0.934414579598111,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Exit"
+            },
+            "fixed": {
+              "density_over_threshold": 1.6777273824908396,
+              "gross_million_msun": 47.41779689258784,
+              "initial_rate_msun_yr": 47.43888037129645,
+              "phase": "Condensing"
+            },
+            "ionized": {
+              "density_over_threshold": 1.2695869107403284,
+              "gross_million_msun": 41.23595584457861,
+              "initial_rate_msun_yr": 41.26719519476302,
+              "phase": "Condensing"
+            }
+          }
+        },
+        {
+          "cold_mass_million_msun": 0.0,
+          "index": 126960,
+          "nH": 0.07550794703721893,
+          "response": {
+            "atomic": {
+              "density_over_threshold": 0.8569281449534362,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "fixed": {
+              "density_over_threshold": 1.5386016496380077,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "ionized": {
+              "density_over_threshold": 1.1643062726459117,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            }
+          }
+        },
+        {
+          "cold_mass_million_msun": 0.0,
+          "index": 38869,
+          "nH": 0.06700833665816791,
+          "response": {
+            "atomic": {
+              "density_over_threshold": 0.760467366442838,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "fixed": {
+              "density_over_threshold": 1.3654077665618047,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "ionized": {
+              "density_over_threshold": 1.03324523777898,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            }
+          }
+        },
+        {
+          "cold_mass_million_msun": 0.0,
+          "index": 82438,
+          "nH": 0.06608855934184657,
+          "response": {
+            "atomic": {
+              "density_over_threshold": 0.7500289543236871,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "fixed": {
+              "density_over_threshold": 1.3466657539429994,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "ionized": {
+              "density_over_threshold": 1.0190625915695353,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            }
+          }
+        },
+        {
+          "cold_mass_million_msun": 0.0,
+          "index": 204460,
+          "nH": 0.06460856497723469,
+          "response": {
+            "atomic": {
+              "density_over_threshold": 0.7332327245866601,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "fixed": {
+              "density_over_threshold": 1.3165083750153965,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "ionized": {
+              "density_over_threshold": 0.9962415933857436,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            }
+          }
+        },
+        {
+          "cold_mass_million_msun": 0.0,
+          "index": 81997,
+          "nH": 0.06396251019186434,
+          "response": {
+            "atomic": {
+              "density_over_threshold": 0.7259007476161723,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "fixed": {
+              "density_over_threshold": 1.3033439201794388,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "ionized": {
+              "density_over_threshold": 0.9862796533702266,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            }
+          }
+        },
+        {
+          "cold_mass_million_msun": 0.0,
+          "index": 82813,
+          "nH": 0.0592083773644622,
+          "response": {
+            "atomic": {
+              "density_over_threshold": 0.6719468211156964,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "fixed": {
+              "density_over_threshold": 1.2064704532417985,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "ionized": {
+              "density_over_threshold": 0.9129725792259947,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            }
+          }
+        },
+        {
+          "cold_mass_million_msun": 0.0,
+          "index": 82822,
+          "nH": 0.056109639079061774,
+          "response": {
+            "atomic": {
+              "density_over_threshold": 0.6367797141448831,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "fixed": {
+              "density_over_threshold": 1.1433284393904157,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "ionized": {
+              "density_over_threshold": 0.865191112975808,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            }
+          }
+        },
+        {
+          "cold_mass_million_msun": 0.0,
+          "index": 126961,
+          "nH": 0.05457410349250507,
+          "response": {
+            "atomic": {
+              "density_over_threshold": 0.6193531555728506,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "fixed": {
+              "density_over_threshold": 1.1120393144802994,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "ionized": {
+              "density_over_threshold": 0.8415136884734873,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            }
+          }
+        },
+        {
+          "cold_mass_million_msun": 0.0,
+          "index": 245214,
+          "nH": 0.05387739639337111,
+          "response": {
+            "atomic": {
+              "density_over_threshold": 0.6114463332387395,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "fixed": {
+              "density_over_threshold": 1.0978427334036922,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "ionized": {
+              "density_over_threshold": 0.8307707074026502,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            }
+          }
+        },
+        {
+          "cold_mass_million_msun": 0.0,
+          "index": 126958,
+          "nH": 0.052328452293178486,
+          "response": {
+            "atomic": {
+              "density_over_threshold": 0.5938676034957581,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "fixed": {
+              "density_over_threshold": 1.0662803874352775,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "ionized": {
+              "density_over_threshold": 0.8068865282851434,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            }
+          }
+        },
+        {
+          "cold_mass_million_msun": 0.0,
+          "index": 38870,
+          "nH": 0.05078692170612878,
+          "response": {
+            "atomic": {
+              "density_over_threshold": 0.5763730085798301,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "fixed": {
+              "density_over_threshold": 1.03486910428871,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "ionized": {
+              "density_over_threshold": 0.7831166629609966,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            }
+          }
+        },
+        {
+          "cold_mass_million_msun": 0.0,
+          "index": 126962,
+          "nH": 0.050053608859002265,
+          "response": {
+            "atomic": {
+              "density_over_threshold": 0.5680507532091615,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "fixed": {
+              "density_over_threshold": 1.0199266194171048,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "ionized": {
+              "density_over_threshold": 0.7718092339919586,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            }
+          }
+        }
+      ],
+      "fraction_from_exits": 0.8856441760631877,
+      "loss_million_msun": {
+        "exiting": 47.41779689258784,
+        "retained": 6.1226634572634815
+      }
+    },
+    "resume": {
+      "cells": [
+        {
+          "cold_mass_million_msun": 37287.61869879582,
+          "index": 23997,
+          "nH": 0.0893621080008014,
+          "response": {
+            "atomic": {
+              "density_over_threshold": 1.0141568992798804,
+              "gross_million_msun": 17.72877752431429,
+              "initial_rate_msun_yr": 17.88125221260173,
+              "phase": "Condensing"
+            },
+            "fixed": {
+              "density_over_threshold": 1.8209035231402966,
+              "gross_million_msun": 23.85144098157777,
+              "initial_rate_msun_yr": 23.960110810308752,
+              "phase": "Condensing"
+            },
+            "ionized": {
+              "density_over_threshold": 1.3779326145751165,
+              "gross_million_msun": 20.71068836531585,
+              "initial_rate_msun_yr": 20.842957547864675,
+              "phase": "Condensing"
+            }
+          }
+        },
+        {
+          "cold_mass_million_msun": 76911.80945019014,
+          "index": 110448,
+          "nH": 0.08233563922787623,
+          "response": {
+            "atomic": {
+              "density_over_threshold": 0.934414579598111,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Exit"
+            },
+            "fixed": {
+              "density_over_threshold": 1.6777273824908396,
+              "gross_million_msun": 47.41779689258784,
+              "initial_rate_msun_yr": 47.43888037129645,
+              "phase": "Condensing"
+            },
+            "ionized": {
+              "density_over_threshold": 1.2695869107403284,
+              "gross_million_msun": 41.23595584457861,
+              "initial_rate_msun_yr": 41.26719519476302,
+              "phase": "Condensing"
+            }
+          }
+        },
+        {
+          "cold_mass_million_msun": 0.0,
+          "index": 126960,
+          "nH": 0.07550794703721893,
+          "response": {
+            "atomic": {
+              "density_over_threshold": 0.8569281449534362,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "fixed": {
+              "density_over_threshold": 1.5386016496380077,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "ionized": {
+              "density_over_threshold": 1.1643062726459117,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            }
+          }
+        },
+        {
+          "cold_mass_million_msun": 0.0,
+          "index": 38869,
+          "nH": 0.06700833665816791,
+          "response": {
+            "atomic": {
+              "density_over_threshold": 0.760467366442838,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "fixed": {
+              "density_over_threshold": 1.3654077665618047,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "ionized": {
+              "density_over_threshold": 1.03324523777898,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            }
+          }
+        },
+        {
+          "cold_mass_million_msun": 0.0,
+          "index": 82438,
+          "nH": 0.06608855934184657,
+          "response": {
+            "atomic": {
+              "density_over_threshold": 0.7500289543236871,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "fixed": {
+              "density_over_threshold": 1.3466657539429994,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "ionized": {
+              "density_over_threshold": 1.0190625915695353,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            }
+          }
+        },
+        {
+          "cold_mass_million_msun": 0.0,
+          "index": 204460,
+          "nH": 0.06460856497723469,
+          "response": {
+            "atomic": {
+              "density_over_threshold": 0.7332327245866601,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "fixed": {
+              "density_over_threshold": 1.3165083750153965,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "ionized": {
+              "density_over_threshold": 0.9962415933857436,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            }
+          }
+        },
+        {
+          "cold_mass_million_msun": 0.0,
+          "index": 81997,
+          "nH": 0.06396251019186434,
+          "response": {
+            "atomic": {
+              "density_over_threshold": 0.7259007476161723,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "fixed": {
+              "density_over_threshold": 1.3033439201794388,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "ionized": {
+              "density_over_threshold": 0.9862796533702266,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            }
+          }
+        },
+        {
+          "cold_mass_million_msun": 0.0,
+          "index": 82813,
+          "nH": 0.0592083773644622,
+          "response": {
+            "atomic": {
+              "density_over_threshold": 0.6719468211156964,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "fixed": {
+              "density_over_threshold": 1.2064704532417985,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "ionized": {
+              "density_over_threshold": 0.9129725792259947,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            }
+          }
+        },
+        {
+          "cold_mass_million_msun": 0.0,
+          "index": 82822,
+          "nH": 0.056109639079061774,
+          "response": {
+            "atomic": {
+              "density_over_threshold": 0.6367797141448831,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "fixed": {
+              "density_over_threshold": 1.1433284393904157,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "ionized": {
+              "density_over_threshold": 0.865191112975808,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            }
+          }
+        },
+        {
+          "cold_mass_million_msun": 0.0,
+          "index": 126961,
+          "nH": 0.05457410349250507,
+          "response": {
+            "atomic": {
+              "density_over_threshold": 0.6193531555728506,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "fixed": {
+              "density_over_threshold": 1.1120393144802994,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "ionized": {
+              "density_over_threshold": 0.8415136884734873,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            }
+          }
+        },
+        {
+          "cold_mass_million_msun": 0.0,
+          "index": 245214,
+          "nH": 0.05387739639337111,
+          "response": {
+            "atomic": {
+              "density_over_threshold": 0.6114463332387395,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "fixed": {
+              "density_over_threshold": 1.0978427334036922,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "ionized": {
+              "density_over_threshold": 0.8307707074026502,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            }
+          }
+        },
+        {
+          "cold_mass_million_msun": 0.0,
+          "index": 126958,
+          "nH": 0.052328452293178486,
+          "response": {
+            "atomic": {
+              "density_over_threshold": 0.5938676034957581,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "fixed": {
+              "density_over_threshold": 1.0662803874352775,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "ionized": {
+              "density_over_threshold": 0.8068865282851434,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            }
+          }
+        },
+        {
+          "cold_mass_million_msun": 0.0,
+          "index": 38870,
+          "nH": 0.05078692170612878,
+          "response": {
+            "atomic": {
+              "density_over_threshold": 0.5763730085798301,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "fixed": {
+              "density_over_threshold": 1.03486910428871,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "ionized": {
+              "density_over_threshold": 0.7831166629609966,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            }
+          }
+        },
+        {
+          "cold_mass_million_msun": 0.0,
+          "index": 126962,
+          "nH": 0.050053608859002265,
+          "response": {
+            "atomic": {
+              "density_over_threshold": 0.5680507532091615,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "fixed": {
+              "density_over_threshold": 1.0199266194171048,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "ionized": {
+              "density_over_threshold": 0.7718092339919586,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            }
+          }
+        }
+      ],
+      "fraction_from_exits": 0.8856441760631877,
+      "loss_million_msun": {
+        "exiting": 47.41779689258784,
+        "retained": 6.1226634572634815
+      }
+    },
+    "zero": {
+      "cells": [
+        {
+          "cold_mass_million_msun": 37257.06203908971,
+          "index": 23997,
+          "nH": 0.08937798023600167,
+          "response": {
+            "atomic": {
+              "density_over_threshold": 1.0143370308501336,
+              "gross_million_msun": 17.715073208179987,
+              "initial_rate_msun_yr": 17.86818542315512,
+              "phase": "Condensing"
+            },
+            "fixed": {
+              "density_over_threshold": 1.8212269466767692,
+              "gross_million_msun": 23.83301019879109,
+              "initial_rate_msun_yr": 23.94260187305127,
+              "phase": "Condensing"
+            },
+            "ionized": {
+              "density_over_threshold": 1.3781773589196484,
+              "gross_million_msun": 20.694681999928846,
+              "initial_rate_msun_yr": 20.827726481578914,
+              "phase": "Condensing"
+            }
+          }
+        },
+        {
+          "cold_mass_million_msun": 77140.3838874905,
+          "index": 110448,
+          "nH": 0.08233545235894446,
+          "response": {
+            "atomic": {
+              "density_over_threshold": 0.9344124588511786,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Exit"
+            },
+            "fixed": {
+              "density_over_threshold": 1.6777235747214858,
+              "gross_million_msun": 47.520698570267264,
+              "initial_rate_msun_yr": 47.5798101285752,
+              "phase": "Condensing"
+            },
+            "ionized": {
+              "density_over_threshold": 1.2695840292864158,
+              "gross_million_msun": 41.32464979352892,
+              "initial_rate_msun_yr": 41.389790326790866,
+              "phase": "Condensing"
+            }
+          }
+        },
+        {
+          "cold_mass_million_msun": 0.0,
+          "index": 126960,
+          "nH": 0.0755079471024461,
+          "response": {
+            "atomic": {
+              "density_over_threshold": 0.8569281456936894,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "fixed": {
+              "density_over_threshold": 1.5386016509671214,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "ionized": {
+              "density_over_threshold": 1.164306273651692,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            }
+          }
+        },
+        {
+          "cold_mass_million_msun": 0.0,
+          "index": 38869,
+          "nH": 0.06750420503486287,
+          "response": {
+            "atomic": {
+              "density_over_threshold": 0.7660949008263755,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "fixed": {
+              "density_over_threshold": 1.3755119202611517,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "ionized": {
+              "density_over_threshold": 1.0408913556254646,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            }
+          }
+        },
+        {
+          "cold_mass_million_msun": 0.0,
+          "index": 82438,
+          "nH": 0.06608869302708849,
+          "response": {
+            "atomic": {
+              "density_over_threshold": 0.7500304714970558,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "fixed": {
+              "density_over_threshold": 1.3466684780050595,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "ionized": {
+              "density_over_threshold": 1.019064652949454,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            }
+          }
+        },
+        {
+          "cold_mass_million_msun": 0.0,
+          "index": 204460,
+          "nH": 0.06458187536361894,
+          "response": {
+            "atomic": {
+              "density_over_threshold": 0.7329298282428621,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "fixed": {
+              "density_over_threshold": 1.3159645291667317,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "ionized": {
+              "density_over_threshold": 0.9958300488296189,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            }
+          }
+        },
+        {
+          "cold_mass_million_msun": 0.0,
+          "index": 81997,
+          "nH": 0.06396431859734537,
+          "response": {
+            "atomic": {
+              "density_over_threshold": 0.7259212709334522,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "fixed": {
+              "density_over_threshold": 1.3033807694882271,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "ionized": {
+              "density_over_threshold": 0.9863075383535652,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            }
+          }
+        },
+        {
+          "cold_mass_million_msun": 0.0,
+          "index": 82813,
+          "nH": 0.05921572190419367,
+          "response": {
+            "atomic": {
+              "density_over_threshold": 0.6720301731740501,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "fixed": {
+              "density_over_threshold": 1.2066201106141687,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "ionized": {
+              "density_over_threshold": 0.9130858294733472,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            }
+          }
+        },
+        {
+          "cold_mass_million_msun": 0.0,
+          "index": 82822,
+          "nH": 0.05609893401277795,
+          "response": {
+            "atomic": {
+              "density_over_threshold": 0.636658223984547,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "fixed": {
+              "density_over_threshold": 1.1431103056271488,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "ionized": {
+              "density_over_threshold": 0.86502604457821,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            }
+          }
+        },
+        {
+          "cold_mass_million_msun": 0.0,
+          "index": 126961,
+          "nH": 0.05457270247028645,
+          "response": {
+            "atomic": {
+              "density_over_threshold": 0.6193372555859227,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "fixed": {
+              "density_over_threshold": 1.1120107662919119,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "ionized": {
+              "density_over_threshold": 0.8414920851983186,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            }
+          }
+        },
+        {
+          "cold_mass_million_msun": 0.0,
+          "index": 245214,
+          "nH": 0.05387787945688817,
+          "response": {
+            "atomic": {
+              "density_over_threshold": 0.6114518154527291,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "fixed": {
+              "density_over_threshold": 1.0978525766368006,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "ionized": {
+              "density_over_threshold": 0.8307781560740162,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            }
+          }
+        },
+        {
+          "cold_mass_million_msun": 0.0,
+          "index": 126958,
+          "nH": 0.05232865414732526,
+          "response": {
+            "atomic": {
+              "density_over_threshold": 0.5938698943076041,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "fixed": {
+              "density_over_threshold": 1.0662845005536365,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "ionized": {
+              "density_over_threshold": 0.8068896408058578,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            }
+          }
+        },
+        {
+          "cold_mass_million_msun": 0.0,
+          "index": 38870,
+          "nH": 0.0505228226869517,
+          "response": {
+            "atomic": {
+              "density_over_threshold": 0.5733757891947515,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "fixed": {
+              "density_over_threshold": 1.0294876417736007,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "ionized": {
+              "density_over_threshold": 0.7790443479704177,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            }
+          }
+        },
+        {
+          "cold_mass_million_msun": 0.0,
+          "index": 126962,
+          "nH": 0.0500528931095934,
+          "response": {
+            "atomic": {
+              "density_over_threshold": 0.568042630278566,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "fixed": {
+              "density_over_threshold": 1.0199120348168815,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            },
+            "ionized": {
+              "density_over_threshold": 0.7717981973850968,
+              "gross_million_msun": 0.0,
+              "initial_rate_msun_yr": 0.0,
+              "phase": "Ordinary"
+            }
+          }
+        }
+      ],
+      "fraction_from_exits": 0.8859415992476651,
+      "loss_million_msun": {
+        "exiting": 47.520698570267264,
+        "retained": 6.117936990611103
+      }
+    }
+  },
+  "inputs": {
+    "attribution.py": "4e2515862b3ebcc882928d7e9f657035f351efba01928db8ce7dad261968c676",
+    "reduce.py": "ae596e150fb76043adc20e2029c1ca021f15399a7d13e1bfef8dd7b1ff762728",
+    "summary.json": "199bb6d4f0fef27a71aa3005cb63e0f4f83e55a001b858fdb7f4b2f019d7d9ac"
+  }
+}

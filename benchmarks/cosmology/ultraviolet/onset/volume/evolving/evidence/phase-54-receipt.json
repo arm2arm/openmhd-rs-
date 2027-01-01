@@ -1,0 +1,15 @@
+{
+  "cpu": 1,
+  "folder": "phase-a179a6cbb6",
+  "image_digest": "sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+  "memory": "4Gi",
+  "report": "9dd82845f54e6757154300e083114983e56dcf900b0ee8cbc3e813039998e0ff",
+  "spec": "033e3913f310081c317c68bf4101d5c2d8cc8f593b18d40ae86be5ccae7a15d8",
+  "workflow": {
+    "ended": "2027-01-01T10:55:51",
+    "name": "om26-uv-1b70a2d70e-pair-fine-54-18",
+    "run_number": "1.3",
+    "started": "2027-01-01T10:55:42",
+    "status": "finished"
+  }
+}

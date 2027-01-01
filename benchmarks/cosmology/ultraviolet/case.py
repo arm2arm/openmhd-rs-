@@ -100,7 +100,7 @@ def main(checksum):
     else:
         import volume
         unpack(plan, "parent.bin")
-        if case == "resume":
+        if case.removeprefix("low-") == "resume":
             unpack(plan, "state.zip")
             volume.restore(folder)
         prefix = launch+[str(n), "./solver", "--mpi-profile-single-pass"]
@@ -108,9 +108,12 @@ def main(checksum):
             from paired_clock import replay
             result["volume"] = replay(plan, prefix, invoke)
         else:
-            log = invoke(prefix+volume.command(case))
+            command = volume.command(case)
+            if "magnetic_seed" in plan:
+                command.extend(["--magnetic-seed", str(plan["magnetic_seed"])])
+            log = invoke(prefix+command)
             result["volume"] = volume.inspect(plan, folder, log)
-        if case == "prefix":
+        if case.removeprefix("low-") == "prefix":
             volume.archive(folder)
             result["state_zip"] = digest("state.zip")
     result.update(passed=True, progress=digest("progress"))

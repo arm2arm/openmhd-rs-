@@ -1,0 +1,6 @@
+test_entropy (test_fields.Checks.test_entropy) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.018s
+
+OK

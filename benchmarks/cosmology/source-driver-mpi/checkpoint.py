@@ -10,7 +10,8 @@ def require(ok, label):
         raise ValueError(label)
 
 
-def decode(data, ranks, cells, target, first, end, sink=False, *, particle_eta=None, wind=None):
+def decode(data, ranks, cells, target, first, end, sink=False, *, particle_eta=None, wind=None,
+           magnetic=None):
     key = sha256(data[:2016]).digest()
     magic = b"C3part01" if particle_eta is None else b"C3part02"
     expected = (1., 8.) if sink else (0., 0.)
@@ -18,9 +19,17 @@ def decode(data, ranks, cells, target, first, end, sink=False, *, particle_eta=N
         expected = (particle_eta, 8.)
     if wind is not None:
         magic = b"C3part03"
+    if magnetic is not None:
+        magic = b"C3part04"
     require(data[:8] == magic and key == data[2016:2048], "header digest")
     cursor = 8
-    if wind is not None:
+    if magnetic is not None:
+        seed, clock, eta, depth = magnetic
+        require(clock in (0, 1, 2) and isfinite(seed) and seed >= 0., "magnetic controls")
+        require(unpack_from("<Qd", data, cursor) == (clock, seed), "field clock or seed")
+        cursor += 16
+        expected = (eta, float(depth))
+    elif wind is not None:
         require(particle_eta is not None and unpack_from("<Q", data, cursor) == (2,), "wind clock tag")
         cursor += 8
     require(unpack_from("<2d", data, cursor) == expected, "clock")
@@ -64,6 +73,15 @@ def decode(data, ranks, cells, target, first, end, sink=False, *, particle_eta=N
         require(all(isfinite(v) and v >= 0 for v in budget), "wind ledger")
         extras["wind"] = budget
         cursor += 56
+    if magnetic is not None:
+        ledger = unpack_from("<Q8d", data, cursor)
+        cursor += 72
+        pressure = 1.98841e43 * 1.e10 / 3.0856776e24**3
+        from math import pi, sqrt
+        z = seed * sqrt(end / (4. * pi * pressure))
+        require(all(map(isfinite, ledger)) and ledger[1:3] == (0., 0.) and
+                abs(ledger[3]-z) <= 1.e-10 * z and min(ledger[6:]) >= 0., "magnetic ledger")
+        extras["magnetic"] = ledger
     require(all(map(isfinite, [*state, *last, *total, *hole])), "nonfinite header")
     require(not any(data[cursor:2016]), "padding")
     cursor = 2048
@@ -96,6 +114,14 @@ def decode(data, ranks, cells, target, first, end, sink=False, *, particle_eta=N
         "dark": records(dark, lambda r: range(dark*r // ranks, dark*(r + 1) // ranks), 56),
         "stars": records(stars, lambda r: range(r, stars, ranks), 112),
     }
+    if magnetic is not None:
+        tables["field"] = records(gas, lambda r: range(edge(r), edge(r + 1)), 32)
+        field = [unpack_from("<4d", row) for row in tables["field"]]
+        require(all(all(map(isfinite, row)) and row[3] >= 0. for row in field), "magnetic row")
+        extras["field_energy"] = fsum(v[3] for v in field)
+        extras["peak_potential"] = max(abs(v) for row in field for v in row[:3])
+        if seed == 0.:
+            require(extras["peak_potential"] == extras["field_energy"] == 0., "zero field")
     require(cursor == len(data), "trailing bytes")
     if wind is not None:
         tables["credits"] = [q[112:] for q in tables["gas"]]

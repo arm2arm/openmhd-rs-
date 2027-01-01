@@ -1,0 +1,26 @@
+{
+  "archive": "05df26c4099d8905ada1e95ed411ddb572df76579b5dd6394fcd20156bc654eb",
+  "files": 39,
+  "first_attempt": {
+    "reason": "REANA tried to expand the shell variable f before starting a worker. The retry supplied the same commands as a script.",
+    "workflow": {
+      "ended": "2026-12-31T11:08:50",
+      "name": "om26-mclock-0f5b50e463-replay",
+      "run_number": "1",
+      "started": "2026-12-31T11:08:50",
+      "status": "failed"
+    }
+  },
+  "input": "2daced4d43dac9017cdc70811f2926a2e4f2b7b91406d97ff8a4d7e18591620d",
+  "output": "570659548008cc9405a6d54ed32b3b61ccd5d91b5d48ea77d1345aaa693f9ad6",
+  "profiles": "ed1538633052294996ced8e111aeab520f7b1a4750e03e97636e9b89bdc264c6",
+  "records": 17,
+  "script": "b208fbf2e0186cee626a44d910909763ee0e34b4f54d518a74f78ccb1c2ab669",
+  "workflow": {
+    "ended": "2026-12-31T11:09:38",
+    "name": "om26-mclock-6569412bea-replay",
+    "run_number": "1",
+    "started": "2026-12-31T11:09:28",
+    "status": "finished"
+  }
+}

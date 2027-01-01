@@ -1,0 +1,709 @@
+{
+  "cuts": {
+    "32": {
+      "native": 64,
+      "nominal": 64,
+      "nominal_floor_msun_h": 17599617418504.723,
+      "strict": 64
+    },
+    "64": {
+      "native": 64,
+      "nominal": 512,
+      "nominal_floor_msun_h": 17599617418504.703,
+      "strict": 513
+    }
+  },
+  "inputs": {
+    "end-32.json": "9c4c4dff59fea3fe707d0b46974daac942bb9333d2e1a12d3f356476859e9f4e",
+    "end-64.json": "6f203ce119560721a6c45f32c4cba813d5e205aafc03604b9e652f85aa0e8010",
+    "start-32.json": "b87eeadc3676454ede0d6e08139eae6b54a20bbd0423c30ca2373af729b92b7f",
+    "start-64.json": "30ea30cd3068777e018a5339c985131d9848931b50df7cd3dbea721f6e6ee5df"
+  },
+  "snapshots": {
+    "end": {
+      "a": 0.205,
+      "cross": {
+        "primary": {
+          "cap_mpc_h": 0.15625,
+          "reciprocal_majority": true,
+          "to32": {
+            "count": {
+              "missing": 77,
+              "other": 2,
+              "selected": 149
+            },
+            "distinct_selected": 21,
+            "fraction": 0.6535087719298246,
+            "majority": true,
+            "mass": {
+              "missing": 264.6817463329809,
+              "other": 6.874850554103399,
+              "selected": 512.1763662807032
+            },
+            "max_image_error": 5.551115123125783e-17,
+            "max_selected_distance": 0.15495139845252515,
+            "max_selected_load": 22,
+            "nearest_components": [
+              [
+                1049,
+                149
+              ],
+              [
+                12465,
+                1
+              ],
+              [
+                13030,
+                1
+              ]
+            ]
+          },
+          "to64": {
+            "count": {
+              "missing": 2,
+              "other": 3,
+              "selected": 20
+            },
+            "distinct_selected": 18,
+            "fraction": 0.8,
+            "majority": true,
+            "mass": {
+              "missing": 54.99880443282726,
+              "other": 82.49820664924088,
+              "selected": 549.9880443282725
+            },
+            "max_image_error": 1.3877787807814457e-17,
+            "max_selected_distance": 0.11857361038235513,
+            "max_selected_load": 2,
+            "nearest_components": [
+              [
+                8345,
+                20
+              ],
+              [
+                126773,
+                3
+              ]
+            ]
+          }
+        },
+        "wider": {
+          "cap_mpc_h": 0.3125,
+          "reciprocal_majority": true,
+          "to32": {
+            "count": {
+              "missing": 8,
+              "other": 14,
+              "selected": 206
+            },
+            "distinct_selected": 23,
+            "fraction": 0.9035087719298246,
+            "majority": true,
+            "mass": {
+              "missing": 27.499402216413596,
+              "other": 48.123953878723796,
+              "selected": 708.1096070726501
+            },
+            "max_image_error": 5.551115123125783e-17,
+            "max_selected_distance": 0.29852788457822405,
+            "max_selected_load": 22,
+            "nearest_components": [
+              [
+                1049,
+                206
+              ],
+              [
+                12465,
+                4
+              ],
+              [
+                13030,
+                10
+              ]
+            ]
+          },
+          "to64": {
+            "count": {
+              "missing": 0,
+              "other": 5,
+              "selected": 20
+            },
+            "distinct_selected": 18,
+            "fraction": 0.8,
+            "majority": true,
+            "mass": {
+              "missing": 0.0,
+              "other": 137.49701108206813,
+              "selected": 549.9880443282725
+            },
+            "max_image_error": 1.3877787807814457e-17,
+            "max_selected_distance": 0.11857361038235513,
+            "max_selected_load": 2,
+            "nearest_components": [
+              [
+                8345,
+                20
+              ],
+              [
+                14213,
+                1
+              ],
+              [
+                126773,
+                3
+              ],
+              [
+                131149,
+                1
+              ]
+            ]
+          }
+        }
+      },
+      "samples": {
+        "32": {
+          "carriers": {
+            "bh": [
+              {
+                "group_size": 25,
+                "leader": 1049,
+                "mass": 0.002,
+                "nearest": 15882,
+                "position": [
+                  11.833069736686882,
+                  25.620376147792445,
+                  12.514194549214865
+                ],
+                "row": 0
+              }
+            ],
+            "stars": []
+          },
+          "component": {
+            "count": {
+              "bh": 1,
+              "dark": 25,
+              "gas": 9,
+              "stars": 0
+            },
+            "dense_count": 0,
+            "dense_mass": 0.0,
+            "gas_effective": 7.096338031816943,
+            "mass": {
+              "bh": 0.002,
+              "dark": 687.4850554103407,
+              "gas": 98.11790274479972,
+              "stars": 0.0
+            },
+            "peak_density_ratio": 0.061596291122014236
+          },
+          "eligibility": {
+            "native": {
+              "groups": 0,
+              "required": 64,
+              "selected": false
+            },
+            "nominal": {
+              "groups": 0,
+              "required": 64,
+              "selected": false
+            },
+            "strict": {
+              "groups": 0,
+              "required": 64,
+              "selected": false
+            }
+          },
+          "fixed_aperture": {
+            "inventory": {
+              "count": {
+                "bh": 1,
+                "dark": 39,
+                "gas": 24,
+                "stars": 0
+              },
+              "dense_count": 0,
+              "dense_mass": 0.0,
+              "gas_effective": 15.958477310237178,
+              "mass": {
+                "bh": 0.002,
+                "dark": 1072.4766864401315,
+                "gas": 164.27144743845616,
+                "stars": 0.0
+              },
+              "peak_density_ratio": 0.061596291122014236
+            },
+            "radius_mpc_h": 1.1951219512195121
+          },
+          "leader": 1049,
+          "whole": {
+            "count": {
+              "bh": 1,
+              "dark": 32768,
+              "gas": 32768,
+              "stars": 0
+            },
+            "dense_count": 0,
+            "dense_mass": 0.0,
+            "gas_effective": 31665.924829790616,
+            "mass": {
+              "bh": 0.002,
+              "dark": 901100.4118274418,
+              "gas": 167178.7503097871,
+              "stars": 0.0
+            },
+            "peak_density_ratio": 0.061596291122014236
+          }
+        },
+        "64": {
+          "carriers": {
+            "bh": [
+              {
+                "group_size": 228,
+                "leader": 8345,
+                "mass": 0.002,
+                "nearest": 126833,
+                "position": [
+                  11.996100449457822,
+                  25.623299239329125,
+                  12.421094961774854
+                ],
+                "row": 0
+              }
+            ],
+            "stars": [
+              {
+                "group_size": 81,
+                "leader": 23631,
+                "mass": 0.1,
+                "nearest": 23895,
+                "position": [
+                  17.87384339558612,
+                  20.846272926378415,
+                  14.914348774782033
+                ],
+                "row": 0
+              }
+            ]
+          },
+          "component": {
+            "count": {
+              "bh": 1,
+              "dark": 228,
+              "gas": 132,
+              "stars": 0
+            },
+            "dense_count": 4,
+            "dense_mass": 11.714586905973594,
+            "gas_effective": 80.56801179782842,
+            "mass": {
+              "bh": 0.002,
+              "dark": 783.7329631677875,
+              "gas": 123.4616228302813,
+              "stars": 0.0
+            },
+            "peak_density_ratio": 1.5386016496380077
+          },
+          "eligibility": {
+            "native": {
+              "groups": 19,
+              "required": 64,
+              "selected": true
+            },
+            "nominal": {
+              "groups": 0,
+              "required": 512,
+              "selected": false
+            },
+            "strict": {
+              "groups": 0,
+              "required": 513,
+              "selected": false
+            }
+          },
+          "fixed_aperture": {
+            "inventory": {
+              "count": {
+                "bh": 1,
+                "dark": 326,
+                "gas": 285,
+                "stars": 0
+              },
+              "dense_count": 4,
+              "dense_mass": 11.714586905973594,
+              "gas_effective": 161.72002024761866,
+              "mass": {
+                "bh": 0.002,
+                "dark": 1120.600640318854,
+                "gas": 199.87690686941392,
+                "stars": 0.0
+              },
+              "peak_density_ratio": 1.5386016496380077
+            },
+            "radius_mpc_h": 1.1951219512195121
+          },
+          "leader": 8345,
+          "whole": {
+            "count": {
+              "bh": 1,
+              "dark": 262144,
+              "gas": 262144,
+              "stars": 1
+            },
+            "dense_count": 14,
+            "dense_mass": 59.723620192011325,
+            "gas_effective": 235852.9324183786,
+            "mass": {
+              "bh": 0.002,
+              "dark": 901100.4118274407,
+              "gas": 167178.65030978693,
+              "stars": 0.1
+            },
+            "peak_density_ratio": 1.820903523140297
+          }
+        }
+      },
+      "separation_mpc_h": 0.12102931920115209
+    },
+    "start": {
+      "a": 0.2,
+      "cross": {
+        "primary": {
+          "cap_mpc_h": 0.15625,
+          "reciprocal_majority": true,
+          "to32": {
+            "count": {
+              "missing": 55,
+              "other": 1,
+              "selected": 147
+            },
+            "distinct_selected": 19,
+            "fraction": 0.7241379310344828,
+            "majority": true,
+            "mass": {
+              "missing": 189.05839023784347,
+              "other": 3.4374252770516995,
+              "selected": 505.30151572659986
+            },
+            "max_image_error": 5.551115123125783e-17,
+            "max_selected_distance": 0.15468610041349243,
+            "max_selected_load": 38,
+            "nearest_components": [
+              [
+                1049,
+                147
+              ],
+              [
+                13030,
+                1
+              ]
+            ]
+          },
+          "to64": {
+            "count": {
+              "missing": 1,
+              "other": 2,
+              "selected": 20
+            },
+            "distinct_selected": 19,
+            "fraction": 0.8695652173913043,
+            "majority": true,
+            "mass": {
+              "missing": 27.49940221641363,
+              "other": 54.99880443282726,
+              "selected": 549.9880443282725
+            },
+            "max_image_error": 1.3877787807814457e-17,
+            "max_selected_distance": 0.11355824404298502,
+            "max_selected_load": 2,
+            "nearest_components": [
+              [
+                8349,
+                20
+              ],
+              [
+                126773,
+                2
+              ]
+            ]
+          }
+        },
+        "wider": {
+          "cap_mpc_h": 0.3125,
+          "reciprocal_majority": true,
+          "to32": {
+            "count": {
+              "missing": 10,
+              "other": 7,
+              "selected": 186
+            },
+            "distinct_selected": 20,
+            "fraction": 0.916256157635468,
+            "majority": true,
+            "mass": {
+              "missing": 34.374252770516996,
+              "other": 24.061976939361898,
+              "selected": 639.3611015316161
+            },
+            "max_image_error": 5.551115123125783e-17,
+            "max_selected_distance": 0.3021050065414292,
+            "max_selected_load": 38,
+            "nearest_components": [
+              [
+                1049,
+                186
+              ],
+              [
+                13030,
+                7
+              ]
+            ]
+          },
+          "to64": {
+            "count": {
+              "missing": 0,
+              "other": 2,
+              "selected": 21
+            },
+            "distinct_selected": 20,
+            "fraction": 0.9130434782608695,
+            "majority": true,
+            "mass": {
+              "missing": 0.0,
+              "other": 54.99880443282726,
+              "selected": 577.4874465446862
+            },
+            "max_image_error": 1.3877787807814457e-17,
+            "max_selected_distance": 0.1822431949960183,
+            "max_selected_load": 2,
+            "nearest_components": [
+              [
+                8349,
+                21
+              ],
+              [
+                126773,
+                2
+              ]
+            ]
+          }
+        }
+      },
+      "samples": {
+        "32": {
+          "carriers": {
+            "bh": [],
+            "stars": []
+          },
+          "component": {
+            "count": {
+              "bh": 0,
+              "dark": 23,
+              "gas": 9,
+              "stars": 0
+            },
+            "dense_count": 0,
+            "dense_mass": 0.0,
+            "gas_effective": 6.98011105757744,
+            "mass": {
+              "bh": 0.0,
+              "dark": 632.4862509775135,
+              "gas": 95.83256041009226,
+              "stars": 0.0
+            },
+            "peak_density_ratio": 0.05398645763848954
+          },
+          "eligibility": {
+            "native": {
+              "groups": 0,
+              "required": 64,
+              "selected": false
+            },
+            "nominal": {
+              "groups": 0,
+              "required": 64,
+              "selected": false
+            },
+            "strict": {
+              "groups": 0,
+              "required": 64,
+              "selected": false
+            }
+          },
+          "fixed_aperture": {
+            "inventory": {
+              "count": {
+                "bh": 0,
+                "dark": 38,
+                "gas": 24,
+                "stars": 0
+              },
+              "dense_count": 0,
+              "dense_mass": 0.0,
+              "gas_effective": 15.910884792844351,
+              "mass": {
+                "bh": 0.0,
+                "dark": 1044.9772842237178,
+                "gas": 162.19308220946195,
+                "stars": 0.0
+              },
+              "peak_density_ratio": 0.05398645763848954
+            },
+            "radius_mpc_h": 1.2249999999999999
+          },
+          "leader": 1049,
+          "whole": {
+            "count": {
+              "bh": 0,
+              "dark": 32768,
+              "gas": 32768,
+              "stars": 0
+            },
+            "dense_count": 0,
+            "dense_mass": 0.0,
+            "gas_effective": 31745.757965106826,
+            "mass": {
+              "bh": 0.0,
+              "dark": 901100.4118274418,
+              "gas": 167178.75230978712,
+              "stars": 0.0
+            },
+            "peak_density_ratio": 0.05579566177533631
+          }
+        },
+        "64": {
+          "carriers": {
+            "bh": [],
+            "stars": []
+          },
+          "component": {
+            "count": {
+              "bh": 0,
+              "dark": 203,
+              "gas": 116,
+              "stars": 0
+            },
+            "dense_count": 4,
+            "dense_mass": 12.341206155628008,
+            "gas_effective": 72.74626066856672,
+            "mass": {
+              "bh": 0.0,
+              "dark": 697.797331241495,
+              "gas": 115.56584011506989,
+              "stars": 0.0
+            },
+            "peak_density_ratio": 1.4613379256085601
+          },
+          "eligibility": {
+            "native": {
+              "groups": 19,
+              "required": 64,
+              "selected": true
+            },
+            "nominal": {
+              "groups": 0,
+              "required": 512,
+              "selected": false
+            },
+            "strict": {
+              "groups": 0,
+              "required": 513,
+              "selected": false
+            }
+          },
+          "fixed_aperture": {
+            "inventory": {
+              "count": {
+                "bh": 0,
+                "dark": 317,
+                "gas": 279,
+                "stars": 0
+              },
+              "dense_count": 4,
+              "dense_mass": 12.341206155628008,
+              "gas_effective": 157.13507552598946,
+              "mass": {
+                "bh": 0.0,
+                "dark": 1089.6638128253887,
+                "gas": 195.6271014419812,
+                "stars": 0.0
+              },
+              "peak_density_ratio": 1.4613379256085601
+            },
+            "radius_mpc_h": 1.2249999999999999
+          },
+          "leader": 8349,
+          "whole": {
+            "count": {
+              "bh": 0,
+              "dark": 262144,
+              "gas": 262144,
+              "stars": 0
+            },
+            "dense_count": 11,
+            "dense_mass": 50.25714118146878,
+            "gas_effective": 237727.34917809005,
+            "mass": {
+              "bh": 0.0,
+              "dark": 901100.4118274407,
+              "gas": 167178.75230978694,
+              "stars": 0.0
+            },
+            "peak_density_ratio": 1.4613379256085601
+          }
+        }
+      },
+      "separation_mpc_h": 0.10272962217052933
+    }
+  },
+  "within_resolution": {
+    "32": {
+      "common": 23,
+      "fraction_of_end": 0.92,
+      "fraction_of_start": 1.0,
+      "gained": [
+        16416,
+        16417
+      ],
+      "lost": [],
+      "reciprocal_majority": true
+    },
+    "64": {
+      "common": 202,
+      "fraction_of_end": 0.8859649122807017,
+      "fraction_of_start": 0.9950738916256158,
+      "gained": [
+        8345,
+        8348,
+        99203,
+        99211,
+        99212,
+        99214,
+        99256,
+        103640,
+        103642,
+        103643,
+        103675,
+        103679,
+        103680,
+        103681,
+        103682,
+        103688,
+        103693,
+        103695,
+        103699,
+        103727,
+        126779,
+        126891,
+        126911,
+        126914,
+        126921,
+        131151
+      ],
+      "lost": [
+        103663
+      ],
+      "reciprocal_majority": true
+    }
+  }
+}

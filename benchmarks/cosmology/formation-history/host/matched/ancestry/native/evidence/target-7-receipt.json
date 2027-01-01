@@ -1,0 +1,43 @@
+{
+  "args": [
+    "timeout",
+    "900",
+    "python3",
+    "-B",
+    "next_output.py",
+    "target"
+  ],
+  "command_sha256": "fbffff96f82e3bc50dcd263321f043f5912f169de475316ae3a73e470c14f19b",
+  "cpu": 1,
+  "end": "Wed Dec 30 08:51:36 PM UTC 2026",
+  "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+  "inputs": {
+    "007-32.gz": "1fec04a546a603ae61bf26c828e8b9b33d7f107c3eb4533d000748c0c6262c40",
+    "007-32.json": "2326eb59473f5fa7223e1f40d47cee9b0df5300e591f590fff6efa663a510e79",
+    "007-64.gz": "ad0d609ddc0e4bed95951d01db5ca3846b5c8ad472a6f3b2c1bc83c70b5d8942",
+    "007-64.json": "b7f357c8ca35730e462c2f6695400fb7ac47418a0d1504b00e40a56c33b7d4e7",
+    "cosmic_groups.py": "4e37746e80ac82c734930db1a19da6c2953e97c6e32b93bed76d8b4e70384704",
+    "cost-32.json": "6b0c051e067003ddd343e3420d712e2e082426a3415cbff5972515b1eadc21d4",
+    "cost-64.json": "946bb2ce0621a74e92c20a2b2bec597a676ebc0badb7af44a30693c40e338908",
+    "historical-32.tsv": "f46fb3f52562a46ef61116dca99749bc39bed5863e574013f5394af91ddc2e7d",
+    "historical-64.tsv": "0bd5b21be6150828286d666fa124d1a86eaa00ae097da5144f637a3061cb541c",
+    "initial.gz": "405522b37014ad989490de338c148a24b6a9b48b9c02c7cdde0e01d222b826b4",
+    "initial.json": "9f544b0258c3ebc25f0f742065748c4747ee7dc056707cd8e2a60786309ac5a4",
+    "lineage.py": "306dd320b86eca5dc5d8c2b08e8e148bccea5ae3037fce0eba5c4d8cfea4ec37",
+    "measure.py": "1e8a01019bfecfc9fa071201ba26817d308d18c67ff5e315cfc9540c67040e7e",
+    "next_output.py": "167e8c132cf48088a759a0bea2f5a30eccea44ff00d865c400243fd4dc5b5cec"
+  },
+  "memory": "4Gi",
+  "name": "om26-c3n30dad94254target7-target-7.1",
+  "output_sha256": "9d9d126c55703471763e4d8902ba4f9647cea024fcb235096e41fe2015584cd0",
+  "receipt": "Wed Dec 30 08:51:36 PM UTC 2026\nx86_64\n1\nmax 100000\n4294967296\n167e8c132cf48088a759a0bea2f5a30eccea44ff00d865c400243fd4dc5b5cec  next_output.py\n306dd320b86eca5dc5d8c2b08e8e148bccea5ae3037fce0eba5c4d8cfea4ec37  lineage.py\n1e8a01019bfecfc9fa071201ba26817d308d18c67ff5e315cfc9540c67040e7e  measure.py\n4e37746e80ac82c734930db1a19da6c2953e97c6e32b93bed76d8b4e70384704  cosmic_groups.py\n9f544b0258c3ebc25f0f742065748c4747ee7dc056707cd8e2a60786309ac5a4  initial.json\n405522b37014ad989490de338c148a24b6a9b48b9c02c7cdde0e01d222b826b4  initial.gz\n2326eb59473f5fa7223e1f40d47cee9b0df5300e591f590fff6efa663a510e79  007-32.json\n1fec04a546a603ae61bf26c828e8b9b33d7f107c3eb4533d000748c0c6262c40  007-32.gz\nb7f357c8ca35730e462c2f6695400fb7ac47418a0d1504b00e40a56c33b7d4e7  007-64.json\nad0d609ddc0e4bed95951d01db5ca3846b5c8ad472a6f3b2c1bc83c70b5d8942  007-64.gz\n6b0c051e067003ddd343e3420d712e2e082426a3415cbff5972515b1eadc21d4  cost-32.json\nf46fb3f52562a46ef61116dca99749bc39bed5863e574013f5394af91ddc2e7d  historical-32.tsv\n946bb2ce0621a74e92c20a2b2bec597a676ebc0badb7af44a30693c40e338908  cost-64.json\n0bd5b21be6150828286d666fa124d1a86eaa00ae097da5144f637a3061cb541c  historical-64.tsv\nWed Dec 30 08:51:36 PM UTC 2026\nstatus 0\n9d9d126c55703471763e4d8902ba4f9647cea024fcb235096e41fe2015584cd0  progress\n",
+  "resources": [
+    "x86_64",
+    "1",
+    "max 100000",
+    "4294967296"
+  ],
+  "source": "dad94254eec049524fd8139fd3a8f758acfefa11",
+  "start": "Wed Dec 30 08:51:36 PM UTC 2026",
+  "threads": 1
+}

@@ -1,0 +1,239 @@
+{
+  "build": {
+    "commands": [
+      {
+        "argv": [
+          "cargo",
+          "fmt",
+          "--all",
+          "--",
+          "--check"
+        ],
+        "name": "fmt",
+        "seconds": 2.7902647169830743,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": 0,
+        "warnings": 0
+      },
+      {
+        "argv": [
+          "cargo",
+          "clippy",
+          "--locked",
+          "--offline",
+          "--workspace",
+          "--all-targets",
+          "--all-features"
+        ],
+        "name": "clippy",
+        "seconds": 21.069105014001252,
+        "sha256": "440bad10a0f2c4a24a4a64ec1cf299ce3dd409d7dde1fcefa28dfcb2f87d6d7d",
+        "status": 0,
+        "warnings": 0
+      },
+      {
+        "argv": [
+          "cargo",
+          "test",
+          "--workspace",
+          "--locked",
+          "--offline",
+          "--no-fail-fast"
+        ],
+        "name": "workspace",
+        "seconds": 47.09675553499255,
+        "sha256": "1d0a1fbd70076203b0e47f8c201680339b424ea497c5028339aa03959afc0504",
+        "status": 0,
+        "warnings": 0
+      },
+      {
+        "argv": [
+          "cargo",
+          "build",
+          "--release",
+          "--locked",
+          "--offline",
+          "--example",
+          "seed-cap-mpi"
+        ],
+        "name": "solver",
+        "seconds": 102.95148997497745,
+        "sha256": "15dcb1ea5b005eafe3e030fefbde386d04734b0c5fc485be836350f2df6f8f2e",
+        "status": 0,
+        "warnings": 0
+      },
+      {
+        "argv": [
+          "ldd",
+          "seed-cap-mpi"
+        ],
+        "name": "linked",
+        "seconds": 0.026147314987611026,
+        "sha256": "197930a8d5e0e88a10e428b6d9b256cc07456b5485f52060a4cab2b655362671",
+        "status": 0,
+        "warnings": 0
+      }
+    ],
+    "counts": [
+      [
+        "4",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "0"
+      ]
+    ],
+    "cpu": 4,
+    "delta": "1ec87c616b3b291b7e0534da32dbbd94f37f55461d8b58750efed75db19850c8",
+    "folder": "seedcap-f1fca01823",
+    "format_diff": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "image_digest": "sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "memory": "16Gi",
+    "mpich": [
+      "https://files.pythonhosted.org/packages/37/08/1db028ca5a84ce9413c7ff6d9cf7f55b9b2d9aa2fe7caaa40a8ef20edc15/mpich-5.0.3-py3-none-manylinux_2_28_x86_64.whl",
+      "6d92a4fc3783b23b661edb0237da274bf7818287c81cde6a24184113d6278b1c"
+    ],
+    "plan": "f1fca018239c97db8f54a6d797eed6b76d3b29c7924095a720b997715a48919e",
+    "report": "9af5469886fc937202d707164002218b9de7246f7bb742b46e9fb80e2691fb6a",
+    "rust": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+    "solver": {
+      "gz": "b051736c17eb5eff09cb4ea8e43e6e9117396ccf1717f9346c0f6c77e86164a3",
+      "raw": "45904af1594ffcca53cdc880536b2878c613ed5db271aeb05d40687f59dfa235"
+    },
+    "source": "9c1006a4250451d5c233e5ce88ec42373c3fa851",
+    "spec": "7252e812982893eb5acc0f8aa33916d39baee0ab8237b796069ca7fd4059e88d",
+    "workflow": {
+      "ended": "2027-01-01T08:56:42",
+      "name": "om26-uv-d46cb32fb5-mpi",
+      "run_number": "1.20",
+      "started": "2027-01-01T08:53:14",
+      "status": "finished"
+    }
+  },
+  "cases": {
+    "cap-16-1": {
+      "cpu": 4,
+      "folder": "",
+      "image_digest": "sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "log": "eb4a3a325ade6bb967b2040be1bb5cbbc9ff2c582da0176e567c9095d308c247",
+      "memory": "8Gi",
+      "plan": "ed66cfd92847a3759f501b068735d75deec9ae453a862ba5efe260f785720b15",
+      "report": "108d89fe02a084c6f64c5a43fc9b3567aa9b86c4e1f7cc6e89d644a54bb2bc60",
+      "spec": "6f15fffe4425f721cb2d9dfcef60ba09f37c895d7047cde5188821b4056d1b64",
+      "workflow": {
+        "ended": "2027-01-01T08:57:25",
+        "name": "om27-seed-ed66cfd928-cap-16-1",
+        "run_number": "1",
+        "started": "2027-01-01T08:57:16",
+        "status": "finished"
+      }
+    },
+    "cap-16-3": {
+      "cpu": 4,
+      "folder": "",
+      "image_digest": "sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "log": "12de3a85bde7a58dd81da8cc9dba9c88d73e007f7a70db2e24f7d1ca3f6763a4",
+      "memory": "8Gi",
+      "plan": "8a5b08546c8fcb817c74f83fc66e2f4c7e3071d6ac9726cfebc29c8c38e6cfb0",
+      "report": "98e853d1bab67aec5976b1646c5ec7761b9d6e90a0734a6dc69386e87a8a0d66",
+      "spec": "405fa819a27cbf2b37e56215df4ef614fb6e174b462d24241dc1a4ec4f18158a",
+      "workflow": {
+        "ended": "2027-01-01T08:57:28",
+        "name": "om27-seed-8a5b08546c-cap-16-3",
+        "run_number": "1",
+        "started": "2027-01-01T08:57:18",
+        "status": "finished"
+      }
+    },
+    "cap-32-1": {
+      "cpu": 4,
+      "folder": "",
+      "image_digest": "sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "log": "f35d439a30a31cdedd493164ccd47256648dbed8ac88613aabe1cd05c4c1d2dc",
+      "memory": "8Gi",
+      "plan": "a729fe30ff3083e21bdce200e924d4de656b4e15b927e76c51870057599e9c2e",
+      "report": "ba6561e51923e0189a805c43cadf5f2f7ad8ed55e72d0620b0f378ad7065a596",
+      "spec": "0956e7f2bbdb99af2f0e08052112e649b478ba08627d07da49ec385c07b0748b",
+      "workflow": {
+        "ended": "2027-01-01T08:58:07",
+        "name": "om27-seed-a729fe30ff-cap-32-1",
+        "run_number": "1",
+        "started": "2027-01-01T08:57:57",
+        "status": "finished"
+      }
+    },
+    "cap-32-3": {
+      "cpu": 4,
+      "folder": "",
+      "image_digest": "sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "log": "704a860d294fba658f6dc7ae79832405dbcfa4921e5e7db576c5ad1fa16a12ff",
+      "memory": "8Gi",
+      "plan": "dfc28a416d54fd52c47325c662e9ef9957b4f5e1a8149ceac309436e12284b72",
+      "report": "b1ae0e4534035fef3ae704f463a7b807e42dd04502dac9c24f56a7552b76f7cb",
+      "spec": "686fc83ec5afcab3e54d6c3bb168ed975df62f34ebde0852e827218c4489ac9a",
+      "workflow": {
+        "ended": "2027-01-01T08:58:11",
+        "name": "om27-seed-dfc28a416d-cap-32-3",
+        "run_number": "1",
+        "started": "2027-01-01T08:58:01",
+        "status": "finished"
+      }
+    },
+    "cap-64-1": {
+      "cpu": 4,
+      "folder": "",
+      "image_digest": "sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "log": "fd5c97edc3901c6d2780b5e3ba54cd089d480ddc7c0fd9583b3264f0baf3d931",
+      "memory": "8Gi",
+      "plan": "33f9e3fb6f9cd3fe593fb24e519d30a3716601e318252325bfb145dc2c40adfe",
+      "report": "31788c069c18059d776b66732aa170f6d0e61dec4ec94c30c18321b7aced2100",
+      "spec": "a56ae94a8c4af9cd9ab469ec36b743533232851cddf6e31948f2a14435538725",
+      "workflow": {
+        "ended": "2027-01-01T08:58:12",
+        "name": "om27-seed-33f9e3fb6f-cap-64-1",
+        "run_number": "1",
+        "started": "2027-01-01T08:57:59",
+        "status": "finished"
+      }
+    },
+    "cap-64-3": {
+      "cpu": 4,
+      "folder": "",
+      "image_digest": "sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "log": "8e27a8649b4aa0a76ea6367d22aa137381dff5ae7ca0ba7c7a635bffb171c3fe",
+      "memory": "8Gi",
+      "plan": "11ebafbb4c44f44e41e2c22b8a1b56c153387a3d477706600f5cd9e67151fa96",
+      "report": "40caebe03c6c18cd808f09a133a80355c1ba0f06be1d904ccbff3f39937c0b6d",
+      "spec": "47a5f6b132386820c7d22646d6ca559dbfffd528e6001970bc5ea019b415191e",
+      "workflow": {
+        "ended": "2027-01-01T08:58:21",
+        "name": "om27-seed-11ebafbb4c-cap-64-3",
+        "run_number": "1",
+        "started": "2027-01-01T08:58:09",
+        "status": "finished"
+      }
+    }
+  },
+  "pairs": {
+    "16": {
+      "identical": true,
+      "passed": true
+    },
+    "32": {
+      "identical": true,
+      "passed": true
+    },
+    "64": {
+      "identical": true,
+      "passed": true
+    }
+  }
+}

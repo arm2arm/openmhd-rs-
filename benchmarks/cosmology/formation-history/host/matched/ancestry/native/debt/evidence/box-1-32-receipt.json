@@ -1,0 +1,43 @@
+{
+  "args": [
+    "timeout",
+    "900",
+    "python3",
+    "-B",
+    "audit.py",
+    "32",
+    "1"
+  ],
+  "command_sha256": "099f8777bb32945c68416d1ff1921808564daa40cccfba6adbc79fb60b67284a",
+  "cpu": 1,
+  "end": "Wed Dec 30 08:59:47 PM UTC 2026",
+  "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+  "inputs": {
+    "audit.py": "24f246a18ccbd2303a26276d32116e5a41d2acb9e9b1ba6208f42ff7d8446a28",
+    "cosmic_groups.py": "4e37746e80ac82c734930db1a19da6c2953e97c6e32b93bed76d8b4e70384704",
+    "fields.py": "3fb4e0fc3c4bf304e3251001cc4dfe2994c60ec9d5c48b563e219cde9240b1bf",
+    "initial.json": "f05875a3aaffdc67b8ee690e8f01502b2572ba4efd495daa8a31550cc3c554d3",
+    "lineage.py": "306dd320b86eca5dc5d8c2b08e8e148bccea5ae3037fce0eba5c4d8cfea4ec37",
+    "measure.py": "1e8a01019bfecfc9fa071201ba26817d308d18c67ff5e315cfc9540c67040e7e",
+    "native.json": "ddd6af71339027716149123c247c14baf7eae264c135d0ee946d8a785c1dae2a",
+    "opening.py": "825f0bc63eea0bb43a0c156feb8e909f124e9abdd3871d8f5493acbfeee9370d",
+    "state.bin": "f4c2a7a304705fa38b8de3058679e81ad2dcaaf28f72298f2f1398c7ae6906aa",
+    "state.ids": "bbbd3101d5390e02369e1d0524ac80e5016dde7a5ff39e54f8152e8b02d057ca",
+    "target.json": "9d9d126c55703471763e4d8902ba4f9647cea024fcb235096e41fe2015584cd0",
+    "view.gz": "1fec04a546a603ae61bf26c828e8b9b33d7f107c3eb4533d000748c0c6262c40",
+    "view.json": "2326eb59473f5fa7223e1f40d47cee9b0df5300e591f590fff6efa663a510e79"
+  },
+  "memory": "4Gi",
+  "name": "om26-c3n304032436bdbox132-box-1-32.1",
+  "output_sha256": "1f0a78fa712d6e32567a0d88ebc4abe2959f2d994ed96ccba0a993277f27cb8d",
+  "receipt": "Wed Dec 30 08:59:46 PM UTC 2026\nx86_64\n1\nmax 100000\n4294967296\n3fb4e0fc3c4bf304e3251001cc4dfe2994c60ec9d5c48b563e219cde9240b1bf  fields.py\n306dd320b86eca5dc5d8c2b08e8e148bccea5ae3037fce0eba5c4d8cfea4ec37  lineage.py\n1e8a01019bfecfc9fa071201ba26817d308d18c67ff5e315cfc9540c67040e7e  measure.py\n4e37746e80ac82c734930db1a19da6c2953e97c6e32b93bed76d8b4e70384704  cosmic_groups.py\n825f0bc63eea0bb43a0c156feb8e909f124e9abdd3871d8f5493acbfeee9370d  opening.py\n24f246a18ccbd2303a26276d32116e5a41d2acb9e9b1ba6208f42ff7d8446a28  audit.py\nf05875a3aaffdc67b8ee690e8f01502b2572ba4efd495daa8a31550cc3c554d3  initial.json\nddd6af71339027716149123c247c14baf7eae264c135d0ee946d8a785c1dae2a  native.json\n2326eb59473f5fa7223e1f40d47cee9b0df5300e591f590fff6efa663a510e79  view.json\n1fec04a546a603ae61bf26c828e8b9b33d7f107c3eb4533d000748c0c6262c40  view.gz\n9d9d126c55703471763e4d8902ba4f9647cea024fcb235096e41fe2015584cd0  target.json\nf4c2a7a304705fa38b8de3058679e81ad2dcaaf28f72298f2f1398c7ae6906aa  state.bin\nbbbd3101d5390e02369e1d0524ac80e5016dde7a5ff39e54f8152e8b02d057ca  state.ids\nWed Dec 30 08:59:47 PM UTC 2026\nstatus 0\n1f0a78fa712d6e32567a0d88ebc4abe2959f2d994ed96ccba0a993277f27cb8d  progress\n",
+  "resources": [
+    "x86_64",
+    "1",
+    "max 100000",
+    "4294967296"
+  ],
+  "source": "4032436babff686dc2e18eadfd18585760a58f91",
+  "start": "Wed Dec 30 08:59:46 PM UTC 2026",
+  "threads": 1
+}

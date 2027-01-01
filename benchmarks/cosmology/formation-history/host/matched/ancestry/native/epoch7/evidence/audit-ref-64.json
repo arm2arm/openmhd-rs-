@@ -1,0 +1,14 @@
+{
+  "direct_min": 0.0,
+  "direct_negative": 0,
+  "direct_zero": 56,
+  "max_abs_specific_error": 1.7462298274040222e-10,
+  "minimum_mass": 0.071654069242688,
+  "positive_direct_nonpositive_recovered": 0,
+  "reconstructed_negative": 10,
+  "reconstructed_zero": 24,
+  "relative_mass": 0.0,
+  "side": 64,
+  "signed_energy_error": 0.0,
+  "state": "3eab4f0c27dfb9bcbd415d06de3760e24d8a4178d72c64fbd48e709bb8d2f3d0"
+}
