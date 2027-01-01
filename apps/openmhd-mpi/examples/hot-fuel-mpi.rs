@@ -119,7 +119,8 @@ fn initial(side: usize, rank: usize, size: usize, mode: &str) -> (Universe, Opti
         )
         .unwrap();
         let mut run = Universe::divided(model, settings, A, gas, dark, n).unwrap();
-        run.enable_divided_stars_with_radiation(UNITS, thermal).unwrap();
+        run.enable_divided_stars_with_radiation(UNITS, thermal)
+            .unwrap();
         run
     };
     (run, table)
@@ -260,7 +261,10 @@ fn run(rank: usize, size: usize) {
     let b = source.total;
     assert_eq!(run.repeated, 0);
     assert_eq!(source.star_count(), 0);
-    assert_eq!((b.formed, b.expected, b.drawn, b.supernovae), (0., 0., 0., 0.));
+    assert_eq!(
+        (b.formed, b.expected, b.drawn, b.supernovae),
+        (0., 0., 0., 0.)
+    );
     assert!(b.cooled > 0.);
     let gas = snapshot(&run.gas);
     if rank == 0 {
