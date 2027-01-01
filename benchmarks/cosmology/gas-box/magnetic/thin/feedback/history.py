@@ -9,7 +9,10 @@ here = Path(__file__).resolve().parents[1]
 def verify(folder, trace, history):
     root = Path(folder)
     assert (root / "history.tsv").read_bytes() == (here / history).read_bytes()
-    for entry in json.loads((here / trace).read_text())[:9]:
+    archive = json.loads((here / trace).read_text())
+    epochs = archive if isinstance(archive, list) else archive["epochs"]
+    assert len(epochs) >= 9
+    for entry in epochs[:9]:
         for name, digest in entry["sha256"].items():
             if name.endswith((".bin", ".field")):
                 assert hashlib.sha256((root / name).read_bytes()).hexdigest() == digest
