@@ -42,7 +42,11 @@ uses the actual donor mass for the swept-volume correction. In a
 closed moving box the first-moment residual fell from 1.30 × 10⁻⁸
 to 9.35 × 10⁻¹⁶. Replaying a single step from z = 1.5 changed
 transport work by 6.17 parts per million at 32³ and 3.77 at 64³
-when summing absolute differences over cells. The effect on halo
+when summing absolute differences over cells. The
+[MPI comparison](../benchmarks/cosmology/formation-history/host/matched/ancestry/native/epoch7/work/slip/mpi/README.md)
+matched every cell record with one, three and eight processes.
+Inside 200 physical kpc/h the median changes across eight haloes
+were 5.84 and 4.01 parts per million of absolute work. The effect on halo
 profiles over an entire evolution remains unmeasured.
 
 ### Where the parallel work stands

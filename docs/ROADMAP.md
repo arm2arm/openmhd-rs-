@@ -1738,6 +1738,9 @@ zero-field subset of steps 1 and 2. Register each extension before running.
   restores the first mass moment in a bounded box. In one step
   from z = 1.5 the absolute work changes sum to 6.17 and 3.77 parts
   per million of absolute transport work at 32³ and 64³ respectively.
+  [One, three and eight MPI processes](../benchmarks/cosmology/formation-history/host/matched/ancestry/native/epoch7/work/slip/mpi/README.md)
+  matched every cell record. At 200 physical kpc/h the medians
+  across eight haloes were 5.84 and 4.01 parts per million.
   The correction stays opt-in. C2 stays open.
   With a [magnetic field](../benchmarks/cosmology/gas-box/magnetic/README.md) the 64³ box keeps its own limits, but three of
   thirteen against AREPO fail. In the thinnest gas the field is 1.6 to 1.7 times too strong.

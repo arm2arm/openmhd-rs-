@@ -74,8 +74,8 @@ units. The steps span different intervals in scale factor.
 
 The first-moment check establishes a consistency improvement.
 These two steps provide little evidence that the volume correction
-accounts for the [inner gas excess](../../PROFILES.md). They leave
-cumulative effects and local differences within the matched haloes
-unmeasured. The [omission experiment](../README.md) removed the
+accounts for the [inner gas excess](../../PROFILES.md). The [MPI replay](mpi/README.md) measured the local differences
+inside eight matched haloes with one, three and eight processes.
+Cumulative effects remain unmeasured. The [omission experiment](../README.md) removed the
 entire transport work and failed the energy checks. Keep the
 existing cosmology driver and the C2 limits unchanged.
