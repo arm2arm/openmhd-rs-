@@ -117,6 +117,7 @@ impl Transport {
         let (local, blocks) = mesh.store.blocks(q.len(), BLOCK, spare, |first, local| {
             let mut heat = [Sum::default(); 2];
             let (mut low, mut high) = (f64::INFINITY, 0.0_f64);
+            let mut ratio = 1.0_f64;
             for (i, local) in (first..).zip(local) {
                 let ohmic;
                 let viscous;
@@ -125,15 +126,26 @@ impl Transport {
                 heat[1].add(viscous);
                 low = low.min(q[i].density);
                 high = high.max(q[i].density);
+                // Viscous transfer through a face is bounded by the density
+                // of its two cells. A distant dense patch must not shrink the
+                // step allowed in a thin column that it does not touch.
+                let mine = q[i].density;
+                let mut around = mine;
+                for face in &mesh.faces {
+                    around = around.max(q[mesh.adjacent(i, face.way)].density);
+                    around = around.max(q[mesh.adjacent(i, face.way + BACK)].density);
+                }
+                ratio = ratio.max(around / mine);
             }
-            (heat.map(Sum::total), low, high)
+            (heat.map(Sum::total), low, high, ratio)
         });
         let mut heat = [Sum::default(); 2];
-        let (mut low, mut high) = (f64::INFINITY, 0.0_f64);
-        for (part, least, most) in blocks {
+        let (mut low, mut high, mut ratio) = (f64::INFINITY, 0.0_f64, 1.0_f64);
+        for (part, least, most, local_ratio) in blocks {
             heat[0].add(part[0]);
             heat[1].add(part[1]);
             (low, high) = (low.min(least), high.max(most));
+            ratio = ratio.max(local_ratio);
         }
         let conductance = self.transfer(mesh, q, &local, rate, viscous_work);
         rate.exchange.ohmic_heat = mesh.volume * heat[0].total();
@@ -142,9 +154,10 @@ impl Transport {
 
         // Each centred gradient symbol is bounded by 1/h even when the
         // radial difference interpolates two rows. The trace-free symmetric
-        // stress has operator norm 2 mu. Bound in the mass-weighted norm.
+        // stress has operator norm 2 mu. Bound in the mass-weighted norm,
+        // using the largest adjacent density ratio rather than the global one.
         let k2 = mesh.spacing[0].recip().powi(2) + mesh.spacing[1].recip().powi(2);
-        let viscous = 2. * self.viscosity * high / low;
+        let viscous = 2. * self.viscosity * ratio;
         let thermal = (c.gamma - 1.) * conductance / (mesh.volume * low);
         Ok(TransportLimit {
             rate: k2 * (self.resistivity + viscous) + thermal,
