@@ -147,6 +147,16 @@ impl ThermalHistory {
         }
     }
 
+    /// Only opening-Z tables query the advected abundance directly. Their
+    /// validated metallicity axis is closed and always starts at zero.
+    pub(super) fn opening_metal_limit(&self) -> Option<f64> {
+        let grid = self.lookup.as_ref()?;
+        if grid.selection != Selection::Opening {
+            return None;
+        }
+        grid.table.axes().metallicities.last().copied()
+    }
+
     pub(super) fn requires_atomic_gas(&self) -> bool {
         self.lookup
             .as_ref()

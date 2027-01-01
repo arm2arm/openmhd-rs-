@@ -336,6 +336,33 @@ impl StellarSources {
         self.closure.threshold()
     }
 
+    // A valid opening composition can leave the table during stellar return.
+    // Check the final gas after all transfers, including any sink exchange.
+    fn check_returned_metals(&self, gas: &Gas) -> Result<(), CosmicError> {
+        let Some(limit) = self.thermal.opening_metal_limit() else {
+            return Ok(());
+        };
+        let unit = self.config.mass_kg();
+        let local = gas.own().try_for_each(|i| {
+            let q = gas.cells[i];
+            // Use the physical masses as in the next source lookup.
+            let fraction = (q.tracers[0] * unit) / (q.mass * unit);
+            if !(0.0..=limit).contains(&fraction) {
+                return Err(CosmicError::Source {
+                    cell: gas.name(i),
+                    error: IsmError::InvalidInput("post-source metallicity outside cooling table"),
+                });
+            }
+            Ok(())
+        });
+        if !agree(local.is_ok()) {
+            return local.and(Err(CosmicError::Setup(
+                "another owner rejected the post-source metallicity",
+            )));
+        }
+        local
+    }
+
     // Validate owner cells on activation, restore and after a complete
     // source step. A pristine cell can acquire metals through star formation
     // and an ordinary cell can be heated by feedback after its rate solve.
@@ -512,10 +539,9 @@ impl Universe {
         if trial.carried.is_some() {
             trial.gas.refresh();
         }
-        trial
-            .sources()
-            .expect("enabled stellar sources")
-            .check_enriched(&trial.gas, trial.a)?;
+        let sources = trial.sources().expect("enabled stellar sources");
+        sources.check_enriched(&trial.gas, trial.a)?;
+        sources.check_returned_metals(&trial.gas)?;
         *self = trial;
         Ok(report)
     }

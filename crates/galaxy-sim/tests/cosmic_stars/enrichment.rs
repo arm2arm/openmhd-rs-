@@ -65,6 +65,26 @@ fn serial(history: ThermalHistory) -> Universe {
     run
 }
 
+fn divided(rank: usize, size: usize, history: ThermalHistory) -> Universe {
+    let (bg, ac, mut gas, dark) = dense_inputs();
+    for q in &mut gas.cells {
+        q.tracers[0] = 0.;
+    }
+    let mut state = Universe::divided(
+        bg,
+        ac,
+        START,
+        gas.divide().unwrap(),
+        dark[range(rank, size, COUNT)].to_vec(),
+        COUNT,
+    )
+    .unwrap();
+    state
+        .enable_divided_stars_with_radiation(CONFIG, history)
+        .unwrap();
+    state
+}
+
 #[test]
 fn newly_formed_metals_cannot_leave_the_table() {
     // All opening lookups are valid. Only fresh yields exceed this grid.
@@ -73,6 +93,25 @@ fn newly_formed_metals_cannot_leave_the_table() {
     let error = run.step(END).unwrap_err();
     assert!(matches!(error, CosmicError::Source { .. }));
     assert_eq!(before, run.stellar_checkpoint().unwrap());
+
+    // A strict positive upper bound should also reject excessive returns.
+    let limited = table(Some(1e-14));
+    let intact = local::run(3, |rank| {
+        let mut state = divided(rank, 3, limited.clone());
+        let gas = state.gas.cells.clone();
+        let dark = state.dark.clone();
+        let forces = state.pull().to_vec();
+        let error = state.step(END).is_err();
+        error
+            && state.a == START
+            && state.steps == 0
+            && state.gas.cells == gas
+            && state.dark == dark
+            && state.pull() == forces
+            && state.stars().is_empty()
+            && state.sources().unwrap().total.seconds == 0.
+    });
+    assert_eq!(intact, [true; 3]);
 }
 
 #[test]
@@ -93,6 +132,10 @@ fn gas_rebinds_after_enrichment_on_a_new_partition() {
             assert_eq!(last, control);
         } else {
             assert!(last.cooled > control.cooled);
+            println!(
+                "ENRICHED cooled={:.16e} passive={:.16e} produced={:.16e}",
+                last.cooled, control.cooled, budget.new_metals
+            );
         }
         scaled += end * end * (last.supernovae + last.heated - last.cooled - last.stellar_thermal);
         close(budget.scaled_thermal, scaled, 1e-12);
@@ -107,22 +150,7 @@ fn gas_rebinds_after_enrichment_on_a_new_partition() {
     fs::create_dir(&dir).unwrap();
     let path = dir.join("source.bin");
     let written = local::run(2, |rank| {
-        let (bg, ac, mut gas, dark) = dense_inputs();
-        for q in &mut gas.cells {
-            q.tracers[0] = 0.;
-        }
-        let mut state = Universe::divided(
-            bg,
-            ac,
-            START,
-            gas.divide().unwrap(),
-            dark[range(rank, 2, COUNT)].to_vec(),
-            COUNT,
-        )
-        .unwrap();
-        state
-            .enable_divided_stars_with_radiation(CONFIG, history.clone())
-            .unwrap();
+        let mut state = divided(rank, 2, history.clone());
         state.step(END).unwrap();
         state.write_divided_checkpoint(&path, None).unwrap();
         state.step(NEXT).unwrap();
